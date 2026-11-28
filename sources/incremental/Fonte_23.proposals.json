@@ -45,7 +45,7 @@
     {
       "key": "R04",
       "title": {
-        "it": "British officials warn UK firms aiding Ukraine to brace for Russian sabotage threats"
+        "it": "British officials warn UK firms aiding Ukraine to brace for Russian sabotage attempts"
       },
       "publisher": "Associated Press",
       "url": "https://apnews.com/article/17406e53d24d5a71f3beaf551fdf1a99",
@@ -68,6 +68,24 @@
       "publisher": "Reuters",
       "url": "https://www.reuters.com/business/aerospace-defense/russian-sabotage-attacks-europe-up-16-iiss-says-2026-11-27/",
       "published": "2026-11-27"
+    },
+    {
+      "key": "R07",
+      "title": {
+        "it": "CEOs from sensitive sectors receive briefings on Russia threats"
+      },
+      "publisher": "Governo britannico",
+      "url": "https://www.gov.uk/government/news/ceos-from-sensitive-sectors-receive-briefings-on-russia-threats",
+      "published": "2026-11-24"
+    },
+    {
+      "key": "R08",
+      "title": {
+        "it": "Russian sabotage in Europe growing more capable even as more plots are foiled, IISS finds"
+      },
+      "publisher": "IISS",
+      "url": "https://www.iiss.org/press/2026/11/russian-sabotage-in-europe-growing-more-capable-even-as-more-plots-are-foiled-iiss-finds/",
+      "published": "2026-11-26"
     }
   ],
   "operations": [
@@ -126,7 +144,8 @@
       "item": "OEM-20261128-002",
       "sources": [
         "R03",
-        "R04"
+        "R04",
+        "R07"
       ],
       "notes": [
         "Candidate only; independent Task C verification required."
@@ -154,7 +173,7 @@
       },
       "places": [],
       "evidence_note": {
-        "it": "E2: valutazione istituzionale riportata dalla pagina MI5 indicizzata e da AP; E1 per l'esistenza dell'avviso."
+        "it": "E2: valutazione istituzionale riportata da MI5 e dal comunicato governativo britannico del 24 novembre, corroborati da AP per l'esistenza dell'avviso."
       },
       "publisher": "MI5",
       "url": "https://www.mi5.gov.uk/npsa-and-mod-issue-joint-alert",
@@ -165,7 +184,7 @@
         "impact": null
       },
       "contrary_evidence": {
-        "it": "L'allerta non dimostra un attacco contro ogni impresa destinataria. La pagina MI5 non è stata recuperata integralmente; AP riporta l'avviso, non una conferma forense indipendente."
+        "it": "L'allerta non dimostra un attacco contro ogni impresa destinataria. AP riporta l'avviso, non una conferma forense indipendente delle attribuzioni."
       },
       "related": []
     },
@@ -175,7 +194,8 @@
       "item": "OEM-20261128-003",
       "sources": [
         "R05",
-        "R06"
+        "R06",
+        "R08"
       ],
       "notes": [
         "Candidate only; independent Task C verification required."
@@ -214,7 +234,7 @@
         "impact": null
       },
       "contrary_evidence": {
-        "it": "I conteggi del campione non misurano tutti gli incidenti europei; non si assume comparabilità con altri database. La sintesi indicizzata e il comunicato IISS riportano percentuali differenti (16% e 14%): verifica del denominatore necessaria prima di importare un valore numerico."
+        "it": "I conteggi del campione non misurano tutti gli incidenti europei; non si assume comparabilità con altri database. Reuters riporta un aumento del 16%, mentre il comunicato IISS del 26 novembre riporta il 14%: verificare denominatore e finestra temporale prima di importare un valore numerico."
       },
       "related": []
     }
