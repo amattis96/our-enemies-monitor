@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S23",
+    "file": "sources/incremental/Fonte_23_Aggiornamento_OSINT_2026-11-28.md",
+    "title": {
+      "it": "Fonte_23 | Aggiornamento OSINT mirato | 28 novembre 2026"
+    },
+    "created_at": "2026-11-28",
+    "coverage": {
+      "start": "2026-11-21",
+      "end": "2026-11-28"
+    },
+    "baseline_source": "S22",
+    "repository_commit": "2b84aef5212a2c917f21b662d1d8b03ff5d083a8"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Russia’s war of aggression against Ukraine: EU restricts trade with 15 entities linked to Russia’s military and industrial complex"
+      },
+      "publisher": "Consiglio UE",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex/",
+      "published": "2026-11-25"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Council Regulation (EU) 2026/2632"
+      },
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602632",
+      "published": "2026-11-26"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "NPSA and MOD Issue Joint Alert"
+      },
+      "publisher": "MI5",
+      "url": "https://www.mi5.gov.uk/npsa-and-mod-issue-joint-alert",
+      "published": "2026-11-24"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "British officials warn UK firms aiding Ukraine to brace for Russian sabotage threats"
+      },
+      "publisher": "Associated Press",
+      "url": "https://apnews.com/article/17406e53d24d5a71f3beaf551fdf1a99",
+      "published": "2026-11-24"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "Russia’s Unconventional War on Europe: Sabotage, Deterrence and Future Scenarios"
+      },
+      "publisher": "IISS",
+      "url": "https://www.iiss.org/research-paper/2026/11/russias-unconventional-war-on-europe-sabotage-deterrence-and-future-scenarios",
+      "published": "2026-11-26"
+    },
+    {
+      "key": "R06",
+      "title": {
+        "it": "Russian sabotage attacks in Europe up 16%, IISS says"
+      },
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/business/aerospace-defense/russian-sabotage-attacks-europe-up-16-iiss-says-2026-11-27/",
+      "published": "2026-11-27"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261128-001",
+      "item": "OEM-20261128-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only; independent Task C verification required."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Consiglio UE: nuove restrizioni alle esportazioni verso 15 entità russe"
+      },
+      "description": {
+        "it": "Il Consiglio ha annunciato l'aggiunta di 15 entità russe alla lista soggetta a restrizioni più severe sulle esportazioni di beni a duplice uso e tecnologie avanzate; una diversa entità è stata rimossa. L'atto è distinto dalla proposta del 22º pacchetto registrata in Fonte_22."
+      },
+      "date": {
+        "start": "2026-11-25",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-11-25",
+      "themes": [
+        "finance_sanctions",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Unione europea; Russia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "E1: decisione annunciata dal Consiglio; regolamento 2026/2632 pubblicato il 26 novembre."
+      },
+      "publisher": "Consiglio UE",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'inclusione non equivale a una condanna penale. Non sono stimati effetti commerciali realizzati."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261128-002",
+      "item": "OEM-20261128-002",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "Candidate only; independent Task C verification required."
+      ],
+      "update_type": "NEW_EVIDENCE",
+      "evidence_level": "E2",
+      "title": {
+        "it": "NPSA e Ministero della Difesa britannico: allerta per imprese che sostengono l'Ucraina"
+      },
+      "description": {
+        "it": "Le autorità britanniche hanno diffuso un avviso alle imprese che forniscono sostegno materiale alle forze armate ucraine, inclusa la filiera, motivandolo con l'aumento dei tentativi di sabotaggio attribuiti alla Russia contro strutture europee della difesa."
+      },
+      "date": {
+        "start": "2026-11-24",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-11-24",
+      "themes": [
+        "hybrid_sabotage",
+        "intelligence"
+      ],
+      "geography": {
+        "it": "Regno Unito; Europa"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "E2: valutazione istituzionale riportata dalla pagina MI5 indicizzata e da AP; E1 per l'esistenza dell'avviso."
+      },
+      "publisher": "MI5",
+      "url": "https://www.mi5.gov.uk/npsa-and-mod-issue-joint-alert",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'allerta non dimostra un attacco contro ogni impresa destinataria. La pagina MI5 non è stata recuperata integralmente; AP riporta l'avviso, non una conferma forense indipendente."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261128-003",
+      "item": "OEM-20261128-003",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "Candidate only; independent Task C verification required."
+      ],
+      "update_type": "NEW_EVIDENCE",
+      "evidence_level": "E3",
+      "title": {
+        "it": "IISS pubblica nuova analisi della campagna di sabotaggio in Europa"
+      },
+      "description": {
+        "it": "Una ricerca IISS aggiorna l'analisi delle operazioni attribuite alla Russia in Europa, distinguendo sabotaggio e altre attività registrate. Reuters riferisce la pubblicazione il giorno successivo."
+      },
+      "date": {
+        "start": "2026-11-26",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-11-26",
+      "themes": [
+        "hybrid_sabotage",
+        "research_metadata"
+      ],
+      "geography": {
+        "it": "Europa"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "E3: studio indipendente; Reuters riporta i risultati, non costituisce un secondo dataset."
+      },
+      "publisher": "IISS",
+      "url": "https://www.iiss.org/research-paper/2026/11/russias-unconventional-war-on-europe-sabotage-deterrence-and-future-scenarios",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "I conteggi del campione non misurano tutti gli incidenti europei; non si assume comparabilità con altri database. La sintesi indicizzata e il comunicato IISS riportano percentuali differenti (16% e 14%): verifica del denominatore necessaria prima di importare un valore numerico."
+      },
+      "related": []
+    }
+  ]
+}
