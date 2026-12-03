@@ -1,0 +1,54 @@
+{
+  "id": "EXT-040",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-10-28",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Polonia: depositata un'imputazione per presunta assistenza ai sabotaggi ferroviari del 2025"
+  },
+  "description": {
+    "it": "Il 28 ottobre 2026 un procuratore polacco ha depositato un atto d'accusa nei confronti di Volodymyr B. nel procedimento sui sabotaggi ferroviari avvenuti nell'autunno 2025 nei pressi di Mika e Gołąb. Il 12 novembre 2026 la Prokuratura Krajowa ha reso pubblico il deposito e il contenuto contestato, comprese presunte facilitazioni logistiche. Il deposito di un atto d'accusa non è una condanna e non costituisce un nuovo attentato del novembre 2026."
+  },
+  "category": null,
+  "themes": [
+    "justice",
+    "hybrid_sabotage",
+    "intelligence",
+    "infrastructure_space"
+  ],
+  "geography": {
+    "it": "Mika (Garwolin), Gołąb (Puławy), Polonia"
+  },
+  "places": [
+    "PL"
+  ],
+  "evidence_note": {
+    "it": "E1: comunicazione della Procura nazionale polacca sull'atto d'accusa depositato il 28 ottobre; E2: tesi accusatoria di presunta attività per intelligence russa; nessun verdetto nel fascicolo."
+  },
+  "evidence_level": "E1",
+  "publisher": "Prokuratura Krajowa",
+  "url": "https://www.gov.pl/web/prokuratura-krajowa/akt-oskarzenia-przeciwko-volodymyrowi-b-za-pomoc-w-aktach-dywersji-na-kolei",
+  "sources": [
+    "S14",
+    "WEB-EXT-070",
+    "WEB-EXT-071"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S14 OEM-20261115-004] OEM-20261115-004 (S14). Update type NEW_JUDICIAL; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-12; the date is that of the conduct.",
+      "Sponsor claim (E2; WEB-EXT-070): Secondo l'atto d'accusa comunicato dalla Prokuratura Krajowa, le attività contestate all'imputato sarebbero state svolte per intelligence russa. È un'accusa istituzionale, non una responsabilità individuale giudizialmente accertata.",
+      "Contrary evidence and uncertainty: Non esiste un verdetto di colpevolezza riportato nella comunicazione del 12 novembre. Il fascicolo è distinto da quello sugli incendi di veicoli denunciati il 10 novembre; l'identità dell'operatore tecnico e un eventuale coordinamento trasversale non sono accertati.",
+      "Sidecar note: Pubblicazione del 12 novembre 2026 di un atto d'accusa depositato il 28 ottobre 2026: la data del provvedimento non è la data della comunicazione.",
+      "Sidecar note: Il fascicolo riguarda sabotaggi ferroviari del 2025, distinto dagli incendi di veicoli polacchi riferiti in Fonte_10.",
+      "Sidecar note: L'imputato Volodymyr B. non è stato condannato; il legame con intelligence russa è la contestazione della Procura."
+    ]
+  },
+  "provenance": []
+}
