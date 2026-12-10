@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S24",
+    "file": "sources/incremental/Fonte_24_Aggiornamento_OSINT_2026-12-10.md",
+    "title": {
+      "it": "Fonte_24 | Aggiornamento OSINT mirato | 10 dicembre 2026"
+    },
+    "created_at": "2026-12-10",
+    "coverage": {
+      "start": "2026-11-25",
+      "end": "2026-12-02"
+    },
+    "baseline_source": "S23",
+    "repository_commit": "e3a7beb94589701c6cdb73be6ba4ddfd46f72258"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Sanctions Notice: 2 December 2026"
+      },
+      "publisher": "FCDO",
+      "url": "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf#page=1",
+      "published": "2026-12-02"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "UK targets Kremlin’s attempts to weaponise space with new round of sanctions"
+      },
+      "publisher": "FCDO",
+      "url": "https://www.gov.uk/government/news/uk-targets-kremlins-attempts-to-weaponise-space-with-new-round-of-sanctions",
+      "published": "2026-12-02"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "UK targets Russia’s space ambitions with new round of sanctions"
+      },
+      "publisher": "Reuters via Internazionale",
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/02/uk-targets-russia-s-space-ambitions-with-new-round-of-sanctions",
+      "published": "2026-12-02"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261210-001",
+      "item": "OEM-20261210-001",
+      "sources": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "notes": [
+        "Candidate only; independent Task C verification required. Ricerca tematica non esaustiva; nessuna copertura dichiarata dopo il 2 dicembre."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Regno Unito: 17 nuove designazioni nel regime sanzionatorio Russia"
+      },
+      "description": {
+        "it": "Il 2 dicembre il FCDO ha aggiornato la lista sanzionatoria britannica con 17 aggiunte. Il comunicato distingue 16 entità e una persona e include cinque imprese che, secondo il governo, sviluppano il sistema satellitare Rassvet."
+      },
+      "date": {
+        "start": "2026-12-02",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-02",
+      "themes": [
+        "finance_sanctions",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Regno Unito; Russia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "E1 per l'atto amministrativo documentato da R01; R02 espone le motivazioni governative, non una verifica tecnica indipendente. R03 conferma giornalisticamente l'annuncio."
+      },
+      "publisher": "FCDO",
+      "url": "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf#page=1",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Le designazioni amministrative non sono condanne penali. Le capacità militari prospettate dal governo non sono dimostrate dal provvedimento; nessun impatto realizzato viene quantificato."
+      },
+      "related": []
+    }
+  ]
+}
