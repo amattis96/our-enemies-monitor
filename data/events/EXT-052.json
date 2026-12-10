@@ -1,0 +1,48 @@
+{
+  "id": "EXT-052",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-23",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Commissione UE: presentazione del 22º pacchetto proposto di sanzioni contro la Russia"
+  },
+  "description": {
+    "it": "Il 23 novembre 2026 la Commissione europea ha presentato il 22º pacchetto proposto di misure restrittive contro la Russia, includendo restrizioni finanziarie e crypto, su partecipazione sportiva/culturale e visti. La proposta non equivale all'adozione di divieti efficaci da parte del Consiglio."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea; misure proposte relative alla Russia e a intermediari in paesi terzi"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1: dichiarazione primaria della Commissione sulla presentazione della proposta, STATEMENT/26/2563; R02 corrobora la presentazione. Nessuna adozione finale documentata."
+  },
+  "evidence_level": "E1",
+  "publisher": "Commissione europea",
+  "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
+  "sources": [
+    "S22",
+    "WEB-EXT-101",
+    "WEB-EXT-102"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S22 OEM-20261124-001] OEM-20261124-001 (S22). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-23; the date is that of the conduct.",
+      "Motive claim (E1; WEB-EXT-101): La Commissione dichiara di voler aumentare la pressione economica sulla Russia per la guerra contro l'Ucraina; si tratta della motivazione istituzionale della proposta.",
+      "Contrary evidence and uncertainty: Le misure richiedono l'approvazione degli Stati membri e potrebbero essere modificate. Non attribuire effetti economici realizzati o responsabilità penali a una proposta.",
+      "Sidecar note: Proposed sanctions only; do not treat as adopted or effective. Verify final Council legal acts and bank/vessel lists before updating."
+    ]
+  },
+  "provenance": []
+}

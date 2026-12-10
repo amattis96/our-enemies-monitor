@@ -1,0 +1,21 @@
+{
+  "id": "S22",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_22 | Aggiornamento OSINT incrementale per l'Europa | 24 novembre 2026"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_22_Aggiornamento_OSINT_Eventi_Reti_Europa_2026-11-24.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S22] Incremental source (coverage 2026-11-20–2026-11-24, created 2026-11-24, baseline S21, commit c1507325bb4877a29ad5530a011fc8a61558f5ad), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 1 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
