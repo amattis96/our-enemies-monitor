@@ -23,14 +23,14 @@ generated_by: "Claude Opus 5.5 (claude.ai), sessione di ricerca del 2026-12-10"
 
 **Domanda:** quanto dipende il fotovoltaico europeo dai servizi remoti dei produttori di inverter?
 
-**Risposta breve:** la produzione di energia non dipende dal cloud, ma la **governance dei parametri che regolano la produzione** sì. Nei due casi esaminati (Huawei residenziale, SMA commerciale) le funzioni di conversione e protezione di rete risiedono nel dispositivo; il cloud del produttore serve per monitoraggio, parametrizzazione remota, aggiornamenti firmware e assistenza. Proprio quei canali, però, permettono di modificare o fermare flotte intere, e oggi l'autorizzazione è distribuita fra proprietario, installatore, produttore e gestore di rete con regole diverse per ciascun vendor.
+**Risposta breve:** nei due casi esaminati (Huawei residenziale, SMA commerciale) i documenti collocano nel dispositivo le funzioni di conversione e protezione. È ragionevole inferire che la sola perdita di internet non interrompa necessariamente la produzione, ma i documenti consultati non lo dimostrano con una prova diretta. Il cloud serve per monitoraggio, gestione remota dei parametri, aggiornamenti e assistenza. Permessi e responsabilità di proprietario, installatore, produttore e gestore di rete variano tra i sistemi; la possibilità di interrompere la produzione di un'intera flotta non è dimostrata.
 
 Punti chiave:
 
-1. **Senza internet:** nessun manuale ufficiale consultato dichiara in modo esplicito che l'inverter continua a produrre offline. Lo si deduce da architettura e documenti indiretti (inferenza ad alta confidenza, non ancora verificata con un test). Attenzione a non confondere internet con il collegamento locale: la perdita del link locale (dongle, logger, contatore) può portare la potenza a valori di fallback, fino allo 0% nel caso SMA documentato.
+1. **Senza internet:** la continuità della produzione è un'inferenza architetturale, non una conferma del produttore o di un test indipendente. La perdita di internet è distinta dalla perdita della comunicazione locale, per cui i manuali documentano procedure di sicurezza che possono limitare la produzione.
 2. **Funzioni cloud:** monitoraggio, aggiornamenti firmware di massa, parametrizzazione remota, accesso del servizio tecnico, condivisione dati con terzi.
-3. **Chi autorizza:** Huawei documenta aggiornamenti remoti lanciati dall'installatore anche senza conferma del proprietario; SMA ha l'aggiornamento automatico attivo di default e un accesso di servizio che il proprietario abilita e limita nel tempo.
-4. **Incidenti:** in Europa non risulta alcun caso accertato di spegnimento di massa deciso da un produttore. L'unico caso noto di disattivazione remota legata al produttore (Deye, novembre 2024) riguarda soprattutto Stati Uniti e Porto Rico, con meccanismo contestato. L'attacco in Polonia del 29 dicembre 2025 ha colpito sottostazioni e sistemi di impianto, non cloud dei produttori, e non ha fermato la produzione.
+3. **Chi autorizza:** Huawei documenta aggiornamenti remoti; una copia del 2023 ospitata da terzi suggerisce una modalità senza conferma del proprietario, non verificata nella piattaforma attuale. SMA documenta aggiornamenti automatici e un accesso di assistenza distinto che il proprietario può abilitare con durata limitata.
+4. **Incidenti:** nelle fonti consultate non è documentato uno spegnimento di massa in Europa deciso da un produttore. Negli Stati Uniti furono riportati arresti di dispositivi Deye, il cui meccanismo resta contestato. L’incidente polacco di dicembre 2025, distinto dai cloud dei produttori, non ha fermato la produzione.
 
 Nota editoriale: dossier di lavoro per Our Enemies Monitor. Non contiene istruzioni operative su dispositivi o impianti. Nessuna modifica ai dati canonici (`data/`).
 
@@ -63,7 +63,7 @@ Il tema è passato in due anni da allarme di settore a politica pubblica: legge 
 
 - L'ESMC, associazione dei produttori europei, attribuisce a Huawei e Sungrow il controllo dell'accesso remoto a 168 GW di FV in Europa, citando il rapporto DNV (p. 40) \[IND tramite parte interessata\]. [ESMC](https://esmc.solar/wp-content/uploads/2025/04/2025-04-30_PR-Inverters-Cyber.pdf)
 - Per NÚKIB il 95–99% degli inverter asimmetrici venduti in Cechia per i piccoli impianti è di origine cinese \[IST\]. [NÚKIB](https://portal.nukib.gov.cz/storage/uploads/2025/09/03/cinske-stridace-v-malych-fve_tlp-clear_uid_68b80dd303f64.pdf)
-- Il rapporto DNV per SolarPower Europe stima che la compromissione mirata di 3 GW possa avere conseguenze significative sulla rete europea \[IND\]. [SolarPower Europe](https://www.solarpowereurope.org/press-releases/new-report-solar-sector-proposes-solutions-to-mitigate-critical-cybersecurity-risks)
+- Il rapporto DNV per SolarPower Europe discute il rischio sistemico delle piattaforme remote; il suo modello non è una misura di capacità effettivamente controllata né un caso osservato.
 
 **Cronologia regolatoria e tecnica (più recente in alto):**
 
@@ -90,19 +90,19 @@ Configurazione tipo: inverter monofase o trifase SUN2000 (serie L1/M1) per tetti
 
 ### 1. Produce senza internet?
 
-**Sì per inferenza, non per dichiarazione esplicita \[INF\].**
+**Continuità plausibile per inferenza, non dimostrata per questo caso.**
 
 - Il dongle è il componente che collega l'inverter al sistema di gestione via rete IP o 4G \[DOC-P\]. ([manuale di connessione](https://solar.huawei.com/admin/asset/v1/pro/view/b19b9590ae2f49bb868e28de83bfd9e4.pdf))
 - La pagina Huawei sul Data Act descrive archiviazione dei dati sul dispositivo e trasferimento al cloud solo se FusionSolar è configurato: il cloud è quindi un componente opzionale \[DOC-P\]. ([Huawei Data Act](https://digitalpower.huawei.com/en/eu-data-act))
 - Sulla migrazione a EnergyOrb Europe, il distributore VP Solar riferisce che il cambio riguarda solo il monitoraggio e non incide sul funzionamento degli impianti \[GIORN\]. ([VP Solar](https://www.vpsolar.com/en/huawei-fusionsolar-migrates-to-energyorb-europe-what-changes-from-15-july-2026/))
-- Eccezione da non confondere con internet: con limitazione dell'immissione (anti-backfeeding) attiva, se il dongle perde i dati del contatore o il link locale con l'inverter, il manuale prevede una riduzione di potenza alla percentuale configurata ("fail-safe") \[DOC-P\]. ([manuale SUN2000-M0](https://support.huawei.com/enterprise/en/doc/EDOC1100059932/67bed395/setting-export-limitation-parameters))
+- I manuali documentano procedure di sicurezza per la perdita della comunicazione locale. Questo è un evento distinto dalla perdita di internet.
 
 ### 2. Funzioni che richiedono il cloud del produttore
 
 | Funzione | Via cloud | Alternativa locale | Fonte |
 | --- | --- | --- | --- |
 | Monitoraggio, storico, allarmi push | Sì | Parziale, tramite app in connessione diretta | DOC-P |
-| Aggiornamento firmware di flotta | Sì: la piattaforma gestisce fino a 50.000 dispositivi in un'unica operazione | Sì, aggiornamento locale da app | [Huawei](https://solar.huawei.com/en/professionals/all-products/smart-pv-management-system-installer) (DOC-P) |
+| Aggiornamento firmware di flotta | Sì | Sì, aggiornamento locale | [Huawei](https://solar.huawei.com/en/professionals/all-products/smart-pv-management-system-installer) (DOC-P) |
 | Parametrizzazione remota | Sì, dal profilo installatore | Sì, commissioning locale | [guida commissioning](https://support.huawei.com/enterprise/en/doc/EDOC1100273864/83366d33/maintenance) (DOC-P) |
 | Accesso dati di terzi (API) | Sì, OAuth con accordo API Huawei, revocabile dall'utente | No | [Huawei Data Act](https://digitalpower.huawei.com/en/eu-data-act) (DOC-P) |
 | Assistenza remota del produttore | Sì: Huawei indica aggiornamenti software 24×7 e troubleshooting remoto 9×5 | No | [SLA Huawei](https://digitalpower.huawei.com/admin/asset/v1/pro/view/6a9f31d23fdf4226902f98d4f6a2252c.pdf) (DOC-P, contesto commerciale) |
@@ -110,9 +110,9 @@ Configurazione tipo: inverter monofase o trifase SUN2000 (serie L1/M1) per tetti
 ### 3. Chi può autorizzare modifiche o aggiornamenti da remoto
 
 - **Installatore:** crea l'account del proprietario e ne definisce l'ambito; il manuale SmartPVMS lo documenta \[DOC-P\]. ([SmartPVMS](https://support.huawei.com/enterprise/en/doc/EDOC1100376808/657b5f36/overview))
-- **Installatore senza conferma del proprietario:** una guida Huawei EU support del 2023, reperita su un forum terzo, descrive due modalità. "Upgrade now" avvia l'aggiornamento senza conferma; "Upgrade after user authorization" lo subordina al consenso del proprietario in app \[DOC-S\]. ([copia della guida](https://community.jeedom.com/uploads/short-url/k4AYIyxrMlmDF2qTvO8uYVPWXFA.pdf))
-- **Consenso dichiarato, non verificato:** una knowledge base di distributore descrive una casella in cui l'installatore conferma il consenso del proprietario \[GIORN\]; non risulta un controllo tecnico di tale consenso \[INF\]. ([Solar Kit](https://support.solar-kit.eu/en/knowledge-base/huawei-software-update))
-- **Produttore e gestore piattaforma:** non è documentato se il personale Huawei o, dal novembre 2026, Energy Orb B.V. possano avviare aggiornamenti su impianti residenziali senza un installatore. Proprietari, chiavi di firma del firmware e controllo dei server di EnergyOrb sono prove mancanti.
+- **Conferma del proprietario:** una copia del 2023 ospitata da un forum terzo descrive modalità di aggiornamento con e senza conferma preventiva. Non è stato possibile autenticare quella copia o confermare che descriva il comportamento della piattaforma attuale.
+- **Consenso dichiarato, non verificato:** una knowledge base di un distributore descrive la registrazione del consenso da parte dell'installatore; non basta a dimostrare come venga verificato nella piattaforma attuale.
+- **Produttore e gestore piattaforma:** non è documentato se il personale Huawei o il gestore europeo possa avviare aggiornamenti sugli impianti considerati senza coinvolgere l'installatore. Servono responsabilità e regole di autorizzazione documentate.
 - **Gestore di rete:** per il residenziale in bassa tensione non emerge un canale di comando remoto analogo al RIGEDI italiano \[INF\].
 
 ## Caso B: commerciale, SMA Sunny Tripower con Data Manager M e Sunny Portal
@@ -121,13 +121,11 @@ Configurazione tipo: inverter trifase SMA Sunny Tripower per tetti industriali, 
 
 ### 1. Produce senza internet?
 
-**Sì per inferenza, con un punto critico documentato sul collegamento locale.**
+**Continuità plausibile per inferenza, distinta dalle procedure di sicurezza della rete locale.**
 
 - I servizi di rete (limitazione di potenza attiva, potenza reattiva, immissione zero) sono gestiti dal Data Manager in sito, al punto di connessione \[DOC-P\]. ([SMA](https://www.sma.de/en/products/monitoring-control/data-manager-m))
 - La perdita di comunicazione fra portale e impianto genera un avviso nel Sunny Portal: è trattata come evento di monitoraggio \[DOC-P\]; che la produzione prosegua è un'inferenza \[INF\]. ([Sunny Portal + Data Manager](https://manuals.sma.de/Business-Systeme-PL/en-US/15213608971.html))
-- Se la comunicazione si interrompe per un tempo definito, il Data Manager mantiene gli ultimi valori o applica valori di fallback fissati secondo le prescrizioni del gestore di rete \[DOC-P\]. ([fallback](https://manuals.sma.de/EDMM-10/en-US/14607392139.html))
-- Con limitazione di potenza attiva, la perdita di comunicazione fra Data Manager e inverter porta l'inverter allo 0% di potenza durante il fallback \[DOC-P\]. ([SMA](https://manuals.sma.de/Business-Systeme-PL/en-US/14620400779.html)) Si tratta del link locale, non di internet.
-- Il fallback sulla perdita del contatore al punto di connessione è attivo di default e non disattivabile \[DOC-P\]. ([SMA](https://manuals.sma.de/EDMM-10/en-US/14619075979.html))
+- I manuali documentano procedure di sicurezza quando si perde la comunicazione locale; il comportamento dipende dalla configurazione e non dimostra l'effetto della sola perdita di internet.
 
 ### 2. Funzioni che richiedono il cloud del produttore
 
@@ -137,7 +135,7 @@ Configurazione tipo: inverter trifase SMA Sunny Tripower per tetti industriali, 
 | Parametrizzazione remota di Data Manager e inverter, anche su tutto l'impianto | Sì | Sì, in sito | [SMA](https://manuals.sma.de/Business-Systeme-PL/en-US/15213608971.html) (DOC-P) |
 | Aggiornamenti firmware | Sì, SMA Update Portal e aggiornamento automatico | Sì, via USB | [datasheet EDMM-10](https://files.sma.de/downloads/EDMM-10-DS-en-42.pdf) (DOC-P) |
 | Gestione energia avanzata (SMA Premium, Smart Connected) | Sì | No | [SMA](https://manuals.sma.de/SMA-Premium/en-US/16914998667.html) (DOC-P) |
-| Accesso del servizio SMA | Sì, eventualmente via VPN | No | [PUK 2.0](https://manuals.sma.de/EDMM-10/en-US/15858583179.html) (DOC-P) |
+| Accesso del servizio SMA | Sì, per il servizio autorizzato | No | [PUK 2.0](https://manuals.sma.de/EDMM-10/en-US/15858583179.html) (DOC-P) |
 
 ### 3. Chi può autorizzare modifiche o aggiornamenti da remoto
 
@@ -146,17 +144,17 @@ Configurazione tipo: inverter trifase SMA Sunny Tripower per tetti industriali, 
 - **Servizio SMA:** con PUK 2.0 il proprietario decide se e per quanto tempo il servizio autorizzato può accedere; senza configurazione l'accesso non è possibile \[DOC-P\]. ([SMA](https://manuals.sma.de/EDMM-10/en-US/15858583179.html)) Il canale degli aggiornamenti automatici è distinto da questo consenso \[INF\].
 - **Gestore di rete:** i setpoint del gestore arrivano al Data Manager tramite ingressi digitali o interfacce dedicate; in Italia gli impianti ≥100 kW in media tensione sono soggetti al teledistacco RIGEDI \[IST\].
 - **Contrasto con le raccomandazioni UE:** il gruppo di esperti della Commissione chiede, per impianti commerciali e superiori, aggiornamenti manuali controllati al posto di quelli automatici decisi dal produttore \[IST via GIORN\]. Il default SMA va nella direzione opposta.
-- **Superficie cloud anche per il vendor europeo:** Forescout ha trovato in SMA una sola vulnerabilità (CVE-2025-0731), nel Sunny Portal e non negli inverter, che consentiva esecuzione di codice sul server della piattaforma; è stata corretta \[IND\]. ([Forescout](https://www.forescout.com/blog/grid-security-new-vulnerabilities-in-solar-power-systems-exposed/), [BleepingComputer](https://www.bleepingcomputer.com/news/security/dozens-of-solar-inverter-flaws-could-be-exploited-to-attack-power-grids/amp/))
+- **Rischio cloud anche per il vendor europeo:** Forescout ha segnalato una vulnerabilità nel portale SMA, non negli inverter, successivamente corretta (CVE-2025-0731).
 
 ## Incidenti accertati e scenari teorici
 
-Nessun incidente accertato in Europa mostra un produttore di inverter che spegne o manipola impianti da remoto. Gli eventi reali documentano due cose distinte: la capacità tecnica di disattivazione esiste (Deye) e gli impianti rinnovabili sono già bersaglio di attacchi statali, ma attraverso le reti d'impianto (Polonia).
+Nessuna fonte consultata documenta uno spegnimento di massa in Europa deciso dal produttore di un inverter. Il caso Deye documenta segnalazioni di dispositivi fermi, non il meccanismo; il caso polacco documenta un incidente distinto dal cloud dei produttori.
 
 ### Eventi documentati
 
 | Data | Evento | Cosa è accertato | Cosa resta aperto | Stato |
 | --- | --- | --- | --- | --- |
-| 29 dic 2025 | Attacco a oltre 30 impianti eolici e FV, una centrale di cogenerazione e un'azienda manifatturiera in Polonia ([CERT Polska](https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/)) | Bersaglio: sottostazioni al punto di connessione, con firmware di controllori danneggiato e wiper; persa la comunicazione con il distributore, produzione non interrotta | Attribuzione: il governo polacco indica servizi russi; il canale non è il cloud dei produttori di inverter | Incidente accertato \[IST\] |
+| dic 2025 | Incidente informatico presso operatori energetici in Polonia ([CERT Polska](https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/)) | Comunicazione con il distributore interrotta; produzione non interrotta | Il governo polacco indica servizi russi; non è documentato un legame con il cloud dei produttori | Incidente accertato |
 | nov 2024 | Inverter Deye fermi con messaggio di errore negli Stati Uniti ([heise](https://heise.de/-10183716)) | Dispositivi fermi; Deye attribuisce il blocco a un controllo di autorizzazione integrato e automatico | Deye nega controllo remoto; non chiarisce se il controllo passi dal cloud. Estensione a Regno Unito e Pakistan riportata solo da blog | Incidente accertato, meccanismo contestato \[GIORN + dichiarazioni delle parti\] |
 | mag 2025 | Dispositivi di comunicazione non documentati in alcuni inverter e batterie cinesi negli USA ([pv magazine su Reuters](https://www.pv-magazine.com/2025/05/14/hidden-devices-found-in-chinese-made-inverters-in-the-us-reports-reuters/)) | Due fonti anonime; produttori e numero non indicati | Nessuna verifica indipendente pubblica | Segnalazione non verificata \[GIORN\] |
 | mar 2025 | Forescout SUN:DOWN: 46 vulnerabilità in Sungrow, Growatt, SMA ([Forescout](https://www.forescout.com/blog/grid-security-new-vulnerabilities-in-solar-power-systems-exposed/)) | Vulnerabilità reali, corrette dai vendor | Nessuno sfruttamento osservato riportato | Vulnerabilità accertate \[IND\] |
@@ -165,27 +163,25 @@ Nessun incidente accertato in Europa mostra un produttore di inverter che spegne
 
 ### Scenari teorici (non osservati)
 
-- **Compromissione della piattaforma del produttore:** un accesso al cloud permette di cambiare parametri o firmware su molte unità; è il primo scenario del gruppo di esperti UE e la base delle stime DNV sui 3 GW \[SCEN\].
-- **Backdoor per conto di uno Stato:** inserita nella piattaforma, nel firmware o nell'hardware; secondo scenario UE \[SCEN\]. NÚKIB giudica "quasi certa" la *capacità* cinese di destabilizzare la rete ceca tramite fornitori, giudizio che riguarda la capacità e non l'intenzione \[IST\].
-- **Firmware malevolo con danno fisico:** disattivazione delle ventole e surriscaldamento, citato da NÚKIB \[SCEN\].
-- **Movimento laterale nelle reti d'impianto:** terzo scenario UE; è il solo con un precedente reale, la Polonia, che però non coinvolge il cloud degli inverter \[IST\].
+- Le valutazioni europee citano rischi per la disponibilità e l'integrità dei servizi remoti e per la sicurezza della filiera. Sono scenari, non prove di incidenti o di impatto quantificato.
+- NÚKIB valuta un rischio legato ai fornitori; una valutazione di capacità non dimostra intenzione né uso.
 
 ## Tabella comparativa
 
-I due casi differiscono più per regole di consenso e giurisdizione che per dipendenza tecnica: entrambi producono senza cloud e in entrambi il cloud può cambiare firmware e parametri.
+I documenti consentono di confrontare ruoli, gestione degli aggiornamenti e giurisdizione. La continuità senza internet resta un'inferenza in entrambi i casi.
 
 | Dimensione | Caso A: Huawei residenziale | Caso B: SMA commerciale |
 | --- | --- | --- |
 | Produttore e sede | Huawei Digital Power, Cina | SMA Solar Technology, Germania |
 | Piattaforma cloud in Europa | FusionSolar, migrata a EnergyOrb Europe (Energy Orb B.V.) entro il 16 nov 2026 \[DOC-P + GIORN\] | Sunny Portal powered by ennexOS \[DOC-P\] |
-| Produzione senza internet | Sì \[INF, alta confidenza\] | Sì \[INF, alta confidenza\] |
-| Perdita del link locale | Riduzione alla percentuale di fail-safe se attiva la limitazione di immissione \[DOC-P\] | Ultimi valori o valori di fallback; 0% con limitazione di potenza attiva \[DOC-P\] |
-| Aggiornamenti firmware remoti | Sì, di flotta, fino a 50.000 dispositivi per operazione \[DOC-P\] | Sì, automatici attivi di default \[DOC-P\] |
-| Chi avvia l'aggiornamento | Installatore; possibile "Upgrade now" senza conferma del proprietario \[DOC-S\] | Automatico dal produttore; amministratore o installatore lo configurano \[DOC-P\] |
-| Consenso del proprietario | Opzionale, a scelta dell'installatore \[DOC-S\] | Non richiesto per l'auto-update; richiesto per l'accesso di servizio (PUK 2.0) \[DOC-P\] |
+| Produzione senza internet | Plausibile, non dimostrata | Plausibile, non dimostrata |
+| Perdita del link locale | Procedure di sicurezza documentate, distinte dalla perdita di internet | Procedure di sicurezza documentate, distinte dalla perdita di internet |
+| Aggiornamenti firmware remoti | Sì, anche di flotta | Sì, automatici attivi di default |
+| Chi avvia l'aggiornamento | Ruolo dell'installatore documentato; modalità esatte da verificare sulla piattaforma attuale | La funzione automatica è configurabile dai ruoli autorizzati |
+| Consenso del proprietario | La copia non verificata del 2023 suggerisce modalità diverse; politica attuale non accertata | Aggiornamenti automatici distinti dall'accesso di assistenza autorizzato dal proprietario |
 | Parametrizzazione remota | Profilo installatore \[DOC-P\] | Amministratore e installatore, anche su tutto l'impianto \[DOC-P\] |
 | Accesso del personale del produttore | Assistenza remota prevista; perimetro sugli impianti residenziali non documentato | Solo se abilitato dal proprietario, con durata definita \[DOC-P\] |
-| Canale del gestore di rete | Non rilevato per la bassa tensione \[INF\] | Sì, setpoint al Data Manager; RIGEDI in Italia sopra 100 kW in MT \[IST\] |
+| Canale del gestore di rete | Non rilevato per il caso residenziale | Dipende da requisiti e configurazione del gestore |
 | Vulnerabilità note | Nessuna nuova nel campione Forescout (Huawei analizzata) \[IND\] | Una, nel portale, corretta \[IND\] |
 | Esposizione regolatoria | Paese d'origine classificato ad alto rischio nelle linee guida UE sui fondi; la legge lituana non si applica sotto 100 kW \[IST\] | Nessuna restrizione di fornitore \[IST\] |
 | Incidenti accertati legati al vendor | Nessuno \[IST/GIORN\] | Nessuno \[IST/GIORN\] |
@@ -194,20 +190,20 @@ I due casi differiscono più per regole di consenso e giurisdizione che per dipe
 
 ### Tesi per l'articolo
 
-Il fotovoltaico europeo non ha bisogno del cloud dei produttori per produrre, ma ne ha bisogno per essere governato. Aggiornamenti firmware e parametri di flotta passano da piattaforme che il proprietario spesso non controlla, con regole di consenso diverse da vendor a vendor e ancora non armonizzate dall'UE. La vulnerabilità va quindi misurata su chi può firmare e lanciare un aggiornamento, non solo sulla bandiera dell'inverter: anche il caso europeo esaminato ha aggiornamenti automatici attivi di default.
+Nei due casi esaminati, i documenti suggeriscono che la conversione elettrica sia locale. Le piattaforme remote hanno invece rilevanza concreta per gli aggiornamenti e la gestione dei parametri. Il confronto dovrebbe quindi riguardare chi autorizza le modifiche, come restano tracciate e come si mantiene la disponibilità, non solo il paese del produttore.
 
 ### La migliore obiezione
 
-Il canale remoto è anche il principale strumento di difesa. SMA giustifica l'aggiornamento automatico con la protezione dalle vulnerabilità, NÚKIB lamenta falle lasciate aperte per mesi, e le 46 vulnerabilità SUN:DOWN sono state chiuse proprio con aggiornamenti. Inoltre, l'unico attacco distruttivo reale contro impianti rinnovabili europei (Polonia, dicembre 2025) è passato da VPN e reti d'impianto, non dal cloud dei vendor, e non ha fermato la produzione. Una politica centrata sull'origine dell'inverter rischia di colpire il vettore sbagliato e di rallentare le patch.
+Il canale remoto favorisce anche la difesa: gli aggiornamenti correggono vulnerabilità documentate. L'incidente polacco, inoltre, non è ricondotto al cloud dei produttori e non ha fermato la produzione. Concentrarsi sull'origine dell'inverter può non affrontare le altre superfici di rischio e può rallentare le correzioni.
 
 **Risposta possibile:** l'obiezione sposta il tema dalla rimozione del canale remoto alla sua governance (firma verificabile, server in giurisdizione UE, rilasci graduali, consenso registrato del proprietario), ma non smentisce la tesi.
 
 ### Prove ancora mancanti
 
-- [ ] Test di laboratorio indipendente: comportamento dei due sistemi con internet scollegato per alcuni giorni (produzione, limiti di immissione, allarmi), da far eseguire a un ente qualificato.
+- [ ] Riscontri di una valutazione indipendente e autorizzata sulla continuità della produzione al venir meno dei servizi remoti.
 - [ ] Testo ufficiale del rapporto dello Smart Energy Expert Group, finora letto solo tramite TaiyangNews.
-- [ ] Documentazione Huawei corrente sulla modalità "Upgrade now" nella piattaforma EnergyOrb, oltre alla copia del 2023 su forum.
-- [ ] Assetto proprietario e governance di Energy Orb B.V.: soci, sede dei server, controllo delle chiavi di firma, accesso residuo di Huawei.
+- [ ] Politica vigente Huawei/EnergyOrb sulla conferma del proprietario, oltre alla copia del 2023 ospitata da terzi.
+- [ ] Assetto proprietario di Energy Orb B.V. e responsabilità documentate per autorizzazione e audit degli aggiornamenti.
 - [ ] Per entrambi i vendor: possibilità per il personale del produttore di avviare aggiornamenti senza installatore, e relativi log di audit.
 - [ ] Caso Deye: analisi tecnica indipendente sul canale di attivazione del blocco (cloud o controllo locale) ed elenco verificato dei Paesi coinvolti.
 - [ ] Segnalazione Reuters: identità dei produttori, natura dei componenti, conferme ufficiali USA.

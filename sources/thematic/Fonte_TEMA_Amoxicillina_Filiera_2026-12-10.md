@@ -23,7 +23,7 @@ generated_by: "Claude Opus 5.5 (claude.ai), sessione di ricerca del 2026-12-10"
 
 ## Sintesi
 
-Le due confezioni esaminate sono europee a valle: titolare e stabilimento del prodotto finito sono in Italia (Latina) e in Francia (Mayenne). A monte nessun documento pubblico indica chi produce il loro principio attivo. L'unico anello europeo integrato della catena penicillina-amoxicillina dichiarato è Sandoz a Kundl (Austria), oggi sotto pressione da importazioni cinesi a basso prezzo.
+Per le due confezioni esaminate risultano documentati titolari europei e sedi indicate per il prodotto finito: Latina per Zimox in una copia del foglio illustrativo del 2022, Mayenne per Clamoxyl nella banca dati ufficiale francese. Queste fonti non attestano provenienza e volumi dei lotti effettivamente venduti. Nei documenti pubblici consultati non è stato identificato chi produce il principio attivo delle due confezioni. Il dossier documenta il caso europeo integrato di Sandoz a Kundl (Austria), senza prova che rifornisca queste confezioni.
 
 **Domanda d'indagine.** Quanta parte della filiera di due confezioni di amoxicillina vendute in Italia e Francia è verificabilmente europea, anello per anello?
 
@@ -40,17 +40,17 @@ Le due confezioni esaminate sono europee a valle: titolare e stabilimento del pr
 
 ## Caso Italia: Zimox 1 g compresse
 
-Il prodotto è autorizzato a una filiale italiana di un gruppo statunitense e fabbricato a Latina da un terzista tedesco. Il principio attivo non è indicato in nessun documento pubblico consultato.
+Il titolare dell'autorizzazione è una filiale italiana di un gruppo statunitense. Per questa confezione una copia del foglio illustrativo del 2022 indica Haupt Pharma Latina S.r.l.; resta da verificare lo stampato AIFA corrente. I documenti consultati non indicano il produttore del principio attivo.
 
 | Anello | Soggetto | Paese | Fonte | Livello |
 | --- | --- | --- | --- | --- |
 | Confezione | ZIMOX 1 g compresse, 12 cpr, AIC 023086150, fascia A, 4,90 € | IT | [medicinali.org](https://www.medicinali.org/farmaci/zimox/023086) (fonte secondaria) | Fortemente corroborato |
 | Titolare AIC | Pfizer Italia S.r.l., via Isonzo 71, Latina | IT (gruppo USA) | [GU n. 216 del 15/09/2023](https://gazzettaufficiale.biz/atti/2023/20230216/23A05039.htm) | Accertato |
-| Produttore e rilascio lotti | Haupt Pharma Latina S.r.l., S.S. 156 km 47,600, Borgo San Michele (LT) | IT (gruppo Aenova, DE) | [Foglio illustrativo rev. 10/2022](https://www.farmasave.it/media/ricette/023086150.pdf) | Fortemente corroborato |
+| Produttore riportato nel foglio illustrativo | Haupt Pharma Latina S.r.l., Borgo San Michele (LT) | IT (gruppo Aenova, DE) | [Copia del foglio illustrativo rev. 10/2022](https://www.farmasave.it/media/ricette/023086150.pdf) | Associazione documentata storicamente; ruolo corrente da verificare |
 | Principio attivo | Non indicato in RCP, foglio illustrativo e comunicati GU | Ignoto | Nessuna | Non verificato |
 | 6-APA e penicillina G | Nessun dato pubblico | Ignoto | Nessuna | Non verificato |
 
-**Il sito del prodotto finito.** Lo stabilimento di Borgo San Michele era di Pfizer: Haupt Pharma lo ha acquistato nel 2009, con oltre 450 dipendenti, continuando a rifornire Pfizer ([PharmaceuticalOnline](https://www.pharmaceuticalonline.com/doc/haupt-pharma-acquires-pfizers-plant-in-italy-0001)). Oggi Aenova lo descrive come sito da circa 600 addetti che include solidi orali di penicilline e riempimenti sterili di betalattamici ([Aenova, Latina](https://www.aenova-group.com/en/company/manufacturing-sites/latina)). Nel 2007 lo stesso indirizzo compariva come "produttore e responsabile del rilascio dei lotti" a nome Pfizer Italia ([estratto determinazione AIC/N 1434/2007](https://it.vlex.com/vid/immissione-commercio-medicinale-zimox-28919492)).
+**Il sito del prodotto finito.** Haupt Pharma ha acquistato lo stabilimento da Pfizer nel 2009, secondo [PharmaceuticalOnline](https://www.pharmaceuticalonline.com/doc/haupt-pharma-acquires-pfizers-plant-in-italy-0001). La [pagina attuale di Aenova](https://www.aenova-group.com/locations/latina) presenta il sito per il riempimento sterile e non documenta la produzione delle compresse Zimox. Un [estratto del 2007](https://it.vlex.com/vid/immissione-commercio-medicinale-zimox-28919492) riporta storicamente lo stesso indirizzo sotto Pfizer Italia.
 
 **Limite della verifica.** Il foglio illustrativo letto per intero è una copia di farmacia con revisione 10/2022. La copia AIFA resa disponibile il 03/02/2024 conferma il titolare, ma la sezione produttore non è stata leggibile per accesso automatico ([stampati AIFA](https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/40/farmaci/23086/stampati?ts=FI)). Va confermata a mano sulla Banca dati farmaci AIFA.
 
@@ -60,13 +60,13 @@ Il prodotto è autorizzato a una filiale italiana di un gruppo statunitense e fa
 
 ## Caso Francia: Clamoxyl 500 mg/5 ml sospensione orale
 
-Il prodotto finito è fabbricato a Mayenne da GSK, e la Francia lo ha sostenuto come "rilocalizzazione". Il sostegno pubblico riguarda però solo il prodotto finito: nessun progetto sul principio attivo. Gli unici riscontri pubblici sulle fonti di API del gruppo GSK indicano Cina, India e Singapore, ma riguardano i siti britannici, non Mayenne.
+La scheda ufficiale di CLAMOXYL 500 mg/5 ml, poudre pour suspension buvable, indica Mayenne come sede del fabbricante; non traccia i lotti venduti. Per il progetto francese di rilocalizzazione il dossier governativo citato indica un sostegno a valle, al prodotto finito. I riscontri pubblici qui riportati sulle fonti di API di GSK riguardano il Regno Unito e non attestano approvvigionamenti per Mayenne.
 
 | Anello | Soggetto | Paese | Fonte | Livello |
 | --- | --- | --- | --- | --- |
-| Confezione | CLAMOXYL 500 mg/5 ml, flacone 60 ml, CIS 62607530, CIP 34009 323 000 2 0, 2,89 €, rimborso 65% | FR | [BDPM](https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=62607530) | Accertato |
-| Titolare ed exploitant AMM | Laboratoire GlaxoSmithKline, 23 rue François Jacob, Rueil-Malmaison | FR (gruppo UK) | [BDPM, notice agg. 18/09/2026](https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=62607530) | Accertato |
-| Fabbricante | Glaxo Wellcome Production, Z.I. de la Peyennière, 53100 Mayenne | FR | [BDPM](https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=62607530) | Accertato |
+| Confezione | CLAMOXYL 500 mg/5 ml, flacone 60 ml, CIS 62607530, CIP 34009 323 000 2 0, 2,89 €, rimborso 65% | FR | [BDPM](https://base-donnees-publique.medicaments.gouv.fr/medicament/62607530/extrait) | Accertato |
+| Titolare ed exploitant AMM | Laboratoire GlaxoSmithKline, 23 rue François Jacob, Rueil-Malmaison | FR (gruppo UK) | [BDPM, notice agg. 18/09/2026](https://base-donnees-publique.medicaments.gouv.fr/medicament/62607530/extrait) | Accertato |
+| Fabbricante | Glaxo Wellcome Production, Z.I. de la Peyennière, 53100 Mayenne | FR | [BDPM](https://base-donnees-publique.medicaments.gouv.fr/medicament/62607530/extrait) | Accertato |
 | Principio attivo per Mayenne | Non indicato in RCP e notice | Ignoto | Nessuna | Non verificato |
 | API importato dal gruppo GSK nel Regno Unito | Sinopharm Weiqida (Datong, CN); Centrient Pharmaceuticals India (Toansa, IN); Beecham Pharmaceuticals (Singapore) | CN, IN, SG | [MHRA UK API 10592, 12/11/2025](https://cms.mhra.gov.uk/print/pdf/node/961661) | Accertato per il Regno Unito |
 
@@ -121,15 +121,15 @@ Nessun documento delle autorità attribuisce la carenza 2022-2023 alla dipendenz
 
 ## Mappa delle evidenze
 
-*Schema nel documento di lavoro, qui in forma testuale: per Zimox e Clamoxyl risultano verificati solo i siti del prodotto finito (Haupt Pharma Latina, gruppo Aenova; Glaxo Wellcome Production, Mayenne). Fermentazione della penicillina G, 6-APA e principio attivo non sono ricavabili da fonti pubbliche. L'unico anello UE integrato dichiarato è Sandoz a Kundl (AT); che rifornisca Latina o Mayenne è un'ipotesi non dimostrata.*
+*Per il prodotto finito sono documentate le sedi indicate dalle fonti consultate: Haupt Pharma Latina per Zimox (copia del foglio illustrativo del 2022) e Glaxo Wellcome Production a Mayenne per Clamoxyl (banca dati ufficiale). Nessuna fonte consultata ricostruisce gli anelli a monte delle due confezioni o dimostra che Kundl le rifornisca.*
 
-Gli anelli verificati delle due confezioni sono solo l'ultimo; la freccia tratteggiata da Kundl è l'ipotesi che il dato mancante può confermare o escludere.
+La sede riportata nella documentazione del prodotto finito non equivale alla tracciabilità dei lotti. Il possibile contributo di Kundl resta un'ipotesi.
 
 | Affermazione | Livello | Fonte principale |
 | --- | --- | --- |
-| Zimox: titolare Pfizer Italia, prodotto finito a Latina (Haupt Pharma, gruppo Aenova) | Accertato il titolare; fortemente corroborato il sito | GU 15/09/2023; foglio illustrativo 10/2022 |
-| Clamoxyl 500 mg/5 ml: titolare GSK France, prodotto finito a Mayenne | Accertato | BDPM, notice 18/09/2026 |
-| Sito del principio attivo di Zimox e di Clamoxyl | Non verificato | Nessun atto pubblico |
+| Zimox: titolare Pfizer Italia, Haupt Pharma Latina indicata nella copia del foglio illustrativo | Titolare accertato; sito documentato storicamente, non verificato nello stampato corrente | GU 15/09/2023; copia del foglio illustrativo 10/2022 |
+| Clamoxyl 500 mg/5 ml, poudre pour suspension buvable: titolare Laboratoire GlaxoSmithKline, fabbricante elencato a Mayenne | Accertato quanto riportato nella scheda, non la provenienza dei singoli lotti | BDPM |
+| Sito del principio attivo di Zimox e di Clamoxyl | Non verificato | Non identificato negli atti pubblici consultati |
 | Il gruppo GSK importa amoxicillina triidrata da Cina, India e Singapore per i siti britannici | Accertato | MHRA UK API 10592 |
 | La Francia ha sostenuto a Mayenne il prodotto finito, senza progetti sul principio attivo | Accertato | Dossier governativo 13/06/2023 |
 | Kundl è l'unico sito UE integrato della catena penicillina-amoxicillina | Fortemente corroborato | Reuters 21/10/2026; Sandoz |
@@ -163,7 +163,7 @@ Gli anelli verificati delle due confezioni sono solo l'ultimo; la freccia tratte
 
 Autorità del farmaco e atti pubblici
 
-- [BDPM, Clamoxyl 500 mg/5 ml (CIS 62607530)](https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=62607530)
+- [BDPM, Clamoxyl 500 mg/5 ml (CIS 62607530)](https://base-donnees-publique.medicaments.gouv.fr/medicament/62607530/extrait)
 - [ANSM, raccomandazioni amoxicillina 2022-2025](https://ansm.sante.fr/actualites/amoxicilline-des-recommandations-pour-contribuer-a-garantir-la-couverture-des-besoins-des-patients)
 - [ANSM, piano invernale 2026-2027](https://ansm.sante.fr/actualites/lansm-active-le-plan-2026-2027-de-suivi-des-medicaments-et-des-dispositifs-medicaux-de-lhiver)
 - [ANSM, rapporto annuale 2025](https://ansm.sante.fr/uploads/2026/07/08/ra2025-dossier2.pdf)

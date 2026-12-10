@@ -24,9 +24,9 @@ Romania e Moldova, 2024: atti elettorali e giudiziari documentano finanziamenti 
 
 Senza misurare i voti spostati si possono provare tre cose: la **condotta illecita**, la **violazione dell'integrità del processo** e una **soglia minima di persone coinvolte**. Non si può provare quanti voti siano cambiati né quale sarebbe stato il risultato senza l'ingerenza. In entrambi i casi le autorità hanno agito su questa base: in Romania la Corte costituzionale ha annullato il voto senza quantificare alcun effetto; in Moldova la Corte costituzionale ha convalidato il referendum pur in presenza di corruzione elettorale documentata.
 
-- **Romania 2024.** La prova più solida è finanziaria e regolamentare: candidato con zero spese dichiarate, pagamenti a influencer confermati da TikTok, multa massima dell'autorità elettorale, rinvio a giudizio del finanziatore. L'attribuzione alla Russia della campagna TikTok resta una valutazione d'intelligence e politica, non un accertamento giudiziario.
+- **Romania 2024.** Le fonti distinguono le spese dichiarate, le dichiarazioni di TikTok sui pagamenti, una sanzione amministrativa riportata dalla stampa e il rinvio a giudizio attribuito dalla stampa alla procura. Il rinvio non è una condanna. L'attribuzione della campagna alla Russia resta una valutazione d'intelligence e politica, non un accertamento giudiziario.
 - **Moldova 2024.** La prova più solida è la compravendita di voti su scala di massa: decine di migliaia di sanzioni e condanne penali individuali che collegano i corruttori al blocco di Ilan Șor. Il canale bancario russo (Promsvyazbank) è sostenuto dagli inquirenti; il ruolo dello Stato russo non risulta accertato in sentenza.
-- **Effetto.** Il margine del referendum moldavo (10.564 voti) è molto inferiore al numero di persone che, secondo la polizia, risultano pagate (oltre 80.000). Questo rende l'operazione **potenzialmente decisiva**, non dimostrata come decisiva.
+- **Effetto.** Il margine ufficiale del referendum moldavo è di 10.564 voti. La polizia ha riferito un numero maggiore di presunti beneficiari dell'operazione; i due totali non sono direttamente confrontabili: non dimostrano quante persone abbiano votato al referendum, come abbiano votato o come avrebbero votato senza l'operazione.
 
 ## Metodo
 
@@ -194,7 +194,7 @@ I follower Instagram della rete Meta, essendo per lo più esteri, indicano engag
 
 ## Moldova 2024: effetto sul voto
 
-L'operazione aveva una scala sufficiente a ribaltare il referendum, ma non lo ha ribaltato: il "Sì" ha vinto. Si può dire che la compravendita di voti ha probabilmente compresso il margine del "Sì"; non si può dire di quanto.
+Ha vinto il «Sì». L'effetto degli incentivi sul margine e sull’esito non è verificato.
 
 **I risultati** (allegato del [rapporto ODIHR](https://cdn.osce.org/sites/default/files/f/documents/3/9/587451.pdf))
 
@@ -203,13 +203,13 @@ L'operazione aveva una scala sufficiente a ribaltare il referendum, ma non lo ha
 
 **Cosa si può affermare**
 
-- Le persone pagate secondo la polizia (oltre 80.000) sono circa otto volte il margine del referendum. L'operazione era quindi potenzialmente decisiva.
+- La polizia ha stimato oltre 80.000 presunti beneficiari dell'operazione. La cifra non misura quante persone abbiano ricevuto un incentivo per il referendum, votato o modificato il voto.
 - La direzione dell'incentivo è documentata in sentenza: voto "No" e candidati indicati dalla rete.
 - ODIHR conclude che l'ingerenza straniera e la disinformazione hanno intaccato l'integrità del processo, che pure era ben gestito.
 
 **Cosa non si può affermare**
 
-- Quanti pagati abbiano votato come indicato: il voto è segreto. Una sentenza descrive la raccolta di foto delle carte d'identità degli elettori reclutati; nessuna fonte pubblica mostra come la rete potesse verificare la scheda.
+- Quanti pagati abbiano votato come indicato: il voto è segreto. I documenti consultati non consentono di dedurre se gli elettori abbiano rispettato le indicazioni ricevute.
 - Quanti avrebbero votato "No" comunque: se il reclutamento avveniva tra simpatizzanti di un blocco già contrario all'UE, parte dei pagamenti remunerava voti già acquisiti. Nessun dato pubblico separa le due quote.
 - Se il pagamento abbia aumentato l'affluenza o spostato preferenze: le due cose producono effetti diversi sul margine e non sono separabili con i dati pubblici.
 - Che Stoianoglo abbia vinto in patria grazie alla compravendita: è una tesi possibile, non dimostrata.
@@ -224,11 +224,11 @@ I due casi mostrano che la prova dell'ingerenza non passa dal conteggio dei voti
 | 2. Integrità del processo | Vizio della libera formazione del voto o della parità di chance | Accertata dalla CCR, che ha annullato | Rilevata da ODIHR; la Corte costituzionale ha comunque convalidato |
 | 3. Scala minima | Grandezze transazionali, non visualizzazioni | Centinaia di destinatari pagati, decine di migliaia di account | Oltre 80.000 persone pagate secondo la polizia |
 | 4. Attribuzione | Catena dal mandante all'esecutore | Esecutori romeni contestati; Stato estero solo in valutazioni | Rete Șor accertata nei singoli casi; Stato russo solo in accuse e valutazioni |
-| 5. Effetto sul risultato | Controfattuale individuale | Non stimato da nessuno | Scala superiore al margine, effetto non stimato |
+| 5. Effetto sul risultato | Controfattuale individuale | Non stimato da nessuno | Effetto non stimato |
 
 Tre lezioni operative per OEM:
 
-1. **Il margine è l'unico ponte quantitativo legittimo.** Confrontare la scala documentata dell'operazione con il margine di vittoria dice se l'ingerenza era potenzialmente decisiva, non se lo è stata.
+1. **Margine e dimensione della rete misurano fenomeni diversi.** Per stimare l'effetto sul risultato occorrono dati individuali e un controfattuale, non un confronto fra totali.
 2. **La traccia transazionale batte quella informativa.** Un bonifico PSB o un regalo TikTok identifica una persona e un incentivo; una visualizzazione non identifica nessuno.
 3. **Attribuzione ed effetto vanno separati.** In Romania la condotta interna è più provata della regia estera; in Moldova la regia della rete Șor è più provata del ruolo dello Stato russo.
 
@@ -245,7 +245,7 @@ Otto conclusioni, una per domanda e per caso, con la prova più forte e il limit
 | Moldova · Attività | Compravendita di voti di massa contro il referendum UE e a favore di candidati filorussi | ACCERTATO (casi singoli) e CONTESTATO (scala) | Condanne penali individuali e oltre 30.000 sanzioni | Molte sanzioni annullate o pendenti; problemi di retroattività della norma |
 | Moldova · Attribuzione | Rete Șor e blocco “Victorie”; canale bancario PSB; Stato russo non accertato | ACCERTATO (rete, casi singoli) e CONTESTATO (Russia) | Sentenze che collegano i corruttori al blocco di Șor | La CEC ha rilevato che la segnalazione sul finanziamento non conteneva nomi né prove |
 | Moldova · Persone raggiunte | Decine di migliaia di pagati, ordine di grandezza 80.000–130.000 secondo la polizia | CONTESTATO | Oltre 30.000 persone sanzionate per corruzione passiva | Le cifre di polizia non sono state verificate da terzi; quella di 300.000 è una proiezione |
-| Moldova · Effetto | Potenzialmente decisiva sul referendum, non decisiva nei fatti; margine compresso ma non misurato | IPOTIZZATO | Margine di 10.564 voti contro oltre 80.000 pagati | Voto segreto: impossibile sapere quanti pagati abbiano obbedito o avrebbero votato "No" comunque |
+| Moldova · Effetto | Non è accertato se l'operazione abbia cambiato l'esito del referendum, né in quale direzione | NON VERIFICATO | Margine ufficiale e stima di polizia misurano quantità diverse | Voto segreto; nessuna stima causale affidabile |
 
 ## Lacune e piste per OEM
 
@@ -267,7 +267,7 @@ Le lacune che cambierebbero le conclusioni sono quattro; le correzioni suggerite
 
 **Atti di autorità elettorali e giudiziarie**
 
-- [Corte costituzionale della Romania, Hotărârea n. 32 del 6 dicembre 2024](https://www.g4media.ro/wp-content/uploads/2024/12/Decizia-CCR-anulare-alegeri-prezidentiale.pdf)
+- [Corte costituzionale della Romania, Hotărârea n. 32 del 6 dicembre 2024 (copia)](https://www.g4media.ro/wp-content/uploads/2024/12/Decizia-CCR-anulare-alegeri-prezidentiale.pdf); [ricostruzione nella decisione della Corte EDU](https://hudoc.echr.coe.int/?i=001-242417)
 - [Corte EDU, Călin Georgescu c. Romania, irricevibilità, 6 marzo 2025](https://www.echr.coe.int/w/inadmissiblity-decision-concerning-romania-1)
 - [AEP: rapporti di entrate e spese, dicembre 2024 (TVR Info)](https://tvrinfo.ro/aep-toti-competitorii-au-depus-rapoartele-de-venituri-si-cheltuieli-electorale-calin-georgescu-zero-venituri-si-cheltuieli/)
 - [AEP: multa di 200.000 lei a Georgescu (HotNews)](https://hotnews.ro/?p=2254776)
@@ -275,7 +275,7 @@ Le lacune che cambierebbero le conclusioni sono quattro; le correzioni suggerite
 - [Procura generale: rinvio a giudizio Georgescu–Potra, settembre 2025 (TVR Info)](https://tvrinfo.ro/calin-georgescu-trimis-in-judecata-pentru-complicitate-la-instigare-la-rasturnarea-ordinii-constitutionale/)
 - [Stato dei procedimenti romeni a gennaio 2026 (Europa Liberă)](https://romania.europalibera.org/amp/ce-fac-la-un-an-de-la-anularea-alegerilor-calin-georgescu-si-ceilalti-acuzati-de-manipularea-votului-in-favoarea-rusiei/33634646.html)
 - [Polizia moldava, comunicato del 26 ottobre 2024](https://politia.md/ro/print/pdf/node/1519)
-- [Corte costituzionale moldava, convalida del referendum (Europa Liberă)](https://romania.europalibera.org/a/r-moldova-referendumul-validat-aderarea-la-ue-a-devenit-oficial-obiectiv-strategic-/33182248.html)
+- [Corte costituzionale moldava, decisione di convalida del referendum](https://constcourt.md/ccdocview.php?docid=866&l=ro&tip=hotariri)
 - [Sentenza per corruzione elettorale, portale instante.justice.md](https://jun.instante.justice.md/ro/pigd_integration/pdf/ZDZiMThlNTktMGY2Ni00YThjLWJlYTQtZmExYzc2YWI1YzJl)
 - [Condanna di cinque attivisti, aprile 2026 (Radio Moldova)](https://radiomoldova.md/p/75016)
 - [Sanzioni per vendita del voto e ricorsi, ottobre 2025 (Radio Moldova)](https://radiomoldova.md/p/60550)
