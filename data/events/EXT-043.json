@@ -1,0 +1,52 @@
+{
+  "id": "EXT-043",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-14",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Mar Nero: tre navi commerciali colpite da droni presso il canale di Sulina"
+  },
+  "description": {
+    "it": "Nella serata del 14 novembre 2026 tre navi commerciali sono state colpite da droni presso il delta del Danubio e il canale di Sulina. Il governo rumeno ha comunicato che non risultavano vittime e che la difesa aerea ha fatto decollare caccia in due occasioni. Due delle navi sarebbero state colpite nelle acque territoriali rumene secondo Reuters."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "infrastructure_space",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Mar Nero, acque prossime al canale di Sulina, Romania"
+  },
+  "places": [
+    "RO"
+  ],
+  "evidence_note": {
+    "it": "E2: dichiarazioni delle autorità rumene riportate da Reuters ed Euronews; attribuzione materiale dei droni non stabilita."
+  },
+  "evidence_level": "E2",
+  "publisher": "Reuters",
+  "url": "https://www.reuters.com/business/aerospace-defense/three-ships-struck-by-drones-black-sea-near-romanian-shipping-canal-pm-says-2026-11-15/",
+  "sources": [
+    "S15",
+    "WEB-EXT-076",
+    "WEB-EXT-077"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S15 OEM-20261116-003] OEM-20261116-003 (S15). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-15; the date is that of the conduct.",
+      "Impact claim (E2; WEB-EXT-076, WEB-EXT-077): Il primo ministro rumeno ha qualificato l'episodio come pericolo per la sicurezza della navigazione nel Mar Nero; i danni materiali e l'origine dei droni richiedono accertamenti ulteriori.",
+      "Contrary evidence and uncertainty: Nessuna identificazione pubblica conclusiva di chi abbia lanciato i droni; non inferire responsabilità russe dalla sola prossimità al conflitto ucraino.",
+      "Sidecar note: Tre navi distinte colpite nell'episodio notturno del 14 novembre; non moltiplicare l'evento in tre attacchi attribuiti a un unico autore.",
+      "Sidecar note: Nessuna attribuzione forense certa dei droni da parte delle autorità rumene nelle fonti consultate."
+    ]
+  },
+  "provenance": []
+}

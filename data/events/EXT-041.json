@@ -1,0 +1,55 @@
+{
+  "id": "EXT-041",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-14",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Estonia: sventato tentativo di incendio contro il produttore di droni Threod Systems"
+  },
+  "description": {
+    "it": "Nella notte del 14 novembre 2026 le autorità estoni hanno sventato un tentativo di incendio e possibile esplosione contro l'azienda di difesa Threod Systems. Secondo i comunicati del 15 novembre, otto sospetti sono stati fermati. L'intervento della sicurezza aziendale e delle autorità ha impedito danni estesi; non è riportato un attacco riuscito con vittime."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "intelligence",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Estonia, stabilimento Threod Systems"
+  },
+  "places": [
+    "EE"
+  ],
+  "evidence_note": {
+    "it": "E2: KAPO e governo estone hanno attribuito il tentativo al GRU; Reuters ne riporta la comunicazione. Le prove investigative complete non sono pubbliche."
+  },
+  "evidence_level": "E2",
+  "publisher": "Estonian Ministry of Foreign Affairs",
+  "url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonias-rapid-and-decisive-action-makes-it-increasingly-difficult",
+  "sources": [
+    "S15",
+    "WEB-EXT-072",
+    "WEB-EXT-073",
+    "WEB-EXT-074",
+    "WEB-EXT-075"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S15 OEM-20261116-001] OEM-20261116-001 (S15). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-15; the date is that of the conduct.",
+      "Sponsor claim (E2; WEB-EXT-072, WEB-EXT-073): Il governo estone e KAPO attribuiscono l'ordine dell'operazione al servizio d'intelligence militare russo GRU; attribuzione istituzionale non equivalente a verdetto.",
+      "Impact claim (E2; WEB-EXT-075, WEB-EXT-073): Secondo il governo estone il tentativo è stato neutralizzato senza danni estesi; la minaccia ha contribuito alla decisione annunciata di chiudere i valichi stradali con la Russia.",
+      "Contrary evidence and uncertainty: La Russia nega generalmente il coinvolgimento in operazioni di sabotaggio; non risulta una sentenza sui fermati. Le fonti disponibili non pubblicano gli elementi forensi che collegherebbero i singoli fermati al GRU.",
+      "Sidecar note: Il 14 novembre è la data dell'episodio; il 15 novembre è la data dell'attribuzione istituzionale e della comunicazione pubblica.",
+      "Sidecar note: L'attribuzione GRU è istituzionale E2, non una condanna giudiziaria. Otto fermati non equivalgono a otto condannati."
+    ]
+  },
+  "provenance": []
+}
