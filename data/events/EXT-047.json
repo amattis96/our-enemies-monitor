@@ -1,0 +1,52 @@
+{
+  "id": "EXT-047",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-17",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Francia: confermata presenza limitata di formatori e tecnici militari in Ucraina"
+  },
+  "description": {
+    "it": "Il 17 novembre 2026 il ministro degli Esteri francese Jean-Noël Barrot ha confermato pubblicamente la presenza di un numero limitato di personale francese in Ucraina per addestramento e manutenzione, lontano dalla linea del fronte. Ha dichiarato che la Francia non è cobelligerante e non intende diventarlo. Reuters collega la dichiarazione a domande sulla missione indicata come «Volia»; la sua consistenza e la data d'avvio non sono verificate autonomamente."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "eu_nato_response",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Francia e Ucraina"
+  },
+  "places": [
+    "FR",
+    "UA"
+  ],
+  "evidence_note": {
+    "it": "E2: dichiarazione pubblica del ministro francese riferita da Reuters; l'esistenza di un'attività di formazione/manutenzione è riconosciuta, non è provata alcuna missione di combattimento."
+  },
+  "evidence_level": "E2",
+  "publisher": "Reuters",
+  "url": "https://www.reuters.com/world/france-is-not-co-belligerent-ukraine-french-minister-says-2026-11-17/",
+  "sources": [
+    "S17",
+    "WEB-EXT-087"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S17 OEM-20261118-002] OEM-20261118-002 (S17). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-17; the date is that of the conduct.",
+      "Motive claim (E2; WEB-EXT-087): Il ministro presenta il supporto come contributo alla difesa ucraina e alla sicurezza europea.",
+      "Contrary evidence and uncertainty: Il ministro esclude esplicitamente una missione militare di combattimento e la cobelligeranza. Nessun dato indipendente sul numero di militari, sulle regole d'ingaggio o sul calendario della missione; non inferire partecipazione diretta alle ostilità.",
+      "Sidecar note: La notizia verificabile è la dichiarazione pubblica ministeriale del 17 novembre; non si assume come data di inizio della missione l'estate 2026 riferita da RFI.",
+      "Sidecar note: Il ministro qualifica la missione come addestramento e manutenzione lontano dal fronte e nega la cobelligeranza; non sono disponibili ordini operativi o numeri verificati indipendentemente."
+    ]
+  },
+  "provenance": []
+}

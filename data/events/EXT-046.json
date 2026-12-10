@@ -1,0 +1,57 @@
+{
+  "id": "EXT-046",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-16",
+    "end": "2026-11-17",
+    "precision": "day"
+  },
+  "title": {
+    "it": "Ponte di Kerch: attacco ucraino e grave danneggiamento della sezione stradale"
+  },
+  "description": {
+    "it": "Tra il 16 e il 17 novembre 2026 droni e missili hanno colpito il ponte sullo stretto di Kerch che collega la Russia alla Crimea occupata. Il servizio di sicurezza ucraino ha rivendicato l'operazione e riferito il crollo di un arco e di una campata stradale, oltre a danni preliminari alla sezione ferroviaria. Le autorità russe hanno riconosciuto l'attacco e la sospensione temporanea del traffico, senza confermare integralmente l'entità dei danni dichiarata da Kyiv."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "infrastructure_space",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Stretto di Kerch, collegamento tra Russia e Crimea ucraina occupata"
+  },
+  "places": [
+    "UA",
+    "RU"
+  ],
+  "evidence_note": {
+    "it": "E2: rivendicazione ufficiale SBU e riconoscimento russo dell'attacco, corroborati da AP e Reuters; immagini e dettagli tecnici non tutti verificati indipendentemente."
+  },
+  "evidence_level": "E2",
+  "publisher": "Security Service of Ukraine (SBU)",
+  "url": "https://ssu.gov.ua/en/novyny/sbu-spilno-iz-sylamy-oborony-urazyla-krymskyi-mist-odnu-z-arok-ta-avtomobilnyi-prolit-povnistiu-znyshcheno-video",
+  "sources": [
+    "S17",
+    "WEB-EXT-083",
+    "WEB-EXT-084",
+    "WEB-EXT-085",
+    "WEB-EXT-086"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S17 OEM-20261118-001] OEM-20261118-001 (S17). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-17; the date is that of the conduct.",
+      "Perpetrator claim (E2; WEB-EXT-083, WEB-EXT-086): SBU e Forze di difesa ucraine rivendicano l'operazione coordinata in sette fasi.",
+      "Motive claim (E2; WEB-EXT-086): Il presidente ucraino presenta l'attacco come risposta ai bombardamenti russi sulle infrastrutture ucraine.",
+      "Impact claim (E2; WEB-EXT-083, WEB-EXT-084, WEB-EXT-085): Il governo ucraino riferisce il crollo della sezione stradale e danni ferroviari; fonti russe confermano l'interruzione del traffico ma non tutti i dettagli tecnici. Il ponte è un collegamento logistico strategico.",
+      "Contrary evidence and uncertainty: La Russia ha inizialmente minimizzato alcuni danni; la ferrovia sarebbe tornata operativa nel corso del 17 novembre. AP e Reuters non hanno verificato indipendentemente ogni video e stima. Nessuna conclusione definitiva sulla durata dell'interruzione o sul blocco della navigazione.",
+      "Sidecar note: La fase decisiva è riferita alla notte 16–17 novembre; la durata complessiva di sette fasi è un'affermazione delle autorità ucraine.",
+      "Sidecar note: Le dimensioni del danno e la navigabilità non sono state verificate indipendentemente in tutti i dettagli. Non moltiplicare le sette fasi in sette nuovi eventi."
+    ]
+  },
+  "provenance": []
+}

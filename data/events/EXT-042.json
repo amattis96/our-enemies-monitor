@@ -1,0 +1,52 @@
+{
+  "id": "EXT-042",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-15",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Estonia: annunciata chiusura dal 1 dicembre dei tre valichi stradali con la Russia"
+  },
+  "description": {
+    "it": "Il 15 novembre 2026 il Ministero degli Esteri estone ha annunciato il piano governativo di chiudere dal 1 dicembre i valichi stradali Narva, Luhamaa e Koidula in risposta al tentato sabotaggio contro Threod Systems. La durata della chiusura non è specificata; alla data del comunicato la misura non è ancora in vigore."
+  },
+  "category": null,
+  "themes": [
+    "eu_nato_response",
+    "geopolitics_diplomacy",
+    "hybrid_sabotage"
+  ],
+  "geography": {
+    "it": "Valichi Narva, Luhamaa e Koidula, Estonia"
+  },
+  "places": [
+    "EE"
+  ],
+  "evidence_note": {
+    "it": "E1: annuncio ufficiale del Ministero degli Esteri estone; attuazione futura non verificata."
+  },
+  "evidence_level": "E1",
+  "publisher": "Estonian Ministry of Foreign Affairs",
+  "url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonia-close-road-border-crossings-russia",
+  "sources": [
+    "S15",
+    "WEB-EXT-075",
+    "WEB-EXT-073",
+    "WEB-EXT-074"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S15 OEM-20261116-002] OEM-20261116-002 (S15). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-15; the date is that of the conduct.",
+      "Motive claim (E2; WEB-EXT-075): Secondo il ministro estone, la chiusura mira a ridurre i rischi di attività ostili e di elusione delle sanzioni.",
+      "Contrary evidence and uncertainty: Il governo presenta una misura futura; non è documentato che i valichi siano già chiusi, né è comunicata una data di riapertura.",
+      "Sidecar note: Decisione annunciata il 15 novembre, decorrenza prospettata dal 1 dicembre: non descrivere i valichi come già chiusi."
+    ]
+  },
+  "provenance": []
+}
