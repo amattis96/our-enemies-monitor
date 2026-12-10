@@ -1,0 +1,48 @@
+{
+  "id": "EXT-055",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-26",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "IISS pubblica nuova analisi della campagna di sabotaggio in Europa"
+  },
+  "description": {
+    "it": "Una ricerca IISS aggiorna l'analisi delle operazioni attribuite alla Russia in Europa, distinguendo sabotaggio e altre attività registrate. Reuters riferisce la pubblicazione il giorno successivo."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "research_metadata"
+  ],
+  "geography": {
+    "it": "Europa"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E3: studio indipendente; Reuters riporta i risultati, non costituisce un secondo dataset."
+  },
+  "evidence_level": "E3",
+  "publisher": "IISS",
+  "url": "https://www.iiss.org/research-paper/2026/11/russias-unconventional-war-on-europe-sabotage-deterrence-and-future-scenarios",
+  "sources": [
+    "S23",
+    "WEB-EXT-108",
+    "WEB-EXT-109",
+    "WEB-EXT-110"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S23 OEM-20261128-003] OEM-20261128-003 (S23). Update type NEW_EVIDENCE; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-26; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: I conteggi del campione non misurano tutti gli incidenti europei; non si assume comparabilità con altri database. Reuters riporta un aumento del 16%, mentre il comunicato IISS del 26 novembre riporta il 14%: verificare denominatore e finestra temporale prima di importare un valore numerico.",
+      "Sidecar note: Candidate only; independent Task C verification required."
+    ]
+  },
+  "provenance": []
+}
