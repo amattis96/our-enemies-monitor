@@ -1,12 +1,12 @@
 # ChatGPT scheduled tasks: A / B / C / D / E / F
 
-**Verified external configuration:** 26 November 2026 (Europe/Rome), read directly from ChatGPT Automations. A/B/C updated; E/F enabled; D remains paused.
+**Verified external configuration:** 10 December 2026 (Europe/Rome), read directly from ChatGPT Automations. A/B/C/F enabled; E paused; D retired. The active cadences are unchanged.
 **Repository branch:** `main` (not `master`). Timezone: `Europe/Rome`.
 ChatGPT is the runtime scheduler; this repository is a dated, inspectable
 record of its instructions, not a synchronizing service. Reverify the
 live task configuration before relying on a historical snapshot.
 
-## Active schedule
+## Scheduler state
 
 | Task | Name | Schedule (Europe/Rome) | Automation ID |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ live task configuration before relying on a historical snapshot.
 | B | Our Enemies Monitor Editorial | Mon/Wed/Fri 02:00 | `6af644cc6d508191b5164cb2e7c4be39` |
 | C | Our Enemies Monitor Review & Fix | Daily 03:30 and 04:30 | `6af64712482c81918d8772f4fa8c6efc` |
 | D | Our Enemies Monitor Approval & Merge | Paused 21 November 2026 (was daily 05:00 and 06:00) | `Automation_3acbfb8631b08191a714de25bca509ca` |
-| E | Our Enemies Monitor Discovery | Daily 06:00 | `6b076f44e3ec81919dcc65fe4a5a6cbe` |
+| E | Our Enemies Monitor Discovery | Paused (configured for daily 06:00) | `6b076f44e3ec81919dcc65fe4a5a6cbe` |
 | F | Our Enemies Monitor AI Benchmark | Sunday 07:00 | `6b076fd5771881918d5dea58c4a0703b` |
 
 **Task D retirement (21 November 2026, maintainer decision):** merging moved
@@ -27,15 +27,15 @@ and verified by GitHub CI, machine-readable handoff); see
 Task C must keep writing `Status: READY_FOR_D` with the reviewed 40-hex HEAD,
 and must not repeat negative verdict tokens in a READY handoff.
 
-A/B/C/D were originally enabled on 15 November 2026. A/B/C/E/F are now enabled;
-D is paused. Full live prompt copies (including historical D) are kept in
+A/B/C/D were originally enabled on 15 November 2026. Full live prompt copies
+(including paused E and historical D) are kept in
 [CHATGPT_TASK_PROMPTS.md](automation/CHATGPT_TASK_PROMPTS.md).
 An in-repository prompt edit **does not** update a ChatGPT automation;
 the tasks were updated in the ChatGPT scheduler separately.
 
 **Historical Task D availability fix (20 November 2026, before retirement):** the GitHub App cannot read
 repository branch protection or ruleset administration endpoints (HTTP 403),
-but this is not a merge-readiness failure. The live D prompt now skips those
+but this is not a merge-readiness failure. The archived D prompt skips those
 administrative reads entirely. It requires the normal current-HEAD checks,
 C's review handoff, mergeability and safe diff, then invokes GitHub's ordinary
 merge endpoint, which enforces protection server-side. A rejected merge is a
@@ -52,26 +52,35 @@ pushes, bypasses, control-plane merges by D, or AI promotion to human-reviewed.
    `research/*` **non-draft PR** when the evidence is complete, even without
    local pnpm (report local tests not run; GitHub CI checks the HEAD).
    Do not create a filler PR.
-2. **A, deterministic ingest:** before attempting local import, inspect any `agent/ingest-fonte-*` candidate branch produced by the successful `stage-ingest.yml` GitHub Actions workflow. Its trusted candidate `data/` diff must be verified against current `main` before A opens a separate PR via the GitHub connection. This staged-branch route does not waive C/D/CI or review rules. If no such branch exists, separately review already **merged**
-   sidecars in source-number order, one at a time, and where an executable
-   checkout permits, dry-run then `pnpm ingest --write` into a separate
-   `agent/ingest-*` PR. Only `data/`, only candidates `needs_review`,
-   no source edits or `--skip-pending`. An unmerged A source is not
-   ingestible. This is a scheduled *agent action*, **not** a CI-on-merge job.
+2. **A, deterministic ingest:** before attempting local import, inspect any `agent/ingest-fonte-*` candidate branch produced by the successful `stage-ingest.yml` GitHub Actions workflow. Its trusted candidate `data/` diff must be verified against current `main` before A opens a separate PR via the GitHub connection. This staged-branch route does not waive C/D/CI or review rules. Check the oldest pending merged sidecar first; do not skip it or
+   duplicate an ingest PR already opened by the workflow. If no current
+   staged candidate can be taken up, proceed with acquisition. Only
+   `data/` and `needs_review` candidates belong in the ingest PR. An
+   unmerged source is not ingestible.
 3. **B, editorial:** investigate one original European case when evidence
    suffices and propose a two-file IT/EN `ART-NNNN` article with real
    `source_hash` and `target_hash`. Review remains `needs_review`;
    English translation remains `machine`. Submit the complete article
    in a **non-draft PR** even if local pnpm is unavailable; GitHub CI
-   and Task C remain mandatory. New evidence is proposed separately,
-   never smuggled into `data/`.
-4. **C, review & fix + AI publication:** enumerate PRs, filter by metadata before reading
+   and Task C remain mandatory. Finish with one verified result: new
+   PR and exact HEAD, existing non-draft editorial PR and exact HEAD
+   with its actual wait reason (do not duplicate it), or a specific failed
+   operation and error. The PR comes before the report or manifest. New
+   evidence is proposed separately, never smuggled into `data/`.
+4. **C, review & fix + AI publication:** finish one unit per run. First resume
+   an editorial `PENDING_CHECKS` handoff; reuse the review only for the
+   same HEAD. Next pick the oldest editorial PR without a handoff, then
+   an eligible `needs_review` article on `main`; review other content only
+   if there is no editorial work. A valid `READY_FOR_D` already belongs to
+   GitHub Actions. Filter PRs by metadata before reading
    content (base `main`, same-repo head, `research/*` or `agent/*`),
    independently validate facts, editorial distinctions, schemas,
    collisions and CI. Correct well-supported defects on the existing PR
    branch, rerun checks and post `OEM Task C | Review & Fix` with the
    **current HEAD**, each changed path/status/mode/blob SHA and
-   `READY_FOR_D` or an explicit blocker. For eligible evidence-complete
+   `READY_FOR_D` only with both required checks green on that exact HEAD,
+   `PENDING_CHECKS` if CI is still running, or an explicit blocker; verify
+   the handoff comment persisted. For eligible evidence-complete
    articles, C may set `ai_verified` with a structured note, or create
    a narrow `agent/publish-ART-*` PR for an existing draft. C must
    review eligible **GitHub draft** PRs and, only after independent
@@ -95,10 +104,10 @@ pushes, bypasses, control-plane merges by D, or AI promotion to human-reviewed.
    or other impediments. No admin bypass, waiver, self-APPROVE or
    direct push.
 
-6. **E, Discovery:** rotating `actor_maturation`, `cold_case_sweep` and `pre_event_sweep`; independent evidence and falsifiers, dormant hypothesis checks and bounded queue/lease/backpressure only where current contracts authorize them. Shadow until activation gates pass; no direct canonical writes or bypass of A/B/C.
+6. **E, Discovery (paused):** rotating `actor_maturation`, `cold_case_sweep` and `pre_event_sweep`; independent evidence and falsifiers, dormant hypothesis checks and bounded queue/lease/backpressure only where current contracts authorize them. Shadow until activation gates pass; no direct canonical writes or bypass of A/B/C.
 7. **F, External AI Benchmark:** weekly PK-23 evaluation of genuinely accessible external models, findability and interpretation, caveats and citation accuracy. No fabricated results, no automatic model promotion; deterministic audits and unavailable external tests reported separately.
 
-**M8–M13 transition:** A/B/C keep the existing PR contracts and add conditional RunManifest reporting (including no-results runs), multilingual acquisition/quarantine for A, editorial separation for B and source-first/cross-model verification for C where actually feasible. E/F being scheduled does not establish package acceptance. Ordinary open-source material follows the maintainer's single-repository decision as implemented on main; genuinely sensitive material remains excluded. See the exact [live prompts](automation/CHATGPT_TASK_PROMPTS.md). No change to publication gates is implied by this register.
+**M8–M13 transition:** A/B/C keep the existing PR contracts and add conditional RunManifest reporting (including no-results runs), multilingual acquisition/quarantine for A, editorial separation for B and source-first/cross-model verification for C where actually feasible. F being scheduled does not establish package acceptance; E is paused. Ordinary open-source material follows the maintainer's single-repository decision as implemented on main; genuinely sensitive material remains excluded. See the exact [live prompts](automation/CHATGPT_TASK_PROMPTS.md). No change to publication gates is implied by this register.
 
 **GitHub identity:** all agents currently use the same `amattis96`
 account; distinct task runs are not independent GitHub identities.
