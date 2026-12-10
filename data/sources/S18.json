@@ -1,0 +1,21 @@
+{
+  "id": "S18",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_18 | Aggiornamento OSINT incrementale per l'Europa | 19 novembre 2026"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_18_Aggiornamento_OSINT_Eventi_Reti_Europa_2026-11-19.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S18] Incremental source (coverage 2026-11-15–2026-11-19, created 2026-11-19, baseline S17, commit 6d61729b00e03990e851adefc9066c61dcdfa346), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 1 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}

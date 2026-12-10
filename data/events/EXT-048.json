@@ -1,0 +1,54 @@
+{
+  "id": "EXT-048",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-18",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Commissione europea: proposta di ulteriore prestito fino a 45 miliardi per l'Ucraina nel 2027"
+  },
+  "description": {
+    "it": "Il 18 novembre 2026 la Commissione europea ha adottato un pacchetto di proposte legislative per un nuovo prestito UE fino a 45 miliardi di euro per l'Ucraina nel 2027, finanziato sui mercati con garanzia del bilancio UE. Sono proposti fino a 25 miliardi per assistenza militare e 20 miliardi per sostegno al bilancio. Il testo deve ancora essere approvato dagli organi legislativi competenti e non costituisce un'erogazione."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "eu_nato_response",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Unione europea e Ucraina"
+  },
+  "places": [
+    "EU",
+    "UA"
+  ],
+  "evidence_note": {
+    "it": "E1: comunicato ufficiale della Commissione relativo all'adozione di proposte legislative; AP e Reuters confermano l'annuncio. Non si tratta di approvazione definitiva o disbursement."
+  },
+  "evidence_level": "E1",
+  "publisher": "European Commission",
+  "url": "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en",
+  "sources": [
+    "S18",
+    "WEB-EXT-088",
+    "WEB-EXT-089",
+    "WEB-EXT-090"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S18 OEM-20261119-001] OEM-20261119-001 (S18). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-18; the date is that of the conduct.",
+      "Impact claim (E1; WEB-EXT-088): La Commissione propone fino a 25 miliardi per la difesa ucraina e fino a 20 miliardi per il bilancio; l'impatto finanziario effettivo dipende dall'approvazione e dalle future erogazioni.",
+      "Contrary evidence and uncertainty: Le proposte devono ancora essere esaminate e adottate dal Parlamento europeo e dal Consiglio. Non è documentato alcun nuovo esborso di 45 miliardi.",
+      "Sidecar note: Il 18 novembre è la data della proposta della Commissione, non dell'approvazione o dell'erogazione.",
+      "Sidecar note: Distinguere il nuovo prestito proposto di 45 miliardi dal prestito già adottato di 90 miliardi per 2026–2027; controllare duplicati in data/ prima dell'ingest."
+    ]
+  },
+  "provenance": []
+}
