@@ -1,0 +1,47 @@
+{
+  "id": "EXT-053",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-25",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Consiglio UE: nuove restrizioni alle esportazioni verso 15 entità russe"
+  },
+  "description": {
+    "it": "Il Consiglio ha annunciato l'aggiunta di 15 entità russe alla lista soggetta a restrizioni più severe sulle esportazioni di beni a duplice uso e tecnologie avanzate; una diversa entità è stata rimossa. L'atto è distinto dalla proposta del 22º pacchetto registrata in Fonte_22."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Unione europea; Russia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1: decisione annunciata dal Consiglio; regolamento 2026/2632 pubblicato il 26 novembre."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio UE",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex/",
+  "sources": [
+    "S23",
+    "WEB-EXT-103",
+    "WEB-EXT-104"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S23 OEM-20261128-001] OEM-20261128-001 (S23). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-25; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: L'inclusione non equivale a una condanna penale. Non sono stimati effetti commerciali realizzati.",
+      "Sidecar note: Candidate only; independent Task C verification required."
+    ]
+  },
+  "provenance": []
+}

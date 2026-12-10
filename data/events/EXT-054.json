@@ -1,0 +1,48 @@
+{
+  "id": "EXT-054",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-24",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "NPSA e Ministero della Difesa britannico: allerta per imprese che sostengono l'Ucraina"
+  },
+  "description": {
+    "it": "Le autorità britanniche hanno diffuso un avviso alle imprese che forniscono sostegno materiale alle forze armate ucraine, inclusa la filiera, motivandolo con l'aumento dei tentativi di sabotaggio attribuiti alla Russia contro strutture europee della difesa."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "intelligence"
+  ],
+  "geography": {
+    "it": "Regno Unito; Europa"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E2: valutazione istituzionale riportata da MI5 e dal comunicato governativo britannico del 24 novembre, corroborati da AP per l'esistenza dell'avviso."
+  },
+  "evidence_level": "E2",
+  "publisher": "MI5",
+  "url": "https://www.mi5.gov.uk/npsa-and-mod-issue-joint-alert",
+  "sources": [
+    "S23",
+    "WEB-EXT-105",
+    "WEB-EXT-106",
+    "WEB-EXT-107"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S23 OEM-20261128-002] OEM-20261128-002 (S23). Update type NEW_EVIDENCE; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-24; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: L'allerta non dimostra un attacco contro ogni impresa destinataria. AP riporta l'avviso, non una conferma forense indipendente delle attribuzioni.",
+      "Sidecar note: Candidate only; independent Task C verification required."
+    ]
+  },
+  "provenance": []
+}
