@@ -1,0 +1,54 @@
+{
+  "id": "EXT-049",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-10-22",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Commissione europea: campagna informatica con strumenti AI rilevata il 22 ottobre 2026"
+  },
+  "description": {
+    "it": "La Commissione europea ha rilevato il 22 ottobre 2026 una campagna informatica che ha utilizzato strumenti di intelligenza artificiale, confermata dopo accertamenti preliminari il 26 ottobre. Ha temporaneamente disattivato alcune applicazioni come misura preventiva, ripristinandone in seguito la maggior parte. Il 19 novembre ha confermato pubblicamente l'incidente e l'indagine in corso."
+  },
+  "category": null,
+  "themes": [
+    "cyber",
+    "infrastructure_space",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Commissione europea, Bruxelles, Belgio"
+  },
+  "places": [
+    "BE"
+  ],
+  "evidence_note": {
+    "it": "E1: conferenza stampa ufficiale della Commissione europea del 19 novembre 2026; la data 22 ottobre indica il rilevamento. La campagna è dichiarata AI-assisted, senza attribuzione pubblica."
+  },
+  "evidence_level": "E1",
+  "publisher": "European Commission",
+  "url": "https://audiovisual.ec.europa.eu/de/media/video/I-298222",
+  "sources": [
+    "S19",
+    "WEB-EXT-091",
+    "WEB-EXT-092",
+    "WEB-EXT-093"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S19 OEM-20261120-001] OEM-20261120-001 (S19). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-19; the date is that of the conduct.",
+      "Impact claim (E1; WEB-EXT-091): Alcune applicazioni della Commissione sono state temporaneamente disattivate a titolo precauzionale; la maggior parte è stata ripristinata. La Commissione non ha quantificato la portata e non ha rilevato prove di una violazione dei dati del personale nel complesso.",
+      "Contrary evidence and uncertainty: Nessuna attribuzione dell'autore; nessuna prova finora rilevata di un data breach che riguardi il personale nel complesso. Le indiscrezioni sulla compromissione di dati specifici non sono confermate; indagine in corso.",
+      "Sidecar note: Data 22 ottobre = rilevamento, non data accertata dell'inizio dell'intrusione.",
+      "Sidecar note: Nessuna attribuzione statale; non assumere un'esfiltrazione di dati in assenza di prove.",
+      "Sidecar note: La portata e i dettagli tecnici non sono confermati. Verificare eventuale corrispondenza canonica prima dell'ingest."
+    ]
+  },
+  "provenance": []
+}
