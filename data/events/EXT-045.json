@@ -1,0 +1,50 @@
+{
+  "id": "EXT-045",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-16",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: 113 nuove designazioni in settori finanziari, energetici e flotta ombra"
+  },
+  "description": {
+    "it": "Il 16 novembre 2026 il Consiglio UE ha adottato misure restrittive contro 12 persone e 101 entità nel regime relativo all'integrità territoriale ucraina, comprendendo istituzioni finanziarie e soggetti nei settori energia, e-commerce e commercio petrolifero."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "energy",
+    "industry_dependencies",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1: adozione di misure restrittive da parte del Consiglio UE; le attribuzioni e motivazioni dei singoli designati sono istituzionali E2, non verdetti penali."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell'Unione europea",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/ukraine-eu-lists-113-individuals-and-entities-to-further-restrict-russia-s-ability-to-finance-its-war-of-aggression/pdf/",
+  "sources": [
+    "S16",
+    "WEB-EXT-081",
+    "WEB-EXT-082"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S16 OEM-20261117-002] OEM-20261117-002 (S16). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-16; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Nessuna sentenza penale è implicata dalla designazione; non esaminate singolarmente le difese o impugnazioni di tutti i soggetti.",
+      "Sidecar note: Il totale Reuters 145 include anche le 32 designazioni del diverso pacchetto FIMI/cyber.",
+      "Sidecar note: Non interpretare la designazione come condanna penale o prova di responsabilità individuale in attacchi."
+    ]
+  },
+  "provenance": []
+}
