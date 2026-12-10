@@ -1,0 +1,21 @@
+{
+  "id": "S24",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_24 | Aggiornamento OSINT mirato | 10 dicembre 2026"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_24_Aggiornamento_OSINT_2026-12-10.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S24] Incremental source (coverage 2026-11-25–2026-12-02, created 2026-12-10, baseline S23, commit e3a7beb94589701c6cdb73be6ba4ddfd46f72258), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 1 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}

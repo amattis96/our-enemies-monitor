@@ -1,0 +1,21 @@
+{
+  "id": "S23",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_23 | Aggiornamento OSINT mirato | 28 novembre 2026"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_23_Aggiornamento_OSINT_2026-11-28.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S23] Incremental source (coverage 2026-11-21–2026-11-28, created 2026-11-28, baseline S22, commit 2b84aef5212a2c917f21b662d1d8b03ff5d083a8), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 3 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
