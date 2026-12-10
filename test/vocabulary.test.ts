@@ -147,6 +147,38 @@ describe("catalog (FABLE D A3)", () => {
     expect(paths.has("vocabulary.json")).toBe(true);
   });
 
+  it("retains archive freshness but redacts the ID of a withheld source record", () => {
+    const archived: ArchivedResearch = {
+      id: "S22",
+      title: "Archived source",
+      createdAt: "2026-11-23",
+      kind: "incremental",
+      path: "sources/incremental/Fonte_22.md",
+      url: "https://example.com/archive",
+    };
+    const catalog = buildCatalog(
+      {
+        ...report,
+        dataset: {
+          ...report.dataset,
+          sources: report.dataset.sources.filter((s) => s.id !== "S22"),
+        },
+        withheld: [
+          ...report.withheld,
+          { id: "S22", collection: "sources", reasons: ["uncited_source_metadata"] },
+        ],
+      },
+      { commit: "abc", commit_date: "2026-12-10T00:00:00Z" },
+      [archived],
+    );
+    expect(catalog.freshness.latest_archived_source).toEqual({
+      id: null,
+      kind: "incremental",
+      created_at: "2026-11-23",
+      in_public_sources: false,
+    });
+  });
+
   it("derives every date from inputs, never from the wall clock", () => {
     const commit = { commit: "abc", commit_date: "2026-11-15T00:00:00+01:00" };
     const archive: ArchivedResearch[] = [

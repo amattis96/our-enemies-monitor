@@ -81,6 +81,11 @@ export function buildCatalog(
 ) {
   const dataset = report.dataset;
   const latest = archive.find((item) => item.kind === "incremental");
+  const latestIsPublic = latest !== undefined && dataset.sources.some((s) => s.id === latest.id);
+  const redactLatestId =
+    latest !== undefined &&
+    !latestIsPublic &&
+    report.withheld.some((entry) => entry.collection === "sources" && entry.id === latest.id);
   return {
     name: "Our Enemies Monitor — public projection of the canonical data",
     export_version: EXPORT_VERSION,
@@ -99,13 +104,13 @@ export function buildCatalog(
       latest_public_event_date: latestPublicEventDate(dataset),
       latest_archived_source: latest
         ? {
-            id: latest.id,
+            id: redactLatestId ? null : latest.id,
             kind: latest.kind,
             created_at: latest.createdAt,
-            in_public_sources: dataset.sources.some((s) => s.id === latest.id),
+            in_public_sources: latestIsPublic,
           }
         : null,
-      note: "commit_date is the date of the exported commit; latest_public_event_date is the latest start date of a published event record (dataset metadata excluded); latest_archived_source is the newest committed incremental source (thematic documents excluded), which does not by itself add canonical records; in_public_sources says whether its source record is published.",
+      note: "commit_date is the date of the exported commit; latest_public_event_date is the latest start date of a published event record (dataset metadata excluded); latest_archived_source is the newest committed incremental source (thematic documents excluded), which does not by itself add canonical records; in_public_sources says whether its source record is published; id is null when the registered record is withheld.",
     },
     projection: {
       published: Object.fromEntries(COLLECTION_NAMES.map((name) => [name, dataset[name].length])),
