@@ -1,0 +1,51 @@
+{
+  "id": "EXT-044",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-16",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: nuove designazioni per FIMI russa e cyberattacchi"
+  },
+  "description": {
+    "it": "Il 16 novembre 2026 il Consiglio UE ha adottato misure restrittive contro 30 persone e due entità nei regimi relativi alle attività destabilizzanti russe e ai cyberattacchi."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "information_manipulation",
+    "cyber",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1: adozione di misure restrittive da parte del Consiglio UE; le attribuzioni e motivazioni dei singoli designati sono istituzionali E2, non verdetti penali."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell'Unione europea",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/russia-s-fimi-and-malicious-cyber-activities-council-imposes-sanctions-on-30-individuals-and-two-entities/",
+  "sources": [
+    "S16",
+    "WEB-EXT-078",
+    "WEB-EXT-079",
+    "WEB-EXT-080"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S16 OEM-20261117-001] OEM-20261117-001 (S16). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-16; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Nessuna sentenza penale è implicata dalla designazione; non esaminate singolarmente le difese o impugnazioni di tutti i soggetti.",
+      "Sidecar note: L'atto E1 è distinto dalle attribuzioni E2 relative a SDA e NoName057(16).",
+      "Sidecar note: Non attribuire singoli attacchi o controllo operativo alle persone senza riscontro individuale."
+    ]
+  },
+  "provenance": []
+}
