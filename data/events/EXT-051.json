@@ -1,0 +1,55 @@
+{
+  "id": "EXT-051",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-20",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Polonia: tre oggetti caduti durante la violazione dello spazio aereo del 20 novembre 2026"
+  },
+  "description": {
+    "it": "Il 20 novembre 2026 le autorità polacche hanno registrato la caduta di tre oggetti a Nowy Lipowiec, Rudnik nad Sanem e Mołodycz. Il 21 novembre la procura di Lublino ha confermato attività di indagine e repertazione nei tre siti. Le classificazioni tecniche iniziali erano provvisorie."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Nowy Lipowiec, Rudnik nad Sanem e Mołodycz, Polonia"
+  },
+  "places": [
+    "PL"
+  ],
+  "evidence_note": {
+    "it": "E1: caduta di tre oggetti e indagine documentate da BBN e procura; E2: attribuzione di origine russa e valutazione politica del governo; E3: Reuters riporta l'aggiornamento tecnico della procura del 22 novembre, non verificato sul comunicato originale."
+  },
+  "evidence_level": "E1",
+  "publisher": "Biuro Bezpieczeństwa Narodowego",
+  "url": "https://www.bbn.gov.pl/pl/wydarzenia/10584,Naruszenie-polskiej-przestrzeni-powietrznej-Komentarz-Szefa-BBN.html",
+  "sources": [
+    "S21",
+    "WEB-EXT-097",
+    "WEB-EXT-098",
+    "WEB-EXT-099",
+    "WEB-EXT-100"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S21 OEM-20261123-001] OEM-20261123-001 (S21). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-22; the date is that of the conduct.",
+      "Sponsor claim (E2; WEB-EXT-099): Il governo polacco ha attribuito alla Russia la provenienza degli oggetti; non sono documentati in questa fonte l'unità di lancio o una catena di comando specifica.",
+      "Impact claim (E1; WEB-EXT-098): Le autorità hanno isolato tre siti e avviato accertamenti tecnici e investigativi; nessuna quantificazione di danni o vittime è attribuita qui.",
+      "Contrary evidence and uncertainty: Il BBN ha descritto preliminarmente il terzo oggetto come probabile drone, mentre Reuters il 22 novembre riferisce che la procura ha identificato tutti e tre come missili Kh-101. Il testo primario della dichiarazione del 22 non è stato acquisito. L'intenzionalità non è accertata.",
+      "Sidecar note: Un unico episodio con tre punti di caduta; non creare tre eventi.",
+      "Sidecar note: Le identificazioni del 20 novembre sono preliminari; Reuters riporta il 22 novembre una successiva classificazione della procura, da verificare sull'atto originale.",
+      "Sidecar note: Non inferire intenzionalità dalla coincidenza con esercitazioni alleate; nessuna responsabilità individuale accertata."
+    ]
+  },
+  "provenance": []
+}
