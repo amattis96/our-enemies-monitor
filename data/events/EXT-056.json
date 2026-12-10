@@ -1,0 +1,48 @@
+{
+  "id": "EXT-056",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-02",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Regno Unito: 17 nuove designazioni nel regime sanzionatorio Russia"
+  },
+  "description": {
+    "it": "Il 2 dicembre il FCDO ha aggiornato la lista sanzionatoria britannica con 17 aggiunte. Il comunicato distingue 16 entità e una persona e include cinque imprese che, secondo il governo, sviluppano il sistema satellitare Rassvet."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Regno Unito; Russia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1 per l'atto amministrativo documentato da R01; R02 espone le motivazioni governative, non una verifica tecnica indipendente. R03 conferma giornalisticamente l'annuncio."
+  },
+  "evidence_level": "E1",
+  "publisher": "FCDO",
+  "url": "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf#page=1",
+  "sources": [
+    "S24",
+    "WEB-EXT-111",
+    "WEB-EXT-112",
+    "WEB-EXT-113"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S24 OEM-20261210-001] OEM-20261210-001 (S24). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-02; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Le designazioni amministrative non sono condanne penali. Le capacità militari prospettate dal governo non sono dimostrate dal provvedimento; nessun impatto realizzato viene quantificato.",
+      "Sidecar note: Candidate only; independent Task C verification required. Ricerca tematica non esaustiva; nessuna copertura dichiarata dopo il 2 dicembre."
+    ]
+  },
+  "provenance": []
+}
