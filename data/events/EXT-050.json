@@ -1,0 +1,56 @@
+{
+  "id": "EXT-050",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-09-25",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Danimarca: PET attribuisce a intelligence russa un presunto tentativo di omicidio sventato a settembre"
+  },
+  "description": {
+    "it": "Il 25 settembre 2026 la polizia danese ha arrestato tre persone in auto a Hellerup, trovando due pistole e due coltelli, e una quarta persona più tardi. Il 20 novembre il tribunale di Lyngby ha esteso per due sospettati i presupposti della custodia cautelare ai reati di tentato omicidio e assistenza a un servizio di intelligence straniero. La responsabilità penale resta da accertare."
+  },
+  "category": null,
+  "themes": [
+    "intelligence",
+    "hybrid_sabotage",
+    "justice"
+  ],
+  "geography": {
+    "it": "Hellerup e Charlottenlund, Zelanda settentrionale, Danimarca"
+  },
+  "places": [
+    "DK"
+  ],
+  "evidence_note": {
+    "it": "E1: comunicazione della polizia su arresti e decisione cautelare; E2: valutazione PET sull'origine russa; E4: responsabilità individuali contestate, senza condanna."
+  },
+  "evidence_level": "E1",
+  "publisher": "Nordsjællands Politi",
+  "url": "https://politi.dk/nordsjaellands-politi/nyhedsliste/nordsjaellands_politi_udvider_faengslingsgrundlag/2026/11/20",
+  "sources": [
+    "S20",
+    "WEB-EXT-094",
+    "WEB-EXT-095",
+    "WEB-EXT-096"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S20 OEM-20261121-001] OEM-20261121-001 (S20). Update type NEW_EVIDENCE; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-11-20; the date is that of the conduct.",
+      "Perpetrator claim (E4; WEB-EXT-094, WEB-EXT-095, WEB-EXT-096): Due persone in custodia cautelare sono sospettate di tentato omicidio e di assistenza a un servizio d'intelligence straniero; negano gli addebiti. Non esiste accertamento definitivo della loro responsabilità.",
+      "Sponsor claim (E2; WEB-EXT-094): PET valuta che servizi d'intelligence russi abbiano pianificato e avviato il tentativo; si tratta di un'attribuzione d'intelligence, distinta dall'accertamento penale.",
+      "Impact claim (E2; WEB-EXT-094, WEB-EXT-096): L'intervento di polizia ha impedito secondo PET l'azione prevista presso un evento pubblico; Reuters riporta la cancellazione del concerto.",
+      "Contrary evidence and uncertainty: I due sospettati negano gli addebiti; l'ambasciata russa respinge l'attribuzione. Non sono pubblici tutti gli atti istruttori e non risulta una condanna.",
+      "Sidecar note: 25 settembre è la data dell'intervento di polizia; la nuova attribuzione e decisione cautelare sono del 20 novembre.",
+      "Sidecar note: Due sospettati sono oggetto dell'estensione cautelare, non quattro; non assegnare responsabilità individuali accertate.",
+      "Sidecar note: Controllare deduplicazione su tutti gli eventi prima dell'allocazione canonica."
+    ]
+  },
+  "provenance": []
+}
