@@ -1110,3 +1110,11 @@ not infer a role, add links, or block publication. The static publication gate
 checks declared links; it does not establish semantic completeness.
 
 The proposals schema publishes both 1.0 and 1.1 branches at one URL. Corpus code and Markdown filename must match fully with an underscore before the title; formerly accepted malformed prefix matches are rejected. Ingest allocates hypothesis IDs with two-digit minimum and three-digit maximum; exhaustion of any namespace makes the whole plan fatal with no writes. Git history probes the checkout before reading: source archives without a Git checkout warn and show no history; Git operational errors, including buffer exhaustion, fail the build.
+
+### Coordinamento evolutivo in collaudo
+
+Il [piano P0–P5](automation/EVOLUTIVE_AUTOMATION_PLAN.md) e il
+[registro](automation/EVOLUTIVE_AUTOMATION_CHANGELOG.md) descrivono il
+prototipo separato, non l'attuale runtime produttivo. `pnpm automation:shadow`
+può riprodurre gli slot o leggere le PR pubbliche; non scrive, non chiama
+modelli e non altera i task A–F.
