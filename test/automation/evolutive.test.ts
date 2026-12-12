@@ -519,3 +519,165 @@ it("advances the cutoff only with byte-level proof from a merge contained in mai
     "ARCHIVED_CONTENT_MISMATCH",
   );
 });
+
+it("reconciles an uncertain C comment without impersonating a maintainer or posting on stale HEAD", async () => {
+  const { persistReview } = await import("../../src/automation/review-run.ts");
+  type Snapshot = Awaited<ReturnType<Parameters<typeof persistReview>[0]["read"]>>;
+  const inventory = digest("paths and blob shas");
+  const current: Snapshot = {
+    head: sha,
+    draft: false,
+    eligibleDiff: true,
+    policyBlock: false,
+    authorIdentity: "owner",
+    inventoryDigest: inventory,
+    comments: [],
+    checks: ["check", "evidence-diff"].map((name) => ({ name, conclusion: "success", head: sha })),
+  };
+  let writes = 0;
+  let comments: Snapshot["comments"] = [];
+  const input = {
+    pr: 1,
+    head: sha,
+    reviewedInventoryDigest: inventory,
+    expectedOwner: "owner",
+    verdict: {
+      decision: "ready",
+      head: sha,
+      sourcesChecked: 2,
+      evidenceDigest: digest("review report"),
+    },
+    signal: new AbortController().signal,
+    read: async () => ({ ...current, comments }),
+    post: async (body: string) => {
+      writes += 1;
+      comments = [{ author: "owner", id: 5, createdAt: "2026-12-12T00:00:00Z", body }];
+      throw new Error("UNCERTAIN_WRITE");
+    },
+  };
+  await expect(
+    persistReview({ ...input, read: async () => ({ ...current, authorIdentity: "bot" }) }),
+  ).rejects.toThrow("REVIEW_IDENTITY_UNAUTHORIZED");
+  await expect(
+    persistReview({ ...input, read: async () => ({ ...current, head: next }) }),
+  ).rejects.toThrow("REVIEW_SNAPSHOT_CHANGED");
+  expect(writes).toBe(0);
+  await expect(persistReview(input)).resolves.toMatchObject({ comment: 5 });
+  await expect(persistReview(input)).resolves.toMatchObject({ comment: 5 });
+  expect(writes).toBe(1);
+});
+
+it("reconciles an archive PR on the same assigned source and refuses a changed package", async () => {
+  const { archiveRun } = await import("../../src/automation/archive-run.ts");
+  const { readArchive } = await import("../../src/pipeline/ingest/archive.ts");
+  const { repoPath } = await import("../../src/pipeline/paths.ts");
+  const archive = readArchive(repoPath("sources/incremental"));
+  const archived = archive.sidecars.find((s) => s.proposals.schema_version === "1.1");
+  if (!archived) throw new Error("Missing archive fixture");
+  const source = archived.proposals.source;
+  const raw = {
+    version: 1,
+    base: sha,
+    reportPath: source.file,
+    markdown: archive.markdown.get(source.file),
+    sidecar: JSON.stringify(archived.proposals),
+  };
+  const expected = {
+    base: sha,
+    sourceNumber: source.code.slice(1),
+    mergedCutoff: "2026-01-01",
+    windowEnd: "2026-12-12",
+    existingPaths: new Set<string>(),
+  };
+  type Writer = Parameters<typeof archiveRun>[2];
+  let files: Awaited<ReturnType<Writer["observe"]>> | undefined;
+  let opens = 0;
+  const port: Writer = {
+    baseHead: async () => sha,
+    observe: async () => files,
+    create: async (_branch, _base, staged) => {
+      files = { base: sha, head: next, files: staged };
+    },
+    observePr: async () =>
+      opens ? { number: 44, head: next, base: "main", draft: false } : undefined,
+    openPr: async () => {
+      opens += 1;
+      throw new Error("LOST_REPLY");
+    },
+  };
+  const signal = new AbortController().signal;
+  await expect(archiveRun(raw, expected, port, signal)).resolves.toMatchObject({ number: 44 });
+  await expect(archiveRun(raw, expected, port, signal)).resolves.toMatchObject({ number: 44 });
+  await expect(
+    archiveRun({ ...raw, markdown: `${raw.markdown}\nchanged` }, expected, port, signal),
+  ).rejects.toThrow("ARCHIVE_BRANCH_UNVERIFIED");
+  expect(opens).toBe(1);
+});
+
+it("replays B after a simulated writer interruption without repeating the model request", async () => {
+  const { editorialRun } = await import("../../src/automation/editorial-run.ts");
+  const { readArticleFiles } = await import("../../src/pipeline/articles.ts");
+  const { readDataFiles } = await import("../../src/pipeline/load.ts");
+  const { validateDataFiles } = await import("../../src/pipeline/validate.ts");
+  const { dataset } = validateDataFiles(readDataFiles());
+  const files = readArticleFiles();
+  const id = "ART-0999";
+  const article = (lang: string) => {
+    const file = files.find((f) => f.path.endsWith(`ART-0010.${lang}.md`));
+    if (!file) throw new Error("Missing test corpus");
+    return file.text
+      .replace("id: ART-0010", `id: ${id}`)
+      .replace(
+        / {2}status: ai_verified\n {2}notes:\n {4}- .*\n/,
+        "  status: needs_review\n  notes: []\n",
+      );
+  };
+  const q = new LocalQueue(":memory:");
+  try {
+    let calls = 0;
+    let now = 0;
+    let fail = true;
+    type Writer = Parameters<typeof editorialRun>[0]["writer"];
+    let receipt: Awaited<ReturnType<Writer["observeBranch"]>>;
+    let pr = false;
+    const writer: Writer = {
+      baseHead: async () => sha,
+      observeBranch: async () => receipt,
+      createBranchCommit: async (_branch, artifact) => {
+        if (fail) throw new Error("FICTIONAL_WRITER_OUTAGE");
+        receipt = { base: sha, head: next, files: artifact.files };
+      },
+      observePull: async () =>
+        pr ? { number: 12, head: next, base: "main", draft: false } : undefined,
+      createPull: async () => {
+        pr = true;
+      },
+    };
+    q.enqueue("editorial", "job", now);
+    const first = q.claim("editorial", now, 10);
+    if (!first) throw new Error("Missing first lease");
+    const run = {
+      signal: new AbortController().signal,
+      clock: () => now,
+      queue: q,
+      intent: { key: "job", base: sha, id },
+      trusted: { base: sha, dataset, files },
+      generate: async () => {
+        calls += 1;
+        return { it: article("it"), en: article("en") };
+      },
+      writer,
+    };
+    await expect(editorialRun({ ...run, lease: first })).rejects.toThrow("FICTIONAL_WRITER_OUTAGE");
+    fail = false;
+    now = 10;
+    const recovered = q.claim("editorial", now, 10);
+    if (!recovered) throw new Error("Missing replacement lease");
+    const output = await editorialRun({ ...run, lease: recovered });
+    expect(output).toMatchObject({ kind: "pr_open", number: 12 });
+    expect(calls).toBe(1);
+    expect(q.complete(recovered, now, output)).toBe(true);
+  } finally {
+    q.db.close();
+  }
+});

@@ -75,3 +75,18 @@ il commit integrato e la stessa coppia di file verificata. La ricevuta C riusa i
 parser dell'auto-merge per l'ultimo handoff dell'identità ammessa, sulla HEAD
 corrente e con entrambi i check. Non scrive il commento, non promuove e
 non cambia la protezione del ramo. Le fasi d'integrazione rimangono in prova.
+
+C dispone anche di un componente di consegna con porte iniettate: identità
+ammessa, HEAD, diff, due check e readback sono precondizioni, e una scrittura
+incerta viene riconciliata. Il test usa un commento simulato. Non è stato
+configurato alcun poster reale né alterato l'auto-merge.
+
+Il job archivio ora usa porte iniettate per verificare branch, digest e PR
+della coppia Markdown/sidecar. Un errore di trasporto non crea a priori una
+seconda PR. Il writer REST operativo è ancora limitato alla coppia editoriale;
+non è ancora attiva una scrittura autonoma di A1/A2.
+
+Il test composto di B usa il validatore del corpus e simula un writer
+interrotto: il secondo lease riusa la coppia già salvata, consegna una PR
+simulata e non fa una seconda chiamata al modello. Non è un ciclo autonomo
+reale né autorizza il passaggio a produzione.
