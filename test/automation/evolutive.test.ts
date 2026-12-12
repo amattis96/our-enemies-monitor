@@ -681,3 +681,35 @@ it("replays B after a simulated writer interruption without repeating the model 
     q.db.close();
   }
 });
+
+it("does not print withheld IDs or accept leaked event rows on a healthy deploy", async () => {
+  const { verifyWithheldEvent } = await import("../../src/automation/publication.ts");
+  const enc = new TextEncoder();
+  const id = "EXT-TEST";
+  const evidence = (events: string) => ({
+    merge: sha,
+    eventId: id,
+    repositoryPublicId: true as const,
+    containsMerge: async () => false,
+    get: async (path: string) => {
+      if (path === "data/v1/manifest.json")
+        return {
+          status: 200,
+          body: enc.encode(
+            JSON.stringify({
+              commit: sha,
+              files: [{ path: "events.json", bytes: events.length, sha256: digest(events) }],
+            }),
+          ),
+        };
+      if (path === "data/v1/events.json") return { status: 200, body: enc.encode(events) };
+      return { status: 404, body: enc.encode("missing") };
+    },
+  });
+  const ok = await verifyWithheldEvent(evidence("[]"));
+  expect(ok.kind).toBe("withheld_verified");
+  expect(JSON.stringify(ok)).not.toContain(id);
+  await expect(verifyWithheldEvent(evidence(JSON.stringify([{ id }])))).rejects.toThrow(
+    "WITHHELD_EVENT_LISTED",
+  );
+});
