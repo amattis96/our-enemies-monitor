@@ -371,3 +371,151 @@ it("does not pass private material to an AI adapter and closes only on a typed r
     q.db.close();
   }
 });
+
+it("Responses adapter reserves budget, requires an actual search and never connects in test", async () => {
+  const { responsesAdapter } = await import("../../src/automation/responses-adapter.ts");
+  const calls: unknown[] = [];
+  let allowed = false;
+  let search = false;
+  const adapter = responsesAdapter({
+    apiKey: "test-placeholder",
+    model: "test-model",
+    instructions: "Return one approved shape.",
+    schemaName: "test_contract",
+    jsonSchema: { type: "object", properties: {}, additionalProperties: false, required: [] },
+    maxOutputTokens: 100,
+    requireWebSearch: true,
+    reserve: async () => allowed,
+    send: async (url, init) => {
+      expect(url).toBe("https://api.openai.com/v1/responses");
+      calls.push(JSON.parse(String(init?.body)));
+      return Response.json({
+        status: "completed",
+        output: [
+          ...(search ? [{ type: "web_search_call", status: "completed" }] : []),
+          { type: "message", status: "completed", content: [{ type: "output_text", text: "{}" }] },
+        ],
+      });
+    },
+  });
+  const signal = new AbortController().signal;
+  await expect(adapter({}, signal)).rejects.toThrow("PROVIDER_BUDGET_DENIED");
+  expect(calls).toHaveLength(0);
+  allowed = true;
+  await expect(adapter({}, signal)).rejects.toThrow("PROVIDER_SEARCH_NOT_OBSERVED");
+  search = true;
+  await expect(adapter({}, signal)).resolves.toEqual({});
+  expect(calls[0]).toMatchObject({ store: false, max_tool_calls: 5, max_output_tokens: 100 });
+});
+
+it("persistent budget rejects duplicate calls and an amount over the cap", () => {
+  const q = new LocalQueue(":memory:");
+  try {
+    expect(q.reserveBudget("2026-12-12", "job:attempt:1", 50, 100)).toBe(true);
+    expect(q.reserveBudget("2026-12-12", "job:attempt:1", 50, 100)).toBe(false);
+    expect(q.reserveBudget("2026-12-12", "job:attempt:2", 51, 100)).toBe(false);
+    expect(q.reserveBudget("2026-12-12", "job:attempt:2", 50, 100)).toBe(true);
+    expect(q.reserveBudget("2026-12-13", "job:attempt:3", 50, 100)).toBe(true);
+  } finally {
+    q.db.close();
+  }
+});
+
+it("retains the exact private artifact across a worker crash and rejects stale-fence writes", () => {
+  const q = new LocalQueue(":memory:");
+  try {
+    q.enqueue("editorial", "job", 0);
+    const old = q.claim("editorial", 0, 1);
+    if (!old) throw new Error("Missing first lease");
+    expect(q.saveArtifact(old, 0, { it: "Draft" })).toBe(true);
+    const current = q.claim("editorial", 1, 10);
+    if (!current) throw new Error("Missing successor");
+    expect(q.saveArtifact(old, 1, { it: "Different" })).toBe(false);
+    expect(q.readArtifact(current, 1)).toEqual({ it: "Draft" });
+    expect(q.saveArtifact(current, 1, { it: "Different" })).toBe(false);
+    expect(q.readArtifact(old, 1)).toBeUndefined();
+  } finally {
+    q.db.close();
+  }
+});
+
+it("proves exact-head C receipt without counting an Actions bot or an older ready handoff", async () => {
+  const { readReviewReceipt } = await import("../../src/automation/review-receipt.ts");
+  const input = {
+    pr: 1,
+    expectedOwner: "maintainer",
+    head: sha,
+    verdict: { decision: "ready", head: sha, sourcesChecked: 2, evidenceDigest: digest("review") },
+    checks: ["check", "evidence-diff"].map((name) => ({ name, conclusion: "success", head: sha })),
+  };
+  const clean = {
+    author: "maintainer",
+    id: 1,
+    createdAt: "2026-12-12T00:00:00Z",
+    body: `OEM Task C | Review & Fix\n${sha}\nREADY_FOR_D`,
+  };
+  expect(readReviewReceipt({ ...input, comments: [clean] })).toMatchObject({ comment: 1 });
+  expect(() =>
+    readReviewReceipt({
+      ...input,
+      comments: [{ ...clean, author: "github-actions[bot]" }],
+    }),
+  ).toThrow("C_HANDOFF_NOT_PERSISTED");
+  expect(() =>
+    readReviewReceipt({
+      ...input,
+      comments: [
+        clean,
+        { ...clean, id: 2, body: `OEM Task C | Review & Fix\n${sha}\nPENDING_CHECKS` },
+      ],
+    }),
+  ).toThrow("C_HANDOFF_NOT_READY");
+});
+
+it("advances the cutoff only with byte-level proof from a merge contained in main", async () => {
+  const { cutoffAfterMerge, validateArchiveCandidate } = await import(
+    "../../src/automation/acquisition.ts"
+  );
+  const { readArchive } = await import("../../src/pipeline/ingest/archive.ts");
+  const { repoPath } = await import("../../src/pipeline/paths.ts");
+  const archive = readArchive(repoPath("sources/incremental"));
+  const archived = archive.sidecars.find((s) => s.proposals.schema_version === "1.1");
+  if (!archived) throw new Error("Missing sidecar fixture");
+  const source = archived.proposals.source;
+  const item = {
+    version: 1,
+    base: sha,
+    reportPath: source.file,
+    markdown: archive.markdown.get(source.file),
+    sidecar: JSON.stringify(archived.proposals),
+  };
+  const expected = {
+    base: sha,
+    sourceNumber: source.code.slice(1),
+    mergedCutoff: "2026-01-01",
+    windowEnd: "2026-12-12",
+    existingPaths: new Set<string>(),
+  };
+  const prior = validateArchiveCandidate(item, expected);
+  expect(() =>
+    validateArchiveCandidate(item, {
+      ...expected,
+      existingPaths: new Set([source.file]),
+    }),
+  ).toThrow("ARCHIVE_IMMUTABLE");
+  const receipt = {
+    last: expected.mergedCutoff,
+    proposed: prior.proposedCutoff,
+    merge: next,
+    mainContainsMerge: true,
+    expectedArtifacts: prior.files,
+    archivedAtMerge: prior.files,
+  };
+  expect(cutoffAfterMerge(receipt)).toBe(source.created_at);
+  expect(() => cutoffAfterMerge({ ...receipt, mainContainsMerge: false })).toThrow(
+    "ARCHIVE_MERGE_NOT_VERIFIED",
+  );
+  expect(() => cutoffAfterMerge({ ...receipt, archivedAtMerge: [] })).toThrow(
+    "ARCHIVED_CONTENT_MISMATCH",
+  );
+});

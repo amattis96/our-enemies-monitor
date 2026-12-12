@@ -61,6 +61,14 @@ export class LocalQueue {
         at INTEGER NOT NULL, state TEXT NOT NULL, fence INTEGER NOT NULL,
         code TEXT, FOREIGN KEY(lane,key) REFERENCES jobs(lane,key)
       );
+      CREATE TABLE IF NOT EXISTS artifacts (
+        lane TEXT NOT NULL, key TEXT NOT NULL, payload TEXT NOT NULL,
+        PRIMARY KEY(lane,key), FOREIGN KEY(lane,key) REFERENCES jobs(lane,key)
+      );
+      CREATE TABLE IF NOT EXISTS reservations (
+        day TEXT NOT NULL, operation TEXT NOT NULL, micros INTEGER NOT NULL,
+        PRIMARY KEY(day,operation)
+      );
       CREATE INDEX IF NOT EXISTS queue_due ON jobs(lane, state, due);
     `);
   }
@@ -179,6 +187,60 @@ export class LocalQueue {
         .run(state, due, result, error, lease.lane, lease.key, lease.fence, now);
       if (updated.changes) this.event(lease.lane, lease.key, now, state, lease.fence, error);
       return Boolean(updated.changes);
+    });
+  }
+
+  readArtifact(lease: Lease, now: number): unknown | undefined {
+    const row = this.db
+      .prepare(`
+      SELECT a.payload FROM artifacts a JOIN jobs j USING(lane,key)
+      WHERE a.lane=? AND a.key=? AND j.state='leased' AND j.fence=? AND j.until>?
+    `)
+      .get(lease.lane, lease.key, lease.fence, now);
+    return typeof row?.payload === "string" ? (JSON.parse(row.payload) as unknown) : undefined;
+  }
+
+  saveArtifact(lease: Lease, now: number, artifact: unknown) {
+    const payload = JSON.stringify(artifact);
+    if (!payload || Buffer.byteLength(payload) > 400_000)
+      throw new Error("INVALID_PERSISTED_ARTIFACT");
+    return this.tx(() => {
+      const owned = this.db
+        .prepare(`
+        SELECT 1 FROM jobs WHERE lane=? AND key=? AND state='leased' AND fence=? AND until>?
+      `)
+        .get(lease.lane, lease.key, lease.fence, now);
+      if (!owned) return false;
+      const prior = this.db
+        .prepare("SELECT payload FROM artifacts WHERE lane=? AND key=?")
+        .get(lease.lane, lease.key);
+      if (prior) return prior.payload === payload;
+      this.db.prepare("INSERT INTO artifacts VALUES (?,?,?)").run(lease.lane, lease.key, payload);
+      return true;
+    });
+  }
+
+  // Conservative USD micros reserved before invocation; never refund an
+  // uncertain API call. Each physical attempt needs a new operation ID.
+  reserveBudget(day: string, operation: string, micros: number, cap: number) {
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+      !/^[a-zA-Z0-9:_-]{1,160}$/.test(operation) ||
+      !Number.isSafeInteger(micros) ||
+      !Number.isSafeInteger(cap) ||
+      micros < 1 ||
+      cap < 1
+    )
+      throw new Error("INVALID_BUDGET");
+    return this.tx(() => {
+      const row = this.db
+        .prepare("SELECT coalesce(sum(micros),0) AS spent FROM reservations WHERE day=?")
+        .get(day);
+      if (typeof row?.spent !== "number" || row.spent > cap - micros) return false;
+      const inserted = this.db
+        .prepare("INSERT OR IGNORE INTO reservations(day,operation,micros) VALUES (?,?,?)")
+        .run(day, operation, micros);
+      return Boolean(inserted.changes);
     });
   }
 
