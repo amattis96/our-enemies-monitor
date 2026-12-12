@@ -226,3 +226,148 @@ it("reconciles an uncertain GitHub write and never opens two PRs for the same ar
     }),
   ).rejects.toThrow("BRANCH_RECEIPT_MISMATCH");
 });
+
+it("GitHub writer commits only the verified two new article files and refuses other namespaces", async () => {
+  const { githubEditorialPorts } = await import("../../src/automation/github-editorial.ts");
+  const calls: { path: string; method: string; body: unknown }[] = [];
+  const port = githubEditorialPorts({
+    repository: "u/repo",
+    validatePair: async () => {},
+    request: async (path, method = "GET", body) => {
+      calls.push({ path, method, body });
+      if (path.endsWith("/git/ref/heads/main")) return { object: { sha } };
+      if (method === "GET" && path.endsWith(sha)) return { sha, tree: { sha: next }, parents: [] };
+      if (method === "GET" && path.endsWith("?recursive=1")) return { truncated: false, tree: [] };
+      if (method === "POST") return { sha: next };
+      throw new Error("UNEXPECTED_ROUTE");
+    },
+  });
+  const branch = `research/auto-art-0001-${"c".repeat(20)}`;
+  const files = ["it", "en"].map((lang) => ({
+    path: `content/articles/ART-0001.${lang}.md`,
+    content: lang,
+    sha256: digest(lang),
+  }));
+  const artifact = { version: 1 as const, jobKey: "slot", base: sha, articleId: "ART-0001", files };
+  await expect(port.createBranchCommit("main", artifact)).rejects.toThrow("BAD_BRANCH_NAMESPACE");
+  await expect(
+    port.createBranchCommit(branch, {
+      ...artifact,
+      files: [
+        ...files.slice(0, 1),
+        { path: ".github/workflows/ci.yml", content: "en", sha256: digest("en") },
+      ],
+    }),
+  ).rejects.toThrow("WRITER_SCOPE_DENIED");
+  expect(calls).toHaveLength(0);
+  await port.createBranchCommit(branch, artifact);
+  expect(calls.filter((call) => call.method === "POST").map((call) => call.path)).toEqual([
+    "/repos/u/repo/git/trees",
+    "/repos/u/repo/git/commits",
+    "/repos/u/repo/git/refs",
+  ]);
+  expect(calls.at(-1)?.body).toEqual({ ref: `refs/heads/${branch}`, sha: next });
+});
+
+it("validates a bilingual draft against the real corpus and normalizes hashes without publication", async () => {
+  const { validateEditorialFiles } = await import("../../src/automation/editorial-validation.ts");
+  const { readArticleFiles } = await import("../../src/pipeline/articles.ts");
+  const { readDataFiles } = await import("../../src/pipeline/load.ts");
+  const { validateDataFiles } = await import("../../src/pipeline/validate.ts");
+  const id = "ART-0999";
+  const existing = readArticleFiles();
+  const { dataset } = validateDataFiles(readDataFiles());
+  const files = existing
+    .filter((file) => file.path.includes("ART-0010"))
+    .map(({ path, text }) => {
+      const content = text
+        .replace("id: ART-0010", `id: ${id}`)
+        .replace(
+          / {2}status: ai_verified\n {2}notes:\n {4}- .*\n/,
+          "  status: needs_review\n  notes: []\n",
+        )
+        .replace(/(source_hash|target_hash): "[a-f0-9]+"/g, '$1: "0000000000000000"');
+      return { path: path.replace("ART-0010", id), content, sha256: digest(content) };
+    });
+  const raw = { version: 1 as const, jobKey: "test", base: sha, articleId: id, files };
+  const ready = validateEditorialFiles(raw, dataset, existing, sha);
+  expect(ready.files).toHaveLength(2);
+  expect(ready.files.find((f) => f.path.endsWith(".en.md"))?.content).not.toContain(
+    "0000000000000000",
+  );
+  expect(() => validateEditorialFiles(raw, dataset, existing, next)).toThrow(
+    "VALIDATOR_BASE_MISMATCH",
+  );
+  const forged = {
+    ...raw,
+    files: raw.files.map((file) => ({
+      ...file,
+      content: file.content.replace("needs_review", "ai_verified"),
+    })),
+  };
+  expect(() => validateEditorialFiles(forged, dataset, existing, sha)).toThrow();
+});
+
+it("keeps acquisition coverage separate from a genuinely empty current ingest queue", async () => {
+  const { acquisitionEmpty, nextIngest } = await import("../../src/automation/acquisition.ts");
+  const { readArchive } = await import("../../src/pipeline/ingest/archive.ts");
+  const { readDataFiles } = await import("../../src/pipeline/load.ts");
+  const { repoPath } = await import("../../src/pipeline/paths.ts");
+  const { validateDataFiles } = await import("../../src/pipeline/validate.ts");
+  const expected = { start: "2026-12-10", end: "2026-12-12", requiredRegistryIds: ["official"] };
+  const clean = {
+    start: expected.start,
+    end: expected.end,
+    unresolvedRequiredReads: 0,
+    sources: [{ registryId: "official", checkedOn: expected.end, outcome: "complete" }],
+  };
+  expect(acquisitionEmpty(clean, expected).kind).toBe("verified_empty");
+  expect(() => acquisitionEmpty({ ...clean, unresolvedRequiredReads: 1 }, expected)).toThrow();
+  expect(() => acquisitionEmpty(clean, { ...expected, requiredRegistryIds: ["other"] })).toThrow(
+    "INCOMPLETE_ACQUISITION_COVERAGE",
+  );
+  const { dataset } = validateDataFiles(readDataFiles());
+  const archive = readArchive(repoPath("sources/incremental"));
+  expect(nextIngest(archive, dataset, sha, true)).toEqual({ state: "active_pr" });
+  expect(nextIngest({ ...archive, sidecars: [] }, dataset, sha, false)).toEqual({ state: "empty" });
+});
+
+it("does not pass private material to an AI adapter and closes only on a typed receipt", async () => {
+  const { boundedAgent, runNext } = await import("../../src/automation/worker.ts");
+  let calls = 0;
+  const ask = boundedAgent(
+    async () => {
+      calls += 1;
+      return { title: "Test" };
+    },
+    {
+      inputBytes: 100,
+      outputBytes: 100,
+      timeoutMs: 1000,
+    },
+  );
+  const signal = new AbortController().signal;
+  await expect(
+    ask({ dataClass: "private_investigative", payload: "secret" }, signal),
+  ).rejects.toThrow("PROVIDER_BOUNDARY_DENIED");
+  expect(calls).toBe(0);
+  await expect(ask({ dataClass: "public_publishable", payload: "draft" }, signal)).resolves.toEqual(
+    { title: "Test" },
+  );
+  const q = new LocalQueue(":memory:");
+  try {
+    q.enqueue("review", "pr-head", 0);
+    await expect(
+      runNext({
+        queue: q,
+        lane: "review",
+        leaseMs: 500,
+        clock: () => 1,
+        execute: async () => ({ kind: "review_persisted", number: 42, comment: 123, head: sha }),
+      }),
+    ).resolves.toBe("completed");
+    expect(q.snapshot()[0]).toMatchObject({ state: "completed" });
+  } finally {
+    q.db.close();
+  }
+});
