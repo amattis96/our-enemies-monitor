@@ -43,6 +43,35 @@ merge e writer A2; non sono stati cambiati staging, #64, prompt o cron.
 L'esecutore rinnova il lease, rifiuta una ricevuta con fence superato e
 registra esiti minimizzati. Il confine provider conserva il controllo sulle
 classi di materiale e limita dimensioni e tempo; non contiene un endpoint
-attivo, budget economico persistente o chiavi. Le prove sono senza spesa
+attivo o chiavi. Il registro SQLite include prenotazioni economiche atomiche
+per i test e per il prototipo su un solo host. Le prove sono senza spesa
 né scritture esterne. In produzione andranno verificate anche cancellazione
 effettiva della chiamata e riconciliazione di scritture dall'esito incerto.
+
+### Adapter provider di riferimento (sviluppo, non attivo)
+
+Il client [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
+usa output strutturato, disabilita lo storage della risposta nell'API,
+limita l'output, richiede una prenotazione di budget esterna e riconosce
+ricerca effettiva, rifiuto, troncamento e 429. I test simulano il trasporto.
+Non è una scelta vincolante di fornitore: il contratto può essere adattato.
+Mancano configurazione economica del writer di produzione, storage
+condiviso, segreti e un pilot
+autorizzato. Non è stato fatto alcun acquisto né alcuna chiamata a pagamento.
+
+### Collegamento B (sviluppo, non attivo)
+
+Il job editoriale lega slot, ID e base; valida la coppia e conserva i byte
+nel deposito locale prima di chiedere la scrittura. Un worker subentrato
+rilegge e rivalida gli stessi byte: non rigenera l'articolo dopo una risposta
+GitHub incerta. Lo storage effimero non è adatto al cutover. Non sono stati
+avviati worker schedulati o modificati i prompt effettivi.
+
+### Contratti A1 e ricevuta di C (sviluppo, non attivo)
+
+Il pacchetto A1 richiede due file nuovi collegati dalla sidecar M6 1.1 e
+restituisce solo un cutoff proposto. Il contratto di avanzamento richiede
+il commit integrato e la stessa coppia di file verificata. La ricevuta C riusa il
+parser dell'auto-merge per l'ultimo handoff dell'identità ammessa, sulla HEAD
+corrente e con entrambi i check. Non scrive il commento, non promuove e
+non cambia la protezione del ramo. Le fasi d'integrazione rimangono in prova.
