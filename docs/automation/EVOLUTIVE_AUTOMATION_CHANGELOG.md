@@ -20,3 +20,29 @@
 | D/E/F | Nessuna modifica | Fuori dal cutover iniziale |
 
 Lo [snapshot effettivo](CHATGPT_TASK_PROMPTS.md) non è stato modificato. Il [testo candidato separato](EVOLUTIVE_WORKER_PROMPTS.md) non è installato. Versionare il testo candidato e confrontarlo con lo snapshot live nel [runbook](EVOLUTIVE_AUTOMATION_RUNBOOK.md) prima di applicarlo.
+
+### P2, adattatore GitHub (sviluppo, non attivo)
+
+L'adattatore implementa i percorsi REST per osservare base/branch/PR, confrontare
+i due blob, creare commit su base esatta e aprire una PR nella sola namespace
+editoriale. Testato tramite trasporto simulato; nessun token usato e nessuna PR di
+contenuto aperta. Il validatore deterministico riusa il corpus
+e il contratto articoli di una base fidata e ricalcola gli hash IT/EN.
+Non è ancora collegato a un provider o a un job di produzione. Non usa l'identità di C né il token di merge.
+
+### P4, contratti deterministici (sviluppo, non attivo)
+
+Il contratto A1 distingue ricerca senza risultati documentata, copertura
+incompleta ed errore di lettura. Il planner A2 riusa ordinamento e deduplica
+dello staging esistente, non scavalca una PR d'import già aperta e non
+scrive alcun dato. Restano da collegare acquisizione, cutoff verificato a
+merge e writer A2; non sono stati cambiati staging, #64, prompt o cron.
+
+### Esecutore comune (sviluppo, non attivo)
+
+L'esecutore rinnova il lease, rifiuta una ricevuta con fence superato e
+registra esiti minimizzati. Il confine provider conserva il controllo sulle
+classi di materiale e limita dimensioni e tempo; non contiene un endpoint
+attivo, budget economico persistente o chiavi. Le prove sono senza spesa
+né scritture esterne. In produzione andranno verificate anche cancellazione
+effettiva della chiamata e riconciliazione di scritture dall'esito incerto.
