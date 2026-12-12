@@ -90,3 +90,8 @@ Il test composto di B usa il validatore del corpus e simula un writer
 interrotto: il secondo lease riusa la coppia già salvata, consegna una PR
 simulata e non fa una seconda chiamata al modello. Non è un ciclo autonomo
 reale né autorizza il passaggio a produzione.
+
+La verifica negativa di un evento trattenuto controlla manifest, export
+eventi e assenza di pacchetto/pagine IT/EN. La ricevuta porta lo SHA del
+deploy e non divulga l'identificativo; nessuna richiesta reale per un
+record trattenuto è stata eseguita durante il collaudo.
