@@ -112,4 +112,6 @@ Aggiornare al momento dell'implementazione `docs/ARCHITECTURE.md`, `AGENTS.md`, 
 
 **Via libera operativo:** almeno due coppie editoriali in cicli programmati distinti, inclusa almeno una basata su ricerca nuova; almeno una nuova fonte archiviata e importata autonomamente; nessun job perso o duplicato; un recupero automatico dimostrato in prova tramite fault injection; nessun bypass o regressione dei gate e riscontri nelle due lingue. Non è indispensabile che una fonte produca un evento pubblicabile: se non accade, il percorso positivo di pubblicazione eventi va verificato con fixture in ambiente di prova e successivamente con la prima promozione legittima. Annotare i casi non dimostrati, invece di marcare il rollout come completo. La #64 mantiene la propria verifica e non è approvata da questo documento.
 
+**Tracciabilità operativa:** usare il [runbook e modello di registro](EVOLUTIVE_AUTOMATION_RUNBOOK.md) per collegare le fasi alle prove, registrare anche le modifiche live ai task e verificare cutover e rollback.
+
 **Riferimenti operativi:** [AGENTS.md](../../AGENTS.md) · [Registro A–F](../CHATGPT_SCHEDULED_TASKS.md) · [Contratto M6](../M6_CHATGPT_OSINT_WORKFLOW.md) · [Ingest staging](INGEST_STAGING.md) · [Auto-merge](AUTO_MERGE.md) · [Contratto articoli](../../content/articles/README.md).
