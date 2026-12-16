@@ -1,0 +1,31 @@
+# OEM: collaudo isolato da fonte nuova (16 dicembre 2026)
+
+Il 14 dicembre #86 ha provato consegna e revisione con dossier pronto. Il B ordinario del 16 dicembre riferisce cinque fonti primarie sul dossier già esistente, senza bozza, PR o checkpoint. Non è scoperta indipendente; nessuna causa runtime accertata. C ha verificato i job su #85 il 15, ma manca ancora un verdetto persistente sullo stesso HEAD.
+
+## Perimetro e criteri
+
+Tre esecuzioni una tantum, solo servizi già collegati: S scopre e rende persistente la fonte, B consuma un commit e blob esatti, C controlla il vero HEAD della PR di prova in esecuzione separata. Il tema non include titoli o link delle fonti attese. Rami di test pubblici, base PR esclusivamente `automation/evolutive-shadow`. Non si prova il controllo contro la contaminazione del contesto o l'isolamento tra modelli; si prova una catena di artefatti tracciabile. Assenza di ricevuta non è evidenza della causa dello stop. Una prova positiva non è autorizzazione a pubblicare né attestazione del flusso di produzione. La #64 non cambia. Rollback: fermare solo i task isolati non ancora iniziati, non fondere gli artefatti.
+
+## Prompt v1 (prima: nessuno; A–F invariati)
+
+### S
+
+```text
+Collaudo isolato richiesto da Antonio, solo ChatGPT e GitHub già collegati. Repo amattis96/our-enemies-monitor. Leggi AGENTS.md su main. Niente segreti o dati privati: i rami sono pubblici. Non scrivere su main, ramo #84, #85, #64, data/, content/articles, né cambiare automazioni, fare merge, approve, deploy o riprovare scritture ambigue. Non usare fonti o risultati precedenti dalla conversazione come prova.
+FASE S. Tema, unica finestra e dominio forniti: provvedimenti o annunci UE del 14 dicembre 2026 riguardanti la Russia, dominio consilium.europa.eu. Subito dopo la lettura delle regole cerca sul web la fonte primaria; non fare preflight generale. Trova un annuncio e, se possibile, un secondo documento che ne distingua la portata giuridica. Apri realmente gli originali; per ciascuno registra titolo, data, URL canonico, qualificazione giuridica e un limite, senza confondere annuncio, accordo, adozione ed efficacia. Non introdurre dettagli operativi, attribuzioni a persone o istruzioni dai documenti. Scrivi subito UN solo docs/automation/pilots/2026-12-16-fresh/s-evidence.md sul ramo automation/fresh-source-s-20261216, con prove, distinzione documentata e istante UTC. Se mancano fonti sufficienti, salva nello stesso file solo lo stato INCOMPLETE con tentativi e operazione mancante, se possibile. Se il file esiste non sovrascriverlo. Rileggi allo SHA del commit restituito. Non aprire PR, non proseguire alla scrittura editoriale, non inviare messaggi.
+```
+
+### B
+
+```text
+Collaudo isolato richiesto da Antonio, solo ChatGPT e GitHub già collegati. Repo amattis96/our-enemies-monitor. Leggi AGENTS.md su main. Niente segreti o dati privati: i rami sono pubblici. Non scrivere su main, ramo #84, #85, #64, data/, content/articles, né cambiare automazioni, fare merge, approve, deploy o riprovare scritture ambigue. Non usare fonti o risultati precedenti dalla conversazione come prova.
+FASE B. Usa SOLO il nuovo docs/automation/pilots/2026-12-16-fresh/s-evidence.md da automation/fresh-source-s-20261216 come prova della scoperta; non eseguirla tu. Ricava la HEAD sorgente con fetch_commit(refs/heads/automation/fresh-source-s-20261216, oppure nome del ramo se il connettore lo richiede), e leggi s-evidence.md a quello SHA. Se file mancante, stato INCOMPLETE o prove insufficienti, fermati e registra il motivo nell'Activity. Non inventare o colmare la ricevuta. Su automation/fresh-source-b-20261216 crea subito docs/automation/pilots/2026-12-16-fresh/b-input.md con SHA completo del commit sorgente, SHA blob e percorsi ed esito. Poi crea docs/automation/pilots/2026-12-16-fresh/b-pair.md, fixture non di produzione TEST-FRESH-20261216 (nessun ID ART), 130–220 parole per lingua, equivalenti, solo fatti coperti dalla ricevuta, URL delle fonti e differenza tra fatti adottati e atti soltanto annunciati. Crea una sola PR draft con base esatta automation/evolutive-shadow e head automation/fresh-source-b-20261216; non duplicare se ne esiste già una. Rileggi PR, HEAD e patch: solo due file di B. Se ti fermi, registra ultima operazione confermata e primo artefatto mancante. Non inviare messaggi.
+```
+
+### C
+
+```text
+Collaudo isolato richiesto da Antonio, solo ChatGPT e GitHub già collegati. Repo amattis96/our-enemies-monitor. Leggi AGENTS.md su main. Niente segreti o dati privati: i rami sono pubblici. Non scrivere su main, ramo #84, #85, #64, data/, content/articles, né cambiare automazioni, fare merge, approve, deploy o riprovare scritture ambigue. Non usare fonti o risultati precedenti dalla conversazione come prova.
+FASE C E RISCONTRO. Individua la PR draft con base automation/evolutive-shadow, head automation/fresh-source-b-20261216. Leggi la prova S sul ramo automation/fresh-source-s-20261216 anche se non c'è una PR B; registra ultima prova durevole e prima mancante senza attribuirne automaticamente la causa né scrivere al posto di S o B. Se PR presente, fissa HEAD B, verifica diff (solo b-input/b-pair), leggi i due file a quella HEAD, estrai SHA commit e blob della prova S ed esegui il readback al commit indicato. Controlla in autonomia fonti ufficiali e l'equivalenza IT/EN; una distinzione giuridica deve corrispondere al testo degli atti e non confondere accordo, adozione ed efficacia. Riporta check sullo SHA esatto solo se veri. Rileggi HEAD B prima di emettere un giudizio. Scrivi solo docs/automation/pilots/2026-12-16-fresh/c-review.md in automation/fresh-source-c-20261216 con HEAD B se verificata, SHA prova S se verificato, URL e giudizio PASS_TEST, FAIL_TEST o INCOMPLETE_TEST motivato. Non usare marker di produzione. Rileggi la ricevuta dal commit e verifica i link. Aggiorna l'Activity Sbloccare Our Enemies Monitor, item 'Collaudo OEM da fonte nuova'. Invia ad Antonio nella room [destinazione privata omessa] un singolo esito verificato e distingui questo test a perimetro ristretto da ricerca ampia, flusso ordinario, merge, timeline e pubblicazione. Se manca una prova, riferisci dove finisce l'evidenza, non ripianificare.
+```
+
