@@ -57,7 +57,8 @@
     "brief": "node src/cli/generate-brief.ts",
     "discovery:shadow": "node src/cli/discovery-shadow.ts",
     "discovery:queue": "node src/cli/discovery-queue.ts",
-    "check:i18n-budget": "node src/cli/check-i18n-budget.ts"
+    "check:i18n-budget": "node src/cli/check-i18n-budget.ts",
+    "automation:shadow": "node src/cli/automation-shadow.ts"
   },
   "dependencies": {
     "@astrojs/react": "7.1.1",
