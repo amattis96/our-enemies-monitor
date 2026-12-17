@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S25",
+    "file": "sources/incremental/Fonte_25_Aggiornamento_OSINT_2026-12-14.md",
+    "title": {
+      "it": "Fonte_25 | Aggiornamento OSINT mirato | 14 dicembre 2026"
+    },
+    "created_at": "2026-12-14",
+    "coverage": {
+      "start": "2026-11-29",
+      "end": "2026-12-03"
+    },
+    "baseline_source": "S24",
+    "repository_commit": "d6a21dac66feb9c83e5cac428b6383a609066456"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Justice and Home Affairs Council (Home Affairs), 3 December 2026"
+      },
+      "publisher": "Council of the EU",
+      "url": "https://www.consilium.europa.eu/en/meetings/jha/2026/12/03/",
+      "published": "2026-12-03"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "EU envoys agree new Russia sanctions, banning Russian combatants and athletes"
+      },
+      "publisher": "Reuters via Internazionale",
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/11/eu-envoys-agree-new-russia-sanctions-banning-russian-combatants-and-athletes",
+      "published": "2026-12-11"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "EU sanctions Russia's banks, soldiers and athletes as Bulgaria lifts veto"
+      },
+      "publisher": "Euronews",
+      "url": "https://www.euronews.com/2026/12/11/eu-sanctions-russias-banks-soldiers-and-athletes-as-bulgaria-lifts-veto",
+      "published": "2026-12-11"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261214-001",
+      "item": "OEM-20261214-001",
+      "sources": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "notes": [
+        "Candidate only; targeted research, not exhaustive. Coverage ends on the documented event date."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "UE: orientamento comune dei ministri dell'interno sulla politica dei visti verso la Russia"
+      },
+      "description": {
+        "it": "Il 3 dicembre 2026 i ministri dell'interno dell'UE hanno concordato un orientamento più restrittivo per i viaggi non essenziali dalla Russia e un maggiore scrutinio delle domande di visto, chiedendo la rapida attivazione del divieto per combattenti ed ex combattenti russi."
+      },
+      "date": {
+        "start": "2026-12-03",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-03",
+      "themes": [
+        "finance_sanctions"
+      ],
+      "geography": {
+        "it": "Unione europea; Russia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "E1 limitato all'accordo ministeriale documentato da R01; R02 e R03 descrivono il successivo stato negoziale."
+      },
+      "publisher": "Council of the EU",
+      "url": "https://www.consilium.europa.eu/en/meetings/jha/2026/12/03/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'accordo politico non equivale all'entrata in vigore del ventiduesimo pacchetto. Reuters ed Euronews l'11 dicembre riportano un successivo accordo preliminare degli ambasciatori, ancora soggetto ad adozione ministeriale. Nessun effetto operativo o responsabilità individuale accertati."
+      },
+      "related": []
+    }
+  ]
+}
