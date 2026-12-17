@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
 
 # The privileged job checks out the trusted main branch, never PR head code.
-# The GITHUB_TOKEN pushes only a candidate branch. A ChatGPT task opens its PR
-# through its separate GitHub connection, causing required PR checks to run.
+# The GITHUB_TOKEN pushes only a candidate branch. The isolated open-pr job
+# may open its PR with the existing AUTOMERGE_TOKEN; otherwise Task A does so.
 permissions:
   contents: read
 
@@ -182,6 +182,10 @@ jobs:
 
   publish:
     needs: prepare
+    outputs:
+      base: ${{ steps.push.outputs.base }}
+      head: ${{ steps.push.outputs.head }}
+      branch: ${{ steps.push.outputs.branch }}
     if: needs.prepare.outputs.staged == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -192,7 +196,8 @@ jobs:
         with:
           name: osint-ingest-candidate
           path: ${{ runner.temp }}/oem-ingest-downloaded
-      - name: Verify staged Git objects and push only the candidate ref
+      - id: push
+        name: Verify staged Git objects and push only the candidate ref
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_DIR: ${{ runner.temp }}/oem-ingest-downloaded
@@ -243,6 +248,50 @@ jobs:
           git -C "$RUNNER_TEMP/oem-publish.git" push "https://github.com/$GITHUB_REPOSITORY.git" \
             "$HEAD:refs/heads/$BRANCH"
           {
+            echo "base=$BASE"
+            echo "head=$HEAD"
+            echo "branch=$BRANCH"
+          } >> "$GITHUB_OUTPUT"
+          {
             echo "Staged $BRANCH at $HEAD from main $BASE."
-            echo "No PR, merge, review promotion or public data change."
+            echo "No merge, review promotion or public data change."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  open-pr:
+    needs: [prepare, publish]
+    if: needs.prepare.outputs.staged == 'true' && needs.publish.result == 'success'
+    runs-on: ubuntu-latest
+    # No checkout or execution of candidate code in this token-bearing job.
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Open ordinary candidate PR when the existing scoped token is available
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+          BASE: ${{ needs.publish.outputs.base }}
+          HEAD: ${{ needs.publish.outputs.head }}
+          BRANCH: ${{ needs.publish.outputs.branch }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "AUTOMERGE_TOKEN unavailable; Task A must open the staged PR." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$HEAD" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$BRANCH" =~ ^agent/ingest-fonte-[1-9][0-9]+-[a-f0-9]{40}$ && "$BRANCH" == *-"$BASE" ]]
+          repo="$GITHUB_REPOSITORY"
+          test "$(gh api "repos/$repo/commits/main" --jq .sha)" = "$BASE"
+          test "$(gh api "repos/$repo/git/ref/heads/$BRANCH" --jq .object.sha)" = "$HEAD"
+          compare=$(gh api "repos/$repo/compare/$BASE...$HEAD")
+          jq -e '(.behind_by == 0) and (.ahead_by == 1) and (.files | length > 0 and length < 100 and all(.[]; (.filename | startswith("data/")) and (.status == "added" or .status == "modified")))' <<< "$compare" >/dev/null
+          open=$(gh api --paginate --slurp "repos/$repo/pulls?state=open&base=main&per_page=100")
+          if jq -e '[.[][] | select(.head.ref | startswith("agent/ingest-"))] | length > 0' <<< "$open" >/dev/null; then
+            echo "Another ingest PR is already open; no duplicate created." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          test "$(gh api "repos/$repo/commits/main" --jq .sha)" = "$BASE"
+          test "$(gh api "repos/$repo/git/ref/heads/$BRANCH" --jq .object.sha)" = "$HEAD"
+          body=$(printf 'Deterministic candidate from trusted main %s. HEAD %s.\n\nStaging run: %s/%s/actions/runs/%s/attempts/%s.\n\nOnly data/ changes. Independent Task C evidence review and exact-HEAD check + evidence-diff remain mandatory. No public promotion or merge.' "$BASE" "$HEAD" "$GITHUB_SERVER_URL" "$repo" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT")
+          url=$(gh pr create --repo "$repo" --base main --head "$BRANCH" --title "feat(data): ingest staged ${BRANCH#agent/ingest-} candidates" --body "$body")
+          echo "Opened ordinary ingest PR: $url" >> "$GITHUB_STEP_SUMMARY"
