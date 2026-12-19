@@ -134,6 +134,7 @@ describe("event-only release", () => {
   });
   it("fails closed on absent, elevated or uncorroborated claims", () => {
     expect(aiEventEligible(next, sources)).toBe(true);
+    expect(aiEventEligible({ ...next, id: "EXT-005" }, sources)).toBe(false);
     expect(aiEventEligible(next, sources.slice(0, 2))).toBe(false);
     expect(aiEventEligible({ ...next, evidence_level: "E4" }, sources)).toBe(false);
     expect(aiEventEligible({ ...next, url: "https://example.org/" }, sources)).toBe(false);

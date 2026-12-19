@@ -27,6 +27,7 @@ export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
     !receipt ||
     e.review.status !== "ai_verified" ||
     !/^EXT-\d{3}$/.test(e.id) ||
+    Number(e.id.slice(4)) <= 34 ||
     e.timeline_status !== "integrated" ||
     e.record_type !== "event" ||
     e.provenance.length ||
