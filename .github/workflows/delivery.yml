@@ -24,6 +24,7 @@ jobs:
       create: ${{ steps.plan.outputs.create }}
       failures: ${{ steps.plan.outputs.failures }}
       stage: ${{ steps.plan.outputs.stage }}
+      rebuild: ${{ steps.plan.outputs.rebuild }}
       rerun: ${{ steps.plan.outputs.rerun }}
       branch: ${{ steps.plan.outputs.branch }}
       head: ${{ steps.plan.outputs.head }}
@@ -63,6 +64,7 @@ jobs:
           CHANGED: ${{ needs.scan.outputs.changed }}
           BLOB: ${{ needs.scan.outputs.blob }}
           STAGE: ${{ needs.scan.outputs.stage }}
+          REBUILD: ${{ needs.scan.outputs.rebuild }}
           RERUN: ${{ needs.scan.outputs.rerun }}
         run: |
           set -euo pipefail
@@ -81,6 +83,9 @@ jobs:
           fi
           if [[ "$STAGE" == yes ]]; then
             gh workflow run stage-ingest.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
+          if [[ "$REBUILD" == yes ]]; then
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi
           if [[ -n "$RERUN" ]]; then
             [[ "$RERUN" =~ ^[0-9]+$ ]]

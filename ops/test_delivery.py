@@ -110,3 +110,31 @@ class Delivery(unittest.TestCase):
         self.put("data/v1/events.csv", "id,date\nEXT-057,2026-12-03")
         self.put("data/v1/records/EXT-057.json", {"record": event})
         self.assertEqual(build(self.root, "abc", [event])["events"]["EXT-057"], "integrated")
+
+    @patch("supervisor.api")
+    def test_missing_ci_and_missing_proof(self, api):
+        job = self.job
+        job.plan = unittest.mock.Mock()
+        api.return_value = {"workflow_runs": []}
+        job.deployment()
+        job.plan.assert_called_once_with("rebuild", "yes")
+        job.plan.reset_mock()
+        run = {"event": "push", "status": "completed", "conclusion": "success",
+               "run_attempt": 1, "head_sha": job.base, "id": 12}
+        api.side_effect = [{"workflow_runs": [run]}, {"artifacts": []}]
+        job.deployment()
+        job.plan.assert_called_once_with("rebuild", "yes")
+
+    @patch("supervisor.verify")
+    @patch("supervisor.artifact")
+    @patch("supervisor.api")
+    def test_green_ci_cannot_hide_missing_language(self, api, artifact, verify):
+        job = self.job
+        job.record("ART-0011", "merged")
+        api.return_value = {"workflow_runs": [{"event": "push", "head_sha": job.base,
+                             "status": "completed", "conclusion": "success", "id": 12}]}
+        artifact.return_value = {"events": {}}
+        verify.return_value = {"articles/ART-0011/": "verified"}
+        job.deployment()
+        self.assertIn("deploy", job.errors)
+        self.assertEqual(job.rows["deploy"]["paths"]["en/articles/ART-0011/"], "missing_from_build")

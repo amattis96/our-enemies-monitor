@@ -169,6 +169,7 @@ class Supervisor:
 
     def ingest(self):
         code = pending(self.root)
+        self.record("ingest", "pending", base=self.base)
         if not code:
             self.record("ingest", "empty")
             return
@@ -177,6 +178,9 @@ class Supervisor:
         if opened:
             if len(opened) != 1 or not opened[0]["head"]["ref"].startswith(f"agent/ingest-fonte-{code[1:]}-"):
                 raise ValueError("competing ingest")
+            if opened[0].get("draft") or opened[0]["head"]["ref"] != branch:
+                self.record("ingest", "draft_or_behind", True, pr=opened[0]["number"])
+                return
             self.record("ingest:" + opened[0]["head"]["ref"] + ":open", "pr_open", pr=opened[0]["number"])
             self.record("ingest", "pr_open", pr=opened[0]["number"], head=opened[0]["head"]["sha"])
             return
@@ -202,7 +206,7 @@ class Supervisor:
 
     def editorial(self):
         today = NOW.astimezone(ROME)
-        found = False
+        slots = set()
         for branch, sha in self.refs.items():
             match = re.fullmatch(r"automation/evidence-(ART-\d{4})", branch)
             if not match:
@@ -213,7 +217,7 @@ class Supervisor:
             if packet.get("id") != key or not packet.get("references") or not packet.get("limits"):
                 self.record(key, "B1_incomplete", True, head=sha)
                 continue
-            found |= packet.get("checked") == today.date().isoformat()
+            slots.add(packet.get("slot", packet.get("checked")))
             paths = [f"content/articles/{key}.{lang}.md" for lang in ("it", "en")]
             if all((self.root / p).is_file() for p in paths):
                 text = (self.root / paths[0]).read_text().split("---", 2)[1]
@@ -238,8 +242,15 @@ class Supervisor:
                     self.record(key, "B2_invalid_diff", True, head=tip)
                 else:
                     self.record(key, "pr_open", pr=pr["number"], head=tip, evidence=sha)
-        if today.weekday() in (0, 2, 4) and today.hour >= 4:
-            self.record("B1:" + today.date().isoformat(), "saved" if found else "missing", not found)
+        for offset in range(7):
+            day = today.date() - dt.timedelta(days=offset)
+            if day.weekday() not in (0, 2, 4) or (offset == 0 and today.hour < 4):
+                continue
+            key = "B1:" + day.isoformat()
+            if offset and key not in self.old:
+                continue
+            found = day.isoformat() in slots
+            self.record(key, "saved" if found else "missing", not found)
 
     def acquisition(self):
         today = NOW.astimezone(ROME)
@@ -288,7 +299,8 @@ class Supervisor:
         runs = api("actions/workflows/ci.yml/runs?branch=main&head_sha=" + self.base)["workflow_runs"]
         valid = [r for r in runs if r["event"] in ("push", "workflow_dispatch") and r["head_sha"] == self.base]
         if not valid:
-            raise ValueError("main CI absent")
+            self.retry("deploy:" + self.base, lambda: self.plan("rebuild", "yes"))
+            return
         run = max(valid, key=lambda x: x["id"])
         if run["status"] != "completed":
             self.record("deploy", "waiting", run=run["id"])
@@ -300,8 +312,20 @@ class Supervisor:
                 self.retry("deploy:" + self.base, lambda: self.plan("rerun", run["id"]))
                 return
             raise ValueError("CI blocked or deploy retries exhausted")
-        expected = artifact(run["id"], "delivery-proof-" + self.base, "proof.json")
+        try:
+            expected = artifact(run["id"], "delivery-proof-" + self.base, "proof.json")
+        except ValueError as exc:
+            if "missing or ambiguous receipt" not in str(exc):
+                raise
+            self.retry("proof:" + self.base, lambda: self.plan("rebuild", "yes"))
+            return
+        self.record("proof:" + self.base, "available")
+        self.record("deploy:" + self.base, "deployed", run=run["id"])
         results = verify(expected, self.base)
+        for key, row in self.rows.items():
+            if re.fullmatch(r"ART-\d{4}", key) and row["status"] == "merged":
+                for prefix in ("", "en/"):
+                    results.setdefault(prefix + "articles/" + key + "/", "missing_from_build")
         bad = any(v != "verified" for v in results.values())
         self.record("deploy", "public_mismatch" if bad else "public_verified", bad,
                     sha=self.base, paths=results, events=expected["events"])
@@ -314,7 +338,7 @@ class Supervisor:
             if key.startswith("pr:") and self.old[key]["status"] != "closed":
                 self.record(key, "closed")
         for key in self.old.keys() - self.rows.keys():
-            if key.startswith(("ingest:", "deploy:")) and self.base not in key:
+            if key.startswith(("ingest:", "deploy:", "proof:")) and self.base not in key:
                 self.record(key, "superseded")
         self.save()
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
