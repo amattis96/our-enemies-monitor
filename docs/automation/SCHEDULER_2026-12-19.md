@@ -5,7 +5,7 @@ Exact instructions read back from ChatGPT Automations. Europe/Rome. This superse
 | Task | Primary | Recovery |
 | --- | --- | --- |
 | A | 00:30 | 09:30 verify today's receipt or resume acquisition |
-| A1 | 01:15 | 12:15 check staged branch or existing PR |
+| A1 | 01:19 | 12:19 check staged branch or existing PR |
 | B | 02:00 research Mon/Wed/Fri or resume, 03:00 delivery | 09:00 missing research slot, 10:00 delivery |
 | C | 01:30 ingest, 03:30 and 04:30 editorial | 05:30 and 07:30 public audit, 06:30 and 08:30 independent event runs |
 
@@ -102,9 +102,22 @@ Task A — OSINT & Ingest. Repository amattis96/our-enemies-monitor, main. Esegu
 Solo acquisizione. L'import è assegnato esclusivamente ad A1. Identifica cutoff dell'ultima Fonte archiviata e ID libero con main, rami research e PR anche chiuse. Riprendi eventuale ramo incompleto dopo verifica. Ricerca dal cutoff con overlap almeno 72h. Una sola evidenza nuova verificata e pertinente è sufficiente; cerca prima fonti istituzionali recenti e almeno un riscontro/contrario pertinente, verifica dedup puntuale e schema 1.1. Crea branch research/*, esattamente due file Fonte_NN Markdown e sidecar conforme, PR non draft, CI. Non scrivere log prima della PR. Nessun filler, nessun cutoff non coperto. Rileggi PR, file e SHA. FAILED se manca la ricevuta, salvo ricerca negativa con fonti, intervallo e dedup verificabili. Escludi #64 e collaudi.
 ```
 
-## Our Enemies Monitor | A1 Ingest
+## Our Enemies Monitor | A1 Recupero ingest
+
+The 01:15 CET run on 19 December returned failed without a chat reference or diagnostic result. The existing-chat task below was paused without deletion. The replacement uses new_chat, a shorter prompt and shifted slots. Never enable both. For rollback pause the replacement before restoring the previous configuration. This change is an isolation experiment, not evidence of the failure cause.
 
 ### Active
+
+```text
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Rome:20261219T011900
+RRULE:FREQ=DAILY;BYHOUR=1,12;BYMINUTE=19
+END:VEVENT
+
+Repo amattis96/our-enemies-monitor. Task A1. Esegui subito GitHub search_prs is:open, fetch_commit main e fetch_file AGENTS.md. Se c'è già una PR agent/ingest- dello stesso repo su main, verifica fetch_pr e compare_commits, file data/ e SHA attuale. Riporta URL, SHA e stato come PR ritrovata, senza aprirne altre. Se manca cerca search_branches ingest-fonte- con suffisso SHA completo di main per il primo sidecar pendente. Verifica parent, Staging-Base, Staging-Run con fetch_workflow_run_jobs prepare/publish success, diff solo aggiunte data/ needs_review e provenance vuota. Ricontrolla main e history PR per head prima di create_pull_request non draft. Mai riaprire una chiusa. Dopo timeout o 422 riconcilia la stessa head e verifica URL e SHA. FAILED con errore effettivo se manca la ricevuta, IDLE solo se nessun lavoro pendente. Nessuna ricerca, approvazione, merge, waiver, modifica controlli o promozione. Escludi PR di controllo, #64, #84, #86, #87.
+```
+
+### Superseded at 01:16 CET
 
 ```text
 BEGIN:VEVENT

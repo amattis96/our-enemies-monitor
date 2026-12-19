@@ -138,3 +138,27 @@ class Delivery(unittest.TestCase):
         job.deployment()
         self.assertIn("deploy", job.errors)
         self.assertEqual(job.rows["deploy"]["paths"]["en/articles/ART-0011/"], "missing_from_build")
+
+    @patch("supervisor.read")
+    @patch("supervisor.artifact")
+    @patch("supervisor.api")
+    def test_exact_staging_and_tampered_manifest(self, api, artifact, read):
+        base, head = self.job.base, "b" * 40
+        branch = "agent/ingest-fonte-25-" + base
+        message = ("Staging-Base: " + base + "\nStaging-Run: https://github.com/"
+                   "amattis96/our-enemies-monitor/actions/runs/49967839089/attempts/1")
+        facts = [{"parents": [{"sha": base}], "commit": {"message": message},
+                  "files": [{"status": "added", "filename": "data/events/EXT-057.json"}]},
+                 {"path": ".github/workflows/stage-ingest.yml", "head_branch": "main",
+                  "conclusion": "success", "event": "workflow_run"},
+                 {"jobs": [{"name": n, "conclusion": "success"} for n in ("prepare", "publish")]}]
+        api.side_effect = facts * 3
+        artifact.return_value = {"base": base, "head": head, "branch": branch}
+        read.return_value = (b'{"review":{"status":"needs_review"},"provenance":[]}', "")
+        self.assertEqual(staged(branch, base, head), "49967839089")
+        read.return_value = (b'{"review":{"status":"reviewed"},"provenance":[]}', "")
+        with self.assertRaisesRegex(ValueError, "invalid candidate"):
+            staged(branch, base, head)
+        artifact.return_value["head"] = "c" * 40
+        with self.assertRaisesRegex(ValueError, "manifest mismatch"):
+            staged(branch, base, head)
