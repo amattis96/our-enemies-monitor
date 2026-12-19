@@ -1,5 +1,7 @@
 # Our Enemies Monitor
 
+Incremental events marked `ai_verified` carry an AI-only notice and retain their original evidence level. See the [event release protocol](docs/automation/EVENT_RELEASE.md).
+
 **Evidence-based mapping of foreign interference, hybrid threats, geopolitical pressure and strategic dependencies affecting Europe.**
 
 Our Enemies Monitor is an independent, open-source and open-data OSINT (open-source intelligence) research and visualization project. Its purpose is to make complex events and relationships easier to explore through a chronological timeline, interactive network graphs, geographic views, actor profiles, and traceable documentary evidence.

@@ -11,8 +11,8 @@ import {
   RELATION_CLASS_GROUP,
   RELATIONSHIP_EVIDENCE_STATUS_FROM_BASELINE,
   type Relationship,
-  type Review,
   type Source,
+  type StandardReview,
 } from "../../model/index.ts";
 import { type CsvRow, SourceReader } from "../sources.ts";
 import { EXPOSURE_ROWS } from "./exposures.ts";
@@ -60,7 +60,7 @@ export function importBaseline(reader = new SourceReader()): Dataset {
 
 // ---------------------------------------------------------------------------
 
-const UNREVIEWED: Review = { status: "imported_unreviewed", notes: [] };
+const UNREVIEWED: StandardReview = { status: "imported_unreviewed", notes: [] };
 
 function field(row: CsvRow, name: string): string {
   const value = row[name];
@@ -116,7 +116,7 @@ function themesOf(id: string, category: string | null): Event["themes"] {
   return themes;
 }
 
-function themeReview(id: string): Review {
+function themeReview(id: string): StandardReview {
   const override = EVENT_THEME_OVERRIDES[id];
   return override ? { status: "imported_unreviewed", notes: [override.note] } : UNREVIEWED;
 }

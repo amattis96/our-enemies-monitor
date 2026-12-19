@@ -96,12 +96,14 @@ export const EVIDENCE_THREAD: Record<
 };
 
 export const REVIEW_ICON = {
+  ai_verified: "st-unreviewed",
   reviewed: "st-reviewed",
   needs_review: "st-needs-review",
   imported_unreviewed: "st-unreviewed",
 } as const;
 
 export const REVIEW_TONE = {
+  ai_verified: "caution",
   reviewed: "ok",
   needs_review: "caution",
   imported_unreviewed: "neutral",

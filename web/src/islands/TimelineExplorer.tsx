@@ -733,6 +733,13 @@ export default function TimelineExplorer({
                     )}
                     {item.geography && <span className="tl-place">{item.geography}</span>}
                     <span>{item.id}</span>
+                    {item.aiVerified && (
+                      <span className="status">
+                        {lang === "it"
+                          ? "Verifica IA, senza revisione umana"
+                          : "AI verification, no human review"}
+                      </span>
+                    )}
                     {item.pending && (
                       <span className="status">
                         <Icon sprite={sprite} name="st-pending" />

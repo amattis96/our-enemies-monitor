@@ -389,9 +389,15 @@ export function buildVocabulary() {
       }),
     ),
     entity_domains: pick(ENTITY_DOMAINS, (domain) => ({ label: ENTITY_DOMAIN_LABELS[domain] })),
-    review_statuses: pick(REVIEW_STATUSES, (status) => ({
+    review_statuses: pick([...REVIEW_STATUSES, "ai_verified"] as const, (status) => ({
       label: REVIEW_STATUS_LABELS[status],
-      definition: REVIEW_DEFINITIONS[status],
+      definition:
+        status === "ai_verified"
+          ? {
+              it: "Solo eventi incrementali verificati da IA, senza approvazione umana.",
+              en: "Incremental events only. AI verification without human approval.",
+            }
+          : REVIEW_DEFINITIONS[status],
     })),
     translation_statuses: pick(TRANSLATION_STATUSES, (status) => ({
       label: TRANSLATION_STATUS_LABELS[status],

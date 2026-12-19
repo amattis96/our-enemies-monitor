@@ -206,6 +206,7 @@ export type TimelineItem = {
   themes: Event["themes"];
   evidence_note: string | null;
   geography: string | null;
+  aiVerified?: boolean;
   pending: boolean;
   metadata: boolean;
   evidence_level: Event["evidence_level"];
@@ -222,6 +223,7 @@ export function timelineItems(model: ReadModel, lang: Language = "it"): Timeline
     themes: e.themes,
     evidence_note: e.evidence_note ? textOf(e.evidence_note, lang) : null,
     geography: e.geography ? textOf(e.geography, lang) : null,
+    ...(e.review.status === "ai_verified" ? { aiVerified: true } : {}),
     pending: e.timeline_status === "pending_integration",
     metadata: e.record_type === "dataset_metadata",
     evidence_level: e.evidence_level ?? null,

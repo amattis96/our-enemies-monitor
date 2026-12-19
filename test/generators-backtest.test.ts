@@ -28,14 +28,14 @@ import {
   shouldExcludeGenericNode,
 } from "../src/discovery/generators/weak-bridges.ts";
 import type { InferenceRegistry } from "../src/editorial/inferences.ts";
-import type { Dataset, Entity, Event, Relationship, Review } from "../src/model/index.ts";
+import type { Dataset, Entity, Event, Relationship, StandardReview } from "../src/model/index.ts";
 import {
   PrivateDomainAccessError,
   recordKnowledgeRevision,
   recordSnapshotTransition,
 } from "../src/temporal/index.ts";
 
-const REVIEW: Review = { status: "imported_unreviewed", notes: [] };
+const REVIEW: StandardReview = { status: "imported_unreviewed", notes: [] };
 
 const CTX: GeneratorContext = {
   snapshot_id: "snap-test",
