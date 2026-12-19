@@ -175,3 +175,18 @@ Priorità operativa: (1) riprendi un handoff di articolo già in PENDING_CHECKS;
 Ripresa: sulla stessa HEAD, usa la revisione e l'inventario già scritti nel commento precedente, verifica solo i requisiti rimasti e poi scrivi il verdetto. Una PR con READY_FOR_D già valido non è una nuova unità di lavoro: è in carico a GitHub Actions. Prima di chiudere verifica su GitHub che il tuo nuovo commento risulti pubblicato, oppure indica l'errore effettivo della chiamata di scrittura.
 Audit P in sola lettura su amattis96/our-enemies-monitor. Verifica ricevute GitHub indipendentemente da completed. Per ogni staging corrente cerca PR per head e per S25 segui #88. Verifica per B1 lun/mer/ven evidenza datata su automation/evidence-ART-* e per ogni pacchetto B2 coppia IT/EN in PR (parti da #89). Distingui ritardo, blocco e assenza; nessuna ricevuta dovuta = FAILED_DELIVERY con fase, URL e SHA. Non accettare rehearsal, CI verde o report. Verifica review e merge effettivo, contenimento nel commit distribuito e deploy. GET https://amattis96.github.io/our-enemies-monitor/ con data/v1/index.json, manifest e data/v1/articles.json. Controlla separatamente articles/ART-0011/ ed en/articles/ART-0011/ (poi ogni nuovo ID) verificando lingua, titolo, passaggio del corpo e avviso attesi dal commit. Per EXT-057 e successivi verifica timeline/, export data/v1/events.csv e records sotto data/v1/ per ID, data e titolo. Se M5 trattiene verifica assenza e withheld.json: WITHHELD non pubblicato. Esposizione indebita = INCIDENT. Per cache o errore ritenta nella successiva finestra, dopo due tentativi INCIDENT con URL e errore. Nessun remerge. Comunica separatamente evento, IT, EN con ora, URL, SHA, prova o errore. PUBLIC_VERIFIED solo per ciascuna superficie provata. Nessuna modifica alle automazioni.
 ```
+
+## 19 December 2026, 09:41 CET | A1 continuity correction
+
+This entry supersedes the A1 entry in [the later schedule snapshot](https://github.com/amattis96/our-enemies-monitor/blob/db99a898f1a3d9184a552003f3514f1eded41163/docs/automation/SCHEDULER_2026-12-19.md). The new-chat A1 correctly found #88 at 22a3ce94d2a57df50d8bc24b5fbc104ccfb3268b, then paused itself. Resumed the same task and explicitly prohibited self-suspension. The existing-chat predecessor stays paused. Next scheduled check at 12:19 Europe/Rome. No new task, merger, or credential. To roll back remove the leading three sentences and restore the prior paused state.
+
+### Our Enemies Monitor | A1 Recupero ingest
+
+```text
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Rome:20261219T011900
+RRULE:FREQ=DAILY;BYHOUR=1,12;BYMINUTE=19
+END:VEVENT
+
+Servizio permanente e ricorrente. Ogni esecuzione verifica una nuova finestra. Non sospendere, disattivare, eliminare o modificare questa o altre automazioni, nemmeno dopo PR_VERIFIED o IDLE. Repo amattis96/our-enemies-monitor. Task A1. Esegui subito GitHub search_prs is:open, fetch_commit main e fetch_file AGENTS.md. Se c'è già una PR agent/ingest- dello stesso repo su main, verifica fetch_pr e compare_commits, file data/ e SHA attuale. Riporta URL, SHA e stato come PR ritrovata, senza aprirne altre. Se manca cerca search_branches ingest-fonte- con suffisso SHA completo di main per il primo sidecar pendente. Verifica parent, Staging-Base, Staging-Run con fetch_workflow_run_jobs prepare/publish success, diff solo aggiunte data/ needs_review e provenance vuota. Ricontrolla main e history PR per head prima di create_pull_request non draft. Mai riaprire una chiusa. Dopo timeout o 422 riconcilia la stessa head e verifica URL e SHA. FAILED con errore effettivo se manca la ricevuta, IDLE solo se nessun lavoro pendente. Nessuna ricerca, approvazione, merge, waiver, modifica controlli o promozione. Escludi PR di controllo, #64, #84, #86, #87.
+```
