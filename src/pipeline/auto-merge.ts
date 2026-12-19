@@ -89,6 +89,15 @@ const BRANCHES: BranchRules[] = [
 
 /** First path outside the branch's allowed set, or null when all are allowed. */
 export function pathViolation(headRef: string, files: FileChange[]): string | null {
+  if (headRef.startsWith("agent/publish-EXT-")) {
+    const id = headRef.slice("agent/publish-".length);
+    return /^EXT-\d{3}$/.test(id) &&
+      files.length === 1 &&
+      files[0]?.path === "data/events/" + id + ".json" &&
+      files[0]?.status === "modified"
+      ? null
+      : "Invalid event release inventory";
+  }
   const rules = BRANCHES.find((b) => b.match(headRef));
   if (!rules)
     return `branch ${headRef} is not an automated research/ingest/publish/runs/discovery branch`;
