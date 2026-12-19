@@ -10,3 +10,5 @@
 - Run `python3 -m unittest discover -s ops` and `actionlint .github/workflows/delivery.yml`. CI also tests receipts against the real build. To roll back, disable the supervisor schedule and revert its PR, retaining queue history. Existing merge and publication gates stay in force.
 
 A GitHub schedule can be delayed. No mechanism here can execute ChatGPT itself, override its completion badge or recover from a simultaneous outage of both schedulers.
+
+The scan has read-only repository permissions. An isolated checkpoint job writes the queue using a fixed path and compare-and-swap before any dispatch. A separate outcome job fails on outstanding obligations. The PR writer never checks out code.

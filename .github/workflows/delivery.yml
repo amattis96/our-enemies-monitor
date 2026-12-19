@@ -15,15 +15,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
-      actions: write
+      contents: read
+      actions: read
       pull-requests: read
     outputs:
+      changed: ${{ steps.plan.outputs.changed }}
+      blob: ${{ steps.plan.outputs.blob }}
+      create: ${{ steps.plan.outputs.create }}
+      failures: ${{ steps.plan.outputs.failures }}
+      stage: ${{ steps.plan.outputs.stage }}
+      rerun: ${{ steps.plan.outputs.rerun }}
       branch: ${{ steps.plan.outputs.branch }}
       head: ${{ steps.plan.outputs.head }}
       run: ${{ steps.plan.outputs.run }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - id: plan
@@ -31,9 +37,69 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 ops/supervisor.py
 
-  open-ingest:
+      - if: steps.plan.outputs.changed == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: delivery-plan-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/queue.json
+          retention-days: 1
+          if-no-files-found: error
+
+  checkpoint:
     needs: scan
-    if: always() && !cancelled() && github.ref == 'refs/heads/main' && needs.scan.outputs.branch != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - if: needs.scan.outputs.changed == 'yes'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: delivery-plan-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/delivery
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CREATE: ${{ needs.scan.outputs.create }}
+          CHANGED: ${{ needs.scan.outputs.changed }}
+          BLOB: ${{ needs.scan.outputs.blob }}
+          STAGE: ${{ needs.scan.outputs.stage }}
+          RERUN: ${{ needs.scan.outputs.rerun }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if [[ "$CHANGED" == yes ]]; then
+            file="$RUNNER_TEMP/delivery/queue.json"
+            test -f "$file" && test ! -L "$file" || exit 1
+            jq -e '.queue | type == "object"' "$file" >/dev/null
+            if [[ "$CREATE" == yes ]]; then
+              gh api -X POST "$repo/git/refs" -f ref=refs/heads/automation/oem-state -f sha="$GITHUB_SHA" --silent
+            fi
+            jq -n --arg sha "$BLOB" --rawfile state "$file" \
+              '{message:"chore(ops): checkpoint delivery queue",branch:"automation/oem-state",content:($state|@base64)} + (if $sha=="" then {} else {sha:$sha} end)' |
+              gh api -X PUT "$repo/contents/docs/automation/queue.json" --input - --silent
+          fi
+          if [[ "$STAGE" == yes ]]; then
+            gh workflow run stage-ingest.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
+          if [[ -n "$RERUN" ]]; then
+            [[ "$RERUN" =~ ^[0-9]+$ ]]
+            gh api "$repo/actions/runs/$RERUN" | jq -e --arg sha "$GITHUB_SHA" \
+              '.head_sha==$sha and .head_branch=="main" and .path==".github/workflows/ci.yml" and (.event=="push" or .event=="workflow_dispatch") and .run_attempt<4'
+            gh api -X POST "$repo/actions/runs/$RERUN/rerun-failed-jobs"
+          fi
+
+  outcome:
+    needs: [scan, checkpoint]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          FAILURES: ${{ needs.scan.outputs.failures }}
+        run: test "$FAILURES" = 0
+
+  open-ingest:
+    needs: [scan, checkpoint]
+    if: success() && github.ref == 'refs/heads/main' && needs.scan.outputs.branch != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {}

@@ -20,12 +20,9 @@ NOW = dt.datetime.now(dt.timezone.utc)
 ROME = ZoneInfo("Europe/Rome")
 
 
-def api(path, body=None, raw=False, missing=False):
+def api(path, raw=False, missing=False):
     args = ["gh", "api", "repos/" + REPO + "/" + path]
-    if body is not None:
-        args += ["--method", "PUT" if path.startswith("contents/") else "POST", "--input", "-"]
-    result = subprocess.run(args, input=json.dumps(body).encode() if body is not None else None,
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
     if result.returncode:
         if missing and b"HTTP 404" in result.stderr:
             return None
@@ -133,9 +130,7 @@ class Supervisor:
         self.refs = {x["name"]: x["commit"]["sha"] for x in pages("branches")}
         if self.refs["main"] != base:
             raise ValueError("main changed before scan")
-        if STATE not in self.refs:
-            api("git/refs", {"ref": "refs/heads/" + STATE, "sha": base})
-        data, self.blob = read(FILE, STATE)
+        data, self.blob = read(FILE, STATE) if STATE in self.refs else (None, None)
         self.old = json.loads(data)["queue"] if data else {}
 
     def record(self, key, status, failure=False, **fields):
@@ -156,21 +151,21 @@ class Supervisor:
         self.rows[key] = job
         self.errors.append(key)
         if status == "reserved":
-            self.save()
             action()
-            job["status"] = "requested"
 
     def save(self):
         queue = {**self.old, **self.rows}
-        if queue == self.old:
-            return
-        body = {"branch": STATE, "message": "chore(ops): checkpoint delivery queue",
-                "content": base64.b64encode(json.dumps({"queue": queue}, sort_keys=True,
-                                                       indent=2).encode()).decode()}
-        if self.blob:
-            body["sha"] = self.blob
-        self.blob = api("contents/" + FILE, body)["content"]["sha"]
-        self.old = json.loads(json.dumps(queue))
+        if queue != self.old:
+            Path(os.environ["RUNNER_TEMP"], "queue.json").write_text(json.dumps({"queue": queue}, sort_keys=True, indent=2))
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("changed=" + ("yes" if queue != self.old else "no"), file=out)
+            print("blob=" + (self.blob or ""), file=out)
+            print("create=" + ("yes" if STATE not in self.refs else "no"), file=out)
+            print("failures=" + str(len(self.errors)), file=out)
+
+    def plan(self, key, value):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print(f"{key}={value}", file=out)
 
     def ingest(self):
         code = pending(self.root)
@@ -195,7 +190,7 @@ class Supervisor:
             if any(r["status"] != "completed" for r in runs):
                 self.record("ingest", "staging")
                 return
-            self.retry(key + ":stage", lambda: api("actions/workflows/stage-ingest.yml/dispatches", {"ref": "main"}))
+            self.retry(key + ":stage", lambda: self.plan("stage", "yes"))
             return
         run = staged(branch, self.base, head)
         self.record(key + ":stage", "staged", head=head)
@@ -302,7 +297,7 @@ class Supervisor:
             jobs = api(f"actions/runs/{run['id']}/jobs")["jobs"]
             failed = {j["name"] for j in jobs if j["conclusion"] in ("failure", "timed_out")}
             if failed == {"deploy"} and run["run_attempt"] < 4 and api("commits/main")["sha"] == self.base:
-                self.retry("deploy:" + self.base, lambda: api(f"actions/runs/{run['id']}/rerun-failed-jobs", {}))
+                self.retry("deploy:" + self.base, lambda: self.plan("rerun", run["id"]))
                 return
             raise ValueError("CI blocked or deploy retries exhausted")
         expected = artifact(run["id"], "delivery-proof-" + self.base, "proof.json")
@@ -325,8 +320,7 @@ class Supervisor:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
             print("## Delivery audit\n\nMain", self.base, "\n\nFailed or awaiting recovery:", len(self.errors),
                   "\n\n[Queue](https://github.com/" + REPO + "/blob/" + STATE + "/" + FILE + ")", file=out)
-        if self.errors:
-            raise SystemExit("Delivery incomplete: " + ", ".join(self.errors))
+
 
 
 if __name__ == "__main__":

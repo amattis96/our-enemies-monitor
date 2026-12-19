@@ -30,6 +30,7 @@ class Delivery(unittest.TestCase):
         job.save = lambda: setattr(job, "old", json.loads(json.dumps(job.rows)))
         with self.assertRaises(TimeoutError):
             job.retry("retry", lambda: (_ for _ in ()).throw(TimeoutError()))
+        job.save()
         data = job.old["retry"]
         self.assertEqual(reserve(data, 10), "backoff")
         self.assertEqual(reserve(data, 1800), "reserved")
@@ -68,13 +69,13 @@ class Delivery(unittest.TestCase):
     @patch("supervisor.api")
     def test_retry_deploy_only(self, api):
         job = self.job
-        job.save = lambda: None
+        job.plan = unittest.mock.Mock()
         run = {"event": "push", "status": "completed", "conclusion": "failure",
                "run_attempt": 1, "head_sha": job.base, "id": 12}
         api.side_effect = [{"workflow_runs": [run]}, {"jobs": [{"name": "deploy", "conclusion": "failure"}]},
                            {"sha": job.base}, {}]
         job.deployment()
-        api.assert_called_with("actions/runs/12/rerun-failed-jobs", {})
+        job.plan.assert_called_once_with("rerun", 12)
         run["run_attempt"] = 4
         api.side_effect = [{"workflow_runs": [run]}, {"jobs": []}]
         with self.assertRaises(ValueError):
