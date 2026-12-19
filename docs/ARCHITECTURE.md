@@ -1114,3 +1114,5 @@ The proposals schema publishes both 1.0 and 1.1 branches at one URL. Corpus code
 ## Delivery receipts
 
 CI builds a SHA-256 inventory of public routes with `ops/proof.py` after link checks. Only main uploads the inventory as an Actions artifact. An inventory is an expectation, never evidence of live publication.
+
+[Delivery supervisor](automation/DELIVERY.md) reconciles GitHub state every 30 minutes. Its queue lives on a separate operational branch.
