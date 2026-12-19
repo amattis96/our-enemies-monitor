@@ -735,7 +735,9 @@ export default function TimelineExplorer({
                     <span>{item.id}</span>
                     {item.aiVerified && (
                       <span className="status">
-                        {lang === "it" ? "Verifica IA, senza revisione umana" : "AI verification, no human review"}
+                        {lang === "it"
+                          ? "Verifica IA, senza revisione umana"
+                          : "AI verification, no human review"}
                       </span>
                     )}
                     {item.pending && (
