@@ -58,6 +58,7 @@ const pageUrl = new URL(href(`events/${event.id}/`, lang), Astro.site ?? "http:/
       {event.timeline_status === "pending_integration" && <StatusLabel icon="st-pending">{c("Da integrare", "Pending integration")}</StatusLabel>}
     </p>
   </header>
+  {event.review.status === "ai_verified" && <StatusLabel icon="st-pending" tone="caution">{c("Verifica IA senza revisione umana. Il livello probatorio resta invariato.", "AI verification without human review. The evidence level is unchanged.")}</StatusLabel>}
   <TranslationNotice review={event.review} lang={lang} />
 
   {

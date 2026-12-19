@@ -7,6 +7,7 @@ import {
   type Hypothesis,
 } from "../model/index.ts";
 import { BASELINE_FILES } from "../pipeline/baseline/files.ts";
+import { aiEventEligible } from "../pipeline/event-release.ts";
 import {
   type M5References,
   personReference,
@@ -125,7 +126,7 @@ export function publicationReport(
     return true;
   };
   const events = dataset.events.filter((e) => {
-    const a = eligible(e);
+    const a = aiEventEligible(e, dataset.sources) || eligible(e);
     const b = sourcesValid(e);
     const s = !isSuspended(e.id);
     if (e.timeline_status !== "integrated") add(e.id, "pending_integration");
