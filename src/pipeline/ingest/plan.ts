@@ -11,6 +11,7 @@ import {
   type Review,
   SOURCE_ID,
   type Source,
+  type StandardReview,
 } from "../../model/index.ts";
 import {
   type Claim,
@@ -186,7 +187,7 @@ export function planIngest(file: ProposalFile, context: IngestContext): IngestPl
     if (isNew) touched.set(record.id, "create");
     else if (!touched.has(record.id)) touched.set(record.id, "update");
   };
-  const review = (notes: string[]): Review => ({ status: "needs_review", notes });
+  const review = (notes: string[]): StandardReview => ({ status: "needs_review", notes });
 
   // Records already produced by an earlier run of this sidecar. A marker
   // counts only on a record coherent with the code: events, relationships and

@@ -512,7 +512,8 @@ export const Exposure = z.strictObject({
 
 export type LocalizedText = z.infer<typeof LocalizedText>;
 export type ProvenanceEntry = z.infer<typeof ProvenanceEntry>;
-export type Review = z.infer<typeof Review> | z.infer<typeof Event>["review"];
+export type StandardReview = z.infer<typeof Review>;
+export type Review = StandardReview | z.infer<typeof Event>["review"];
 export type KnownIssue = z.infer<typeof KnownIssue>;
 export type Event = z.infer<typeof Event>;
 export type Entity = z.infer<typeof Entity>;
