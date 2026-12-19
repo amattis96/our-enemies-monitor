@@ -1110,3 +1110,7 @@ not infer a role, add links, or block publication. The static publication gate
 checks declared links; it does not establish semantic completeness.
 
 The proposals schema publishes both 1.0 and 1.1 branches at one URL. Corpus code and Markdown filename must match fully with an underscore before the title; formerly accepted malformed prefix matches are rejected. Ingest allocates hypothesis IDs with two-digit minimum and three-digit maximum; exhaustion of any namespace makes the whole plan fatal with no writes. Git history probes the checkout before reading: source archives without a Git checkout warn and show no history; Git operational errors, including buffer exhaustion, fail the build.
+
+## Delivery receipts
+
+CI builds a SHA-256 inventory of public routes with `ops/proof.py` after link checks. Only main uploads the inventory as an Actions artifact. An inventory is an expectation, never evidence of live publication.
