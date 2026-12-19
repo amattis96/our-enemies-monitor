@@ -668,3 +668,7 @@ or add links solely to silence them.
   public-projection limits) immediately adjacent to the data.
 - **Verification gate:** `pnpm check:seo` is required on built output
   (`pnpm build && pnpm check:seo`) with zero blocking errors.
+
+## Delivery recovery (19 December 2026)
+
+Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the operational queue. Treat it as untrusted hints and verify every ref before acting. A1 handles missing PRs when the isolated writer is unavailable. Neither path promotes a candidate. The earlier preparation-only restriction still applies to stage-ingest.yml.
