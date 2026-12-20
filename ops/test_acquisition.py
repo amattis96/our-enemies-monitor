@@ -106,3 +106,43 @@ class Acquisition(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "captured"):
                     a.deliver(self.day, self.sha, self.main)
                 self.assertIn(a.ROOT + f"Fonte_{latest+1}.proposals.json", check.call_args.args[1])
+
+
+    def test_overlap_uses_previous_targeted_window(self):
+        self.packet.update(previous_end="2026-12-17", window={"start": "2026-12-14", "end": self.day})
+        source = json.loads(a.render(self.packet, self.day)[a.ROOT + "Fonte_26.proposals.json"])["source"]
+        self.assertEqual(source["exhaustive_cutoff"], "2026-12-03")
+        self.packet["window"]["start"] = "2026-12-15"
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            a.render(self.packet, self.day)
+
+    def test_cutoff_independent_of_report(self):
+        source = {"coverage": {"end": self.day}, "file": "edited.md"}
+        self.assertEqual(a.baseline_dates(source, 26)[1], "2026-12-03")
+        with self.assertRaisesRegex(ValueError, "structured"):
+            a.baseline_dates(source, 27)
+        source["exhaustive_cutoff"] = "2026-12-04"
+        self.assertEqual(a.baseline_dates(source, 27)[1], "2026-12-04")
+
+    def test_invalid_budget_bound_to_sha(self):
+        import supervisor
+        for count in range(3):
+            msg = a.failure_status(count, "bad format")
+            with patch("supervisor.pages", return_value=[dict(context="oem/acquisition/" + self.day,
+                       creator={"login": "github-actions[bot]"}, description=msg)]):
+                self.assertEqual(supervisor.packet_status(self.day, self.sha)[0], count + 1)
+        self.assertTrue(msg.startswith("INVALID"))
+        with patch("supervisor.pages", return_value=[]):
+            self.assertEqual(supervisor.packet_status(self.day, "d"*40)[0], 0)
+
+    def test_invalid_not_replayed(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.NamedTemporaryFile() as f, patch.dict(a.os.environ, GITHUB_REPOSITORY=a.REPO,
+                GITHUB_REF="refs/heads/main", GITHUB_SHA=self.main, GH_TOKEN="test", GITHUB_STEP_SUMMARY=f.name), \
+                patch("acquisition.ref", return_value=self.main), patch("acquisition.pages", return_value=[]), \
+                patch("acquisition.api", return_value=[{"ref": "refs/heads/" + a.PREFIX + "2020-01-01",
+                                                        "object": {"sha": self.sha}}]), \
+                patch("acquisition.packet_status", return_value=(3, "INVALID")), patch("acquisition.deliver") as deliver:
+            a.run()
+            deliver.assert_not_called()

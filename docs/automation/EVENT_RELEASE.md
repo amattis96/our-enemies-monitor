@@ -12,3 +12,5 @@ AI release is separate from ingestion. Only Task C may propose a release in a la
 5. Check Pages after deployment. An event must be visible in timeline, export and detail package. Verify the disclaimer and original evidence level. Pending items must stay absent. Other records keep their own gates. Source metadata cited by public events follows the existing M5 rule.
 
 The status is event-only in the canonical schemas. Validation checks structure, dates, source links, distinct publishers and hosts, not truth or personal sensitivity. The Task C review and independent subsequent run are mandatory. This PR does not promote any live candidate.
+
+C-EXT uses FIFO for eligible candidates by import date. Re-verification occurs in a separate execution of the same automation and may use the same model. This is temporal separation only. It does not establish a second independent reviewer or human approval.

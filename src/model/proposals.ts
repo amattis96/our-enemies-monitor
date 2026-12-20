@@ -267,6 +267,7 @@ function makeContract(version: "1.0" | "1.1") {
     coverage: z
       .strictObject({ start: DayDate, end: DayDate })
       .refine((c) => c.end >= c.start, { message: "end is before start", path: ["end"] }),
+    exhaustive_cutoff: DayDate.optional(),
     baseline_source: sourceId.nullable(),
     repository_commit: z
       .string()
