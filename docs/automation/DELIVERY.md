@@ -16,3 +16,5 @@ The read-only scanner uploads a plan. The isolated checkpoint job writes only th
 [Current tasks](TASKS.md) and [acquisition contract](ACQUISITION.md) govern delivery. A moving main defers a stale scan. Only Delivery refresh before review and auto-merge after handoff synchronize branches. Use expected HEAD and restrict source refresh to two matching new files. See [refresh](RECOVERY_2026-12-20.md).
 
 Queue severity is ok, pending or failed. Review backlog, a reserved retry, waiting for another source, historical B1 gaps and backoff are pending. A missing due artifact, malformed receipt, live mismatch or exhausted retry remains a failure. One bot issue tracks failures, overdue reviews and unavailable, unknown or expiring writer credentials (14 days). Header absence is unknown. Never store credentials or headers. The issue closes when clear.
+
+Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
