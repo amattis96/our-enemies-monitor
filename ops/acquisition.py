@@ -6,7 +6,7 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
-from supervisor import REPO, ROME, Supervisor, api, pages, read
+from supervisor import REPO, ROME, api, pages, read
 
 PREFIX = "automation/acquisition-"
 ROOT = "sources/incremental/"
@@ -29,7 +29,7 @@ def iso(value):
     return value
 
 
-def render(p, day):
+def single(p, day):
     d = p["delivery"]
     require(d["version"] == 1 and p["day"] == iso(day), "packet day/version")
     require(re.fullmatch("[a-f0-9]{40}", p["base"]), "base")
@@ -41,7 +41,8 @@ def render(p, day):
     title = f"Fonte_{num} | Aggiornamento OSINT mirato | {day}"
     start, end = iso(p["window"]["start"]), iso(p["cutoff"])
     require((dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days >= 3, "missing overlap")
-    require(start <= end <= day and iso(d["date"]) <= day, "coverage")
+    until = iso(p["window"].get("end", day))
+    require(start <= end <= until <= day and iso(d["date"]) <= until, "coverage")
     require(d["level"] in ("E1", "E2") and d["type"] in ("NEW_POLICY", "NEW_EVENT"), "scope")
     require(isinstance(d["themes"], list) and d["themes"] and
             all(re.fullmatch("[a-z_]+", t) for t in d["themes"]), "themes")
@@ -72,15 +73,45 @@ def render(p, day):
               url=refs[0]["url"], claims=dict(perpetrator=None, sponsor=None, motive=None, impact=None),
               contrary_evidence={"it": field(d, "limits")}, related=d["related"])
     source = dict(code=f"S{num}", file=path, title={"it": title}, created_at=day,
-                  coverage=dict(start=start, end=end), baseline_source=d["baseline"], repository_commit=p["base"])
+                  coverage=dict(start=start, end=until), baseline_source=d["baseline"], repository_commit=p["base"])
     pair = dict(schema_version="1.1", source=source, references=refs, operations=[op])
-    report = (f"# {title}\n\nRicerca mirata dal {start} al {day}. Copertura non esaustiva. "
+    report = (f"# {title}\n\nRicerca mirata dal {start} al {until}. Copertura non esaustiva. "
               f"Cutoff invariato al {end} ({d['baseline']}).\n\n"
               f"## {item} | {d['title']}\n\n{d['fact']}\n\n### Evidenze e limiti\n\n"
               f"{d['basis']}\n\n{d['limits']}\n\n### Confronto con l’archivio\n\n"
               f"{field(d, 'dedup')}\n\nStato candidato, needs_review.\n\n## Riferimenti\n\n"
               + "\n".join(lines) + "\n")
-    return {path: report, stem + ".proposals.json": json.dumps(pair, indent=2, ensure_ascii=False) + "\n"}
+    return path, stem + ".proposals.json", pair, report
+
+
+def render(p, day):
+    d = p["delivery"]
+    items = d.get("operations", [d])
+    require(isinstance(items, list) and 1 <= len(items) <= 8, "operations")
+    refs, ops, sections = {}, [], []
+    for i, item in enumerate(items, 1):
+        spec = dict(item, baseline=d["baseline"], version=d["version"])
+        path, side, pair, report = single(dict(p, delivery=spec), day)
+        op = pair["operations"][0]
+        op["ref"] = op["item"] = op["item"][:-3] + f"{i:03}"
+        keys = []
+        for r in pair["references"]:
+            key = r["url"]
+            if key not in refs:
+                refs[key] = dict(r, key=f"R{len(refs)+1:02}")
+            keys.append(refs[key]["key"])
+        op["sources"] = keys
+        require(not any(o["description"] == op["description"] for o in ops), "duplicate operation")
+        ops.append(op)
+        section = report.split("\n## ", 1)[1].split("\n## Riferimenti")[0]
+        sections.append("## " + op["item"] + section[len(op["item"]):] +
+                        "\nFonti: " + ", ".join(k + " " + field(r, "locator") for k, r in zip(keys, spec["references"])) + ".\n")
+    if len(ops) > 1:
+        report = report.split("\n## ", 1)[0] + "\n" + "\n".join(sections) + "\n## Riferimenti\n\n"
+        report += "".join(f"- {r['key']} | {r['publisher']} | {r['published']} | {r['title']['it']} | <{url}>\n"
+                          for url, r in refs.items())
+    pair.update(operations=ops, references=list(refs.values()))
+    return {path: report, side: json.dumps(pair, indent=2, ensure_ascii=False) + "\n"}
 
 
 def post(path, **body):
@@ -116,7 +147,13 @@ def receipt(prs, files):
     require(len(changed) == 2 and {f["filename"] for f in changed if f["status"] == "added"} == set(files),
             "unexpected PR diff")
     tip = p["head"]["sha"]
-    verify_pair(tip, files)
+    # C may correct the two additions. Verify identity and shape, never overwrite edits.
+    side = next(k for k in files if k.endswith(".json"))
+    md = next(k for k in files if k.endswith(".md"))
+    value = json.loads(read(side, tip)[0])
+    source = value["source"]
+    require(source["file"] == md and source["code"] == json.loads(files[side])["source"]["code"]
+            and value["operations"] and read(md, tip)[0].strip(), "invalid source receipt")
     require(api("pulls/" + str(p["number"]))["head"]["sha"] == tip, "PR moved")
     print("PR_VERIFIED", p["html_url"], tip)
     return p["html_url"]
@@ -126,30 +163,42 @@ def deliver(day, packet_sha, main):
     data = read("docs/automation/acquisition/" + day + ".json", packet_sha)[0]
     require(data and len(data) < 100000, "missing or oversized checkpoint")
     p = json.loads(data)
-    files = render(p, day)
-    number = int(p["delivery"]["baseline"][1:]) + 1
-    branch = f"research/fonte-{number}-{day}"
     require(ref(PREFIX + day) == packet_sha, "packet moved")
-    prior = history(branch)
-    if prior:
-        return receipt(prior, files)
+    prs = [x for x in pages("pulls?state=all&base=main") if
+           (x["head"]["repo"] or {}).get("full_name") == REPO]
+    for x in prs:
+        match = re.fullmatch(r"research/fonte-(\d{2,3})-" + day, x["head"]["ref"])
+        if match:
+            # A rejected day is terminal. A different day can reuse its number.
+            if x["state"] == "closed" and not x.get("merged_at"):
+                return "REJECTED #" + str(x["number"])
+            n = int(match[1])
+            stem = ROOT + f"Fonte_{n}"
+            return receipt([x], {stem + "_Aggiornamento_OSINT_" + day + ".md": "",
+                                 stem + ".proposals.json": json.dumps({"source": {"code": f"S{n}"}})})
+    require(re.fullmatch("[a-f0-9]{40}", p["base"]), "base")
     require(api("compare/" + p["base"] + "..." + main + "?per_page=1")["behind_by"] == 0,
             "packet base outside main")
-    baseline = read(ROOT + f"Fonte_{number-1}.proposals.json", main)[0]
-    require(json.loads(baseline)["source"]["coverage"]["end"] == p["cutoff"], "cutoff mismatch")
     names = api("contents/sources/incremental?ref=" + main)
     ids = [int(m[1]) for x in names if (m := re.match(r"Fonte_(\d+)[_.]", x["name"]))]
-    require(len(names) < 1000 and max(ids) == number-1, "source ID collision or outdated baseline")
-    for old in pages("pulls?state=closed&base=main"):
-        require(not old["head"]["ref"].startswith(f"research/fonte-{number}-"),
-                "prior closed source PR")
-    require(all(x["ref"] == "refs/heads/" + branch for x in
-                api("git/matching-refs/heads/research/fonte-" + str(number) + "-")), "competing branch")
-    for pr in pages("pulls?state=open&base=main"):
-        if pr["head"]["ref"].startswith("research/"):
-            require(not any(f["filename"].startswith(ROOT + "Fonte_" + str(number) + sep)
-                            for f in pages(f"pulls/{pr['number']}/files") for sep in ("_", ".")),
-                    "competing research PR")
+    require(len(names) < 1000 and ids, "missing or truncated archive")
+    number = max(ids) + 1
+    branch = f"research/fonte-{number}-{day}"
+    baseline = json.loads(read(ROOT + f"Fonte_{number-1}.proposals.json", main)[0])["source"]
+    cutoff = baseline["coverage"]["end"]
+    if baseline.get("file"):
+        doc = read(baseline["file"], main)[0].decode()
+        marker = re.search(r"Cutoff invariato al (\d{4}-\d\d-\d\d) \(S\d+\)", doc[:500])
+        if marker:
+            cutoff = min(iso(marker[1]), cutoff)
+    p["delivery"]["baseline"] = f"S{number-1}"
+    p["cutoff"] = cutoff
+    files = render(p, day)
+    for x in prs:
+        if x["state"] == "open" and x["head"]["ref"].startswith("research/"):
+            if any(f["filename"].startswith(ROOT + "Fonte_" + str(number) + sep)
+                   for f in pages(f"pulls/{x['number']}/files") for sep in ("_", ".")):
+                return "WAIT #" + str(x["number"])
     tip = ref(branch)
     if not tip:
         root = api("git/commits/" + main)["tree"]["sha"]
@@ -187,30 +236,36 @@ def run():
     require(os.environ.get("GH_TOKEN"), "missing AUTOMERGE_TOKEN")
     now = dt.datetime.now(ROME)
     main = os.environ["GITHUB_SHA"]
-    require(ref("main") == main, "main moved, retry with current revision")
+    if ref("main") != main:
+        print("Deferred: main advanced")
+        return
     pending = []
+    settled = {p["head"]["ref"][-10:] for p in pages("pulls?state=closed&base=main")
+               if (p["head"]["repo"] or {}).get("full_name") == REPO and
+               re.fullmatch(r"research/fonte-\d{2,3}-\d{4}-\d\d-\d\d", p["head"]["ref"])}
     for entry in api("git/matching-refs/heads/" + PREFIX):
         day = entry["ref"].removeprefix("refs/heads/" + PREFIX)
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) and 0 <= (now.date() - dt.date.fromisoformat(day)).days < 7:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) and day <= now.date().isoformat():
+            if day in settled and (now.date() - dt.date.fromisoformat(day)).days >= 7:
+                continue
             pending.append((day, entry["object"]["sha"]))
     errors = []
     for day, sha in sorted(pending):
         try:
+            if ref("main") != main:
+                print("Deferred: main advanced")
+                return
             url = deliver(day, sha, main)
+            print(day, url)
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-                print(f"- {day} [PR verified]({url}) from {sha}", file=out)
+                print(f"- {day} {url} from {sha}", file=out)
         except Exception as exc:
             print("FAILED", day, sha, str(exc)[:240])
             errors.append(day)
     if errors:
         raise RuntimeError("unresolved acquisition days " + ", ".join(errors))
-    if now.hour >= 3 and not any(day == now.date().isoformat() for day, _ in pending):
-        audit = Supervisor(main)
-        audit.acquisition()
-        require(not audit.errors and audit.rows, "no current acquisition packet, source PR or negative receipt")
-        print("Existing acquisition receipt", sorted(audit.rows))
-    elif not pending:
-        print("No checkpoint yet, before the 03:00 Rome deadline.")
+    if not pending:
+        print("No packets. Daily missing-input check belongs to Delivery supervisor.")
 
 
 if __name__ == "__main__":

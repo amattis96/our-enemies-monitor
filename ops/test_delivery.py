@@ -36,14 +36,14 @@ class Delivery(unittest.TestCase):
         job.plan = unittest.mock.Mock()
         api.return_value = {"behind_by": 2, "ahead_by": 1}
         pages.return_value = [{"filename": "data/sources/S25.json", "status": "added"}]
-        with self.assertRaisesRegex(ValueError, "behind"):
-            job.check_base(pr)
+        self.assertEqual(job.check_base(pr), "behind")
+        self.assertFalse(job.errors)
         job.plan.assert_any_call("sync_head", tip)
         job.plan.reset_mock()
         job.updating = False
         job.old = job.rows.copy()
-        with self.assertRaisesRegex(ValueError, "behind"):
-            job.check_base(pr)
+        self.assertEqual(job.check_base(pr), "behind")
+        self.assertFalse(job.errors)
         job.plan.assert_not_called()
         api.return_value["behind_by"] = 0
         job.check_base(pr)
@@ -203,3 +203,16 @@ class Delivery(unittest.TestCase):
         artifact.return_value["head"] = "c" * 40
         with self.assertRaisesRegex(ValueError, "manifest mismatch"):
             staged(branch, base, head)
+
+class Outcome(unittest.TestCase):
+    def test_retry_alert_only_exhausted(self):
+        job = Supervisor.__new__(Supervisor)
+        job.old, job.rows, job.errors, job.now = {}, {}, [], 0
+        job.retry("test", lambda: None)
+        self.assertFalse(job.errors)
+        job.old = job.rows.copy()
+        job.retry("test", lambda: self.fail())
+        self.assertFalse(job.errors)
+        job.old["test"]["attempts"] = 3
+        job.retry("test", lambda: self.fail())
+        self.assertEqual(job.errors, ["test"])
