@@ -33,6 +33,8 @@ The graph includes contextual and event-participation edges. **Not every edge re
 
 ## Documentary archive versus canonical timeline
 
+For incremental reports without YAML front matter, the archive uses the matching validated proposals sidecar for the document date, title and ID. This date describes the report, not its coverage cutoff or the merge date.
+
 Merged research sources, including Fonte_09–Fonte_11 and thematic AI/industrial dossiers, are automatically listed in the Observatory homepage and the source archive at build time. This makes source acquisition visible without implying that every proposed event, allegation or hypothesis has been approved. The canonical timeline and graph are built exclusively from validated records in `data/`, under the M5 publication gate. Historical imported records require original provenance and remain provisional. Person relationships require an exact URL match to a directly cited source, their M5 reference, or their own historical original; a match does not certify the claim. Use the M6 sidecar ingestion workflow to propose structured updates, then review records before publication. The source archive date and the last timeline event date are displayed separately.
 
 Real editorial articles were introduced on 13 November 2026; the demo fixture files were removed. The Observatory homepage leads with the latest publishable investigation when available and falls back to the latest published timeline event. Editorials are either `reviewed` by a human or `ai_verified` after C/D automated checks, with visibly distinct labels. A merely `needs_review` article remains withheld. The timeline and graph retain their separate M5 publication gate.

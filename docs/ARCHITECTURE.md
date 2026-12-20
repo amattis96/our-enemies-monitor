@@ -1118,3 +1118,7 @@ The proposals schema publishes both 1.0 and 1.1 branches at one URL. Corpus code
 CI builds a SHA-256 inventory of public routes with `ops/proof.py` after link checks. Only main uploads the inventory as an Actions artifact. An inventory is an expectation, never evidence of live publication.
 
 [Delivery supervisor](automation/DELIVERY.md) reconciles GitHub state every 30 minutes. Its queue lives on a separate operational branch.
+
+### Documentary archive metadata (20 December 2026)
+
+When a Markdown header is absent, `src/site/research.ts` reads the corresponding incremental sidecar via `parseSidecar`. Both file path and source code must match. Only the title, ID and creation date feed the existing document list. Sorting remains by document date. Thematic documents retain their previous parser. No proposal becomes a public event through this path. Regression coverage in `test/research.test.ts` includes S23 through S25.
