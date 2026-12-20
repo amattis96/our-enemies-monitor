@@ -3,6 +3,8 @@ import hashlib
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -89,16 +91,32 @@ def fetch(path):
         return response.read()
 
 
-def verify(proof, sha, get=fetch):
+def verify(proof, sha, get=fetch, delays=(5, 15, 45)):
     files = proof["files"]
     if proof["sha"] != sha or not {"data/v1/index.json", "data/v1/articles.json", "timeline/"}.issubset(files):
         raise ValueError("stale or incomplete build receipt")
     results = {}
-    for path, expected in files.items():
-        try:
-            results[path] = "verified" if digest(get(path)) == expected else "mismatch"
-        except (OSError, ValueError) as error:
-            results[path] = type(error).__name__
+    deadline = time.monotonic() + 480
+    for delay in (0, *delays):
+        if delay:
+            if all(value == "verified" for value in results.values()):
+                break
+            time.sleep(delay)
+        for path, expected in files.items():
+            if results.get(path) == "verified":
+                continue
+            if time.monotonic() >= deadline:
+                results.setdefault(path, "timeout")
+                continue
+            try:
+                results[path] = "verified" if digest(get(path)) == expected else "mismatch"
+            except urllib.error.HTTPError as error:
+                results[path] = f"HTTP_{error.code}"
+                error.close()
+            except (OSError, ValueError) as error:
+                results[path] = type(error).__name__
+        if time.monotonic() >= deadline:
+            break
     return results
 
 

@@ -18,3 +18,5 @@ The read-only scanner uploads a plan. The isolated checkpoint job writes only th
 Queue severity is ok, pending or failed. Review backlog, a reserved retry, waiting for another source, historical B1 gaps and backoff are pending. A missing due artifact, malformed receipt, live mismatch or exhausted retry remains a failure. One bot issue tracks failures, overdue reviews and unavailable, unknown or expiring writer credentials (14 days). Header absence is unknown. Never store credentials or headers. The issue closes when clear.
 
 Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
+
+Public proof retries only unresolved URLs after 5, 15 and 45 seconds within an eight-minute observation budget. Require exact hashes. Persistent errors retain HTTP status or mismatch in the queue and fail the run. No redeployment on a read error.
