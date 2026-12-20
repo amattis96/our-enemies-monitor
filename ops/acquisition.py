@@ -180,15 +180,6 @@ def failure_status(count, error):
     return f"{label} {attempt}/3 {error}"[:135].replace("\n", " ")
 
 
-def mark(day, sha, description):
-    env = dict(os.environ, GH_TOKEN=os.environ["STATUS_TOKEN"])
-    body = dict(context="oem/acquisition/" + day, description=description,
-                state="failure" if description.startswith("INVALID") else "pending",
-                target_url=f"https://github.com/{REPO}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
-    subprocess.run(["gh", "api", "-X", "POST", f"repos/{REPO}/statuses/{sha}", "--input", "-", "--silent"],
-                   input=json.dumps(body), text=True, timeout=60, env=env, check=True)
-
-
 def deliver(day, packet_sha, main):
     data = read("docs/automation/acquisition/" + day + ".json", packet_sha)[0]
     require(ref(PREFIX + day) == packet_sha, "packet moved")
@@ -280,7 +271,7 @@ def run():
             if day in settled and (now.date() - dt.date.fromisoformat(day)).days >= 7:
                 continue
             pending.append((day, entry["object"]["sha"]))
-    errors = []
+    errors, reports = [], []
     for day, sha in sorted(pending):
         try:
             if ref("main") != main:
@@ -304,7 +295,7 @@ def run():
             if ref(PREFIX + day) == sha:
                 # A branch created without a packet commit may still point at main.
                 if sha != main and api(f"compare/{main}...{sha}?per_page=1")["ahead_by"] > 0:
-                    mark(day, sha, description)
+                    reports.append(dict(day=day, sha=sha, description=description))
                 else:
                     print("Missing independent packet commit", day)
             print(day, sha, description)
@@ -312,6 +303,9 @@ def run():
         except Exception as exc:
             print("FAILED", day, sha, str(exc)[:240])
             errors.append(day)
+    if reports:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("reports=" + json.dumps(reports), file=out)
     if errors:
         raise RuntimeError("unresolved acquisition days " + ", ".join(errors))
     if not pending:

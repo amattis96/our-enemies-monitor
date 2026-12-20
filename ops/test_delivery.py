@@ -308,3 +308,40 @@ class Outcome(unittest.TestCase):
                                     env=dict(os.environ, GITHUB_REPOSITORY="test/repo", HEALTH=health,
                                              OLD=old, FAILED=failed, PENDING="0", OVERDUE="0", JOB_ERROR="false"))
             self.assertIn("state=" + target, result.stdout)
+
+    def test_isolated_retirement(self):
+        import json
+        import os
+        import quarantine as q
+        import textwrap
+        import supervisor as s
+        workflow = Path(".github/workflows/delivery.yml").read_text().split("  quarantine:\n")[1]
+        script = textwrap.dedent(workflow.split("python3 - <<'PY'\n")[1].split("\n          PY")[0])
+        for race in (True, False):
+            tip = 'f'*40
+            pr = dict(state='open', head=dict(ref="agent/ingest-fonte-28-" + 'a'*40,
+                      repo=dict(full_name=s.REPO), sha=tip), base=dict(ref="main"), number=125,
+                      labels=[], merged_at=None)
+            comments = [dict(user=dict(login=q.OWNER), body=q.PREFIX+" BLOCKED_HUMAN "+tip,
+                        created_at='2024-12-01T00:00:00Z', updated_at='2024-12-01T00:00:00Z', id=1)]
+            def write(args, **kw):
+                if "POST" in args:
+                    comments.append(dict(user=dict(login=q.BOT), body=json.loads(kw['input'])["body"]))
+                    if race:
+                        pr['head']['sha'] = 'b'*40
+                else:
+                    pr['state'] = 'closed'
+            def read(args, **kw):
+                path = args[-1]
+                if "issues/" in path:
+                    return json.dumps(comments)
+                if "files?" in path:
+                    return json.dumps([{"filename": "data/sources/S28.json", "status": "added"}])
+                return json.dumps(pr if "pulls/" in path else {"sha": "d"*40})
+            with patch.dict(os.environ, GITHUB_SHA="d"*40, GITHUB_REF="refs/heads/main",
+                            GITHUB_REPOSITORY=s.REPO, RETIRE_PR="125", RETIRE_HEAD=tip), \
+                    patch("subprocess.check_output", side_effect=read), patch("subprocess.run", side_effect=write):
+                expected = q.notice(q.verdict(pr, comments))
+                exec(script, {})
+                self.assertEqual(pr["state"], "open" if race else "closed")
+                self.assertEqual(comments[-1]["body"], expected)

@@ -3,7 +3,6 @@ import datetime as dt
 import json
 import os
 import re
-import subprocess
 from pathlib import Path
 
 OWNER = "amattis96"
@@ -75,45 +74,9 @@ def exclusions(root, closed, comments):
     return result
 
 
-def retire(number, tip):
-    from supervisor import REPO, api, pages, sync_allowed
-
-    def snapshot():
-        p = api(f"pulls/{number}")
-        if (not eligible(p) or p["state"] != "open" or p["head"]["sha"] != tip
-                or api("commits/main")["sha"] != os.environ["GITHUB_SHA"]):
-            return None, []
-        comments = list(pages(f"issues/{number}/comments"))
-        return verdict(p, comments), comments
-
-    v, comments = snapshot()
-    if not expired(v, dt.datetime.now(dt.timezone.utc).timestamp()):
-        return
-    p = api(f"pulls/{number}")
-    if not sync_allowed(p["head"]["ref"], list(pages(f"pulls/{number}/files"))):
-        raise ValueError("unexpected retirement inventory")
-
-    def write(method, path, **body):
-        subprocess.run(["gh", "api", "-X", method, f"repos/{REPO}/{path}", "--input", "-", "--silent"],
-                       input=json.dumps(body), text=True, timeout=60, check=True)
-
-    if not any(c["user"]["login"] == BOT and c["body"] == notice(v) for c in comments):
-        write("POST", f"issues/{number}/comments", body=notice(v))
-    latest, comments = snapshot()
-    if latest != v or not any(c["user"]["login"] == BOT and c["body"] == notice(v) for c in comments):
-        return
-    write("PATCH", f"pulls/{number}", state="closed")
-    closed = api(f"pulls/{number}")
-    if closed["state"] != "closed" or closed["merged_at"] or closed["head"]["sha"] != tip:
-        raise ValueError("retirement race")
-
-
 if __name__ == "__main__":
     from supervisor import REPO, pages
     if os.environ["GITHUB_REPOSITORY"] != REPO or os.environ["GITHUB_REF"] != "refs/heads/main":
         raise SystemExit("trusted main only")
-    if os.environ.get("RETIRE_PR"):
-        retire(int(os.environ["RETIRE_PR"]), os.environ["RETIRE_HEAD"])
-    else:
-        print(json.dumps(sorted(exclusions(Path("."), pages("pulls?state=closed&base=main"),
-                                           lambda n: list(pages(f"issues/{n}/comments"))))))
+    print(json.dumps(sorted(exclusions(Path("."), pages("pulls?state=closed&base=main"),
+                                       lambda n: list(pages(f"issues/{n}/comments"))))))

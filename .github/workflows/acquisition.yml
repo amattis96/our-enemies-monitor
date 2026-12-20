@@ -15,13 +15,15 @@ on:
 
 permissions:
   contents: read
-  statuses: write
+  statuses: read
 concurrency:
   group: oem-acquisition-writer
   cancel-in-progress: false
 
 jobs:
   reconcile:
+    outputs:
+      reports: ${{ steps.writer.outputs.reports }}
     if: github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && vars.AUTOMERGE_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -31,8 +33,47 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: ops
-      - name: Reconcile immutable acquisition packets against actual PRs
+      - id: writer
+        name: Reconcile immutable acquisition packets against actual PRs
         env:
           STATUS_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
         run: python3 ops/acquisition.py
+
+  record-invalid:
+    needs: reconcile
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && needs.reconcile.outputs.reports != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - name: Record input failures only on the current independent packet SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORTS: ${{ needs.reconcile.outputs.reports }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def api(path, body=None):
+              cmd = ["gh", "api", "repos/" + repo + "/" + path]
+              if body:
+                  cmd += ["-X", "POST", "--input", "-"]
+              return json.loads(subprocess.check_output(cmd, input=json.dumps(body).encode() if body else None, timeout=30))
+
+          for row in json.loads(os.environ["REPORTS"]):
+              day, sha, detail = row["day"], row["sha"], row["description"]
+              if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day) or not re.fullmatch("[0-9a-f]{40}", sha):
+                  raise ValueError("invalid packet ref")
+              if not re.fullmatch(r"(RETRY [12]|INVALID 3)/3 .{1,130}", detail):
+                  raise ValueError("invalid diagnostic")
+              if api("git/ref/heads/automation/acquisition-" + day)["object"]["sha"] != sha:
+                  continue
+              if not api("compare/main..." + sha + "?per_page=1")["ahead_by"]:
+                  continue
+              api("statuses/" + sha, dict(context="oem/acquisition/" + day, description=detail,
+                  state="failure" if detail.startswith("INVALID") else "pending",
+                  target_url=f"https://github.com/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}"))
+          PY
