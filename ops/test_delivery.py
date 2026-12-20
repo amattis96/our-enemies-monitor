@@ -1,5 +1,6 @@
 import json
 import tempfile
+from urllib.error import HTTPError
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +10,23 @@ from supervisor import Supervisor, reserve, staged, pending
 
 
 class Delivery(unittest.TestCase):
+    @patch("proof.time.sleep")
+    def test_retry_only_bad_responses(self, sleep):
+        from proof import digest
+        files = {path: digest(b"ok") for path in ["data/v1/index.json", "data/v1/articles.json", "timeline/"]}
+        calls = []
+        def get(path):
+            calls.append(path)
+            if path == "timeline/" or calls.count(path) == 1 and path.endswith("index.json"):
+                raise HTTPError(path, 503, "not ready", {}, None)
+            return b"ok"
+        result = verify({"sha": "abc", "files": files}, "abc", get)
+        self.assertEqual(result["data/v1/index.json"], "verified")
+        self.assertEqual(result["timeline/"], "HTTP_503")
+        self.assertEqual(calls.count("timeline/"), 4)
+        self.assertEqual(calls.count("data/v1/index.json"), 2)
+        self.assertEqual(calls.count("data/v1/articles.json"), 1)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -139,7 +157,7 @@ class Delivery(unittest.TestCase):
             if path.startswith("en/"):
                 return b"200 stale"
             return (self.root / (path + "index.html" if path.endswith("/") else path)).read_bytes()
-        result = verify(proof, "abc", get)
+        result = verify(proof, "abc", get, delays=())
         self.assertEqual(result["articles/ART-0011/"], "verified")
         self.assertEqual(result["en/articles/ART-0011/"], "mismatch")
         with self.assertRaises(ValueError):

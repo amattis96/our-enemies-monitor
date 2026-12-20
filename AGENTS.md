@@ -688,3 +688,5 @@ Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the o
 [Current tasks](docs/automation/TASKS.md) supersede earlier scheduler instructions. Only Delivery and auto-merge may refresh branches automatically. C-EXT must verify in a separate run. No change to release authority.
 
 Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
+
+Public proof retries only unresolved URLs after 5, 15 and 45 seconds within an eight-minute observation budget. Require exact hashes. Persistent errors retain HTTP status or mismatch in the queue and fail the run. No redeployment on a read error.
