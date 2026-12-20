@@ -1,0 +1,47 @@
+{
+  "id": "EXT-057",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-03",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: orientamento comune dei ministri dell'interno sulla politica dei visti verso la Russia"
+  },
+  "description": {
+    "it": "Il 3 dicembre 2026 i ministri dell'interno dell'UE hanno concordato un orientamento più restrittivo per i viaggi non essenziali dalla Russia e un maggiore scrutinio delle domande di visto, chiedendo la rapida attivazione del divieto per combattenti ed ex combattenti russi."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions"
+  ],
+  "geography": {
+    "it": "Unione europea; Russia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1 limitato all'accordo ministeriale documentato da R01; R02 e R03 descrivono il successivo stato negoziale."
+  },
+  "evidence_level": "E1",
+  "publisher": "Council of the EU",
+  "url": "https://www.consilium.europa.eu/en/meetings/jha/2026/12/03/",
+  "sources": [
+    "S25",
+    "WEB-EXT-114",
+    "WEB-EXT-115",
+    "WEB-EXT-116"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S25 OEM-20261214-001] OEM-20261214-001 (S25). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-03; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: L'accordo politico non equivale all'entrata in vigore del ventiduesimo pacchetto. Reuters ed Euronews l'11 dicembre riportano un successivo accordo preliminare degli ambasciatori, ancora soggetto ad adozione ministeriale. Nessun effetto operativo o responsabilità individuale accertati.",
+      "Sidecar note: Candidate only; targeted research, not exhaustive. Coverage ends on the documented event date."
+    ]
+  },
+  "provenance": []
+}
