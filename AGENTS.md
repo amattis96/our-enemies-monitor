@@ -686,3 +686,5 @@ Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the o
 [Acquisition contract](docs/automation/ACQUISITION.md) supersedes direct source PR creation by scheduled A for the supported targeted route. A saves and verifies evidence. Only the main-side writer creates or finds the source PR from that packet. Task C independently reviews both files and evidence before auto-merge. The two-file policy and all release restrictions remain in effect.
 
 [Current tasks](docs/automation/TASKS.md) supersede earlier scheduler instructions. Only Delivery and auto-merge may refresh branches automatically. C-EXT must verify in a separate run. No change to release authority.
+
+Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
