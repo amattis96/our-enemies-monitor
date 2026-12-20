@@ -22,6 +22,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      issues: read
     outputs:
       staged: ${{ steps.candidate.outputs.staged }}
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')) }}
@@ -57,9 +58,13 @@ jobs:
         if: steps.tip.outputs.current == 'true'
         run: pnpm install --frozen-lockfile
       - id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
         name: Find earliest archived, not-yet-ingested sidecar
         if: steps.tip.outputs.current == 'true'
         run: |
+          export EXCLUDED
+          EXCLUDED=$(python3 ops/quarantine.py)
           node --input-type=module <<'NODE'
           import { appendFileSync } from "node:fs";
           import { execFileSync } from "node:child_process";
@@ -76,7 +81,11 @@ jobs:
           if (archive.invalid.length) {
             throw new Error("Invalid archived sidecar; correct the archive before staging.");
           }
-          const next = archive.sidecars.find((sidecar) => !isIngested(sidecar.proposals, result.dataset));
+          const excluded = new Set(JSON.parse(process.env.EXCLUDED));
+          const pending = archive.sidecars.filter((s) => !isIngested(s.proposals, result.dataset));
+          const next = pending.find((s) => !excluded.has(s.proposals.source.code));
+          const skipped = pending.slice(0, pending.indexOf(next)).map((s) => s.proposals.source.code);
+          if (next) appendFileSync(process.env.GITHUB_OUTPUT, "skipped=" + skipped.join(" ") + "\n");
           if (!next) {
             appendFileSync(process.env.GITHUB_OUTPUT, "found=false\n");
             console.log("No pending archived sidecars.");
@@ -115,11 +124,18 @@ jobs:
         env:
           SIDECAR: ${{ steps.pending.outputs.path }}
           CODE: ${{ steps.pending.outputs.code }}
+          SKIPPED: ${{ steps.pending.outputs.skipped }}
           BRANCH: ${{ steps.pending.outputs.branch }}
         run: |
           set -euo pipefail
           git switch -c "$BRANCH"
-          node src/cli/ingest.ts "$SIDECAR" --json > /tmp/oem-ingest-plan.json
+          flags=()
+          for code in $SKIPPED; do
+            [[ "$code" =~ ^S[0-9]{2,3}$ ]] || exit 1
+            flags+=(--skip-pending "$code")
+            echo "Quarantined ingest $code" >> "$GITHUB_STEP_SUMMARY"
+          done
+          node src/cli/ingest.ts "$SIDECAR" "${flags[@]}" --json > /tmp/oem-ingest-plan.json
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const report = JSON.parse(readFileSync("/tmp/oem-ingest-plan.json", "utf8"));
@@ -133,7 +149,7 @@ jobs:
             process.exit(1);
           }
           NODE
-          pnpm ingest "$SIDECAR" --write
+          pnpm ingest "$SIDECAR" "${flags[@]}" --write
           pnpm format:data
           pnpm check
           git add -- data
@@ -187,6 +203,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
+      issues: read
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
