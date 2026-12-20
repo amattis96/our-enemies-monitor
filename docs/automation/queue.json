@@ -4,7 +4,7 @@
       "status": "missing"
     },
     "A:2026-12-20": {
-      "head": "784f8da962e86674856e7be38a81f4ce3f764175",
+      "head": "8f31b4be8b35ac3dc820277661b11facc01e69db",
       "pr": 97,
       "severity": "pending",
       "status": "pr_open"
@@ -134,7 +134,7 @@
       "status": "closed"
     },
     "pr:97": {
-      "head": "784f8da962e86674856e7be38a81f4ce3f764175",
+      "head": "8f31b4be8b35ac3dc820277661b11facc01e69db",
       "severity": "pending",
       "status": "review_or_merge"
     },
@@ -155,13 +155,8 @@
       "status": "superseded"
     },
     "sync:97:6d6fb7cd07be2fcac0dce955a25c0195a6d1601a:784f8da962e86674856e7be38a81f4ce3f764175": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "784f8da962e86674856e7be38a81f4ce3f764175",
-      "next": 1797786865,
-      "pr": 97,
-      "severity": "pending",
-      "status": "reserved"
+      "severity": "ok",
+      "status": "superseded"
     },
     "sync:97:90275958ff983842516b982394376cac6dbd1870:908e390b2e2f5618ac1dbfe900569a55ff1ca535": {
       "severity": "ok",
