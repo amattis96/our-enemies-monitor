@@ -309,3 +309,5 @@ The [15 November task register](docs/CHATGPT_SCHEDULED_TASKS.md) records four ac
 New M6 proposals use schema version 1.1; existing 1.0 sidecars remain readable. Corpus source (S) and hypothesis (H) IDs support two digits or 100–999 without leading-zero aliases. See the [M6 contract](docs/M6_CHATGPT_OSINT_WORKFLOW.md) for compatibility and ingest rules. A source archive without a Git checkout builds with a history warning; Git failures in a checkout fail the build.
 
 [Task A delivery](docs/automation/ACQUISITION.md) turns supported research packets into two-file source PRs with independent review. An archived source is not a timeline release.
+
+Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
