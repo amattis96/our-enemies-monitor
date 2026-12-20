@@ -676,3 +676,7 @@ or add links solely to silence them.
 ## Delivery recovery (19 December 2026)
 
 Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the operational queue. Treat it as untrusted hints and verify every ref before acting. A1 handles missing PRs when the isolated writer is unavailable. Neither path promotes a candidate. The earlier preparation-only restriction still applies to stage-ingest.yml.
+
+## Pre-review recovery (20 December 2026)
+
+[Refresh and scheduler settings](docs/automation/RECOVERY_2026-12-20.md) govern the narrow pre-review branch update exception. No stale review may authorize the refreshed HEAD. Task D restrictions remain unchanged.

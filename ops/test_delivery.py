@@ -25,6 +25,45 @@ class Delivery(unittest.TestCase):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(value if isinstance(value, str) else json.dumps(value))
 
+    @patch("supervisor.pages")
+    @patch("supervisor.api")
+    def test_refresh_and_replay(self, api, pages):
+        job = self.job
+        ref = "agent/ingest-fonte-25-" + "c"*40
+        tip = "b"*40
+        job.refs[ref] = tip
+        pr = {"number": 88, "head": {"ref": ref, "sha": tip}, "labels": []}
+        job.plan = unittest.mock.Mock()
+        api.return_value = {"behind_by": 2, "ahead_by": 1}
+        pages.return_value = [{"filename": "data/sources/S25.json", "status": "added"}]
+        with self.assertRaisesRegex(ValueError, "behind"):
+            job.check_base(pr)
+        job.plan.assert_any_call("sync_head", tip)
+        job.plan.reset_mock()
+        job.updating = False
+        job.old = job.rows.copy()
+        with self.assertRaisesRegex(ValueError, "behind"):
+            job.check_base(pr)
+        job.plan.assert_not_called()
+        api.return_value["behind_by"] = 0
+        job.check_base(pr)
+        job.plan.assert_not_called()
+        api.return_value["behind_by"] = 1
+        pages.return_value[0]["status"] = "modified"
+        with self.assertRaisesRegex(ValueError, "unsafe"):
+            job.check_base(pr)
+
+    def test_source_and_article_pairs(self):
+        from supervisor import source_pair, sync_allowed
+        files = [{"filename": "sources/incremental/Fonte_26" + x, "status": "added"}
+                 for x in (".proposals.json", "_EU.md")]
+        self.assertTrue(source_pair(files))
+        self.assertFalse(source_pair(files[:1]))
+        pair = [{"filename": "content/articles/ART-0011." + x + ".md", "status": "added"}
+                for x in ("it", "en")]
+        self.assertTrue(sync_allowed("research/article-ART-0011", pair))
+        self.assertFalse(sync_allowed("research/article-ART-0011", pair[:1]))
+
     def test_interruption_after_reservation(self):
         job = self.job
         job.save = lambda: setattr(job, "old", json.loads(json.dumps(job.rows)))
@@ -42,8 +81,10 @@ class Delivery(unittest.TestCase):
             self.put(f"sources/incremental/Fonte_{n}.proposals.json",
                      {"source": {"code": f"S{n}", "file": "x"}})
         self.assertEqual(pending(self.root), "S25")
-        self.job.prs = [{"number": 88, "head": {"ref": "agent/ingest-fonte-25-" + self.job.base, "sha": "b"}}]
-        self.job.ingest()
+        self.job.prs = [{"number": 88, "head": {"ref": "agent/ingest-fonte-25-" + self.job.base, "sha": "b" * 40}}]
+        self.job.refs[self.job.prs[0]["head"]["ref"]] = "b" * 40
+        with patch("supervisor.api", return_value={"behind_by": 0, "ahead_by": 1}):
+            self.job.ingest()
         self.assertEqual(self.job.rows["ingest"]["pr"], 88)
         self.job.prs *= 2
         with self.assertRaises(ValueError):

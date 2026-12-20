@@ -107,6 +107,26 @@ def staged(branch, base, head):
     return run
 
 
+def sync_allowed(ref, files):
+    if not files or any(f["status"] != "added" for f in files):
+        return False
+    paths = {f["filename"] for f in files}
+    art = re.fullmatch(r"research/article-(ART-\d{4})", ref)
+    if art:
+        return paths == {f"content/articles/{art[1]}.{lang}.md" for lang in ("it", "en")}
+    src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
+    return bool(src and f"data/sources/S{src[1]}.json" in paths and
+                all(re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", p) for p in paths))
+
+
+def source_pair(files):
+    if len(files) != 2 or any(f["status"] != "added" for f in files):
+        return False
+    a, b = sorted(f["filename"] for f in files)
+    match = re.fullmatch(r"sources/incremental/(Fonte_\d{2,3})\.proposals\.json", a)
+    return bool(match and b.startswith("sources/incremental/" + match[1] + "_") and b.endswith(".md"))
+
+
 def receipt(pr, repo=REPO):
     return (pr["base"]["ref"] == "main" and (pr["head"]["repo"] or {}).get("full_name") == repo)
 
@@ -167,6 +187,35 @@ class Supervisor:
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             print(f"{key}={value}", file=out)
 
+    def check_base(self, pr):
+        n, head = pr["number"], pr["head"]
+        ref, tip = head["ref"], head["sha"]
+        if pr.get("draft") or self.refs.get(ref) != tip:
+            raise ValueError(f"draft or changed ref #{n}")
+        if not re.fullmatch(r"[a-f0-9]{40}", tip):
+            raise ValueError("invalid head")
+        diff = api(f"compare/{self.base}...{tip}?per_page=1")
+        if diff["behind_by"] == 0 and diff["ahead_by"] > 0:
+            return
+        if not diff["behind_by"] or diff["ahead_by"] < 1:
+            raise ValueError(f"empty PR #{n}")
+        key = f"sync:{n}:{self.base}:{tip}"
+        self.record(key, "behind", True, pr=n, head=tip, behind=diff["behind_by"])
+        if (n not in (64, 84, 86, 87) and not any(l["name"] == "automerge:hold" for l in pr["labels"])
+                and not getattr(self, "updating", False)):
+            files = list(pages(f"pulls/{n}/files"))
+            if not sync_allowed(ref, files):
+                raise ValueError(f"unsafe sync #{n}")
+            state = self.old.get(key, {}).copy()
+            status = reserve(state, self.now)
+            self.rows[key].update(state)
+            self.rows[key]["status"] = status
+            if status == "reserved":
+                self.updating = True
+                self.plan("sync_pr", n)
+                self.plan("sync_head", tip)
+        raise ValueError(f"behind main #{n}")
+
     def ingest(self):
         code = pending(self.root)
         self.record("ingest", "pending", base=self.base)
@@ -178,9 +227,7 @@ class Supervisor:
         if opened:
             if len(opened) != 1 or not opened[0]["head"]["ref"].startswith(f"agent/ingest-fonte-{code[1:]}-"):
                 raise ValueError("competing ingest")
-            if opened[0].get("draft") or opened[0]["head"]["ref"] != branch:
-                self.record("ingest", "draft_or_behind", True, pr=opened[0]["number"])
-                return
+            self.check_base(opened[0])
             self.record("ingest:" + opened[0]["head"]["ref"] + ":open", "pr_open", pr=opened[0]["number"])
             self.record("ingest", "pr_open", pr=opened[0]["number"], head=opened[0]["head"]["sha"])
             return
@@ -263,18 +310,23 @@ class Supervisor:
             if dt.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00")).astimezone(ROME).date() != today.date():
                 continue
             files = list(pages(f"pulls/{pr['number']}/files"))
-            if len(files) == 2 and not pr["draft"] and all(f["status"] == "added" for f in files):
-                names = sorted(f["filename"] for f in files)
-                match = re.fullmatch(r"sources/incremental/(Fonte_\d{2,3})\.proposals\.json", names[0])
-                if match and names[1].startswith("sources/incremental/" + match[1] + "_") and names[1].endswith(".md"):
-                    self.record(key, "pr_open", pr=pr["number"], head=pr["head"]["sha"])
-                    return
+            if not pr["draft"] and source_pair(files):
+                self.record(key, "pr_open", pr=pr["number"], head=pr["head"]["sha"])
+                return
         since = today.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc)
         archived = api("commits?sha=" + self.base + "&path=sources/incremental&since=" +
                        since.strftime("%Y-%m-%dT%H:%M:%SZ"))
         if archived:
-            self.record(key, "archive_activity", sha=archived[0]["sha"])
-            return
+            self.record("archive:" + day, "activity", sha=archived[0]["sha"])
+            for p in pages("pulls?state=closed&base=main&sort=updated&direction=desc"):
+                if dt.datetime.fromisoformat(p["updated_at"].replace("Z", "+00:00")) < since:
+                    break
+                if (receipt(p) and p.get("merged_at") and p["head"]["ref"].startswith("research/")
+                        and dt.datetime.fromisoformat(p["created_at"].replace("Z", "+00:00")) >= since):
+                    files = list(pages(f"pulls/{p['number']}/files"))
+                    if source_pair(files):
+                        self.record(key, "merged", pr=p["number"], head=p["head"]["sha"])
+                        return
         ref = self.refs.get("automation/no-result-" + day)
         if ref:
             body = json.loads(read(f"docs/automation/no-result/{day}.json", ref)[0])
@@ -283,7 +335,8 @@ class Supervisor:
                     and all(isinstance(url, str) and url.startswith("https://") for url in body["sources"])):
                 self.record(key, "negative_pending_review", head=ref)
                 return
-        self.record(key, "missing", True)
+        packet = self.refs.get("automation/acquisition-" + day)
+        self.record(key, "awaiting_PR" if packet else "missing", True, packet=packet)
 
     def review(self):
         for pr in self.prs:
@@ -292,6 +345,8 @@ class Supervisor:
                 continue
             created = dt.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
             late = (NOW - created).total_seconds() > 86400
+            if re.fullmatch(r"research/article-ART-\d{4}", ref):
+                self.guard("base:" + str(pr["number"]), lambda: self.check_base(pr))
             self.record("pr:" + str(pr["number"]), "overdue" if late else "review_or_merge",
                         late, head=pr["head"]["sha"])
 
@@ -338,10 +393,12 @@ class Supervisor:
             if key.startswith("pr:") and self.old[key]["status"] != "closed":
                 self.record(key, "closed")
         for key in self.old.keys() - self.rows.keys():
-            if key.startswith(("ingest:", "deploy:", "proof:")) and self.base not in key:
+            if key.startswith(("sync:", "base:")) or (key.startswith(("ingest:", "deploy:", "proof:")) and self.base not in key):
                 self.record(key, "superseded")
         self.save()
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+            for key in self.errors:
+                print("-", key, self.rows[key]["status"], file=out)
             print("## Delivery audit\n\nMain", self.base, "\n\nFailed or awaiting recovery:", len(self.errors),
                   "\n\n[Queue](https://github.com/" + REPO + "/blob/" + STATE + "/" + FILE + ")", file=out)
 

@@ -23,6 +23,8 @@ jobs:
       blob: ${{ steps.plan.outputs.blob }}
       create: ${{ steps.plan.outputs.create }}
       failures: ${{ steps.plan.outputs.failures }}
+      sync_pr: ${{ steps.plan.outputs.sync_pr }}
+      sync_head: ${{ steps.plan.outputs.sync_head }}
       stage: ${{ steps.plan.outputs.stage }}
       rebuild: ${{ steps.plan.outputs.rebuild }}
       rerun: ${{ steps.plan.outputs.rerun }}
@@ -137,3 +139,29 @@ jobs:
           fi
           lookup | jq -e --arg sha "$HEAD" --arg repo "$GITHUB_REPOSITORY" \
             'length == 1 and .[0].state == "open" and .[0].head.sha == $sha and .[0].head.repo.full_name == $repo and .[0].draft == false'
+
+  refresh:
+    needs: [scan, checkpoint]
+    if: success() && github.ref == 'refs/heads/main' && vars.AUTOMERGE_ENABLED != 'false' && needs.scan.outputs.sync_pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - name: Update one stale branch before independent review
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+          PR: ${{ needs.scan.outputs.sync_pr }}
+          TIP: ${{ needs.scan.outputs.sync_head }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GH_TOKEN" ]] || { echo "::error::Missing AUTOMERGE_TOKEN. A1 fallback required."; exit 1; }
+          [[ "$PR" =~ ^[1-9][0-9]*$ && "$TIP" =~ ^[a-f0-9]{40}$ ]]
+          case "$PR" in 64|84|86|87) exit 1 ;; esac
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/pulls/$PR" | jq -e --arg tip "$TIP" --arg repo "$GITHUB_REPOSITORY" '
+            .state=="open" and .draft==false and .base.ref=="main" and
+            .head.sha==$tip and .head.repo.full_name==$repo and
+            (.head.ref | test("^(agent/ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|research/article-ART-[0-9]{4})$")) and
+            all(.labels[]; .name!="automerge:hold")'
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh api -X PUT "$repo/pulls/$PR/update-branch" -f expected_head_sha="$TIP"
