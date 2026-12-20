@@ -1130,3 +1130,5 @@ When a Markdown header is absent, `src/site/research.ts` reads the corresponding
 [Task split](automation/TASKS.md) separates event verification from general review. Delivery owns pre-review refresh, operational severity, credential alerts and public checks.
 
 Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
+
+Public proof retries only unresolved URLs after 5, 15 and 45 seconds within an eight-minute observation budget. Require exact hashes. Persistent errors retain HTTP status or mismatch in the queue and fail the run. No redeployment on a read error.
