@@ -1,0 +1,36 @@
+name: Deliver acquisition
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ops/acquisition.py"
+      - ".github/workflows/acquisition.yml"
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_run:
+    workflows: ["Delivery supervisor"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: oem-acquisition-writer
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && vars.AUTOMERGE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: ops
+      - name: Reconcile immutable acquisition packets against actual PRs
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+        run: python3 ops/acquisition.py
