@@ -10,6 +10,7 @@ import {
   RELATION_CLASS_GROUP,
   type Review,
 } from "../model/index.ts";
+import { aiEventEligible } from "./event-release.ts";
 import {
   consistentEvidence,
   hasOriginalProvenance,
@@ -94,6 +95,9 @@ export function validateDataFiles(
   const sourceIds = ids("sources");
   const nodeIds = new Set([...eventIds, ...entityIds]);
   const pathOf = (id: string) => fileOf.get(id) ?? id;
+  for (const event of dataset.events)
+    if (event.review.status === "ai_verified" && !aiEventEligible(event, dataset.sources))
+      error(pathOf(event.id), "Invalid AI event release");
   const checkRefs = (owner: string, label: string, refs: string[], valid: Set<string>) => {
     for (const ref of refs) {
       if (!valid.has(ref)) error(pathOf(owner), `${label} "${ref}" does not exist`);

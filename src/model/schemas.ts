@@ -247,7 +247,13 @@ export const Event = z.strictObject({
   url: Url.nullable().describe("URL of the reference document; null when absent."),
   sources: sourceRefs,
   known_issues: z.array(KnownIssue).describe("Issues the corpus itself reports about this record."),
-  review,
+  review: Review.extend({
+    status: z
+      .enum([...REVIEW_STATUSES, "ai_verified"])
+      .describe(
+        "AI verification is limited to eligible incremental events. It is not human approval.",
+      ),
+  }).describe("Editorial review state of the event."),
   provenance,
 });
 
@@ -506,7 +512,8 @@ export const Exposure = z.strictObject({
 
 export type LocalizedText = z.infer<typeof LocalizedText>;
 export type ProvenanceEntry = z.infer<typeof ProvenanceEntry>;
-export type Review = z.infer<typeof Review>;
+export type StandardReview = z.infer<typeof Review>;
+export type Review = StandardReview | z.infer<typeof Event>["review"];
 export type KnownIssue = z.infer<typeof KnownIssue>;
 export type Event = z.infer<typeof Event>;
 export type Entity = z.infer<typeof Entity>;
