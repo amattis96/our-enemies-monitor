@@ -1125,4 +1125,6 @@ When a Markdown header is absent, `src/site/research.ts` reads the corresponding
 
 ### Acquisition reconciliation (20 December 2026)
 
-[Deliver acquisition](docs/automation/ACQUISITION.md) serializes main-side GitHub writes from saved research, binds each pair to the packet date and baseline, and verifies the PR against the actual blobs. Task C and auto-merge retain their existing gates.
+[Deliver acquisition](docs/automation/ACQUISITION.md) serializes main-side GitHub writes from saved research, binds each pair to the packet date, allocates from current main and verifies the PR receipt after C edits. Task C and auto-merge retain their existing gates.
+
+[Task split](automation/TASKS.md) separates event verification from general review. Delivery owns pre-review refresh, operational severity, credential alerts and public checks.

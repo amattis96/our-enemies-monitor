@@ -149,23 +149,9 @@ Read `data/v1/vocabulary.json` first: it defines evidence levels (kinds of basis
 
 **Full design, data model, validation rules and milestones:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contributor and agent rules: [AGENTS.md](AGENTS.md).
 
-## M6: four active ChatGPT research and integration tasks
+## M6 delivery automation
 
-**Verified 15 November 2026:** four ChatGPT product automations are enabled,
-independently of repository GitHub Actions, in the `Europe/Rome` timezone:
-
-| Task | Schedule | Responsibility |
-| --- | --- | --- |
-| **A: OSINT & Ingest** | **Daily 00:30** | Research with 72-hour overlap, immutable `Fonte_XX` Markdown + schema 1.1 sidecar PR; separately prepare a data-only `agent/ingest-*` PR for an earlier **merged** pending sidecar when an executable environment is available |
-| **B: Editorial** | **Mon/Wed/Fri 02:00** | Independently research one substantial European case and propose a sourced IT/EN article pair with real translation hashes; editorial status remains `needs_review` |
-| **C: Review & Fix** | **Mon/Wed/Fri 03:30** | Independently review evidence and CI, correct supported problems, optionally mark a qualifying article `ai_verified` with provenance or create a status-only publication PR for an older draft, and leave an exact-HEAD handoff |
-| **D: Approval & Merge** | **Mon/Wed/Fri 05:00** | Recheck C handoff, diff, risk, freshness, `check` and `evidence-diff`; sequentially squash-merge eligible PRs and verify CI/Pages on the new main HEAD |
-
-See the [scheduled task register](docs/CHATGPT_SCHEDULED_TASKS.md),
-[verbatim active prompts](docs/automation/CHATGPT_TASK_PROMPTS.md) and
-[run log contract](docs/automation/TASK_RUN_LOG.md).
-The tasks run in ChatGPT; neither the prompts nor the schedule in these
-Markdown files automatically configure the ChatGPT scheduler.
+[Production tasks and exact schedules](docs/automation/TASKS.md) cover A evidence, B bilingual articles, C review and C-EXT event verification. [GitHub Delivery](docs/automation/DELIVERY.md) handles staging recovery, branch refresh, alerts and public verification. [Acquisition](docs/automation/ACQUISITION.md) assigns numbers on delivery.
 
 **Autonomy is gated:** since 21 November 2026 the `auto-merge.yml` GitHub
 workflow is the only merger ([details](docs/automation/AUTO_MERGE.md)): it
@@ -201,7 +187,7 @@ only to mark an article or translation `reviewed` or set
 ~~~mermaid
 flowchart TD
     A["A: OSINT (daily)"] --> S["Source MD + sidecar PR"]
-    A --> I["Archived sidecar → data-only ingest PR"]
+    S --> I["Archived sidecar → data-only ingest PR"]
     B["B: investigations (Mon/Wed/Fri)"] --> R["IT/EN article PR"]
     S --> C["C: review + fixes"]
     I --> C

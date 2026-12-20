@@ -1,5 +1,8 @@
 name: Delivery supervisor
 on:
+  push:
+    branches: [main]
+    paths: ["ops/supervisor.py", ".github/workflows/delivery.yml"]
   schedule:
     - cron: "9,39 * * * *"
   workflow_dispatch:
@@ -22,6 +25,9 @@ jobs:
       changed: ${{ steps.plan.outputs.changed }}
       blob: ${{ steps.plan.outputs.blob }}
       create: ${{ steps.plan.outputs.create }}
+      deferred: ${{ steps.plan.outputs.deferred }}
+      pending: ${{ steps.plan.outputs.pending }}
+      overdue: ${{ steps.plan.outputs.overdue }}
       failures: ${{ steps.plan.outputs.failures }}
       sync_pr: ${{ steps.plan.outputs.sync_pr }}
       sync_head: ${{ steps.plan.outputs.sync_head }}
@@ -50,6 +56,9 @@ jobs:
 
   checkpoint:
     needs: scan
+    if: needs.scan.outputs.deferred != 'yes'
+    outputs:
+      current: ${{ steps.persist.outputs.current }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -60,7 +69,8 @@ jobs:
         with:
           name: delivery-plan-${{ github.run_attempt }}
           path: ${{ runner.temp }}/delivery
-      - env:
+      - id: persist
+        env:
           GH_TOKEN: ${{ github.token }}
           CREATE: ${{ needs.scan.outputs.create }}
           CHANGED: ${{ needs.scan.outputs.changed }}
@@ -71,7 +81,12 @@ jobs:
         run: |
           set -euo pipefail
           repo="repos/$GITHUB_REPOSITORY"
-          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          actual=$(gh api "$repo/commits/main" --jq .sha)
+          if [[ "$actual" != "$GITHUB_SHA" ]]; then
+            echo "Deferred to next scan after main advanced"
+            exit 0
+          fi
+          echo current=yes >> "$GITHUB_OUTPUT"
           if [[ "$CHANGED" == yes ]]; then
             file="$RUNNER_TEMP/delivery/queue.json"
             test -f "$file" && test ! -L "$file" || exit 1
@@ -97,6 +112,7 @@ jobs:
           fi
 
   outcome:
+    if: needs.checkpoint.outputs.current == 'yes'
     needs: [scan, checkpoint]
     runs-on: ubuntu-latest
     steps:
@@ -106,7 +122,7 @@ jobs:
 
   open-ingest:
     needs: [scan, checkpoint]
-    if: success() && github.ref == 'refs/heads/main' && needs.scan.outputs.branch != ''
+    if: success() && needs.checkpoint.outputs.current == 'yes' && github.ref == 'refs/heads/main' && needs.scan.outputs.branch != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {}
@@ -123,7 +139,11 @@ jobs:
           [[ "$BRANCH" =~ ^agent/ingest-fonte-[0-9]{2,3}-$GITHUB_SHA$ ]]
           [[ "$HEAD" =~ ^[0-9a-f]{40}$ && "$RUN" =~ ^[0-9]+$ ]]
           repo="repos/$GITHUB_REPOSITORY"
-          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          actual=$(gh api "$repo/commits/main" --jq .sha)
+          if [[ "$actual" != "$GITHUB_SHA" ]]; then
+            echo "Deferred to next scan after main advanced"
+            exit 0
+          fi
           test "$(gh api "$repo/git/ref/heads/$BRANCH" --jq .object.sha)" = "$HEAD"
           lookup() {
             gh api -X GET "$repo/pulls" -f state=all -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$BRANCH"
@@ -142,7 +162,7 @@ jobs:
 
   refresh:
     needs: [scan, checkpoint]
-    if: success() && github.ref == 'refs/heads/main' && vars.AUTOMERGE_ENABLED != 'false' && needs.scan.outputs.sync_pr != ''
+    if: success() && needs.checkpoint.outputs.current == 'yes' && github.ref == 'refs/heads/main' && vars.AUTOMERGE_ENABLED != 'false' && needs.scan.outputs.sync_pr != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {}
@@ -161,7 +181,62 @@ jobs:
           gh api "$repo/pulls/$PR" | jq -e --arg tip "$TIP" --arg repo "$GITHUB_REPOSITORY" '
             .state=="open" and .draft==false and .base.ref=="main" and
             .head.sha==$tip and .head.repo.full_name==$repo and
-            (.head.ref | test("^(agent/ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|research/article-ART-[0-9]{4})$")) and
+            (.head.ref | test("^(agent/ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|research/article-ART-[0-9]{4}|research/fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2})$")) and
             all(.labels[]; .name!="automerge:hold")'
-          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          actual=$(gh api "$repo/commits/main" --jq .sha)
+          if [[ "$actual" != "$GITHUB_SHA" ]]; then
+            echo "Deferred to next scan after main advanced"
+            exit 0
+          fi
           gh api -X PUT "$repo/pulls/$PR/update-branch" -f expected_head_sha="$TIP"
+
+  tracking:
+    needs: [scan, checkpoint, refresh, open-ingest]
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && needs.scan.outputs.deferred != 'yes' && (needs.checkpoint.outputs.current == 'yes' || contains(needs.*.result, 'failure'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      issues: write
+    steps:
+      - name: Check writer credential without logging response headers
+        id: health
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          status=unavailable
+          if [[ -n "$GH_TOKEN" ]] && headers=$(gh api --include "repos/$GITHUB_REPOSITORY" 2>/dev/null); then
+            expiry=$(awk 'tolower($1)=="github-authentication-token-expiration:" {$1=""; print; exit}' <<< "$headers" | tr -d '\r')
+            status=unknown
+            if [[ -n "$expiry" ]] && epoch=$(date -u -d "$expiry" +%s); then
+              status=ok
+              if ((epoch <= $(date -u +%s) + 1209600)); then status=expires_within_14_days; fi
+            fi
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [[ "$status" != ok ]]; then echo "::warning::Writer token status $status"; fi
+      - name: Maintain one incident issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEALTH: ${{ steps.health.outputs.status }}
+          FAILED: ${{ needs.scan.outputs.failures }}
+          PENDING: ${{ needs.scan.outputs.pending }}
+          OVERDUE: ${{ needs.scan.outputs.overdue }}
+          JOB_ERROR: ${{ contains(needs.*.result, 'failure') }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          title="OEM delivery monitor"
+          rows=$(gh api --paginate "$repo/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" --jq '.[] | select(.title=="OEM delivery monitor" and .user.login=="github-actions[bot]" and (.pull_request|not)) | .number')
+          id=$(head -1 <<< "$rows")
+          state=open
+          if [[ "$FAILED" == 0 && "$OVERDUE" == 0 && "$JOB_ERROR" == false && "$HEALTH" == ok ]]; then state=closed; fi
+          body="Active failures $FAILED. Pending $PENDING. Overdue $OVERDUE. Job failure $JOB_ERROR. Writer token $HEALTH. [Queue](https://github.com/$GITHUB_REPOSITORY/blob/automation/oem-state/docs/automation/queue.json) · [Runs](https://github.com/$GITHUB_REPOSITORY/actions/workflows/delivery.yml)"
+          if [[ -n "$id" ]]; then
+            existing=$(gh api "$repo/issues/$id" --jq '.state+" "+.body')
+            if [[ "$existing" != "$state $body" ]]; then
+              gh api -X PATCH "$repo/issues/$id" -f state="$state" -f body="$body" --silent
+            fi
+          elif [[ "$state" == open ]]; then
+            gh api -X POST "$repo/issues" -f title="$title" -f body="$body" --silent
+          fi

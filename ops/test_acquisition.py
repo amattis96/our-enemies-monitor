@@ -23,7 +23,7 @@ class Acquisition(unittest.TestCase):
         self.assertEqual(len(self.files), 2)
         doc = json.loads(self.files["sources/incremental/Fonte_26.proposals.json"])
         self.assertIn(doc["source"]["file"], self.files)
-        self.assertEqual(doc["source"]["coverage"]["end"], self.packet["cutoff"])
+        self.assertEqual(doc["source"]["coverage"]["end"], self.day)
         self.assertTrue(all(k.startswith(a.ROOT) for k in self.files))
 
     def test_incomplete(self):
@@ -69,7 +69,40 @@ class Acquisition(unittest.TestCase):
         post.side_effect = create
         for _ in range(2):
             self.assertEqual(a.deliver(self.day, self.sha, self.main), pr["html_url"])
+        self.files[next(k for k in self.files if k.endswith(".md"))] += "C revision"
+        self.assertEqual(a.deliver(self.day, self.sha, self.main), pr["html_url"])
         pr.update(state="closed", merged_at=None)
-        with self.assertRaisesRegex(ValueError, "closed"):
-            a.deliver(self.day, self.sha, self.main)
+        self.assertIn("REJECTED", a.deliver(self.day, self.sha, self.main))
         self.assertEqual(post.call_count, 1)
+
+    def test_many(self):
+        item = self.packet["delivery"]
+        self.packet["delivery"] = dict(version=1, baseline="S25",
+                                       operations=[item, dict(item, fact="A second fact")])
+        doc = json.loads(a.render(self.packet, self.day)[a.ROOT + "Fonte_26.proposals.json"])
+        self.assertEqual(len(doc["references"]), 2)
+        self.assertEqual(len(set(x["ref"] for x in doc["operations"])), 2)
+
+    @patch("acquisition.ref")
+    @patch("acquisition.api")
+    @patch("acquisition.pages")
+    @patch("acquisition.read")
+    def test_wait_rejection_and_renumbering(self, read, pages, api, ref):
+        prior = dict(number=97, state="open", head={"repo": {"full_name": a.REPO},
+                     "ref": "research/fonte-26-2026-12-19"}, merged_at=None)
+        pages.side_effect = lambda path: ([{"filename": a.ROOT + "Fonte_26.proposals.json"}]
+                                            if path.endswith("files") else [prior])
+        latest = 25
+        api.side_effect = lambda path: ([{"name": f"Fonte_{latest}.proposals.json"}]
+                                        if path.startswith("contents") else {"behind_by": 0})
+        read.side_effect = lambda path, sha: ((json.dumps(self.packet).encode() if path.startswith("docs/")
+                                              else b'{"source":{"coverage":{"end":"2026-12-03"}}}'), "")
+        ref.side_effect = lambda name: self.sha if name.startswith(a.PREFIX) else None
+        self.assertEqual(a.deliver(self.day, self.sha, self.main), "WAIT #97")
+        prior["state"] = "closed"
+        for latest in [25, 26]:
+            with patch("acquisition.verify_pair", side_effect=ValueError("captured")) as check:
+                ref.side_effect = lambda name: self.sha
+                with self.assertRaisesRegex(ValueError, "captured"):
+                    a.deliver(self.day, self.sha, self.main)
+                self.assertIn(a.ROOT + f"Fonte_{latest+1}.proposals.json", check.call_args.args[1])
