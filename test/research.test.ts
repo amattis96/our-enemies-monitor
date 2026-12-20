@@ -2,6 +2,17 @@ import { describe, expect, it } from "vitest";
 import { archivedResearch } from "../src/site/research.ts";
 
 describe("documentary OSINT archive", () => {
+  it("includes plain Markdown reports with validated sidecars exactly once", () => {
+    const sources = archivedResearch();
+    for (const id of ["S23", "S24", "S25"]) {
+      expect(sources.filter((item) => item.id === id)).toHaveLength(1);
+    }
+    const report = sources.find((item) => item.id === "S25");
+    expect(report?.createdAt).toBe("2026-12-14");
+    expect(report?.title).toContain("Aggiornamento OSINT mirato");
+    expect(report?.url).toContain("/sources/incremental/Fonte_25_");
+  });
+
   it("lists recent committed source documents separately from canonical data", () => {
     const sources = archivedResearch();
     expect(sources.some((item) => item.id === "S10" && item.kind === "incremental")).toBe(true);
