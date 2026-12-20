@@ -14,3 +14,5 @@ A GitHub schedule can be delayed. No mechanism here can execute ChatGPT itself, 
 The read-only scanner uploads a plan. The isolated checkpoint job writes only the fixed queue path before dispatch. A distinct outcome job fails on outstanding obligations. The PR writer never checks out code. A declared merged pair missing from the build fails even if the remaining live hashes match.
 
 [Exact scheduler settings and rollback](SCHEDULER_2026-12-19.md). The scheduled times describe opportunities to run, not delivery guarantees.
+
+[20 December recovery and exact runtime prompts](RECOVERY_2026-12-20.md) supersede earlier refresh and scheduler settings. The scan compares actual Git ancestry before requesting one pre-review update.
