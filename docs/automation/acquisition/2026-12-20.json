@@ -1,0 +1,72 @@
+{
+  "day": "2026-12-20",
+  "base": "4ada15d818ffe3d8e1063f1893a9f2c193105664",
+  "window": {
+    "start": "2026-11-30",
+    "end": "2026-12-20"
+  },
+  "cutoff": "2026-12-03",
+  "claim": {
+    "date": "2026-12-14",
+    "fact": "Il Consiglio UE ha inserito tre persone e l'entità Shahid Kaveh nel regime di misure restrittive contro gli attacchi informatici.",
+    "attribution": "Il Consiglio attribuisce all'unità attività di sabotaggio informatico in Francia; l'Iran ha contestato le accuse francesi.",
+    "evidence": "E1 per designazione amministrativa; E2 per attribuzione istituzionale."
+  },
+  "references": [
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202602748#page=5",
+      "title": "Council Implementing Regulation (EU) 2026/2748",
+      "publisher": "Official Journal of the European Union",
+      "date": "2026-12-14",
+      "locator": "Annex, B, entry 13; page 5/5",
+      "riscontro": "Designazione Shahid Kaveh; motivazioni istituzionali."
+    },
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202602748#page=2",
+      "title": "Council Implementing Regulation (EU) 2026/2748",
+      "publisher": "Official Journal of the European Union",
+      "date": "2026-12-14",
+      "locator": "Annex A, entry 28, page 2/5; entry 30 also read on page 4 and entry 29 on Publications Office page 3",
+      "riscontro": "Designazioni individuali."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/cyber-attacks-council-lists-four-iranian-individuals-and-entity-over-recent-hacks-against-france-and-the-eu/pdf/",
+      "title": "Attacchi informatici: il Consiglio inserisce in elenco tre persone e un'entità iraniane",
+      "publisher": "Consiglio UE",
+      "date": "2026-12-14",
+      "locator": "Comunicato 1069/26",
+      "riscontro": "Conferma delle quattro designazioni e delle misure."
+    },
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/14/eu-adopts-sanctions-against-iran-over-french-supermarket-cyber-attack",
+      "title": "EU adopts sanctions against Iran over French supermarket cyber attack",
+      "publisher": "Reuters via Internazionale",
+      "date": "2026-12-14",
+      "locator": "Articolo, apertura e paragrafi sulle designazioni",
+      "riscontro": "Riscontro giornalistico dell'adozione, non verifica forense."
+    },
+    {
+      "url": "https://www.reuters.com/world/middle-east/eu-sanction-3-iranians-entity-over-french-supermarket-cyber-attack-diplomats-say-2026-12-10/",
+      "title": "EU to sanction 3 Iranians, entity over French supermarket cyber attack, diplomats say",
+      "publisher": "Reuters",
+      "date": "2026-12-10",
+      "locator": "Estratto indicizzato, posizione del ministero iraniano",
+      "riscontro": "Contestazione delle accuse, non confutazione forense."
+    }
+  ],
+  "limits": [
+    "Nessuna verifica forense indipendente o accertamento penale.",
+    "Pagina ELI HTML protetta da verifica JavaScript; consultate pagine PDF indicizzate.",
+    "Ricerca mirata, non esaustiva; nessun avanzamento del cutoff."
+  ],
+  "dedup": {
+    "preliminary": "S25 riguarda politica visti Russia, non questa designazione; sidecar S26 assente su main (404); nessuna PR fonte odierna nei risultati. Dedup semantico e inventario completo da verificare in CONSEGNA."
+  },
+  "coverage": {
+    "effective_dates": [
+      "2026-12-10",
+      "2026-12-14"
+    ],
+    "complete": false
+  }
+}
