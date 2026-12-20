@@ -680,3 +680,7 @@ Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the o
 ## Pre-review recovery (20 December 2026)
 
 [Refresh and scheduler settings](docs/automation/RECOVERY_2026-12-20.md) govern the narrow pre-review branch update exception. No stale review may authorize the refreshed HEAD. Task D restrictions remain unchanged.
+
+## Task A checkpoint delivery (20 December 2026)
+
+[Acquisition contract](docs/automation/ACQUISITION.md) supersedes direct source PR creation by scheduled A for the supported targeted route. A saves and verifies evidence. Only the main-side writer creates or finds the source PR from that packet. Task C independently reviews both files and evidence before auto-merge. The two-file policy and all release restrictions remain in effect.
