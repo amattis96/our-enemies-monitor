@@ -1122,3 +1122,7 @@ CI builds a SHA-256 inventory of public routes with `ops/proof.py` after link ch
 ### Documentary archive metadata (20 December 2026)
 
 When a Markdown header is absent, `src/site/research.ts` reads the corresponding incremental sidecar via `parseSidecar`. Both file path and source code must match. Only the title, ID and creation date feed the existing document list. Sorting remains by document date. Thematic documents retain their previous parser. No proposal becomes a public event through this path. Regression coverage in `test/research.test.ts` includes S23 through S25.
+
+### Acquisition reconciliation (20 December 2026)
+
+[Deliver acquisition](docs/automation/ACQUISITION.md) serializes main-side GitHub writes from saved research, binds each pair to the packet date and baseline, and verifies the PR against the actual blobs. Task C and auto-merge retain their existing gates.
