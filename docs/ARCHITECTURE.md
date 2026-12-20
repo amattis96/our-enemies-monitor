@@ -1,5 +1,7 @@
 # Technical architecture
 
+The [event release protocol](automation/EVENT_RELEASE.md) extends the event schema only. Validation, strict diff, publication projection and main-side merge inventory jointly constrain an AI release. It is not a human review.
+
 **Status (26 November 2026):** M1–M7 built. M8–M13 investigative engine (PK-00…PK-38): code delivered in five waves, but only PK-00, 03, 04, 05, 15A and 21 are `completed`; every other delivered package is `awaiting_acceptance` until its blocking packages are completed and the owner decisions it depends on are resolved (`pnpm check:roadmap`, enforced by `pnpm check`). D1, D12 and D14 were resolved on 26 November 2026: **single public repository**, see [Single repository and material classes](#single-repository-and-material-classes). `PK-15B` and `PK-34`–`PK-36` remain blocked, `PK-32` deferred (D8). New discovery generators run only in `shadow`. M5 retains claim-level verification and publication quarantine. M6 provides deterministic sidecar ingestion and bilingual editorial articles. M7 implements the Dossier design system. Four scheduled ChatGPT tasks handle incremental OSINT plus separate ingest PRs, investigations, review/fixes and controlled merge, while deterministic GitHub Actions performs CI and Pages deploy. Research Markdown merged under `sources/incremental/` and `sources/thematic/` appears automatically in the website's documentary archive, **without** advancing canonical timeline/graph counts or claim approval. Approved real articles replace the former demonstration fixtures.
 This document describes the implemented code; see [AGENTS.md](../AGENTS.md) for agent rules.
 
@@ -1110,3 +1112,9 @@ not infer a role, add links, or block publication. The static publication gate
 checks declared links; it does not establish semantic completeness.
 
 The proposals schema publishes both 1.0 and 1.1 branches at one URL. Corpus code and Markdown filename must match fully with an underscore before the title; formerly accepted malformed prefix matches are rejected. Ingest allocates hypothesis IDs with two-digit minimum and three-digit maximum; exhaustion of any namespace makes the whole plan fatal with no writes. Git history probes the checkout before reading: source archives without a Git checkout warn and show no history; Git operational errors, including buffer exhaustion, fail the build.
+
+## Delivery receipts
+
+CI builds a SHA-256 inventory of public routes with `ops/proof.py` after link checks. Only main uploads the inventory as an Actions artifact. An inventory is an expectation, never evidence of live publication.
+
+[Delivery supervisor](automation/DELIVERY.md) reconciles GitHub state every 30 minutes. Its queue lives on a separate operational branch.
