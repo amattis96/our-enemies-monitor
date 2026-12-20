@@ -6,7 +6,7 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
-from supervisor import REPO, ROME, api, pages, read
+from supervisor import REPO, ROME, api, pages, read, packet_status
 
 PREFIX = "automation/acquisition-"
 ROOT = "sources/incremental/"
@@ -40,9 +40,9 @@ def single(p, day):
     path = stem + "_Aggiornamento_OSINT_" + day + ".md"
     title = f"Fonte_{num} | Aggiornamento OSINT mirato | {day}"
     start, end = iso(p["window"]["start"]), iso(p["cutoff"])
-    require((dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days >= 3, "missing overlap")
+    require((dt.date.fromisoformat(iso(p.get("previous_end", end))) - dt.date.fromisoformat(start)).days >= 3, "missing overlap")
     until = iso(p["window"].get("end", day))
-    require(start <= end <= until <= day and iso(d["date"]) <= until, "coverage")
+    require(end <= until <= day and start <= iso(d["date"]) <= until, "coverage")
     require(d["level"] in ("E1", "E2") and d["type"] in ("NEW_POLICY", "NEW_EVENT"), "scope")
     require(isinstance(d["themes"], list) and d["themes"] and
             all(re.fullmatch("[a-z_]+", t) for t in d["themes"]), "themes")
@@ -73,7 +73,7 @@ def single(p, day):
               url=refs[0]["url"], claims=dict(perpetrator=None, sponsor=None, motive=None, impact=None),
               contrary_evidence={"it": field(d, "limits")}, related=d["related"])
     source = dict(code=f"S{num}", file=path, title={"it": title}, created_at=day,
-                  coverage=dict(start=start, end=until), baseline_source=d["baseline"], repository_commit=p["base"])
+                  coverage=dict(start=start, end=until), exhaustive_cutoff=end, baseline_source=d["baseline"], repository_commit=p["base"])
     pair = dict(schema_version="1.1", source=source, references=refs, operations=[op])
     report = (f"# {title}\n\nRicerca mirata dal {start} al {until}. Copertura non esaustiva. "
               f"Cutoff invariato al {end} ({d['baseline']}).\n\n"
@@ -159,10 +159,38 @@ def receipt(prs, files):
     return p["html_url"]
 
 
+class InvalidPacket(ValueError):
+    pass
+
+
+def baseline_dates(source, n):
+    previous = iso(source["coverage"]["end"])
+    # The pre-migration targeted S26 sidecar inherited S25's exhaustive cutoff.
+    cutoff = source.get("exhaustive_cutoff")
+    if cutoff is None:
+        require(n <= 26, "missing structured cutoff on archive")
+        cutoff = "2026-12-03" if n == 26 else previous
+    require(iso(cutoff) <= previous, "invalid archive cutoff")
+    return previous, cutoff
+
+
+def failure_status(count, error):
+    attempt = min(3, count + 1)
+    label = "INVALID" if attempt == 3 else "RETRY"
+    return f"{label} {attempt}/3 {error}"[:135].replace("\n", " ")
+
+
+def mark(day, sha, description):
+    env = dict(os.environ, GH_TOKEN=os.environ["STATUS_TOKEN"])
+    body = dict(context="oem/acquisition/" + day, description=description,
+                state="failure" if description.startswith("INVALID") else "pending",
+                target_url=f"https://github.com/{REPO}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
+    subprocess.run(["gh", "api", "-X", "POST", f"repos/{REPO}/statuses/{sha}", "--input", "-", "--silent"],
+                   input=json.dumps(body), text=True, timeout=60, env=env, check=True)
+
+
 def deliver(day, packet_sha, main):
     data = read("docs/automation/acquisition/" + day + ".json", packet_sha)[0]
-    require(data and len(data) < 100000, "missing or oversized checkpoint")
-    p = json.loads(data)
     require(ref(PREFIX + day) == packet_sha, "packet moved")
     prs = [x for x in pages("pulls?state=all&base=main") if
            (x["head"]["repo"] or {}).get("full_name") == REPO]
@@ -176,7 +204,12 @@ def deliver(day, packet_sha, main):
             stem = ROOT + f"Fonte_{n}"
             return receipt([x], {stem + "_Aggiornamento_OSINT_" + day + ".md": "",
                                  stem + ".proposals.json": json.dumps({"source": {"code": f"S{n}"}})})
-    require(re.fullmatch("[a-f0-9]{40}", p["base"]), "base")
+    try:
+        require(data and len(data) < 100000, "missing or oversized checkpoint")
+        p = json.loads(data)
+        require(re.fullmatch("[a-f0-9]{40}", p["base"]), "base")
+    except (ValueError, KeyError, TypeError) as exc:
+        raise InvalidPacket("invalid JSON, size or base") from exc
     require(api("compare/" + p["base"] + "..." + main + "?per_page=1")["behind_by"] == 0,
             "packet base outside main")
     names = api("contents/sources/incremental?ref=" + main)
@@ -185,15 +218,13 @@ def deliver(day, packet_sha, main):
     number = max(ids) + 1
     branch = f"research/fonte-{number}-{day}"
     baseline = json.loads(read(ROOT + f"Fonte_{number-1}.proposals.json", main)[0])["source"]
-    cutoff = baseline["coverage"]["end"]
-    if baseline.get("file"):
-        doc = read(baseline["file"], main)[0].decode()
-        marker = re.search(r"Cutoff invariato al (\d{4}-\d\d-\d\d) \(S\d+\)", doc[:500])
-        if marker:
-            cutoff = min(iso(marker[1]), cutoff)
-    p["delivery"]["baseline"] = f"S{number-1}"
-    p["cutoff"] = cutoff
-    files = render(p, day)
+    p["previous_end"], p["cutoff"] = baseline_dates(baseline, number - 1)
+    try:
+        p["delivery"]["baseline"] = f"S{number-1}"
+        files = render(p, day)
+    except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+        reason = str(exc) if isinstance(exc, (ValueError, KeyError)) else "invalid field type"
+        raise InvalidPacket(reason) from exc
     for x in prs:
         if x["state"] == "open" and x["head"]["ref"].startswith("research/"):
             if any(f["filename"].startswith(ROOT + "Fonte_" + str(number) + sep)
@@ -255,10 +286,29 @@ def run():
             if ref("main") != main:
                 print("Deferred: main advanced")
                 return
+            count, detail = packet_status(day, sha) if day not in settled else (0, "")
+            if day not in settled and count < 3 and (sha == main or not api(f"compare/{main}...{sha}?per_page=1")["ahead_by"]):
+                print("INVALID branch without packet commit", day, sha)
+                continue
+            if count >= 3:
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                    print(f"- INVALID {day} at {sha}. Awaiting corrected packet.", file=out)
+                print("Quarantined INVALID", day, sha)
+                continue
             url = deliver(day, sha, main)
             print(day, url)
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
                 print(f"- {day} {url} from {sha}", file=out)
+        except InvalidPacket as exc:
+            description = failure_status(count, exc)
+            if ref(PREFIX + day) == sha:
+                # A branch created without a packet commit may still point at main.
+                if sha != main and api(f"compare/{main}...{sha}?per_page=1")["ahead_by"] > 0:
+                    mark(day, sha, description)
+                else:
+                    print("Missing independent packet commit", day)
+            print(day, sha, description)
+            errors.append(day)
         except Exception as exc:
             print("FAILED", day, sha, str(exc)[:240])
             errors.append(day)

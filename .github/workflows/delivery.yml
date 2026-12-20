@@ -30,6 +30,8 @@ jobs:
       contents: read
       actions: read
       pull-requests: read
+      statuses: read
+      issues: read
     outputs:
       changed: ${{ steps.plan.outputs.changed }}
       blob: ${{ steps.plan.outputs.blob }}
@@ -38,6 +40,9 @@ jobs:
       pending: ${{ steps.plan.outputs.pending }}
       overdue: ${{ steps.plan.outputs.overdue }}
       failures: ${{ steps.plan.outputs.failures }}
+      retire_pr: ${{ steps.plan.outputs.retire_pr }}
+      retire_head: ${{ steps.plan.outputs.retire_head }}
+      incidents: ${{ steps.plan.outputs.incidents }}
       sync_pr: ${{ steps.plan.outputs.sync_pr }}
       sync_head: ${{ steps.plan.outputs.sync_head }}
       stage: ${{ steps.plan.outputs.stage }}
@@ -202,8 +207,29 @@ jobs:
           fi
           gh api -X PUT "$repo/pulls/$PR/update-branch" -f expected_head_sha="$TIP"
 
+  quarantine:
+    needs: [scan, checkpoint]
+    if: success() && needs.checkpoint.outputs.current == 'yes' && needs.scan.outputs.retire_pr != '' && vars.AUTOMERGE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: ops
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RETIRE_PR: ${{ needs.scan.outputs.retire_pr }}
+          RETIRE_HEAD: ${{ needs.scan.outputs.retire_head }}
+        run: python3 ops/quarantine.py
+
   tracking:
-    needs: [scan, checkpoint, refresh, open-ingest]
+    needs: [scan, checkpoint, refresh, open-ingest, quarantine]
     if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && needs.scan.outputs.deferred != 'yes' && (needs.checkpoint.outputs.current == 'yes' || contains(needs.*.result, 'failure'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -231,7 +257,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HEALTH: ${{ steps.health.outputs.status }}
-          FAILED: ${{ needs.scan.outputs.failures }}
+          FAILED: ${{ needs.scan.outputs.incidents }}
           PENDING: ${{ needs.scan.outputs.pending }}
           OVERDUE: ${{ needs.scan.outputs.overdue }}
           JOB_ERROR: ${{ contains(needs.*.result, 'failure') }}

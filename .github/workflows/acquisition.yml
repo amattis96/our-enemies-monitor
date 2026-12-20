@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 concurrency:
   group: oem-acquisition-writer
   cancel-in-progress: false
@@ -32,5 +33,6 @@ jobs:
           sparse-checkout: ops
       - name: Reconcile immutable acquisition packets against actual PRs
         env:
+          STATUS_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
         run: python3 ops/acquisition.py
