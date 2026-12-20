@@ -107,6 +107,10 @@ def staged(branch, base, head):
     return run
 
 
+class MainMoved(Exception):
+    pass
+
+
 def sync_allowed(ref, files):
     if not files or any(f["status"] != "added" for f in files):
         return False
@@ -114,6 +118,10 @@ def sync_allowed(ref, files):
     art = re.fullmatch(r"research/article-(ART-\d{4})", ref)
     if art:
         return paths == {f"content/articles/{art[1]}.{lang}.md" for lang in ("it", "en")}
+    source = re.fullmatch(r"research/fonte-(\d{2,3})-(\d{4}-\d\d-\d\d)", ref)
+    if source:
+        stem = "sources/incremental/Fonte_" + source[1]
+        return paths == {stem + ".proposals.json", stem + "_Aggiornamento_OSINT_" + source[2] + ".md"}
     src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
     return bool(src and f"data/sources/S{src[1]}.json" in paths and
                 all(re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", p) for p in paths))
@@ -149,7 +157,7 @@ class Supervisor:
         self.prs = [p for p in pages("pulls?state=open&base=main") if receipt(p)]
         self.refs = {x["name"]: x["commit"]["sha"] for x in pages("branches")}
         if self.refs["main"] != base:
-            raise ValueError("main changed before scan")
+            raise MainMoved()
         data, self.blob = read(FILE, STATE) if STATE in self.refs else (None, None)
         self.old = json.loads(data)["queue"] if data else {}
 
@@ -169,12 +177,21 @@ class Supervisor:
         status = reserve(job, self.now)
         job["status"] = status
         self.rows[key] = job
-        self.errors.append(key)
+        if status == "exhausted":
+            self.errors.append(key)
         if status == "reserved":
             action()
 
     def save(self):
+        pending_states = {"pending", "backlog", "reserved", "backoff", "waiting", "staging", "behind",
+                          "overdue", "pr_open", "review_or_merge", "C_release_required",
+                          "negative_pending_review", "waiting_for_source"}
+        for name, row in self.rows.items():
+            row["severity"] = ("failed" if name in self.errors else
+                               "pending" if row["status"] in pending_states else "ok")
         queue = {**self.old, **self.rows}
+        self.plan("pending", sum(r["severity"] == "pending" for r in self.rows.values()))
+        self.plan("overdue", sum(r["status"] == "overdue" for r in self.rows.values()))
         if queue != self.old:
             Path(os.environ["RUNNER_TEMP"], "queue.json").write_text(json.dumps({"queue": queue}, sort_keys=True, indent=2))
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -200,7 +217,7 @@ class Supervisor:
         if not diff["behind_by"] or diff["ahead_by"] < 1:
             raise ValueError(f"empty PR #{n}")
         key = f"sync:{n}:{self.base}:{tip}"
-        self.record(key, "behind", True, pr=n, head=tip, behind=diff["behind_by"])
+        self.record(key, "behind", False, pr=n, head=tip, behind=diff["behind_by"])
         if (n not in (64, 84, 86, 87) and not any(l["name"] == "automerge:hold" for l in pr["labels"])
                 and not getattr(self, "updating", False)):
             files = list(pages(f"pulls/{n}/files"))
@@ -214,7 +231,9 @@ class Supervisor:
                 self.updating = True
                 self.plan("sync_pr", n)
                 self.plan("sync_head", tip)
-        raise ValueError(f"behind main #{n}")
+            if status == "exhausted":
+                self.errors.append(key)
+        return "behind"
 
     def ingest(self):
         code = pending(self.root)
@@ -227,7 +246,9 @@ class Supervisor:
         if opened:
             if len(opened) != 1 or not opened[0]["head"]["ref"].startswith(f"agent/ingest-fonte-{code[1:]}-"):
                 raise ValueError("competing ingest")
-            self.check_base(opened[0])
+            if self.check_base(opened[0]) == "behind":
+                self.record("ingest", "behind", pr=opened[0]["number"])
+                return
             self.record("ingest:" + opened[0]["head"]["ref"] + ":open", "pr_open", pr=opened[0]["number"])
             self.record("ingest", "pr_open", pr=opened[0]["number"], head=opened[0]["head"]["sha"])
             return
@@ -269,7 +290,7 @@ class Supervisor:
             if all((self.root / p).is_file() for p in paths):
                 text = (self.root / paths[0]).read_text().split("---", 2)[1]
                 draft = bool(re.search(r"(?m)^\s+status:\s*['\"]?needs_review", text))
-                self.record(key, "C_release_required" if draft else "merged", draft, evidence=sha)
+                self.record(key, "C_release_required" if draft else "merged", False, evidence=sha)
                 continue
             head = "research/article-" + key
             matches = [p for p in self.prs if p["head"]["ref"] == head]
@@ -297,7 +318,7 @@ class Supervisor:
             if offset and key not in self.old:
                 continue
             found = day.isoformat() in slots
-            self.record(key, "saved" if found else "missing", not found)
+            self.record(key, "saved" if found else ("backlog" if offset else "missing"), not found and not offset)
 
     def acquisition(self):
         today = NOW.astimezone(ROME)
@@ -307,6 +328,8 @@ class Supervisor:
         key = "A:" + day
         candidates = [p for p in self.prs if p["head"]["ref"].startswith("research/")]
         for pr in candidates:
+            if pr["head"]["ref"].startswith("research/fonte-") and not pr["head"]["ref"].endswith(day):
+                continue
             if dt.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00")).astimezone(ROME).date() != today.date():
                 continue
             files = list(pages(f"pulls/{pr['number']}/files"))
@@ -321,6 +344,8 @@ class Supervisor:
             for p in pages("pulls?state=closed&base=main&sort=updated&direction=desc"):
                 if dt.datetime.fromisoformat(p["updated_at"].replace("Z", "+00:00")) < since:
                     break
+                if p["head"]["ref"].startswith("research/fonte-") and not p["head"]["ref"].endswith(day):
+                    continue
                 if (receipt(p) and p.get("merged_at") and p["head"]["ref"].startswith("research/")
                         and dt.datetime.fromisoformat(p["created_at"].replace("Z", "+00:00")) >= since):
                     files = list(pages(f"pulls/{p['number']}/files"))
@@ -336,6 +361,12 @@ class Supervisor:
                 self.record(key, "negative_pending_review", head=ref)
                 return
         packet = self.refs.get("automation/acquisition-" + day)
+        if packet:
+            for pr in self.prs:
+                branch = pr["head"]["ref"]
+                if branch.startswith("research/fonte-") and not branch.endswith(day):
+                    self.record(key, "waiting_for_source", pr=pr["number"], packet=packet)
+                    return
         self.record(key, "awaiting_PR" if packet else "missing", True, packet=packet)
 
     def review(self):
@@ -345,10 +376,10 @@ class Supervisor:
                 continue
             created = dt.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
             late = (NOW - created).total_seconds() > 86400
-            if re.fullmatch(r"research/article-ART-\d{4}", ref):
+            if re.fullmatch(r"research/(article-ART-\d{4}|fonte-\d{2,3}-\d{4}-\d\d-\d\d)", ref):
                 self.guard("base:" + str(pr["number"]), lambda: self.check_base(pr))
             self.record("pr:" + str(pr["number"]), "overdue" if late else "review_or_merge",
-                        late, head=pr["head"]["sha"])
+                        False, head=pr["head"]["sha"])
 
     def deployment(self):
         runs = api("actions/workflows/ci.yml/runs?branch=main&head_sha=" + self.base)["workflow_runs"]
@@ -395,6 +426,8 @@ class Supervisor:
         for key in self.old.keys() - self.rows.keys():
             if key.startswith(("sync:", "base:")) or (key.startswith(("ingest:", "deploy:", "proof:")) and self.base not in key):
                 self.record(key, "superseded")
+        if api("commits/main")["sha"] != self.base:
+            raise MainMoved()
         self.save()
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
             for key in self.errors:
@@ -407,4 +440,9 @@ class Supervisor:
 if __name__ == "__main__":
     if os.environ["GITHUB_REPOSITORY"] != REPO or os.environ["GITHUB_REF"] != "refs/heads/main":
         raise SystemExit("trusted main only")
-    Supervisor(os.environ["GITHUB_SHA"]).execute()
+    try:
+        Supervisor(os.environ["GITHUB_SHA"]).execute()
+    except MainMoved:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("deferred=yes", file=out)
+        print("Main advanced. Next scan will use the new revision.")

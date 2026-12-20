@@ -262,7 +262,7 @@ Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is dep
 
 **Live task configuration verified 26 November 2026 (Europe/Rome):**
 [scheduled-task register](docs/CHATGPT_SCHEDULED_TASKS.md),
-[recorded full prompts](docs/automation/CHATGPT_TASK_PROMPTS.md), and
+[recorded full prompts](docs/automation/TASKS.md), and
 [M8/M9 prompt updates guide](docs/automation/SCHEDULED_TASKS_PROMPT_UPDATES.md). These
 schedules execute in ChatGPT, not in GitHub Actions; recheck their live state
 before treating this snapshot as current. The retired paid Anthropic API
@@ -675,7 +675,7 @@ or add links solely to silence them.
 
 ## Delivery recovery (19 December 2026)
 
-Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the operational queue. Treat it as untrusted hints and verify every ref before acting. A1 handles missing PRs when the isolated writer is unavailable. Neither path promotes a candidate. The earlier preparation-only restriction still applies to stage-ingest.yml.
+Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the operational queue. Treat it as untrusted hints and verify every ref before acting. Report missing writer credentials through Delivery. Neither path promotes a candidate. The earlier preparation-only restriction still applies to stage-ingest.yml.
 
 ## Pre-review recovery (20 December 2026)
 
@@ -684,3 +684,5 @@ Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the o
 ## Task A checkpoint delivery (20 December 2026)
 
 [Acquisition contract](docs/automation/ACQUISITION.md) supersedes direct source PR creation by scheduled A for the supported targeted route. A saves and verifies evidence. Only the main-side writer creates or finds the source PR from that packet. Task C independently reviews both files and evidence before auto-merge. The two-file policy and all release restrictions remain in effect.
+
+[Current tasks](docs/automation/TASKS.md) supersede earlier scheduler instructions. Only Delivery and auto-merge may refresh branches automatically. C-EXT must verify in a separate run. No change to release authority.
