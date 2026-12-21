@@ -62,3 +62,5 @@ B picks the oldest pending evidence first. New research slots are Monday, Wednes
 Repeated failed deliveries stay failed in the queue. The outcome job compares the current set of failed keys and states with the previous checkpoint. A new or changed failure alerts once, including escalation to stuck. A stable or reduced set produces no repeated red outcome. The tracking issue retains the count and fingerprint and closes when clear. Infrastructure job failures still fail independently. A green monitoring run cannot certify publication.
 
 Rollback by reverting the worker PR and restoring the prior prompts from TASKS.md history. Preserve all work branches.
+
+The generated pair uses indented YAML status fields. A merged needs_review draft remains C_release_required until independently verified. The supervisor must never treat the mere existence of both files as proof of publication.

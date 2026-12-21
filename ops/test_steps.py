@@ -46,7 +46,7 @@ class Steps(unittest.TestCase):
             s.manuscript(en.replace("[R1]", "[R2][R1]"), 2, "en", orig)
         target = s.manuscript(en, 2, "en", orig)
         pair = s.pair(dict(id="ART-0001", checked=s.TODAY, references=[]), orig, target)
-        self.assertIn('needs_review', pair["content/articles/ART-0001.it.md"])
+        self.assertIn('review:\n  status: "needs_review"', pair["content/articles/ART-0001.it.md"])
         self.assertIn('machine', pair["content/articles/ART-0001.en.md"])
 
     def test_existing_partial_skips_collect_and_completes(self):
@@ -92,3 +92,20 @@ class Steps(unittest.TestCase):
             s.article(key, sha, packet)
             put.assert_not_called()
             self.assertEqual(post.call_count, 1)
+
+    def test_merged_draft_is_not_a_publication_receipt(self):
+        import tempfile
+        from pathlib import Path
+        key = "ART-0001"
+        packet = dict(id=key, references=[dict(url="https://example.org", title="Example",
+                        publisher="Example")], limits=["scope"], checked=s.TODAY)
+        with tempfile.TemporaryDirectory() as root, patch("supervisor.read", return_value=(s.encode(packet), "a")):
+            job = supervisor.Supervisor.__new__(supervisor.Supervisor)
+            job.root = Path(root)
+            job.old, job.rows, job.errors = {}, {}, []
+            job.refs = {"automation/evidence-" + key: "a"*40}
+            for path, body in s.pair(packet, ["Titolo", "Sintesi", "Corpo"], ["Title", "Summary", "Body"]).items():
+                (job.root/path).parent.mkdir(parents=True, exist_ok=True)
+                (job.root/path).write_text(body)
+            job.editorial()
+            self.assertEqual(job.rows[key]["status"], "C_release_required")

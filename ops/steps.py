@@ -229,7 +229,15 @@ def pair(packet, it, en):
         else:
             header.update(translation=dict(status="machine", source_hash=digest(encode(it)),
                                            target_hash=digest(encode(en))))
-        front = "\n".join(k + ": " + encode(v) for k, v in header.items())
+        # Keep review and translation states visible to line-oriented consumers.
+        lines = []
+        for name, value in header.items():
+            if name in ("review", "translation"):
+                lines.append(name + ":")
+                lines.extend("  " + k + ": " + encode(v) for k, v in value.items())
+            else:
+                lines.append(name + ": " + encode(value))
+        front = "\n".join(lines)
         result[f"content/articles/{key}.{lang}.md"] = f"---\n{front}\n---\n\n{parts[2]}\n"
     return result
 
