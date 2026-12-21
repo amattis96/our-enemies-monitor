@@ -202,7 +202,7 @@ jobs:
           gh api "$repo/pulls/$PR" | jq -e --arg tip "$TIP" --arg repo "$GITHUB_REPOSITORY" '
             .state=="open" and .draft==false and .base.ref=="main" and
             .head.sha==$tip and .head.repo.full_name==$repo and
-            (.head.ref | test("^(agent/ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|research/article-ART-[0-9]{4}|research/fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2})$")) and
+            (.head.ref | test("^(agent/publish-EXT-[0-9]{3}|agent/ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|research/article-ART-[0-9]{4}|research/fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2})$")) and
             all(.labels[]; .name!="automerge:hold")'
           actual=$(gh api "$repo/commits/main" --jq .sha)
           if [[ "$actual" != "$GITHUB_SHA" ]]; then

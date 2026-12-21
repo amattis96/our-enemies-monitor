@@ -129,6 +129,10 @@ class MainMoved(Exception):
 
 
 def sync_allowed(ref, files):
+    event = re.fullmatch(r"agent/publish-(EXT-\d{3})", ref)
+    if event:
+        return (int(event[1][4:]) > 34 and len(files) == 1 and files[0]["status"] == "modified"
+                and files[0]["filename"] == f"data/events/{event[1]}.json")
     if not files or any(f["status"] != "added" for f in files):
         return False
     paths = {f["filename"] for f in files}
@@ -288,6 +292,11 @@ class Supervisor:
             files = list(pages(f"pulls/{n}/files"))
             if not sync_allowed(ref, files):
                 raise ValueError(f"unsafe sync #{n}")
+            if ref.startswith("agent/publish-EXT-"):
+                path = files[0]["filename"]
+                original = read(path, diff["merge_base_commit"]["sha"])[1]
+                if not original or original != read(path, self.base)[1]:
+                    raise ValueError(f"event changed on main #{n}")
             state = self.old.get(key, {}).copy()
             status = reserve(state, self.now)
             self.rows[key].update(state)
@@ -491,7 +500,7 @@ class Supervisor:
                 self.record("pr:" + str(pr["number"]), "blocked_review", **v)
                 continue
             late = (NOW - created).total_seconds() >= 72 * 3600
-            if re.fullmatch(r"research/(article-ART-\d{4}|fonte-\d{2,3}-\d{4}-\d\d-\d\d)", ref):
+            if not pr.get("draft") and re.fullmatch(r"agent/publish-EXT-\d{3}|research/(article-ART-\d{4}|fonte-\d{2,3}-\d{4}-\d\d-\d\d)", ref):
                 self.guard("base:" + str(pr["number"]), lambda: self.check_base(pr))
             self.record("pr:" + str(pr["number"]), "overdue" if late else "review_or_merge",
                         False, head=pr["head"]["sha"], since=int(created.timestamp()))

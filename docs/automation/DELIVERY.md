@@ -46,3 +46,7 @@ The precheck reports both base (current main) and pr_base (GitHub PR base snapsh
 ### Staging completion, 21 December 2026
 
 Delivery also scans after successful Stage deterministic OSINT ingest on the current main SHA. The parallel CI scan can see staging still in progress (runs 50701644558 and 50701644643). The completion scan cannot dispatch another staging job. Existing artifact, parent, branch, diff and PR checks apply. The 09/39 UTC minute fallback remains. No task prompt or schedule change.
+
+### Event review refresh, 21 December 2026
+
+PR #113 exposed a wait cycle when C-EXT required a fresh base before the merge gate could refresh the branch. Delivery may now request a native branch update before review for agent/publish-EXT-NNN above 034, with only the matching modified event and identical event blob at merge base and scanned main. A changed event requires reconciliation. Fresh CI and a separate C-EXT verdict remain mandatory. No schedule or prompt changes.
