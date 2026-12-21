@@ -1157,3 +1157,12 @@ As of 21 December 2026, weekly `agent/runs-*` audit PRs (A/B/C/E/F) receive an a
 Delivery can refresh a stale event release branch before C-EXT review under the
 [unchanged event rule](automation/DELIVERY.md#event-review-refresh-21-december-2026).
 Only GitHub performs this update. Review and publication gates still apply.
+
+### Scheduled A and B workers, 21 December 2026
+
+For scheduled A and B only, the [single-step contract](automation/DELIVERY.md#single-step-workers-21-december-2026)
+supersedes earlier instructions to read the full repository guide, enumerate PRs,
+rewrite orders, compute translation hashes or create PRs from ChatGPT.
+Use only the prepared input and designated output. GitHub owns reconciliation,
+validation, branch creation and PR delivery. Existing evidence and publication
+requirements remain in force. Schedules are unchanged.

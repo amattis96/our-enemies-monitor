@@ -44,6 +44,8 @@ jobs:
       pending: ${{ steps.plan.outputs.pending }}
       overdue: ${{ steps.plan.outputs.overdue }}
       failures: ${{ steps.plan.outputs.failures }}
+      alerts: ${{ steps.plan.outputs.alerts }}
+      fingerprint: ${{ steps.plan.outputs.fingerprint }}
       retire_pr: ${{ steps.plan.outputs.retire_pr }}
       retire_head: ${{ steps.plan.outputs.retire_head }}
       incidents: ${{ steps.plan.outputs.incidents }}
@@ -138,8 +140,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - env:
-          FAILURES: ${{ needs.scan.outputs.failures }}
-        run: test "$FAILURES" = 0
+          FAILURES: ${{ needs.scan.outputs.alerts }}
+          ACTIVE: ${{ needs.scan.outputs.failures }}
+        run: |
+          echo "Active failures: $ACTIVE. Newly detected: $FAILURES." >> "$GITHUB_STEP_SUMMARY"
+          test "$FAILURES" = 0
 
   open-ingest:
     needs: [scan, checkpoint]
@@ -396,6 +401,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEALTH: ${{ steps.health.outputs.status }}
           FAILED: ${{ needs.scan.outputs.incidents }}
+          ALERTS: ${{ needs.scan.outputs.alerts }}
+          FINGERPRINT: ${{ needs.scan.outputs.fingerprint }}
           PENDING: ${{ needs.scan.outputs.pending }}
           OVERDUE: ${{ needs.scan.outputs.overdue }}
           JOB_ERROR: ${{ contains(needs.*.result, 'failure') }}
@@ -407,8 +414,11 @@ jobs:
           id=$(head -1 <<< "$rows")
           state=open
           if [[ "$FAILED" == 0 && "$OVERDUE" == 0 && "$JOB_ERROR" == false && "$HEALTH" == ok ]]; then state=closed; fi
-          body="Active failures $FAILED. Pending $PENDING. Overdue $OVERDUE. Job failure $JOB_ERROR. Writer token $HEALTH. [Queue](https://github.com/$GITHUB_REPOSITORY/blob/automation/oem-state/docs/automation/queue.json) · [Runs](https://github.com/$GITHUB_REPOSITORY/actions/workflows/delivery.yml)"
+          body="Active incidents $FAILED ($FINGERPRINT). Pending $PENDING. Overdue $OVERDUE. Job failure $JOB_ERROR. Writer token $HEALTH. [Queue](https://github.com/$GITHUB_REPOSITORY/blob/automation/oem-state/docs/automation/queue.json) · [Runs](https://github.com/$GITHUB_REPOSITORY/actions/workflows/delivery.yml)"
           if [[ -n "$id" ]]; then
+            if [[ "$ALERTS" =~ ^[1-9][0-9]*$ ]]; then
+              gh api -X POST "$repo/issues/$id/comments" -f body="New or changed failures: $ALERTS. $body" --silent
+            fi
             existing=$(gh api "$repo/issues/$id" --jq '.state+" "+.body')
             if [[ "$existing" != "$state $body" ]]; then
               gh api -X PATCH "$repo/issues/$id" -f state="$state" -f body="$body" --silent

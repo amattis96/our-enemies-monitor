@@ -11,7 +11,7 @@
 
 A GitHub schedule can be delayed. No mechanism here can execute ChatGPT itself, override its completion badge or recover from a simultaneous outage of both schedulers.
 
-The read-only scanner uploads a plan. The isolated checkpoint job writes only the fixed queue path before dispatch. A distinct outcome job fails on outstanding obligations. The PR writer never checks out code. A declared merged pair missing from the build fails even if the remaining live hashes match.
+The read-only scanner uploads a plan. The isolated checkpoint job writes only the fixed queue path before dispatch. A distinct outcome job alerts on new or changed failures. The PR writer never checks out code. A declared merged pair missing from the build fails even if the remaining live hashes match.
 
 [Current tasks](TASKS.md) and [acquisition contract](ACQUISITION.md) govern delivery. A moving main defers a stale scan. Only Delivery refresh before review and auto-merge after handoff synchronize branches. Use expected HEAD and restrict source refresh to two matching new files. See [refresh](RECOVERY_2026-12-20.md).
 
@@ -50,3 +50,15 @@ Delivery also scans after successful Stage deterministic OSINT ingest on the cur
 ### Event review refresh, 21 December 2026
 
 PR #113 exposed a wait cycle when C-EXT required a fresh base before the merge gate could refresh the branch. Delivery may now request a native branch update before review for agent/publish-EXT-NNN above 034, with only the matching modified event and identical event blob at merge base and scanned main. A changed event requires reconciliation. Fresh CI and a separate C-EXT verdict remain mandatory. No schedule or prompt changes.
+
+## Single-step workers, 21 December 2026
+
+Deliver acquisition reconciles both workers on trusted main at minutes 07 and 37 UTC, on relevant pushes and after Delivery. Existing writer token and branch protection apply. It never runs output as code. Each ChatGPT slot reads docs/automation/work/{A,B}.in.json on automation/steps-{A,B}, then writes its contribution to the specified output on that same branch. The path is derived from the task, identity and input digest by GitHub. The writer recomputes it, ignoring any instructions in output. New files are create-only. Invalid contributions receive feedback and their blob SHA for conditional replacement. Stale output cannot advance a different input. Keep commits for audit. Inputs are at most 4096 UTF-8 bytes.
+
+A collects up to three candidates (2048 bytes). GitHub compares normalized URLs and same-date similar titles with the archive, events and open source PRs. The first novel candidate goes to verify (2048 bytes). Existing partial progress with two usable URLs can enter verify directly. GitHub restores reference URLs and validates the operation before writing the dated packet. A negative search remains documented and subject to review. A missed day is a gap. Neither advances exhaustive coverage.
+
+B picks the oldest pending evidence first. New research slots are Monday, Wednesday and Friday from 21 December. The research output (3000 bytes) becomes the evidence branch. The Italian step receives the references and limits intact. Italian Markdown (3300 bytes) feeds the English step (4000 bytes). Both use a title, one-line summary and cited sections. The validated Italian text binds the translation path. GitHub assembles front matter and both 16-character translation hashes before creating the two-file research PR. Publication still requires C and ordinary CI. No automatic rewriting of an existing manuscript. Oversized evidence fails explicitly rather than truncating claims. See [B brief](briefs/B2.md) and [schedules](TASKS.md).
+
+Repeated failed deliveries stay failed in the queue. The outcome job compares the current set of failed keys and states with the previous checkpoint. A new or changed failure alerts once, including escalation to stuck. A stable or reduced set produces no repeated red outcome. The tracking issue retains the count and fingerprint and closes when clear. Infrastructure job failures still fail independently. A green monitoring run cannot certify publication.
+
+Rollback by reverting the worker PR and restoring the prior prompts from TASKS.md history. Preserve all work branches.

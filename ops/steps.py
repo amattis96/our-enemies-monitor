@@ -1,0 +1,316 @@
+"""One bounded contribution per worker. Only trusted main materializes PRs."""
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit
+
+import acquisition as ac
+import orders
+from precheck import facts, matches
+from supervisor import REPO, ROME, api, pages, read, receipt
+
+WORK = "docs/automation/work/"
+MAIN = os.getenv("GITHUB_SHA")
+TODAY = dt.datetime.now(ROME).date().isoformat()
+
+
+def encode(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()[:16]
+
+
+def check(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def put(branch, parent, files, message):
+    """Fast-forward only. A concurrent write makes the update fail, never replace it."""
+    root = api("git/commits/" + (parent or MAIN))["tree"]["sha"]
+    tree = ac.post("git/trees", base_tree=root, tree=[
+        dict(path=p, type="blob", mode="100644", content=v) for p, v in files.items()])
+    tip = ac.post("git/commits", tree=tree["sha"], parents=[parent or MAIN], message=message)["sha"]
+    check(ac.ref("main") == MAIN and ac.ref(branch) == parent, "moving base")
+    if parent:
+        subprocess.run(["gh", "api", "-X", "PATCH", "repos/" + REPO + "/git/refs/heads/" + branch,
+                        "-f", "sha=" + tip, "-F", "force=false", "--silent"], check=True, timeout=60)
+    else:
+        ac.post("git/refs", ref="refs/heads/" + branch, sha=tip)
+    ac.verify_pair(tip, files)
+    return tip
+
+
+def request(kind, step, key, payload, validate, limit):
+    """Derive output path from the expected input, never from a branch instruction."""
+    branch = "automation/steps-" + kind
+    tip = ac.ref(branch)
+    path = WORK + kind + ".in.json"
+    job = dict(step=step, key=key, **payload)
+    if step != "idle":
+        ext = "body.md" if step in ("it", "en") else "out.json"
+        out = WORK + key + "-" + digest(encode(job)) + "." + ext
+        job.update(output=out, max_bytes=limit)
+        raw, blob = read(out, tip) if tip else (None, None)
+        if raw is not None:
+            try:
+                check(0 < len(raw) <= limit, "output size")
+                value = raw.decode() if ext == "body.md" else json.loads(raw)
+                result = validate(value)
+                print("validated", step, key, tip)
+                return result
+            except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+                job["replace_sha"] = blob
+                job["feedback"] = ("Correggi: " + str(exc)[:65])
+    content = encode(job)
+    check(len(content.encode()) <= 4096, "oversized " + step)
+    if not tip or read(path, tip)[0] != content.encode():
+        put(branch, tip, {path: content}, "work: " + step + " " + key)
+    print("waiting", kind, step, key, job.get("feedback", ""))
+
+
+def idle(kind):
+    request(kind, "idle", kind, {}, None, 0)
+
+
+def url(u):
+    p = urlsplit(u)
+    check(p.scheme == "https" and p.hostname and not p.username and not p.password
+          and not re.search(r"[\s<>]", u), "HTTPS URL")
+    params = sorted((k, v) for k, v in parse_qsl(p.query) if not k.lower().startswith("utm_"))
+    return (p.hostname.removeprefix("www."), p.path.rstrip("/"), urlencode(params))
+
+
+def catalogue():
+    docs = [json.loads(p.read_bytes()) for pat in ("data/events/*.json", "sources/incremental/*.proposals.json")
+            for p in Path(".").glob(pat)]
+    for pr in pages("pulls?state=open&base=main"):
+        if receipt(pr) and pr["head"]["ref"].startswith("research/fonte-"):
+            for f in pages(f"pulls/{pr['number']}/files"):
+                if re.fullmatch(r"sources/incremental/Fonte_\d+\.proposals\.json", f["filename"]):
+                    docs.append(json.loads(read(f["filename"], pr["head"]["sha"])[0]))
+    corpus = [item for doc in docs for item in facts(doc)]
+    for item in corpus:
+        item["urls"] = [url(u) for u in item["urls"] if u.startswith("https://")]
+    return corpus
+
+
+def choose(items, corpus, window):
+    check(isinstance(items, list) and 1 <= len(items) <= 3, "1-3 candidates")
+    rejected = []
+    for c in items:
+        urls = [url(c[k]) for k in ("primary", "crosscheck")]
+        check(urls[0][0] != urls[1][0] and window["start"] <= ac.iso(c["date"]) <= window["end"],
+              "hosts or date")
+        hits = matches(dict(id="new", date=c["date"], title=ac.field(c, "title"), urls=urls), corpus)
+        if not hits:
+            return {k: c[k] for k in ("title", "date", "primary", "crosscheck")}
+        rejected.append(hits[0][0])
+    raise ValueError("Duplicati " + ", ".join(rejected) + ". Cambia candidato.")
+
+
+def acquisition():
+    day = TODAY
+    branch = ac.PREFIX + day
+    tip = ac.ref(branch)
+    if not tip:
+        return idle("A")
+    path = orders.path(day)
+    order = orders.decode(read(path, tip)[0], day)
+    if order["state"] == "complete":
+        return idle("A")
+    window = order["window"]
+    corpus = catalogue()
+    key = "A-" + day
+    progress = order.get("progress", [])
+    candidate = None
+    if len(progress) >= 2 and all(isinstance(x, dict) and x.get("url") for x in progress[:2]):
+        try:
+            candidate = choose([dict(title=progress[0]["fact"], date=progress[0]["date"],
+                                     primary=progress[0]["url"], crosscheck=progress[1]["url"])], corpus, window)
+        except (ValueError, KeyError):
+            pass
+
+    def select(obj):
+        if "negative" in obj:
+            value = dict(order, state="complete", negative=obj["negative"])
+            orders.decode(encode(value), day)
+            return value
+        return choose(obj["candidates"], corpus, window)
+
+    if not candidate:
+        candidate = request("A", "collect", key, dict(window=window,
+            schema={"candidates": [dict(title="", date="", primary="", crosscheck="")]},
+            alternative=dict(negative=dict(sources=["https://...", "https://..."], dedup="", reason=""))), select, 2048)
+    if not candidate:
+        return
+    if "negative" in candidate:
+        complete = candidate
+        complete["dedup_incomplete"] = False
+    else:
+        def verify(op):
+            refs = op["references"]
+            check(len(refs) == 2 and op["date"] == candidate["date"], "date or references")
+            for r, k in zip(refs, ("primary", "crosscheck")):
+                r["url"] = candidate[k]
+            check(set(op["themes"]) <= set(order["themes"]), "unknown theme")
+            for code in op["related"]:
+                check(re.fullmatch(r"(?:TL-\d{4}|EXT-\d{3})", code)
+                      and Path("data/events", code + ".json").is_file(), "related ID")
+            choose([dict(candidate, title=op["title"])], corpus, window)
+            d = dict(version=1, baseline=order["baseline"], operations=[op])
+            packet = dict(order, delivery=d, state="complete", dedup_incomplete=False)
+            ac.render(packet, day)
+            return packet
+
+        schema = dict(title="", date=candidate["date"], fact="", type="NEW_POLICY|NEW_EVENT", level="E1|E2",
+                      themes=[], geography="", basis="", limits="", dedup="", related=[],
+                      references=[dict(title="", publisher="", date="", locator="")]*2)
+        complete = request("A", "verify", key, dict(candidate=candidate, schema=schema,
+                           themes=order["themes"], context=order.get("reason", "")[:250]), verify, 2048)
+    if complete:
+        for old in ("recent", "reason", "progress", "instructions", "schema"):
+            complete.pop(old, None)
+        put(branch, tip, {path: encode(complete)}, "work: complete " + key)
+        idle("A")
+
+
+def evidence(packet):
+    refs = packet["references"]
+    check(isinstance(refs, list) and 2 <= len(refs) <= 8, "2-8 references")
+    hosts = set()
+    for r in refs:
+        hosts.add(url(r["url"])[0])
+        for k in ("title", "publisher", "claim", "locator"):
+            ac.field(r, k)
+        check(r.get("date") is None or re.fullmatch(r"\d{4}(-\d\d(-\d\d)?)?", r["date"]), "reference date")
+    check(len(hosts) > 1 and len({url(r["url"]) for r in refs}) == len(refs), "distinct references")
+    check(isinstance(packet["limits"], list) and packet["limits"] and
+          all(isinstance(s, str) and s.strip() for s in packet["limits"]), "limits")
+    ac.field(packet, "topic")
+    check(ac.iso(packet["checked"]) <= TODAY, "checked date")
+    return packet
+
+
+def manuscript(raw, count, lang, original=None):
+    raw = raw.replace("\r\n", "\n").strip()
+    title, summary, body = re.split(r"\n\s*\n", raw, maxsplit=2)
+    check(title.startswith("# ") and title[2:].strip() and "\n" not in title and "\n" not in summary,
+          "# titolo, riga vuota, sintesi, riga vuota, corpo")
+    check(len(body) >= 900 and body.startswith("## ") and len(re.findall(r"(?m)^## ", body)) >= 3,
+          "body >=900 chars and >=3 sections")
+    check(("## Limiti" if lang == "it" else "## Limits") in body, "limits section")
+    check(not re.search(r"(?m)^# |^---|<|https?://|\]\(", body), "no HTML, links or metadata")
+    marks = re.findall(r"\[R[^\]]*\]", body)
+    check(set(marks) == {f"[R{i}]" for i in range(1, count+1)}, "cite all and only listed [Rn]")
+    if original:
+        check(marks == re.findall(r"\[R[^\]]*\]", original[2]), "citation order changed")
+    return [title[2:].strip(), summary.strip(), body.strip()]
+
+
+def pair(packet, it, en):
+    key, day = packet["id"], packet["checked"]
+    refs = [dict(url=r["url"], title=r["title"], publisher=r["publisher"],
+                 published=r.get("date"), accessed=day) for r in packet["references"]]
+    result = {}
+    for lang, parts in (("it", it), ("en", en)):
+        header = dict(id=key, lang=lang, title=parts[0], summary=parts[1])
+        if lang == "it":
+            header.update(fixture=False, date=day, updated=None, references=refs,
+                          generated_by=dict(kind="ai", tool="ChatGPT Task B", run_date=day),
+                          links=dict(events=[], entities=[], relationships=[], hypotheses=[]),
+                          review=dict(status="needs_review", notes=[]))
+        else:
+            header.update(translation=dict(status="machine", source_hash=digest(encode(it)),
+                                           target_hash=digest(encode(en))))
+        front = "\n".join(k + ": " + encode(v) for k, v in header.items())
+        result[f"content/articles/{key}.{lang}.md"] = f"---\n{front}\n---\n\n{parts[2]}\n"
+    return result
+
+
+def article(key, sha, packet):
+    evidence(packet)
+    brief = {k: packet[k] for k in ("topic", "limits", "references", "checked")}
+    raw = request("B", "it", key + "-it-" + sha, dict(evidence=brief),
+                  lambda s: manuscript(s, len(packet["references"]), "it"), 3300)
+    if not raw:
+        return
+    en = request("B", "en", key + "-en-" + sha, dict(italian="# " + "\n\n".join(raw)),
+                 lambda s: manuscript(s, len(packet["references"]), "en", raw), 4000)
+    if not en:
+        return
+    files = pair(packet, raw, en)
+    branch = "research/article-" + key
+    check(ac.ref("automation/evidence-" + key) == sha and not ac.history(branch), "evidence or PR moved")
+    tip = ac.ref(branch) or put(branch, None, files, "feat(editorial): draft " + key + " from " + sha)
+    ac.verify_pair(tip, files)
+    diff = api(f"compare/{MAIN}...{tip}")["files"]
+    check(len(diff) == 2 and {f["filename"] for f in diff if f["status"] == "added"} == set(files), "article diff")
+    check(ac.ref("main") == MAIN and ac.ref(branch) == tip and ac.ref("automation/evidence-" + key) == sha,
+          "branch moved")
+    if not ac.history(branch):
+        ac.post("pulls", base="main", head=branch, draft=False, title="feat(editorial): " + key + " IT/EN",
+                body=f"Evidence {sha}. AI draft, machine translation. Verify sources, claims and limits before release.")
+    prs = ac.history(branch)
+    check(len(prs) == 1 and prs[0]["state"] == "open" and not prs[0]["draft"]
+          and prs[0]["head"]["sha"] == tip and receipt(prs[0]), "article receipt")
+    print("PR_VERIFIED", prs[0]["html_url"], tip)
+    idle("B")
+
+
+def editorial():
+    ids = {p.name[:8] for p in Path("content/articles").glob("ART-????.it.md")}
+    slots = set()
+    used = set(ids)
+    for row in sorted(api("git/matching-refs/heads/automation/evidence-ART-"), key=lambda x: x["ref"]):
+        match = re.fullmatch(r"refs/heads/automation/evidence-(ART-\d{4})", row["ref"])
+        if not match:
+            continue
+        key = match[1]
+        used.add(key)
+        sha = row["object"]["sha"]
+        packet = json.loads(read(f"docs/automation/evidence/{key}.json", sha)[0])
+        check(packet["id"] == key, "packet ID")
+        slots.add(packet.get("slot", packet["checked"]))
+        if key in ids or ac.history("research/article-" + key):
+            continue
+        return article(key, sha, packet)
+    for pr in pages("pulls?state=all&base=main"):
+        if receipt(pr) and re.fullmatch(r"research/article-ART-\d{4}", pr["head"]["ref"]):
+            used.add(pr["head"]["ref"][-8:])
+    used.update(r["ref"][-8:] for r in api("git/matching-refs/heads/research/article-ART-")
+                if re.fullmatch(r"refs/heads/research/article-ART-\d{4}", r["ref"]))
+    day = dt.date(2026, 12, 21)
+    while day.isoformat() <= TODAY and (day.weekday() not in (0, 2, 4) or day.isoformat() in slots):
+        day += dt.timedelta(days=1)
+    if day.isoformat() > TODAY:
+        return idle("B")
+    key = f"ART-{max([int(i[4:]) for i in used if re.fullmatch(r'ART-[0-9]{4}', i)] or [0])+1:04d}"
+    titles = []
+    for path in sorted(Path("content/articles").glob("ART-????.it.md"), reverse=True)[:12]:
+        titles.extend(s[:110] for s in path.read_text().splitlines() if s.startswith("title:"))
+    def research(obj):
+        check(day.isoformat() <= obj["checked"] <= TODAY, "evidence date")
+        check(obj["topic"].casefold() not in " ".join(titles).casefold(), "duplicate topic")
+        return evidence(dict(id=key, base=MAIN, slot=day.isoformat(), **{
+            k: obj[k] for k in ("topic", "checked", "references", "limits")}))
+    packet = request("B", "research", key + "-" + day.isoformat(), dict(slot=day.isoformat(), recent=titles,
+        schema=dict(topic="", checked="", limits=[""], references=[dict(url="", title="", publisher="",
+        date=None, claim="", locator="")])), research, 3000)
+    if packet:
+        sha = put("automation/evidence-" + key, None,
+                  {f"docs/automation/evidence/{key}.json": encode(packet)}, "work: evidence " + key)
+        article(key, sha, packet)
+
+
+if __name__ == "__main__":
+    import sys
+    check(os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == "refs/heads/main", "main only")
+    if MAIN == ac.ref("main"):
+        {"A": acquisition, "B": editorial}[sys.argv[1]]()
