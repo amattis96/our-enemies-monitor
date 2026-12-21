@@ -1,7 +1,7 @@
 {
   "id": "EXT-036",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-13",
     "end": null,
@@ -45,13 +45,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S12 OEM-20261114-002] OEM-20261114-002 (S12). Update type STRATEGIC_UPDATE; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-13; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il Cremlino non aveva confermato la propria accettazione della partecipazione europea; nessun accordo territoriale o cessate il fuoco.",
       "Context only, not a duplicate or causal link: EXT-022, EXT-032.",
-      "Sidecar note: Decisione sul formato della rappresentanza europea, non un accordo negoziale con la Russia."
+      "Sidecar note: Decisione sul formato della rappresentanza europea, non un accordo negoziale con la Russia.",
+      "AI-Event: Task C; reviewed_head=8226afc9ebc7a9b6d999cacb25b2822f03c8707b; date=2026-12-20; primary=WEB-EXT-057; crosscheck=WEB-EXT-058; risk=ordinary; basis=European Council record confirms the proposed team and names all five participating countries; limits=Participation in the next round and Russian acceptance were not yet formalized"
     ]
   },
   "provenance": []
