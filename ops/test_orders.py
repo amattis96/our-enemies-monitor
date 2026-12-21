@@ -63,3 +63,26 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(row["pr_base"], old)
         report = json.loads(row["body"].split("~~~json\n")[1].split("\n~~~")[0])
         self.assertEqual((report["base"], report["pr_base"], report["head"]), (main, old, tip))
+
+    def test_manifest_review_visibility(self):
+        tip = "a"*40
+        ref = "agent/runs-C-2026-W51"
+        self.assertRegex(ref, "^" + precheck.ALLOWED + "$")
+        self.assertNotRegex(ref + "-test", "^" + precheck.ALLOWED + "$")
+        pr = dict(number=95, head=dict(sha=tip, ref=ref), base=dict(sha=tip),
+                  created_at="2026-12-20T12:22:45Z")
+        path = "docs/runs/manifests/C-20261220T122245Z.json"
+        entry = dict(path=path, mode="100644", sha=tip)
+        files = [dict(filename=path, status="added", sha=tip)]
+        with patch("precheck.api", side_effect=[dict(truncated=False, tree=[entry]), dict(check_runs=[])]), \
+                patch("precheck.pages", return_value=files), patch("precheck.read") as read:
+            row, proposed = precheck.inspect(pr, tip, [])
+            read.assert_not_called()
+        self.assertIn(path, row["body"])
+        self.assertEqual(proposed, [])
+        scan = supervisor.Supervisor.__new__(supervisor.Supervisor)
+        scan.prs = [pr, dict(pr, draft=True), dict(pr, labels=[dict(name="automerge:hold")])]
+        with patch.object(scan, "record") as record:
+            scan.review()
+            record.assert_called_once()
+            self.assertEqual(record.call_args.args[0], "pr:95")
