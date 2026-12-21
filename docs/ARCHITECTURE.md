@@ -589,7 +589,8 @@ fails on an unmapped token; the validator checks codes against ISO.
 regional code EU alongside a country. The country atlas omits EU without
 expanding it to member states. For EXT-048, UA remains mapped. Canonical
 places, exports, evidence, prompts and schedules are unchanged. Unknown
-country geometry still fails the build.
+country geometry still fails the build. Event links use the same country
+filter in both languages. EU-only geography stays in the unplaced list.
 
 **Exposures (M3):** the 14 rows of the Fonte_08 §12.2 matrix, transcribed in
 `src/pipeline/baseline/exposures.ts`; the importer checks each row's line in

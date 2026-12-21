@@ -12,6 +12,7 @@ import { dataHistory } from "../src/site/history.ts";
 import { languagePaths, pick } from "../src/site/i18n.ts";
 import { publishedDataset } from "../src/site/publication.ts";
 import {
+  atlasCountries,
   atlasRows,
   buildReadModel,
   evidenceGraph,
@@ -114,6 +115,8 @@ describe("atlas", () => {
     const rows = atlasRows({ ...model, events: [event] });
     expect(rows.some((row) => row.code === "EU")).toBe(false);
     expect(rows.find((row) => row.code === "UA")?.located).toEqual([event]);
+    expect(atlasCountries(event.places)).toEqual(["UA"]);
+    expect(atlasCountries(["EU"])).toEqual([]);
     expect(event.places).toEqual(["EU", "UA"]);
   });
 

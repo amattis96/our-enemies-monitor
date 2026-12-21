@@ -1,7 +1,7 @@
 ---
 import { countryName, formatDateRange, formatPredicate } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, textOf, ui } from "../../../../src/site/i18n.ts";
-import { atlasRows } from "../../../../src/site/read-model.ts";
+import { atlasCountries, atlasRows } from "../../../../src/site/read-model.ts";
 import Icon from "../../components/Icon.astro";
 import LimitsNote from "../../components/LimitsNote.astro";
 import NodeLink from "../../components/NodeLink.astro";
@@ -24,7 +24,7 @@ const maps = [
   { id: "world", title: c("Mondo", "World"), map: renderMap(located, "world") },
 ];
 const unplaced = model.events.filter(
-  (e) => e.record_type === "event" && e.geography !== null && e.places.length === 0,
+  (e) => e.record_type === "event" && e.geography !== null && atlasCountries(e.places).length === 0,
 );
 const tray = [
   ...unplaced
