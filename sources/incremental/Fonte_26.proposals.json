@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S26",
+    "file": "sources/incremental/Fonte_26_Aggiornamento_OSINT_2026-12-20.md",
+    "title": {
+      "it": "Fonte_26 | Aggiornamento OSINT mirato | 2026-12-20"
+    },
+    "created_at": "2026-12-20",
+    "coverage": {
+      "start": "2026-11-30",
+      "end": "2026-12-20"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S25",
+    "repository_commit": "4ada15d818ffe3d8e1063f1893a9f2c193105664"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Attacchi informatici: il Consiglio inserisce in elenco tre persone e un'entità iraniane"
+      },
+      "publisher": "Consiglio UE",
+      "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/cyber-attacks-council-lists-four-iranian-individuals-and-entity-over-recent-hacks-against-france-and-the-eu/pdf/",
+      "published": "2026-12-14"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "EU adopts sanctions against Iran over French supermarket cyber attack"
+      },
+      "publisher": "Reuters via Internazionale",
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/14/eu-adopts-sanctions-against-iran-over-french-supermarket-cyber-attack",
+      "published": "2026-12-14"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261220-001",
+      "item": "OEM-20261220-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "UE, misure restrittive contro tre persone e un’entità iraniane per attacchi informatici"
+      },
+      "description": {
+        "it": "Il 14 dicembre 2026 il Consiglio dell’UE ha inserito tre persone e l’unità Shahid Kaveh nell’elenco delle misure restrittive dell’Unione contro gli attacchi informatici. Le misure prevedono il congelamento dei beni e, per le persone fisiche, il divieto di viaggio nell’UE."
+      },
+      "date": {
+        "start": "2026-12-14",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-14",
+      "themes": [
+        "finance_sanctions",
+        "cyber"
+      ],
+      "geography": {
+        "it": "Unione europea, Iran e Francia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "E1 per l’atto di designazione del Consiglio (comunicato 1069/26 e rinvio al regolamento di esecuzione UE 2026/2748). Reuters conferma l’adozione, senza una verifica forense indipendente."
+      },
+      "publisher": "Consiglio UE",
+      "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/cyber-attacks-council-lists-four-iranian-individuals-and-entity-over-recent-hacks-against-france-and-the-eu/pdf/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il Consiglio attribuisce a Shahid Kaveh operazioni contro sistemi industriali in Francia (E2). Teheran ha contestato l’attribuzione francese, come riportato in EXT-034. Una designazione amministrativa non equivale a una condanna penale e non dimostra l’efficacia delle misure."
+      },
+      "related": [
+        "EXT-005",
+        "EXT-034"
+      ]
+    }
+  ]
+}
