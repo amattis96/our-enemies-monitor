@@ -23,6 +23,17 @@
       "since": 1797787053,
       "status": "merged"
     },
+    "ART-0012": {
+      "evidence": "3e5dbea81da2dc3446d2b6126b52a7f00103850d",
+      "severity": "failed",
+      "since": 1797833447,
+      "status": "B2_missing_branch"
+    },
+    "B1:2026-12-21": {
+      "severity": "ok",
+      "since": 1797833447,
+      "status": "saved"
+    },
     "deploy": {
       "events": {
         "EXT-001": "withheld",
@@ -201,6 +212,18 @@
       "severity": "ok",
       "since": 1797814237,
       "status": "closed"
+    },
+    "pr:112": {
+      "head": "5db078549ec8e61932522041902fce654c45903e",
+      "severity": "pending",
+      "since": 1797830962,
+      "status": "review_or_merge"
+    },
+    "pr:113": {
+      "head": "3137e6b8075a35555e29238c88c5369f88ce5606",
+      "severity": "pending",
+      "since": 1797830963,
+      "status": "review_or_merge"
     },
     "pr:88": {
       "severity": "ok",
