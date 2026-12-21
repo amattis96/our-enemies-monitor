@@ -1,0 +1,123 @@
+name: Prepare OEM work
+on:
+  push:
+    branches: [main]
+    paths: ["ops/precheck.py", "ops/orders.py", ".github/workflows/work.yml"]
+  workflow_run:
+    workflows: ["CI", "Evidence diff"]
+    types: [requested, completed]
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: oem-work
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'amattis96/our-enemies-monitor' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ops/precheck.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: work-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/work.json
+          retention-days: 1
+          if-no-files-found: error
+
+  order:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: work-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/oem
+      - name: Create the dated ref atomically without replacing work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          file="$RUNNER_TEMP/oem/work.json"
+          day=$(TZ=Europe/Rome date -d "+1 hour" +%F)
+          branch="automation/acquisition-$day"
+          path="docs/automation/work/A-$day.json"
+          jq -e --arg d "$day" --arg m "$GITHUB_SHA" '.order | .day==$d and .state=="ready" and .base==$m and (.delivery==null)' "$file"
+          existing=$(gh api "$repo/git/matching-refs/heads/$branch" --jq '.[].ref')
+          if grep -Fxq "refs/heads/$branch" <<< "$existing"; then
+            echo "Existing order retained for $day"
+            exit 0
+          fi
+          base=$(gh api "$repo/git/commits/$GITHUB_SHA" --jq .tree.sha)
+          tree=$(jq --arg base "$base" --arg path "$path" '{base_tree:$base,tree:[{path:$path,mode:"100644",type:"blob",content:(.order|tojson)}]}' "$file" |
+            gh api "$repo/git/trees" --input - --jq .sha)
+          commit=$(jq -n --arg m "$GITHUB_SHA" --arg t "$tree" --arg d "$day" '{tree:$t,parents:[$m],message:("chore(ops): prepare research order "+$d)}' |
+            gh api "$repo/git/commits" --input - --jq .sha)
+          if [[ $(gh api "$repo/commits/main" --jq .sha) != "$GITHUB_SHA" ]]; then exit 0; fi
+          gh api "$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$commit" --silent
+          test "$(gh api "$repo/contents/$path?ref=$commit" --jq .content | base64 -d | jq -r .state)" = ready
+          echo "Order ready $commit" >> "$GITHUB_STEP_SUMMARY"
+
+  precheck:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      pull-requests: write
+      issues: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: work-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/oem
+      - name: Maintain one advisory per eligible PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          file="$RUNNER_TEMP/oem/work.json"
+          jq -c '.comments[]' "$file" | while IFS= read -r row; do
+            n=$(jq -r .number <<< "$row")
+            [[ "$n" =~ ^[1-9][0-9]*$ ]] || exit 1
+            case "$n" in 64|84|86|87) exit 1 ;; esac
+            tip=$(jq -r .head <<< "$row")
+            jq -e '.body|startswith("OEM precheck\n")' <<< "$row" >/dev/null
+            if [[ $(gh api "$repo/commits/main" --jq .sha) != "$GITHUB_SHA" ]]; then continue; fi
+            recorded=$(jq -r .pr_base <<< "$row")
+            current=$(gh api "$repo/pulls/$n")
+            if ! jq -e --arg tip "$tip" --arg repo "$GITHUB_REPOSITORY" --arg base "$recorded" '
+              .state=="open" and .head.repo.full_name==$repo and .head.sha==$tip and .base.ref=="main" and .base.sha==$base
+              and all(.labels[]; .name!="automerge:hold")
+              and (.head.ref | test("^(research/(fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2}|article-ART-[0-9]{4})|agent/(ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|runs-[ABCEF]-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])|publish-(ART-[0-9]{4}|EXT-[0-9]{3})))$"))' <<< "$current" >/dev/null; then continue; fi
+            existing=$(gh api --paginate "$repo/issues/$n/comments?per_page=100" --jq '.[] | select(.user.login=="github-actions[bot]" and (.body|startswith("OEM precheck\n"))) | .id')
+            id=$(head -1 <<< "$existing")
+            if [[ -z "$id" ]]; then
+              jq '{body}' <<< "$row" | gh api "$repo/issues/$n/comments" --input - --silent
+            else
+              old=$(gh api "$repo/issues/comments/$id" --jq .body)
+              if [[ "$old" != "$(jq -r .body <<< "$row")" ]]; then
+                jq '{body}' <<< "$row" | gh api -X PATCH "$repo/issues/comments/$id" --input - --silent
+              fi
+            fi
+          done
+          jq -e '.errors | length == 0' "$file"

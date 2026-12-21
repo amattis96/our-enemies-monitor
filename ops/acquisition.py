@@ -1,5 +1,6 @@
 """Materialize one reviewed-by-research packet as a source PR. No merges."""
 import datetime as dt
+import orders
 import json
 import os
 import re
@@ -181,7 +182,8 @@ def failure_status(count, error):
 
 
 def deliver(day, packet_sha, main):
-    data = read("docs/automation/acquisition/" + day + ".json", packet_sha)[0]
+    modern = day >= orders.START
+    data = read(orders.path(day) if modern else "docs/automation/acquisition/" + day + ".json", packet_sha)[0]
     require(ref(PREFIX + day) == packet_sha, "packet moved")
     prs = [x for x in pages("pulls?state=all&base=main") if
            (x["head"]["repo"] or {}).get("full_name") == REPO]
@@ -197,9 +199,11 @@ def deliver(day, packet_sha, main):
                                  stem + ".proposals.json": json.dumps({"source": {"code": f"S{n}"}})})
     try:
         require(data and len(data) < 100000, "missing or oversized checkpoint")
-        p = json.loads(data)
+        p = orders.decode(data, day) if modern else json.loads(data)
+        if modern and p["state"] != "complete":
+            return "PENDING " + p["state"]
         require(re.fullmatch("[a-f0-9]{40}", p["base"]), "base")
-    except (ValueError, KeyError, TypeError) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
         raise InvalidPacket("invalid JSON, size or base") from exc
     require(api("compare/" + p["base"] + "..." + main + "?per_page=1")["behind_by"] == 0,
             "packet base outside main")
@@ -211,11 +215,19 @@ def deliver(day, packet_sha, main):
     baseline = json.loads(read(ROOT + f"Fonte_{number-1}.proposals.json", main)[0])["source"]
     p["previous_end"], p["cutoff"] = baseline_dates(baseline, number - 1)
     try:
+        if modern and p.get("negative"):
+            if (dt.date.fromisoformat(p["previous_end"]) - dt.date.fromisoformat(p["window"]["start"])).days < 3:
+                raise ValueError("missing negative overlap")
+            return "NEGATIVE_DOCUMENTED pending review"
         p["delivery"]["baseline"] = f"S{number-1}"
         files = render(p, day)
     except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
         reason = str(exc) if isinstance(exc, (ValueError, KeyError)) else "invalid field type"
         raise InvalidPacket(reason) from exc
+    for operation in json.loads(next(v for k, v in files.items() if k.endswith(".json")))["operations"]:
+        for related in operation["related"]:
+            if read(f"data/events/{related}.json", main)[0] is None:
+                raise InvalidPacket("unknown related event " + related)
     for x in prs:
         if x["state"] == "open" and x["head"]["ref"].startswith("research/"):
             if any(f["filename"].startswith(ROOT + "Fonte_" + str(number) + sep)
@@ -268,7 +280,14 @@ def run():
     for entry in api("git/matching-refs/heads/" + PREFIX):
         day = entry["ref"].removeprefix("refs/heads/" + PREFIX)
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) and day <= now.date().isoformat():
-            if day in settled and (now.date() - dt.date.fromisoformat(day)).days >= 7:
+            if (now.date() - dt.date.fromisoformat(day)).days >= 7 and (day in settled or day >= orders.START):
+                if day not in settled:
+                    raw = read(orders.path(day), entry["object"]["sha"])[0]
+                    try:
+                        if orders.decode(raw, day)["state"] == "complete" and not json.loads(raw).get("negative"):
+                            pending.append((day, entry["object"]["sha"]))
+                    except (ValueError, KeyError, TypeError, AttributeError):
+                        pending.append((day, entry["object"]["sha"]))
                 continue
             pending.append((day, entry["object"]["sha"]))
     errors, reports = [], []
