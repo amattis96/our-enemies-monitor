@@ -4,16 +4,18 @@
       "status": "missing"
     },
     "A:2026-12-20": {
-      "head": "b17600f26a920e26a2a6ced446cba055837e5825",
+      "head": "da97f0fa841d84a897d4b294b938c5961be5d887",
       "pr": 97,
       "severity": "pending",
       "since": 1797787053,
       "status": "pr_open"
     },
     "A:2026-12-21": {
+      "packet": "b21bbfd70cbabc17ad2b053ef68197abeb84f90e",
+      "progress": "ready",
       "severity": "pending",
-      "since": 1797811862,
-      "status": "pending"
+      "since": 1797811983,
+      "status": "ready"
     },
     "ART-0011": {
       "evidence": "77d1dc120e97795b11d91734e5386b9568f9d524",
@@ -22,7 +24,7 @@
       "status": "merged"
     },
     "deploy": {
-      "run": 50699111812,
+      "run": 50699155705,
       "severity": "pending",
       "since": 1797811862,
       "status": "waiting"
@@ -67,7 +69,7 @@
       "status": "closed"
     },
     "pr:97": {
-      "head": "b17600f26a920e26a2a6ced446cba055837e5825",
+      "head": "da97f0fa841d84a897d4b294b938c5961be5d887",
       "severity": "pending",
       "since": 1797781446,
       "status": "review_or_merge"
@@ -113,14 +115,9 @@
       "status": "superseded"
     },
     "sync:97:c19eb06f1d570e5788dc5e81e64ecc99c2d39dc1:b17600f26a920e26a2a6ced446cba055837e5825": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "b17600f26a920e26a2a6ced446cba055837e5825",
-      "next": 1797813662,
-      "pr": 97,
-      "severity": "pending",
-      "since": 1797811862,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1797811983,
+      "status": "superseded"
     }
   }
 }
