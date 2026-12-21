@@ -480,7 +480,10 @@ class Supervisor:
     def review(self):
         for pr in self.prs:
             ref = pr["head"]["ref"]
-            if not ref.startswith(("research/", "agent/ingest-", "agent/publish-")):
+            manifest = re.fullmatch(r"agent/runs-[ABCEF]-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])", ref)
+            if manifest and (pr.get("draft") or any(l["name"] == "automerge:hold" for l in pr.get("labels", []))):
+                continue
+            if not manifest and not ref.startswith(("research/", "agent/ingest-", "agent/publish-")):
                 continue
             created = dt.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
             v = getattr(self, "blocked", {}).get(pr["number"])

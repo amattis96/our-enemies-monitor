@@ -700,3 +700,7 @@ Pending work escalates at 72 hours. Task A overlaps the latest coverage window b
 ## Daily orders and prechecks (21 December 2026)
 
 [Daily orders](docs/automation/ACQUISITION.md) replace the initial lookup of an absent packet. Only complete orders are actionable. Unfinished days become gaps. The [precheck](docs/automation/DELIVERY.md) is advisory. C must use separate HEAD: and Verdict: lines and append new decisions. Consecutive qualifying blocks on the same HEAD share one 48-hour clock. All release and review gates remain in force.
+
+### Weekly audit PRs
+
+As of 21 December 2026, weekly `agent/runs-*` audit PRs (A/B/C/E/F) receive an advisory file inventory and current check links without copying manifest contents. Delivery tracks review age for non-draft, unheld manifests. The existing 72-hour escalation and C verdict requirements apply. No prompt, schedule, merge permission or evidence rule changed.
