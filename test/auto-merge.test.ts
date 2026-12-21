@@ -119,6 +119,19 @@ describe("decision", () => {
       decidePull(pull({ mergeableState: "behind" }), { ...ctx, canUpdate: false }).action,
     ).toBe("skip");
   });
+  it("keeps the C inventory when a bot precheck names the refreshed HEAD", () => {
+    const precheck = {
+      author: "github-actions[bot]",
+      createdAt: "2026-11-21T02:05:00Z",
+      body: `OEM precheck\nHEAD: ${B}`,
+    };
+    const comments = [ready(A), precheck];
+    const handoff = parseHandoff(comments, ctx.owner, [A, B]);
+    expect(handoff).toEqual({ verdict: "ready", reviewedHead: A });
+    const moved = { headSha: B, comments, commits: [A, B] };
+    expect(decidePull(pull({ ...moved, reviewedFiles: source }), ctx).action).toBe("merge");
+    expect(decidePull(pull({ ...moved, reviewedFiles: [] }), ctx).action).toBe("skip");
+  });
   it("accepts a moved HEAD only with an identical file inventory", () => {
     const moved = { headSha: B, commits: [A, B] };
     expect(decidePull(pull({ ...moved, reviewedFiles: source }), ctx).action).toBe("merge");
