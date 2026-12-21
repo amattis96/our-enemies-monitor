@@ -1,5 +1,6 @@
 """Main-only reconciliation. GitHub artifacts and refs are the source of truth."""
 import base64
+import orders
 import datetime as dt
 import io
 import json
@@ -201,7 +202,7 @@ class Supervisor:
     def classify(self):
         pending_states = {"pending", "backlog", "reserved", "backoff", "waiting", "staging", "behind",
                           "overdue", "pr_open", "review_or_merge", "C_release_required",
-                          "negative_pending_review", "waiting_for_source", "blocked_review", "format_retry", "quarantined"}
+                          "ready", "partial", "negative_pending_review", "waiting_for_source", "blocked_review", "format_retry", "quarantined"}
         for name, row in self.rows.items():
             previous = self.old.get(name, {})
             waiting = row["status"] in pending_states
@@ -220,7 +221,7 @@ class Supervisor:
                 row["status"] = "stuck"
                 if name not in self.errors:
                     self.errors.append(name)
-            row["severity"] = ("failed" if name in self.errors or row["status"] == "INVALID" else "pending" if waiting else "ok")
+            row["severity"] = ("failed" if name in self.errors or row["status"] == "INVALID" else "pending" if waiting else "gap" if row["status"] == "gap" else "ok")
 
     def save(self):
         self.classify()
@@ -405,6 +406,8 @@ class Supervisor:
             if not match:
                 continue
             slot = match[1]
+            if slot > day:
+                continue
             row = "A:" + slot
             if slot in by_day:
                 pr = by_day[slot]
@@ -417,6 +420,9 @@ class Supervisor:
                 else:
                     self.record(row, "invalid_PR", True, pr=pr["number"])
                 continue
+            if slot < day and self.old.get(row, {}).get("packet") == sha and self.old[row]["status"] in ("gap", "negative_pending_review", "INVALID"):
+                self.rows[row] = self.old[row].copy()
+                continue
             if sha == self.base or not api(f"compare/{self.base}...{sha}?per_page=1")["ahead_by"]:
                 self.record(row, "INVALID", packet=sha, reason="branch without independent packet commit")
                 continue
@@ -424,11 +430,38 @@ class Supervisor:
             if count:
                 self.record(row, "INVALID" if count == 3 else "format_retry", packet=sha, reason=detail)
                 continue
+            if slot >= orders.START:
+                raw = read(orders.path(slot), sha)[0]
+                try:
+                    order = orders.decode(raw, slot)
+                    state = orders.phase(order, day)
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    self.record(row, "invalid_order", True, packet=sha)
+                    continue
+                if state != "complete":
+                    self.record(row, state, packet=sha, progress=order["state"])
+                    continue
             blocker = next((p for p in self.prs if re.fullmatch(r"research/fonte-\d{2,3}-\d{4}-\d\d-\d\d", p["head"]["ref"])), None)
             if blocker:
                 self.record(row, "waiting_for_source", pr=blocker["number"], packet=sha)
-            elif slot < day or today.hour >= 3:
+            elif slot < day:
                 self.record(row, "awaiting_PR", True, packet=sha)
+            else:
+                self.record(row, "pending", packet=sha)
+        if day >= orders.START:
+            first = dt.date.fromisoformat(orders.START)
+            for i in range((today.date() - first).days):
+                previous = "A:" + (first + dt.timedelta(days=i)).isoformat()
+                if previous not in self.rows and previous[2:] not in by_day:
+                    self.record(previous, "gap", progress="absent")
+            if key not in self.rows:
+                if day in by_day:
+                    pr = by_day[day]
+                    self.record(key, "rejected" if pr["state"] == "closed" and not pr.get("merged_at") else "missing_order",
+                                pr=pr["number"])
+                else:
+                    self.record(key, "missing_order" if today.hour >= 3 else "pending", today.hour >= 3)
+            return
         if key in self.rows or today.hour < 3:
             return
         if day in by_day and by_day[day]["state"] == "closed" and not by_day[day].get("merged_at"):
