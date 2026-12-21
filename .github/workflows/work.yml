@@ -102,8 +102,10 @@ jobs:
             case "$n" in 64|84|86|87) exit 1 ;; esac
             tip=$(jq -r .head <<< "$row")
             jq -e '.body|startswith("OEM precheck\n")' <<< "$row" >/dev/null
+            if [[ $(gh api "$repo/commits/main" --jq .sha) != "$GITHUB_SHA" ]]; then continue; fi
+            recorded=$(jq -r .pr_base <<< "$row")
             current=$(gh api "$repo/pulls/$n")
-            if ! jq -e --arg tip "$tip" --arg repo "$GITHUB_REPOSITORY" --arg base "$GITHUB_SHA" '
+            if ! jq -e --arg tip "$tip" --arg repo "$GITHUB_REPOSITORY" --arg base "$recorded" '
               .state=="open" and .head.repo.full_name==$repo and .head.sha==$tip and .base.ref=="main" and .base.sha==$base
               and all(.labels[]; .name!="automerge:hold")
               and (.head.ref | test("^(research/(fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2}|article-ART-[0-9]{4})|agent/(ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|publish-(ART-[0-9]{4}|EXT-[0-9]{3})))$"))' <<< "$current" >/dev/null; then continue; fi

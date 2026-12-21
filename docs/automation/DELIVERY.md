@@ -36,3 +36,5 @@ Only isolated jobs without checkout may post packet statuses and perform timeout
 Prepare OEM work reads trusted main, GitHub metadata and untrusted PR blobs as data. It never checks out a PR. Isolated writers have separate permissions. The bot updates one OEM precheck per eligible PR after CI or Evidence diff requests and completions, with hourly recovery. It records file inventory, observed schema and IDs, check links, extracted HTTPS references and possible matches by URL or same-day title similarity of at least 0.65. This is advisory. Verify live SHA and CI before handoff. No change to merge authority.
 
 Use one Verdict: line and HEAD: line. Only explicit BLOCKED_EVIDENCE or BLOCKED_HUMAN permit retirement. Narrative mentions are ignored for structured comments. Legacy unambiguous comments remain supported. Never convert an old comment to a different decision in place. Append a fresh handoff instead.
+
+The precheck reports both base (current main) and pr_base (GitHub PR base snapshot). Each is rechecked separately before publishing, so a behind PR receives its advisory without falsely claiming alignment.

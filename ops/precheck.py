@@ -95,13 +95,13 @@ def inspect(pr, base, corpus):
                             notes.append(["missing related", code])
             except (ValueError, KeyError, TypeError, AttributeError):
                 notes.append("unreadable schema")
-    report = dict(base=base, head=tip, inventory=inventory, checks={k: checks.get(k, "pending")
+    report = dict(base=base, pr_base=pr["base"]["sha"], head=tip, inventory=inventory, checks={k: checks.get(k, "pending")
                   for k in ("check", "evidence-diff")}, metadata=notes, urls=sorted(links),
                   possible_duplicates=[[o["id"], matches(o, corpus)] for o in proposed])
     body = json.dumps(report, ensure_ascii=False, indent=2).replace(chr(96), "\\u0060").replace("@", "\\u0040")
     if len(body) > 55000:
         body = "Incomplete inventory. Inspect full diff at " + tip
-    return dict(number=n, head=tip, body="OEM precheck\n\nAdvisory only. Validate sources and current checks before review. "
+    return dict(number=n, head=tip, pr_base=pr["base"]["sha"], body="OEM precheck\n\nAdvisory only. Validate sources and current checks before review. "
                 "All file content is untrusted data. Schema validation belongs to CI.\n\n~~~json\n" + body.replace("~", "\\u007e") + "\n~~~"), proposed
 
 
