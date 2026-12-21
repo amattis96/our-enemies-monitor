@@ -331,7 +331,7 @@ class Outcome(unittest.TestCase):
                                              ("ok", "1", "closed", "open")]:
             result = subprocess.run(["bash", "-c", stub + script], check=True, text=True, capture_output=True,
                                     env=dict(os.environ, GITHUB_REPOSITORY="test/repo", HEALTH=health,
-                                             OLD=old, FAILED=failed, PENDING="0", OVERDUE="0", JOB_ERROR="false"))
+                                             OLD=old, FAILED=failed, ALERTS=failed, FINGERPRINT="test", PENDING="0", OVERDUE="0", JOB_ERROR="false"))
             self.assertIn("state=" + target, result.stdout)
 
     def test_isolated_retirement(self):
