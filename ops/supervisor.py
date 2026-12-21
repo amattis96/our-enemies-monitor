@@ -300,7 +300,7 @@ class Supervisor:
             raise ValueError(f"empty PR #{n}")
         key = f"sync:{n}:{self.base}:{tip}"
         self.record(key, "behind", False, pr=n, head=tip, behind=diff["behind_by"])
-        if (n not in (64, 84, 86, 87) and not any(l["name"] == "automerge:hold" for l in pr["labels"])
+        if (n != 64 and not any(l["name"] == "automerge:hold" for l in pr["labels"])
                 and not getattr(self, "updating", False)):
             files = list(pages(f"pulls/{n}/files"))
             if not sync_allowed(ref, files):
@@ -310,6 +310,8 @@ class Supervisor:
                 original = read(path, diff["merge_base_commit"]["sha"])[1]
                 if not original or original != read(path, self.base)[1]:
                     raise ValueError(f"event changed on main #{n}")
+                # Auto-merge alone refreshes reviewed events after a valid handoff.
+                return "behind"
             state = self.old.get(key, {}).copy()
             status = reserve(state, self.now)
             self.rows[key].update(state)
@@ -417,6 +419,8 @@ class Supervisor:
     def acquisition(self):
         today = NOW.astimezone(ROME)
         day = today.date().isoformat()
+        worker = self.refs.get("automation/steps-A")
+        carry = orders.carry_day(read("docs/automation/work/A.in.json", worker)[0], day) if worker else None
         key = "A:" + day
         by_day = {}
         for p in [*self.prs, *getattr(self, "closed", [])]:
@@ -442,7 +446,7 @@ class Supervisor:
                 else:
                     self.record(row, "invalid_PR", True, pr=pr["number"])
                 continue
-            if slot < day and self.old.get(row, {}).get("packet") == sha and self.old[row]["status"] in ("gap", "negative_pending_review", "INVALID"):
+            if slot < day and slot != carry and self.old.get(row, {}).get("packet") == sha and self.old[row]["status"] in ("gap", "negative_pending_review", "INVALID"):
                 self.rows[row] = self.old[row].copy()
                 continue
             if sha == self.base or not api(f"compare/{self.base}...{sha}?per_page=1")["ahead_by"]:
@@ -457,6 +461,8 @@ class Supervisor:
                 try:
                     order = orders.decode(raw, slot)
                     state = orders.phase(order, day)
+                    if state == "gap" and slot == carry:
+                        state = "partial"
                 except (ValueError, TypeError, KeyError, AttributeError):
                     self.record(row, "invalid_order", True, packet=sha)
                     continue

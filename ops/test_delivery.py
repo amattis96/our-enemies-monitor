@@ -94,7 +94,7 @@ class Delivery(unittest.TestCase):
         job.plan.assert_not_called()
         read.side_effect = [(b"", "same"), (b"", "same")]
         self.assertEqual(job.check_base(pr), "behind")
-        job.plan.assert_any_call("sync_head", tip)
+        job.plan.assert_not_called()
 
     def test_source_and_article_pairs(self):
         from supervisor import source_pair, sync_allowed
