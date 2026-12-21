@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "ops/acquisition.py"
+      - "ops/steps.py"
       - ".github/workflows/acquisition.yml"
   schedule:
     - cron: "7,37 * * * *"
@@ -28,12 +29,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: ops
+          sparse-checkout: |
+            ops
+            data/events
+            sources/incremental
+            content/articles
+      - name: Advance one editorial output
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+        run: python3 ops/steps.py B
+      - name: Reconcile acquisition output
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+        run: python3 ops/steps.py A
       - id: writer
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
         name: Reconcile immutable acquisition packets against actual PRs
         env:
           STATUS_TOKEN: ${{ github.token }}

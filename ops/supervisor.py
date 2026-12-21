@@ -1,5 +1,6 @@
 """Main-only reconciliation. GitHub artifacts and refs are the source of truth."""
 import base64
+import hashlib
 import orders
 import datetime as dt
 import io
@@ -170,6 +171,15 @@ def reserve(old, now):
     return "reserved"
 
 
+def incident_delta(old, current):
+    def active(rows):
+        return {(k, r["status"], r.get("original", "")) for k, r in rows.items()
+                if r.get("severity") == "failed" and not r.get("first_mismatch")}
+    now = active(current)
+    fingerprint = hashlib.sha256(json.dumps(sorted(now)).encode()).hexdigest()[:16]
+    return fingerprint, len(now - active(old))
+
+
 class Supervisor:
     def __init__(self, base, root=Path(".")):
         self.base, self.root = base, root
@@ -232,6 +242,9 @@ class Supervisor:
         # Invalid packets stay visible until a replacement SHA or a rejected/merged receipt.
         incidents = {k for k in self.errors if not self.rows[k].get("first_mismatch")}
         incidents.update(k for k, r in self.rows.items() if r["status"] in ("INVALID", "backlog", "quarantined"))
+        fingerprint, alerts = incident_delta(self.old, self.rows)
+        self.plan("alerts", alerts)
+        self.plan("fingerprint", fingerprint)
         self.plan("incidents", len(incidents))
         queue = {**self.old, **self.rows}
         self.plan("pending", sum(r["severity"] == "pending" for r in self.rows.values()))

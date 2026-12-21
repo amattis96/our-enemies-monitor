@@ -94,3 +94,7 @@ and never put run-log files inside research PRs or source archives.
 ### Weekly audit PRs
 
 As of 21 December 2026, weekly `agent/runs-*` audit PRs (A/B/C/E/F) receive an advisory file inventory and current check links without copying manifest contents. Delivery tracks review age for non-draft, unheld manifests. The existing 72-hour escalation and C verdict requirements apply. No prompt, schedule, merge permission or evidence rule changed.
+
+## Seven-day worker measurement, from 21 December 2026
+
+For collect, verify, research, it and en, group scheduled starts by Europe/Rome day and step assigned at start. Match the output commit on automation/steps-A or automation/steps-B to the validated step in Deliver acquisition. Count each accepted output SHA once, excluding idle slots and manual runs. Report accepted outputs / attempts by step, with missing run history separately marked unknown. A no-write failure still counts in the denominator when observed. Compare with PR and live receipt counts separately. GitHub cannot infer no-write attempts from commit history alone.
