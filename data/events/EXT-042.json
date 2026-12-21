@@ -1,7 +1,7 @@
 {
   "id": "EXT-042",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-15",
     "end": null,
@@ -39,13 +39,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S15 OEM-20261116-002] OEM-20261116-002 (S15). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-15; the date is that of the conduct.",
       "Motive claim (E2; WEB-EXT-075): Secondo il ministro estone, la chiusura mira a ridurre i rischi di attività ostili e di elusione delle sanzioni.",
       "Contrary evidence and uncertainty: Il governo presenta una misura futura; non è documentato che i valichi siano già chiusi, né è comunicata una data di riapertura.",
-      "Sidecar note: Decisione annunciata il 15 novembre, decorrenza prospettata dal 1 dicembre: non descrivere i valichi come già chiusi."
+      "Sidecar note: Decisione annunciata il 15 novembre, decorrenza prospettata dal 1 dicembre: non descrivere i valichi come già chiusi.",
+      "AI-Event: Task C; reviewed_head=71b47c432c707f98e8c754d27058a1f6547745cc; date=2026-12-21; primary=WEB-EXT-075; crosscheck=WEB-EXT-074; risk=ordinary; basis=Estonian Foreign Ministry record confirms the planned closure of all three road border crossings from 1 December; limits=The 15 November record was an announcement, with duration and implementation still unresolved at that date"
     ]
   },
   "provenance": []
