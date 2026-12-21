@@ -11,7 +11,7 @@
       "status": "merged"
     },
     "A:2026-12-21": {
-      "head": "ab2548b606e126ffadf721e6a865c35a9f668d28",
+      "head": "88b7ff39332e411134267dba89d7990965d4acf8",
       "pr": 120,
       "severity": "pending",
       "since": 1797859457,
@@ -266,7 +266,7 @@
       "status": "closed"
     },
     "pr:120": {
-      "head": "ab2548b606e126ffadf721e6a865c35a9f668d28",
+      "head": "88b7ff39332e411134267dba89d7990965d4acf8",
       "severity": "pending",
       "since": 1797859371,
       "status": "review_or_merge"
@@ -410,14 +410,9 @@
       "status": "superseded"
     },
     "sync:120:d02c8b63e329793a4276736146cc31c8ceed3b78:ab2548b606e126ffadf721e6a865c35a9f668d28": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "ab2548b606e126ffadf721e6a865c35a9f668d28",
-      "next": 1797872625,
-      "pr": 120,
-      "severity": "pending",
-      "since": 1797870825,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1797870911,
+      "status": "superseded"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
