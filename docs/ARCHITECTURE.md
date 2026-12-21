@@ -585,6 +585,13 @@ mapped explicitly in `src/pipeline/baseline/places.ts` to ISO country codes
 nothing (supranational areas, seas, institutions, platforms). The importer
 fails on an unmapped token; the validator checks codes against ISO.
 
+**Atlas projection (21 December 2026):** Incremental records can include the
+regional code EU alongside a country. The country atlas omits EU without
+expanding it to member states. For EXT-048, UA remains mapped. Canonical
+places, exports, evidence, prompts and schedules are unchanged. Unknown
+country geometry still fails the build. Event links use the same country
+filter in both languages. EU-only geography stays in the unplaced list.
+
 **Exposures (M3):** the 14 rows of the Fonte_08 §12.2 matrix, transcribed in
 `src/pipeline/baseline/exposures.ts`; the importer checks each row's line in
 the source file and keeps it as provenance.
@@ -1146,3 +1153,7 @@ Pending work escalates at 72 hours. Task A overlaps the latest coverage window b
 ### Weekly audit PRs
 
 As of 21 December 2026, weekly `agent/runs-*` audit PRs (A/B/C/E/F) receive an advisory file inventory and current check links without copying manifest contents. Delivery tracks review age for non-draft, unheld manifests. The existing 72-hour escalation and C verdict requirements apply. No prompt, schedule, merge permission or evidence rule changed.
+
+Delivery can refresh a stale event release branch before C-EXT review under the
+[unchanged event rule](automation/DELIVERY.md#event-review-refresh-21-december-2026).
+Only GitHub performs this update. Review and publication gates still apply.

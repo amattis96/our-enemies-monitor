@@ -246,11 +246,17 @@ export type CountryRow = {
   direct: number;
 };
 
+/** Only country codes have an atlas row and a link target. */
+export function atlasCountries(places: readonly string[]): string[] {
+  return places.filter((code) => code !== "EU");
+}
+
 export function atlasRows(model: ReadModel): CountryRow[] {
   const states = new Map(
     model.dataset.entities.flatMap((e) => (e.country ? [[e.country, e] as const] : [])),
   );
-  const codes = new Set([...model.events.flatMap((e) => e.places), ...states.keys()]);
+  const places = [...model.events.flatMap((e) => e.places), ...states.keys()];
+  const codes = new Set(atlasCountries(places));
   return [...codes].sort().map((code) => {
     const state = states.get(code) ?? null;
     const relationships = state ? model.relationshipsOf(state.id) : [];
