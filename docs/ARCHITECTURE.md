@@ -1122,3 +1122,23 @@ CI builds a SHA-256 inventory of public routes with `ops/proof.py` after link ch
 ### Documentary archive metadata (20 December 2026)
 
 When a Markdown header is absent, `src/site/research.ts` reads the corresponding incremental sidecar via `parseSidecar`. Both file path and source code must match. Only the title, ID and creation date feed the existing document list. Sorting remains by document date. Thematic documents retain their previous parser. No proposal becomes a public event through this path. Regression coverage in `test/research.test.ts` includes S23 through S25.
+
+### Acquisition reconciliation (20 December 2026)
+
+[Deliver acquisition](docs/automation/ACQUISITION.md) serializes main-side GitHub writes from saved research, binds each pair to the packet date, allocates from current main and verifies the PR receipt after C edits. Task C and auto-merge retain their existing gates.
+
+[Task split](automation/TASKS.md) separates event verification from general review. Delivery owns pre-review refresh, operational severity, credential alerts and public checks.
+
+Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
+
+Public proof retries only unresolved URLs after 5, 15 and 45 seconds within an eight-minute observation budget. Require exact hashes. Persistent errors retain HTTP status or mismatch in the queue and fail the run. No redeployment on a read error.
+
+## Delivery quarantine and recovery (20 December 2026)
+
+Only Delivery may close unmerged same-repository research/fonte-* or agent/ingest-fonte-* PRs after 48 hours on a current-HEAD BLOCKED_EVIDENCE or BLOCKED_HUMAN verdict. Require the latest maintainer Task C handoff, no mixed verdicts, no hold and unchanged inventory scope. Retain evidence and branches. Never retire BLOCKED_TECHNICAL. Only the trusted main GitHub staging workflow may use --skip-pending for earlier unimported ingest PRs closed under this rule with a matching bot receipt. Apply identical flags to dry run and write. All validation, evidence and publication gates remain mandatory. No agent or manual command gains this exception.
+
+Pending work escalates at 72 hours. Task A overlaps the latest coverage window by three days and preserves a separate exhaustive cutoff. See the [delivery contract](automation/DELIVERY.md) and current task register.
+
+## Daily orders and prechecks (21 December 2026)
+
+[Daily orders](automation/ACQUISITION.md) replace the initial lookup of an absent packet. Only complete orders are actionable. Unfinished days become gaps. The [precheck](automation/DELIVERY.md) is advisory. C must use separate HEAD: and Verdict: lines and append new decisions. Consecutive qualifying blocks on the same HEAD share one 48-hour clock. All release and review gates remain in force.

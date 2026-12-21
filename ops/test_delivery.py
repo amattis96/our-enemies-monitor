@@ -1,5 +1,6 @@
 import json
 import tempfile
+from urllib.error import HTTPError
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +10,23 @@ from supervisor import Supervisor, reserve, staged, pending
 
 
 class Delivery(unittest.TestCase):
+    @patch("proof.time.sleep")
+    def test_retry_only_bad_responses(self, sleep):
+        from proof import digest
+        files = {path: digest(b"ok") for path in ["data/v1/index.json", "data/v1/articles.json", "timeline/"]}
+        calls = []
+        def get(path):
+            calls.append(path)
+            if path == "timeline/" or calls.count(path) == 1 and path.endswith("index.json"):
+                raise HTTPError(path, 503, "not ready", {}, None)
+            return b"ok"
+        result = verify({"sha": "abc", "files": files}, "abc", get)
+        self.assertEqual(result["data/v1/index.json"], "verified")
+        self.assertEqual(result["timeline/"], "HTTP_503")
+        self.assertEqual(calls.count("timeline/"), 4)
+        self.assertEqual(calls.count("data/v1/index.json"), 2)
+        self.assertEqual(calls.count("data/v1/articles.json"), 1)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -36,14 +54,14 @@ class Delivery(unittest.TestCase):
         job.plan = unittest.mock.Mock()
         api.return_value = {"behind_by": 2, "ahead_by": 1}
         pages.return_value = [{"filename": "data/sources/S25.json", "status": "added"}]
-        with self.assertRaisesRegex(ValueError, "behind"):
-            job.check_base(pr)
+        self.assertEqual(job.check_base(pr), "behind")
+        self.assertFalse(job.errors)
         job.plan.assert_any_call("sync_head", tip)
         job.plan.reset_mock()
         job.updating = False
         job.old = job.rows.copy()
-        with self.assertRaisesRegex(ValueError, "behind"):
-            job.check_base(pr)
+        self.assertEqual(job.check_base(pr), "behind")
+        self.assertFalse(job.errors)
         job.plan.assert_not_called()
         api.return_value["behind_by"] = 0
         job.check_base(pr)
@@ -139,7 +157,7 @@ class Delivery(unittest.TestCase):
             if path.startswith("en/"):
                 return b"200 stale"
             return (self.root / (path + "index.html" if path.endswith("/") else path)).read_bytes()
-        result = verify(proof, "abc", get)
+        result = verify(proof, "abc", get, delays=())
         self.assertEqual(result["articles/ART-0011/"], "verified")
         self.assertEqual(result["en/articles/ART-0011/"], "mismatch")
         with self.assertRaises(ValueError):
@@ -203,3 +221,147 @@ class Delivery(unittest.TestCase):
         artifact.return_value["head"] = "c" * 40
         with self.assertRaisesRegex(ValueError, "manifest mismatch"):
             staged(branch, base, head)
+
+class Outcome(unittest.TestCase):
+    setUp = Delivery.setUp
+    put = Delivery.put
+    def test_retry_alert_only_exhausted(self):
+        job = Supervisor.__new__(Supervisor)
+        job.old, job.rows, job.errors, job.now = {}, {}, [], 0
+        job.retry("test", lambda: None)
+        self.assertFalse(job.errors)
+        job.old = job.rows.copy()
+        job.retry("test", lambda: self.fail())
+        self.assertFalse(job.errors)
+        job.old["test"]["attempts"] = 3
+        job.retry("test", lambda: self.fail())
+        self.assertEqual(job.errors, ["test"])
+
+
+    def test_quarantine_guards(self):
+        import quarantine as q
+        tip = "a"*40
+        comment = dict(user={"login": q.OWNER}, body=q.PREFIX + " BLOCKED_EVIDENCE " + tip,
+                       id=1, created_at="2026-12-01T00:00:00Z", updated_at="2026-12-01T00:00:00Z")
+        for branch in ["research/fonte-26-2026-12-20", "agent/ingest-fonte-26-" + "c"*40]:
+            pr = dict(number=97, head=dict(ref=branch, repo={"full_name": q.OWNER + "/our-enemies-monitor"},
+                      sha=tip), base=dict(ref="main"), labels=[])
+            v = q.verdict(pr, [comment])
+            self.assertFalse(q.expired(v, v["since"] + 172799))
+            self.assertTrue(q.expired(v, v["since"] + 172800))
+            for status in ("BLOCKED_TECHNICAL", "READY_FOR_D", "PENDING_CHECKS", "BLOCKED_HUMAN READY_FOR_D"):
+                self.assertIsNone(q.verdict(pr, [comment, dict(comment, id=2, body=q.PREFIX + " " + status + " " + tip)]))
+            self.assertIsNone(q.verdict(pr, [dict(comment, user={"login": "other"})]))
+            self.assertIsNone(q.verdict(pr, [dict(comment, body=q.PREFIX + " BLOCKED_HUMAN " + "b"*40)]))
+            self.assertIsNone(q.verdict(dict(pr, labels=[{"name":"automerge:hold"}]), [comment]))
+            self.assertIsNone(q.verdict(dict(pr, number=64), [comment]))
+        pr.update(state="closed", closed_at="2026-12-03T00:00:01Z")
+        self.assertFalse(q.confirmed(pr, [comment]))
+        bot = dict(user={"login": q.BOT}, body=q.notice(v), created_at="2026-12-03T00:00:00Z")
+        self.assertTrue(q.confirmed(pr, [comment, bot]))
+        for n in (26, 27):
+            self.put(f"sources/incremental/Fonte_{n}.proposals.json", {"source": {"code": f"S{n}", "file": "x"}})
+        self.assertEqual(pending(self.root, q.exclusions(self.root, [pr], lambda n: [comment, bot])), "S27")
+
+    def test_stuck_and_recovery(self):
+        job = self.job
+        job.record("B1:2026-12-21", "missing", True)
+        job.classify()
+        for hour in (24, 72, 96):
+            job.old, job.rows, job.errors = job.rows, {}, []
+            job.now = hour * 3600
+            job.record("B1:2026-12-21", "backlog")
+            job.classify()
+            row = job.rows["B1:2026-12-21"]
+            self.assertEqual(row["status"], "stuck" if hour >= 72 else "backlog")
+            self.assertEqual(row["since"], 0)
+        job.old, job.rows, job.errors = job.rows, {}, []
+        job.record("B1:2026-12-21", "saved")
+        job.classify()
+        self.assertEqual(job.rows["B1:2026-12-21"]["severity"], "ok")
+
+    def test_rejected_receipt(self):
+        import supervisor as s
+        day = s.NOW.astimezone(s.ROME).date().isoformat()
+        self.job.refs["automation/acquisition-" + day] = "a"*40
+        self.job.closed = [dict(state="closed", head=dict(ref="research/fonte-26-" + day, sha="b"*40), number=123)]
+        self.job.acquisition()
+        self.assertEqual(self.job.rows["A:" + day]["status"], "rejected")
+        self.assertFalse(self.job.errors)
+
+    def test_issue_tracking_shell(self):
+        import os
+        import subprocess
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/delivery.yml").read_text()
+        script = workflow.split("      - name: Maintain one incident issue")[1].split("        run: |")[1]
+        stub = """gh() {
+          case "$*" in
+            *--paginate*) echo 101 ;;
+            *PATCH*) echo "$*" ;;
+            *) echo "$OLD" ;;
+          esac
+        }
+        """
+        for health, failed, old, target in [("unknown", "0", "closed", "open"), ("ok", "0", "open", "closed"),
+                                             ("ok", "1", "closed", "open")]:
+            result = subprocess.run(["bash", "-c", stub + script], check=True, text=True, capture_output=True,
+                                    env=dict(os.environ, GITHUB_REPOSITORY="test/repo", HEALTH=health,
+                                             OLD=old, FAILED=failed, PENDING="0", OVERDUE="0", JOB_ERROR="false"))
+            self.assertIn("state=" + target, result.stdout)
+
+    def test_isolated_retirement(self):
+        import json
+        import os
+        import quarantine as q
+        import textwrap
+        import supervisor as s
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/delivery.yml").read_text().split("  quarantine:\n")[1]
+        script = textwrap.dedent(workflow.split("python3 - <<'PY'\n")[1].split("\n          PY")[0])
+        for race in (True, False):
+            tip = 'f'*40
+            pr = dict(state='open', head=dict(ref="agent/ingest-fonte-28-" + 'a'*40,
+                      repo=dict(full_name=s.REPO), sha=tip), base=dict(ref="main"), number=125,
+                      labels=[], merged_at=None)
+            comments = [dict(user=dict(login=q.OWNER), body=q.PREFIX+" BLOCKED_HUMAN "+tip,
+                        created_at='2024-12-01T00:00:00Z', updated_at='2024-12-01T00:00:00Z', id=1)]
+            def write(args, **kw):
+                if "POST" in args:
+                    comments.append(dict(user=dict(login=q.BOT), body=json.loads(kw['input'])["body"]))
+                    if race:
+                        pr['head']['sha'] = 'b'*40
+                else:
+                    pr['state'] = 'closed'
+            def read(args, **kw):
+                path = args[-1]
+                if "issues/" in path:
+                    return json.dumps(comments)
+                if "files?" in path:
+                    return json.dumps([{"filename": "data/sources/S28.json", "status": "added"}])
+                return json.dumps(pr if "pulls/" in path else {"sha": "d"*40})
+            with patch.dict(os.environ, GITHUB_SHA="d"*40, GITHUB_REF="refs/heads/main",
+                            GITHUB_REPOSITORY=s.REPO, RETIRE_PR="125", RETIRE_HEAD=tip), \
+                    patch("subprocess.check_output", side_effect=read), patch("subprocess.run", side_effect=write):
+                expected = q.notice(q.verdict(pr, comments))
+                exec(script, {})
+                self.assertEqual(pr["state"], "open" if race else "closed")
+                self.assertEqual(comments[-1]["body"], expected)
+
+
+    def test_consecutive_verdict_age(self):
+        import quarantine as q
+        tip = "a"*40
+        pr = dict(number=120, head=dict(ref="research/fonte-30-2026-12-25",
+                  repo={"full_name": q.OWNER + "/our-enemies-monitor"}, sha=tip),
+                  base=dict(ref="main"), labels=[])
+        def note(i, value, head=tip):
+            return dict(id=i, user=dict(login=q.OWNER), created_at=f"2026-12-0{i}T00:00:00Z",
+                        updated_at="2026-12-04T00:00:00Z",
+                        body=f"{q.PREFIX}\nVerdict: {value}\nHEAD: {head}\nPrevious PENDING_CHECKS, not READY_FOR_D")
+        a, b = note(1, "BLOCKED_HUMAN"), note(3, "BLOCKED_EVIDENCE")
+        v = q.verdict(pr, [b, a])
+        self.assertTrue(q.expired(v, q.verdict(pr, [b])["since"]))
+        self.assertEqual(v["comment"], 3)
+        for reset in [note(2, "PENDING_CHECKS"), note(2, "BLOCKED_TECHNICAL"),
+                      note(2, "BLOCKED_HUMAN", "b"*40), note(2, "READY_FOR_D")]:
+            self.assertEqual(q.verdict(pr, [a, reset, b]), q.verdict(pr, [b]))
+        self.assertIsNone(q.verdict(pr, [dict(a, body=a["body"]+"\nVerdict: READY_FOR_D")]))

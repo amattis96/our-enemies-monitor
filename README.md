@@ -149,23 +149,9 @@ Read `data/v1/vocabulary.json` first: it defines evidence levels (kinds of basis
 
 **Full design, data model, validation rules and milestones:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contributor and agent rules: [AGENTS.md](AGENTS.md).
 
-## M6: four active ChatGPT research and integration tasks
+## M6 delivery automation
 
-**Verified 15 November 2026:** four ChatGPT product automations are enabled,
-independently of repository GitHub Actions, in the `Europe/Rome` timezone:
-
-| Task | Schedule | Responsibility |
-| --- | --- | --- |
-| **A: OSINT & Ingest** | **Daily 00:30** | Research with 72-hour overlap, immutable `Fonte_XX` Markdown + schema 1.1 sidecar PR; separately prepare a data-only `agent/ingest-*` PR for an earlier **merged** pending sidecar when an executable environment is available |
-| **B: Editorial** | **Mon/Wed/Fri 02:00** | Independently research one substantial European case and propose a sourced IT/EN article pair with real translation hashes; editorial status remains `needs_review` |
-| **C: Review & Fix** | **Mon/Wed/Fri 03:30** | Independently review evidence and CI, correct supported problems, optionally mark a qualifying article `ai_verified` with provenance or create a status-only publication PR for an older draft, and leave an exact-HEAD handoff |
-| **D: Approval & Merge** | **Mon/Wed/Fri 05:00** | Recheck C handoff, diff, risk, freshness, `check` and `evidence-diff`; sequentially squash-merge eligible PRs and verify CI/Pages on the new main HEAD |
-
-See the [scheduled task register](docs/CHATGPT_SCHEDULED_TASKS.md),
-[verbatim active prompts](docs/automation/CHATGPT_TASK_PROMPTS.md) and
-[run log contract](docs/automation/TASK_RUN_LOG.md).
-The tasks run in ChatGPT; neither the prompts nor the schedule in these
-Markdown files automatically configure the ChatGPT scheduler.
+[Production tasks and exact schedules](docs/automation/TASKS.md) cover A evidence, B bilingual articles, C review and C-EXT event verification. [GitHub Delivery](docs/automation/DELIVERY.md) handles staging recovery, branch refresh, alerts and public verification. [Acquisition](docs/automation/ACQUISITION.md) assigns numbers on delivery.
 
 **Autonomy is gated:** since 21 November 2026 the `auto-merge.yml` GitHub
 workflow is the only merger ([details](docs/automation/AUTO_MERGE.md)): it
@@ -201,7 +187,7 @@ only to mark an article or translation `reviewed` or set
 ~~~mermaid
 flowchart TD
     A["A: OSINT (daily)"] --> S["Source MD + sidecar PR"]
-    A --> I["Archived sidecar → data-only ingest PR"]
+    S --> I["Archived sidecar → data-only ingest PR"]
     B["B: investigations (Mon/Wed/Fri)"] --> R["IT/EN article PR"]
     S --> C["C: review + fixes"]
     I --> C
@@ -321,3 +307,19 @@ editorial warnings, without inferring relationships. See the
 The [15 November task register](docs/CHATGPT_SCHEDULED_TASKS.md) records four active automations and their schedules. Their [full, verified prompt snapshot](docs/automation/CHATGPT_TASK_PROMPTS.md) and [run log contract](docs/automation/TASK_RUN_LOG.md) document the operational workflow; a central log issue is not yet configured. Repository documents do not themselves update ChatGPT automations.
 
 New M6 proposals use schema version 1.1; existing 1.0 sidecars remain readable. Corpus source (S) and hypothesis (H) IDs support two digits or 100–999 without leading-zero aliases. See the [M6 contract](docs/M6_CHATGPT_OSINT_WORKFLOW.md) for compatibility and ingest rules. A source archive without a Git checkout builds with a history warning; Git failures in a checkout fail the build.
+
+[Task A delivery](docs/automation/ACQUISITION.md) turns supported research packets into two-file source PRs with independent review. An archived source is not a timeline release.
+
+Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
+
+Public proof retries only unresolved URLs after 5, 15 and 45 seconds within an eight-minute observation budget. Require exact hashes. Persistent errors retain HTTP status or mismatch in the queue and fail the run. No redeployment on a read error.
+
+## Delivery quarantine and recovery (20 December 2026)
+
+Only Delivery may close unmerged same-repository research/fonte-* or agent/ingest-fonte-* PRs after 48 hours on a current-HEAD BLOCKED_EVIDENCE or BLOCKED_HUMAN verdict. Require the latest maintainer Task C handoff, no mixed verdicts, no hold and unchanged inventory scope. Retain evidence and branches. Never retire BLOCKED_TECHNICAL. Only the trusted main GitHub staging workflow may use --skip-pending for earlier unimported ingest PRs closed under this rule with a matching bot receipt. Apply identical flags to dry run and write. All validation, evidence and publication gates remain mandatory. No agent or manual command gains this exception.
+
+Pending work escalates at 72 hours. Task A overlaps the latest coverage window by three days and preserves a separate exhaustive cutoff. See the [delivery contract](docs/automation/DELIVERY.md) and current task register.
+
+## Daily orders and prechecks (21 December 2026)
+
+[Daily orders](docs/automation/ACQUISITION.md) replace the initial lookup of an absent packet. Only complete orders are actionable. Unfinished days become gaps. The [precheck](docs/automation/DELIVERY.md) is advisory. C must use separate HEAD: and Verdict: lines and append new decisions. Consecutive qualifying blocks on the same HEAD share one 48-hour clock. All release and review gates remain in force.

@@ -1,5 +1,6 @@
 """Main-only reconciliation. GitHub artifacts and refs are the source of truth."""
 import base64
+import orders
 import datetime as dt
 import io
 import json
@@ -12,6 +13,7 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from proof import verify
+from quarantine import eligible, exclusions, expired, verdict
 
 REPO = "amattis96/our-enemies-monitor"
 STATE = "automation/oem-state"
@@ -22,7 +24,10 @@ ROME = ZoneInfo("Europe/Rome")
 
 def api(path, raw=False, missing=False):
     args = ["gh", "api", "repos/" + REPO + "/" + path]
-    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+    env = os.environ.copy()
+    if "STATUS_TOKEN" in env and path.split("?")[0].endswith("/statuses"):
+        env["GH_TOKEN"] = env["STATUS_TOKEN"]
+    result = subprocess.run(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
     if result.returncode:
         if missing and b"HTTP 404" in result.stderr:
             return None
@@ -62,13 +67,25 @@ def artifact(run, name, filename):
         return json.loads(archive.read(filename))
 
 
-def pending(root):
+def packet_status(day, sha):
+    for status in pages(f"commits/{sha}/statuses"):
+        if (status["context"] == "oem/acquisition/" + day
+                and (status.get("creator") or {}).get("login") == "github-actions[bot]"):
+            detail = status.get("description") or ""
+            match = re.match(r"^(?:INVALID|RETRY) ([123])/3 ", detail)
+            return (int(match[1]), detail) if match else (0, "")
+    return 0, ""
+
+
+def pending(root, excluded=()):
     for path in sorted((root / "sources/incremental").glob("Fonte_*.proposals.json"),
                        key=lambda p: int(p.name.split("_")[1].split(".")[0])):
         source = json.loads(path.read_bytes())["source"]
         code = source["code"]
         if not re.fullmatch(r"S\d{2,3}", code):
             raise ValueError("source code")
+        if code in excluded:
+            continue
         target = root / f"data/sources/{code}.json"
         item = json.loads(target.read_bytes()) if target.exists() else {}
         if item.get("type") != "corpus_document" or source["file"] not in item["files"]:
@@ -107,6 +124,10 @@ def staged(branch, base, head):
     return run
 
 
+class MainMoved(Exception):
+    pass
+
+
 def sync_allowed(ref, files):
     if not files or any(f["status"] != "added" for f in files):
         return False
@@ -114,6 +135,10 @@ def sync_allowed(ref, files):
     art = re.fullmatch(r"research/article-(ART-\d{4})", ref)
     if art:
         return paths == {f"content/articles/{art[1]}.{lang}.md" for lang in ("it", "en")}
+    source = re.fullmatch(r"research/fonte-(\d{2,3})-(\d{4}-\d\d-\d\d)", ref)
+    if source:
+        stem = "sources/incremental/Fonte_" + source[1]
+        return paths == {stem + ".proposals.json", stem + "_Aggiornamento_OSINT_" + source[2] + ".md"}
     src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
     return bool(src and f"data/sources/S{src[1]}.json" in paths and
                 all(re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", p) for p in paths))
@@ -149,7 +174,7 @@ class Supervisor:
         self.prs = [p for p in pages("pulls?state=open&base=main") if receipt(p)]
         self.refs = {x["name"]: x["commit"]["sha"] for x in pages("branches")}
         if self.refs["main"] != base:
-            raise ValueError("main changed before scan")
+            raise MainMoved()
         data, self.blob = read(FILE, STATE) if STATE in self.refs else (None, None)
         self.old = json.loads(data)["queue"] if data else {}
 
@@ -169,12 +194,44 @@ class Supervisor:
         status = reserve(job, self.now)
         job["status"] = status
         self.rows[key] = job
-        self.errors.append(key)
+        if status == "exhausted":
+            self.errors.append(key)
         if status == "reserved":
             action()
 
+    def classify(self):
+        pending_states = {"pending", "backlog", "reserved", "backoff", "waiting", "staging", "behind",
+                          "overdue", "pr_open", "review_or_merge", "C_release_required",
+                          "ready", "partial", "negative_pending_review", "waiting_for_source", "blocked_review", "format_retry", "quarantined"}
+        for name, row in self.rows.items():
+            previous = self.old.get(name, {})
+            waiting = row["status"] in pending_states
+            prior = previous.get("original", previous.get("status"))
+            continuous = prior == row["status"] or (name.startswith("B1:") and prior == "missing" and waiting)
+            if name.startswith("pr:") and prior in ("review_or_merge", "overdue") and waiting:
+                continuous = True
+            if name == "ingest" and previous.get("pr") != row.get("pr"):
+                continuous = False
+            if continuous:
+                row.setdefault("since", previous.get("since", self.now))
+            else:
+                row.setdefault("since", self.now)
+            if waiting and self.now - row["since"] >= 72 * 3600:
+                row["original"] = row["status"]
+                row["status"] = "stuck"
+                if name not in self.errors:
+                    self.errors.append(name)
+            row["severity"] = ("failed" if name in self.errors or row["status"] == "INVALID" else "pending" if waiting else "gap" if row["status"] == "gap" else "ok")
+
     def save(self):
+        self.classify()
+        # Invalid packets stay visible until a replacement SHA or a rejected/merged receipt.
+        incidents = {k for k in self.errors if not self.rows[k].get("first_mismatch")}
+        incidents.update(k for k, r in self.rows.items() if r["status"] in ("INVALID", "backlog", "quarantined"))
+        self.plan("incidents", len(incidents))
         queue = {**self.old, **self.rows}
+        self.plan("pending", sum(r["severity"] == "pending" for r in self.rows.values()))
+        self.plan("overdue", sum(r["status"] == "overdue" for r in self.rows.values()))
         if queue != self.old:
             Path(os.environ["RUNNER_TEMP"], "queue.json").write_text(json.dumps({"queue": queue}, sort_keys=True, indent=2))
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -187,7 +244,32 @@ class Supervisor:
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             print(f"{key}={value}", file=out)
 
+    def inspect_queue(self):
+        self.closed = [p for p in pages("pulls?state=closed&base=main") if receipt(p)]
+        def comments(n):
+            return list(pages(f"issues/{n}/comments"))
+        self.excluded = exclusions(self.root, self.closed, comments)
+        for code, n in self.excluded.items():
+            self.record("quarantine:" + code, "quarantined", pr=n)
+        for key in self.old:
+            if key.startswith("quarantine:") and key not in self.rows:
+                self.record(key, "resolved")
+        self.blocked = {}
+        for pr in self.prs:
+            if not eligible(pr):
+                continue
+            n = pr["number"]
+            v = verdict(pr, comments(n))
+            if v:
+                self.blocked[n] = v
+                if expired(v, self.now) and not getattr(self, "retiring", False):
+                    self.plan("retire_pr", n)
+                    self.plan("retire_head", v["head"])
+                    self.retiring = True
+
     def check_base(self, pr):
+        if pr["number"] in getattr(self, "blocked", {}):
+            return "blocked"
         n, head = pr["number"], pr["head"]
         ref, tip = head["ref"], head["sha"]
         if pr.get("draft") or self.refs.get(ref) != tip:
@@ -200,7 +282,7 @@ class Supervisor:
         if not diff["behind_by"] or diff["ahead_by"] < 1:
             raise ValueError(f"empty PR #{n}")
         key = f"sync:{n}:{self.base}:{tip}"
-        self.record(key, "behind", True, pr=n, head=tip, behind=diff["behind_by"])
+        self.record(key, "behind", False, pr=n, head=tip, behind=diff["behind_by"])
         if (n not in (64, 84, 86, 87) and not any(l["name"] == "automerge:hold" for l in pr["labels"])
                 and not getattr(self, "updating", False)):
             files = list(pages(f"pulls/{n}/files"))
@@ -214,10 +296,12 @@ class Supervisor:
                 self.updating = True
                 self.plan("sync_pr", n)
                 self.plan("sync_head", tip)
-        raise ValueError(f"behind main #{n}")
+            if status == "exhausted":
+                self.errors.append(key)
+        return "behind"
 
     def ingest(self):
-        code = pending(self.root)
+        code = pending(self.root, getattr(self, "excluded", {}))
         self.record("ingest", "pending", base=self.base)
         if not code:
             self.record("ingest", "empty")
@@ -227,7 +311,13 @@ class Supervisor:
         if opened:
             if len(opened) != 1 or not opened[0]["head"]["ref"].startswith(f"agent/ingest-fonte-{code[1:]}-"):
                 raise ValueError("competing ingest")
-            self.check_base(opened[0])
+            state = self.check_base(opened[0])
+            if state == "blocked":
+                self.record("ingest", "blocked_review", pr=opened[0]["number"])
+                return
+            if state == "behind":
+                self.record("ingest", "behind", pr=opened[0]["number"])
+                return
             self.record("ingest:" + opened[0]["head"]["ref"] + ":open", "pr_open", pr=opened[0]["number"])
             self.record("ingest", "pr_open", pr=opened[0]["number"], head=opened[0]["head"]["sha"])
             return
@@ -269,7 +359,7 @@ class Supervisor:
             if all((self.root / p).is_file() for p in paths):
                 text = (self.root / paths[0]).read_text().split("---", 2)[1]
                 draft = bool(re.search(r"(?m)^\s+status:\s*['\"]?needs_review", text))
-                self.record(key, "C_release_required" if draft else "merged", draft, evidence=sha)
+                self.record(key, "C_release_required" if draft else "merged", False, evidence=sha)
                 continue
             head = "research/article-" + key
             matches = [p for p in self.prs if p["head"]["ref"] == head]
@@ -289,44 +379,94 @@ class Supervisor:
                     self.record(key, "B2_invalid_diff", True, head=tip)
                 else:
                     self.record(key, "pr_open", pr=pr["number"], head=tip, evidence=sha)
+        for key in self.old:
+            if re.fullmatch(r"B1:\d{4}-\d\d-\d\d", key) and self.old[key]["status"] != "saved":
+                self.record(key, "saved" if key[3:] in slots else "backlog")
         for offset in range(7):
             day = today.date() - dt.timedelta(days=offset)
             if day.weekday() not in (0, 2, 4) or (offset == 0 and today.hour < 4):
                 continue
             key = "B1:" + day.isoformat()
-            if offset and key not in self.old:
+            if offset and key not in self.old and day < dt.date(2026, 12, 21):
                 continue
             found = day.isoformat() in slots
-            self.record(key, "saved" if found else "missing", not found)
+            self.record(key, "saved" if found else ("backlog" if offset else "missing"), not found and not offset)
 
     def acquisition(self):
         today = NOW.astimezone(ROME)
-        if today.hour < 3:
-            return
         day = today.date().isoformat()
         key = "A:" + day
-        candidates = [p for p in self.prs if p["head"]["ref"].startswith("research/")]
-        for pr in candidates:
-            if dt.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00")).astimezone(ROME).date() != today.date():
+        by_day = {}
+        for p in [*self.prs, *getattr(self, "closed", [])]:
+            match = re.fullmatch(r"research/fonte-\d{2,3}-(\d{4}-\d\d-\d\d)", p["head"]["ref"])
+            if match:
+                by_day.setdefault(match[1], p)
+        for branch, sha in self.refs.items():
+            match = re.fullmatch(r"automation/acquisition-(\d{4}-\d\d-\d\d)", branch)
+            if not match:
                 continue
-            files = list(pages(f"pulls/{pr['number']}/files"))
-            if not pr["draft"] and source_pair(files):
-                self.record(key, "pr_open", pr=pr["number"], head=pr["head"]["sha"])
-                return
-        since = today.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc)
-        archived = api("commits?sha=" + self.base + "&path=sources/incremental&since=" +
-                       since.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        if archived:
-            self.record("archive:" + day, "activity", sha=archived[0]["sha"])
-            for p in pages("pulls?state=closed&base=main&sort=updated&direction=desc"):
-                if dt.datetime.fromisoformat(p["updated_at"].replace("Z", "+00:00")) < since:
-                    break
-                if (receipt(p) and p.get("merged_at") and p["head"]["ref"].startswith("research/")
-                        and dt.datetime.fromisoformat(p["created_at"].replace("Z", "+00:00")) >= since):
-                    files = list(pages(f"pulls/{p['number']}/files"))
-                    if source_pair(files):
-                        self.record(key, "merged", pr=p["number"], head=p["head"]["sha"])
-                        return
+            slot = match[1]
+            if slot > day:
+                continue
+            row = "A:" + slot
+            if slot in by_day:
+                pr = by_day[slot]
+                if pr["state"] == "closed":
+                    self.record(row, "merged" if pr.get("merged_at") else "rejected", pr=pr["number"], head=pr["head"]["sha"])
+                elif pr["number"] in getattr(self, "blocked", {}):
+                    self.record(row, "blocked_review", pr=pr["number"], **self.blocked[pr["number"]])
+                elif not pr["draft"] and source_pair(list(pages(f"pulls/{pr['number']}/files"))):
+                    self.record(row, "pr_open", pr=pr["number"], head=pr["head"]["sha"])
+                else:
+                    self.record(row, "invalid_PR", True, pr=pr["number"])
+                continue
+            if slot < day and self.old.get(row, {}).get("packet") == sha and self.old[row]["status"] in ("gap", "negative_pending_review", "INVALID"):
+                self.rows[row] = self.old[row].copy()
+                continue
+            if sha == self.base or not api(f"compare/{self.base}...{sha}?per_page=1")["ahead_by"]:
+                self.record(row, "INVALID", packet=sha, reason="branch without independent packet commit")
+                continue
+            count, detail = packet_status(slot, sha)
+            if count:
+                self.record(row, "INVALID" if count == 3 else "format_retry", packet=sha, reason=detail)
+                continue
+            if slot >= orders.START:
+                raw = read(orders.path(slot), sha)[0]
+                try:
+                    order = orders.decode(raw, slot)
+                    state = orders.phase(order, day)
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    self.record(row, "invalid_order", True, packet=sha)
+                    continue
+                if state != "complete":
+                    self.record(row, state, packet=sha, progress=order["state"])
+                    continue
+            blocker = next((p for p in self.prs if re.fullmatch(r"research/fonte-\d{2,3}-\d{4}-\d\d-\d\d", p["head"]["ref"])), None)
+            if blocker:
+                self.record(row, "waiting_for_source", pr=blocker["number"], packet=sha)
+            elif slot < day:
+                self.record(row, "awaiting_PR", True, packet=sha)
+            else:
+                self.record(row, "pending", packet=sha)
+        if day >= orders.START:
+            first = dt.date.fromisoformat(orders.START)
+            for i in range((today.date() - first).days):
+                previous = "A:" + (first + dt.timedelta(days=i)).isoformat()
+                if previous not in self.rows and previous[2:] not in by_day:
+                    self.record(previous, "gap", progress="absent")
+            if key not in self.rows:
+                if day in by_day:
+                    pr = by_day[day]
+                    self.record(key, "rejected" if pr["state"] == "closed" and not pr.get("merged_at") else "missing_order",
+                                pr=pr["number"])
+                else:
+                    self.record(key, "missing_order" if today.hour >= 3 else "pending", today.hour >= 3)
+            return
+        if key in self.rows or today.hour < 3:
+            return
+        if day in by_day and by_day[day]["state"] == "closed" and not by_day[day].get("merged_at"):
+            self.record(key, "rejected", pr=by_day[day]["number"])
+            return
         ref = self.refs.get("automation/no-result-" + day)
         if ref:
             body = json.loads(read(f"docs/automation/no-result/{day}.json", ref)[0])
@@ -335,8 +475,7 @@ class Supervisor:
                     and all(isinstance(url, str) and url.startswith("https://") for url in body["sources"])):
                 self.record(key, "negative_pending_review", head=ref)
                 return
-        packet = self.refs.get("automation/acquisition-" + day)
-        self.record(key, "awaiting_PR" if packet else "missing", True, packet=packet)
+        self.record(key, "missing", True)
 
     def review(self):
         for pr in self.prs:
@@ -344,11 +483,15 @@ class Supervisor:
             if not ref.startswith(("research/", "agent/ingest-", "agent/publish-")):
                 continue
             created = dt.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
-            late = (NOW - created).total_seconds() > 86400
-            if re.fullmatch(r"research/article-ART-\d{4}", ref):
+            v = getattr(self, "blocked", {}).get(pr["number"])
+            if v:
+                self.record("pr:" + str(pr["number"]), "blocked_review", **v)
+                continue
+            late = (NOW - created).total_seconds() >= 72 * 3600
+            if re.fullmatch(r"research/(article-ART-\d{4}|fonte-\d{2,3}-\d{4}-\d\d-\d\d)", ref):
                 self.guard("base:" + str(pr["number"]), lambda: self.check_base(pr))
             self.record("pr:" + str(pr["number"]), "overdue" if late else "review_or_merge",
-                        late, head=pr["head"]["sha"])
+                        False, head=pr["head"]["sha"], since=int(created.timestamp()))
 
     def deployment(self):
         runs = api("actions/workflows/ci.yml/runs?branch=main&head_sha=" + self.base)["workflow_runs"]
@@ -382,10 +525,14 @@ class Supervisor:
                 for prefix in ("", "en/"):
                     results.setdefault(prefix + "articles/" + key + "/", "missing_from_build")
         bad = any(v != "verified" for v in results.values())
+        old = self.old.get("deploy", {})
+        transient = bad and all(x != "missing_from_build" for x in results.values())
+        first = transient and not (old.get("sha") == self.base and old.get("status") == "public_mismatch")
         self.record("deploy", "public_mismatch" if bad else "public_verified", bad,
-                    sha=self.base, paths=results, events=expected["events"])
+                    sha=self.base, first_mismatch=first, paths=results, events=expected["events"])
 
     def execute(self):
+        self.inspect_queue()
         for key, action in [("ingest", self.ingest), ("acquisition", self.acquisition), ("editorial", self.editorial),
                             ("review", self.review), ("deploy", self.deployment)]:
             self.guard(key, action)
@@ -395,6 +542,8 @@ class Supervisor:
         for key in self.old.keys() - self.rows.keys():
             if key.startswith(("sync:", "base:")) or (key.startswith(("ingest:", "deploy:", "proof:")) and self.base not in key):
                 self.record(key, "superseded")
+        if api("commits/main")["sha"] != self.base:
+            raise MainMoved()
         self.save()
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
             for key in self.errors:
@@ -407,4 +556,9 @@ class Supervisor:
 if __name__ == "__main__":
     if os.environ["GITHUB_REPOSITORY"] != REPO or os.environ["GITHUB_REF"] != "refs/heads/main":
         raise SystemExit("trusted main only")
-    Supervisor(os.environ["GITHUB_SHA"]).execute()
+    try:
+        Supervisor(os.environ["GITHUB_SHA"]).execute()
+    except MainMoved:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("deferred=yes", file=out)
+        print("Main advanced. Next scan will use the new revision.")

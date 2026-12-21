@@ -1,5 +1,12 @@
 name: Delivery supervisor
 on:
+  push:
+    branches: [main]
+    paths: ["ops/supervisor.py", ".github/workflows/delivery.yml"]
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "9,39 * * * *"
   workflow_dispatch:
@@ -11,18 +18,31 @@ concurrency:
 
 jobs:
   scan:
-    if: github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor'
+    if: >-
+      github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_sha == github.sha &&
+        (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
       actions: read
       pull-requests: read
+      statuses: read
+      issues: read
     outputs:
       changed: ${{ steps.plan.outputs.changed }}
       blob: ${{ steps.plan.outputs.blob }}
       create: ${{ steps.plan.outputs.create }}
+      deferred: ${{ steps.plan.outputs.deferred }}
+      pending: ${{ steps.plan.outputs.pending }}
+      overdue: ${{ steps.plan.outputs.overdue }}
       failures: ${{ steps.plan.outputs.failures }}
+      retire_pr: ${{ steps.plan.outputs.retire_pr }}
+      retire_head: ${{ steps.plan.outputs.retire_head }}
+      incidents: ${{ steps.plan.outputs.incidents }}
       sync_pr: ${{ steps.plan.outputs.sync_pr }}
       sync_head: ${{ steps.plan.outputs.sync_head }}
       stage: ${{ steps.plan.outputs.stage }}
@@ -35,6 +55,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Allow Pages propagation after deployment
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+        run: sleep 25
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,6 +73,9 @@ jobs:
 
   checkpoint:
     needs: scan
+    if: needs.scan.outputs.deferred != 'yes'
+    outputs:
+      current: ${{ steps.persist.outputs.current }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -60,7 +86,8 @@ jobs:
         with:
           name: delivery-plan-${{ github.run_attempt }}
           path: ${{ runner.temp }}/delivery
-      - env:
+      - id: persist
+        env:
           GH_TOKEN: ${{ github.token }}
           CREATE: ${{ needs.scan.outputs.create }}
           CHANGED: ${{ needs.scan.outputs.changed }}
@@ -71,7 +98,12 @@ jobs:
         run: |
           set -euo pipefail
           repo="repos/$GITHUB_REPOSITORY"
-          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          actual=$(gh api "$repo/commits/main" --jq .sha)
+          if [[ "$actual" != "$GITHUB_SHA" ]]; then
+            echo "Deferred to next scan after main advanced"
+            exit 0
+          fi
+          echo current=yes >> "$GITHUB_OUTPUT"
           if [[ "$CHANGED" == yes ]]; then
             file="$RUNNER_TEMP/delivery/queue.json"
             test -f "$file" && test ! -L "$file" || exit 1
@@ -97,6 +129,7 @@ jobs:
           fi
 
   outcome:
+    if: needs.checkpoint.outputs.current == 'yes'
     needs: [scan, checkpoint]
     runs-on: ubuntu-latest
     steps:
@@ -106,7 +139,7 @@ jobs:
 
   open-ingest:
     needs: [scan, checkpoint]
-    if: success() && github.ref == 'refs/heads/main' && needs.scan.outputs.branch != ''
+    if: success() && needs.checkpoint.outputs.current == 'yes' && github.ref == 'refs/heads/main' && needs.scan.outputs.branch != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {}
@@ -119,11 +152,15 @@ jobs:
           RUN: ${{ needs.scan.outputs.run }}
         run: |
           set -euo pipefail
-          [[ -n "$GH_TOKEN" ]] || { echo "No AUTOMERGE_TOKEN. A1 must open this PR."; exit 1; }
+          [[ -n "$GH_TOKEN" ]] || { echo "No AUTOMERGE_TOKEN. Delivery writer unavailable."; exit 1; }
           [[ "$BRANCH" =~ ^agent/ingest-fonte-[0-9]{2,3}-$GITHUB_SHA$ ]]
           [[ "$HEAD" =~ ^[0-9a-f]{40}$ && "$RUN" =~ ^[0-9]+$ ]]
           repo="repos/$GITHUB_REPOSITORY"
-          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          actual=$(gh api "$repo/commits/main" --jq .sha)
+          if [[ "$actual" != "$GITHUB_SHA" ]]; then
+            echo "Deferred to next scan after main advanced"
+            exit 0
+          fi
           test "$(gh api "$repo/git/ref/heads/$BRANCH" --jq .object.sha)" = "$HEAD"
           lookup() {
             gh api -X GET "$repo/pulls" -f state=all -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$BRANCH"
@@ -142,7 +179,7 @@ jobs:
 
   refresh:
     needs: [scan, checkpoint]
-    if: success() && github.ref == 'refs/heads/main' && vars.AUTOMERGE_ENABLED != 'false' && needs.scan.outputs.sync_pr != ''
+    if: success() && needs.checkpoint.outputs.current == 'yes' && github.ref == 'refs/heads/main' && vars.AUTOMERGE_ENABLED != 'false' && needs.scan.outputs.sync_pr != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {}
@@ -154,14 +191,224 @@ jobs:
           TIP: ${{ needs.scan.outputs.sync_head }}
         run: |
           set -euo pipefail
-          [[ -n "$GH_TOKEN" ]] || { echo "::error::Missing AUTOMERGE_TOKEN. A1 fallback required."; exit 1; }
+          [[ -n "$GH_TOKEN" ]] || { echo "::error::Missing AUTOMERGE_TOKEN. Delivery writer unavailable."; exit 1; }
           [[ "$PR" =~ ^[1-9][0-9]*$ && "$TIP" =~ ^[a-f0-9]{40}$ ]]
           case "$PR" in 64|84|86|87) exit 1 ;; esac
           repo="repos/$GITHUB_REPOSITORY"
           gh api "$repo/pulls/$PR" | jq -e --arg tip "$TIP" --arg repo "$GITHUB_REPOSITORY" '
             .state=="open" and .draft==false and .base.ref=="main" and
             .head.sha==$tip and .head.repo.full_name==$repo and
-            (.head.ref | test("^(agent/ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|research/article-ART-[0-9]{4})$")) and
+            (.head.ref | test("^(agent/ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|research/article-ART-[0-9]{4}|research/fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2})$")) and
             all(.labels[]; .name!="automerge:hold")'
-          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          actual=$(gh api "$repo/commits/main" --jq .sha)
+          if [[ "$actual" != "$GITHUB_SHA" ]]; then
+            echo "Deferred to next scan after main advanced"
+            exit 0
+          fi
           gh api -X PUT "$repo/pulls/$PR/update-branch" -f expected_head_sha="$TIP"
+
+  quarantine:
+    needs: [scan, checkpoint]
+    if: success() && needs.checkpoint.outputs.current == 'yes' && needs.scan.outputs.retire_pr != '' && vars.AUTOMERGE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RETIRE_PR: ${{ needs.scan.outputs.retire_pr }}
+          RETIRE_HEAD: ${{ needs.scan.outputs.retire_head }}
+        name: Recheck retirement using GitHub API only
+        run: |
+          python3 - <<'PY'
+          """Conservative retirement of reviewed source and ingest PRs on trusted main."""
+          import datetime as dt
+          import json
+          import os
+          import re
+          import subprocess
+
+
+          OWNER = "amattis96"
+          PREFIX = "OEM Task C | Review & Fix"
+          INGEST = r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}"
+          SOURCE = r"research/fonte-\d{2,3}-\d{4}-\d\d-\d\d"
+          BOT = "github-actions[bot]"
+
+
+          def eligible(p):
+              return (p["number"] not in (64, 84, 86, 87) and p["base"]["ref"] == "main"
+                      and (p["head"]["repo"] or {}).get("full_name") == OWNER + "/our-enemies-monitor"
+                      and re.fullmatch(INGEST + "|" + SOURCE, p["head"]["ref"])
+                      and not any(l["name"] == "automerge:hold" for l in p["labels"]))
+
+
+          def block_reason(body, head):
+              lines = [line.strip() for line in body.splitlines()]
+              verdicts = [line for line in lines if line.lower().startswith("verdict:")]
+              heads = [line for line in lines if line.lower().startswith("head:")]
+              if verdicts:
+                  if len(verdicts) != 1 or heads != ["HEAD: " + head]:
+                      return None
+                  match = re.fullmatch(r"Verdict: (BLOCKED_EVIDENCE|BLOCKED_HUMAN)", verdicts[0])
+                  return match[1] if match else None
+              # Backwards compatibility for unambiguous handoffs before structured verdicts.
+              tokens = set(re.findall(r"\b(?:BLOCKED_\w+|PENDING_\w+|READY_FOR_D|STALE)\b", body))
+              if tokens in ({"BLOCKED_EVIDENCE"}, {"BLOCKED_HUMAN"}) and head in re.findall(r"\b[a-f0-9]{40}\b", body):
+                  return tokens.pop()
+              return None
+
+
+          def verdict(p, comments):
+              if not eligible(p):
+                  return None
+              head = p["head"]["sha"]
+              chain = sorted((c for c in comments if c["user"]["login"] == OWNER
+                              and c["body"].lstrip().startswith(PREFIX)),
+                             key=lambda c: (c["created_at"], c["id"]), reverse=True)
+              result = None
+              for c in chain:
+                  reason = block_reason(c["body"], head)
+                  if not reason:
+                      break
+                  if result is None:
+                      result = dict(reason=reason, comment=c["id"], head=head)
+                  result["since"] = int(dt.datetime.fromisoformat(c["created_at"].replace("Z", "+00:00")).timestamp())
+              return result
+
+
+          def notice(v):
+              return (f"OEM quarantine | {v['reason']} | HEAD {v['head']} | C comment {v['comment']} | {v['since']}\n\n"
+                      "Blocked for at least 48 hours. Closing without merge to release the queue. "
+                      "Evidence and branch retained. No publication or approval.")
+
+
+          def expired(v, now):
+              return bool(v and now - v["since"] >= 48 * 3600)
+
+
+
+          REPO = "amattis96/our-enemies-monitor"
+
+
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", "repos/" + REPO + "/" + path], timeout=30))
+
+
+          def pages(path):
+              for i in range(1, 101):
+                  batch = api(path + f"?per_page=100&page={i}")
+                  yield from batch
+                  if len(batch) < 100:
+                      return
+              raise ValueError("pagination limit")
+
+
+          def sync_allowed(ref, files):
+              if not files or any(f["status"] != "added" for f in files):
+                  return False
+              paths = {f["filename"] for f in files}
+              art = re.fullmatch(r"research/article-(ART-\d{4})", ref)
+              if art:
+                  return paths == {f"content/articles/{art[1]}.{lang}.md" for lang in ("it", "en")}
+              source = re.fullmatch(r"research/fonte-(\d{2,3})-(\d{4}-\d\d-\d\d)", ref)
+              if source:
+                  stem = "sources/incremental/Fonte_" + source[1]
+                  return paths == {stem + ".proposals.json", stem + "_Aggiornamento_OSINT_" + source[2] + ".md"}
+              src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
+              return bool(src and f"data/sources/S{src[1]}.json" in paths and
+                          all(re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", p) for p in paths))
+
+
+          def retire(number, tip):
+
+
+              def snapshot():
+                  p = api(f"pulls/{number}")
+                  if (not eligible(p) or p["state"] != "open" or p["head"]["sha"] != tip
+                          or api("commits/main")["sha"] != os.environ["GITHUB_SHA"]):
+                      return None, []
+                  comments = list(pages(f"issues/{number}/comments"))
+                  return verdict(p, comments), comments
+
+              v, comments = snapshot()
+              if not expired(v, dt.datetime.now(dt.timezone.utc).timestamp()):
+                  return
+              p = api(f"pulls/{number}")
+              if not sync_allowed(p["head"]["ref"], list(pages(f"pulls/{number}/files"))):
+                  raise ValueError("unexpected retirement inventory")
+
+              def write(method, path, **body):
+                  subprocess.run(["gh", "api", "-X", method, f"repos/{REPO}/{path}", "--input", "-", "--silent"],
+                                 input=json.dumps(body), text=True, timeout=60, check=True)
+
+              if not any(c["user"]["login"] == BOT and c["body"] == notice(v) for c in comments):
+                  write("POST", f"issues/{number}/comments", body=notice(v))
+              latest, comments = snapshot()
+              if latest != v or not any(c["user"]["login"] == BOT and c["body"] == notice(v) for c in comments):
+                  return
+              write("PATCH", f"pulls/{number}", state="closed")
+              closed = api(f"pulls/{number}")
+              if closed["state"] != "closed" or closed["merged_at"] or closed["head"]["sha"] != tip:
+                  raise ValueError("retirement race")
+
+
+
+          if os.environ["GITHUB_REPOSITORY"] != REPO or os.environ["GITHUB_REF"] != "refs/heads/main":
+              raise SystemExit("trusted main only")
+          retire(int(os.environ["RETIRE_PR"]), os.environ["RETIRE_HEAD"])
+          PY
+
+  tracking:
+    needs: [scan, checkpoint, refresh, open-ingest, quarantine]
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && needs.scan.outputs.deferred != 'yes' && (needs.checkpoint.outputs.current == 'yes' || contains(needs.*.result, 'failure'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      issues: write
+    steps:
+      - name: Check writer credential without logging response headers
+        id: health
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          status=unavailable
+          if [[ -n "$GH_TOKEN" ]] && headers=$(gh api --include "repos/$GITHUB_REPOSITORY" 2>/dev/null); then
+            expiry=$(awk 'tolower($1)=="github-authentication-token-expiration:" {$1=""; print; exit}' <<< "$headers" | tr -d '\r')
+            status=unknown
+            if [[ -n "$expiry" ]] && epoch=$(date -u -d "$expiry" +%s); then
+              status=ok
+              if ((epoch <= $(date -u +%s) + 1209600)); then status=expires_within_14_days; fi
+            fi
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [[ "$status" != ok ]]; then echo "::warning::Writer token status $status"; fi
+      - name: Maintain one incident issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEALTH: ${{ steps.health.outputs.status }}
+          FAILED: ${{ needs.scan.outputs.incidents }}
+          PENDING: ${{ needs.scan.outputs.pending }}
+          OVERDUE: ${{ needs.scan.outputs.overdue }}
+          JOB_ERROR: ${{ contains(needs.*.result, 'failure') }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          title="OEM delivery monitor"
+          rows=$(gh api --paginate "$repo/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" --jq '.[] | select(.title=="OEM delivery monitor" and .user.login=="github-actions[bot]" and (.pull_request|not)) | .number')
+          id=$(head -1 <<< "$rows")
+          state=open
+          if [[ "$FAILED" == 0 && "$OVERDUE" == 0 && "$JOB_ERROR" == false && "$HEALTH" == ok ]]; then state=closed; fi
+          body="Active failures $FAILED. Pending $PENDING. Overdue $OVERDUE. Job failure $JOB_ERROR. Writer token $HEALTH. [Queue](https://github.com/$GITHUB_REPOSITORY/blob/automation/oem-state/docs/automation/queue.json) · [Runs](https://github.com/$GITHUB_REPOSITORY/actions/workflows/delivery.yml)"
+          if [[ -n "$id" ]]; then
+            existing=$(gh api "$repo/issues/$id" --jq '.state+" "+.body')
+            if [[ "$existing" != "$state $body" ]]; then
+              gh api -X PATCH "$repo/issues/$id" -f state="$state" -f body="$body" --silent
+            fi
+          elif [[ "$state" == open ]]; then
+            gh api -X POST "$repo/issues" -f title="$title" -f body="$body" --silent
+          fi
