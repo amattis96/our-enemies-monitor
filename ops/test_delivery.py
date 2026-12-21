@@ -371,3 +371,10 @@ class Outcome(unittest.TestCase):
         self.assertIn("EXCLUDED=$(python3 -B ops/quarantine.py)", workflow)
         self.assertIn("git add -- data", workflow)
         self.assertIn("pnpm data:diff --base origin/main", workflow)
+
+    def test_delivery_handles_stage_completion_without_self_dispatch(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/delivery.yml").read_text()
+        self.assertIn('workflows: ["CI", "Stage deterministic OSINT ingest"]', workflow)
+        self.assertIn("workflow_run.head_sha == github.sha", workflow)
+        self.assertIn("workflow_run.path != '.github/workflows/stage-ingest.yml' && needs.scan.outputs.stage", workflow)
+        self.assertIn("workflow_run.path == '.github/workflows/stage-ingest.yml' &&", workflow)
