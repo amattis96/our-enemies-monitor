@@ -71,6 +71,31 @@ class Delivery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsafe"):
             job.check_base(pr)
 
+    @patch("supervisor.read")
+    @patch("supervisor.pages")
+    @patch("supervisor.api")
+    def test_event_refresh(self, api, pages, read):
+        from supervisor import sync_allowed
+        job = self.job
+        ref, tip = "agent/publish-EXT-042", "b"*40
+        job.refs[ref] = tip
+        pr = dict(number=113, head=dict(ref=ref, sha=tip), labels=[])
+        job.plan = unittest.mock.Mock()
+        api.return_value = dict(behind_by=2, ahead_by=1, merge_base_commit=dict(sha="c"*40))
+        change = dict(filename="data/events/EXT-042.json", status="modified")
+        pages.return_value = [change]
+        self.assertFalse(sync_allowed(ref, [change, change]))
+        self.assertFalse(sync_allowed(ref, [dict(change, status="added")]))
+        self.assertFalse(sync_allowed("agent/publish-EXT-048", [change]))
+        self.assertFalse(sync_allowed("agent/publish-EXT-034", [dict(change, filename="data/events/EXT-034.json")]))
+        read.side_effect = [(b"", "old"), (b"", "new")]
+        with self.assertRaisesRegex(ValueError, "event changed"):
+            job.check_base(pr)
+        job.plan.assert_not_called()
+        read.side_effect = [(b"", "same"), (b"", "same")]
+        self.assertEqual(job.check_base(pr), "behind")
+        job.plan.assert_any_call("sync_head", tip)
+
     def test_source_and_article_pairs(self):
         from supervisor import source_pair, sync_allowed
         files = [{"filename": "sources/incremental/Fonte_26" + x, "status": "added"}

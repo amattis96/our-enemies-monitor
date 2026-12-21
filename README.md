@@ -327,3 +327,7 @@ Pending work escalates at 72 hours. Task A overlaps the latest coverage window b
 ### Weekly audit PRs
 
 As of 21 December 2026, weekly `agent/runs-*` audit PRs (A/B/C/E/F) receive an advisory file inventory and current check links without copying manifest contents. Delivery tracks review age for non-draft, unheld manifests. The existing 72-hour escalation and C verdict requirements apply. No prompt, schedule, merge permission or evidence rule changed.
+
+Delivery can refresh a stale event release branch before C-EXT review under the
+[unchanged event rule](docs/automation/DELIVERY.md#event-review-refresh-21-december-2026).
+Only GitHub performs this update. Review and publication gates still apply.
