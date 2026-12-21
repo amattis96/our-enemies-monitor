@@ -7,6 +7,7 @@ import {
   type FileChange,
   mainState,
   type PullFacts,
+  parseHandoff,
   plan,
   REQUIRED_CHECKS,
   type Run,
@@ -87,13 +88,11 @@ function main(): void {
 
     // Inventory of the C-reviewed HEAD, only needed when the PR moved since.
     let reviewedFiles: FileChange[] | null = null;
-    const named = new Set(
-      comments.flatMap((c) => (c.body.match(/\b[0-9a-f]{40}\b/g) ?? []) as string[]),
-    );
-    const reviewed = [...commits].reverse().find((sha) => named.has(sha));
-    if (reviewed && reviewed !== pr.head.sha) {
+    // Bot prechecks also name HEAD. Only the authoritative C verdict binds a review.
+    const handoff = parseHandoff(comments, owner, commits);
+    if (handoff.verdict === "ready" && handoff.reviewedHead !== pr.head.sha) {
       const compare = api<{ files?: ApiFile[] }>(
-        `repos/${repo}/compare/main...${reviewed}?per_page=100`,
+        `repos/${repo}/compare/main...${handoff.reviewedHead}?per_page=100`,
       );
       const list = compare.files ?? [];
       reviewedFiles = list.length >= 100 ? null : toChanges(list);
