@@ -36,6 +36,22 @@ def decode(data, day):
     return order
 
 
+def carry_day(raw, today):
+    """Only the currently assigned verify can cross two Rome midnights."""
+    if not raw or len(raw) > 4096:
+        return None
+    try:
+        job = json.loads(raw)
+        if job.get("step") == "verify" and re.fullmatch(r"A-\d{4}-\d{2}-\d{2}", job["key"]):
+            day = job["key"][2:]
+            age = (dt.date.fromisoformat(today) - dt.date.fromisoformat(day)).days
+            if day >= START and 1 <= age <= 2:
+                return day
+    except (ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return None
+
+
 def phase(order, today):
     if order["state"] != "complete":
         return "gap" if order["day"] < today else order["state"]

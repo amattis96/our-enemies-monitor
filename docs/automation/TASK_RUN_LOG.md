@@ -98,3 +98,16 @@ As of 21 December 2026, weekly `agent/runs-*` audit PRs (A/B/C/E/F) receive an a
 ## Seven-day worker measurement, from 21 December 2026
 
 For collect, verify, research, it and en, group scheduled starts by Europe/Rome day and step assigned at start. Match the output commit on automation/steps-A or automation/steps-B to the validated step in Deliver acquisition. Count each accepted output SHA once, excluding idle slots and manual runs. Report accepted outputs / attempts by step, with missing run history separately marked unknown. A no-write failure still counts in the denominator when observed. Compare with PR and live receipt counts separately. GitHub cannot infer no-write attempts from commit history alone.
+
+### 21 December, Rome, first scheduled worker sample
+
+| Step | Observed attempts | Outputs written | Accepted / attempts |
+|---|---:|---:|---|
+| collect | 0 | 0 | n/a (legacy checkpoint) |
+| verify | 1 | 1 | 1/1 (100%) |
+| it | 0 | 0 | n/a |
+| en | 0 | 0 | n/a |
+
+13:30 verify finished at 13:34. Output blob a2ec1b1ef32fbe79c55b6feb895d5d5302a20896 on automation/steps-A. No editorial slot since rollout at sample time. Review the first seven days on 28 December before adjusting capacity.
+
+[Deliver acquisition](https://github.com/amattis96/our-enemies-monitor/actions/runs/50810098906) on the push of 97cb5a1 accepted verify commit b1cc961f64e223699b018cdb48faee435bffdefc, set A idle and verified [Fonte_27 PR #120](https://github.com/amattis96/our-enemies-monitor/pull/120) at 41b20900c5ebe6169dc103439f0541c4139b56a1. The worker was scheduled, the writer was push-triggered. This single observation covers neither cron reliability nor review, ingestion or publication.
