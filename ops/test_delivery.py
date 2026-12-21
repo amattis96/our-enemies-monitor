@@ -292,7 +292,7 @@ class Outcome(unittest.TestCase):
     def test_issue_tracking_shell(self):
         import os
         import subprocess
-        workflow = Path(".github/workflows/delivery.yml").read_text()
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/delivery.yml").read_text()
         script = workflow.split("      - name: Maintain one incident issue")[1].split("        run: |")[1]
         stub = """gh() {
           case "$*" in
@@ -315,7 +315,7 @@ class Outcome(unittest.TestCase):
         import quarantine as q
         import textwrap
         import supervisor as s
-        workflow = Path(".github/workflows/delivery.yml").read_text().split("  quarantine:\n")[1]
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/delivery.yml").read_text().split("  quarantine:\n")[1]
         script = textwrap.dedent(workflow.split("python3 - <<'PY'\n")[1].split("\n          PY")[0])
         for race in (True, False):
             tip = 'f'*40
@@ -345,3 +345,23 @@ class Outcome(unittest.TestCase):
                 exec(script, {})
                 self.assertEqual(pr["state"], "open" if race else "closed")
                 self.assertEqual(comments[-1]["body"], expected)
+
+
+    def test_consecutive_verdict_age(self):
+        import quarantine as q
+        tip = "a"*40
+        pr = dict(number=120, head=dict(ref="research/fonte-30-2026-12-25",
+                  repo={"full_name": q.OWNER + "/our-enemies-monitor"}, sha=tip),
+                  base=dict(ref="main"), labels=[])
+        def note(i, value, head=tip):
+            return dict(id=i, user=dict(login=q.OWNER), created_at=f"2026-12-0{i}T00:00:00Z",
+                        updated_at="2026-12-04T00:00:00Z",
+                        body=f"{q.PREFIX}\nVerdict: {value}\nHEAD: {head}\nPrevious PENDING_CHECKS, not READY_FOR_D")
+        a, b = note(1, "BLOCKED_HUMAN"), note(3, "BLOCKED_EVIDENCE")
+        v = q.verdict(pr, [b, a])
+        self.assertTrue(q.expired(v, q.verdict(pr, [b])["since"]))
+        self.assertEqual(v["comment"], 3)
+        for reset in [note(2, "PENDING_CHECKS"), note(2, "BLOCKED_TECHNICAL"),
+                      note(2, "BLOCKED_HUMAN", "b"*40), note(2, "READY_FOR_D")]:
+            self.assertEqual(q.verdict(pr, [a, reset, b]), q.verdict(pr, [b]))
+        self.assertIsNone(q.verdict(pr, [dict(a, body=a["body"]+"\nVerdict: READY_FOR_D")]))

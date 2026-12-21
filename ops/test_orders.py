@@ -1,0 +1,55 @@
+import datetime as dt
+import json
+import unittest
+from unittest.mock import patch
+
+import acquisition
+import orders
+import precheck
+import supervisor
+
+
+class OrderTests(unittest.TestCase):
+    def setUp(self):
+        self.day = "2026-12-22"
+        self.order = orders.build(self.day, "a"*40, "S26", "2026-12-18", "2026-12-03", [], ["cyber"])
+
+    def test_incomplete_cannot_create_pr(self):
+        for state in ("ready", "partial"):
+            self.order["state"] = state
+            self.order["delivery"] = {"version": 1}
+            with patch("acquisition.read", return_value=(json.dumps(self.order).encode(), "")), \
+                    patch("acquisition.pages", return_value=[]), patch("acquisition.ref", return_value="b"*40), \
+                    patch("acquisition.post") as post:
+                self.assertEqual(acquisition.deliver(self.day, "b"*40, "a"*40), "PENDING " + state)
+                post.assert_not_called()
+            self.assertEqual(orders.phase(self.order, "2026-12-23"), "gap")
+            self.assertEqual(self.order["window"]["start"], "2026-12-15")
+
+    def test_complete_requires_evidence(self):
+        self.order["state"] = "complete"
+        with self.assertRaises(ValueError):
+            orders.decode(json.dumps(self.order), self.day)
+        self.order["negative"] = dict(sources=["https://a.org", "https://b.org"], reason="Checked", dedup="Prior")
+        self.assertEqual(orders.phase(orders.decode(json.dumps(self.order), self.day), self.day),
+                         "negative_pending_review")
+        self.order["delivery"] = {"version": 1}
+        with self.assertRaises(ValueError):
+            orders.decode(json.dumps(self.order), self.day)
+
+    def test_daily_gap(self):
+        job = supervisor.Supervisor.__new__(supervisor.Supervisor)
+        job.rows, job.errors, job.old, job.refs, job.prs = {}, [], {}, {}, []
+        job.now = 1
+        with patch("supervisor.NOW", dt.datetime(2026, 12, 22, 0, 0, tzinfo=supervisor.ROME)):
+            job.acquisition()
+        job.classify()
+        self.assertEqual(job.rows["A:2026-12-21"]["severity"], "gap")
+        self.assertEqual(job.rows["A:2026-12-22"]["status"], "pending")
+        self.assertFalse(job.errors)
+
+    def test_dedup(self):
+        item = dict(date=self.day, title="Council adopts measures", urls=["https://a.org"], id="new")
+        corpus = [dict(item, id="EXT-040"), dict(item, id="EXT-041", urls=[], title="Council adopts measure")]
+        self.assertEqual(precheck.matches(item, corpus), [["EXT-040", "same URL"], ["EXT-041", "date + similar title"]])
+        self.assertEqual(precheck.urls("https://a.org/1 https://a.org/1"), ["https://a.org/1"])
