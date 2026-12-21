@@ -1,5 +1,7 @@
 # Technical architecture
 
+The [event release protocol](automation/EVENT_RELEASE.md) extends the event schema only. Validation, strict diff, publication projection and main-side merge inventory jointly constrain an AI release. It is not a human review.
+
 **Status (26 November 2026):** M1–M7 built. M8–M13 investigative engine (PK-00…PK-38): code delivered in five waves, but only PK-00, 03, 04, 05, 15A and 21 are `completed`; every other delivered package is `awaiting_acceptance` until its blocking packages are completed and the owner decisions it depends on are resolved (`pnpm check:roadmap`, enforced by `pnpm check`). D1, D12 and D14 were resolved on 26 November 2026: **single public repository**, see [Single repository and material classes](#single-repository-and-material-classes). `PK-15B` and `PK-34`–`PK-36` remain blocked, `PK-32` deferred (D8). New discovery generators run only in `shadow`. M5 retains claim-level verification and publication quarantine. M6 provides deterministic sidecar ingestion and bilingual editorial articles. M7 implements the Dossier design system. Four scheduled ChatGPT tasks handle incremental OSINT plus separate ingest PRs, investigations, review/fixes and controlled merge, while deterministic GitHub Actions performs CI and Pages deploy. Research Markdown merged under `sources/incremental/` and `sources/thematic/` appears automatically in the website's documentary archive, **without** advancing canonical timeline/graph counts or claim approval. Approved real articles replace the former demonstration fixtures.
 This document describes the implemented code; see [AGENTS.md](../AGENTS.md) for agent rules.
 
@@ -1110,3 +1112,33 @@ not infer a role, add links, or block publication. The static publication gate
 checks declared links; it does not establish semantic completeness.
 
 The proposals schema publishes both 1.0 and 1.1 branches at one URL. Corpus code and Markdown filename must match fully with an underscore before the title; formerly accepted malformed prefix matches are rejected. Ingest allocates hypothesis IDs with two-digit minimum and three-digit maximum; exhaustion of any namespace makes the whole plan fatal with no writes. Git history probes the checkout before reading: source archives without a Git checkout warn and show no history; Git operational errors, including buffer exhaustion, fail the build.
+
+## Delivery receipts
+
+CI builds a SHA-256 inventory of public routes with `ops/proof.py` after link checks. Only main uploads the inventory as an Actions artifact. An inventory is an expectation, never evidence of live publication.
+
+[Delivery supervisor](automation/DELIVERY.md) reconciles GitHub state every 30 minutes. Its queue lives on a separate operational branch.
+
+### Documentary archive metadata (20 December 2026)
+
+When a Markdown header is absent, `src/site/research.ts` reads the corresponding incremental sidecar via `parseSidecar`. Both file path and source code must match. Only the title, ID and creation date feed the existing document list. Sorting remains by document date. Thematic documents retain their previous parser. No proposal becomes a public event through this path. Regression coverage in `test/research.test.ts` includes S23 through S25.
+
+### Acquisition reconciliation (20 December 2026)
+
+[Deliver acquisition](docs/automation/ACQUISITION.md) serializes main-side GitHub writes from saved research, binds each pair to the packet date, allocates from current main and verifies the PR receipt after C edits. Task C and auto-merge retain their existing gates.
+
+[Task split](automation/TASKS.md) separates event verification from general review. Delivery owns pre-review refresh, operational severity, credential alerts and public checks.
+
+Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
+
+Public proof retries only unresolved URLs after 5, 15 and 45 seconds within an eight-minute observation budget. Require exact hashes. Persistent errors retain HTTP status or mismatch in the queue and fail the run. No redeployment on a read error.
+
+## Delivery quarantine and recovery (20 December 2026)
+
+Only Delivery may close unmerged same-repository research/fonte-* or agent/ingest-fonte-* PRs after 48 hours on a current-HEAD BLOCKED_EVIDENCE or BLOCKED_HUMAN verdict. Require the latest maintainer Task C handoff, no mixed verdicts, no hold and unchanged inventory scope. Retain evidence and branches. Never retire BLOCKED_TECHNICAL. Only the trusted main GitHub staging workflow may use --skip-pending for earlier unimported ingest PRs closed under this rule with a matching bot receipt. Apply identical flags to dry run and write. All validation, evidence and publication gates remain mandatory. No agent or manual command gains this exception.
+
+Pending work escalates at 72 hours. Task A overlaps the latest coverage window by three days and preserves a separate exhaustive cutoff. See the [delivery contract](automation/DELIVERY.md) and current task register.
+
+## Daily orders and prechecks (21 December 2026)
+
+[Daily orders](automation/ACQUISITION.md) replace the initial lookup of an absent packet. Only complete orders are actionable. Unfinished days become gaps. The [precheck](automation/DELIVERY.md) is advisory. C must use separate HEAD: and Verdict: lines and append new decisions. Consecutive qualifying blocks on the same HEAD share one 48-hour clock. All release and review gates remain in force.

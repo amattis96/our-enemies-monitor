@@ -1,6 +1,8 @@
 # OEM delivery recovery | 19 December 2026
 
-This dated operational snapshot supersedes older schedule descriptions for A, B and C. Settings were read back from ChatGPT Automations. The branch is a record of changes already applied outside Git. It does not activate a workflow.
+> **Historical record only.** Use [TASKS.md](TASKS.md) for active schedules and prompts. All instructions and rollback examples below describe 19 December only.
+
+ Settings were read back from ChatGPT Automations. The branch is a record of changes already applied outside Git. It does not activate a workflow.
 
 ## Handoffs and scope
 
@@ -26,7 +28,7 @@ Pages baseline on 19 December before review: [index](https://amattis96.github.io
 
 No publication claim. [M5](../../src/site/publication.ts) excludes pending events. EXT-057 needs separate authorized integration and review. Article-only AI verification cannot release it. C must independently review the pair before auto-merge. Record each public result separately against the deployed revision. A stale response or missing artifact is never a successful delivery.
 
-## Live prompts and schedules
+## Prompts and schedules recorded on 19 December
 
 ### Our Enemies Monitor OSINT & Ingest
 
@@ -178,7 +180,7 @@ Audit P in sola lettura su amattis96/our-enemies-monitor. Verifica ricevute GitH
 
 ## 19 December 2026, 09:41 CET | A1 continuity correction
 
-This entry supersedes the A1 entry in [the later schedule snapshot](https://github.com/amattis96/our-enemies-monitor/blob/db99a898f1a3d9184a552003f3514f1eded41163/docs/automation/SCHEDULER_2026-12-19.md). The new-chat A1 correctly found #88 at 22a3ce94d2a57df50d8bc24b5fbc104ccfb3268b, then paused itself. Resumed the same task and explicitly prohibited self-suspension. The existing-chat predecessor stays paused. Next scheduled check at 12:19 Europe/Rome. No new task, merger, or credential. To roll back remove the leading three sentences and restore the prior paused state.
+On 19 December this entry superseded the A1 entry in [the later schedule snapshot](https://github.com/amattis96/our-enemies-monitor/blob/db99a898f1a3d9184a552003f3514f1eded41163/docs/automation/SCHEDULER_2026-12-19.md). The new-chat A1 correctly found #88 at 22a3ce94d2a57df50d8bc24b5fbc104ccfb3268b, then paused itself. Resumed the same task and explicitly prohibited self-suspension. The existing-chat predecessor stays paused. Next scheduled check at 12:19 Europe/Rome. No new task, merger, or credential. To roll back remove the leading three sentences and restore the prior paused state.
 
 ### Our Enemies Monitor | A1 Recupero ingest
 

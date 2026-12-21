@@ -5,6 +5,7 @@ import { articleIdOf, diffArticles } from "../pipeline/article-diff.ts";
 import type { ArticleFile } from "../pipeline/articles.ts";
 import { collectChanges, git, mergeBase, showAt } from "../pipeline/changes.ts";
 import { diffData, diffMarkdown, type Flag, relaxFlags } from "../pipeline/diff.ts";
+import { releaseFlags } from "../pipeline/event-release.ts";
 import { type DataFile, readDataFiles } from "../pipeline/load.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
 import { checkPolicy, controlPlaneFlags } from "../pipeline/policy.ts";
@@ -83,6 +84,10 @@ function run(): { markdown: string; failed: boolean } {
     ...checkPolicy(branch, changes),
     ...controlPlaneFlags(changes),
     ...report.flags,
+    ...releaseFlags(branch, touched, before, after, (sha, file) => {
+      if (git(REPO_ROOT, "merge-base", sha, anchor).trim() !== sha) return null;
+      return showAt(REPO_ROOT, sha, file);
+    }),
     ...diffArticles(
       articleFiles((file) => showAt(REPO_ROOT, anchor, file)),
       articleFiles(worktree),

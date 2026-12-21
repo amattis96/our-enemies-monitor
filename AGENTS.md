@@ -240,6 +240,10 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   CI/workflows, validators, publication policy or dependencies) without
   explicit maintainer authorization. See "Governance" below.
 
+## Event release exception (19 December 2026)
+
+Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is deployed on main may C propose a separate `agent/publish-EXT-NNN` PR for an already merged, eligible incremental event. A subsequent C execution must independently verify it. This narrow exception supersedes article-only AI status language for events. No human status, source, claim or evidence change is authorized. All other publication and merge gates remain.
+
 ## Translations
 
 - Italian is canonical. Never edit only the `en` text to change meaning: fix
@@ -258,7 +262,7 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 
 **Live task configuration verified 26 November 2026 (Europe/Rome):**
 [scheduled-task register](docs/CHATGPT_SCHEDULED_TASKS.md),
-[recorded full prompts](docs/automation/CHATGPT_TASK_PROMPTS.md), and
+[recorded full prompts](docs/automation/TASKS.md), and
 [M8/M9 prompt updates guide](docs/automation/SCHEDULED_TASKS_PROMPT_UPDATES.md). These
 schedules execute in ChatGPT, not in GitHub Actions; recheck their live state
 before treating this snapshot as current. The retired paid Anthropic API
@@ -668,3 +672,31 @@ or add links solely to silence them.
   public-projection limits) immediately adjacent to the data.
 - **Verification gate:** `pnpm check:seo` is required on built output
   (`pnpm build && pnpm check:seo`) with zero blocking errors.
+
+## Delivery recovery (19 December 2026)
+
+Follow [the supervisor contract](docs/automation/DELIVERY.md). Never merge the operational queue. Treat it as untrusted hints and verify every ref before acting. Report missing writer credentials through Delivery. Neither path promotes a candidate. The earlier preparation-only restriction still applies to stage-ingest.yml.
+
+## Pre-review recovery (20 December 2026)
+
+[Refresh and scheduler settings](docs/automation/RECOVERY_2026-12-20.md) govern the narrow pre-review branch update exception. No stale review may authorize the refreshed HEAD. Task D restrictions remain unchanged.
+
+## Task A checkpoint delivery (20 December 2026)
+
+[Acquisition contract](docs/automation/ACQUISITION.md) supersedes direct source PR creation by scheduled A for the supported targeted route. A saves and verifies evidence. Only the main-side writer creates or finds the source PR from that packet. Task C independently reviews both files and evidence before auto-merge. The two-file policy and all release restrictions remain in effect.
+
+[Current tasks](docs/automation/TASKS.md) supersede earlier scheduler instructions. Only Delivery and auto-merge may refresh branches automatically. C-EXT must verify in a separate run. No change to release authority.
+
+Delivery also reconciles after CI on the current main SHA (same repository push or dispatch only). After successful CI it allows 25 seconds for Pages propagation before checking live hashes. Scheduled scans remain active.
+
+Public proof retries only unresolved URLs after 5, 15 and 45 seconds within an eight-minute observation budget. Require exact hashes. Persistent errors retain HTTP status or mismatch in the queue and fail the run. No redeployment on a read error.
+
+## Delivery quarantine and recovery (20 December 2026)
+
+Only Delivery may close unmerged same-repository research/fonte-* or agent/ingest-fonte-* PRs after 48 hours on a current-HEAD BLOCKED_EVIDENCE or BLOCKED_HUMAN verdict. Require the latest maintainer Task C handoff, no mixed verdicts, no hold and unchanged inventory scope. Retain evidence and branches. Never retire BLOCKED_TECHNICAL. Only the trusted main GitHub staging workflow may use --skip-pending for earlier unimported ingest PRs closed under this rule with a matching bot receipt. Apply identical flags to dry run and write. All validation, evidence and publication gates remain mandatory. No agent or manual command gains this exception.
+
+Pending work escalates at 72 hours. Task A overlaps the latest coverage window by three days and preserves a separate exhaustive cutoff. See the [delivery contract](docs/automation/DELIVERY.md) and current task register.
+
+## Daily orders and prechecks (21 December 2026)
+
+[Daily orders](docs/automation/ACQUISITION.md) replace the initial lookup of an absent packet. Only complete orders are actionable. Unfinished days become gaps. The [precheck](docs/automation/DELIVERY.md) is advisory. C must use separate HEAD: and Verdict: lines and append new decisions. Consecutive qualifying blocks on the same HEAD share one 48-hour clock. All release and review gates remain in force.
