@@ -4,7 +4,7 @@
       "status": "missing"
     },
     "A:2026-12-20": {
-      "head": "da97f0fa841d84a897d4b294b938c5961be5d887",
+      "head": "ff58347ca5ffc4d3f46b3a5ec02bb76353b45041",
       "pr": 97,
       "severity": "pending",
       "since": 1797787053,
@@ -165,7 +165,7 @@
       "status": "closed"
     },
     "pr:97": {
-      "head": "da97f0fa841d84a897d4b294b938c5961be5d887",
+      "head": "ff58347ca5ffc4d3f46b3a5ec02bb76353b45041",
       "severity": "pending",
       "since": 1797781446,
       "status": "review_or_merge"
@@ -216,14 +216,9 @@
       "status": "superseded"
     },
     "sync:97:a70715ca76dfe266ecfbafe9ad3c44f9a4fda301:da97f0fa841d84a897d4b294b938c5961be5d887": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "da97f0fa841d84a897d4b294b938c5961be5d887",
-      "next": 1797814026,
-      "pr": 97,
-      "severity": "pending",
-      "since": 1797812226,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1797812440,
+      "status": "superseded"
     },
     "sync:97:c19eb06f1d570e5788dc5e81e64ecc99c2d39dc1:b17600f26a920e26a2a6ced446cba055837e5825": {
       "severity": "ok",
