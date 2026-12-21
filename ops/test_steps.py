@@ -6,6 +6,27 @@ import supervisor
 
 
 class Steps(unittest.TestCase):
+    def test_verify_expiry(self):
+        raw = s.encode(dict(step="verify", key="A-2026-12-21"))
+        for day in ("2026-12-22", "2026-12-23"):
+            self.assertEqual(s.orders.carry_day(raw, day), "2026-12-21")
+        for day in ("2026-12-20", "2026-12-21", "2026-12-24"):
+            self.assertIsNone(s.orders.carry_day(raw, day))
+        self.assertIsNone(s.orders.carry_day(raw.replace("verify", "collect"), "2026-12-22"))
+
+    def test_verify_priority_and_resume(self):
+        raw = s.encode(dict(step="verify", key="A-2026-12-21"))
+        with patch("steps.TODAY", "2026-12-22"), patch("steps.ac.ref", return_value="b"*40), patch(
+                "steps.read", return_value=(raw, "f")), patch("steps.process_day", side_effect=[True, False, True]) as run:
+            s.acquisition()
+            s.acquisition()
+            self.assertEqual([x.args[0] for x in run.call_args_list], ["2026-12-21", "2026-12-21", "2026-12-22"])
+
+    def test_replay_never_reissues_collect(self):
+        with patch("steps.ac.ref", return_value="b"*40), patch("steps.read", return_value=(None, None)), patch("steps.put") as put:
+            self.assertIsNone(s.request("A", "collect", "A-2026-12-21", {}, None, 2048, replay_only=True))
+            put.assert_not_called()
+
     def test_incident_edges(self):
         failed = {"x": dict(status="missing", severity="failed")}
         self.assertEqual(supervisor.incident_delta({}, failed)[1], 1)
