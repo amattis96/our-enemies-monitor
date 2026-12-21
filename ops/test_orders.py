@@ -53,3 +53,13 @@ class OrderTests(unittest.TestCase):
         corpus = [dict(item, id="EXT-040"), dict(item, id="EXT-041", urls=[], title="Council adopts measure")]
         self.assertEqual(precheck.matches(item, corpus), [["EXT-040", "same URL"], ["EXT-041", "date + similar title"]])
         self.assertEqual(precheck.urls("https://a.org/1 https://a.org/1"), ["https://a.org/1"])
+
+    def test_precheck_preserves_distinct_pr_base(self):
+        tip, old, main = "a"*40, "b"*40, "c"*40
+        pr = dict(number=104, head=dict(sha=tip), base=dict(sha=old))
+        with patch("precheck.api", side_effect=[dict(truncated=False, tree=[]), dict(check_runs=[])]), \
+                patch("precheck.pages", return_value=[]):
+            row, _ = precheck.inspect(pr, main, [])
+        self.assertEqual(row["pr_base"], old)
+        report = json.loads(row["body"].split("~~~json\n")[1].split("\n~~~")[0])
+        self.assertEqual((report["base"], report["pr_base"], report["head"]), (main, old, tip))
