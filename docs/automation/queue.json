@@ -35,7 +35,7 @@
       "status": "saved"
     },
     "deploy": {
-      "run": 50775691235,
+      "run": 50775754594,
       "severity": "pending",
       "since": 1797847255,
       "status": "waiting"
@@ -146,7 +146,7 @@
       "status": "closed"
     },
     "pr:113": {
-      "head": "5be7e9e09452cff8825b686d4765b923571282a8",
+      "head": "eac115d71b37f7c71a1ebadd2e3bdfccfa2f3cb3",
       "severity": "pending",
       "since": 1797830963,
       "status": "review_or_merge"
@@ -240,14 +240,9 @@
       "status": "superseded"
     },
     "sync:113:a418a7153360165f6071f559bbd3e0a44748e6d5:5be7e9e09452cff8825b686d4765b923571282a8": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "5be7e9e09452cff8825b686d4765b923571282a8",
-      "next": 1797849055,
-      "pr": 113,
-      "severity": "pending",
-      "since": 1797847255,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1797847394,
+      "status": "superseded"
     },
     "sync:113:b2ed229f434582cbfe740f4efc090f19a240fbf1:3137e6b8075a35555e29238c88c5369f88ce5606": {
       "severity": "ok",
