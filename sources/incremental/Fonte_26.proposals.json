@@ -9,8 +9,9 @@
     "created_at": "2026-12-20",
     "coverage": {
       "start": "2026-11-30",
-      "end": "2026-12-03"
+      "end": "2026-12-20"
     },
+    "exhaustive_cutoff": "2026-12-03",
     "baseline_source": "S25",
     "repository_commit": "4ada15d818ffe3d8e1063f1893a9f2c193105664"
   },
