@@ -1,0 +1,48 @@
+{
+  "id": "EXT-058",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-14",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE, misure restrittive contro tre persone e un’entità iraniane per attacchi informatici"
+  },
+  "description": {
+    "it": "Il 14 dicembre 2026 il Consiglio dell’UE ha inserito tre persone e l’unità Shahid Kaveh nell’elenco delle misure restrittive dell’Unione contro gli attacchi informatici. Le misure prevedono il congelamento dei beni e, per le persone fisiche, il divieto di viaggio nell’UE."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "cyber"
+  ],
+  "geography": {
+    "it": "Unione europea, Iran e Francia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1 per l’atto di designazione del Consiglio (comunicato 1069/26 e rinvio al regolamento di esecuzione UE 2026/2748). Reuters conferma l’adozione, senza una verifica forense indipendente."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio UE",
+  "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/cyber-attacks-council-lists-four-iranian-individuals-and-entity-over-recent-hacks-against-france-and-the-eu/pdf/",
+  "sources": [
+    "S26",
+    "WEB-EXT-117",
+    "WEB-EXT-118"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S26 OEM-20261220-001] OEM-20261220-001 (S26). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-14; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il Consiglio attribuisce a Shahid Kaveh operazioni contro sistemi industriali in Francia (E2). Teheran ha contestato l’attribuzione francese, come riportato in EXT-034. Una designazione amministrativa non equivale a una condanna penale e non dimostra l’efficacia delle misure.",
+      "Context only, not a duplicate or causal link: EXT-005, EXT-034.",
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

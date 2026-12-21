@@ -1,0 +1,21 @@
+{
+  "id": "S26",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_26 | Aggiornamento OSINT mirato | 2026-12-20"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_26_Aggiornamento_OSINT_2026-12-20.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S26] Incremental source (coverage 2026-11-30–2026-12-20, created 2026-12-20, baseline S25, commit 4ada15d818ffe3d8e1063f1893a9f2c193105664), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 1 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
