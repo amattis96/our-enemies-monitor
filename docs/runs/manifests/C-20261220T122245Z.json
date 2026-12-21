@@ -1,0 +1,28 @@
+{
+  "run_id": "C-20261220T122245Z",
+  "task": "C",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2026-12-20T12:22:45Z",
+  "started_at": "2026-12-20T12:22:45Z",
+  "finished_at": "2026-12-20T12:28:33Z",
+  "input_commit_sha": "ec5f7676cb8f59c77ebce8787653abb28a25d9cc",
+  "output_commit_sha": "b07ef548fc0c789e98fcaba075650fec0f750fd5",
+  "prompt_hash": "fc17c66b82618577893430e9c89f537307cc6942589a91cc39f7747ceb111b2f",
+  "engine_version": "0.1.0",
+  "queries": [
+    "Hamburg Tollerort COSCO 24.99 strategic veto Germany cabinet objections 2023 investment restrictions Reuters"
+  ],
+  "sources_consulted": [
+    "https://growthfund.gr/en/project/piraeus-port-authority-s-a-ppa/",
+    "https://epant.gr/en/decisions/item/1077-decision-627-2016.html",
+    "https://hhla.de/en/investment-cosco-fact-check",
+    "https://www.consilium.europa.eu/en/meetings/jha/2026/12/03/",
+    "https://www.internazionale.it/ultime-notizie-reuters/2026/12/11/eu-envoys-agree-new-russia-sanctions-banning-russian-combatants-and-athletes",
+    "https://www.euronews.com/2026/12/11/eu-sanctions-russias-banks-soldiers-and-athletes-as-bulgaria-lifts-veto"
+  ],
+  "errors": [],
+  "status": "completed_with_results",
+  "notes": "On-demand Task C GitHub review phase only. Timing from first recorded checkpoint #89 (7886613427) to handoff #88 (7886694601). No recurring slot claimed. Reviewed IT/EN ART-0011 and S25 import. AI-only article verification. No event release or human approval."
+}
