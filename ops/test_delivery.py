@@ -365,3 +365,9 @@ class Outcome(unittest.TestCase):
                       note(2, "BLOCKED_HUMAN", "b"*40), note(2, "READY_FOR_D")]:
             self.assertEqual(q.verdict(pr, [a, reset, b]), q.verdict(pr, [b]))
         self.assertIsNone(q.verdict(pr, [dict(a, body=a["body"]+"\nVerdict: READY_FOR_D")]))
+
+    def test_stage_quarantine_does_not_create_bytecode(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/stage-ingest.yml").read_text()
+        self.assertIn("EXCLUDED=$(python3 -B ops/quarantine.py)", workflow)
+        self.assertIn("git add -- data", workflow)
+        self.assertIn("pnpm data:diff --base origin/main", workflow)
