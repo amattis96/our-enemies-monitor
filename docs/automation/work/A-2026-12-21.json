@@ -354,7 +354,15 @@
       "locator": "Paragrafi introduttivi, Finance, Energy",
       "fact": "Il Consiglio UE annuncia l'adozione del 22º pacchetto e la proroga delle sanzioni economiche fino a dicembre 2029.",
       "limits": "Adozione distinta dalla proposta del 23 novembre; efficacia non dimostrata; dedup definitivo pendente."
+    },
+    {
+      "url": "https://www.reuters.com/world/eu-adopts-22nd-package-sanctions-against-russia-2026-12-17/",
+      "date": "2026-12-17",
+      "locator": "Paragrafi iniziali, righe 162-172",
+      "fact": "Reuters conferma l'adozione e la proroga triennale con revisione a 12 mesi.",
+      "limits": "Riscontro giornalistico della decisione, non dell'efficacia."
     }
   ],
-  "dedup_incomplete": false
+  "dedup_incomplete": true,
+  "reason": "Confronto con indice recent: EXT-052 riguarda la proposta del 23 novembre, EXT-057 l'orientamento sui visti del 3 dicembre; il candidato riguarda la distinta adozione e proroga del 17 dicembre. Archivio completo e proposte aperte non verificati: mantenuto partial."
 }
