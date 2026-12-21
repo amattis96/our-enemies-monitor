@@ -251,6 +251,8 @@ export function atlasRows(model: ReadModel): CountryRow[] {
     model.dataset.entities.flatMap((e) => (e.country ? [[e.country, e] as const] : [])),
   );
   const codes = new Set([...model.events.flatMap((e) => e.places), ...states.keys()]);
+  // EU is a regional reference, never a country or a proxy for all member states.
+  codes.delete("EU");
   return [...codes].sort().map((code) => {
     const state = states.get(code) ?? null;
     const relationships = state ? model.relationshipsOf(state.id) : [];

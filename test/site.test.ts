@@ -109,6 +109,14 @@ describe("themes", () => {
 });
 
 describe("atlas", () => {
+  it("keeps UA on the map without assigning EU a country geometry", () => {
+    const event = { ...model.events[0]!, record_type: "event" as const, places: ["EU", "UA"] };
+    const rows = atlasRows({ ...model, events: [event] });
+    expect(rows.some((row) => row.code === "EU")).toBe(false);
+    expect(rows.find((row) => row.code === "UA")?.located).toEqual([event]);
+    expect(event.places).toEqual(["EU", "UA"]);
+  });
+
   it("keeps event location separate from state roles", () => {
     const rows = atlasRows(model);
     const ee = rows.find((r) => r.code === "EE");
