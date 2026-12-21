@@ -1,7 +1,7 @@
 {
   "id": "EXT-048",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-18",
     "end": null,
@@ -40,14 +40,15 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S18 OEM-20261119-001] OEM-20261119-001 (S18). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-18; the date is that of the conduct.",
       "Impact claim (E1; WEB-EXT-088): La Commissione propone fino a 25 miliardi per la difesa ucraina e fino a 20 miliardi per il bilancio; l'impatto finanziario effettivo dipende dall'approvazione e dalle future erogazioni.",
       "Contrary evidence and uncertainty: Le proposte devono ancora essere esaminate e adottate dal Parlamento europeo e dal Consiglio. Non è documentato alcun nuovo esborso di 45 miliardi.",
       "Sidecar note: Il 18 novembre è la data della proposta della Commissione, non dell'approvazione o dell'erogazione.",
-      "Sidecar note: Distinguere il nuovo prestito proposto di 45 miliardi dal prestito già adottato di 90 miliardi per 2026–2027; controllare duplicati in data/ prima dell'ingest."
+      "Sidecar note: Distinguere il nuovo prestito proposto di 45 miliardi dal prestito già adottato di 90 miliardi per 2026–2027; controllare duplicati in data/ prima dell'ingest.",
+      "AI-Event: Task C; reviewed_head=71b47c432c707f98e8c754d27058a1f6547745cc; date=2026-12-21; primary=WEB-EXT-088; crosscheck=WEB-EXT-090; risk=ordinary; basis=European Commission record confirms adoption of legislative proposals for an additional loan of up to EUR 45 billion; limits=Parliament and Council adoption remained pending and no disbursement was established"
     ]
   },
   "provenance": []
