@@ -585,6 +585,12 @@ mapped explicitly in `src/pipeline/baseline/places.ts` to ISO country codes
 nothing (supranational areas, seas, institutions, platforms). The importer
 fails on an unmapped token; the validator checks codes against ISO.
 
+**Atlas projection (21 December 2026):** Incremental records can include the
+regional code EU alongside a country. The country atlas omits EU without
+expanding it to member states. For EXT-048, UA remains mapped. Canonical
+places, exports, evidence, prompts and schedules are unchanged. Unknown
+country geometry still fails the build.
+
 **Exposures (M3):** the 14 rows of the Fonte_08 §12.2 matrix, transcribed in
 `src/pipeline/baseline/exposures.ts`; the importer checks each row's line in
 the source file and keeps it as provenance.
