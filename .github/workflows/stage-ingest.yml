@@ -64,7 +64,8 @@ jobs:
         if: steps.tip.outputs.current == 'true'
         run: |
           export EXCLUDED
-          EXCLUDED=$(python3 ops/quarantine.py)
+          # data:diff also inspects untracked files outside data/.
+          EXCLUDED=$(python3 -B ops/quarantine.py)
           node --input-type=module <<'NODE'
           import { appendFileSync } from "node:fs";
           import { execFileSync } from "node:child_process";
