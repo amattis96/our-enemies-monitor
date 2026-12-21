@@ -13,7 +13,7 @@ BOT = "github-actions[bot]"
 
 
 def eligible(p):
-    return (p["number"] not in (64, 84, 86, 87) and p["base"]["ref"] == "main"
+    return (p["number"] != 64 and p["base"]["ref"] == "main"
             and (p["head"]["repo"] or {}).get("full_name") == OWNER + "/our-enemies-monitor"
             and re.fullmatch(INGEST + "|" + SOURCE, p["head"]["ref"])
             and not any(l["name"] == "automerge:hold" for l in p["labels"]))

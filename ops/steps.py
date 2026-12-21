@@ -47,7 +47,7 @@ def put(branch, parent, files, message):
     return tip
 
 
-def request(kind, step, key, payload, validate, limit):
+def request(kind, step, key, payload, validate, limit, replay_only=False):
     """Derive output path from the expected input, never from a branch instruction."""
     branch = "automation/steps-" + kind
     tip = ac.ref(branch)
@@ -68,6 +68,8 @@ def request(kind, step, key, payload, validate, limit):
             except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
                 job["replace_sha"] = blob
                 job["feedback"] = ("Correggi: " + str(exc)[:65])
+    if replay_only:
+        return None
     content = encode(job)
     check(len(content.encode()) <= 4096, "oversized " + step)
     if not tip or read(path, tip)[0] != content.encode():
@@ -116,15 +118,23 @@ def choose(items, corpus, window):
 
 
 def acquisition():
-    day = TODAY
+    tip = ac.ref("automation/steps-A")
+    prior = orders.carry_day(read(WORK + "A.in.json", tip)[0], TODAY) if tip else None
+    if prior and process_day(prior):
+        return
+    process_day(TODAY)
+
+
+def process_day(day):
+    # Rebuild from the dated packet and validated collection, never trust the pointer payload.
     branch = ac.PREFIX + day
     tip = ac.ref(branch)
     if not tip:
-        return idle("A")
+        return idle("A") if day == TODAY else False
     path = orders.path(day)
     order = orders.decode(read(path, tip)[0], day)
     if order["state"] == "complete":
-        return idle("A")
+        return idle("A") if day == TODAY else False
     window = order["window"]
     corpus = catalogue()
     key = "A-" + day
@@ -147,9 +157,9 @@ def acquisition():
     if not candidate:
         candidate = request("A", "collect", key, dict(window=window,
             schema={"candidates": [dict(title="", date="", primary="", crosscheck="")]},
-            alternative=dict(negative=dict(sources=["https://...", "https://..."], dedup="", reason=""))), select, 2048)
-    if not candidate:
-        return
+            alternative=dict(negative=dict(sources=["https://...", "https://..."], dedup="", reason=""))), select, 2048, replay_only=day != TODAY)
+    if not candidate or (day != TODAY and "negative" in candidate):
+        return False
     if "negative" in candidate:
         complete = candidate
         complete["dedup_incomplete"] = False
@@ -178,7 +188,10 @@ def acquisition():
         for old in ("recent", "reason", "progress", "instructions", "schema"):
             complete.pop(old, None)
         put(branch, tip, {path: encode(complete)}, "work: complete " + key)
-        idle("A")
+        if day == TODAY:
+            idle("A")
+        return False
+    return True
 
 
 def evidence(packet):
