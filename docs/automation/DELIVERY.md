@@ -38,3 +38,11 @@ Prepare OEM work reads trusted main, GitHub metadata and untrusted PR blobs as d
 Use one Verdict: line and HEAD: line. Only explicit BLOCKED_EVIDENCE or BLOCKED_HUMAN permit retirement. Narrative mentions are ignored for structured comments. Legacy unambiguous comments remain supported. Never convert an old comment to a different decision in place. Append a fresh handoff instead.
 
 The precheck reports both base (current main) and pr_base (GitHub PR base snapshot). Each is rechecked separately before publishing, so a behind PR receives its advisory without falsely claiming alignment.
+
+### Staging workspace hygiene, 21 December 2026
+
+[Run 50701035226](https://github.com/amattis96/our-enemies-monitor/actions/runs/50701035226) rejected four untracked Python cache files under ops/ during S26 staging. Run the quarantine lookup with Python's -B flag to suppress imported module bytecode. Keep data-only staging and the untracked-file check intact. Reconcile from the archived sidecar on current main. No schedule, prompt, quarantine, approval or publication policy changes.
+
+### Staging completion, 21 December 2026
+
+Delivery also scans after successful Stage deterministic OSINT ingest on the current main SHA. The parallel CI scan can see staging still in progress (runs 50701644558 and 50701644643). The completion scan cannot dispatch another staging job. Existing artifact, parent, branch, diff and PR checks apply. The 09/39 UTC minute fallback remains. No task prompt or schedule change.

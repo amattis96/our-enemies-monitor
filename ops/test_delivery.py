@@ -365,3 +365,16 @@ class Outcome(unittest.TestCase):
                       note(2, "BLOCKED_HUMAN", "b"*40), note(2, "READY_FOR_D")]:
             self.assertEqual(q.verdict(pr, [a, reset, b]), q.verdict(pr, [b]))
         self.assertIsNone(q.verdict(pr, [dict(a, body=a["body"]+"\nVerdict: READY_FOR_D")]))
+
+    def test_stage_quarantine_does_not_create_bytecode(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/stage-ingest.yml").read_text()
+        self.assertIn("EXCLUDED=$(python3 -B ops/quarantine.py)", workflow)
+        self.assertIn("git add -- data", workflow)
+        self.assertIn("pnpm data:diff --base origin/main", workflow)
+
+    def test_delivery_handles_stage_completion_without_self_dispatch(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/delivery.yml").read_text()
+        self.assertIn('workflows: ["CI", "Stage deterministic OSINT ingest"]', workflow)
+        self.assertIn("workflow_run.head_sha == github.sha", workflow)
+        self.assertIn("workflow_run.path != '.github/workflows/stage-ingest.yml' && needs.scan.outputs.stage", workflow)
+        self.assertIn("workflow_run.path == '.github/workflows/stage-ingest.yml' &&", workflow)
