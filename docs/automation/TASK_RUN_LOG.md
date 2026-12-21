@@ -104,8 +104,10 @@ For collect, verify, research, it and en, group scheduled starts by Europe/Rome 
 | Step | Observed attempts | Outputs written | Accepted / attempts |
 |---|---:|---:|---|
 | collect | 0 | 0 | n/a (legacy checkpoint) |
-| verify | 1 | 1 | pending writer validation |
+| verify | 1 | 1 | 1/1 (100%) |
 | it | 0 | 0 | n/a |
 | en | 0 | 0 | n/a |
 
 13:30 verify finished at 13:34. Output blob a2ec1b1ef32fbe79c55b6feb895d5d5302a20896 on automation/steps-A. No editorial slot since rollout at sample time. Review the first seven days on 28 December before adjusting capacity.
+
+[Deliver acquisition](https://github.com/amattis96/our-enemies-monitor/actions/runs/50810098906) on the push of 97cb5a1 accepted verify commit b1cc961f64e223699b018cdb48faee435bffdefc, set A idle and verified [Fonte_27 PR #120](https://github.com/amattis96/our-enemies-monitor/pull/120) at 41b20900c5ebe6169dc103439f0541c4139b56a1. The worker was scheduled, the writer was push-triggered. This single observation covers neither cron reliability nor review, ingestion or publication.
