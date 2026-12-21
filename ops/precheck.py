@@ -11,7 +11,7 @@ import orders
 from acquisition import baseline_dates
 from supervisor import api, pages, read, receipt, REPO, ROME
 
-ALLOWED = r"(?:research/fonte-\d{2,3}-\d{4}-\d\d-\d\d|research/article-ART-\d{4}|agent/ingest-fonte-\d{2,3}-[a-f0-9]{40}|agent/publish-(?:ART-\d{4}|EXT-\d{3}))"
+ALLOWED = r"(?:research/fonte-\d{2,3}-\d{4}-\d\d-\d\d|research/article-ART-\d{4}|agent/ingest-fonte-\d{2,3}-[a-f0-9]{40}|agent/runs-[ABCEF]-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])|agent/publish-(?:ART-\d{4}|EXT-\d{3}))"
 URL = re.compile(r'https://[^\s<>"\x60)\]]+')
 
 
@@ -69,6 +69,13 @@ def inspect(pr, base, corpus):
         path = f["filename"]
         entry = entries.get(path, {})
         inventory.append([path, f["status"], entry.get("mode"), entry.get("sha")])
+        if pr["head"].get("ref", "").startswith("agent/runs-"):
+            # Never echo run contents or query strings into a public comment.
+            if (entry.get("mode") != "100644" or entry.get("sha") != f["sha"]
+                    or f["status"] != "added"
+                    or not re.fullmatch(r"docs/runs/manifests/[\w.-]+\.json", path)):
+                notes.append("inspect manually: expected a new regular manifest")
+            continue
         if (entry.get("mode") != "100644" or entry.get("sha") != f["sha"]
                 or entry.get("size", 0) > 250000 or not re.fullmatch(r"(?:sources/incremental|data/\w+|content/articles)/[\w.-]+\.(?:json|md)", path)):
             notes.append("inspect manually: unsupported file or mode")

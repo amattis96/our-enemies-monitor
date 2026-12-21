@@ -90,3 +90,7 @@ stop further merges and report `PENDING_MAIN_CI`.
 URLs document consultation, not proof that the quoted source supports a
 claim. Never include secrets or unnecessary personal information in logs,
 and never put run-log files inside research PRs or source archives.
+
+### Weekly audit PRs
+
+As of 21 December 2026, weekly `agent/runs-*` audit PRs (A/B/C/E/F) receive an advisory file inventory and current check links without copying manifest contents. Delivery tracks review age for non-draft, unheld manifests. The existing 72-hour escalation and C verdict requirements apply. No prompt, schedule, merge permission or evidence rule changed.

@@ -108,7 +108,7 @@ jobs:
             if ! jq -e --arg tip "$tip" --arg repo "$GITHUB_REPOSITORY" --arg base "$recorded" '
               .state=="open" and .head.repo.full_name==$repo and .head.sha==$tip and .base.ref=="main" and .base.sha==$base
               and all(.labels[]; .name!="automerge:hold")
-              and (.head.ref | test("^(research/(fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2}|article-ART-[0-9]{4})|agent/(ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|publish-(ART-[0-9]{4}|EXT-[0-9]{3})))$"))' <<< "$current" >/dev/null; then continue; fi
+              and (.head.ref | test("^(research/(fonte-[0-9]{2,3}-[0-9]{4}-[0-9]{2}-[0-9]{2}|article-ART-[0-9]{4})|agent/(ingest-fonte-[0-9]{2,3}-[a-f0-9]{40}|runs-[ABCEF]-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])|publish-(ART-[0-9]{4}|EXT-[0-9]{3})))$"))' <<< "$current" >/dev/null; then continue; fi
             existing=$(gh api --paginate "$repo/issues/$n/comments?per_page=100" --jq '.[] | select(.user.login=="github-actions[bot]" and (.body|startswith("OEM precheck\n"))) | .id')
             id=$(head -1 <<< "$existing")
             if [[ -z "$id" ]]; then
