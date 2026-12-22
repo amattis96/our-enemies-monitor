@@ -27,8 +27,65 @@ jobs:
       reports: ${{ steps.writer.outputs.reports }}
     if: github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && vars.AUTOMERGE_ENABLED != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 14
     steps:
+      - &gh-retry
+        name: Retry transient GitHub API errors
+        run: |
+          set -euo pipefail
+          # Same text in every workflow (tested). See docs/automation/DELIVERY.md.
+          dir="$RUNNER_TEMP/gh-retry"
+          real=$(command -v gh)
+          mkdir -p "$dir"
+          printf '#!/usr/bin/env bash\nreal=%q\ndir=%q\n' "$real" "$dir" > "$dir/gh"
+          cat >> "$dir/gh" <<'SH'
+          # Reads retry on 429, 5xx, timeouts and network errors. Writes retry only on 503.
+          set -uo pipefail
+          method="" fields=no input=no prev=""
+          for arg in "$@"; do
+            case "$prev" in
+              -X|--method) method=$arg ;;
+              --input) if [[ "$arg" == - ]]; then input=yes; fi ;;
+            esac
+            case "$arg" in -f|-F|--field|--raw-field|--input) fields=yes ;; esac
+            prev=$arg
+          done
+          case "${1:-} ${2:-}" in
+            api\ *) if [[ -z "$method" ]]; then if [[ $fields == yes ]]; then method=POST; else method=GET; fi; fi ;;
+            "pr list"|"run list"|"run view") method=GET ;;
+            "workflow run") method=POST ;;
+            *) exec "$real" "$@" ;;
+          esac
+          transient='HTTP 503'
+          if [[ "$method" == GET ]]; then
+            transient='HTTP (429|500|502|503|504)|error connecting to|connection re(set|fused)|timeout|unexpected EOF'
+          fi
+          tmp=$(mktemp -d "$dir/call.XXXXXX")
+          trap 'rm -rf "$tmp"' EXIT
+          if [[ $input == yes ]]; then cat > "$tmp/in"; else : > "$tmp/in"; fi
+          delay=${GH_RETRY_DELAY:-5}
+          while true; do
+            code=0
+            timeout 90 "$real" "$@" < "$tmp/in" > "$tmp/out" 2> "$tmp/err" || code=$?
+            if [[ $code == 124 ]]; then echo "gh: request timeout" >> "$tmp/err"; fi
+            if [[ $code == 0 ]] || ! grep -Eiq "$transient" "$tmp/err"; then break; fi
+            # One budget per job, so a long outage still fails instead of hanging.
+            used=$(cat "$dir/used" 2>/dev/null || echo 0)
+            if ((used + SECONDS + delay > ${GH_RETRY_BUDGET:-300})); then break; fi
+            echo "gh: transient $method error, retrying in ${delay}s: $(tail -n 1 "$tmp/err" | cut -c1-160)" >&2
+            sleep "$delay"
+            retried=yes
+            delay=$((delay * 2 > 60 ? 60 : delay * 2))
+          done
+          if [[ "${retried:-no}" == yes ]]; then
+            echo $(($(cat "$dir/used" 2>/dev/null || echo 0) + SECONDS)) > "$dir/used"
+          fi
+          cat "$tmp/out"
+          cat "$tmp/err" >&2
+          exit "$code"
+          SH
+          chmod +x "$dir/gh"
+          echo "$dir" >> "$GITHUB_PATH"
       - id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,11 +118,12 @@ jobs:
     needs: reconcile
     if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'amattis96/our-enemies-monitor' && needs.reconcile.outputs.reports != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 10
     permissions:
       contents: read
       statuses: write
     steps:
+      - *gh-retry
       - name: Record input failures only on the current independent packet SHA
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,7 +136,7 @@ jobs:
               cmd = ["gh", "api", "repos/" + repo + "/" + path]
               if body:
                   cmd += ["-X", "POST", "--input", "-"]
-              return json.loads(subprocess.check_output(cmd, input=json.dumps(body).encode() if body else None, timeout=30))
+              return json.loads(subprocess.check_output(cmd, input=json.dumps(body).encode() if body else None, timeout=420))
 
           for row in json.loads(os.environ["REPORTS"]):
               day, sha, detail = row["day"], row["sha"], row["description"]
