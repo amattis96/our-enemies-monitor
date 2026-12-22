@@ -1,7 +1,7 @@
 {
   "id": "EXT-052",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-23",
     "end": null,
@@ -35,13 +35,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S22 OEM-20261124-001] OEM-20261124-001 (S22). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-23; the date is that of the conduct.",
       "Motive claim (E1; WEB-EXT-101): La Commissione dichiara di voler aumentare la pressione economica sulla Russia per la guerra contro l'Ucraina; si tratta della motivazione istituzionale della proposta.",
       "Contrary evidence and uncertainty: Le misure richiedono l'approvazione degli Stati membri e potrebbero essere modificate. Non attribuire effetti economici realizzati o responsabilità penali a una proposta.",
-      "Sidecar note: Proposed sanctions only; do not treat as adopted or effective. Verify final Council legal acts and bank/vessel lists before updating."
+      "Sidecar note: Proposed sanctions only; do not treat as adopted or effective. Verify final Council legal acts and bank/vessel lists before updating.",
+      "AI-Event: Task C; reviewed_head=d02c8b63e329793a4276736146cc31c8ceed3b78; date=2026-12-21; primary=WEB-EXT-101; crosscheck=WEB-EXT-102; risk=ordinary; basis=European Commission statement confirms presentation and scope of the proposed twenty-second sanctions package; limits=The proposal was not yet adopted on 23 November and its final measures could change"
     ]
   },
   "provenance": []
