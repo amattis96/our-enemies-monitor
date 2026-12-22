@@ -28,7 +28,7 @@ def api(path, raw=False, missing=False):
     env = os.environ.copy()
     if "STATUS_TOKEN" in env and path.split("?")[0].endswith("/statuses"):
         env["GH_TOKEN"] = env["STATUS_TOKEN"]
-    result = subprocess.run(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+    result = subprocess.run(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=420)
     if result.returncode:
         if missing and b"HTTP 404" in result.stderr:
             return None

@@ -64,3 +64,14 @@ Repeated failed deliveries stay failed in the queue. The outcome job compares th
 Rollback by reverting the worker PR and restoring the prior prompts from TASKS.md history. Preserve all work branches.
 
 The generated pair uses indented YAML status fields. A merged needs_review draft remains C_release_required until independently verified. The supervisor must never treat the mere existence of both files as proof of publication.
+
+## Transient GitHub errors, 22 December 2026
+
+Between 16:39 and 16:41 UTC the GitHub API answered HTTP 503 and failed seven runs of Auto-merge, Delivery supervisor, Deliver acquisition and Prepare OEM work. No call was retried. Every workflow job that calls gh now starts with the step "Retry transient GitHub API errors", which puts a wrapper ahead of gh on PATH. It therefore covers shell, Python and Node callers, including jobs without checkout.
+
+- Reads retry on HTTP 429, 500, 502, 503 and 504, timeouts and network errors.
+- Writes retry only on HTTP 503. Other write errors stay ambiguous and are resolved by reading, as before. If GitHub did apply a write before a 503, the repeat is refused or, for a comment, may duplicate it.
+- Permanent errors such as 404 and 422 return immediately and unchanged.
+- Waits grow from 5 to 60 seconds within a budget of about five minutes per job. A longer outage still fails the run.
+
+Job timeouts are six minutes longer to contain that budget. No decision, permission, schedule, review or publication rule changed. The step text must be identical everywhere (test/gh-retry.test.ts). Rollback by reverting the PR.
