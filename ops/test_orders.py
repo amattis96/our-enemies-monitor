@@ -86,3 +86,45 @@ class OrderTests(unittest.TestCase):
             scan.review()
             record.assert_called_once()
             self.assertEqual(record.call_args.args[0], "pr:95")
+
+    def test_archive_comparison_covers_every_passage(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def write(path, text):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text)
+            def event(i, day, title):
+                write(f"data/events/{i}.json", json.dumps(dict(id=i, date=dict(start=day), title={"it": title},
+                                                               description={"it": "Testo"})))
+            event("EXT-052", "2026-11-23", "Proposta del pacchetto di sanzioni")
+            event("EXT-060", "2026-12-17", "Sabotaggio ferroviario")
+            write("sources/original/Fonte_00.md", "Intro\n\n" + "Il pacchetto di sanzioni fu discusso a lungo dagli Stati membri. " * 2)
+            write("data/sources/S01.json", '{"url": "https://a.org/x"}')
+            archive = precheck.Archive(root)
+            result = archive.compare("NEW", "2026-12-17", "Adozione del pacchetto di sanzioni", "", ["https://a.org/x"])
+            self.assertEqual((len(archive.files), len(archive.rows)), (4, 3))
+            self.assertEqual(result["closest"][0][0], "EXT-052 (data/events/EXT-052.json)")
+            self.assertEqual(result["closest"][1][0], "sources/original/Fonte_00.md:3")
+            self.assertEqual(result["same_date"], ["EXT-060 (data/events/EXT-060.json)"])
+            self.assertEqual(result["same_url"], [["https://a.org/x", "data/sources/S01.json"]])
+            own = archive.compare("EXT-052", "2026-11-23", "Proposta del pacchetto di sanzioni", "", [])
+            self.assertNotIn("EXT-052", json.dumps(own["closest"] + own["same_date"]))
+
+    def test_precheck_reports_archive_scope(self):
+        from pathlib import Path
+        tip, path = "a"*40, "sources/incremental/Fonte_27.proposals.json"
+        entry = dict(path=path, mode="100644", sha=tip, size=10)
+        pr = dict(number=120, head=dict(sha=tip, ref="research/fonte-27-2026-12-21"), base=dict(sha=tip))
+        doc = dict(schema_version="1.1", source=dict(code="S27"), references=[], operations=[dict(
+            op="create_event", item="NEW", date=dict(start="2026-12-17"), title={"it": "Adozione"},
+            description={"it": "Testo"}, sources=[])])
+        archive = precheck.Archive(Path(__file__).resolve().parents[1])
+        with patch("precheck.api", side_effect=[dict(truncated=False, tree=[entry]), dict(check_runs=[])]), \
+                patch("precheck.pages", return_value=[dict(filename=path, status="added", sha=tip)]), \
+                patch("precheck.read", return_value=(json.dumps(doc).encode(), tip)):
+            row, _ = precheck.inspect(pr, tip, [], archive)
+        report = json.loads(row["body"].split("~~~json\n")[1].split("\n~~~")[0])["archive_comparison"]
+        self.assertEqual(report["scope"], dict(base=tip, files=len(archive.files), passages=len(archive.rows)))
+        self.assertEqual(len(report["items"][0]["closest"]), 10)
