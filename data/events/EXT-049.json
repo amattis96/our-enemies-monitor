@@ -1,7 +1,7 @@
 {
   "id": "EXT-049",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-10-22",
     "end": null,
@@ -39,7 +39,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S19 OEM-20261120-001] OEM-20261120-001 (S19). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-19; the date is that of the conduct.",
@@ -47,7 +47,8 @@
       "Contrary evidence and uncertainty: Nessuna attribuzione dell'autore; nessuna prova finora rilevata di un data breach che riguardi il personale nel complesso. Le indiscrezioni sulla compromissione di dati specifici non sono confermate; indagine in corso.",
       "Sidecar note: Data 22 ottobre = rilevamento, non data accertata dell'inizio dell'intrusione.",
       "Sidecar note: Nessuna attribuzione statale; non assumere un'esfiltrazione di dati in assenza di prove.",
-      "Sidecar note: La portata e i dettagli tecnici non sono confermati. Verificare eventuale corrispondenza canonica prima dell'ingest."
+      "Sidecar note: La portata e i dettagli tecnici non sono confermati. Verificare eventuale corrispondenza canonica prima dell'ingest.",
+      "AI-Event: Task C; reviewed_head=d02c8b63e329793a4276736146cc31c8ceed3b78; date=2026-12-21; primary=WEB-EXT-091; crosscheck=WEB-EXT-092; risk=ordinary; basis=European Commission transcript confirms the detected AI-assisted cyber campaign and preventive application shutdowns; limits=Attribution, precise scope, data exposure and final investigative findings remained unresolved"
     ]
   },
   "provenance": []
