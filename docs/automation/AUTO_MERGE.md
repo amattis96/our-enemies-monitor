@@ -58,3 +58,7 @@ decision and reason.
 ### Review binding after refresh (21 December 2026)
 
 On #95, a later bot precheck named the refreshed HEAD. The CLI previously selected a SHA from all comments and skipped loading the original inventory. It now uses the same maintainer Task C handoff parser as the decision gate. An unrelated comment cannot select the comparison commit. Missing, truncated or changed inventories still require a new review. No permissions, prompt or schedule changes.
+
+## Transient API errors
+
+Both jobs use the bounded gh retry described in [DELIVERY.md](DELIVERY.md#transient-github-errors-22-december-2026). After the retry budget an API failure still exits 1: no action is ever assumed.

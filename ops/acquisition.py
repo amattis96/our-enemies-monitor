@@ -117,7 +117,7 @@ def render(p, day):
 
 def post(path, **body):
     result = subprocess.run(["gh", "api", "-X", "POST", "repos/" + REPO + "/" + path, "--input", "-"],
-                            input=json.dumps(body), text=True, capture_output=True, timeout=60)
+                            input=json.dumps(body), text=True, capture_output=True, timeout=420)
     if result.returncode:
         raise RuntimeError(f"POST {path}: {result.stderr[:180]}")
     return json.loads(result.stdout)

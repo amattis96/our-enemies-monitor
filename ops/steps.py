@@ -40,7 +40,7 @@ def put(branch, parent, files, message):
     check(ac.ref("main") == MAIN and ac.ref(branch) == parent, "moving base")
     if parent:
         subprocess.run(["gh", "api", "-X", "PATCH", "repos/" + REPO + "/git/refs/heads/" + branch,
-                        "-f", "sha=" + tip, "-F", "force=false", "--silent"], check=True, timeout=60)
+                        "-f", "sha=" + tip, "-F", "force=false", "--silent"], check=True, timeout=420)
     else:
         ac.post("git/refs", ref="refs/heads/" + branch, sha=tip)
     ac.verify_pair(tip, files)
