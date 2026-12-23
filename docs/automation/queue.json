@@ -25,9 +25,11 @@
       "status": "partial"
     },
     "A:2026-12-23": {
+      "packet": "e2dea02f5a03c50e38280328e45f795f3c9c7595",
+      "progress": "ready",
       "severity": "pending",
-      "since": 1797982183,
-      "status": "pending"
+      "since": 1797996930,
+      "status": "ready"
     },
     "ART-0011": {
       "evidence": "77d1dc120e97795b11d91734e5386b9568f9d524",
@@ -43,9 +45,20 @@
       "since": 1797938477,
       "status": "pr_open"
     },
+    "ART-0013": {
+      "evidence": "1d0ef28c55ae2291deb04f844f905214a6250b03",
+      "severity": "failed",
+      "since": 1797996930,
+      "status": "B2_missing_branch"
+    },
     "B1:2026-12-21": {
       "severity": "ok",
       "since": 1797833447,
+      "status": "saved"
+    },
+    "B1:2026-12-23": {
+      "severity": "ok",
+      "since": 1797996930,
       "status": "saved"
     },
     "deploy": {
