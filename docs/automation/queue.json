@@ -27,8 +27,15 @@
     "A:2026-12-23": {
       "packet": "e2dea02f5a03c50e38280328e45f795f3c9c7595",
       "progress": "ready",
+      "severity": "gap",
+      "since": 1798081730,
+      "status": "gap"
+    },
+    "A:2026-12-24": {
+      "packet": "8f32412eac93087247e4c93ad5e454c351208d54",
+      "progress": "ready",
       "severity": "pending",
-      "since": 1797996930,
+      "since": 1798081730,
       "status": "ready"
     },
     "ART-0011": {
