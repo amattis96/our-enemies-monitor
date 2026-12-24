@@ -12,10 +12,11 @@
     },
     "A:2026-12-21": {
       "head": "a6e2a33f198fb22d690c32e05049302f099a3353",
+      "original": "pr_open",
       "pr": 120,
-      "severity": "pending",
+      "severity": "failed",
       "since": 1797859457,
-      "status": "pr_open"
+      "status": "stuck"
     },
     "A:2026-12-22": {
       "packet": "0048080b34094ccd02cd71c04ae92ba921c948d5",
@@ -338,9 +339,10 @@
     },
     "pr:120": {
       "head": "a6e2a33f198fb22d690c32e05049302f099a3353",
-      "severity": "pending",
+      "original": "overdue",
+      "severity": "failed",
       "since": 1797859371,
-      "status": "review_or_merge"
+      "status": "stuck"
     },
     "pr:122": {
       "severity": "ok",
