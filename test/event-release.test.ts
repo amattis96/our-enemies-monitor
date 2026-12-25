@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Event, Source } from "../src/model/index.ts";
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
 import { aiEventEligible, releaseFlags } from "../src/pipeline/event-release.ts";
+import { localizedTexts, sourceHash, targetHash } from "../src/pipeline/translations.ts";
 import { publicationReport } from "../src/site/publication.ts";
 
 const head = "a".repeat(40);
@@ -131,6 +132,41 @@ describe("event-only release", () => {
     const item = { path, status: "modified", blob: head };
     expect(pathViolation(branch, [item])).toBeNull();
     expect(pathViolation(branch, [item, item])).not.toBeNull();
+  });
+  it("lets a published event gain only a first machine English translation", () => {
+    const translate = (e: Event, status: "machine" | "reviewed" = "machine") => {
+      const copy = structuredClone(e);
+      for (const text of localizedTexts(copy)) text.en = `EN ${text.it}`;
+      copy.review.translations = {
+        en: { status, source_hash: sourceHash(copy), target_hash: targetHash(copy) },
+      };
+      return copy;
+    };
+    const check = (from: Event, to: Event | null) =>
+      releaseFlags("agent/x", [path], [file(from)], to ? [file(to)] : [], () => null);
+    const english = translate(next);
+    expect(check(next, english)).toEqual([]);
+    expect(check(next, null)).toHaveLength(1);
+    expect(check(next, translate(next, "reviewed"))).toHaveLength(1);
+    expect(check(next, { ...english, evidence_level: "E2" })).toHaveLength(1);
+    expect(check(next, translate({ ...next, title: { it: "Altro titolo" } }))).toHaveLength(1);
+    expect(
+      check(next, { ...english, review: { ...english.review, status: "needs_review" } }),
+    ).toHaveLength(1);
+    expect(
+      check(next, {
+        ...english,
+        review: { ...english.review, notes: [...next.review.notes, "x"] },
+      }),
+    ).toHaveLength(1);
+    expect(check(next, { ...english, title: { ...english.title, en: "Changed" } })).toHaveLength(1);
+    expect(check(english, { ...translate(next), title: { it: next.title.it } })).toHaveLength(1);
+    const again = structuredClone(english);
+    again.title.en = "Second version";
+    if (again.review.translations?.en) again.review.translations.en.target_hash = targetHash(again);
+    expect(check(english, again)).toHaveLength(1);
+    // Promoting a pending event with a translation is still not a release.
+    expect(check(original, english)).toHaveLength(1);
   });
   it("fails closed on absent, elevated or uncorroborated claims", () => {
     expect(aiEventEligible(next, sources)).toBe(true);
