@@ -85,112 +85,10 @@
       "status": "saved"
     },
     "deploy": {
-      "events": {
-        "EXT-001": "withheld",
-        "EXT-002": "withheld",
-        "EXT-003": "withheld",
-        "EXT-004": "withheld",
-        "EXT-005": "withheld",
-        "EXT-006": "withheld",
-        "EXT-007": "withheld",
-        "EXT-008": "withheld",
-        "EXT-009": "withheld",
-        "EXT-010": "withheld",
-        "EXT-011": "withheld",
-        "EXT-012": "withheld",
-        "EXT-013": "withheld",
-        "EXT-014": "withheld",
-        "EXT-015": "withheld",
-        "EXT-016": "withheld",
-        "EXT-017": "withheld",
-        "EXT-018": "withheld",
-        "EXT-019": "withheld",
-        "EXT-020": "withheld",
-        "EXT-021": "withheld",
-        "EXT-022": "withheld",
-        "EXT-023": "withheld",
-        "EXT-024": "withheld",
-        "EXT-025": "withheld",
-        "EXT-026": "withheld",
-        "EXT-027": "withheld",
-        "EXT-028": "withheld",
-        "EXT-029": "withheld",
-        "EXT-030": "withheld",
-        "EXT-031": "withheld",
-        "EXT-032": "withheld",
-        "EXT-033": "withheld",
-        "EXT-034": "withheld",
-        "EXT-035": "withheld",
-        "EXT-036": "integrated",
-        "EXT-037": "withheld",
-        "EXT-038": "withheld",
-        "EXT-039": "withheld",
-        "EXT-040": "withheld",
-        "EXT-041": "withheld",
-        "EXT-042": "integrated",
-        "EXT-043": "withheld",
-        "EXT-044": "integrated",
-        "EXT-045": "integrated",
-        "EXT-046": "withheld",
-        "EXT-047": "withheld",
-        "EXT-048": "integrated",
-        "EXT-049": "integrated",
-        "EXT-050": "withheld",
-        "EXT-051": "withheld",
-        "EXT-052": "integrated",
-        "EXT-053": "integrated",
-        "EXT-054": "integrated",
-        "EXT-055": "withheld",
-        "EXT-056": "integrated",
-        "EXT-057": "integrated",
-        "EXT-058": "withheld"
-      },
-      "first_mismatch": false,
-      "paths": {
-        "articles/ART-0001/": "verified",
-        "articles/ART-0002/": "verified",
-        "articles/ART-0003/": "verified",
-        "articles/ART-0004/": "verified",
-        "articles/ART-0005/": "verified",
-        "articles/ART-0006/": "verified",
-        "articles/ART-0007/": "verified",
-        "articles/ART-0008/": "verified",
-        "articles/ART-0009/": "verified",
-        "articles/ART-0010/": "verified",
-        "articles/ART-0011/": "verified",
-        "data/v1/articles.json": "verified",
-        "data/v1/events.csv": "verified",
-        "data/v1/index.json": "verified",
-        "data/v1/manifest.json": "verified",
-        "data/v1/records/EXT-036.json": "verified",
-        "data/v1/records/EXT-042.json": "verified",
-        "data/v1/records/EXT-044.json": "verified",
-        "data/v1/records/EXT-045.json": "verified",
-        "data/v1/records/EXT-048.json": "verified",
-        "data/v1/records/EXT-049.json": "verified",
-        "data/v1/records/EXT-052.json": "verified",
-        "data/v1/records/EXT-053.json": "verified",
-        "data/v1/records/EXT-054.json": "verified",
-        "data/v1/records/EXT-056.json": "verified",
-        "data/v1/records/EXT-057.json": "verified",
-        "data/v1/withheld.json": "verified",
-        "en/articles/ART-0001/": "verified",
-        "en/articles/ART-0002/": "verified",
-        "en/articles/ART-0003/": "verified",
-        "en/articles/ART-0004/": "verified",
-        "en/articles/ART-0005/": "verified",
-        "en/articles/ART-0006/": "verified",
-        "en/articles/ART-0007/": "verified",
-        "en/articles/ART-0008/": "verified",
-        "en/articles/ART-0009/": "verified",
-        "en/articles/ART-0010/": "verified",
-        "en/articles/ART-0011/": "verified",
-        "timeline/": "verified"
-      },
-      "severity": "ok",
-      "sha": "ec6277a7d5224a1c049f94f93409fa50d4721e4f",
-      "since": 1798208853,
-      "status": "public_verified"
+      "run": 51821180331,
+      "severity": "pending",
+      "since": 1798219340,
+      "status": "waiting"
     },
     "deploy:019e2d5d12a7025ae3b09bd6d6a84a91996e52d9": {
       "severity": "ok",
@@ -393,10 +291,9 @@
       "status": "superseded"
     },
     "deploy:ec6277a7d5224a1c049f94f93409fa50d4721e4f": {
-      "run": 51819023345,
       "severity": "ok",
-      "since": 1798218435,
-      "status": "deployed"
+      "since": 1798219340,
+      "status": "superseded"
     },
     "deploy:fd6a94c6eca1fc30647d285133deb22c96c3ad2d": {
       "severity": "ok",
@@ -409,11 +306,10 @@
       "status": "superseded"
     },
     "ingest": {
-      "head": "a1262fa0193748de428bdf416381873e21a04db3",
       "pr": 138,
       "severity": "pending",
-      "since": 1798218513,
-      "status": "pr_open"
+      "since": 1798219340,
+      "status": "behind"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -431,10 +327,9 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-27-5169cb3980830f23007bad825fc1de51dbecc481:open": {
-      "pr": 138,
-      "severity": "pending",
-      "since": 1798218513,
-      "status": "pr_open"
+      "severity": "ok",
+      "since": 1798219340,
+      "status": "superseded"
     },
     "ingest:agent/ingest-fonte-27-5169cb3980830f23007bad825fc1de51dbecc481:stage": {
       "severity": "ok",
@@ -743,8 +638,8 @@
     },
     "proof:ec6277a7d5224a1c049f94f93409fa50d4721e4f": {
       "severity": "ok",
-      "since": 1798218435,
-      "status": "available"
+      "since": 1798219340,
+      "status": "superseded"
     },
     "proof:fd6a94c6eca1fc30647d285133deb22c96c3ad2d": {
       "severity": "ok",
@@ -995,6 +890,16 @@
       "severity": "ok",
       "since": 1798217178,
       "status": "superseded"
+    },
+    "sync:138:5cdeb997d17a34fc98c07dff9690af9f04d74050:a1262fa0193748de428bdf416381873e21a04db3": {
+      "attempts": 1,
+      "behind": 1,
+      "head": "a1262fa0193748de428bdf416381873e21a04db3",
+      "next": 1798221140,
+      "pr": 138,
+      "severity": "pending",
+      "since": 1798219340,
+      "status": "reserved"
     },
     "sync:138:6107ea16795f4c990559993f64cd416801a8c7ec:7f694ca7aa7176059534ad50934d7044a10d84e5": {
       "severity": "ok",
