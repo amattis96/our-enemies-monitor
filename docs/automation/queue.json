@@ -21,9 +21,9 @@
     "A:2026-12-22": {
       "packet": "0048080b34094ccd02cd71c04ae92ba921c948d5",
       "progress": "ready",
-      "severity": "pending",
-      "since": 1797982183,
-      "status": "partial"
+      "severity": "gap",
+      "since": 1798166661,
+      "status": "gap"
     },
     "A:2026-12-23": {
       "packet": "e2dea02f5a03c50e38280328e45f795f3c9c7595",
@@ -35,8 +35,15 @@
     "A:2026-12-24": {
       "packet": "8f32412eac93087247e4c93ad5e454c351208d54",
       "progress": "ready",
+      "severity": "gap",
+      "since": 1798166661,
+      "status": "gap"
+    },
+    "A:2026-12-25": {
+      "packet": "c8b10eefabefdde14aabda11d754c2b144f87425",
+      "progress": "ready",
       "severity": "pending",
-      "since": 1798081730,
+      "since": 1798166661,
       "status": "ready"
     },
     "ART-0011": {
