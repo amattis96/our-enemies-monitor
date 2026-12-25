@@ -2,7 +2,8 @@
   "id": "WEB-EXT-099",
   "type": "external_reference",
   "title": {
-    "it": "Rosyjskie obiekty naruszyły polską przestrzeń powietrzną. Kolejna odsłona rosyjskiej eskalacji"
+    "it": "Rosyjskie obiekty naruszyły polską przestrzeń powietrzną. Kolejna odsłona rosyjskiej eskalacji",
+    "en": "Russian objects violated Polish airspace. Another instance of Russian escalation"
   },
   "publisher": "Kancelaria Prezesa Rady Ministrów",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S21 R03] S21 reference R03, published 2026-11-20."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "0e403178d7c43073",
+        "target_hash": "97d978645e19c8fd"
+      }
+    }
   },
   "provenance": []
 }

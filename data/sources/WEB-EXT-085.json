@@ -2,7 +2,8 @@
   "id": "WEB-EXT-085",
   "type": "external_reference",
   "title": {
-    "it": "Ukraine cripples Crimean road bridge in blow to Putin before meeting with Xi and Trump"
+    "it": "Ukraine cripples Crimean road bridge in blow to Putin before meeting with Xi and Trump",
+    "en": "Ukraine cripples Crimean road bridge in blow to Putin before meeting with Xi and Trump"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S17 R03] S17 reference R03, published 2026-11-17."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "bab601011cf4fb9c",
+        "target_hash": "bab601011cf4fb9c"
+      }
+    }
   },
   "provenance": []
 }

@@ -2,7 +2,8 @@
   "id": "WEB-EXT-059",
   "type": "external_reference",
   "title": {
-    "it": "Europe to send a diplomat team to Ukraine talks as leaders push for a voice"
+    "it": "Europe to send a diplomat team to Ukraine talks as leaders push for a voice",
+    "en": "Europe to send a diplomat team to Ukraine talks as leaders push for a voice"
   },
   "publisher": "Associated Press",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S12 R05] S12 reference R05, published 2026-11-13."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "1f9d16a3eb7495ed",
+        "target_hash": "1f9d16a3eb7495ed"
+      }
+    }
   },
   "provenance": []
 }

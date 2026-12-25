@@ -2,7 +2,8 @@
   "id": "WEB-EXT-081",
   "type": "external_reference",
   "title": {
-    "it": "Ukraine: EU lists 113 individuals and entities to further restrict Russia’s ability to finance its war of aggression"
+    "it": "Ukraine: EU lists 113 individuals and entities to further restrict Russia’s ability to finance its war of aggression",
+    "en": "Ukraine: EU lists 113 individuals and entities to further restrict Russia’s ability to finance its war of aggression"
   },
   "publisher": "Consiglio dell'Unione europea",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S16 R04] S16 reference R04, published 2026-11-16."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "0dbba1657c973d2b",
+        "target_hash": "0dbba1657c973d2b"
+      }
+    }
   },
   "provenance": []
 }

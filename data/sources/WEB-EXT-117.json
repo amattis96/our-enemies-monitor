@@ -2,7 +2,8 @@
   "id": "WEB-EXT-117",
   "type": "external_reference",
   "title": {
-    "it": "Attacchi informatici: il Consiglio inserisce in elenco tre persone e un'entità iraniane"
+    "it": "Attacchi informatici: il Consiglio inserisce in elenco tre persone e un'entità iraniane",
+    "en": "Cyberattacks: the Council lists three Iranian individuals and one Iranian entity"
   },
   "publisher": "Consiglio UE",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S26 R01] S26 reference R01, published 2026-12-14."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "57f32da1ff84a107",
+        "target_hash": "a5451c594485cd7e"
+      }
+    }
   },
   "provenance": []
 }

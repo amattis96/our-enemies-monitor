@@ -2,7 +2,8 @@
   "id": "WEB-EXT-114",
   "type": "external_reference",
   "title": {
-    "it": "Justice and Home Affairs Council (Home Affairs), 3 December 2026"
+    "it": "Justice and Home Affairs Council (Home Affairs), 3 December 2026",
+    "en": "Justice and Home Affairs Council (Home Affairs), 3 December 2026"
   },
   "publisher": "Council of the EU",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S25 R01] S25 reference R01, published 2026-12-03."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "2f85ba0fe2375269",
+        "target_hash": "2f85ba0fe2375269"
+      }
+    }
   },
   "provenance": []
 }

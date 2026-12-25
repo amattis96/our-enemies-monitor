@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Regno Unito: due verdetti di colpevolezza per assistenza a intelligence iraniana contro giornalisti dissidenti"
+    "it": "Regno Unito: due verdetti di colpevolezza per assistenza a intelligence iraniana contro giornalisti dissidenti",
+    "en": "United Kingdom: two guilty verdicts for assisting Iranian intelligence against dissident journalists"
   },
   "description": {
-    "it": "Il 12 novembre 2026 la Crown Prosecution Service ha annunciato che una giuria della Woolwich Crown Court ha riconosciuto colpevoli Mostafa Sepahvand e Farhad Javadi Manesh di condotte di assistenza a un servizio d'intelligence straniero. Sepahvand è stato inoltre riconosciuto colpevole di condotta preparatoria a grave violenza; Manesh è stato assolto da tale ulteriore capo e Shapoor Qalehali Khani Noori da tutte le accuse. La determinazione della pena è prevista per il 17 dicembre 2026."
+    "it": "Il 12 novembre 2026 la Crown Prosecution Service ha annunciato che una giuria della Woolwich Crown Court ha riconosciuto colpevoli Mostafa Sepahvand e Farhad Javadi Manesh di condotte di assistenza a un servizio d'intelligence straniero. Sepahvand è stato inoltre riconosciuto colpevole di condotta preparatoria a grave violenza; Manesh è stato assolto da tale ulteriore capo e Shapoor Qalehali Khani Noori da tutte le accuse. La determinazione della pena è prevista per il 17 dicembre 2026.",
+    "en": "On 12 November 2026 the Crown Prosecution Service announced that a jury at Woolwich Crown Court had found Mostafa Sepahvand and Farhad Javadi Manesh guilty of conduct assisting a foreign intelligence service. Sepahvand was also found guilty of conduct in preparation for serious violence; Manesh was acquitted of that further count and Shapoor Qalehali Khani Noori of all charges. Sentencing is scheduled for 17 December 2026."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "surveillance_spyware"
   ],
   "geography": {
-    "it": "Londra, Regno Unito"
+    "it": "Londra, Regno Unito",
+    "en": "London, United Kingdom"
   },
   "places": [
     "GB"
   ],
   "evidence_note": {
-    "it": "E1: comunicato primario della CPS sul verdetto di Woolwich; E2: la CPS e la polizia qualificano l'operazione come svolta per conto dell'Iran/IRGC. Non è verificata una partecipazione a campagne diverse."
+    "it": "E1: comunicato primario della CPS sul verdetto di Woolwich; E2: la CPS e la polizia qualificano l'operazione come svolta per conto dell'Iran/IRGC. Non è verificata una partecipazione a campagne diverse.",
+    "en": "E1: primary CPS statement on the Woolwich verdict; E2: the CPS and the police describe the operation as carried out on behalf of Iran/the IRGC. Participation in other campaigns is not verified."
   },
   "evidence_level": "E1",
   "publisher": "Crown Prosecution Service",
@@ -49,7 +53,14 @@
       "Sidecar note: Verdetto britannico relativo al 12 novembre 2026; non trattare come un episodio di aggressione riuscita, né come prova di ogni operazione attribuita all'Iran.",
       "Sidecar note: Il verdetto di colpevolezza precede la determinazione della pena del 17 dicembre 2026; Shapoor Qalehali Khani Noori è stato assolto da tutte le contestazioni.",
       "Sidecar note: Conservare distinti E1 (verdetto) ed E2 (attribuzione istituzionale a intelligence/IRGC)."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "365ec351f7fda6eb",
+        "target_hash": "21a455929288cdc3"
+      }
+    }
   },
   "provenance": []
 }

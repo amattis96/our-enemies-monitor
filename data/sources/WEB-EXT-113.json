@@ -2,7 +2,8 @@
   "id": "WEB-EXT-113",
   "type": "external_reference",
   "title": {
-    "it": "UK targets Russia’s space ambitions with new round of sanctions"
+    "it": "UK targets Russia’s space ambitions with new round of sanctions",
+    "en": "UK targets Russia’s space ambitions with new round of sanctions"
   },
   "publisher": "Reuters via Internazionale",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S24 R03] S24 reference R03, published 2026-12-02."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "2ef8fc645b539c53",
+        "target_hash": "2ef8fc645b539c53"
+      }
+    }
   },
   "provenance": []
 }

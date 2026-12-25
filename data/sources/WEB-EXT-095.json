@@ -2,7 +2,8 @@
   "id": "WEB-EXT-095",
   "type": "external_reference",
   "title": {
-    "it": "Nordsjællands Politi udvider fængslingsgrundlaget for to personer til forsøg på manddrab og for at yde hjælp til en udenlandsk efterretningstjeneste"
+    "it": "Nordsjællands Politi udvider fængslingsgrundlaget for to personer til forsøg på manddrab og for at yde hjælp til en udenlandsk efterretningstjeneste",
+    "en": "North Zealand Police extends the grounds for detention of two people to attempted murder and assisting a foreign intelligence service"
   },
   "publisher": "Nordsjællands Politi",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S20 R02] S20 reference R02, published 2026-11-20."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "9db4c1b7be681465",
+        "target_hash": "13ccc444ed0ce19d"
+      }
+    }
   },
   "provenance": []
 }

@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Polonia: depositata un'imputazione per presunta assistenza ai sabotaggi ferroviari del 2025"
+    "it": "Polonia: depositata un'imputazione per presunta assistenza ai sabotaggi ferroviari del 2025",
+    "en": "Poland: indictment filed for alleged assistance in the 2025 railway sabotage"
   },
   "description": {
-    "it": "Il 28 ottobre 2026 un procuratore polacco ha depositato un atto d'accusa nei confronti di Volodymyr B. nel procedimento sui sabotaggi ferroviari avvenuti nell'autunno 2025 nei pressi di Mika e Gołąb. Il 12 novembre 2026 la Prokuratura Krajowa ha reso pubblico il deposito e il contenuto contestato, comprese presunte facilitazioni logistiche. Il deposito di un atto d'accusa non è una condanna e non costituisce un nuovo attentato del novembre 2026."
+    "it": "Il 28 ottobre 2026 un procuratore polacco ha depositato un atto d'accusa nei confronti di Volodymyr B. nel procedimento sui sabotaggi ferroviari avvenuti nell'autunno 2025 nei pressi di Mika e Gołąb. Il 12 novembre 2026 la Prokuratura Krajowa ha reso pubblico il deposito e il contenuto contestato, comprese presunte facilitazioni logistiche. Il deposito di un atto d'accusa non è una condanna e non costituisce un nuovo attentato del novembre 2026.",
+    "en": "On 28 October 2026 a Polish prosecutor filed an indictment against Volodymyr B. in the proceedings on the railway sabotage that took place in autumn 2025 near Mika and Gołąb. On 12 November 2026 the Prokuratura Krajowa made public the filing and the alleged conduct, including alleged logistical facilitation. The filing of an indictment is not a conviction and does not constitute a new attack in November 2026."
   },
   "category": null,
   "themes": [
@@ -21,13 +23,15 @@
     "infrastructure_space"
   ],
   "geography": {
-    "it": "Mika (Garwolin), Gołąb (Puławy), Polonia"
+    "it": "Mika (Garwolin), Gołąb (Puławy), Polonia",
+    "en": "Mika (Garwolin), Gołąb (Puławy), Poland"
   },
   "places": [
     "PL"
   ],
   "evidence_note": {
-    "it": "E1: comunicazione della Procura nazionale polacca sull'atto d'accusa depositato il 28 ottobre; E2: tesi accusatoria di presunta attività per intelligence russa; nessun verdetto nel fascicolo."
+    "it": "E1: comunicazione della Procura nazionale polacca sull'atto d'accusa depositato il 28 ottobre; E2: tesi accusatoria di presunta attività per intelligence russa; nessun verdetto nel fascicolo.",
+    "en": "E1: statement by the Polish National Prosecutor's Office on the indictment filed on 28 October; E2: prosecution case of alleged activity for Russian intelligence; no verdict on file."
   },
   "evidence_level": "E1",
   "publisher": "Prokuratura Krajowa",
@@ -48,7 +52,14 @@
       "Sidecar note: Pubblicazione del 12 novembre 2026 di un atto d'accusa depositato il 28 ottobre 2026: la data del provvedimento non è la data della comunicazione.",
       "Sidecar note: Il fascicolo riguarda sabotaggi ferroviari del 2025, distinto dagli incendi di veicoli polacchi riferiti in Fonte_10.",
       "Sidecar note: L'imputato Volodymyr B. non è stato condannato; il legame con intelligence russa è la contestazione della Procura."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "58c272eaf2dc4fbf",
+        "target_hash": "147d0d905afeab71"
+      }
+    }
   },
   "provenance": []
 }

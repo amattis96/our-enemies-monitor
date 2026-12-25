@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "IISS pubblica nuova analisi della campagna di sabotaggio in Europa"
+    "it": "IISS pubblica nuova analisi della campagna di sabotaggio in Europa",
+    "en": "IISS publishes new analysis of the sabotage campaign in Europe"
   },
   "description": {
-    "it": "Una ricerca IISS aggiorna l'analisi delle operazioni attribuite alla Russia in Europa, distinguendo sabotaggio e altre attività registrate. Reuters riferisce la pubblicazione il giorno successivo."
+    "it": "Una ricerca IISS aggiorna l'analisi delle operazioni attribuite alla Russia in Europa, distinguendo sabotaggio e altre attività registrate. Reuters riferisce la pubblicazione il giorno successivo.",
+    "en": "An IISS study updates the analysis of operations attributed to Russia in Europe, distinguishing sabotage from other recorded activities. Reuters reports the publication the following day."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "research_metadata"
   ],
   "geography": {
-    "it": "Europa"
+    "it": "Europa",
+    "en": "Europe"
   },
   "places": [],
   "evidence_note": {
-    "it": "E3: studio indipendente; Reuters riporta i risultati, non costituisce un secondo dataset."
+    "it": "E3: studio indipendente; Reuters riporta i risultati, non costituisce un secondo dataset.",
+    "en": "E3: independent study; Reuters reports its findings and does not constitute a second dataset."
   },
   "evidence_level": "E3",
   "publisher": "IISS",
@@ -42,7 +46,14 @@
       "New evidence published 2026-11-26; the date is that of the conduct.",
       "Contrary evidence and uncertainty: IISS documenta un aumento del 16% degli incidenti di sabotaggio nel proprio campione nei 12 mesi fino a settembre 2026; Reuters riporta lo stesso studio. Il risultato non misura tutti gli incidenti europei e non è direttamente comparabile con altri dataset. Il contenuto candidato non presenta la percentuale come stima generale.",
       "Sidecar note: Candidate only; independent Task C verification required."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "e6218d844ec5328d",
+        "target_hash": "aeda8e1a87d65db3"
+      }
+    }
   },
   "provenance": []
 }

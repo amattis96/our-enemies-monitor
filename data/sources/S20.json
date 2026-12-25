@@ -2,7 +2,8 @@
   "id": "S20",
   "type": "corpus_document",
   "title": {
-    "it": "Fonte_20 | Aggiornamento OSINT incrementale per l'Europa | 21 novembre 2026"
+    "it": "Fonte_20 | Aggiornamento OSINT incrementale per l'Europa | 21 novembre 2026",
+    "en": "Fonte_20 | Incremental OSINT update for Europe | 21 November 2026"
   },
   "publisher": null,
   "files": [
@@ -15,7 +16,14 @@
     "notes": [
       "[ingest S20] Incremental source (coverage 2026-11-17–2026-11-21, created 2026-11-21, baseline S19, commit e8b1c04854df06f6a08d6aa99dbf980225da7543), registered by pnpm ingest from its proposals sidecar.",
       "Ingest outcome: 1 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "be5f527e6465d9dd",
+        "target_hash": "47d42717b7897356"
+      }
+    }
   },
   "provenance": []
 }

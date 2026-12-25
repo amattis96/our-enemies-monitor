@@ -2,7 +2,8 @@
   "id": "WEB-EXT-090",
   "type": "external_reference",
   "title": {
-    "it": "EU proposes €45 billion Ukraine loan, to be repaid after Russia pays reparations"
+    "it": "EU proposes €45 billion Ukraine loan, to be repaid after Russia pays reparations",
+    "en": "EU proposes €45 billion Ukraine loan, to be repaid after Russia pays reparations"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S18 R03] S18 reference R03, published 2026-11-18."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "56d77e986d048544",
+        "target_hash": "56d77e986d048544"
+      }
+    }
   },
   "provenance": []
 }

@@ -2,7 +2,8 @@
   "id": "WEB-EXT-057",
   "type": "external_reference",
   "title": {
-    "it": "Informal meeting of heads of state or government: Main results"
+    "it": "Informal meeting of heads of state or government: Main results",
+    "en": "Informal meeting of heads of state or government: Main results"
   },
   "publisher": "European Council",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S12 R03] S12 reference R03, published 2026-11-13."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "4206932683835430",
+        "target_hash": "4206932683835430"
+      }
+    }
   },
   "provenance": []
 }

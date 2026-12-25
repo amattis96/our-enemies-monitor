@@ -2,7 +2,8 @@
   "id": "WEB-EXT-108",
   "type": "external_reference",
   "title": {
-    "it": "Russia’s Unconventional War on Europe: Sabotage, Deterrence and Future Scenarios"
+    "it": "Russia’s Unconventional War on Europe: Sabotage, Deterrence and Future Scenarios",
+    "en": "Russia’s Unconventional War on Europe: Sabotage, Deterrence and Future Scenarios"
   },
   "publisher": "IISS",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S23 R05] S23 reference R05, published 2026-11-26."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "3290c4baba6f0885",
+        "target_hash": "3290c4baba6f0885"
+      }
+    }
   },
   "provenance": []
 }

@@ -2,7 +2,8 @@
   "id": "WEB-EXT-087",
   "type": "external_reference",
   "title": {
-    "it": "France is not 'co-belligerent' in Ukraine, French minister says"
+    "it": "France is not 'co-belligerent' in Ukraine, French minister says",
+    "en": "France is not 'co-belligerent' in Ukraine, French minister says"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S17 R04] S17 reference R04, published 2026-11-17."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "059e1583b0c98706",
+        "target_hash": "059e1583b0c98706"
+      }
+    }
   },
   "provenance": []
 }

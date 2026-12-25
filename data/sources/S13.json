@@ -2,7 +2,8 @@
   "id": "S13",
   "type": "corpus_document",
   "title": {
-    "it": "Fonte_13 | Aggiornamento OSINT incrementale per l'Europa | 15 novembre 2026"
+    "it": "Fonte_13 | Aggiornamento OSINT incrementale per l'Europa | 15 novembre 2026",
+    "en": "Fonte_13 | Incremental OSINT update for Europe | 15 November 2026"
   },
   "publisher": null,
   "files": [
@@ -15,7 +16,14 @@
     "notes": [
       "[ingest S13] Incremental source (coverage 2026-11-10–2026-11-15, created 2026-11-15, baseline S11, commit 19b2533057e0e82fb05431817af7c4691e7eb1b0), registered by pnpm ingest from its proposals sidecar.",
       "Ingest outcome: 2 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "be36a0ac98d3d995",
+        "target_hash": "f809f031b3d6cd09"
+      }
+    }
   },
   "provenance": []
 }

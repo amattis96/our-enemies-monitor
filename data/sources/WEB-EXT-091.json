@@ -2,7 +2,8 @@
   "id": "WEB-EXT-091",
   "type": "external_reference",
   "title": {
-    "it": "EC Midday press briefing of 19/11/2026"
+    "it": "EC Midday press briefing of 19/11/2026",
+    "en": "EC Midday press briefing of 19/11/2026"
   },
   "publisher": "European Commission",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S19 R01] S19 reference R01, published 2026-11-19."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "be5f64f4af3f3fb9",
+        "target_hash": "be5f64f4af3f3fb9"
+      }
+    }
   },
   "provenance": []
 }

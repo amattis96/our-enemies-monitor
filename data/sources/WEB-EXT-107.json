@@ -2,7 +2,8 @@
   "id": "WEB-EXT-107",
   "type": "external_reference",
   "title": {
-    "it": "CEOs from sensitive sectors receive briefings on Russia threats"
+    "it": "CEOs from sensitive sectors receive briefings on Russia threats",
+    "en": "CEOs from sensitive sectors receive briefings on Russia threats"
   },
   "publisher": "Governo britannico",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S23 R07] S23 reference R07, published 2026-11-24."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "226d4989b3a0fde9",
+        "target_hash": "226d4989b3a0fde9"
+      }
+    }
   },
   "provenance": []
 }

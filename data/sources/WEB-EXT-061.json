@@ -2,7 +2,8 @@
   "id": "WEB-EXT-061",
   "type": "external_reference",
   "title": {
-    "it": "Starshield Service Disruptions and the Need to Strengthen Ukrainian Air Defense: Volodymyr Zelenskyy Met with Mark Rutte"
+    "it": "Starshield Service Disruptions and the Need to Strengthen Ukrainian Air Defense: Volodymyr Zelenskyy Met with Mark Rutte",
+    "en": "Starshield Service Disruptions and the Need to Strengthen Ukrainian Air Defense: Volodymyr Zelenskyy Met with Mark Rutte"
   },
   "publisher": "Presidenza dell'Ucraina",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S13 R01] S13 reference R01, published 2026-11-12."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "21bb6a1abde2e388",
+        "target_hash": "21bb6a1abde2e388"
+      }
+    }
   },
   "provenance": []
 }

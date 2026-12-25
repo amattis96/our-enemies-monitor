@@ -2,7 +2,8 @@
   "id": "WEB-EXT-080",
   "type": "external_reference",
   "title": {
-    "it": "Council Decision (CFSP) 2026/2546 of 16 November 2026"
+    "it": "Council Decision (CFSP) 2026/2546 of 16 November 2026",
+    "en": "Council Decision (CFSP) 2026/2546 of 16 November 2026"
   },
   "publisher": "Gazzetta ufficiale dell'Unione europea / EUR-Lex",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S16 R03] S16 reference R03, published 2026-11-16."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "942c1a7f5e830544",
+        "target_hash": "942c1a7f5e830544"
+      }
+    }
   },
   "provenance": []
 }

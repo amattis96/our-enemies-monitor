@@ -2,7 +2,8 @@
   "id": "WEB-EXT-105",
   "type": "external_reference",
   "title": {
-    "it": "NPSA and MOD Issue Joint Alert"
+    "it": "NPSA and MOD Issue Joint Alert",
+    "en": "NPSA and MOD Issue Joint Alert"
   },
   "publisher": "MI5",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S23 R03] S23 reference R03, published 2026-11-24."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "04f04212cb348b56",
+        "target_hash": "04f04212cb348b56"
+      }
+    }
   },
   "provenance": []
 }

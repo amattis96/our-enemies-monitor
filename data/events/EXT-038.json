@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Zelenskyy riferisce una proposta esplorativa statunitense su Donbas e adesione NATO, senza accordo"
+    "it": "Zelenskyy riferisce una proposta esplorativa statunitense su Donbas e adesione NATO, senza accordo",
+    "en": "Zelenskyy reports an exploratory US proposal on Donbas and NATO membership, without agreement"
   },
   "description": {
-    "it": "Il 14 novembre Zelenskyy ha dichiarato ai giornalisti che negoziatori statunitensi avevano sondato l'ipotesi di un ritiro ucraino dal Donbas in cambio dell'adesione alla NATO o di garanzie comparabili. Ha dichiarato di non accettare cessioni territoriali e di ritenere necessario terminare la guerra prima di ridefinire la sicurezza europea. Le fonti attestano la dichiarazione del presidente, non l'esistenza di un'offerta formale approvata da Stati Uniti o NATO."
+    "it": "Il 14 novembre Zelenskyy ha dichiarato ai giornalisti che negoziatori statunitensi avevano sondato l'ipotesi di un ritiro ucraino dal Donbas in cambio dell'adesione alla NATO o di garanzie comparabili. Ha dichiarato di non accettare cessioni territoriali e di ritenere necessario terminare la guerra prima di ridefinire la sicurezza europea. Le fonti attestano la dichiarazione del presidente, non l'esistenza di un'offerta formale approvata da Stati Uniti o NATO.",
+    "en": "On 14 November Zelenskyy told journalists that US negotiators had sounded out the idea of a Ukrainian withdrawal from Donbas in exchange for NATO membership or comparable guarantees. He said that he does not accept territorial concessions and considers it necessary to end the war before redefining European security. The sources attest to the president's statement, not to the existence of a formal offer approved by the United States or NATO."
   },
   "category": null,
   "themes": [
@@ -20,14 +22,16 @@
     "armed_conflict"
   ],
   "geography": {
-    "it": "Ucraina, Stati Uniti, sicurezza euro-atlantica"
+    "it": "Ucraina, Stati Uniti, sicurezza euro-atlantica",
+    "en": "Ukraine, United States, Euro-Atlantic security"
   },
   "places": [
     "UA",
     "US"
   ],
   "evidence_note": {
-    "it": "E3 Reuters e AP concordano sul contenuto della dichiarazione di Zelenskyy. La natura e i termini dell'eventuale sondaggio statunitense non sono confermati da un testo negoziale."
+    "it": "E3 Reuters e AP concordano sul contenuto della dichiarazione di Zelenskyy. La natura e i termini dell'eventuale sondaggio statunitense non sono confermati da un testo negoziale.",
+    "en": "E3 Reuters and AP agree on the content of Zelenskyy's statement. The nature and terms of any US sounding are not confirmed by a negotiating text."
   },
   "evidence_level": "E3",
   "publisher": "Reuters",
@@ -45,7 +49,14 @@
       "New evidence published 2026-11-14; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Non sono disponibili proposta scritta, accettazione statunitense, decisione NATO o concessione ucraina. Non confondere il resoconto di un'ipotesi discussa con un accordo. La dichiarazione si colloca dopo il coordinamento europeo già coperto dalla PR #18.",
       "Sidecar note: È documentata la dichiarazione pubblica di Zelenskyy, non la formulazione ufficiale di una proposta americana o un accordo. Non attribuire una proposta concordata a NATO o UE."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "54e02f2eada2ef20",
+        "target_hash": "3ba513f27561e6eb"
+      }
+    }
   },
   "provenance": []
 }

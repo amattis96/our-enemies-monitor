@@ -2,7 +2,8 @@
   "id": "WEB-EXT-110",
   "type": "external_reference",
   "title": {
-    "it": "Russian sabotage in Europe growing more capable even as more plots are foiled, IISS finds"
+    "it": "Russian sabotage in Europe growing more capable even as more plots are foiled, IISS finds",
+    "en": "Russian sabotage in Europe growing more capable even as more plots are foiled, IISS finds"
   },
   "publisher": "IISS",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S23 R08] S23 reference R08, published 2026-11-26."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "4feeab0c6e5daa94",
+        "target_hash": "4feeab0c6e5daa94"
+      }
+    }
   },
   "provenance": []
 }
