@@ -12,8 +12,8 @@
     "en": "United Kingdom: two guilty verdicts for assisting Iranian intelligence against dissident journalists"
   },
   "description": {
-    "it": "Il 12 novembre 2026 la Crown Prosecution Service ha annunciato che una giuria della Woolwich Crown Court ha riconosciuto colpevoli Mostafa Sepahvand e Farhad Javadi Manesh di condotte di assistenza a un servizio d'intelligence straniero. Sepahvand è stato inoltre riconosciuto colpevole di condotta preparatoria a grave violenza; Manesh è stato assolto da tale ulteriore capo e Shapoor Qalehali Khani Noori da tutte le accuse. La determinazione della pena è prevista per il 17 dicembre 2026.",
-    "en": "On 12 November 2026 the Crown Prosecution Service announced that a jury at Woolwich Crown Court had found Mostafa Sepahvand and Farhad Javadi Manesh guilty of conduct assisting a foreign intelligence service. Sepahvand was also found guilty of conduct in preparation for serious violence; Manesh was acquitted of that further count and Shapoor Qalehali Khani Noori of all charges. Sentencing is scheduled for 17 December 2026."
+    "it": "Il 12 novembre 2026 la Crown Prosecution Service ha annunciato che una giuria della Woolwich Crown Court ha riconosciuto colpevoli Mostafa Sepahvand e Farhad Javadi Manesh di condotte di assistenza a un servizio d'intelligence straniero. Sepahvand è stato inoltre riconosciuto colpevole di condotta preparatoria a grave violenza; Manesh è stato assolto da tale ulteriore capo e Shapoor Qalehali Khani Noori da tutte le accuse. Il 17 dicembre 2026 la Central Criminal Court ha inflitto a Sepahvand una pena complessiva di 10 anni (9 di detenzione e uno di libertà vigilata) e a Manesh una di 5 anni (4 di detenzione e uno di libertà vigilata).",
+    "en": "On 12 November 2026 the Crown Prosecution Service announced that a jury at Woolwich Crown Court had found Mostafa Sepahvand and Farhad Javadi Manesh guilty of conduct assisting a foreign intelligence service. Sepahvand was also found guilty of conduct in preparation for serious violence; Manesh was acquitted of that further count and Shapoor Qalehali Khani Noori of all charges. On 17 December 2026 the Central Criminal Court sentenced Sepahvand to a total of 10 years (9 in custody and one on licence) and Manesh to a total of 5 years (4 in custody and one on licence)."
   },
   "category": null,
   "themes": [
@@ -29,8 +29,8 @@
     "GB"
   ],
   "evidence_note": {
-    "it": "E1: comunicato primario della CPS sul verdetto di Woolwich; E2: la CPS e la polizia qualificano l'operazione come svolta per conto dell'Iran/IRGC. Non è verificata una partecipazione a campagne diverse.",
-    "en": "E1: primary CPS statement on the Woolwich verdict; E2: the CPS and the police describe the operation as carried out on behalf of Iran/the IRGC. Participation in other campaigns is not verified."
+    "it": "E1: comunicato primario della CPS sul verdetto di Woolwich e motivazioni della pena pubblicate dalla magistratura inglese; E2: la CPS e la polizia qualificano l'operazione come svolta per conto dell'Iran/IRGC. Non è verificata una partecipazione a campagne diverse.",
+    "en": "E1: primary CPS statement on the Woolwich verdict and sentencing remarks published by the judiciary of England and Wales; E2: the CPS and the police describe the operation as carried out on behalf of Iran/the IRGC. Participation in other campaigns is not verified."
   },
   "evidence_level": "E1",
   "publisher": "Crown Prosecution Service",
@@ -40,7 +40,8 @@
     "WEB-EXT-066",
     "WEB-EXT-067",
     "WEB-EXT-068",
-    "WEB-EXT-069"
+    "WEB-EXT-069",
+    "WEB-EXT-176"
   ],
   "known_issues": [],
   "review": {
@@ -52,13 +53,14 @@
       "Contrary evidence and uncertainty: Il terzo imputato è stato assolto da ogni contestazione; Manesh è stato assolto dal capo di condotta preparatoria. L'Iran ha negato in precedenza responsabilità nelle attività di spionaggio estero, secondo Reuters. Nessun attacco violento contro gli obiettivi di questo fascicolo è descritto come compiuto.",
       "Sidecar note: Verdetto britannico relativo al 12 novembre 2026; non trattare come un episodio di aggressione riuscita, né come prova di ogni operazione attribuita all'Iran.",
       "Sidecar note: Il verdetto di colpevolezza precede la determinazione della pena del 17 dicembre 2026; Shapoor Qalehali Khani Noori è stato assolto da tutte le contestazioni.",
-      "Sidecar note: Conservare distinti E1 (verdetto) ed E2 (attribuzione istituzionale a intelligence/IRGC)."
+      "Sidecar note: Conservare distinti E1 (verdetto) ed E2 (attribuzione istituzionale a intelligence/IRGC).",
+      "Correction 2026-12-25: the text still announced sentencing for 17 December 2026. It now reports the sentences passed on that date, from the judge's sentencing remarks (WEB-EXT-176, paragraphs 32 and 33) and the updated CPS release (WEB-EXT-066). The CPS gives only the custodial terms (9 and 4 years); the totals of 10 and 5 years include one year on licence under section 278 of the Sentencing Code. First-instance sentences; possible appeals were not checked. Event date, evidence level and review status unchanged."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "365ec351f7fda6eb",
-        "target_hash": "21a455929288cdc3"
+        "source_hash": "598600b7830035ab",
+        "target_hash": "a55bfacd1a5e02a9"
       }
     }
   },
