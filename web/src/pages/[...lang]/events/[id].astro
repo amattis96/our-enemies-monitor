@@ -216,7 +216,7 @@ const jsonLd = [
 
   <div class="event-tail">
     <WhyWeKnow breakdown={whyWeKnow} lang={lang} compact={true} />
-    <CiteThisPage title={textOf(event.title, lang)} url={pageUrl} lang={lang} id={event.id} generatedAt={event.date.start} />
+    <CiteThisPage title={textOf(event.title, lang)} url={pageUrl} lang={lang} id={event.id} />
     <ArticleBacklinks id={event.id} lang={lang} />
     <RecordFooter id={event.id} collection="events" review={event.review} provenance={event.provenance} lang={lang} />
   </div>

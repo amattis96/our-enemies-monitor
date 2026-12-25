@@ -102,7 +102,7 @@ const STATUS_LABELS: Record<DimensionStatus, { it: string; en: string }> = {
                     {item.evidence_level && (
                       <EvidenceStamp level={item.evidence_level} lang={lang} variant="compact" />
                     )}
-                    <span>{item.provenance_summary_it}</span>
+                    <span>{item.provenance_summary[lang]}</span>
                     {item.sources.length > 0 && <span>[{item.sources.join(", ")}]</span>}
                   </div>
                 </li>
