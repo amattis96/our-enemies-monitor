@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Commissione UE: presentazione del 22º pacchetto proposto di sanzioni contro la Russia"
+    "it": "Commissione UE: presentazione del 22º pacchetto proposto di sanzioni contro la Russia",
+    "en": "EU Commission: presentation of the proposed 22nd package of sanctions against Russia"
   },
   "description": {
-    "it": "Il 23 novembre 2026 la Commissione europea ha presentato il 22º pacchetto proposto di misure restrittive contro la Russia, includendo restrizioni finanziarie e crypto, su partecipazione sportiva/culturale e visti. La proposta non equivale all'adozione di divieti efficaci da parte del Consiglio."
+    "it": "Il 23 novembre 2026 la Commissione europea ha presentato il 22º pacchetto proposto di misure restrittive contro la Russia, includendo restrizioni finanziarie e crypto, su partecipazione sportiva/culturale e visti. La proposta non equivale all'adozione di divieti efficaci da parte del Consiglio.",
+    "en": "On 23 November 2026 the European Commission presented the proposed 22nd package of restrictive measures against Russia, including financial and crypto restrictions, and restrictions on sporting/cultural participation and visas. The proposal does not amount to the adoption of effective bans by the Council."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Unione europea; misure proposte relative alla Russia e a intermediari in paesi terzi"
+    "it": "Unione europea; misure proposte relative alla Russia e a intermediari in paesi terzi",
+    "en": "European Union; proposed measures concerning Russia and intermediaries in third countries"
   },
   "places": [],
   "evidence_note": {
-    "it": "E1: dichiarazione primaria della Commissione sulla presentazione della proposta, STATEMENT/26/2563; R02 corrobora la presentazione. Nessuna adozione finale documentata."
+    "it": "E1: dichiarazione primaria della Commissione sulla presentazione della proposta, STATEMENT/26/2563; R02 corrobora la presentazione. Nessuna adozione finale documentata.",
+    "en": "E1: primary Commission statement on the presentation of the proposal, STATEMENT/26/2563; R02 corroborates the presentation. No final adoption documented."
   },
   "evidence_level": "E1",
   "publisher": "Commissione europea",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: Le misure richiedono l'approvazione degli Stati membri e potrebbero essere modificate. Non attribuire effetti economici realizzati o responsabilità penali a una proposta.",
       "Sidecar note: Proposed sanctions only; do not treat as adopted or effective. Verify final Council legal acts and bank/vessel lists before updating.",
       "AI-Event: Task C; reviewed_head=d02c8b63e329793a4276736146cc31c8ceed3b78; date=2026-12-21; primary=WEB-EXT-101; crosscheck=WEB-EXT-102; risk=ordinary; basis=European Commission statement confirms presentation and scope of the proposed twenty-second sanctions package; limits=The proposal was not yet adopted on 23 November and its final measures could change"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "95f17fbde898e9e6",
+        "target_hash": "263e4e837496ea9b"
+      }
+    }
   },
   "provenance": []
 }

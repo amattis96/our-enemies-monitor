@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Consiglio UE: nuove restrizioni alle esportazioni verso 15 entità russe"
+    "it": "Consiglio UE: nuove restrizioni alle esportazioni verso 15 entità russe",
+    "en": "EU Council: new export restrictions on 15 Russian entities"
   },
   "description": {
-    "it": "Il Consiglio ha annunciato l'aggiunta di 15 entità russe alla lista soggetta a restrizioni più severe sulle esportazioni di beni a duplice uso e tecnologie avanzate; una diversa entità è stata rimossa. L'atto è distinto dalla proposta del 22º pacchetto registrata in Fonte_22."
+    "it": "Il Consiglio ha annunciato l'aggiunta di 15 entità russe alla lista soggetta a restrizioni più severe sulle esportazioni di beni a duplice uso e tecnologie avanzate; una diversa entità è stata rimossa. L'atto è distinto dalla proposta del 22º pacchetto registrata in Fonte_22.",
+    "en": "The Council announced the addition of 15 Russian entities to the list subject to tighter restrictions on exports of dual-use goods and advanced technologies; a different entity was removed. The act is distinct from the proposed 22nd package recorded in Fonte_22."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Unione europea; Russia"
+    "it": "Unione europea; Russia",
+    "en": "European Union; Russia"
   },
   "places": [],
   "evidence_note": {
-    "it": "E1: decisione annunciata dal Consiglio; regolamento 2026/2632 pubblicato il 26 novembre."
+    "it": "E1: decisione annunciata dal Consiglio; regolamento 2026/2632 pubblicato il 26 novembre.",
+    "en": "E1: decision announced by the Council; Regulation 2026/2632 published on 26 November."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio UE",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: L'inclusione non equivale a una condanna penale. Non sono stimati effetti commerciali realizzati.",
       "Sidecar note: Candidate only; independent Task C verification required.",
       "AI-Event: Task C; reviewed_head=e988f9a6d3c9cdb27029dd8759babe32cdcccfe1; date=2026-12-22; primary=WEB-EXT-103; crosscheck=WEB-EXT-104; risk=ordinary; basis=Council press release and binding regulation confirm the addition of fifteen Russian entities to tighter export controls; limits=The record establishes the legal measure, not criminal liability or quantified commercial effects"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "27fb190c47e7a71a",
+        "target_hash": "bb54c5d56d498bb8"
+      }
+    }
   },
   "provenance": []
 }
