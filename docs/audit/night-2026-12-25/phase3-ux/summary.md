@@ -36,11 +36,13 @@ Le due regole rimaste sono motivate in `findings.json`.
 
 - Riusciti a 390 px con prove automatiche: da tastiera link di salto, ricerca e schede; con il mouse filtro della cronologia, apertura di un evento e ritorno ai filtri di prima.
 - Lettura senza JavaScript: cronologia, schede, atlante. La bacheca rimanda alle schede e ai dati.
-- Non provati a mano: esportazione, cambio lingua a metà pagina, bacheca con il tocco.
+- Nel browser integrato dell'app: cambio lingua dalla cronologia filtrata (il filtro si perdeva: corretto) ed esportazione CSV delle voci filtrate (9 voci, 9 righe più intestazione).
+- Non provata a mano: bacheca con il tocco.
 
 ## Limiti
 
 - WebKit: 117 pagine a 390 e 1440 px, 0 non caricate. Non sostituisce un iPhone reale.
 - Firefox: non provato, non si avvia su questo Mac.
 - Testo ingrandito al 200%: provato sulle 55 pagine italiane a 1280 px, nessuno scorrimento.
-- Revisione visiva: solo sei schermate.
+- Revisione visiva: dodici schermate su telefono e desktop, chiaro e scuro (home, bacheca, cronologia, atlante, evento, attore). Gli altri modelli sono coperti solo dalle misure automatiche.
+- Un messaggio di transizione interrotta (`InvalidStateError`) è comparso in console passando in fretta da una pagina all'altra; nessun effetto visibile.
