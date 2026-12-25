@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Estonia: annunciata chiusura dal 1 dicembre dei tre valichi stradali con la Russia"
+    "it": "Estonia: annunciata chiusura dal 1 dicembre dei tre valichi stradali con la Russia",
+    "en": "Estonia: closure of the three road crossings with Russia announced from 1 December"
   },
   "description": {
-    "it": "Il 15 novembre 2026 il Ministero degli Esteri estone ha annunciato il piano governativo di chiudere dal 1 dicembre i valichi stradali Narva, Luhamaa e Koidula in risposta al tentato sabotaggio contro Threod Systems. La durata della chiusura non è specificata; alla data del comunicato la misura non è ancora in vigore."
+    "it": "Il 15 novembre 2026 il Ministero degli Esteri estone ha annunciato il piano governativo di chiudere dal 1 dicembre i valichi stradali Narva, Luhamaa e Koidula in risposta al tentato sabotaggio contro Threod Systems. La durata della chiusura non è specificata; alla data del comunicato la misura non è ancora in vigore.",
+    "en": "On 15 November 2026 the Estonian Ministry of Foreign Affairs announced the government plan to close the Narva, Luhamaa and Koidula road crossings from 1 December in response to the attempted sabotage against Threod Systems. The duration of the closure is not specified; at the date of the statement the measure is not yet in force."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "hybrid_sabotage"
   ],
   "geography": {
-    "it": "Valichi Narva, Luhamaa e Koidula, Estonia"
+    "it": "Valichi Narva, Luhamaa e Koidula, Estonia",
+    "en": "Narva, Luhamaa and Koidula crossings, Estonia"
   },
   "places": [
     "EE"
   ],
   "evidence_note": {
-    "it": "E1: annuncio ufficiale del Ministero degli Esteri estone; attuazione futura non verificata."
+    "it": "E1: annuncio ufficiale del Ministero degli Esteri estone; attuazione futura non verificata.",
+    "en": "E1: official announcement by the Estonian Ministry of Foreign Affairs; future implementation not verified."
   },
   "evidence_level": "E1",
   "publisher": "Estonian Ministry of Foreign Affairs",
@@ -47,7 +51,14 @@
       "Contrary evidence and uncertainty: Il governo presenta una misura futura; non è documentato che i valichi siano già chiusi, né è comunicata una data di riapertura.",
       "Sidecar note: Decisione annunciata il 15 novembre, decorrenza prospettata dal 1 dicembre: non descrivere i valichi come già chiusi.",
       "AI-Event: Task C; reviewed_head=71b47c432c707f98e8c754d27058a1f6547745cc; date=2026-12-21; primary=WEB-EXT-075; crosscheck=WEB-EXT-074; risk=ordinary; basis=Estonian Foreign Ministry record confirms the planned closure of all three road border crossings from 1 December; limits=The 15 November record was an announcement, with duration and implementation still unresolved at that date"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "390fc9b3d9904e32",
+        "target_hash": "1122212c852c65f3"
+      }
+    }
   },
   "provenance": []
 }

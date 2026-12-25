@@ -1,0 +1,36 @@
+{
+  "id": "G-0467",
+  "subject": "EU",
+  "predicate": "HA_DESIGNATO",
+  "object": "SDA",
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-044"
+  ],
+  "valid_from": "2026-11-16",
+  "valid_to": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602556",
+  "caveat": {
+    "it": "Misura restrittiva amministrativa, non condanna penale. Riguarda il soggetto giuridico.",
+    "en": "Administrative restrictive measure, not a criminal conviction. It concerns the legal entity."
+  },
+  "sources": [
+    "WEB-EXT-079"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "f27d7f5f771ad64f",
+        "target_hash": "5693b8472b9233a9"
+      }
+    }
+  },
+  "provenance": []
+}

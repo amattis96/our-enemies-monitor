@@ -1,0 +1,36 @@
+{
+  "id": "G-0480",
+  "subject": "EU",
+  "predicate": "HA_DESIGNATO",
+  "object": "SHAHIDKAVEH",
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-058"
+  ],
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "primary_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2748/oj/eng",
+  "caveat": {
+    "it": "Misura restrittiva amministrativa, non condanna.",
+    "en": "Administrative restrictive measure, not a conviction."
+  },
+  "sources": [
+    "WEB-EXT-175"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "be49326e8e3e2256",
+        "target_hash": "ddc9a4a778bc8b69"
+      }
+    }
+  },
+  "provenance": []
+}

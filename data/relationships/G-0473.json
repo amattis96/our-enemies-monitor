@@ -1,0 +1,36 @@
+{
+  "id": "G-0473",
+  "subject": "EXT-050",
+  "predicate": "E_ATTRIBUITO_DALL_INTELLIGENCE_DANESE_A",
+  "object": "RU",
+  "relation_class": "intelligence",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-050"
+  ],
+  "valid_from": null,
+  "valid_to": null,
+  "primary_url": "https://pet.dk/en/about-pet/news-list/russia-uses-danish-criminal-networks-in-assassination-attempt-on-danish-soil/2026/11/20",
+  "caveat": {
+    "it": "Valutazione di intelligence del PET del 20 novembre 2026; non è una sentenza, la responsabilità penale resta da accertare.",
+    "en": "PET intelligence assessment of 20 November 2026; not a judgment, criminal responsibility remains to be established."
+  },
+  "sources": [
+    "WEB-EXT-094"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "c796b2c3ce73725c",
+        "target_hash": "eb8e4f16804faa4e"
+      }
+    }
+  },
+  "provenance": []
+}

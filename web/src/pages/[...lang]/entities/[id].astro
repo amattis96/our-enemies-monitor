@@ -127,10 +127,10 @@ const description = entityDescription(
       )}
     </p>
     <div class="kpis mt-4 entity-kpis">
-      <a class="kpi" href="#direct"><b>{direct.length}</b><span class="kicker">{c("relazioni dirette", "direct relationships")}</span></a>
-      <a class="kpi" href="#events"><b>{participations.length}</b><span class="kicker">{c("eventi", "events")}</span></a>
-      <a class="kpi" href={`${href("network/", lang)}?focus=${entity.id}`}><b><Icon name="nav-network" /></b><span class="kicker">{c("apri sulla bacheca", "open on the board")}</span></a>
-      <div><b>{hypotheses.length}</b><span class="kicker">{c("ipotesi aperte", "open hypotheses")}</span></div>
+      <a class="card kpi" href="#direct"><b>{direct.length}</b><span class="kicker">{c("relazioni dirette", "direct relationships")}</span></a>
+      <a class="card kpi" href="#events"><b>{participations.length}</b><span class="kicker">{c("eventi", "events")}</span></a>
+      <a class="card kpi" href={`${href("network/", lang)}?focus=${entity.id}`}><b><Icon name="nav-network" /></b><span class="kicker">{c("apri sulla bacheca", "open on the board")}</span></a>
+      <div class="card"><b>{hypotheses.length}</b><span class="kicker">{c("ipotesi aperte", "open hypotheses")}</span></div>
     </div>
   </header>
   <TranslationNotice review={entity.review} lang={lang} />

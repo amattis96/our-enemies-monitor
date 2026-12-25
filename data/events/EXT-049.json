@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Commissione europea: campagna informatica con strumenti AI rilevata il 22 ottobre 2026"
+    "it": "Commissione europea: campagna informatica con strumenti AI rilevata il 22 ottobre 2026",
+    "en": "European Commission: cyber campaign using AI tools detected on 22 October 2026"
   },
   "description": {
-    "it": "La Commissione europea ha rilevato il 22 ottobre 2026 una campagna informatica che ha utilizzato strumenti di intelligenza artificiale, confermata dopo accertamenti preliminari il 26 ottobre. Ha temporaneamente disattivato alcune applicazioni come misura preventiva, ripristinandone in seguito la maggior parte. Il 19 novembre ha confermato pubblicamente l'incidente e l'indagine in corso."
+    "it": "La Commissione europea ha rilevato il 22 ottobre 2026 una campagna informatica che ha utilizzato strumenti di intelligenza artificiale, confermata dopo accertamenti preliminari il 26 ottobre. Ha temporaneamente disattivato alcune applicazioni come misura preventiva, ripristinandone in seguito la maggior parte. Il 19 novembre ha confermato pubblicamente l'incidente e l'indagine in corso.",
+    "en": "On 22 October 2026 the European Commission detected a cyber campaign that used artificial intelligence tools, confirmed after preliminary checks on 26 October. It temporarily disabled some applications as a precautionary measure, later restoring most of them. On 19 November it publicly confirmed the incident and the ongoing investigation."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Commissione europea, Bruxelles, Belgio"
+    "it": "Commissione europea, Bruxelles, Belgio",
+    "en": "European Commission, Brussels, Belgium"
   },
   "places": [
     "BE"
   ],
   "evidence_note": {
-    "it": "E1: conferenza stampa ufficiale della Commissione europea del 19 novembre 2026; la data 22 ottobre indica il rilevamento. La campagna è dichiarata AI-assisted, senza attribuzione pubblica."
+    "it": "E1: conferenza stampa ufficiale della Commissione europea del 19 novembre 2026; la data 22 ottobre indica il rilevamento. La campagna è dichiarata AI-assisted, senza attribuzione pubblica.",
+    "en": "E1: official European Commission press briefing of 19 November 2026; the date of 22 October refers to detection. The campaign is described as AI-assisted, without public attribution."
   },
   "evidence_level": "E1",
   "publisher": "European Commission",
@@ -49,7 +53,14 @@
       "Sidecar note: Nessuna attribuzione statale; non assumere un'esfiltrazione di dati in assenza di prove.",
       "Sidecar note: La portata e i dettagli tecnici non sono confermati. Verificare eventuale corrispondenza canonica prima dell'ingest.",
       "AI-Event: Task C; reviewed_head=d02c8b63e329793a4276736146cc31c8ceed3b78; date=2026-12-21; primary=WEB-EXT-091; crosscheck=WEB-EXT-092; risk=ordinary; basis=European Commission transcript confirms the detected AI-assisted cyber campaign and preventive application shutdowns; limits=Attribution, precise scope, data exposure and final investigative findings remained unresolved"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "8bc26f3a56e29f37",
+        "target_hash": "aa35e9a785a2c10a"
+      }
+    }
   },
   "provenance": []
 }

@@ -1,0 +1,36 @@
+{
+  "id": "G-0477",
+  "subject": "UKINT",
+  "predicate": "HA_ALLERTATO_SU_MINACCE_RUSSE",
+  "object": "UKRLOG",
+  "relation_class": "security",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-054"
+  ],
+  "valid_from": "2026-11-24",
+  "valid_to": null,
+  "primary_url": "https://www.gov.uk/government/news/ceos-from-sensitive-sectors-receive-briefings-on-russia-threats",
+  "caveat": {
+    "it": "Allerta NPSA (parte di MI5) alle imprese britanniche che riforniscono le forze armate ucraine; attribuzione governativa, non accertamento di singoli attacchi.",
+    "en": "NPSA (part of MI5) alert to UK companies supplying the Ukrainian armed forces; government attribution, not a finding on individual attacks."
+  },
+  "sources": [
+    "WEB-EXT-107"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "ab04c833f2e2fb4b",
+        "target_hash": "385e08f9b2b875ec"
+      }
+    }
+  },
+  "provenance": []
+}

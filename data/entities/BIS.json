@@ -7,9 +7,15 @@
   },
   "domain": "institutional",
   "country": null,
+  "external_ids": {
+    "wikidata_qid": "Q854461",
+    "official_website": "https://www.bis.cz"
+  },
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata; not reviewed by a person."
+    ],
     "translations": {
       "en": {
         "status": "machine",

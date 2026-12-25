@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "UE, misure restrittive contro tre persone e un’entità iraniane per attacchi informatici"
+    "it": "UE, misure restrittive contro tre persone e un’entità iraniane per attacchi informatici",
+    "en": "EU: restrictive measures against three Iranian persons and one Iranian entity over cyberattacks"
   },
   "description": {
-    "it": "Il 14 dicembre 2026 il Consiglio dell’UE ha inserito tre persone e l’unità Shahid Kaveh nell’elenco delle misure restrittive dell’Unione contro gli attacchi informatici. Le misure prevedono il congelamento dei beni e, per le persone fisiche, il divieto di viaggio nell’UE."
+    "it": "Il 14 dicembre 2026 il Consiglio dell’UE ha inserito tre persone e l’unità Shahid Kaveh nell’elenco delle misure restrittive dell’Unione contro gli attacchi informatici. Le misure prevedono il congelamento dei beni e, per le persone fisiche, il divieto di viaggio nell’UE.",
+    "en": "On 14 December 2026 the EU Council added three persons and the Shahid Kaveh unit to the Union's list of restrictive measures against cyberattacks. The measures provide for an asset freeze and, for natural persons, a ban on travel to the EU."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "cyber"
   ],
   "geography": {
-    "it": "Unione europea, Iran e Francia"
+    "it": "Unione europea, Iran e Francia",
+    "en": "European Union, Iran and France"
   },
   "places": [],
   "evidence_note": {
-    "it": "E1 per l’atto di designazione del Consiglio (comunicato 1069/26 e rinvio al regolamento di esecuzione UE 2026/2748). Reuters conferma l’adozione, senza una verifica forense indipendente."
+    "it": "E1 per l’atto di designazione del Consiglio (comunicato 1069/26 e rinvio al regolamento di esecuzione UE 2026/2748). Reuters conferma l’adozione, senza una verifica forense indipendente.",
+    "en": "E1 for the Council listing act (press release 1069/26 and reference to EU Implementing Regulation 2026/2748). Reuters confirms the adoption, without independent forensic verification."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio UE",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Il Consiglio attribuisce a Shahid Kaveh operazioni contro sistemi industriali in Francia (E2). Teheran ha contestato l’attribuzione francese, come riportato in EXT-034. Una designazione amministrativa non equivale a una condanna penale e non dimostra l’efficacia delle misure.",
       "Context only, not a duplicate or causal link: EXT-005, EXT-034.",
       "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "759be9aa14dc95b9",
+        "target_hash": "7b24799092696af1"
+      }
+    }
   },
   "provenance": []
 }

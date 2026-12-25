@@ -7,10 +7,55 @@ describe("rounded corners", () => {
     const literal = globSync("web/src/**/*.{css,astro}").flatMap((file) =>
       [...readFileSync(file, "utf8").matchAll(/border-radius:\s*([^;]+);/g)]
         .map((match) => match[1] ?? "")
-        .filter((value) => !/^(50%|(var\(--radius-(1|2|3|panel|icon|pill)\)|0| )+)$/.test(value))
+        .filter(
+          (value) =>
+            !/^(50%|(var\(--radius-(1|2|3|panel|icon|pill|frame|well|sheet|leaf)\)|0| )+)$/.test(
+              value,
+            ),
+        )
         .map((value) => `${file}: ${value}`),
     );
     expect(literal).toEqual([]);
+  });
+
+  it("frames no box without a radius and joins no tiles with hairlines", () => {
+    const styles = (file: string) => {
+      const text = readFileSync(file, "utf8");
+      const css = file.endsWith(".astro")
+        ? [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n")
+        : text;
+      return css.replace(/\/\*[\s\S]*?\*\//g, "");
+    };
+    const files = globSync("web/src/**/*.{css,astro}");
+    const broken = files.flatMap((file) =>
+      [...styles(file).matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+        .filter(([, , body = ""]) => {
+          const framed = /(^|[\s;])border: *[1-9][\d.]*px/.test(body);
+          return (framed && !body.includes("radius")) || /[\s;]gap: *1px/.test(body);
+        })
+        .map(([, selector = ""]) => `${file}: ${selector.trim()}`),
+    );
+    expect(broken).toEqual([]);
+  });
+
+  it("keeps every table inside a panel", () => {
+    const loose = globSync("web/src/**/*.{astro,tsx}").filter((file) => {
+      const text = readFileSync(file, "utf8");
+      const count = (pattern: RegExp) => text.match(pattern)?.length ?? 0;
+      return count(/<table[\s>]/g) > count(/class(Name)?="table-wrap/g);
+    });
+    expect(loose).toEqual([]);
+  });
+
+  it("nests the board surfaces around one centre", () => {
+    const css = readFileSync("docs/design/tokens.css", "utf8");
+    const token = (name: string) => css.match(new RegExp(`--${name}: ([^;]+);`))?.[1] ?? "";
+    const px = (name: string) => Number.parseFloat(token(name));
+    expect(token("nest-well")).toBe("calc(var(--nest-frame) - var(--board-frame-width))");
+    expect(token("nest-sheet")).toBe("calc(var(--nest-well) - var(--board-gap))");
+    expect(token("nest-leaf")).toBe("calc(var(--nest-sheet) - var(--sheet-gap))");
+    const gaps = px("board-frame-width") + px("board-gap") + px("sheet-gap");
+    expect(px("nest-frame") - gaps).toBeGreaterThan(0);
   });
 
   it("draws a closed superellipse in SVG and clamps the radius", () => {
@@ -18,5 +63,30 @@ describe("rounded corners", () => {
       "M0 10c0 -7.09 2.91 -10 10 -10h20c7.09 0 10 2.91 10 10v0c0 7.09 -2.91 10 -10 10h-20c-7.09 0 -10 -2.91 -10 -10z",
     );
     expect(squirclePath(0, 0, 40, 20, 99)).toBe(squirclePath(0, 0, 40, 20, 10));
+  });
+
+  it("anchors every painted layer to its own box", () => {
+    const css = readFileSync("web/src/styles/corners.css", "utf8");
+    const selectors = (marker: string) => {
+      const block =
+        css
+          .slice(0, css.indexOf(marker))
+          .split(/:(?:is|where)\(\n/)
+          .at(-1) ?? "";
+      return block
+        .slice(0, block.lastIndexOf("\n  )"))
+        .split(/,\n/)
+        .map((line) => line.trim());
+    };
+    const painted = selectors("--sq-mask: var(--sq-corner)");
+    // These two are already absolutely positioned.
+    const positioned = [
+      ...selectors("position: relative"),
+      "dialog.palette",
+      ".select-panel",
+      ".case-file",
+    ];
+    expect(painted.length).toBeGreaterThan(20);
+    expect(painted.filter((selector) => !positioned.includes(selector))).toEqual([]);
   });
 });

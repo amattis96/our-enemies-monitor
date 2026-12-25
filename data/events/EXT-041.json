@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Estonia: sventato tentativo di incendio contro il produttore di droni Threod Systems"
+    "it": "Estonia: sventato tentativo di incendio contro il produttore di droni Threod Systems",
+    "en": "Estonia: attempted arson against drone manufacturer Threod Systems foiled"
   },
   "description": {
-    "it": "Nella notte del 14 novembre 2026 le autorità estoni hanno sventato un tentativo di incendio e possibile esplosione contro l'azienda di difesa Threod Systems. Secondo i comunicati del 15 novembre, otto sospetti sono stati fermati. L'intervento della sicurezza aziendale e delle autorità ha impedito danni estesi; non è riportato un attacco riuscito con vittime."
+    "it": "Nella notte del 14 novembre 2026 le autorità estoni hanno sventato un tentativo di incendio e possibile esplosione contro l'azienda di difesa Threod Systems. Secondo i comunicati del 15 novembre, otto sospetti sono stati fermati. L'intervento della sicurezza aziendale e delle autorità ha impedito danni estesi; non è riportato un attacco riuscito con vittime.",
+    "en": "In the night of 14 November 2026 the Estonian authorities foiled an attempted arson and possible explosion against the defence company Threod Systems. According to the statements of 15 November, eight suspects were detained. The intervention of company security and the authorities prevented extensive damage; no successful attack with casualties is reported."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Estonia, stabilimento Threod Systems"
+    "it": "Estonia, stabilimento Threod Systems",
+    "en": "Estonia, Threod Systems plant"
   },
   "places": [
     "EE"
   ],
   "evidence_note": {
-    "it": "E2: KAPO e governo estone hanno attribuito il tentativo al GRU; Reuters ne riporta la comunicazione. Le prove investigative complete non sono pubbliche."
+    "it": "E2: KAPO e governo estone hanno attribuito il tentativo al GRU; Reuters ne riporta la comunicazione. Le prove investigative complete non sono pubbliche.",
+    "en": "E2: KAPO and the Estonian government attributed the attempt to the GRU; Reuters reports their statement. The full investigative evidence is not public."
   },
   "evidence_level": "E2",
   "publisher": "Estonian Ministry of Foreign Affairs",
@@ -49,7 +53,14 @@
       "Contrary evidence and uncertainty: La Russia nega generalmente il coinvolgimento in operazioni di sabotaggio; non risulta una sentenza sui fermati. Le fonti disponibili non pubblicano gli elementi forensi che collegherebbero i singoli fermati al GRU.",
       "Sidecar note: Il 14 novembre è la data dell'episodio; il 15 novembre è la data dell'attribuzione istituzionale e della comunicazione pubblica.",
       "Sidecar note: L'attribuzione GRU è istituzionale E2, non una condanna giudiziaria. Otto fermati non equivalgono a otto condannati."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "e03cd811d0d71535",
+        "target_hash": "16c625b2b10f82d8"
+      }
+    }
   },
   "provenance": []
 }

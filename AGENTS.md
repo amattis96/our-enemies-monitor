@@ -204,6 +204,12 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   never colour alone), icon/colour/thread choices in `src/site/visual.ts`,
   illustrations without words. A new theme, kind or relation group needs a
   sprite symbol (tested). Run `pnpm check:contrast` after changing colours.
+  **Harmony is mandatory (owner decision, 25 December 2026):** pages look modern
+  and harmonious, like a current iOS app, never like a wiki. Superellipse
+  corners from the tokens, concentric nesting, separate cards instead of joined
+  cells, tables only for tabular data and inside `.table-wrap`, space before
+  lines. Follow [Harmony](docs/design/FOUNDATIONS.md#harmony) and look at every
+  changed page at 402 px and 1280 px. It never hides evidence or caveats.
 - `content/articles/` — editorial articles (Markdown + YAML front matter),
   not canonical records. Model in `src/model/article.ts`, loading and checks
   in `src/pipeline/articles.ts`, publication gate and rendering in
@@ -242,7 +248,7 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 
 ## Event release exception (19 December 2026)
 
-Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is deployed on main may C propose a separate `agent/publish-EXT-NNN` PR for an already merged, eligible incremental event. A subsequent C execution must independently verify it. This narrow exception supersedes article-only AI status language for events. No human status, source, claim or evidence change is authorized. All other publication and merge gates remain.
+Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is deployed on main may C propose a separate `agent/publish-EXT-NNN` PR for an already merged, eligible incremental event. A subsequent C execution must independently verify it. This narrow exception supersedes article-only AI status language for events. No human status, source, claim or evidence change is authorized. All other publication and merge gates remain. Released events stay frozen, except for a first complete `machine` English translation (owner decision, 25 December 2026).
 
 ## Translations
 

@@ -210,7 +210,7 @@ const dateline = [
             "those require data ingestion and review.",
           )}
         </p>
-        <ul class="grid gap-6 md:grid-cols-2 mt-6">
+        <ul class="grid gap-3 md:grid-cols-2 mt-6">
           {latestResearch.map((source) => (
             <li class="card">
               <p class="meta font-mono">
@@ -239,7 +239,7 @@ const dateline = [
     <div class="kpis">
       {
         kpis.map(([path, value, label]) => (
-          <a class="kpi" href={href(path, lang)}>
+          <a class="card kpi" href={href(path, lang)}>
             <b data-count={value}>{value}</b>
             <span class="kicker">{label}</span>
           </a>
@@ -254,7 +254,7 @@ const dateline = [
       {
         explore.map(([path, title, icon, text]) => (
           <li>
-            <a href={href(path, lang)}>
+            <a class="card" href={href(path, lang)}>
               <Icon name={icon} class="explore-icon" />
               <span class="explore-title">{title}</span>
               <span class="explore-text">{text}</span>
@@ -278,9 +278,9 @@ const dateline = [
     stories.length > 0 && (
       <section aria-labelledby="stories-title" class="mt-12">
         <h2 id="stories-title" class="section-title">{t.navArticles}</h2>
-        <ul class="grid gap-6 md:grid-cols-3">
+        <ul class="grid gap-3 md:grid-cols-3">
           {stories.map((article) => (
-            <li class="story">
+            <li class="card story">
               <p class="kicker">{formatPartialDate(article.date, lang)} · {REVIEW_STATUS_LABELS[article.review.status][lang]}</p>
               <h3><a href={href(`articles/${article.id}/`, lang)}><T text={article.title} lang={lang} /></a></h3>
               <p class="meta"><T text={article.summary} lang={lang} /></p>
@@ -436,9 +436,7 @@ const dateline = [
   }
   .explore {
     display: grid;
-    gap: 1px;
-    background: var(--rule);
-    border: 1px solid var(--rule);
+    gap: var(--space-3);
   }
   @media (min-width: 760px) {
     .explore {
@@ -453,12 +451,11 @@ const dateline = [
   .explore a {
     display: grid;
     gap: 0.5rem;
+    align-content: start;
     height: 100%;
     padding: var(--space-5) var(--space-4);
-    background: var(--paper-raised);
     color: var(--ink);
     text-decoration: none;
-    transition: background-color var(--dur-fast) var(--ease-standard);
   }
   .explore a:hover {
     background: var(--paper-sunken);

@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Polonia: tre oggetti caduti durante la violazione dello spazio aereo del 20 novembre 2026"
+    "it": "Polonia: tre oggetti caduti durante la violazione dello spazio aereo del 20 novembre 2026",
+    "en": "Poland: three objects fell during the airspace violation of 20 November 2026"
   },
   "description": {
-    "it": "Il 20 novembre 2026 le autorità polacche hanno registrato la caduta di tre oggetti a Nowy Lipowiec, Rudnik nad Sanem e Mołodycz. Il 21 novembre la procura di Lublino ha confermato attività di indagine e repertazione nei tre siti. Le classificazioni tecniche iniziali erano provvisorie."
+    "it": "Il 20 novembre 2026 le autorità polacche hanno registrato la caduta di tre oggetti a Nowy Lipowiec, Rudnik nad Sanem e Mołodycz. Il 21 novembre la procura di Lublino ha confermato attività di indagine e repertazione nei tre siti. Le classificazioni tecniche iniziali erano provvisorie.",
+    "en": "On 20 November 2026 the Polish authorities recorded the fall of three objects in Nowy Lipowiec, Rudnik nad Sanem and Mołodycz. On 21 November the Lublin prosecutor's office confirmed investigative and evidence-gathering activities at the three sites. The initial technical classifications were provisional."
   },
   "category": null,
   "themes": [
@@ -19,13 +21,15 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Nowy Lipowiec, Rudnik nad Sanem e Mołodycz, Polonia"
+    "it": "Nowy Lipowiec, Rudnik nad Sanem e Mołodycz, Polonia",
+    "en": "Nowy Lipowiec, Rudnik nad Sanem and Mołodycz, Poland"
   },
   "places": [
     "PL"
   ],
   "evidence_note": {
-    "it": "E1: caduta di tre oggetti e indagine documentate da BBN e procura; E2: attribuzione di origine russa e valutazione politica del governo; E3: Reuters riporta l'aggiornamento tecnico della procura del 22 novembre, non verificato sul comunicato originale."
+    "it": "E1: caduta di tre oggetti e indagine documentate da BBN e procura; E2: attribuzione di origine russa e valutazione politica del governo; E3: Reuters riporta l'aggiornamento tecnico della procura del 22 novembre, non verificato sul comunicato originale.",
+    "en": "E1: fall of three objects and investigation documented by the BBN and the prosecutor's office; E2: attribution of Russian origin and political assessment by the government; E3: Reuters reports the prosecutor's technical update of 22 November, not verified against the original statement."
   },
   "evidence_level": "E1",
   "publisher": "Biuro Bezpieczeństwa Narodowego",
@@ -49,7 +53,14 @@
       "Sidecar note: Un unico episodio con tre punti di caduta; non creare tre eventi.",
       "Sidecar note: Le identificazioni del 20 novembre sono preliminari; Reuters riporta il 22 novembre una successiva classificazione della procura, da verificare sull'atto originale.",
       "Sidecar note: Non inferire intenzionalità dalla coincidenza con esercitazioni alleate; nessuna responsabilità individuale accertata."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "68175c70d0ac14ca",
+        "target_hash": "e4c4ac45e4bdffcd"
+      }
+    }
   },
   "provenance": []
 }

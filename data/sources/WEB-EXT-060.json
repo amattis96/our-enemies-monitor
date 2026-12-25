@@ -2,7 +2,8 @@
   "id": "WEB-EXT-060",
   "type": "external_reference",
   "title": {
-    "it": "Russia says Europeans can join Ukraine peace talks if they show readiness to contribute"
+    "it": "Russia says Europeans can join Ukraine peace talks if they show readiness to contribute",
+    "en": "Russia says Europeans can join Ukraine peace talks if they show readiness to contribute"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S12 R06] S12 reference R06, published 2026-11-13."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "4273b8ad386353b0",
+        "target_hash": "4273b8ad386353b0"
+      }
+    }
   },
   "provenance": []
 }

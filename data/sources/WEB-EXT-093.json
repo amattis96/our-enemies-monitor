@@ -2,7 +2,8 @@
   "id": "WEB-EXT-093",
   "type": "external_reference",
   "title": {
-    "it": "A cyberattack using artificial intelligence targeted the EU in October, official says"
+    "it": "A cyberattack using artificial intelligence targeted the EU in October, official says",
+    "en": "A cyberattack using artificial intelligence targeted the EU in October, official says"
   },
   "publisher": "Associated Press",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S19 R03] S19 reference R03, published 2026-11-19."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "82829476bf83561f",
+        "target_hash": "82829476bf83561f"
+      }
+    }
   },
   "provenance": []
 }

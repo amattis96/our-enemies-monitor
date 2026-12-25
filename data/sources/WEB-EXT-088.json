@@ -2,7 +2,8 @@
   "id": "WEB-EXT-088",
   "type": "external_reference",
   "title": {
-    "it": "Commission proposes €45 billion in additional financial support for Ukraine in 2027"
+    "it": "Commission proposes €45 billion in additional financial support for Ukraine in 2027",
+    "en": "Commission proposes €45 billion in additional financial support for Ukraine in 2027"
   },
   "publisher": "European Commission",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S18 R01] S18 reference R01, published 2026-11-18."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "963d54ae157db3a7",
+        "target_hash": "963d54ae157db3a7"
+      }
+    }
   },
   "provenance": []
 }
