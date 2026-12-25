@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-06",
-    "end": "2026-07",
-    "precision": "month"
+    "start": "2026-07-03",
+    "end": null,
+    "precision": "day"
   },
   "title": {
     "it": "Citizen Lab documenta Pegasus contro ex eurodeputato PEGA",
@@ -37,12 +37,15 @@
   "sources": [
     "S00",
     "S04",
-    "S05"
+    "S05",
+    "WEB-EXT-139"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: day of publication of the report, not June (WEB-EXT-139)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

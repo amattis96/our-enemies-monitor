@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-143",
+  "type": "external_reference",
+  "title": {
+    "it": "ENISA: panorama delle minacce nel settore sanitario, 2023",
+    "en": "ENISA: health threat landscape, 2023"
+  },
+  "publisher": "ENISA",
+  "files": [],
+  "urls": [
+    "https://www.enisa.europa.eu/publications/health-threat-landscape"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0044."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "2343052925a92a14",
+        "target_hash": "1f3e30dc664c7272"
+      }
+    }
+  },
+  "provenance": []
+}
