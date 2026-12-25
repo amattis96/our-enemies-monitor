@@ -7,9 +7,15 @@
   },
   "domain": "commerce-infrastructure",
   "country": null,
+  "external_ids": {
+    "lei": "6X064LF7Y6B4DKF2GZ26",
+    "wikidata_qid": "Q1411292"
+  },
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata and GLEIF; not reviewed by a person."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -7,9 +7,14 @@
   },
   "domain": "influence-technology",
   "country": null,
+  "external_ids": {
+    "wikidata_qid": "Q649100"
+  },
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata; not reviewed by a person."
+    ],
     "translations": {
       "en": {
         "status": "machine",
