@@ -1,0 +1,694 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "items": [
+    {
+      "package": "PK-01",
+      "title": "Sicurezza, identità, confine e gateway di pubblicazione",
+      "criteria": [
+        {
+          "criterion_it": "Verifica via API: ruleset attivo, CODEOWNERS protetto, nessun bypass non autorizzato, approvazioni invalidate dopo nuovi commit.",
+          "status": "blocked_by_owner",
+          "evidence": "Verifica via API ripetuta il 25/12/2026 in sola lettura. Esito nella nota privata. Il criterio dipende dalla decisione D13, ancora open in docs/roadmap/plan.v1.json."
+        },
+        {
+          "criterion_it": "Una PR di contenuti passa in auto-merge senza approvazione umana; una PR sul piano di controllo non può essere unita dall'identità di auto-merge.",
+          "status": "partially_met",
+          "evidence": "Prima parte provata: la PR 130 (solo data/events/EXT-054.json) è stata unita il 23/12/2026 alle 17:31:53Z con 0 revisioni. Seconda parte provata nel codice: pathViolation (src/pipeline/auto-merge.ts:91) rifiuta tutte le 168 combinazioni ricontrollate tra 6 classi di branch e 28 percorsi (CONTROL_PLANE più docs/audit/baseline). La parte che dipende dalla piattaforma è nella nota privata (D13)."
+        },
+        {
+          "criterion_it": "Un record non pubblicabile conservato nel repository non raggiunge sito, export, API, MCP, sitemap, feed, metadati social o indici; test dei permessi di ogni workflow.",
+          "status": "partially_met",
+          "evidence": "Nei campi identificativi dei file pubblici non risultano ID trattenuti, e le tre pagine di record trattenuti ricontrollate rispondono 404. La formula '0 ID in all.json' va però corretta: la nota pubblica di EXT-036 cita in testo libero EXT-022 ed EXT-032, entrambi trattenuti. Inoltre withheld.json pubblica di proposito i 203 ID con il motivo. Nessun contenuto trattenuto trovato. Prima del deploy ci.yml esegue pnpm check:links, che blocca gli ID trattenuti in JSON, CSV, sitemap e JSON-LD (src/cli/check-links.ts:77). Le 3 corse fallite su 84 sono tutte del 25/11/2026 e segnalavano E1 basati solo su sintesi e percorsi di provenienza pubblici: falsi allarmi rispetto ad ADR-05, corretti il 26/11 da 5967a6e (PR 53). Non provano una fuga di dati. Permessi dei workflow: test/security.test.ts, 18 su 18. Non controllati: indice Pagefind, testo HTML, immagini social."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "I controlli prima del deploy e il gateway completo coprono ambiti diversi. Dettaglio nella nota privata del titolare.",
+      "next_step_it": "Decidere D13.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Le 3 corse fallite del gateway erano falsi allarmi già corretti, non prova di un confine superato."
+    },
+    {
+      "package": "PK-02",
+      "title": "Qualità in CI, famiglie di test e set di riferimento",
+      "criteria": [
+        {
+          "criterion_it": "Vincoli a zero di D6 attivi come gate bloccanti; rapporto JSON delle metriche versionato come stato operativo.",
+          "status": "partially_met",
+          "evidence": "Il rapporto JSON è versionato, ma è fermo al 25/11/2026 (docs/quality/reports/latest.json, generated_at). I vincoli D6 non sono un gate: quality:report non compare in pnpm check né nei workflow. Tre vincoli su sette sono costanti a zero, non misure: src/cli/quality-report.ts:174, 177, 178. Alcuni vincoli sono coperti altrove: ID trattenuti (src/cli/check-links.ts:77), stato reviewed e caveat (src/pipeline/diff.ts:149 e 203). L'accessibilità no: in CI i test girano prima della build (ci.yml:36-37) e senza web/dist il controllo salta. D6 è ancora open."
+        },
+        {
+          "criterion_it": "Nessuna metrica di agente calcolata dalle risposte attese; i risultati sullo split pubblico dichiarano di non essere una validazione indipendente; un holdout indipendente, se usato, non è conservato nel repository.",
+          "status": "met",
+          "evidence": "agent_metrics.measured è sempre false (src/cli/quality-report.ts:214) e le risposte attese servono solo al controllo del valutatore. Lo split pubblico dichiara independent: false nel rapporto e HOLDOUT_IS_INDEPENDENT = false (src/quality/reference-sets.ts:19). Nessun file del repository è classificato come holdout (test/security.test.ts:99, eseguito). Limite: il criterio è rispettato anche perché nessun agente è stato misurato."
+        },
+        {
+          "criterion_it": "Una PR di agente che modifica un risultato atteso non si unisce senza approvazione del titolare.",
+          "status": "partially_met",
+          "evidence": "L'auto-merge esclude docs/quality/sets/ e docs/audit/baseline/ in ogni classe di branch (pathViolation, ricontrollato con script). Il resto dipende da D13: vedi nota privata."
+        }
+      ],
+      "usage_class": "cli_only",
+      "main_defect_it": "d6_passed=true non prova i vincoli: tre conteggi sono scritti a zero nel codice e il comando non gira in CI. Playwright, axe e Lighthouse non sono nelle dipendenze né nei workflow.",
+      "next_step_it": "Al titolare: decidere D6 e D9. Poi collegare i conteggi del rapporto a misure reali.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Criteri 0 e 1 confermati: costanti a zero in src/cli/quality-report.ts:174, 177 e 178; measured: false alla riga 214."
+    },
+    {
+      "package": "PK-06A",
+      "title": "Schemi casi e asserzioni",
+      "criteria": [
+        {
+          "criterion_it": "Ogni caso con almeno un'asserzione; distinzione tra attribuzione e accertamento.",
+          "status": "partially_met",
+          "evidence": "Sul pilota reale regge: docs/audit/cases/pilot.v1.json ha 2 casi e 5 claim, nessun caso senza claim, e separa fact, attribution, denial e judgment. Un caso senza claim dà però solo un avviso (src/editorial/cases.ts:72). La parte nuova è provata solo su dati sintetici: validateQualifiedCasesAndAssertions (src/editorial/cases.ts:291) è chiamata solo da test/claims-engine.test.ts. data/cases/ e data/claims/ non esistono."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "La promozione del pilota non è avvenuta: gli schemi qualificati non hanno dati né un validatore attivo. In uso c'è solo il pilota B18.",
+      "next_step_it": "Al titolare: decidere D2. Poi creare data/cases/ e data/claims/ dai 2 casi pilota e chiamare il nuovo validatore in src/cli/validate.ts.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "package": "PK-06B",
+      "title": "Provenienza e indipendenza per asserzione",
+      "criteria": [
+        {
+          "criterion_it": "Test sull'origine ignota; genealogia obbligatoria per ogni fonte nuova.",
+          "status": "partially_met",
+          "evidence": "Origine ignota: test verde (test/claims-engine.test.ts:282) e prova su dati reali: buildWhyWeKnow su 155 eventi pubblici e 304 asserzioni non conta mai come accertata una fonte senza origin_type. Genealogia obbligatoria: non applicata. origin_type è facoltativo (src/model/schemas.ts:429), manca in 118 fonti WEB-EXT su 118 e in tutti i 15 file di proposte. is_new_source è valorizzato solo nei test."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "Nessuna fonte nuova dichiara la genealogia, quindi le origini accertate mostrate sugli eventi sono sempre 0. Inoltre independentRoots (src/pipeline/genealogy.ts:113) conta ancora le origini ignote come radici proprie, pur segnalandole.",
+      "next_step_it": "Rendere origin_type obbligatorio nelle nuove proposte, con valore esplicito per origine non determinata, e farlo verificare all'ingestione.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Confermato: 118 fonti WEB-EXT su 118 e 15 file di proposte su 15 senza origin_type; 155 eventi e 304 asserzioni con 0 origini accertate."
+    },
+    {
+      "package": "PK-06C",
+      "title": "Predicati canonici e non forzatura",
+      "criteria": [
+        {
+          "criterion_it": "Test di non forzatura sui quattro casi della regola.",
+          "status": "partially_met",
+          "evidence": "I quattro casi passano con predicati costruiti per il test (test/claims-engine.test.ts:352). Sul corpus la regola è quasi cieca, non del tutto: su 299 predicati distinti scatta solo per PAYMENT_INTERMEDIARY, verso CONTROLLED e OWNED. Restituisce null per INCRIMINA verso COMMISSIONED, FINANZIA_PROGRAMMA_SOVRANO verso CONTROLLED e SOSTIENE_PUBBLICAMENTE verso COORDINATED_WITH. I modelli sono in src/claims/canonical-predicates.ts:178. Oggi non ci sono forzature, perché 458 relazioni su 458 sono unmapped."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "La tassonomia non copre il corpus: 458 relazioni su 458 risultano unmapped. Generatori e percorsi che escludono le unmapped restano senza relazioni ammissibili.",
+      "next_step_it": "Estendere i modelli ai predicati italiani reali e provarli sul corpus. Solo dopo, far rivedere le proposte di mappatura.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "'Sui predicati reali la regola non scatta' è falso come affermazione generale: c'è un predicato reale che la attiva. Lo stato resta partially_met."
+    },
+    {
+      "package": "PK-06D",
+      "title": "Migrazione progressiva",
+      "criteria": [
+        {
+          "criterion_it": "Tutte le relazioni con stato di classificazione e migrazione; nessun verified da script.",
+          "status": "not_met",
+          "evidence": "Nessuno dei 458 file in data/relationships/ contiene lo stato di classificazione o di migrazione (grep dei campi in data/: 0 file). La classificazione è solo calcolata in memoria. Il divieto di verified da script esiste (src/claims/migration.ts:119) ed è provato dal test, ma non è mai stato esercitato: la migrazione non è stata eseguita."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "Le funzioni di migrazione non hanno chiamanti fuori dai test: nessuno script le applica alle relazioni.",
+      "next_step_it": "Al titolare: decidere D2. Poi scegliere dove registrare i due stati e scrivere uno script che arrivi al massimo a migrated.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Provato a smentire: classifyRelationship assegna uno stato a tutte le 458 relazioni, ma solo in memoria, e lo stato di migrazione manca del tutto. not_met regge."
+    },
+    {
+      "package": "PK-07",
+      "title": "Propagazione e contenimento delle rettifiche",
+      "criteria": [
+        {
+          "criterion_it": "Test con fonte decisiva ritirata: asserzione sospesa in ogni proiezione controllata; procedura avviata per quelle esterne; nessuna modifica automatica del fatto storico.",
+          "status": "partially_met",
+          "evidence": "Simulazione in memoria sui dati reali del 25/12/2026 (publicationReport con ID sospesi passati come parametro): ritirate una alla volta le 8 fonti che da sole reggono relazioni o eventi pubblicati, 0 record dipendenti restano visibili e il dataset canonico è invariato. Senza S03 gli articoli pubblici passano da 11 a 9. I filtri leggono il registro in src/site/publication.ts:19 e src/site/stix.ts:159. Non provato: un sito costruito con una voce reale, perché docs/retractions/register.v1.json ha entries vuoto. Procedura esterna non dimostrata: logExternalWithdrawal (src/retractions/policy.ts:185) non ha chiamanti fuori da src/retractions e dai test. npx vitest run test/retractions.test.ts: 7 su 7, con casi in gran parte sintetici."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "L'avviso pubblico previsto per un'evidenza principale contestata non arriva alle schede: il registro è letto solo da rettifiche.astro, publication.ts e stix.ts. Presenti solo nei test: appendRetractionEntry, logExternalWithdrawal, filterControlledProjection. pnpm impact è solo da riga di comando.",
+      "next_step_it": "Provare una voce di prova in una copia separata, con costruzione completa del sito, e mostrare l'avviso di revisione nelle schede collegate.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Simulazione ripetuta: 8 fonti uniche, 177 record dipendenti, 0 ancora visibili, dataset canonico invariato; senza S03 gli articoli passano da 11 a 9."
+    },
+    {
+      "package": "PK-08",
+      "title": "Manifest di esecuzione e registro delle ricerche",
+      "criteria": [
+        {
+          "criterion_it": "7 giorni consecutivi con manifest validi; un'esecuzione saltata di proposito viene rilevata come missed.",
+          "status": "not_met",
+          "evidence": "In docs/runs/manifests c'è un solo manifest valido (validate-runs.ts: 1 manifest, 0 errori), quindi un giorno e non sette. I calendari dei task esistono, ma come testo libero in docs/automation/engine.manifest.json (cadences, per esempio 'Daily 00:30'): nessun file li traduce negli slot che check-missed-runs.ts richiede con --slots. Nessun workflow lancia il controllo e nessuna esecuzione saltata di proposito risulta registrata."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "/stato non vede i manifest archiviati: loadPublicRunManifests legge docs/runs senza sottocartelle (src/engine/manifest.ts:463), mentre i file stanno in docs/runs/manifests. Ricontrollato: 0 letti dal percorso usato, 1 da quello giusto, e la pagina online mostra 0 esecuzioni. La stessa pagina afferma che le esecuzioni mai avviate sono rilevate da un controllo indipendente, ma quel controllo non gira in nessun workflow: anche lo 0 alla voce mancanti non è una misura.",
+      "next_step_it": "Correggere il percorso letto da /stato, aggiungere il calendario degli slot attesi e far girare il controllo ogni giorno in un workflow.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "'Nel repository non c'è un calendario' è impreciso: c'è, ma non è utilizzabile dal controllo. Aggiungere ai passi la correzione della frase pubblica su /stato."
+    },
+    {
+      "package": "PK-09",
+      "title": "Coda di discovery con macchina a stati",
+      "criteria": [
+        {
+          "criterion_it": "Due esecuzioni sulla stessa voce: una sola ottiene l'assegnazione.",
+          "status": "partially_met",
+          "evidence": "Provato solo con dati sintetici e cartelle temporanee: test/runs-queue-dormant.test.ts (14 su 14) e test/single-repo.test.ts (25 su 25), quest'ultimo anche sul salvataggio su file. La coda reale è vuota: node src/cli/validate-discovery.ts dà 0 voci. Nessuna assegnazione reale."
+        },
+        {
+          "criterion_it": "Un'esecuzione con assegnazione scaduta che termina dopo la riassegnazione non sovrascrive l'esito.",
+          "status": "partially_met",
+          "evidence": "Il caso è coperto dagli stessi due file di test: l'esito tardivo finisce in late_outputs e non sostituisce quello valido. Nessuna esecuzione reale, perché la coda è vuota."
+        },
+        {
+          "criterion_it": "Rigenerare la coda non crea duplicati; resa misurabile separando disposizione ed esito epistemico.",
+          "status": "partially_met",
+          "evidence": "Assenza di duplicati e campi separati provati solo nei test. La resa non è misurabile sui dati reali: 0 voci e 0 memorie negative. Il comando enqueue accoda solo i candidati attivi (src/cli/discovery-queue.ts:80) e oggi tutti e 7 i generatori sono in shadow: 485 candidati, 0 attivi."
+        }
+      ],
+      "usage_class": "cli_only",
+      "main_defect_it": "La coda non è mai stata usata: docs/discovery contiene solo README.md. In CI gira soltanto la convalida di una coda vuota.",
+      "next_step_it": "Dopo la promozione motivata di un generatore, far passare poche voci reali per assegnazione, scadenza e chiusura, e registrarne l'esito.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Confermato: 0 voci e 0 memorie negative; test 14 su 14 e 25 su 25. In CI gira solo la convalida, quindi cli_only regge."
+    },
+    {
+      "package": "PK-10",
+      "title": "Ipotesi dormienti e riattivazione",
+      "criteria": [
+        {
+          "criterion_it": "Tabella di casi di prova (ripresa, fonte irrilevante, evidenza discriminante, rettifica, smentita, controllo periodico) con esiti attesi tutti rispettati.",
+          "status": "partially_met",
+          "evidence": "La tabella copre i sei casi e passa (test/runs-queue-dormant.test.ts, 14 su 14), ma non prova una valutazione della novità. In evaluateReactivation (src/discovery/dormant.ts:237) l'esito segue l'etichetta signal_type data da chi chiama: per ripresa, fonte irrilevante e controllo periodico il risultato è già scritto nell'etichetta. Controprova del 25/12/2026: un 'Bollettino meteo locale' da fonte ignota, etichettato independent_discriminating_evidence, source_retraction o documented_refutation senza i campi di conferma, riattiva l'ipotesi in 3 casi su 3. La riattiva anche il ritiro di una fonte mai citata dall'ipotesi. Solo casi sintetici."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "Se mancano is_discriminating, substantive_retraction o documented_refutation, la funzione riattiva invece di rifiutare, perché controlla solo il valore false. Inoltre evaluateReactivation e closeDormantHypothesis non hanno chiamanti fuori dai test. La prova dichiarata nel piano cita il file sbagliato: test/claims-engine.test.ts riguarda le asserzioni.",
+      "next_step_it": "Correggere la prova dichiarata e collegare la valutazione a un comando che legga ipotesi dormienti reali.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "met non regge: ENGINE_PLAN chiede una novità 'valutata, non meccanica' e RULES.md esclude che un test su soli dati sintetici basti. Prima di collegare la funzione, rendere obbligatori i campi di conferma e verificare che la fonte ritirata sia tra quelle dell'ipotesi."
+    },
+    {
+      "package": "PK-11",
+      "title": "Generatori deterministici v1",
+      "criteria": [
+        {
+          "criterion_it": "Ogni generatore misurato sul set di validazione per qualità ex ante e resa ex post prima di passare oltre shadow; zero voci che riproducano coppie vietate.",
+          "status": "not_met",
+          "evidence": "runGeneratorRegistry sui dati reali, ripetuto il 25/12/2026: 485 candidati, 477 da evidentiary_gaps e 8 da judicial_updates, 0 dagli altri 5. Resa ex post non misurata: manca il set di validazione. Nessun generatore è oltre shadow e la coda ha 0 voci, quindi nessuna voce accodata riproduce coppie vietate. Tra i candidati forbidden_hits vale 2, in evidentiary_gaps: H06 (coppia di FI-011) e H12 (coppia di FI-005). Il conteggio scatta quando i due ID compaiono insieme nei riferimenti, anche se il candidato chiede solo quali prove mancano a un'ipotesi già registrata. Gli 8 candidati giudiziari hanno qualità ex ante 0 per predicati unmapped."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "Cinque generatori su sette non possono produrre nulla sui dati attuali: 0 relazioni su 458 hanno un predicato canonico idoneo (classifyRelationship). La qualità ex ante vale 1 anche con 0 candidati, e può sembrare un buon risultato. I generatori girano ogni giorno solo in shadow.",
+      "next_step_it": "Creare il set di validazione e completare la mappatura dei predicati (PK-06, decisione D2 aperta).",
+      "effort": "L",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Lo stato not_met regge per la resa mai misurata, non per le coppie vietate. Il passo proposto, escludere le coppie vietate da evidentiary_gaps, è sbagliato: farebbe sparire le domande su H06, priorità critical, e H12, priorità high. Meglio distinguere nel controllo tra legame proposto e semplice compresenza nei riferimenti, con regola approvata dal titolare."
+    },
+    {
+      "package": "PK-12",
+      "title": "Orchestrazione, transizione, budget e backpressure",
+      "criteria": [
+        {
+          "criterion_it": "Simulazione di saturazione: P3 e P4 calano, P0 e P1 restano invariati.",
+          "status": "partially_met",
+          "evidence": "La simulazione riesce in test/orchestration-briefs.test.ts (7 su 7): P3 e P4 calano, P0 e P1 no. I valori sono sintetici. evaluateBackpressure e allocateBudget (src/orchestration/backpressure.ts:183 e 253) non hanno chiamanti fuori dalla cartella: nessun workflow riduce davvero il lavoro."
+        },
+        {
+          "criterion_it": "Generatore sospeso e ripristinato senza fermare il sistema; Task A-D senza interruzioni durante shadow mode.",
+          "status": "partially_met",
+          "evidence": "Sui dati reali, con judicial_updates disabilitato, gli altri generatori danno gli stessi conteggi (477 da evidentiary_gaps). Il ripristino è provato solo nei test. Shadow mode: 28 corse su 28 riuscite dal 26/11 al 24/12/2026 (gh run list su discovery-engine.yml). Che i Task A-D non abbiano avuto interruzioni non è dimostrabile: c'è un solo manifest."
+        },
+        {
+          "criterion_it": "Costo per esecuzione registrato; cambio di fornitore equivalente sul set di validazione.",
+          "status": "not_met",
+          "evidence": "Nessuna delle due parti è soddisfatta. L'unico manifest reale non ha estimated_cost, anche se lo schema lo prevede (src/runs/schema.ts:120), e registrarlo non dipende dal titolare. Il cambio di fornitore è provato solo con risposte sintetiche; il confronto reale dipende da D9, aperta."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "In produzione c'è solo il controllo dello stato shadow (canExecute in src/cli/discovery-shadow.ts:11). Presenti solo nei test: backpressure, budget, contratto dei task, revisore critico, rapporto sul bias.",
+      "next_step_it": "Collegare la backpressure alla preparazione del lavoro e rendere obbligatorio il costo, anche null motivato, nei manifest. Poi decidere D9.",
+      "effort": "L",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "blocked_by_owner nasconde un lavoro che si può fare subito. Criteri 0 e 1 confermati: test 7 su 7, 28 corse shadow riuscite su 28."
+    },
+    {
+      "package": "PK-13",
+      "title": "Brief, esiti, falsi allarmi e contromisure",
+      "criteria": [
+        {
+          "criterion_it": "4 brief coerenti con i manifest; ogni allarme con esito o stato aperto; ogni contromisura con stadio dichiarato.",
+          "status": "not_met",
+          "evidence": "Nel repository non ci sono brief settimanali archiviati: docs/automation/briefs contiene solo B2.md, che è un'istruzione per un task. Manca anche un registro degli allarmi. Contromisure: le 2 collegate in docs/dependencies/supply-chains.v1.json hanno uno stadio (implementation e observed_effectiveness), ma non derivano da un brief. generate-brief.ts --dry-run sulla settimana 18-25/12 riporta 0 esecuzioni, mentre ne esiste una archiviata; passando a mano quel manifest ne conta 1."
+        }
+      ],
+      "usage_class": "cli_only",
+      "main_defect_it": "Il comando del brief non legge né i manifest né i dati del repository: senza file passati a mano esce sempre vuoto. Allarmi e punteggio di Brier sono usati solo dal comando e dai test. La pagina /brief usa altro codice (buildSituationRoom).",
+      "next_step_it": "Far leggere al comando docs/runs/manifests e i dati pubblicati, creare il registro degli allarmi e archiviare quattro brief reali.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Confermato: generate-brief.ts --dry-run conta 0 esecuzioni; nessun registro degli allarmi nel repository."
+    },
+    {
+      "package": "PK-14",
+      "title": "Backtest e replay storico di base",
+      "criteria": [
+        {
+          "criterion_it": "Test di assenza di leakage sui dati; rapporto su almeno 3 date con modalità, limiti di contaminazione e ricostruzioni retrospettive parziali dichiarati.",
+          "status": "partially_met",
+          "evidence": "Il rapporto sulle 3 date riesce e dichiara modalità, contaminazione degli LLM e ricostruzione parziale; il replay storico non è ricostruibile in nessuna. L'assenza di leakage è provata solo su dati sintetici (test/generators-backtest.test.ts). Sui dati reali non regge: per 2024-06-01, 2025-01-01 e 2026-01-01 restano 11, 9 e 6 relazioni e 4, 10 e 8 ipotesi con riferimenti a eventi successivi. Il difetto arriva ai risultati: 10 candidati su 221, 16 su 304 e 12 su 337 citano eventi futuri. Altre 39 relazioni senza eventi né valid_from passano a qualunque data."
+        }
+      ],
+      "usage_class": "cli_only",
+      "main_defect_it": "Leakage nel filtro: src/discovery/backtest.ts:254 e 261 usano some e conservano i riferimenti futuri; la riga 272 passa sempre tutte le 185 fonti, di cui 133, 133 e 132 citate solo da eventi successivi alla data. Le relazioni senza data non sono segnalate. Il rapporto indica motore 1.0.0 (riga 311), il codice dichiara 0.1.0.",
+      "next_step_it": "Togliere eventi e fonti successivi alla data, aggiungere un test sui dati reali e usare ENGINE_VERSION nel rapporto.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "La spiegazione alternativa del file (il legame poteva già esistere) non basta: i riferimenti futuri finiscono nei candidati generati, quindi la contaminazione è effettiva. Lo stato resta partially_met perché la parte sul rapporto è soddisfatta."
+    },
+    {
+      "package": "PK-16",
+      "title": "Trasparenza del motore generata",
+      "criteria": [
+        {
+          "criterion_it": "Una soglia modificata nel codice senza aggiornare il manifest fa fallire il CI.",
+          "status": "partially_met",
+          "evidence": "Prova in una copia separata del repository. Tolleranza per le esecuzioni mancanti da 30 a 45: check-engine-manifest.ts esce con 1. Resa minima dei generatori da 0,2 a 0,01 (src/discovery/generators/registry.ts) e soglia di concentrazione da 65 a 20 (src/dependencies/engine.ts:284): esce con 0. Il controllo copre 9 soglie ed è in CI tramite pnpm check (.github/workflows/ci.yml:36)."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "Le soglie di promozione dei generatori e quelle di backpressure non sono nel manifest, quindi possono cambiare senza avviso. Inoltre /stato mostra 0 esecuzioni con 1 manifest archiviato, per il percorso sbagliato in src/engine/manifest.ts:463.",
+      "next_step_it": "Aggiungere al manifest le soglie dei generatori, della backpressure e della concentrazione, e correggere il percorso dei manifest.",
+      "effort": "S",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Prova ripetuta in una copia: tolleranza da 30 a 45, uscita 1; resa minima da 0,2 a 0,01 e concentrazione da 65 a 20, uscita 0. Con le due modifiche restano verdi anche i test collegati (8 su 8 e 9 su 9)."
+    },
+    {
+      "package": "PK-17",
+      "title": "Rettifiche e diritto di replica",
+      "criteria": [
+        {
+          "criterion_it": "Procedura pubblicata in italiano e inglese; una replica di prova, in un ambiente di test e non pubblicata come reale, collegata a una scheda.",
+          "status": "not_met",
+          "evidence": "Nessuna delle due parti è soddisfatta. /rettifiche, in italiano e in inglese, spiega le segnalazioni ordinarie ma dice che la procedura formale di replica 'è in definizione e sarà pubblicata qui': questa parte dipende da D4, aperta. La replica di prova manca e non dipende dal titolare. La sezione 'Repliche collegate alle schede' è un testo fisso, senza codice che colleghi una replica a un record (web/src/pages/[...lang]/rettifiche.astro). test/transparency-rights.test.ts, 8 su 8, verifica testi e struttura."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "docs/editorial/RIGHT_OF_REPLY.md contraddice il sito in due punti: promette tempi precisi (48 ore, 24 ore, 5 e 10 giorni lavorativi) mentre la pagina esclude impegni di tempo, e rimanda a un canale privato 'indicato nella pagina /rettifiche' che la pagina dichiara ancora in preparazione.",
+      "next_step_it": "Togliere o segnare come proposta i tempi nel documento, poi fare la replica di prova in un ambiente di test. Il titolare decide D4.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "blocked_by_owner copre solo metà del criterio. Il rinvio a un canale riservato inesistente va corretto subito: chi ha dati sensibili può non trovare dove inviarli."
+    },
+    {
+      "package": "PK-18",
+      "title": "UX fondamentale ed esploratore",
+      "criteria": [
+        {
+          "criterion_it": "axe senza errori gravi; budget Lighthouse rispettati; ogni vista filtrata riproducibile da URL.",
+          "status": "partially_met",
+          "evidence": "axe su 117 pagine dopo le correzioni della notte: restano 2 regole di gravità serious, label-content-name-mismatch su 2 pagine e target-size su 2 (docs/audit/night-2026-12-25/phase3-ux/summary.md). Lighthouse, telefono, 10 pagine: la cronologia ha accessibilità 95 contro un minimo di 98 (src/quality/visual-audit.ts); misure prese prima della correzione della bacheca. Filtri nell'URL presenti in cronologia e bacheca (TimelineExplorer.tsx:274, EvidenceBoard.tsx:651), assenti negli indici di articoli ed entità."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "I budget sono dichiarati ma non applicati: in CI non girano né axe né Lighthouse. test/ux-design.test.ts (7 su 7) controlla funzioni e testi, non pagine nel browser.",
+      "next_step_it": "Portare nell'URL i filtri di articoli ed entità, rimisurare la cronologia e aggiungere axe alla CI su poche pagine campione.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Confermato: cronologia con accessibilità 95 contro un minimo di 98; filtri nell'URL solo in cronologia e bacheca. La fonte dei valori Lighthouse è docs/audit/night-2026-12-25/phase4-seo/summary.md: aggiungerla alla prova."
+    },
+    {
+      "package": "PK-19",
+      "title": "Design rimandato, verificato",
+      "criteria": [
+        {
+          "criterion_it": "Ogni voce marcata in docs/design/IMPLEMENTATION_PLAN.md come già fatta, implementata o scartata con motivazione.",
+          "status": "met",
+          "evidence": "docs/design/IMPLEMENTATION_PLAN.md:86-93 segna tutte le voci da 60 a 67 con motivazione: 5 implemented e 3 discarded. Riscontro nel codice per le cinque implementate: EvidenceBoard.tsx:1407 (60), entities/[id].astro:134, 242 e 272 (61), entities/index.astro:58 (62), TimelineExplorer.tsx:118 e 258 (63), articles/[id].astro:101 (64). Controllo sul codice, non prova d'uso."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "Le prove d'uso su compiti campione, previste tra le consegne ma non nel criterio, non risultano complete: la fase 3 della notte prova ricerca, filtro della cronologia e apertura di un evento, non un filo della bacheca. La prova dichiarata cita il contrasto, che non dimostra questo criterio.",
+      "next_step_it": "Registrare tre prove d'uso: trovare un attore, seguire un filo, leggere una prova.",
+      "effort": "S",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Provato a smentire met: 8 voci su 8 con esito e motivazione, 5 implemented e 3 discarded; riscontri nel codice trovati per le cinque implementate."
+    },
+    {
+      "package": "PK-20",
+      "title": "SEO e GEO automatici",
+      "criteria": [
+        {
+          "criterion_it": "Un caso di prova per ogni errore bloccante fa fallire la build.",
+          "status": "partially_met",
+          "evidence": "I casi di prova coprono tutti e sette i codici (test/seo-cite-benchmark.test.ts:176 e 227, 10 su 10), ma chiamano la funzione, non il comando. In CI gira check:links (ci.yml:38), che esce con 1 per collegamenti interrotti e ID trattenuti in JSON, CSV, sitemap e JSON-LD (src/cli/check-links.ts). Restano senza blocco caveat, canonical, hreflang, JSON-LD fuorviante e URL rimossi. check:seo non è in CI e nessuno passa --published-urls."
+        },
+        {
+          "criterion_it": "Tutte le pagine interattive con alternativa testuale.",
+          "status": "partially_met",
+          "evidence": "Pagine con isola React: cronologia, bacheca relazioni, bacheca ipotesi (grep client: in web/src). Le prime due usano TextAlternative. La bacheca ipotesi no: web/src/pages/[...lang]/network/hypotheses.astro:34 è client:only, senza elenco né noscript. L'atlante ha una tabella propria (atlas.astro:195). L'elenco delle ipotesi esiste in una pagina separata, hypotheses/."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "check:seo è solo un comando manuale: caveat mancanti, canonical, hreflang, JSON-LD fuorviante e URL rimossi non fermano una pubblicazione. Collegamenti interrotti e ID trattenuti sono in parte coperti da check:links, già in CI. In main il JSON-LD per eventi, attori e fonti è chiamato solo dai test (src/site/jsonld.ts:110, 190, 231); un ramo non unito lo aggiunge.",
+      "next_step_it": "Aggiungere pnpm check:seo a ci.yml dopo pnpm build, con l'elenco degli URL già pubblicati. Aggiungere l'alternativa testuale alla bacheca ipotesi. Unire il ramo con il JSON-LD. Al titolare: D5 e D10, ancora open.",
+      "effort": "S",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "La proposta dice che nessun errore bloccante può fermare una pubblicazione. È falso: check:links gira in CI dopo la build e prima del deploy, e copre in parte due dei sette codici. Stati dei criteri confermati."
+    },
+    {
+      "package": "PK-22",
+      "title": "Libreria di interrogazione e server MCP",
+      "criteria": [
+        {
+          "criterion_it": "Parità con il sito sugli stessi filtri.",
+          "status": "met",
+          "evidence": "Per la cronologia la parità deriva dal codice condiviso: src/query/filters.ts importa matches e orderTimeline da src/site/timeline.ts, gli stessi usati dal sito. Per le relazioni è condivisa relationGroup e i totali coincidono nel test (test/query-mcp.test.ts:30, file eseguito, 8 su 8)."
+        },
+        {
+          "criterion_it": "Nessun dato non pubblicabile raggiungibile.",
+          "status": "met",
+          "evidence": "Scansione ripetuta su tutti i 12 strumenti con i dati reali: 203 ID trattenuti, nessun record trattenuto restituito. Per find_paths prova a campione su 206 coppie. Unico rimando: get_event su EXT-036 cita gli ID EXT-022 e EXT-032 in una nota di revisione, senza contenuto. La stessa nota è già nella scheda pubblica e gli ID sono nell'elenco pubblico withheld.json. Le altre corrispondenze sono le sigle AP e DOJ nel testo."
+        },
+        {
+          "criterion_it": "Test dei limiti.",
+          "status": "met",
+          "evidence": "test/query-mcp.test.ts:131 e 296, file eseguito: 8 su 8. Una chiamata MCP con limit 99999 è respinta con errore di validazione (massimo 100)."
+        }
+      ],
+      "usage_class": "cli_only",
+      "main_defect_it": "src/query è importata solo da packages/mcp e dai test: portale e CLI non la usano, anche se condivide con il sito i filtri della cronologia. L'avviso di dati non correnti è sempre attivo, perché misura l'età dell'indice degli snapshot del 25/11/2026 e non quella dei dati letti.",
+      "next_step_it": "Calcolare l'obsolescenza dal commit dei dati (src/query/index.ts:83). Far usare al portale i filtri di src/query, oppure correggere la consegna nel piano.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "L'evidenza sulla parità è sbagliata: per la cronologia non ci sono due implementazioni, src/query/filters.ts importa matches e orderTimeline da src/site/timeline.ts. Inoltre get_event non era stato provato. Stati confermati, prove corrette."
+    },
+    {
+      "package": "PK-23",
+      "title": "Benchmark AI esterni",
+      "criteria": [
+        {
+          "criterion_it": "Due esecuzioni mensili confrontabili.",
+          "status": "not_met",
+          "evidence": "Nessuna esecuzione registrata: docs/audit/ai-benchmarks contiene solo README.md. Il confronto mensile (src/audit/ai-benchmark.ts:243) è provato solo con dati sintetici in test/seo-cite-benchmark.test.ts."
+        }
+      ],
+      "usage_class": "cli_only",
+      "main_defect_it": "Esistono schema, punteggio e convalida, ma nessuna misura: validate-runs.ts dà 0 corse. Lo schema è usato in CI da pnpm validate:runs (src/cli/validate-runs.ts:3); punteggio e confronto mensile sono chiamati solo dai test. Manca un comando che esegua o registri una corsa: pnpm benchmark:score usa un altro modulo.",
+      "next_step_it": "Aggiungere un comando che validi e salvi una corsa in docs/audit/ai-benchmarks, poi fare la prima esecuzione e ripeterla dopo un mese con gli stessi prompt.",
+      "effort": "M",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "La classe tests_only è falsa: ai-benchmark.ts è importato da src/cli/validate-runs.ts:3, che gira in pnpm check e quindi in CI. Il criterio resta non soddisfatto."
+    },
+    {
+      "package": "PK-24",
+      "title": "Laboratorio pubblico e 'Perché lo sappiamo?'",
+      "criteria": [
+        {
+          "criterion_it": "Nessuna voce interna visibile in sito, export o indici.",
+          "status": "partially_met",
+          "evidence": "Proiezione sui dati reali: 0 ID trattenuti su 203 in projectLaboratory, 2 domande su persone escluse. check:seo su una build del 25/12/2026 di un ramo derivato (oem-notte-work/site): 1155 pagine, 0 errori withheld_leak. Limite: la coda interna non viene passata alla proiezione (internal_queue_excluded 0), quindi il filtro sulle voci interne è provato solo con dati sintetici (test/laboratory.test.ts:264, 5 su 5)."
+        },
+        {
+          "criterion_it": "Ogni scheda con almeno un'asserzione mostra la vista probatoria.",
+          "status": "partially_met",
+          "evidence": "Conteggio ripetuto con buildWhyWeKnow: 155 eventi su 155 hanno asserzioni e mostrano la vista (events/[id].astro:199). 170 attori su 202 hanno asserzioni ma entities/[id].astro non usa WhyWeKnow. Copertura: 155 schede su 325. Le relazioni non hanno una pagina propria."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "La vista 'Perché lo sappiamo?' copre gli eventi ma non attori e relazioni. Il registro cold case è vuoto (0 voci).",
+      "next_step_it": "Inserire WhyWeKnow in entities/[id].astro quando total_assertions è maggiore di zero e decidere dove mostrarla per le relazioni.",
+      "effort": "S",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Il secondo criterio è troppo severo rispetto agli altri: la vista c'è su tutte le schede evento. In PK-20 una copertura incompleta delle pagine vale partially_met; qui deve valere lo stesso."
+    },
+    {
+      "package": "PK-25-CAL",
+      "title": "Calendario eventi a rischio e dossier",
+      "criteria": [
+        {
+          "criterion_it": "Calendario aggiornato da fonti ufficiali e dossier generati per eventi a rischio.",
+          "status": "not_met",
+          "evidence": "Criterio trovato in docs/roadmap/plan.v1.json, sottopacchetto di PK-25. Non esiste alcun file di calendario in data/ o docs/. aggregateRiskCalendar e buildRiskDossier (src/taxonomies/calendar.ts:55 e 136) ricevono solo voci scritte nel test (test/knowledge-expansion.test.ts:148). Le pagine elezioni/ sono 20 eventi passati filtrati per tema (src/site/stix.ts:421), non un calendario di eventi futuri."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "C'è il codice ma non ci sono dati né un flusso che li aggiorni. Le pagine elezioni possono essere scambiate per il calendario previsto.",
+      "next_step_it": "Creare un file di calendario con date e URL ufficiali aperti e verificati, un comando di aggiornamento e il primo dossier.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Tentata smentita fallita: nessun file di calendario, calendar.ts importato solo dal test, 20 pagine elezioni ricavate da eventi già nel corpus."
+    },
+    {
+      "package": "PK-25",
+      "title": "Tassonomie, catalogo e calendario",
+      "criteria": [
+        {
+          "criterion_it": "Ogni evento classificato o marcato non classificabile.",
+          "status": "not_met",
+          "evidence": "Il campo techniques non esiste in src/model/schemas.ts e nessun file in data/ lo contiene (grep: 0 su 205 eventi). Il manifest ha 10 tecniche, non collegate ad alcun evento."
+        },
+        {
+          "criterion_it": "Accuratezza per categoria misurata sul set di validazione.",
+          "status": "not_met",
+          "evidence": "Nessuna misura: il solo set presente, docs/quality/sets/dev.v1.json, contiene 10 domande con risposta attesa, senza etichette di tecnica."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "Le pagine tecniche/ non usano la tassonomia: mostrano sei temi scritti nel codice (TECHNIQUE_CATALOG, src/site/stix.ts:279), non tecniche DISARM o ATT&CK. Il manifest è letto solo dai test.",
+      "next_step_it": "Aggiungere techniques allo schema evento con il valore 'non classificabile', classificare gli eventi pubblici, poi etichettare un set di validazione e misurare l'accuratezza.",
+      "effort": "L",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Tentata smentita fallita: 0 eventi su 205 con il campo techniques, manifest con 10 tecniche letto solo dal test. TECHNIQUE_CATALOG contiene sei temi."
+    },
+    {
+      "package": "PK-26",
+      "title": "Acquisizione multilingua e registro delle fonti",
+      "criteria": [
+        {
+          "criterion_it": "Fonti attive per francese, tedesco, polacco, ucraino, romeno e lingue baltiche.",
+          "status": "not_met",
+          "evidence": "generateSourceCoverageReport sull'unico manifest reale: 0 fonti del registro consultate su 10. In data/sources solo 2 URL hanno il dominio di una fonte del registro, entrambi VIGINUM (F21 e P07). D7 (docs/roadmap/plan.v1.json) riguarda russo e ucraino. Il piano la indica come requisito del pacchetto, ma non spiega l'assenza delle altre lingue, che ENGINE_PLAN.md:208 considera avviabili da M9."
+        },
+        {
+          "criterion_it": "Rapporto di copertura per paese.",
+          "status": "not_met",
+          "evidence": "La funzione esiste (src/acquisition/source-registry.ts:168) ma nessun comando la chiama e nessun rapporto è salvato. Il test usa corse sintetiche (test/knowledge-expansion.test.ts:227)."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "Il registro è un elenco dichiarato: nessun processo lo legge. Con un solo manifest di corsa la copertura non è misurabile.",
+      "next_step_it": "Aggiungere un comando che produca il rapporto dai manifest e far registrare le fonti consultate a ogni corsa. Al titolare: decidere D7.",
+      "effort": "L",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "blocked_by_owner nasconde un lavoro mancante. D7 riguarda solo russo e ucraino: francese, tedesco, polacco, romeno e lingue baltiche non dipendono nel merito da quella decisione."
+    },
+    {
+      "package": "PK-27",
+      "title": "Piste e cammini temporali",
+      "criteria": [
+        {
+          "criterion_it": "Ogni pista significativa con le cinque spiegazioni valutate o dichiarate non applicabili e un esito.",
+          "status": "not_met",
+          "evidence": "Non esiste alcuna pista: data/leads/ manca. Lo schema impone il vincolo (src/discovery/leads.ts:166) ma è provato solo con piste sintetiche. Le pagine piste/ mostrano domande aperte (web/src/pages/[...lang]/piste/[id].astro), senza spiegazioni concorrenti né esito."
+        },
+        {
+          "criterion_it": "Nessuna pista su combinazioni vietate o relazioni unmapped.",
+          "status": "not_verifiable",
+          "evidence": "Vero solo perché le piste sono zero. Il blocco è provato con dati sintetici (test/knowledge-expansion.test.ts:368, file eseguito, 9 su 9); findTemporalPaths non è chiamata fuori dai test."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "La collezione prevista non esiste e il modulo non è chiamato da alcun comando. Il nome 'piste' sul sito indica un oggetto diverso da quello del piano.",
+      "next_step_it": "Creare data/leads/ con validazione in pnpm validate e portare due o tre piste reali fino a un esito.",
+      "effort": "L",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Tentata smentita fallita: data/leads/ non esiste e leads.ts è importato solo dal test. Il secondo criterio resta non verificabile, perché le piste sono zero."
+    },
+    {
+      "package": "PK-28",
+      "title": "Ricerca ibrida",
+      "criteria": [
+        {
+          "criterion_it": "Confronto con la sola ricerca testuale sul set di validazione: precision@k, recall@k, nDCG@k, latenza, costo, conservazione dei caveat.",
+          "status": "not_met",
+          "evidence": "Il valutatore esiste (src/search/hybrid.ts:346), ma l'unica esecuzione è nel test, con due testi inventati e una domanda (test/knowledge-expansion.test.ts:468). Nessun rapporto in docs/quality e nessun uso del set dev.v1.json."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "Nessun indice viene costruito sui dati reali: hybrid.ts è importato solo dal test. La parte vettoriale è un calcolo locale su frammenti di testo (oem-local-ngram-v1), non un modello semantico: il vantaggio su terminologia diversa o tra lingue non è dimostrato.",
+      "next_step_it": "Costruire l'indice sui record pubblici, preparare domande con record rilevanti attesi, dichiarare prima il compromesso accettabile e salvare il confronto.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Tentata smentita fallita: hybrid.ts è importato solo dal test. In più il costo nel confronto è una costante scritta nel codice (0,0002 e 0,00005 per domanda), non una misura."
+    },
+    {
+      "package": "PK-29",
+      "title": "Motore delle dipendenze strategiche",
+      "criteria": [
+        {
+          "criterion_it": "Almeno due filiere modellate con fonti.",
+          "status": "partially_met",
+          "evidence": "Le filiere sono due, terre rare e gas (docs/dependencies/supply-chains.v1.json). Le fonti sono solo nomi generici, per esempio 'Eurostat Comext HS 850511' o 'ACER / ENTSO-G', senza URL, data di accesso o ID in data/sources. I valori non sono quindi verificabili dal repository."
+        },
+        {
+          "criterion_it": "Un caso di prova sulla propagazione delle conseguenze.",
+          "status": "met",
+          "evidence": "test/knowledge-expansion.test.ts:571, eseguito: sul catalogo del repository vengono generate due domande di propagazione. Ripetuto con uno script: 2 di propagazione e 1 di dipendenza condivisa. È una prova del meccanismo, non dei valori."
+        },
+        {
+          "criterion_it": "Test che non produca conclusioni causali non supportate.",
+          "status": "partially_met",
+          "evidence": "I test controllano che la prima dipendenza condivisa finisca con un punto interrogativo e che la prima propagazione abbia falsificatori. Nessun test cerca affermazioni causali o di intenzione ostile in tutto l'output."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "I generatori non entrano nella coda: shared_dependency ed economic_propagation compaiono solo in src/dependencies/engine.ts, non nel registro dei generatori. Valori senza fonte apribile.",
+      "next_step_it": "Collegare ogni indicatore a una fonte con URL aperto o metterlo a non disponibile. Poi registrare i due generatori in modalità di prova.",
+      "effort": "M",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Tentata smentita fallita: engine.ts è importato solo dal test e i due metodi non compaiono in altri file di src. Le fonti sono nomi senza URL."
+    },
+    {
+      "package": "PK-30",
+      "title": "Proiezioni pubbliche delle nuove capacità",
+      "criteria": [
+        {
+          "criterion_it": "check:seo e test di parità verdi.",
+          "status": "met",
+          "evidence": "check-seo.ts eseguito su dist-before, costruita dal commit 768b3d1: 1155 pagine, 0 errori, 1667 avvisi. Tra quel commit e il ramo corrente web/, src/ e packages/ non cambiano (git diff vuoto). Parità: test/contracts.test.ts 5 su 5; verifyParity ripetuta con 464 pagine HTML reali dà 911 record controllati e 0 differenze. Limite: il test in CI usa una sola pagina HTML finta."
+        },
+        {
+          "criterion_it": "Revisione del titolare sulle pagine del Laboratorio.",
+          "status": "blocked_by_owner",
+          "evidence": "Nessuna revisione registrata in docs/roadmap/progress/PK-30.json. Le pagine sono già pubbliche: laboratorio/, situazione/ e brief/ rispondono 200 (curl del 25/12/2026)."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "Consegne mancanti: RSS dei brief (nessun feed in web/src e nessun brief pubblicato), cronologia a due assi e vista 'cosa si sapeva al giorno X'. Le pagine del Laboratorio sono online prima della revisione richiesta.",
+      "next_step_it": "Al titolare: rivedere le pagine del Laboratorio. Poi aggiungere il feed con il primo brief e la vista sugli snapshot, oppure togliere queste consegne dal piano.",
+      "effort": "L",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Il primo criterio è soddisfatto: la build del codice corrente esiste ed è verde. L'assenza di check:seo in CI è un difetto di PK-20, non di questo criterio."
+    },
+    {
+      "package": "PK-31",
+      "title": "Traduzioni europee",
+      "criteria": [
+        {
+          "criterion_it": "Livelli L1-L3 completi nella prima lingua.",
+          "status": "not_met",
+          "evidence": "Nessun testo in francese (0 file in data/) e LANGUAGES ammette solo it ed en (src/model/vocabularies.ts). ENGINE_PLAN.md dice che D11 blocca la pubblicazione e non lo sviluppo; D7 riguarda russo e ucraino. I livelli L1-L3 potevano essere preparati."
+        },
+        {
+          "criterion_it": "Zero machine_flagged pubblicati.",
+          "status": "partially_met",
+          "evidence": "Nessun record porta lo stato machine_flagged, ma lo schema non lo ammette (TRANSLATION_STATUSES: machine, reviewed) e il controllo non gira mai. Eseguito ora checkTranslationQualifiers sui testi inglesi pubblici: 8 segnalati su 1496, in 8 record. Letti uno a uno sembrano falsi allarmi (per esempio 4° e 4th), quindi non provano errori di traduzione, ma il criterio non è garantito."
+        },
+        {
+          "criterion_it": "Nessuna traduzione superata indicizzata.",
+          "status": "met",
+          "evidence": "Per l'inglese, unica traduzione esistente, la validazione rifiuta una traduzione superata (src/pipeline/validate.ts:162, src/pipeline/translations.ts:51) e pnpm validate è in CI. Per le altre lingue la politica di fallback (src/i18n/fallback.ts) non è collegata al sito."
+        },
+        {
+          "criterion_it": "Budget di build rispettato.",
+          "status": "partially_met",
+          "evidence": "node src/cli/check-i18n-budget.ts eseguito: OK, 1344 pagine. I tempi però sono stimati (0,015 secondi per pagina) e le pagine sono contate dai record, compresi i trattenuti. Una build reale ha 1155 pagine HTML. Il comando non è in CI, come invece chiede il piano."
+        }
+      ],
+      "usage_class": "cli_only",
+      "main_defect_it": "Predisposizione senza lingua: fallback.ts e qualifier-check.ts sono chiamati solo dai test, budget.ts e multilingual.ts solo dal comando del budget. Il controllo semantico non è applicato alle traduzioni inglesi già pubblicate.",
+      "next_step_it": "Avviare L1 in francese (interfaccia e glossario) dietro il blocco di pubblicazione e misurare il budget sulla build reale in CI. Al titolare: D7 e D11.",
+      "effort": "L",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Tre errori. La classe non è tests_only: budget.ts e multilingual.ts sono usati da pnpm check:i18n-budget. Il met su machine_flagged è vuoto: il controllo non è mai stato applicato e, se applicato, segnala testi pubblicati. Il primo criterio non è bloccato dal titolare: D11 blocca la pubblicazione, non lo sviluppo, e D7 non riguarda il francese."
+    },
+    {
+      "package": "PK-33",
+      "title": "Dataset osservativo pilota",
+      "criteria": [
+        {
+          "criterion_it": "Acquisizione attiva con criteri invariati e copertura documentata.",
+          "status": "not_met",
+          "evidence": "Nessuna osservazione raccolta: PilotObservation e subsea_cable_baltic compaiono solo in src/statistics/observational-pilot.ts e nel test. Non esistono file di dataset, criteri di raccolta applicati o registro di copertura. Il test usa osservazioni inventate (test/statistics-scenarios.test.ts:209)."
+        },
+        {
+          "criterion_it": "Passaggio a PK-34 subordinato al Data Readiness Gate.",
+          "status": "partially_met",
+          "evidence": "Con un gate non superato il metodo si ferma (test/statistics-scenarios.test.ts:266, file eseguito, 10 su 10). Prova contraria: runSequentialDetection risponde executed anche con una decisione valida per un altro metodo (pk36_hawkes_process) e con un oggetto che contiene solo activated: true. gate_decision non è convalidato (src/statistics/sequential.ts:62 e 157). Il piano chiede un gate per ciascun metodo. Oggi nessun flusso chiama questi metodi."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "Manca il dato, non il modulo. L'acquisizione doveva partire da M9 perché richiede tempo: ogni mese di ritardo sposta in avanti il gate.",
+      "next_step_it": "Scegliere un solo dominio, verificare una fonte pubblica con denominatore, scrivere i criteri e raccogliere la prima serie con il registro di copertura.",
+      "effort": "L",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Il met sul gate non regge: il blocco si fida della decisione ricevuta e non controlla per quale metodo è stata presa."
+    },
+    {
+      "package": "PK-37",
+      "title": "Sala situazione descrittiva",
+      "criteria": [
+        {
+          "criterion_it": "Nessun contenuto non pubblicabile.",
+          "status": "met",
+          "evidence": "buildSituationRoom eseguita sui dati reali: 0 ID trattenuti su 203. La pagina parte dal modello già filtrato (web/src/lib/model.ts:24). check:seo su una build di un ramo derivato: 0 errori withheld_leak."
+        },
+        {
+          "criterion_it": "Ogni elemento rimanda alla sua scheda con caveat.",
+          "status": "partially_met",
+          "evidence": "40 collegamenti su 40 a eventi, dossier, relazioni e risposte portano a record pubblici. Due scarti: le domande aperte mostrano la sigla E5 ma non il limite attuale, che la proiezione fornisce (situazione.astro, sezione Domande aperte); le relazioni portano alla scheda dell'attore, perché non ne hanno una propria."
+        }
+      ],
+      "usage_class": "production",
+      "main_defect_it": "La consegna 'aggiornamenti probatori' manca: al suo posto la pagina mostra le prime 8 relazioni per ID (da G-0001 a G-0008), sotto il titolo corretto 'Relazioni documentate' ma senza dire che è una selezione per ID. I dossier sono eventi del tema elezioni. Per i brief c'è solo il rimando a un archivio ancora vuoto.",
+      "next_step_it": "Ricavare gli aggiornamenti dalla storia dei dati (src/site/history.ts) o togliere la sezione. Mostrare il limite attuale accanto a ogni domanda.",
+      "effort": "S",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Il difetto principale è descritto male: la pagina non parla di aggiornamenti, il titolo della sezione è 'Relazioni documentate (E1-E3)'. Stati confermati, anche sulla build del codice corrente (0 errori withheld_leak)."
+    },
+    {
+      "package": "PK-38",
+      "title": "Prova a ritroso avanzata e scenari",
+      "criteria": [
+        {
+          "criterion_it": "Almeno uno scenario end-to-end completo.",
+          "status": "not_met",
+          "evidence": "runEndToEndScenario (src/statistics/scenarios.ts:213) non esegue alcuna fase: confronta due testi forniti da chi la chiama. Nel test valore atteso e osservato sono scritti a mano e uguali (test/statistics-scenarios.test.ts:497). Acquisizione, discovery, verifica, rettifica e pubblicazione reali non vengono attraversate."
+        },
+        {
+          "criterion_it": "Test di interruzione e ripristino.",
+          "status": "not_met",
+          "evidence": "runInterruptionRecoveryTest (src/statistics/scenarios.ts:166) simula l'interruzione scorrendo elenchi in memoria. Nessun processo reale viene fermato e ripreso."
+        },
+        {
+          "criterion_it": "Assenza di leakage nelle prove storiche.",
+          "status": "not_met",
+          "evidence": "filterDatasetAsOf sui dati reali al 01/06/2024: restano 220 attori su 220, 185 fonti su 185 e 11 relazioni che citano anche eventi successivi. L'effetto arriva ai risultati: 10 candidati su 221 rimandano a eventi futuri (16 su 304 al 01/01/2025, 12 su 337 al 01/01/2026). Il controllo runZeroLeakageHistoricalCheck è provato solo su tre record inventati. Limite: la ricostruzione parziale è dichiarata nel rapporto."
+        }
+      ],
+      "usage_class": "tests_only",
+      "main_defect_it": "Lo scenario è una simulazione che si conferma da sola. La prova a ritroso (cli_only, di PK-14) lascia passare conoscenza futura attraverso attori, fonti e relazioni senza data, pur chiamando il filtro 'zero leakage'.",
+      "next_step_it": "Scrivere uno scenario che chiami i moduli reali su una cartella temporanea, con un'interruzione vera. Nel filtro storico escludere attori e fonti noti solo da eventi successivi, o contarli come limite.",
+      "effort": "L",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "partially_met attenua un fallimento misurato: il criterio chiede assenza di leakage e il leakage c'è, anche nei risultati prodotti."
+    }
+  ]
+}
