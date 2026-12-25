@@ -116,6 +116,43 @@ class Acquisition(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "overlap"):
             a.render(self.packet, self.day)
 
+    def test_historical_packet_without_previous_end(self):
+        self.assertNotIn("previous_end", self.packet)
+        self.packet["window"] = {"start": "2026-11-30", "end": self.day}
+        a.render(self.packet, self.day)
+        self.packet["window"]["start"] = "2026-12-01"
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            a.render(self.packet, self.day)
+
+    def test_archive_baseline_keeps_search_end_and_cutoff_apart(self):
+        source = dict(coverage=dict(start="2026-11-30", end="2026-12-20"), exhaustive_cutoff="2026-12-03")
+        names = [dict(name=f"Fonte_{n}.proposals.json") for n in (9, 25, 26)]
+        with patch("acquisition.api", return_value=names) as api, patch(
+                "acquisition.read", return_value=(json.dumps(dict(source=source)).encode(), "f")) as read:
+            self.assertEqual(a.archive_baseline(self.sha), (26, "2026-12-20", "2026-12-03"))
+            self.assertTrue(api.call_args.args[0].endswith("?ref=" + self.sha))
+            read.assert_called_once_with(a.ROOT + "Fonte_26.proposals.json", self.sha)
+
+    def writer(self, start, end, previous_end):
+        """Run the writer up to the branch check, against the baseline of current main."""
+        packet = dict(self.packet, window=dict(start=start, end=end), cutoff="1999-01-01", previous_end="2099-01-01")
+        source = dict(coverage=dict(end=previous_end), exhaustive_cutoff="2026-12-03")
+        with patch("acquisition.ref", return_value=self.sha), patch("acquisition.pages", return_value=[]), \
+                patch("acquisition.api", side_effect=lambda path: [{"name": "Fonte_27.proposals.json"}]
+                      if path.startswith("contents") else {"behind_by": 0}), \
+                patch("acquisition.read", side_effect=lambda path, sha: (json.dumps(
+                    packet if path.startswith("docs/") else dict(source=source)).encode(), "")), \
+                patch("acquisition.verify_pair", side_effect=RuntimeError("reached")) as pair:
+            with self.assertRaisesRegex(RuntimeError, "reached"):
+                a.deliver(self.day, self.sha, self.main)
+            return json.loads(pair.call_args.args[1][a.ROOT + "Fonte_28.proposals.json"])["source"]
+
+    def test_writer_ignores_dates_in_packet(self):
+        source = self.writer("2026-12-11", self.day, "2026-12-14")
+        self.assertEqual((source["exhaustive_cutoff"], source["baseline_source"]), ("2026-12-03", "S27"))
+        with self.assertRaisesRegex(a.InvalidPacket, "missing overlap"):
+            self.writer("2026-12-12", self.day, "2026-12-14")
+
     def test_cutoff_independent_of_report(self):
         source = {"coverage": {"end": self.day}, "file": "edited.md"}
         self.assertEqual(a.baseline_dates(source, 26)[1], "2026-12-03")
