@@ -45,6 +45,7 @@
     --sq-mask: var(--sq-corner);
     --sq-r: 16px;
     --sq-line: 1px;
+    --sq-ring: 8px; /* reset here: a chip must not inherit the ring of its card */
     isolation: isolate;
     background-clip: text !important;
     -webkit-background-clip: text !important;
@@ -58,7 +59,7 @@
     .atlas-zoom button,
     .btn,
     .seg,
-    .card:not(pre, .card-test, .dossier-rail),
+    .card:not(pre, .card-test),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -195,7 +196,7 @@
     .glossary-item
   )::before {
     inset: calc(-1 * var(--sq-line));
-    border: var(--sq-ring, 8px) solid;
+    border: var(--sq-ring) solid;
     border-color: inherit;
     -webkit-mask-box-image-width: var(--sq-r);
   }

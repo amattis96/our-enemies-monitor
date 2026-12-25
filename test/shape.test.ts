@@ -19,4 +19,24 @@ describe("rounded corners", () => {
     );
     expect(squirclePath(0, 0, 40, 20, 99)).toBe(squirclePath(0, 0, 40, 20, 10));
   });
+
+  it("anchors every painted layer to its own box", () => {
+    const css = readFileSync("web/src/styles/corners.css", "utf8");
+    const selectors = (marker: string) => {
+      const block =
+        css
+          .slice(0, css.indexOf(marker))
+          .split(/:(?:is|where)\(\n/)
+          .at(-1) ?? "";
+      return block
+        .slice(0, block.lastIndexOf("\n  )"))
+        .split(/,\n/)
+        .map((line) => line.trim());
+    };
+    const painted = selectors("--sq-mask: var(--sq-corner)");
+    // These two are already absolutely positioned.
+    const positioned = [...selectors("position: relative"), "dialog.palette", ".select-panel"];
+    expect(painted.length).toBeGreaterThan(20);
+    expect(painted.filter((selector) => !positioned.includes(selector))).toEqual([]);
+  });
 });
