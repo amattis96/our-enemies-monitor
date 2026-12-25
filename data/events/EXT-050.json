@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Danimarca: PET attribuisce a intelligence russa un presunto tentativo di omicidio sventato a settembre"
+    "it": "Danimarca: PET attribuisce a intelligence russa un presunto tentativo di omicidio sventato a settembre",
+    "en": "Denmark: PET attributes to Russian intelligence an alleged assassination attempt foiled in September"
   },
   "description": {
-    "it": "Il 25 settembre 2026 la polizia danese ha arrestato tre persone in auto a Hellerup, trovando due pistole e due coltelli, e una quarta persona più tardi. Il 20 novembre il tribunale di Lyngby ha esteso per due sospettati i presupposti della custodia cautelare ai reati di tentato omicidio e assistenza a un servizio di intelligence straniero. La responsabilità penale resta da accertare."
+    "it": "Il 25 settembre 2026 la polizia danese ha arrestato tre persone in auto a Hellerup, trovando due pistole e due coltelli, e una quarta persona più tardi. Il 20 novembre il tribunale di Lyngby ha esteso per due sospettati i presupposti della custodia cautelare ai reati di tentato omicidio e assistenza a un servizio di intelligence straniero. La responsabilità penale resta da accertare.",
+    "en": "On 25 September 2026 the Danish police arrested three people in a car in Hellerup, finding two pistols and two knives, and a fourth person later. On 20 November the Lyngby court extended, for two suspects, the grounds for pre-trial detention to the offences of attempted murder and assisting a foreign intelligence service. Criminal responsibility remains to be established."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "justice"
   ],
   "geography": {
-    "it": "Hellerup e Charlottenlund, Zelanda settentrionale, Danimarca"
+    "it": "Hellerup e Charlottenlund, Zelanda settentrionale, Danimarca",
+    "en": "Hellerup and Charlottenlund, North Zealand, Denmark"
   },
   "places": [
     "DK"
   ],
   "evidence_note": {
-    "it": "E1: comunicazione della polizia su arresti e decisione cautelare; E2: valutazione PET sull'origine russa; E4: responsabilità individuali contestate, senza condanna."
+    "it": "E1: comunicazione della polizia su arresti e decisione cautelare; E2: valutazione PET sull'origine russa; E4: responsabilità individuali contestate, senza condanna.",
+    "en": "E1: police statement on arrests and the detention decision; E2: PET assessment of the Russian origin; E4: alleged individual responsibilities, without conviction."
   },
   "evidence_level": "E1",
   "publisher": "Nordsjællands Politi",
@@ -50,7 +54,14 @@
       "Sidecar note: 25 settembre è la data dell'intervento di polizia; la nuova attribuzione e decisione cautelare sono del 20 novembre.",
       "Sidecar note: Due sospettati sono oggetto dell'estensione cautelare, non quattro; non assegnare responsabilità individuali accertate.",
       "Sidecar note: Controllare deduplicazione su tutti gli eventi prima dell'allocazione canonica."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "b7c5da9ec6844d5d",
+        "target_hash": "bd7670e1d9bb5ec0"
+      }
+    }
   },
   "provenance": []
 }

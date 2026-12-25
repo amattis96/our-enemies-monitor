@@ -2,7 +2,8 @@
   "id": "WEB-EXT-089",
   "type": "external_reference",
   "title": {
-    "it": "EU proposes fresh $49 billion loan for Ukraine as war costs mount"
+    "it": "EU proposes fresh $49 billion loan for Ukraine as war costs mount",
+    "en": "EU proposes fresh $49 billion loan for Ukraine as war costs mount"
   },
   "publisher": "Associated Press",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S18 R02] S18 reference R02, published 2026-11-18."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "e6d2d5433e91d3ec",
+        "target_hash": "e6d2d5433e91d3ec"
+      }
+    }
   },
   "provenance": []
 }

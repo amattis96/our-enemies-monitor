@@ -2,7 +2,8 @@
   "id": "WEB-EXT-077",
   "type": "external_reference",
   "title": {
-    "it": "UPDATE: Premierul Luca Niculescu, după ce trei nave au fost lovite de drone între Sulina și Sfântu Gheorghe"
+    "it": "UPDATE: Premierul Luca Niculescu, după ce trei nave au fost lovite de drone între Sulina și Sfântu Gheorghe",
+    "en": "UPDATE: Prime Minister Luca Niculescu, after three ships were hit by drones between Sulina and Sfântu Gheorghe"
   },
   "publisher": "Euronews Romania",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S15 R06] S15 reference R06, published 2026-11-15."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "6b2b75eb4e9ba4ac",
+        "target_hash": "dbdcbf986b6959b8"
+      }
+    }
   },
   "provenance": []
 }

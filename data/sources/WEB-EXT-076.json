@@ -2,7 +2,8 @@
   "id": "WEB-EXT-076",
   "type": "external_reference",
   "title": {
-    "it": "Three ships struck by drones in Black Sea near Romanian shipping canal, PM says"
+    "it": "Three ships struck by drones in Black Sea near Romanian shipping canal, PM says",
+    "en": "Three ships struck by drones in Black Sea near Romanian shipping canal, PM says"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S15 R05] S15 reference R05, published 2026-11-15."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "f666c3039eefa7cf",
+        "target_hash": "f666c3039eefa7cf"
+      }
+    }
   },
   "provenance": []
 }

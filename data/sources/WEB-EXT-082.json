@@ -2,7 +2,8 @@
   "id": "WEB-EXT-082",
   "type": "external_reference",
   "title": {
-    "it": "EU expands Russia sanctions list by 145 names and entities"
+    "it": "EU expands Russia sanctions list by 145 names and entities",
+    "en": "EU expands Russia sanctions list by 145 names and entities"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S16 R05] S16 reference R05, published 2026-11-16."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "9923148abb4d2c9d",
+        "target_hash": "9923148abb4d2c9d"
+      }
+    }
   },
   "provenance": []
 }

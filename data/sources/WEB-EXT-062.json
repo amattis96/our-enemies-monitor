@@ -2,7 +2,8 @@
   "id": "WEB-EXT-062",
   "type": "external_reference",
   "title": {
-    "it": "Ukraine's Zelenskiy escalates criticism of SpaceX over speed caps"
+    "it": "Ukraine's Zelenskiy escalates criticism of SpaceX over speed caps",
+    "en": "Ukraine's Zelenskiy escalates criticism of SpaceX over speed caps"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S13 R02] S13 reference R02, published 2026-11-14."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "93fc848572d7e7ce",
+        "target_hash": "93fc848572d7e7ce"
+      }
+    }
   },
   "provenance": []
 }

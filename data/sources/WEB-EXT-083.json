@@ -2,7 +2,8 @@
   "id": "WEB-EXT-083",
   "type": "external_reference",
   "title": {
-    "it": "Jointly with Defence Forces, SSU strikes Crimean bridge: one arch and road span completely destroyed"
+    "it": "Jointly with Defence Forces, SSU strikes Crimean bridge: one arch and road span completely destroyed",
+    "en": "Jointly with Defence Forces, SSU strikes Crimean bridge: one arch and road span completely destroyed"
   },
   "publisher": "Security Service of Ukraine (SBU)",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S17 R01] S17 reference R01, published 2026-11-17."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "93c87ca801deb843",
+        "target_hash": "93c87ca801deb843"
+      }
+    }
   },
   "provenance": []
 }

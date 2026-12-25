@@ -2,7 +2,8 @@
   "id": "WEB-EXT-109",
   "type": "external_reference",
   "title": {
-    "it": "Russian sabotage attacks in Europe up 16%, IISS says"
+    "it": "Russian sabotage attacks in Europe up 16%, IISS says",
+    "en": "Russian sabotage attacks in Europe up 16%, IISS says"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S23 R06] S23 reference R06, published 2026-11-27."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "11a113bc6187543d",
+        "target_hash": "11a113bc6187543d"
+      }
+    }
   },
   "provenance": []
 }
