@@ -30,6 +30,12 @@ def iso(value):
     return value
 
 
+def require_overlap(previous_end, start, reason="missing overlap"):
+    """Three days before the end of the previous search, not before the exhaustive cutoff."""
+    days = (dt.date.fromisoformat(iso(previous_end)) - dt.date.fromisoformat(iso(start))).days
+    require(days >= 3, reason)
+
+
 def single(p, day):
     d = p["delivery"]
     require(d["version"] == 1 and p["day"] == iso(day), "packet day/version")
@@ -41,7 +47,9 @@ def single(p, day):
     path = stem + "_Aggiornamento_OSINT_" + day + ".md"
     title = f"Fonte_{num} | Aggiornamento OSINT mirato | {day}"
     start, end = iso(p["window"]["start"]), iso(p["cutoff"])
-    require((dt.date.fromisoformat(iso(p.get("previous_end", end))) - dt.date.fromisoformat(start)).days >= 3, "missing overlap")
+    # Callers derive previous_end from the archived baseline. Only packets that
+    # predate targeted searches lack it: there the two dates coincide.
+    require_overlap(p.get("previous_end", end), start)
     until = iso(p["window"].get("end", day))
     require(end <= until <= day and start <= iso(d["date"]) <= until, "coverage")
     require(d["level"] in ("E1", "E2") and d["type"] in ("NEW_POLICY", "NEW_EVENT"), "scope")
@@ -175,6 +183,16 @@ def baseline_dates(source, n):
     return previous, cutoff
 
 
+def archive_baseline(sha):
+    """Number, search end and exhaustive cutoff of the latest source archived at a commit."""
+    names = api("contents/sources/incremental?ref=" + sha)
+    ids = [int(m[1]) for x in names if (m := re.match(r"Fonte_(\d+)[_.]", x["name"]))]
+    require(len(names) < 1000 and ids, "missing or truncated archive")
+    number = max(ids)
+    source = json.loads(read(ROOT + f"Fonte_{number}.proposals.json", sha)[0])["source"]
+    return (number, *baseline_dates(source, number))
+
+
 def failure_status(count, error):
     attempt = min(3, count + 1)
     label = "INVALID" if attempt == 3 else "RETRY"
@@ -207,17 +225,12 @@ def deliver(day, packet_sha, main):
         raise InvalidPacket("invalid JSON, size or base") from exc
     require(api("compare/" + p["base"] + "..." + main + "?per_page=1")["behind_by"] == 0,
             "packet base outside main")
-    names = api("contents/sources/incremental?ref=" + main)
-    ids = [int(m[1]) for x in names if (m := re.match(r"Fonte_(\d+)[_.]", x["name"]))]
-    require(len(names) < 1000 and ids, "missing or truncated archive")
-    number = max(ids) + 1
+    latest, p["previous_end"], p["cutoff"] = archive_baseline(main)
+    number = latest + 1
     branch = f"research/fonte-{number}-{day}"
-    baseline = json.loads(read(ROOT + f"Fonte_{number-1}.proposals.json", main)[0])["source"]
-    p["previous_end"], p["cutoff"] = baseline_dates(baseline, number - 1)
     try:
         if modern and p.get("negative"):
-            if (dt.date.fromisoformat(p["previous_end"]) - dt.date.fromisoformat(p["window"]["start"])).days < 3:
-                raise ValueError("missing negative overlap")
+            require_overlap(p["previous_end"], p["window"]["start"], "missing negative overlap")
             return "NEGATIVE_DOCUMENTED pending review"
         p["delivery"]["baseline"] = f"S{number-1}"
         files = render(p, day)

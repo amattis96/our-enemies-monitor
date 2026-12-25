@@ -81,3 +81,14 @@ Job timeouts are six minutes longer to contain that budget. No decision, permiss
 PR #120 stayed in PENDING_CHECKS through four Task C handoffs because reading the whole archive exceeds the tool calls of one ChatGPT run. The precheck now adds `archive_comparison` for every added event or proposed event. On trusted main it searches all files under data/ and sources/ for the same reference URLs, lists events on the same date, and scores every archived event, proposal and Markdown source paragraph of at least 80 characters by shared words. It lists the ten closest passages and states the base, file count and passage count.
 
 This settles the coverage of the lexical search, not the verdict. A paraphrase with few shared words can rank low. When base and head match the live PR, C reads the listed records, decides whether they describe the same fact, and searches again where the wording could differ. C need not open every remaining file one by one. Source verification, cutoff, limits, both checks and the READY_FOR_D conditions are unchanged.
+
+## Baseline dates and recovery, 25 December 2026
+
+The valid contribution for 22 December was refused twice with "missing overlap". The archive has two different dates: the end of the previous search (S26, 20 December), which the overlap uses, and the exhaustive cutoff (3 December), which a targeted search never advances. The preflight did not pass the first one, so the check fell back to the second: a window starting on 17 December gave an overlap of -14 days instead of 3. The worker could not fix it, and the carried day kept the slots of 23 and 24 December.
+
+- Before the preflight, GitHub reads the latest source archived at the packet base and derives both dates with `baseline_dates`. It also checks that the base belongs to main and that the order names that source. The dates in the order and in the contribution are ignored.
+- The rule is unchanged: at least three days before the end of the previous search. For S26 a window from 17 December is accepted, one from 18 December is refused. The cutoff stays 3 December. Packets that predate targeted searches have no `previous_end`; there the two dates coincide.
+- A defect of the order (base, baseline, window, overlap) is not a defect of the contribution. The worker gets no request it cannot satisfy. A defective past order is reported and the current day proceeds. A defective order for today leaves the input idle and fails the job.
+- Past days of the last 14 are completed only when their stored contributions pass every current check, including deduplication. No new work is assigned to them: a day without contributions stays a gap. The writer then applies its own checks and opens an ordinary source PR for Task C. Nothing is integrated or published by this step.
+
+No prompt, schedule, evidence rule or review step changed. Rollback by reverting the PR.

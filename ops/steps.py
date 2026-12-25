@@ -16,6 +16,11 @@ from supervisor import REPO, ROME, api, pages, read, receipt
 WORK = "docs/automation/work/"
 MAIN = os.getenv("GITHUB_SHA")
 TODAY = dt.datetime.now(ROME).date().isoformat()
+RECOVERY_DAYS = 14
+
+
+class InvalidOrder(ValueError):
+    """The order itself is defective: no contribution of the worker can fix it."""
 
 
 def encode(obj):
@@ -69,6 +74,7 @@ def request(kind, step, key, payload, validate, limit, replay_only=False):
                 job["replace_sha"] = blob
                 job["feedback"] = ("Correggi: " + str(exc)[:65])
     if replay_only:
+        print("not replayed", step, key, job.get("feedback", "no stored output"))
         return None
     content = encode(job)
     check(len(content.encode()) <= 4096, "oversized " + step)
@@ -120,19 +126,73 @@ def choose(items, corpus, window):
 def acquisition():
     tip = ac.ref("automation/steps-A")
     prior = orders.carry_day(read(WORK + "A.in.json", tip)[0], TODAY) if tip else None
-    if prior and process_day(prior):
+    waiting = False
+    if prior:
+        try:
+            waiting = process_day(prior)
+        except InvalidOrder as exc:
+            # A defective past order must not consume the slots of the following days.
+            print("INVALID order", prior, exc)
+    try:
+        if not waiting:
+            process_day(TODAY)
+    finally:
+        recover(tip, (prior, TODAY))
+
+
+def recover(tip, handled):
+    """Complete past days from contributions already stored. Never assigns new work."""
+    if not tip:
         return
-    process_day(TODAY)
+    first = (dt.date.fromisoformat(TODAY) - dt.timedelta(days=RECOVERY_DAYS)).isoformat()
+    names = [x["name"] for x in api("contents/" + WORK.rstrip("/") + "?ref=" + tip)]
+    days = {m[1] for n in names if (m := re.fullmatch(r"A-(\d{4}-\d\d-\d\d)-[0-9a-f]{16}\.out\.json", n))}
+    for day in sorted(days):
+        if max(first, orders.START) <= day < TODAY and day not in handled:
+            try:
+                process_day(day, replay_only=True)
+            except InvalidOrder as exc:
+                print("INVALID order", day, exc)
 
 
-def process_day(day):
+def trusted_order(day, tip):
+    """Decode an order and derive its dates from the archive at its base, never from the order."""
+    try:
+        order = orders.decode(read(orders.path(day), tip)[0], day)
+        if order["state"] == "complete":
+            return order
+        window = order["window"]
+        check(ac.iso(window["start"]) <= ac.iso(window["end"]) <= day, "window")
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise InvalidOrder(str(exc)) from exc
+    base = order["base"]
+    if api("compare/" + base + "..." + MAIN + "?per_page=1")["behind_by"]:
+        raise InvalidOrder("base outside main")
+    number, previous_end, cutoff = ac.archive_baseline(base)
+    if order.get("baseline") != f"S{number}":
+        raise InvalidOrder("baseline is not the latest source at base")
+    try:
+        ac.require_overlap(previous_end, window["start"])
+        check(cutoff <= window["end"], "coverage")
+    except ValueError as exc:
+        raise InvalidOrder(str(exc)) from exc
+    return dict(order, previous_end=previous_end, cutoff=cutoff)
+
+
+def process_day(day, replay_only=False):
     # Rebuild from the dated packet and validated collection, never trust the pointer payload.
     branch = ac.PREFIX + day
     tip = ac.ref(branch)
     if not tip:
         return idle("A") if day == TODAY else False
     path = orders.path(day)
-    order = orders.decode(read(path, tip)[0], day)
+    try:
+        order = trusted_order(day, tip)
+    except InvalidOrder:
+        if day == TODAY:
+            # Never leave a request open that cannot be satisfied, and fail visibly.
+            idle("A")
+        raise
     if order["state"] == "complete":
         return idle("A") if day == TODAY else False
     window = order["window"]
@@ -183,9 +243,11 @@ def process_day(day):
                       themes=[], geography="", basis="", limits="", dedup="", related=[],
                       references=[dict(title="", publisher="", date="", locator="")]*2)
         complete = request("A", "verify", key, dict(candidate=candidate, schema=schema,
-                           themes=order["themes"], context=order.get("reason", "")[:250]), verify, 2048)
+                           themes=order["themes"], context=order.get("reason", "")[:250]), verify, 2048,
+                           replay_only=replay_only)
     if complete:
-        for old in ("recent", "reason", "progress", "instructions", "schema"):
+        # previous_end stays out of the packet: the writer derives it again from current main.
+        for old in ("recent", "reason", "progress", "instructions", "schema", "previous_end"):
             complete.pop(old, None)
         put(branch, tip, {path: encode(complete)}, "work: complete " + key)
         if day == TODAY:
