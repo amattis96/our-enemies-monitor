@@ -75,3 +75,9 @@ Between 16:39 and 16:41 UTC the GitHub API answered HTTP 503 and failed seven ru
 - Waits grow from 5 to 60 seconds within a budget of about five minutes per job. A longer outage still fails the run.
 
 Job timeouts are six minutes longer to contain that budget. No decision, permission, schedule, review or publication rule changed. The step text must be identical everywhere (test/gh-retry.test.ts). Rollback by reverting the PR.
+
+## Archive comparison in the precheck, 22 December 2026
+
+PR #120 stayed in PENDING_CHECKS through four Task C handoffs because reading the whole archive exceeds the tool calls of one ChatGPT run. The precheck now adds `archive_comparison` for every added event or proposed event. On trusted main it searches all files under data/ and sources/ for the same reference URLs, lists events on the same date, and scores every archived event, proposal and Markdown source paragraph of at least 80 characters by shared words. It lists the ten closest passages and states the base, file count and passage count.
+
+This settles the coverage of the lexical search, not the verdict. A paraphrase with few shared words can rank low. When base and head match the live PR, C reads the listed records, decides whether they describe the same fact, and searches again where the wording could differ. C need not open every remaining file one by one. Source verification, cutoff, limits, both checks and the READY_FOR_D conditions are unchanged.
