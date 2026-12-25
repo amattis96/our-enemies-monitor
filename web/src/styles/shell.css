@@ -220,7 +220,13 @@ body {
     display: none;
   }
 }
-@media (min-width: 90rem) {
+/* The longer English labels need the icons' room until the header is wide enough. */
+@media (min-width: 73.75rem) and (max-width: 85.9375rem) {
+  .primary-nav a svg {
+    display: none;
+  }
+}
+@media (min-width: 96rem) {
   .search-trigger {
     min-width: 13rem;
     justify-content: flex-start;
