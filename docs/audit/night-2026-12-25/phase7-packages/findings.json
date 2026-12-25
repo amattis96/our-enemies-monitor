@@ -362,7 +362,7 @@
         {
           "criterion_it": "Tutte le pagine interattive con alternativa testuale.",
           "status": "partially_met",
-          "evidence": "Pagine con isola React: cronologia, bacheca relazioni, bacheca ipotesi (grep client: in web/src). Le prime due usano TextAlternative. La bacheca ipotesi no: web/src/pages/[...lang]/network/hypotheses.astro:34 è client:only, senza elenco né noscript. L'atlante ha una tabella propria (atlas.astro:195). L'elenco delle ipotesi esiste in una pagina separata, hypotheses/."
+          "evidence": "Pagine con isola React: cronologia, bacheca relazioni, bacheca ipotesi (grep client: in web/src). Le prime due usano TextAlternative. La bacheca ipotesi ha una vista Elenco (EvidenceBoard.tsx:1135 e 1552), ma richiede JavaScript: manca l'alternativa statica (network/hypotheses.astro:34, client:only). L'atlante ha una tabella propria (atlas.astro:195). L'elenco delle ipotesi esiste in una pagina separata, hypotheses/."
         }
       ],
       "usage_class": "production",

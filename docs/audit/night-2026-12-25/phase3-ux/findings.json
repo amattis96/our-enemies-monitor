@@ -137,10 +137,10 @@
       "rule": "label-content-name-mismatch",
       "pages_before": 2,
       "nodes_before": 64,
-      "pages_after": 2,
-      "nodes_after": 64,
-      "status": "accepted_with_reason",
-      "reason_it": "Nodi della bacheca delle ipotesi: il nome accessibile usa il nome completo, l'etichetta visibile è abbreviata per spazio. Va deciso con una revisione del disegno della bacheca."
+      "pages_after": 0,
+      "nodes_after": 0,
+      "status": "fixed",
+      "description_it": "Le righe dei nomi nelle schede della bacheca risultavano unite senza spazio. Corretto dopo la verifica finale. Il valore dopo la correzione viene da un controllo equivalente nel browser integrato, 36 schede in italiano e 36 in inglese, non da una nuova corsa di axe."
     },
     {
       "id": "UX-axe-scrollable-region-focusable",
@@ -213,6 +213,12 @@
       "type": "journey_or_review",
       "status": "partial",
       "description_it": "Revisione visiva limitata a sei schermate, guardate dalla sessione principale: manca la revisione completa per gruppi di modelli prevista dal piano."
+    },
+    {
+      "id": "UX-header-overlap-en",
+      "type": "journey_or_review",
+      "status": "fixed",
+      "description_it": "Nella testata inglese le voci del menu si sovrapponevano al nome del sito e alla ricerca a 1440 px. Il difetto esisteva già e le misure automatiche non lo vedevano. Dopo la correzione nessuna sovrapposizione a 16 larghezze, da 320 a 1920 px, in italiano e inglese."
     }
   ]
 }

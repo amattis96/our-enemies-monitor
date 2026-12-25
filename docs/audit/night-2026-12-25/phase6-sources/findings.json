@@ -35,6 +35,14 @@
           "published": "2022-01-14",
           "type": "press",
           "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.judiciary.uk/wp-content/uploads/2024/12/Lee-Wilkes-Investigatory-Powers-Tribunal-judgment-17-December-2024.pdf",
+          "publisher": "Investigatory Powers Tribunal",
+          "published": "2024-12-17",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact"]
         }
       ],
       "checks": {
@@ -45,7 +53,7 @@
         "figures": "not_applicable"
       },
       "discrepancy_it": "person_claim_withheld. Il record attribuisce all'avviso di sicurezza un elemento che nella sentenza compare in un documento diverso. Il tribunale non ha accertato i fatti nel merito.",
-      "suggested_correction_it": "Portare la data a 2022-01-13 (precisione giorno). Distinguere i due documenti e citare la sentenza del 2024-12-17, precisando che i fatti non sono stati accertati nel merito.",
+      "suggested_correction_it": "Portare la data a 2022-01-13 (precisione giorno). Distinguere i due documenti e citare la sentenza del 2024-12-17: ricorsi respinti, valutazione ritenuta razionale, senza accertamento autonomo dei fatti.",
       "reviewer_verdict": "disagree",
       "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
       "sources_withheld": 0,
@@ -2234,7 +2242,7 @@
         "attribution": "ok",
         "figures": "not_applicable"
       },
-      "discrepancy_it": null,
+      "discrepancy_it": "Il comunicato indica come fuoco le infrastrutture critiche ed energetiche; sabotaggi, droni e cyber descrivono il contesto delle attività russe.",
       "suggested_correction_it": null,
       "reviewer_verdict": "agree",
       "reviewer_objection_it": "Regge. Comunicato NATO del 2026-10-19: simposio di Bucarest del 15-16 ottobre; sabotaggi, droni e attacchi cyber sono attribuiti alla Russia.",
@@ -2406,7 +2414,7 @@
         }
       ],
       "checks": {
-        "date": "ok",
+        "date": "not_stated",
         "actors": "ok",
         "fact": "ok",
         "attribution": "ok",

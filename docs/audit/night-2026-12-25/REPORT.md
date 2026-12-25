@@ -8,18 +8,18 @@ Ogni risultato è stato prodotto da agenti AI e, salvo dove indicato, rivisto da
 
 ## Fasi
 
-Il tasso di errore viene da un campione casuale di 77 voci, riaperte da agenti che non avevano lavorato alla fase.
+Il tasso di errore viene da un campione casuale di 77 voci, riaperte da agenti che non avevano lavorato alla fase: 5 errori in tutto, corretti nei file. Nessuna fase supera la soglia di inaffidabilità (oltre 2 su 10). Il campione è piccolo: altri errori simili sono probabili nelle voci non estratte.
 
 | Fase | Stato | Elementi | Che cosa manca | Errori nel campione |
 |---|---|---|---|---|
-| 1. Predicati | completa | 458 relazioni: 43 mappabili, 139 da rivedere, 276 senza predicato | giudizio di utilità dei candidati non indipendente | in corso |
-| 2. Collegamenti e identità | completa | 83 collegamenti, 220 identità (143 proposte) | 77 identità da verificare | in corso |
-| 3. Interfaccia | completa | 117 pagine, 10 larghezze | Firefox, iPhone reale, bacheca con il tocco | in corso |
-| 4. SEO e GEO | completa | 1.155 pagine, avvisi da 1.667 a 17 | 14 avvisi dipendono da testi in `data/` | in corso |
-| 5. Redazione | completa | 20 lacune, 12 idee, 3 bozze | quarta bozza non scritta: meglio tre solide | in corso |
-| 6 e 9. Fonti | completa | 146 eventi, 176 collegamenti controllati | 76 collegamenti bloccano i controlli automatici | in corso |
-| 7. Pacchetti | completa | 33 pacchetti, 58 criteri: 9 soddisfatti | nota sull'automazione non rivista | in corso |
-| 8. Ipotesi | completa | 32 ipotesi: 20 invariate, 9 non determinabili, 3 rafforzate | due riviste solo sul corpus | in corso |
+| 1. Predicati | completa | 458 relazioni: 43 mappabili, 139 da rivedere, 276 senza predicato | giudizio di utilità dei candidati non indipendente | 0 su 10 |
+| 2. Collegamenti e identità | completa | 83 collegamenti, 220 identità (143 proposte) | 77 identità da verificare | 0 su 10 |
+| 3. Interfaccia | completa | 117 pagine, 10 larghezze | Firefox, iPhone reale, bacheca con il tocco | 1 su 10, 2 non verificabili |
+| 4. SEO e GEO | completa | 1.155 pagine, avvisi da 1.667 a 17 | 14 avvisi dipendono da testi in `data/` | 0 su 7, 1 non verificabile |
+| 5. Redazione | completa | 20 lacune, 12 idee, 3 bozze | quarta bozza non scritta: meglio tre solide | 1 su 10 |
+| 6 e 9. Fonti | completa | 146 eventi, 176 collegamenti controllati | 76 collegamenti bloccano i controlli automatici | 1 su 10 |
+| 7. Pacchetti | completa | 33 pacchetti, 58 criteri: 9 soddisfatti | nota sull'automazione non rivista | 1 su 10 |
+| 8. Ipotesi | completa | 32 ipotesi: 20 invariate, 9 non determinabili, 3 rafforzate | due riviste solo sul corpus | 1 su 10 |
 
 ## Decisioni richieste al titolare
 

@@ -4102,7 +4102,7 @@
       "original_predicate": "INTRUSIONE_ATTRIBUITA",
       "proposed_canonical": "ACCUSED_OF",
       "outcome": "needs_review",
-      "rationale_it": "Intrusione con attribuzione istituzionale E2; il record non identifica l'autorità né una fonte primaria.",
+      "rationale_it": "L'oggetto della relazione è la vittima, non la condotta contestata.",
       "reviewer_objection_it": "Incoerente con i predicati gemelli E2. L'oggetto e' la vittima e non il fatto contestato, ma la stessa struttura e' propose_mapped in G-0413, G-0414, G-0415 e G-0416: o si allineano questi o si retrocedono quelli, non entrambe le cose. TL-0008 documenta la stessa attribuzione con sanzioni europee.",
       "taxonomy_gap": null,
       "reviewer_verdict": "doubt"
@@ -4172,7 +4172,7 @@
       "original_predicate": "INTERFERENZE_ATTRIBUITE_DA_UE",
       "proposed_canonical": "ACCUSED_OF",
       "outcome": "needs_review",
-      "rationale_it": "Attribuzione istituzionale E2 di interferenze; il verso è compatibile, ma il record non identifica l'autorità né una fonte primaria.",
+      "rationale_it": "L'autorità è nominata (UE), ma manca la fonte primaria e l'oggetto è il bersaglio.",
       "reviewer_objection_it": "Motivazione falsa: il record identifica l'autorita', e' nel predicato (INTERFERENZE_ATTRIBUITE_DA_UE), e TL-0090 registra le sanzioni UE allo stesso soggetto. Resta vero solo che manca la fonte primaria. L'oggetto e' la vittima e non il fatto contestato, ma la stessa struttura e' propose_mapped in G-0413, G-0414, G-0415 e G-0416: o si allineano questi o si retrocedono quelli, non entrambe le cose.",
       "taxonomy_gap": null,
       "reviewer_verdict": "disagree"

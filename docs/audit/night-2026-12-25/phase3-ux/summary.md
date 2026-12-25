@@ -24,13 +24,17 @@ Misure su 117 pagine (tutti i modelli, italiano e inglese), Chromium, 10 larghez
 | `aria-allowed-attr` | critical | 6 / 96 | 0 / 0 |
 | `button-name` | critical | 117 / 234 | 0 / 0 |
 | `color-contrast` | serious | 10 / 104 | 0 / 0 |
-| `label-content-name-mismatch` | serious | 2 / 64 | 2 / 64 |
+| `label-content-name-mismatch` | serious | 2 / 64 | 0 / 0 (controllo equivalente, non axe) |
 | `scrollable-region-focusable` | serious | 12 / 24 | 0 / 0 |
 | `target-size` | serious | 14 / 2592 | 2 / 80 |
 
 Errori JavaScript: 0 pagine prima, 0 dopo.
 
-Le due regole rimaste sono motivate in `findings.json`.
+La regola rimasta è motivata in `findings.json`.
+
+## Testata in inglese
+
+A 1440 px le voci del menu si sovrapponevano al nome del sito e alla ricerca, un difetto già presente e invisibile alle misure automatiche. Corretto: nessuna sovrapposizione a 16 larghezze, da 320 a 1920 px, nelle due lingue.
 
 ## Percorsi provati
 
