@@ -8,7 +8,7 @@
   "evidence_status": "documented",
   "events": [
     "TL-0006",
-    "TL-0029"
+    "TL-0039"
   ],
   "valid_from": null,
   "valid_to": null,
@@ -21,7 +21,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0029 replaced by TL-0039: TL-0029 is the Irish health service attack; TL-0039 is the full-scale invasion of Ukraine. The wrong reference is already in the original file, kept in provenance."
+    ]
   },
   "provenance": [
     {
