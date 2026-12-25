@@ -45,7 +45,7 @@ class Steps(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "EXT-041"):
             s.choose([one], corpus, window)
         other = dict(one, primary="https://c.org")
-        self.assertEqual(s.choose([one, other], corpus, window), other)
+        self.assertEqual(s.choose([one, other], corpus, window), [other])
         with self.assertRaisesRegex(ValueError, "Duplicati"):
             s.choose([dict(other, date=window["end"], title="Other")], corpus, window)
 
@@ -173,6 +173,72 @@ class Steps(unittest.TestCase):
         # Without outputs the past day stays a gap: no new work is assigned to it.
         writes = self.scenario("2026-12-25", starts, outputs=False)
         self.assertEqual([p["key"] for b, p in writes], ["A-2026-12-25"])
+
+    def several(self, today, answers):
+        """Run the A step for 25 December with three candidates; answers says how each was verified."""
+        day, titles = "2026-12-25", ["Missile in Finland", "Sanctions on propaganda", "Cable cut in the Baltic"]
+        items = [dict(title=t, date=f"2026-12-2{n}", primary=f"https://a{n}.org/x", crosscheck=f"https://b{n}.org/y")
+                 for n, t in enumerate(titles, 1)]
+        order = dict(day=day, base="c"*40, state="ready", baseline="S27", cutoff="2026-12-03",
+                     window=dict(start="2026-12-17", end=day), themes=["cyber"], progress=[])
+        def op(c):
+            refs = [dict(publisher=n, date=c["date"], title="Title", locator="Page 1") for n in "AB"]
+            return dict(title=c["title"], date=c["date"], type="NEW_EVENT", level="E2", related=[], fact=c["title"],
+                        themes=["cyber"], geography="EU", basis="Act", limits="Scope", dedup="Distinct", references=refs)
+        stored = {}
+        def read(path, sha):
+            if path == s.orders.path(day):
+                return s.encode(order).encode(), "f"
+            if path.endswith("A.in.json"):
+                return s.encode(dict(step="verify", key="A-" + day)).encode(), "f"
+            return (stored[path], "f") if path in stored else (None, None)
+        real, writes = s.output, []
+        def output(step, key, body):
+            path = real(step, key, body)
+            if step == "collect":
+                stored[path] = s.encode(dict(candidates=items)).encode()
+            elif step == "verify":
+                n = [c["title"] for c in items].index(body["candidate"]["title"])
+                if answers[n] == "ok":
+                    stored[path] = s.encode(op(items[n])).encode()
+                elif answers[n] == "bad":
+                    stored[path] = s.encode(dict(op(items[n]), themes=["unknown"])).encode()
+            return path
+        with patch("steps.TODAY", today), patch("steps.MAIN", "a"*40), patch("steps.ac.ref", return_value="b"*40), \
+                patch("steps.output", side_effect=output), patch("steps.read", side_effect=read), \
+                patch("steps.api", side_effect=lambda path: [] if path.startswith("contents") else dict(behind_by=0)), \
+                patch("steps.ac.archive_baseline", return_value=(27, "2026-12-21", "2026-12-03")), \
+                patch("steps.catalogue", return_value=[]), \
+                patch("steps.put", side_effect=lambda *x: writes.append((x[0], json.loads(next(iter(x[2].values())))))):
+            s.process_day(day)
+        return [(b, [o["title"] for o in p["delivery"]["operations"]] if "delivery" in p else
+                 (p.get("candidate") or {}).get("title", p["step"])) for b, p in writes]
+
+    def test_every_new_candidate_is_verified_before_delivery(self):
+        first, second, third = "Missile in Finland", "Sanctions on propaganda", "Cable cut in the Baltic"
+        steps, packet = "automation/steps-A", a.PREFIX + "2026-12-25"
+        self.assertEqual(self.several("2026-12-25", ["", "", ""]), [(steps, first)])
+        self.assertEqual(self.several("2026-12-25", ["ok", "", ""]), [(steps, second)])
+        # A failing candidate does not hide the ones never tried, then gets its correction.
+        self.assertEqual(self.several("2026-12-25", ["bad", "ok", ""]), [(steps, third)])
+        self.assertEqual(self.several("2026-12-25", ["bad", "ok", "ok"]), [(steps, first)])
+        self.assertEqual(self.several("2026-12-25", ["ok", "ok", "ok"]),
+                         [(packet, [first, second, third]), (steps, "idle")])
+
+    def test_past_day_closes_with_the_verified_candidates(self):
+        packet = a.PREFIX + "2026-12-25"
+        self.assertEqual(self.several("2026-12-26", ["ok", "bad", ""]), [(packet, ["Missile in Finland"])])
+        # With nothing verified the assigned step can still cross midnight.
+        self.assertEqual(self.several("2026-12-26", ["bad", "", ""]),
+                         [("automation/steps-A", "Sanctions on propaganda")])
+
+    def test_candidates_are_distinct_and_malformed_ones_are_dropped(self):
+        window = dict(start="2026-12-01", end="2026-12-25")
+        one = dict(title="Same fact", date="2026-12-10", primary="https://a.org/1", crosscheck="https://b.org/1")
+        self.assertEqual(s.choose([one, dict(one, title="Other words", primary="https://c.org/1")], [], window), [one])
+        self.assertEqual(s.choose([dict(one, date="2026-11-01"), one, {}], [], window), [one])
+        with self.assertRaisesRegex(ValueError, "hosts or date"):
+            s.choose([dict(one, date="2026-11-01")], [], window)
 
     def test_order_is_checked_against_its_archive(self):
         good = dict(day="2026-12-22", base="c"*40, state="ready", baseline="S26",
