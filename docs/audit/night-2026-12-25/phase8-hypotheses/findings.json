@@ -1,0 +1,2486 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "cross_leads": [
+    {
+      "title_it": "Esecutori e intermediari criminali in operazioni attribuite a Stati diversi",
+      "hypotheses": ["H02", "H19", "H20", "H30"],
+      "basis_refs": ["EXT-001", "EXT-003", "EXT-017", "TL-0120"],
+      "basis_it": "OFAC attribuisce a Foxtrot un attacco per conto dell'Iran; la CPS descrive un incarico Foxtrot a pagamento; il DOJ contesta pagamenti e complici criminali; KAPO indica intermediari dei servizi russi nel caso Milrem.",
+      "falsifier_it": "I fascicoli mostrano canali di reclutamento e pagamento del tutto diversi fra i casi.",
+      "limit_it": "Metodo simile, committenti diversi o ignoti. Non prova un reclutatore comune né cooperazione fra Iran e Russia. In parte sono accuse."
+    },
+    {
+      "title_it": "22 agosto 2026: stessa data in due atti sul caso Fairford",
+      "hypotheses": ["H20", "H30"],
+      "basis_refs": ["EXT-004", "EXT-017", "EXT-018"],
+      "basis_it": "La pagina DOJ contesta un pagamento del 22 agosto per sorvegliare il perimetro. La CPS contesta a un imputato, per lo stesso giorno, la presenza presso un luogo vietato che non nomina. L'assistenza a un servizio estero è contestata a un altro imputato. La data non compare nei record.",
+      "falsifier_it": "Gli atti completi riferiscono le due condotte a persone o luoghi diversi.",
+      "limit_it": "Sono contestazioni, non fatti accertati. Nessuno dei due atti dice che si tratti della stessa persona o dello stesso luogo. Le due autorità possono avere usato la stessa informazione di partenza."
+    },
+    {
+      "title_it": "Ancore nel Baltico: esiti giudiziari diversi per casi simili",
+      "hypotheses": ["H10", "H11", "H12"],
+      "basis_refs": ["TL-0046", "TL-0066", "TL-0069", "EXT-019"],
+      "basis_it": "Accusa principale ritirata a Hong Kong, indagine svedese senza conclusione sull'intenzione, caso Eagle S riaperto in appello, condanna in primo grado per Fitburg. La sede e l'accesso ai dati di bordo cambiano ciò che si può provare.",
+      "falsifier_it": "I dati di bordo completi risultano disponibili in tutti i casi e portano a esiti diversi per ragioni tecniche.",
+      "limit_it": "Confronto fra procedimenti, non prova di una campagna. Nessun atto letto accerta un ordine statale."
+    },
+    {
+      "title_it": "Fornitore individuato, cliente ignoto",
+      "hypotheses": ["H04", "H05"],
+      "basis_refs": ["TL-0078", "TL-0111", "TL-0113", "TL-0131", "TL-0138"],
+      "basis_it": "Nei casi Graphite, Pegasus, BlackCore e Candiru le analisi arrivano al prodotto o al fornitore, mentre committente o operatore non è stabilito. Per lo spyware servono contratti, licenze di esportazione e identificativi cliente; per BlackCore, che vende influenza, servono pagamenti e fatture.",
+      "falsifier_it": "Contratti o atti pubblici identificano i clienti e mostrano rapporti del tutto indipendenti.",
+      "limit_it": "Somiglianza del mercato. Non indica clienti comuni né legami fra le società."
+    },
+    {
+      "title_it": "Nuova Caledonia, maggio 2024: attori diversi sulla stessa crisi",
+      "hypotheses": ["H01", "H18"],
+      "basis_refs": ["TL-0049", "TL-0060", "TL-0032"],
+      "basis_it": "DFRLab descrive account localizzati in Azerbaigian e, separatamente, account collegati a Doppelganger attivi sugli stessi disordini. Il messaggio di Voice of Europe è riferito da DFRLab tramite un account terzo.",
+      "falsifier_it": "I dati completi mostrano che gli account indicati come russi non appartengono alle reti citate.",
+      "limit_it": "Tema e periodo comuni. DFRLab non segnala infrastrutture, account o contenuti condivisi."
+    },
+    {
+      "title_it": "Rivendicazioni filorusse successive a incidenti italiani",
+      "hypotheses": ["H23", "H24", "H25"],
+      "basis_refs": ["EXT-007", "EXT-008", "EXT-009", "EXT-015"],
+      "basis_it": "Il nome NoName057(16) ricorre per refrigerazione, impianti termici e, secondo la stampa, diffusione di dati personali. Conviene verificare per ogni caso se la rivendicazione contiene elementi non pubblici.",
+      "falsifier_it": "Le rivendicazioni contengono solo materiale già pubblico o copiato da terzi.",
+      "limit_it": "Rivendicazione non significa responsabilità. Per i dati personali il nesso è solo riferito dalla stampa."
+    },
+    {
+      "title_it": "Allegati UE del 16 novembre come base comune di verifica",
+      "hypotheses": ["H21", "H31"],
+      "basis_refs": ["EXT-024", "EXT-044", "EXT-045"],
+      "basis_it": "L'accordo su 145 designazioni è diventato atto con 32 e 113 inserimenti. Per società e navi serve l'allegato delle 113 designazioni, non ancora letto. La decisione 2026/2556, letta, elenca 30 persone e un'entità e non cita Leipzig.",
+      "falsifier_it": "L'allegato delle 113 designazioni non contiene dati utili a identificare società o navi.",
+      "limit_it": "Verifica possibile, non risultato. La designazione collegata a Leipzig/Halle annunciata in EXT-024 non trova riscontro nell'atto letto; l'atto cyber resta da leggere."
+    },
+    {
+      "title_it": "Starshield e deroghe sulle sanzioni: controllo del Congresso dal 2027",
+      "hypotheses": ["H08", "H29"],
+      "basis_refs": ["TL-0137", "TL-0141", "EXT-020", "EXT-037"],
+      "basis_it": "Per Starshield il decisore è contestato e può essere l'azienda; le deroghe sulle sanzioni sono un ordine presidenziale. Il nuovo Congresso può chiedere atti e audizioni su entrambe. Nove senatori avevano già chiesto un'indagine a ottobre 2026, respinta dall'ispettore generale del Pentagono.",
+      "falsifier_it": "Atti completi ottenuti dal Congresso mostrano che le limitazioni Starshield furono decise dalla sola azienda, fuori da ogni decisione federale.",
+      "limit_it": "Possibilità istituzionale, non previsione. Non collega le due decisioni né indica un interesse di Mosca."
+    }
+  ],
+  "items": [
+    {
+      "hypothesis": "H01",
+      "strongest_case_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "strongest_rebuttal_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile ma non provata: servirebbe un conto, un veicolo o un intermediario presente in entrambi i fascicoli. Oggi nessun record lo contiene.",
+          "evidence_refs": ["TL-0015", "TL-0060"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: intermediari, anni e forma diversi. Pagamenti a un singolo eletto nel primo caso, testata e rete di contatti nel secondo.",
+          "evidence_refs": ["TL-0015", "TL-0056"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+          "evidence_refs": ["TL-0015", "TL-0060"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+          "evidence_refs": ["TL-0092", "TL-0056"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+          "evidence_refs": ["TL-0015"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018",
+          "ref": "TL-0015",
+          "step": "documented",
+          "note_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico."
+        },
+        {
+          "date": "2024-03",
+          "ref": "TL-0056",
+          "step": "temporal_succession_only",
+          "note_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico."
+        },
+        {
+          "date": "2024-05-27",
+          "ref": "TL-0060",
+          "step": "documented",
+          "note_it": "Designazione UE di VOE: documenta il ruolo attribuito al veicolo, non un legame con i pagamenti del 2018-2019."
+        },
+        {
+          "date": "2025-11",
+          "ref": "TL-0092",
+          "step": "temporal_succession_only",
+          "note_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico."
+        }
+      ],
+      "falsifiers": [
+        "La ricostruzione completa dei pagamenti a la persona indicata nel record mostra conti e intermediari tutti estranei a VOE, la persona indicata nel record e alle società collegate.",
+        "La contabilità di VOE, completa dalla costituzione, non contiene alcuna controparte presente nel fascicolo britannico.",
+        "Gli atti processuali smentiscono che i fondi del 2018-2019 provenissero dall'ambiente indicato dal reportage."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare pagatori, conti e intermediari negli atti britannici con quelli nei fascicoli ceco e polacco su VOE. Una controparte comune diversa da la persona indicata nel record sostiene il circuito unico; solo la persona indicata nel record in comune indica causa comune; nessuna sovrapposizione indica schemi separati.",
+        "source_to_consult": "Motivazione della pena e atti dell'accusa del procedimento britannico (richiesta a CPS e tribunale; la pagina CPS aperta è solo il punto di partenza); motivazioni UE del 27 maggio 2024; atti cechi e polacchi",
+        "url": "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione della motivazione della pena o di allegati finanziari del caso britannico.",
+        "Nuovo processo o decisione su altri soggetti del fascicolo britannico.",
+        "Atti cechi o polacchi che nominano conti o società di VOE.",
+        "Sentenza UE su ricorsi contro le designazioni del 27 maggio 2024."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Nessun elemento nuovo. La pagina CPS conferma pagamenti e condanna ma tace su pagatori e VOE. Il nodo condiviso resta E2 da un lato ed E3 dall'altro; il circuito finanziario comune non è documentato.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H02",
+      "strongest_case_it": "Bersagli ricorrenti legati al sostegno a Kiev e uso di intermediari. G-0410 attribuisce in E2 quattro dei cinque episodi a una campagna russa. Fuori dal record, EXT-041 riporta l'attribuzione estone al GRU di un tentativo contro un'altra azienda della difesa: mostra un possibile committente specifico nello stesso settore, non negli episodi elencati.",
+      "strongest_rebuttal_it": "Il GRU compare solo per i pacchi (G-0232, E3). Londra è attribuita a una rete Wagner, Leipzig e Milrem alla Russia o ai suoi servizi senza indicare il GRU, il complotto TL-0063 poggia su intelligence senza sentenza. G-0410 avverte che non tutti gli episodi sono attribuiti al GRU. Stesso Stato non significa stesso committente.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Plausibile come indirizzo strategico statale; non provata come regia operativa unica del GRU sui cinque episodi.",
+          "evidence_refs": ["TL-0064", "TL-0119", "TL-0120"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: servizi e reti diversi scelgono bersagli simili perché la logistica per Kiev è visibile e accessibile. Le attribuzioni disponibili indicano apparati non coincidenti.",
+          "evidence_refs": ["TL-0058", "TL-0064", "TL-0120"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "La più compatibile con il corpus: stesso obiettivo politico e stesso metodo degli intermediari reclutati, con committenti immediati diversi.",
+          "evidence_refs": ["TL-0058", "TL-0119", "TL-0120", "TL-0088"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Debole: per Londra ci sono condanne, per Leipzig e Milrem attribuzioni istituzionali. Resta possibile che singoli esecutori abbiano agito solo per denaro.",
+          "evidence_refs": ["TL-0058", "TL-0119", "TL-0120"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile a livello di apparato: etichette come servizi russi, intelligence militare e GRU possono essere state fuse. Il complotto TL-0063 non ha documento primario pubblico (G-0230).",
+          "evidence_refs": ["TL-0063", "TL-0064"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2014-10",
+          "ref": "TL-0007",
+          "step": "technique_analogy",
+          "note_it": "Precedente attribuito a ufficiali GRU dalle autorità ceche. Dieci anni di distanza: analogia, non continuità provata."
+        },
+        {
+          "date": "2024-03-20",
+          "ref": "TL-0058",
+          "step": "documented",
+          "note_it": "Incendio di Londra; condanne di esecutori collegati a una rete Wagner, non al GRU."
+        },
+        {
+          "date": "2024-07",
+          "ref": "TL-0063",
+          "step": "hypothesised",
+          "note_it": "Complotto riferito da servizi occidentali, senza sentenza. Legame con gli altri episodi non documentato."
+        },
+        {
+          "date": "2024-07",
+          "ref": "TL-0064",
+          "step": "documented",
+          "note_it": "Pacchi incendiari: unico episodio del gruppo con attribuzione riferita al GRU, livello E3."
+        },
+        {
+          "date": "2025-11",
+          "ref": "TL-0091",
+          "step": "technique_analogy",
+          "note_it": "Sabotaggio ferroviario attribuito da Varsavia a intelligence russa. Bersaglio logistico simile, committente comune non provato."
+        },
+        {
+          "date": "2026-08-04",
+          "ref": "TL-0119",
+          "step": "documented",
+          "note_it": "Drone a Leipzig/Halle: attribuzione tedesca alla Russia, senza apparato indicato nel record."
+        },
+        {
+          "date": "2026-08-15",
+          "ref": "TL-0120",
+          "step": "documented",
+          "note_it": "Milrem: KAPO attribuisce ai servizi russi tramite intermediari. Processo non concluso."
+        },
+        {
+          "date": "2026-11-14",
+          "ref": "EXT-041",
+          "step": "technique_analogy",
+          "note_it": "Tentativo contro altra azienda estone, attribuito al GRU. S15 esclude che Milrem provi la stessa catena di comando."
+        },
+        {
+          "date": "2026-11-16",
+          "ref": "EXT-044",
+          "step": "temporal_succession_only",
+          "note_it": "Il Consiglio UE adotta misure su attività destabilizzanti e cyber. Il testo della decisione 2026/2556 non cita Leipzig."
+        }
+      ],
+      "falsifiers": [
+        "Atti giudiziari identificano committenti immediati appartenenti ad apparati diversi e privi di un livello di comando comune.",
+        "Comunicazioni e pagamenti sequestrati nei cinque casi non mostrano alcun reclutatore, canale o portafoglio in comune, a fronte di fascicoli completi.",
+        "Una sentenza definitiva attribuisce uno degli episodi a un movente non statale."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare reclutatore, canale di contatto e portafoglio di pagamento nei fascicoli dei cinque episodi. Un elemento comune sostiene la regia operativa; apparati diversi con lo stesso metodo indicano causa comune; nessuna sovrapposizione indica convergenza. La sola attribuzione alla Russia confermerebbe tutte le spiegazioni e non basta.",
+        "source_to_consult": "Sentenza britannica su Londra; atti lituani e polacchi sui pacchi; atti estoni su Milrem; atto UE del regime cyber del 16 novembre 2026. La decisione (PESC) 2026/2556 è già stata letta e non cita Leipzig.",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602556"
+      },
+      "reactivation_triggers": [
+        "Atto UE o tedesco che motivi una designazione con il caso Leipzig/Halle e indichi l'apparato.",
+        "Rinvio a giudizio o sentenza estone sul caso Milrem.",
+        "Rinvio a giudizio o sentenza sui pacchi incendiari con nomi di apparati.",
+        "Comunicazione giudiziaria che collega due episodi allo stesso reclutatore o portafoglio."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "EXT-041 riguarda un sesto episodio e non collega i cinque. Il testo della decisione UE 2026/2556, letto ora, non cita Leipzig: la designazione annunciata in EXT-024 non trova riscontro in quell'atto. La regia unica resta non provata.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il testo della decisione 2026/2556 su EUR-Lex è leggibile, al contrario di quanto scritto: contiene 30 persone e un'entità e non cita Leipzig. Il corpus (EXT-024) annunciava una designazione ibrida collegata a quel caso: il riscontro manca."
+    },
+    {
+      "hypothesis": "H03",
+      "strongest_case_it": "La ripresa di contenuti russi da parte di Paperwall è documentata in E3 (G-0045) e avviene mentre la rete si espande (TL-0082). Se le riprese fossero selettive, rapide e concentrate su temi politici utili a entrambi, un accordo editoriale o un'istruzione diventerebbero spiegazioni da verificare.",
+      "strongest_rebuttal_it": "Copiare non richiede accordo. Citizen Lab (2024) descrive siti che ripubblicano integralmente media locali di molti paesi, con volumi che fanno ritenere possibile l'automazione. Lo stesso rapporto non documenta ordini statali. Il SEAE, secondo TL-0082, osserva il riuso ma non un comando congiunto. La stampa russa può essere una fonte come le altre.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Bassa allo stato delle prove: nessun contratto, canale riservato o istruzione nel corpus. Il caveat di G-0045 esclude che il coordinamento sia provato.",
+          "evidence_refs": ["TL-0082"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: l'operatore sceglie da sé contenuti russi perché compatibili con la propria linea, senza contatto con chi li produce.",
+          "evidence_refs": ["TL-0051", "TL-0082"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Possibile: agenzie terze, comunicati o aggregatori riforniscono entrambi. La fonte immediata dei testi ripresi non è indicata nei record.",
+          "evidence_refs": ["TL-0082"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "La più economica: aggregazione automatica di fonti aperte per riempire i siti. Coerente con le copie integrali di media locali descritte da Citizen Lab nel 2024.",
+          "evidence_refs": ["TL-0051", "TL-0082"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: domini attribuiti alla rete per errore o origine russa dedotta da testi già sindacati altrove. Il corpus non contiene l'elenco degli articoli.",
+          "evidence_refs": ["TL-0082"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024",
+          "ref": "TL-0051",
+          "step": "documented",
+          "note_it": "Citizen Lab espone la rete: 123 siti in 30 paesi, legame tecnico con HAIMAI. Mandato statale non provato."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0082",
+          "step": "documented",
+          "note_it": "Il SEAE osserva espansione e ripresa di contenuti russi. Il riuso è documentato, il coordinamento no."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0082",
+          "step": "hypothesised",
+          "note_it": "Accordo editoriale o istruzione statale: passo solo ipotizzato, nessun record lo sostiene."
+        }
+      ],
+      "falsifiers": [
+        "Codice, feed o log mostrano prelievo automatico da fonti russe pubbliche con le stesse regole usate per ogni altra fonte.",
+        "Su un campione completo, la quota di contenuti russi e i tempi di ripresa sono uguali a quelli delle altre fonti copiate.",
+        "I testi risultano tutti prelevati da un aggregatore terzo aperto a chiunque."
+      ],
+      "discriminating_check": {
+        "check_it": "Su un campione archiviato, confrontare ritardo, selezione e modifiche dei testi russi con quelli di altre fonti copiate. Trattamento uguale indica aggregazione; selezione politica senza anomalie di tempo indica scelta autonoma; ripresa prima della pubblicazione o da materiale non pubblico indica un canale diretto.",
+        "source_to_consult": "Quarto rapporto SEAE sulle minacce FIMI e relativi dati; elenco domini e metodo di Citizen Lab; copie archiviate dei siti con orari di pubblicazione",
+        "url": "https://citizenlab.ca/2024/02/paperwall-chinese-websites-posing-as-local-news-outlets-with-pro-beijing-content/"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione di dati per articolo o per dominio sui contenuti russi ripresi.",
+        "Contratto o accordo di scambio che nomina HAIMAI o un gestore dei siti e un media russo.",
+        "Contenuto russo apparso su Paperwall prima della pubblicazione originale.",
+        "Nuova attribuzione istituzionale sul mandato della rete."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Il metodo di copia descritto da Citizen Lab rende sufficiente la spiegazione ordinaria, ma riguarda dati del 2023 e non contenuti russi. Il rapporto SEAE non è stato letto: file oltre il limite dello strumento. Il coordinamento resta non provato, non smentito.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H04",
+      "strongest_case_it": "VIGINUM qualifica l'operazione come ingerenza digitale straniera (G-0048, E2) e trova indicatori tecnici verso BLACK, impresa del settore dell'influenza. Un operatore commerciale lavora di norma per un cliente: è quindi ragionevole cercare un pagatore distinto. I bersagli politici indicati da VIGINUM delimitano gli interessi da esaminare, non l'autore.",
+      "strongest_rebuttal_it": "Nessuna fonte aperta indica un cliente o un pagamento. Il legame BLACK-ROKH è tecnico, E3: può indicare fornitore, strumenti condivisi o subappalto. Potrebbe non esistere un committente esterno, se l'operazione fosse dimostrativa o autopromozionale. La nazionalità dell'impresa non indica lo Stato, e chi trae vantaggio non è per questo mandante.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Plausibile nella forma cliente-fornitore; cliente ignoto. Il coinvolgimento di uno Stato non è documentato.",
+          "evidence_refs": ["TL-0113", "TL-0131"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Possibile ma debole: altri attori polarizzano sugli stessi temi. Non spiega le caratteristiche tecniche comuni dei siti segnalate da VIGINUM.",
+          "evidence_refs": ["TL-0113"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: infrastruttura o strumenti commerciali condivisi da più clienti spiegherebbero gli indicatori senza un unico mandante.",
+          "evidence_refs": ["TL-0113", "TL-0131"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Possibile: prova di capacità o promozione commerciale dell'operatore, senza committente politico. La visibilità molto bassa è compatibile, non probante.",
+          "evidence_refs": ["TL-0113"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: marcatori tecnici ingannevoli o lasciati apposta. La data del record è quella del rapporto, non delle elezioni di marzo 2026 (known_issue di TL-0113).",
+          "evidence_refs": ["TL-0113"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-06",
+          "ref": "TL-0113",
+          "step": "documented",
+          "note_it": "Rapporto VIGINUM su ROKH con indicatori verso BLACK. Data di pubblicazione: il voto municipale è di marzo 2026."
+        },
+        {
+          "date": "2026-09-17",
+          "ref": "TL-0131",
+          "step": "documented",
+          "note_it": "Citizen Lab documenta l'attività di BLACK in Angola. Per ROKH la pagina rinvia a VIGINUM, senza analisi propria."
+        },
+        {
+          "date": "2026-09-17",
+          "ref": "TL-0131",
+          "step": "hypothesised",
+          "note_it": "Esistenza di un cliente unico per ROKH: solo ipotizzata, nessun record contiene contratti o pagamenti."
+        }
+      ],
+      "falsifiers": [
+        "Documenti interni o fiscali di BLACK mostrano che ROKH fu realizzata a proprie spese, senza cliente.",
+        "Un'analisi tecnica completa attribuisce i siti a un operatore estraneo a BLACK, facendo cadere la pista del suo committente.",
+        "Le registrazioni e i pagamenti dei siti portano direttamente a un gestore che ha agito in proprio."
+      ],
+      "discriminating_check": {
+        "check_it": "Identificare chi ha pagato domini, hosting e inserzioni dei quattro siti e confrontarlo con BLACK. Pagatore terzo indica un committente; pagamento di BLACK senza fattura corrispondente indica iniziativa propria; pagatori diversi per altri clienti sugli stessi strumenti indicano infrastruttura condivisa.",
+        "source_to_consult": "Rapporto tecnico VIGINUM dell'11 giugno 2026 con indicatori; dati di fatturazione di registrar, hosting e piattaforme, ottenibili dall'autorità giudiziaria; rapporto Meta di agosto 2026",
+        "url": "https://www.sgdsn.gouv.fr/viginum/publications/rokh-solis-analyse-dun-mode-operatoire-informationnel-ayant-cible-les"
+      },
+      "reactivation_triggers": [
+        "Nuovo rapporto VIGINUM sugli operatori, indagine dichiarata ancora in corso.",
+        "Apertura di un procedimento giudiziario francese con richieste a piattaforme o registrar.",
+        "Pubblicazione di contratti, fatture o testimonianze interne su BLACK.",
+        "Rapporto di piattaforma che attribuisce ROKH a un cliente specifico."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "Il corpus e le due pagine aperte non offrono alcun candidato né traccia di pagamento. Citizen Lab cita Meta su più clienti distinti dell'operazione che ritiene probabilmente di BLACK: ciò sconsiglia di presumere un cliente unico, ma non orienta verso nessuno.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H05",
+      "strongest_case_it": "Il fornitore è identificabile: il rapporto Citizen Lab lega Discover-Tech a Candiru con indizi tecnici, fra cui una chiave di decifratura e un'impronta dei server di comando. Riporta anche dispositivi presi di mira in una testata giornalistica. Un cliente che ha acquistato e autorizzato il servizio deve quindi esistere.",
+      "strongest_rebuttal_it": "Nessun contratto, licenza o ordine è nel corpus. Le impressioni pubblicitarie presso istituzioni UE non equivalgono a selezione o infezione, come dice lo stesso rapporto. G-0054 ricorda che non ogni pubblicità ha recapitato spyware. I raggruppamenti per Paese citati dal rapporto sono di terzi e non identificano un ente acquirente.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: un ente pubblico acquista, un reparto usa e un'autorità approva. È lo schema tipico del settore, ma qui nessun anello lato cliente è documentato.",
+          "evidence_refs": ["TL-0138", "G-0054"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: più clienti indipendenti usano lo stesso prodotto. In tal caso la domanda non ha una risposta unica e ogni infezione va attribuita separatamente.",
+          "evidence_refs": ["TL-0138", "TL-0078"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: il mercato commerciale dello spyware produce casi simili con fornitore noto e cliente ignoto, senza legame fra gli operatori.",
+          "evidence_refs": ["TL-0078", "TL-0111", "TL-0138"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Buona per una parte dei dati: la raccolta pubblicitaria genera impressioni ovunque, anche in uffici pubblici, senza che vi sia un bersaglio.",
+          "evidence_refs": ["TL-0138", "G-0054"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: identità societarie e operazioni possono essere confuse, come avverte G-0055, e un cliente può essere dedotto a torto dalla nazionalità delle vittime.",
+          "evidence_refs": ["G-0055", "TL-0138"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025",
+          "ref": "TL-0078",
+          "step": "technique_analogy",
+          "note_it": "Altro spyware, Graphite: cliente non identificato. Analogia di opacità, nessun legame con Discover-Tech."
+        },
+        {
+          "date": "2026-06",
+          "ref": "TL-0111",
+          "step": "technique_analogy",
+          "note_it": "Pegasus contro un ex eurodeputato: operatore non determinato. Prodotto e fornitore diversi."
+        },
+        {
+          "date": "2026-10-15",
+          "ref": "TL-0138",
+          "step": "documented",
+          "note_it": "Documentata la filiera tecnica Discover-Tech/Candiru. Non documentati acquirente, operatore e autorizzazione."
+        }
+      ],
+      "falsifiers": [
+        "Contratti o licenze mostrano che il sistema fu usato solo dal fornitore per prove, senza alcun ente cliente.",
+        "Un'analisi forense indipendente riconduce le infezioni a un prodotto diverso da Candiru."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare identificativi cliente nell'infrastruttura con licenze di esportazione e contratti. Un solo identificativo indica un operatore unico; più identificativi indicano clienti indipendenti; nessuna corrispondenza lascia aperto l'errore di attribuzione.",
+        "source_to_consult": "Citizen Lab, rapporto e indicatori; analisi Recorded Future dell'agosto 2025 citata nel rapporto; autorità israeliana per l'export; registri degli appalti nazionali.",
+        "url": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione di identificativi cliente o di un'analisi che colleghi un raggruppamento Candiru a un ente preciso.",
+        "Atto giudiziario o parlamentare che nomini un ente acquirente."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "La filiera del fornitore è documentata. Lato cliente esistono solo indizi: il rapporto cita raggruppamenti Candiru collegati da Recorded Future ad alcuni Paesi, senza ente, contratto o autorizzazione.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Tre difetti sulla fonte citata. La frase sui governi non conosciuti non è stata trovata nel testo. Il rapporto di attribuzione annunciato riguarda DARK CARTOGRAPHER, un altro attore, non i clienti di Candiru. Sono omessi gli indizi lato cliente presenti nella stessa pagina."
+    },
+    {
+      "hypothesis": "H06",
+      "strongest_case_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "strongest_rebuttal_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile in astratto: usare un veicolo opaco per aggirare sanzioni. Servirebbe un flusso di denaro, che nessun record contiene.",
+          "evidence_refs": ["TL-0116", "G-0085"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: lo stesso professionista firma per clienti diversi e senza rapporti fra loro. È la lettura coerente con il caveat di G-0087.",
+          "evidence_refs": ["G-0086", "G-0087"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: la domanda di quote SpaceX e la prassi dei veicoli nel Delaware attirano capitali opachi di origine varia.",
+          "evidence_refs": ["TL-0116", "G-0084"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Buona: investire tramite fondi intermediati e società schermate è prassi legale comune, anche senza sanzionati dietro.",
+          "evidence_refs": ["TL-0116", "G-0085"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: il lettore può fondere due vicende distinte, i procedimenti OFAC su GVA e IPI e l'investimento di HAL9001.",
+          "evidence_refs": ["TL-0084", "G-0090"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018",
+          "ref": "TL-0014",
+          "step": "documented",
+          "note_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0084",
+          "step": "documented",
+          "note_it": "Procedimenti OFAC su GVA e IPI: riguardano altri investimenti. G-0090 esclude continuità con HAL9001."
+        },
+        {
+          "date": "2026-06-18",
+          "ref": "TL-0116",
+          "step": "documented",
+          "note_it": "Inchiesta sui fondi che investono in SpaceX. Documenta l'opacità del veicolo, non l'origine del denaro."
+        }
+      ],
+      "falsifiers": [
+        "Registro dei soci e bonifici di HAL9001 mostrano sottoscrittori identificati, tutti estranei a la persona indicata nel record e ai suoi veicoli.",
+        "Un accertamento OFAC sull'investimento si chiude escludendo beni bloccati."
+      ],
+      "discriminating_check": {
+        "check_it": "Risalire dai bonifici di sottoscrizione di HAL9001 ai titolari effettivi. Fondi da Heritage Trust o GVA sosterrebbero il nesso; titolari terzi indicherebbero solo un firmatario comune; dati mancanti lasciano la domanda aperta.",
+        "source_to_consult": "Atti desecretati della causa societaria nel Delaware, registro dei soci e verifiche antiriciclaggio di Tomales Bay.",
+        "url": null
+      },
+      "reactivation_triggers": [
+        "Deposito in giudizio dell'elenco dei sottoscrittori di HAL9001.",
+        "Provvedimento OFAC che nomini HAL9001 o Tomales Bay."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "L'unico elemento aggiuntivo è la smentita di una parte interessata. Nessuna prova bancaria a favore o contro.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H07",
+      "strongest_case_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "strongest_rebuttal_it": "G-0077 indica che non è provato alcun incarico federale. La strategia è di dicembre 2025, successiva al sostegno: non può spiegarlo. G-0072 la qualifica come strategia pubblica, non regia occulta. G-0443 descrive due canali osservati, senza rapporto di comando.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile ma non provata: servirebbero ordini, accordi o comunicazioni anteriori alle elezioni tedesche. Nessun record ne contiene.",
+          "evidence_refs": ["TL-0081", "G-0077"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Forte: un imprenditore con idee e piattaforma proprie sostiene un partito affine, senza bisogno di istruzioni.",
+          "evidence_refs": ["TL-0081", "G-0077"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+          "evidence_refs": ["TL-0079", "TL-0093", "G-0443"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: endorsement politico e uso del proprio profilo sono condotte pubbliche ordinarie, con eventuali questioni regolatorie distinte.",
+          "evidence_refs": ["TL-0081", "TL-0094"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: leggere la strategia di dicembre come causa di un fatto precedente è un errore di sequenza.",
+          "evidence_refs": ["TL-0081", "TL-0093"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025",
+          "ref": "TL-0079",
+          "step": "documented",
+          "note_it": "Inizio della seconda amministrazione. Contesto, non prova di direttive."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0081",
+          "step": "documented",
+          "note_it": "Sostegno pubblico documentato. Mandato governativo non documentato."
+        },
+        {
+          "date": "2025-12",
+          "ref": "TL-0093",
+          "step": "temporal_succession_only",
+          "note_it": "Strategia pubblicata dopo il sostegno: successione temporale, non causa."
+        },
+        {
+          "date": "2025-12-05",
+          "ref": "TL-0094",
+          "step": "temporal_succession_only",
+          "note_it": "Sanzione UE a X per obblighi DSA. Procedimento distinto, non prova un coordinamento elettorale."
+        }
+      ],
+      "falsifiers": [
+        "Registri e corrispondenza ufficiale completi del periodo non contengono alcun contatto sul sostegno ad AFD.",
+        "Atti mostrano che l'amministrazione si oppose o fu informata solo a cose fatte."
+      ],
+      "discriminating_check": {
+        "check_it": "Cercare comunicazioni anteriori al voto tedesco fra uffici federali, la persona indicata nel record e AFD. Un'istruzione indica coordinamento; soli contatti di cortesia indicano affinità; assenza completa indica iniziativa autonoma.",
+        "source_to_consult": "Richieste FOIA a Dipartimento di Stato e agenzie, registri conservati ai sensi del Presidential Records Act, registro FARA.",
+        "url": null
+      },
+      "reactivation_triggers": [
+        "Diffusione di atti federali che citino il sostegno ad AFD.",
+        "Indagine parlamentare tedesca o statunitense con documenti acquisiti."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Nessun documento nuovo su ordini o accordi. L'unico elemento strategico nel corpus è posteriore al fatto da spiegare.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H08",
+      "strongest_case_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "strongest_rebuttal_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: decisione concordata fra governo e azienda. Spiegherebbe le versioni divergenti, ma resta senza documento.",
+          "evidence_refs": ["TL-0142", "TL-0146"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: restrizioni distinte su Starlink commerciale e Starshield, decise da soggetti diversi e poi raccontate come una sola.",
+          "evidence_refs": ["TL-0137", "EXT-037"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: il contesto negoziale statunitense può avere spinto sia l'azienda sia l'amministrazione, senza un ordine unico.",
+          "evidence_refs": ["TL-0137", "EXT-037"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Possibile: applicazione dei termini d'uso o modifica tecnica contro terminali non autorizzati, con effetti più ampi del previsto.",
+          "evidence_refs": ["TL-0097", "TL-0137"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Alta attenzione: fonti anonime e parti interessate si contraddicono, e i due servizi vengono spesso confusi.",
+          "evidence_refs": ["TL-0142", "TL-0146"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026",
+          "ref": "TL-0097",
+          "step": "technique_analogy",
+          "note_it": "Misure contro terminali russi non autorizzati: mostrano la capacità tecnica di limitare, non la decisione di ottobre."
+        },
+        {
+          "date": "2026-10-14",
+          "ref": "TL-0137",
+          "step": "documented",
+          "note_it": "Restrizioni documentate. Autorizzazione non documentata."
+        },
+        {
+          "date": "2026-10-16",
+          "ref": "TL-0142",
+          "step": "documented",
+          "note_it": "Prime ricostruzioni giornalistiche. Attribuzioni di stampa, non atti."
+        },
+        {
+          "date": "2026-10-20",
+          "ref": "TL-0146",
+          "step": "documented",
+          "note_it": "Ricostruzione WSJ, diversa dalle altre sul soggetto decisore."
+        },
+        {
+          "date": "2026-11-09",
+          "ref": "EXT-025",
+          "step": "temporal_succession_only",
+          "note_it": "Dichiarazione G7 successiva: non indica chi autorizzò le limitazioni."
+        },
+        {
+          "date": "2026-11-12",
+          "ref": "EXT-037",
+          "step": "documented",
+          "note_it": "Protesta ufficiale ucraina su un episodio di novembre. SpaceX nega nuove modifiche."
+        }
+      ],
+      "falsifiers": [
+        "Un ordine scritto datato identifica un solo decisore e smentisce le altre ricostruzioni.",
+        "I registri di configurazione mostrano che nessun limite specifico fu applicato a Starshield."
+      ],
+      "discriminating_check": {
+        "check_it": "Allineare registri delle modifiche di rete, ordini contrattuali e comunicazioni. Un ordine governativo anteriore alla modifica indica la Casa Bianca o il Pentagono; una modifica senza ordine indica l'azienda; limiti preesistenti indicano un errore di racconto.",
+        "source_to_consult": "Space Force e Air Force, indicate dall'ispettore generale come sede competente; contratto Starshield; registri SpaceX.",
+        "url": "https://www.stripes.com/theaters/us/2026-10-30/starlink-ukraine-ig-refuses-probe-23308976.html"
+      },
+      "reactivation_triggers": [
+        "Consegna al Congresso di documenti contrattuali o ordini.",
+        "Riesame da parte dell'ispettore generale, che non lo ha escluso in presenza di nuovi elementi."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "Le fonti divergono sul decisore e tutte le parti chiamate in causa negano. Manca il documento che permetterebbe di scegliere.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il caso favorevole afferma che una decisione specifica deve esserci stata. È la tesi da provare: limiti preesistenti o applicazione automatica dei termini d'uso, ammessi poi dalla stessa scheda, non la richiedono."
+    },
+    {
+      "hypothesis": "H09",
+      "strongest_case_it": "Il briefing EPRS riferisce che un procuratore spagnolo ritiene probabile una preparazione significativa svolta in Marocco e che rapporti di polizia parlavano di possibile guida attiva di personale marocchino. Sono indizi su luogo e persone, non prova di conoscenza o decisione del governo.",
+      "strongest_rebuttal_it": "Lo stesso briefing riferisce che il capo del governo spagnolo e la Guardia Civil non hanno prove di un legame con il governo marocchino e indicano la disinformazione come fattore. Pianificazione statale e mancata prevenzione restano due risposte diverse. Il paragone con la Bielorussia è escluso dal record.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile per la tolleranza, non provata per la pianificazione. Servirebbero ordini o disposizioni alle forze di frontiera.",
+          "evidence_refs": ["TL-0117", "TL-0135"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: molte persone reagiscono agli stessi messaggi online senza un organizzatore unico.",
+          "evidence_refs": ["TL-0117", "TL-0135"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: disagio economico, voci di apertura e controlli insufficienti agiscono insieme e producono un afflusso improvviso.",
+          "evidence_refs": ["TL-0117", "TL-0130"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Debole per la scala, plausibile per una parte: la pressione migratoria su Ceuta è ricorrente, ma questo picco è eccezionale.",
+          "evidence_refs": ["TL-0117"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: ingressi e vittime divergono tra fonti e perfino dentro lo stesso briefing. La scala incerta altera il giudizio sull'organizzazione necessaria.",
+          "evidence_refs": ["TL-0130", "TL-0135"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021",
+          "ref": "TL-0028",
+          "step": "technique_analogy",
+          "note_it": "Strumentalizzazione attribuita alla Bielorussia. Solo confronto di tecnica: il record vieta di equiparare i casi."
+        },
+        {
+          "date": "2026-07",
+          "ref": "TL-0117",
+          "step": "documented",
+          "note_it": "Afflusso documentato. Regia statale non accertata."
+        },
+        {
+          "date": "2026-09-03",
+          "ref": "TL-0130",
+          "step": "documented",
+          "note_it": "Bilancio ufficiale spagnolo, con cifra diversa da quella EPRS."
+        },
+        {
+          "date": "2026-10-08",
+          "ref": "TL-0135",
+          "step": "documented",
+          "note_it": "Briefing EPRS: riporta elementi in entrambe le direzioni e cifre discordanti."
+        }
+      ],
+      "falsifiers": [
+        "I documenti declassificati mostrano che Rabat avvisò Madrid e rafforzò i controlli prima dell'afflusso.",
+        "Le indagini riconducono i messaggi di mobilitazione a soggetti privati senza contatti con funzionari marocchini."
+      ],
+      "discriminating_check": {
+        "check_it": "Leggere avvisi, turni di frontiera e comunicazioni prima e durante l'afflusso. Un ordine di ritiro indica pianificazione; un avviso ignorato indica sola conoscenza; nessun avviso e origine online diffusa indicano convergenza spontanea.",
+        "source_to_consult": "I 40 documenti di cui il Consiglio dei ministri spagnolo ha approvato la declassificazione parziale; atti dell'Audiencia Nacional.",
+        "url": "https://research.europarl.europa.eu/contents/publications/EPRS/2026/10/EPRS_BRI(2026)791481.html"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione dei documenti declassificati.",
+        "Decisione dell'Audiencia Nacional che indichi o escluda funzionari marocchini."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "Nessuna delle due risposte prevale. I segnali intercettati risultano da un rapporto della polizia spagnola e non mostrano che cosa sapesse Rabat. Le autorità citate divergono e i documenti decisivi non sono stati consultati.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Errore sul soggetto. I segnali raccolti prima dell'afflusso risultano da un rapporto della polizia spagnola: provano al più un preavviso ai servizi, non la conoscenza del governo marocchino, che è la domanda. Omesso che, secondo lo stesso rapporto, nessuno previde la scala."
+    },
+    {
+      "hypothesis": "H10",
+      "strongest_case_it": "Il ruolo materiale dell'ancora è corroborato e Pechino lo ha riconosciuto come accidentale (S03). Un trascinamento prolungato senza reazione dell'equipaggio è difficile da spiegare. La mancata cooperazione cinese all'indagine, riferita da Maritime Executive, ha limitato la verifica, ma non prova intenzione.",
+      "strongest_rebuttal_it": "Secondo Maritime Executive, il 18 novembre 2026 l'accusa principale è stata ritirata perché i testimoni non erano raggiungibili: non è un'assoluzione nel merito. Le due violazioni ammesse sono successive al danno e non ne spiegano la causa. Nessun giudice ha accertato intenzione o ordine statale (G-0419).",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile ma senza prova diretta: nessun ordine, comunicazione o movente documentato nel corpus.",
+          "evidence_refs": ["TL-0046", "G-0419"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Possibile: altri casi di ancora trascinata nel Baltico hanno cause diverse. La somiglianza non li collega.",
+          "evidence_refs": ["TL-0086", "EXT-019"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: traffico intenso, fondali bassi e manutenzione carente aumentano la probabilità di danni simili.",
+          "evidence_refs": ["TL-0086"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: perdita dell'ancora per fissaggio o manutenzione carenti. Le violazioni ammesse sono successive al danno e non lo dimostrano; servono i dati di bordo.",
+          "evidence_refs": ["TL-0046"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: la nazionalità della nave può essere letta come mandato, e il ritiro dell'accusa come assoluzione. Entrambe le letture sono errate.",
+          "evidence_refs": ["TL-0046", "G-0419"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10-08",
+          "ref": "TL-0046",
+          "step": "documented",
+          "note_it": "Danno e ruolo materiale dell'ancora documentati. Dolo non provato."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0086",
+          "step": "documented",
+          "note_it": "Serie di danni con cause differenti: contesto, non schema dimostrato."
+        },
+        {
+          "date": "2026-11-05",
+          "ref": "EXT-019",
+          "step": "technique_analogy",
+          "note_it": "Condanna in primo grado per un'altra nave. Confronto di tecnica, non prova su NewNew Polar Bear."
+        }
+      ],
+      "falsifiers": [
+        "Dati di bordo o perizia mostrano un guasto del fermo dell'ancora e assenza di allarmi percepibili.",
+        "Testimonianze concordi dell'equipaggio, raccolte sotto giuramento, descrivono uno sgancio non notato."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare registro dei dati di viaggio, velocità, potenza motore e stato del fermo. Sgancio comandato indica intenzione; cedimento con allarme ignorato indica negligenza; cedimento non rilevabile indica incidente.",
+        "source_to_consult": "Fascicoli delle indagini finlandese ed estone; atti del procedimento di Hong Kong.",
+        "url": "https://maritime-executive.com/article/china-drops-criminal-charges-against-captain-in-baltic-anchor-dragging-case"
+      },
+      "reactivation_triggers": [
+        "Riapertura dell'accusa se i testimoni diventano disponibili.",
+        "Pubblicazione delle conclusioni finlandesi o estoni con dati di bordo."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Il ritiro dell'accusa principale, assente dal record, toglie una sede di prova ma non decide nel merito. Le violazioni ammesse riguardano fatti successivi al danno: non dimostrano né escludono il dolo.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Le due violazioni ammesse riguardano la condotta dopo la perdita dell'ancora: navigare senza ancore adeguate e non inviare rapporti dal 28 ottobre al 3 novembre 2023, quando il danno era già avvenuto. Usarle a favore di negligenza o incidente nel trascinamento è un errore di sequenza."
+    },
+    {
+      "hypothesis": "H11",
+      "strongest_case_it": "L'ancora fu trascinata per circa un giorno e mezzo e per circa 180 miglia nautiche, danneggiando due cavi. L'autorità svedese considera lo sgancio deliberato uno dei due scenari possibili. Non ha avuto accesso alle immagini del registratore di viaggio: una lacuna rilevante.",
+      "strongest_rebuttal_it": "L'altro scenario è un'ancora fissata male, che il mare contrario poteva far scorrere. L'autorità non ha potuto stabilire l'intenzione e i segni sull'argano sono ambigui: mancano sia tracce di frenata sia i danni attesi da un cedimento. G-0420 registra dolo non provato; nessun ordine cinese è documentato.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: è uno dei due scenari dell'indagine, ma nessun documento prova una decisione a bordo o da terra.",
+          "evidence_refs": ["TL-0066", "G-0420"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Possibile: somiglianza con altri casi baltici senza rapporto fra equipaggi, armatori o Stati.",
+          "evidence_refs": ["TL-0066", "TL-0086"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: rotte trafficate, cavi numerosi e fissaggi difettosi producono danni analoghi in navi diverse.",
+          "evidence_refs": ["TL-0086"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Forte: fissaggio carente e sorveglianza insufficiente sono compatibili con il secondo scenario svedese.",
+          "evidence_refs": ["TL-0066"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: prove incomplete e interviste alla presenza di autorità possono avere distorto la ricostruzione in entrambe le direzioni.",
+          "evidence_refs": ["TL-0066"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10-08",
+          "ref": "TL-0046",
+          "step": "technique_analogy",
+          "note_it": "Caso precedente con dinamica simile e altra nave. Nessun legame documentato."
+        },
+        {
+          "date": "2024-11",
+          "ref": "TL-0066",
+          "step": "documented",
+          "note_it": "Danno e ruolo materiale dell'ancora documentati. Intenzione non stabilita."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0072",
+          "step": "temporal_succession_only",
+          "note_it": "Avvio di Baltic Sentry dopo i danni: risposta, non prova di dolo."
+        },
+        {
+          "date": "2026-11-05",
+          "ref": "EXT-019",
+          "step": "technique_analogy",
+          "note_it": "Altra nave, condanna in primo grado. Non risolve il caso Yi Peng 3."
+        }
+      ],
+      "falsifiers": [
+        "Il registratore di viaggio mostra che nessuno a bordo comandò lo sgancio né ricevette allarmi.",
+        "Una perizia sul fermo dell'ancora documenta un cedimento spontaneo riproducibile."
+      ],
+      "discriminating_check": {
+        "check_it": "Ottenere immagini e audio del registratore e perizia sul fermo. Un comando registrato indica dolo; un allarme ignorato indica colpa; un cedimento silenzioso indica incidente.",
+        "source_to_consult": "Autorità svedese per le indagini sugli incidenti, rapporto e allegati; procura svedese per il fascicolo penale.",
+        "url": "https://maritime-executive.com/article/swedish-report-fails-to-find-evidence-of-sabotage-by-chinese-bulker"
+      },
+      "reactivation_triggers": [
+        "Consegna dei dati del registratore di viaggio.",
+        "Esito dell'indagine penale svedese."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "L'indagine tecnica si è chiusa con due scenari aperti e senza i dati di bordo decisivi. Il corpus non aggiunge elementi per scegliere.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Selezione a senso unico. Gli stessi rilievi svedesi riportano elementi sfavorevoli all'incidente, qui omessi: mancano i danni attesi se l'ancora si fosse liberata da sola e alcune coperture potrebbero essere state cambiate prima dell'accesso. L'assenza di segni di frenata è ambigua."
+    },
+    {
+      "hypothesis": "H12",
+      "strongest_case_it": "Il danno è accertato e la nave è associata alla flotta ombra russa (G-0422). Secondo Yle, il 27 agosto 2026 la Corte d'appello di Helsinki ha annullato l'archiviazione per giurisdizione e rinviato il caso al primo grado: esiste di nuovo una sede in cui cercare eventuali ordini.",
+      "strongest_rebuttal_it": "La riapertura riguarda la giurisdizione, non il mandato. G-0421 registra mandato russo non provato e G-0422 avverte che l'associazione alla flotta non equivale a un ordine. La decisione d'appello non era definitiva e la pagina non cita alcun ordine statale.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: un'operazione statale tramite nave commerciale. Servirebbero comunicazioni o pagamenti, assenti nel corpus.",
+          "evidence_refs": ["TL-0069", "G-0421"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: l'equipaggio può avere agito con dolo o colpa propri, senza mandato esterno.",
+          "evidence_refs": ["TL-0069", "G-0421"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: navi vecchie, assicurazioni opache e controlli deboli della flotta ombra aumentano sia incidenti sia sospetti.",
+          "evidence_refs": ["G-0422", "TL-0086"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: perdita dell'ancora per cattiva manutenzione. Va misurata con i dati di bordo, non presunta.",
+          "evidence_refs": ["TL-0069", "TL-0086"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: il record presenta ancora il procedimento come frenato dalla giurisdizione, mentre l'appello ha deciso diversamente.",
+          "evidence_refs": ["TL-0069"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-12-25",
+          "ref": "TL-0069",
+          "step": "documented",
+          "note_it": "Danno documentato. Ordine del Cremlino non accertato."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0072",
+          "step": "temporal_succession_only",
+          "note_it": "Avvio di Baltic Sentry dopo l'episodio: reazione, non prova di mandato."
+        },
+        {
+          "date": "2026-11-05",
+          "ref": "EXT-019",
+          "step": "technique_analogy",
+          "note_it": "Fitburg: tribunale competente e condanna in primo grado, senza accertare un ordine statale. Altra nave."
+        }
+      ],
+      "falsifiers": [
+        "Il processo di merito accerta un guasto o una negligenza e nessun contatto con autorità russe.",
+        "Comunicazioni e pagamenti completi di armatore ed equipaggio non mostrano istruzioni esterne."
+      ],
+      "discriminating_check": {
+        "check_it": "Esaminare nel processo di merito comunicazioni, pagamenti e ordini di rotta. Istruzioni da un ente statale indicano mandato; istruzioni del solo armatore indicano iniziativa privata; nessuna istruzione indica colpa o incidente.",
+        "source_to_consult": "Tribunale distrettuale di Helsinki, atti del caso rinviato; Corte suprema finlandese per l'eventuale ricorso.",
+        "url": "https://yle.fi/a/74-20243196"
+      },
+      "reactivation_triggers": [
+        "Decisione della Corte suprema finlandese sul ricorso.",
+        "Nuova udienza di merito con prove su comunicazioni e pagamenti."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "La riapertura in appello è nuova rispetto al record, ma offre una sede e non una prova. Sul mandato statale non c'è alcun elemento aggiuntivo.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H13",
+      "strongest_case_it": "Alcune campagne sono misurabili in termini di attività: episodi FIMI censiti dal SEAE, account e pubblicazioni rilevati dai ricercatori. Il Russia Report critica proprio la mancata valutazione successiva al referendum: la lacuna è documentata e una misura retrospettiva parziale è concepibile.",
+      "strongest_rebuttal_it": "Contare post o episodi non misura persone raggiunte né voti cambiati. Il record afferma che nessun dato prova che la Russia abbia determinato l'esito. Il Russia Report non lo stabilisce. EXT-021 riguarda un'elezione statunitense di dieci anni dopo e non misura la Brexit.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile come attività di influenza, distinta dall'effetto. L'esistenza di una campagna non ne dimostra il risultato.",
+          "evidence_refs": ["TL-0010", "TL-0023"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Forte: messaggi filorussi e campagne interne possono convergere sugli stessi temi senza accordo.",
+          "evidence_refs": ["TL-0010"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: temi già divisivi generano insieme voto, copertura dei media e amplificazione estera.",
+          "evidence_refs": ["TL-0010"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Forte: gran parte dell'esposizione politica proviene da partiti, stampa e conversazioni ordinarie.",
+          "evidence_refs": ["TL-0010"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: il volume di account automatici viene scambiato per pubblico reale; visualizzazioni e persone non coincidono.",
+          "evidence_refs": ["TL-0061", "EXT-021"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2016",
+          "ref": "TL-0010",
+          "step": "documented",
+          "note_it": "Referendum documentato. Effetto delle operazioni estere non determinato."
+        },
+        {
+          "date": "2020-07",
+          "ref": "TL-0023",
+          "step": "documented",
+          "note_it": "Documentata la critica alla mancata valutazione. Nessuna misura dell'effetto."
+        },
+        {
+          "date": "2024-06",
+          "ref": "TL-0061",
+          "step": "technique_analogy",
+          "note_it": "Conteggio di episodi FIMI: esempio di misura dell'attività, non dell'esposizione."
+        },
+        {
+          "date": "2026-10-27",
+          "ref": "EXT-021",
+          "step": "technique_analogy",
+          "note_it": "Campagna statunitense molto successiva. Utile solo come confronto di metodo."
+        }
+      ],
+      "falsifiers": [
+        "I dati storici delle piattaforme risultano cancellati e nessuna campagna del 2016 può essere ricostruita per esposizione.",
+        "Un controllo indipendente mostra che le misure di esposizione non distinguono utenti reali da automatismi."
+      ],
+      "discriminating_check": {
+        "check_it": "Collegare account attribuiti a esposizioni per utente britannico e periodo. Esposizione ampia e concentrata rende misurabile la campagna; esposizione minima indica solo volume; dati assenti chiudono la misura, non la domanda.",
+        "source_to_consult": "Rapporto ISC e risposta del governo britannico; archivi delle piattaforme per ricercatori.",
+        "url": "https://www.gov.uk/government/publications/government-response-to-intelligence-and-security-committee-russia-report"
+      },
+      "reactivation_triggers": [
+        "Accesso di ricercatori a dati di esposizione del 2016.",
+        "Valutazione retrospettiva ufficiale britannica."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "Il corpus misura attività e non esposizione reale. Per il referendum la valutazione ufficiale retrospettiva manca, e il caso recente non la sostituisce.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H14",
+      "strongest_case_it": "La manipolazione è documentata, con influencer remunerati in modo occulto (TL-0067). La Commissione ha aperto un procedimento su TikTok citando indicazioni serie di interferenza estera. L'origine ultima di parte del denaro e il committente di alcune reti di account restano ignoti.",
+      "strongest_rebuttal_it": "VIGINUM non attribuisce l'insieme a un attore straniero. Nel fascicolo tematico T-ELE-001, le piste di pagamento indicano soggetti interni: un'imputazione, non una condanna (person_claim_withheld), e una campagna che, secondo stampa su fonte riservata, un partito romeno avrebbe pagato. L'agenzia coinvolta nega.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile per una parte non tracciata. Servirebbe un pagatore estero identificato, che oggi manca.",
+          "evidence_refs": ["TL-0067", "TL-0068"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: finanziatori interni, venditori di interazioni e utenti reali agiscono in parallelo sullo stesso candidato.",
+          "evidence_refs": ["TL-0067"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: un mercato commerciale di account falsi serve committenti diversi. La posizione degli account non rivela chi paga.",
+          "evidence_refs": ["TL-0067"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Parziale: propaganda pagata non dichiarata e pratiche di influencer spiegano una quota senza finanziatore estero.",
+          "evidence_refs": ["TL-0067"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: annullamento e note di intelligence vengono letti come attribuzione definitiva, che non contengono.",
+          "evidence_refs": ["TL-0068"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-11",
+          "ref": "TL-0067",
+          "step": "documented",
+          "note_it": "Manipolazione e compensi occulti documentati. Origine straniera non conclusiva."
+        },
+        {
+          "date": "2024-12",
+          "ref": "TL-0068",
+          "step": "documented",
+          "note_it": "Annullamento documentato. Non identifica un finanziatore estero."
+        }
+      ],
+      "falsifiers": [
+        "La ricostruzione completa dei pagamenti a influencer e agenzie porta solo a fondi di origine romena.",
+        "I venditori delle interazioni false identificano committenti esclusivamente interni."
+      ],
+      "discriminating_check": {
+        "check_it": "Risalire da ogni compenso al titolare effettivo dei fondi. Fondi esteri a monte sostengono l'ipotesi per quella quota; fondi interni la escludono; pagamenti senza titolare restano ignoti, non esteri.",
+        "source_to_consult": "Procura romena e autorità fiscale per i flussi; Commissione europea per il procedimento DSA su TikTok.",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-tiktok-election-risks-under-digital-services-act"
+      },
+      "reactivation_triggers": [
+        "Decisione finale della Commissione nel procedimento TikTok.",
+        "Sentenza romena che accerti l'origine dei fondi."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Le piste di pagamento nel fascicolo tematico T-ELE-001, proposto e non integrato nei dati, indicano pagatori interni, ma sono contestate e non chiariscono l'origine dei fondi. Non bastano a escludere una quota estera né a dimostrarla.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "T-ELE-001 è un fascicolo tematico con stato proposto e non integrato nei dati: va dichiarato, altrimenti sembra un record del corpus."
+    },
+    {
+      "hypothesis": "H15",
+      "strongest_case_it": "Dopo il 17 ottobre l'amplificazione è documentata da Alliance4Europe (ricerca, E3): 4.299 articoli della rete Pravda fino al 6 novembre, quasi tutti dal giorno delle proteste in poi, e circa 300 messaggi Doppelganger dal 21 ottobre. I 639 messaggi precedenti sfruttavano lo stesso malcontento senza nominare le proteste.",
+      "strongest_rebuttal_it": "Lo stesso rapporto non trova prove che attori esteri abbiano avviato le proteste e colloca la mappa della mobilitazione presso collettivi francesi. Le visualizzazioni non sono persone convinte o mobilitate. VIGINUM parla di bassa portata (TL-0143). Per gli altri Paesi di TL-0124 mancano misure comparabili.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Sostenuta per l'amplificazione da parte di singole reti, non per l'organizzazione delle proteste.",
+          "evidence_refs": ["TL-0143"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: più reti riprendono lo stesso evento perché utile ai propri temi, senza accordo tra loro.",
+          "evidence_refs": ["TL-0143", "TL-0124"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte per l'origine: costo della vita e motivi nazionali distinti spiegano le mobilitazioni.",
+          "evidence_refs": ["TL-0122", "TL-0124"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: account in cerca di seguito o guadagno rilanciano contenuti virali senza committente.",
+          "evidence_refs": ["TL-0143"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: visualizzazioni gonfiate e finestre temporali diverse possono far sembrare divergenti misure compatibili.",
+          "evidence_refs": ["TL-0143"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-09",
+          "ref": "TL-0121",
+          "step": "temporal_succession_only",
+          "note_it": "Proteste albanesi con cause interne. Nessuna misura di rete estera nel record."
+        },
+        {
+          "date": "2026-09",
+          "ref": "TL-0124",
+          "step": "documented",
+          "note_it": "Mobilitazioni con motivazioni nazionali diverse. Regia unica non dimostrata."
+        },
+        {
+          "date": "2026-10-17",
+          "ref": "TL-0143",
+          "step": "documented",
+          "note_it": "Protesta francese documentata, con ripresa estera di bassa portata secondo VIGINUM."
+        }
+      ],
+      "falsifiers": [
+        "I dati delle piattaforme mostrano che gli account attribuiti a reti estere hanno raggiunto quasi solo altri account automatici.",
+        "L'attribuzione a Doppelganger e Pravda viene ritirata dopo un controllo tecnico indipendente."
+      ],
+      "discriminating_check": {
+        "check_it": "Ricostruire per ogni rete primo messaggio sulle proteste, infrastruttura ed esposizione reale. Messaggi che convocano prima degli organizzatori interni indicano promozione; ripresa successiva indica amplificazione; temi simili senza citare le proteste indicano campagna preesistente; nessuna infrastruttura nota indica account commerciali.",
+        "source_to_consult": "Rapporto Alliance4Europe del 6 novembre 2026 con dati e metodo; bilancio VIGINUM; dati DSA delle piattaforme.",
+        "url": "https://alliance4europe.eu/report/eu-unrest-report-how-frances-october-2026-protests-were-manipulated-then-retold-abroad"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione di indicatori tecnici per rete e Paese.",
+        "Bilancio VIGINUM successivo al 17 ottobre."
+      ],
+      "assessment": "strengthened",
+      "assessment_reason_it": "Il rapporto Alliance4Europe, non considerato nel record, nomina reti, date e volumi per il caso francese. Rafforza solo l'amplificazione successiva alle proteste, su attribuzione di ricercatori (E3). L'origine estera non è sostenuta.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Cronologia rovesciata. Nel rapporto originale i 639 messaggi Doppelganger vanno dal 2 settembre al 14 ottobre, prima delle proteste, e non le nominano: non sono amplificazione dopo l'origine interna. Il dato Pravda è superato. La fonte citata è un riassunto; il rapporto primario è accessibile."
+    },
+    {
+      "hypothesis": "H16",
+      "strongest_case_it": "Lo spostamento qualitativo è documentato: la quota russa è scesa e il ricorso al GNL è cresciuto (TL-0076). ACER, nella pagina aperta, indica che il GNL copre quasi metà della fornitura UE di gas. Una chiusura prolungata di Hormuz restringerebbe l'offerta mondiale e la concorrenza per i carichi.",
+      "strongest_rebuttal_it": "Il quanto non è calcolato. ACER indica gli Stati Uniti come fornitore del 58 per cento del GNL UE nel 2025: la dipendenza fisica diretta dal Golfo è quindi limitata. TL-0103 e TL-0122 riguardano petrolio ed energia in generale, non la sostituzione del gas russo.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Debole: nessun record indica che la crisi sia stata provocata per colpire la transizione energetica europea.",
+          "evidence_refs": ["EXT-027", "TL-0100"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: uscita dal gas russo e crisi di Hormuz hanno decisori e tempi diversi e si sommano nei prezzi.",
+          "evidence_refs": ["TL-0076", "TL-0103"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: il conflitto con l'Iran agisce insieme su petrolio, GNL, noli e assicurazioni, anche senza REPowerEU.",
+          "evidence_refs": ["TL-0100", "EXT-027"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Forte: il mercato mondiale del GNL trasmette gli shock di prezzo a tutti gli acquirenti, qualunque sia il fornitore.",
+          "evidence_refs": ["TL-0076", "TL-0122"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: quota della domanda e quota delle importazioni sono denominatori diversi; petrolio e gas vengono spesso confusi.",
+          "evidence_refs": ["TL-0076", "TL-0103"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025",
+          "ref": "TL-0076",
+          "step": "documented",
+          "note_it": "Quota russa in calo e più GNL. Quota proveniente dal Golfo non quantificata nel record."
+        },
+        {
+          "date": "2026-02-28",
+          "ref": "TL-0100",
+          "step": "temporal_succession_only",
+          "note_it": "Attacco all'Iran: causa del nuovo rischio distinta dalla politica UE."
+        },
+        {
+          "date": "2026-03",
+          "ref": "TL-0103",
+          "step": "documented",
+          "note_it": "Interruzione dei flussi petroliferi. Non misura il GNL diretto in Europa."
+        },
+        {
+          "date": "2026-09",
+          "ref": "TL-0122",
+          "step": "temporal_succession_only",
+          "note_it": "Rincaro energetico documentato. Il record non lo scompone per causa."
+        },
+        {
+          "date": "2026-11-09",
+          "ref": "EXT-027",
+          "step": "documented",
+          "note_it": "Traffico e attacchi a Hormuz, comprese navi GNL. Destinazione europea non indicata."
+        }
+      ],
+      "falsifiers": [
+        "Una scomposizione dei prezzi mostra che il rincaro del gas UE sarebbe stato uguale mantenendo le forniture russe del 2021.",
+        "I contratti a termine coprono la domanda UE senza esposizione a prezzi globali."
+      ],
+      "discriminating_check": {
+        "check_it": "Separare volume perso, prezzo e assicurazione con uno scenario senza sostituzione. Differenza alta indica rischio migrato; differenza nulla indica shock comune; perdita solo petrolifera indica un errore di categoria.",
+        "source_to_consult": "ACER per volumi e origine del GNL; Eurostat per importazioni; AIE per i flussi di Hormuz.",
+        "url": "https://acer.europa.eu/monitoring/MMR/LNG_market_developments_2026"
+      },
+      "reactivation_triggers": [
+        "Stop al GNL russo e nuova composizione delle forniture.",
+        "Dati ACER o Eurostat sul GNL del Golfo dopo la crisi."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Lo spostamento verso il GNL è confermato, ma il peso statunitense limita la dipendenza fisica da Hormuz. La quantità di rischio migrata resta non misurata.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H17",
+      "strongest_case_it": "Le singole dipendenze sono documentate: controlli cinesi su minerali e magneti (TL-0085, TL-0089), licenze statunitensi sui chip avanzati (TL-0098), pressione militare intorno a Taiwan (TL-0052). TL-0112 ricorda che l'UE non ha fonderie aperte sotto 10 nm. Una coincidenza di blocchi colpirebbe più settori.",
+      "strongest_rebuttal_it": "È uno scenario di stress, non un evento avvenuto. Le decisioni sono separate e in parte sospese: EXT-026 proroga la sospensione cinese al 10 gennaio 2027. Il corpus non contiene un modello con scorte, tempi di sostituzione e settori, quindi nessuna combinazione critica è dimostrata.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Debole come piano unico: Cina e Stati Uniti agiscono in competizione. Un uso coercitivo di singoli controlli è invece possibile.",
+          "evidence_refs": ["TL-0085", "TL-0098"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Forte: decisioni nazionali distinte possono sommare gli effetti sull'industria europea senza alcun accordo.",
+          "evidence_refs": ["TL-0085", "TL-0098", "TL-0108"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: la rivalità tecnologica fra Cina e Stati Uniti spinge entrambi verso controlli alle esportazioni.",
+          "evidence_refs": ["TL-0098", "EXT-026"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: carenze cicliche, prezzi dell'energia e concentrazione industriale producono interruzioni anche senza crisi geopolitica.",
+          "evidence_refs": ["TL-0112", "TL-0122"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: sommare quote di mercato come se fossero blocchi totali gonfia il rischio e ignora licenze e scorte.",
+          "evidence_refs": ["EXT-026", "TL-0089"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024",
+          "ref": "TL-0052",
+          "step": "documented",
+          "note_it": "Attività militari documentate. Nessuna prova di decisione di invasione."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0085",
+          "step": "documented",
+          "note_it": "Restrizioni cinesi con effetti sulle filiere occidentali."
+        },
+        {
+          "date": "2025-04",
+          "ref": "TL-0089",
+          "step": "documented",
+          "note_it": "Controlli su sette terre rare pesanti, con difficoltà industriali segnalate."
+        },
+        {
+          "date": "2026-01",
+          "ref": "TL-0098",
+          "step": "documented",
+          "note_it": "Revisione delle licenze statunitensi per chip destinati alla Cina."
+        },
+        {
+          "date": "2026-06",
+          "ref": "TL-0112",
+          "step": "documented",
+          "note_it": "Iniziativa UE sui chip: segnala la lacuna, non un'interruzione."
+        },
+        {
+          "date": "2026-11-09",
+          "ref": "EXT-026",
+          "step": "documented",
+          "note_it": "Sospensione prorogata. Una rottura simultanea resta ipotesi."
+        }
+      ],
+      "falsifiers": [
+        "Un test di stress con scorte e fornitori reali mostra che nessuna combinazione ferma un settore UE oltre le scorte disponibili.",
+        "Le imprese UE documentano sostituti qualificati per tutti i materiali e chip critici."
+      ],
+      "discriminating_check": {
+        "check_it": "Simulare ogni blocco da solo e in coppia. Se un blocco basta, la combinazione è superflua; se serve la coppia, l'ipotesi regge; se nessuno supera le scorte, cade.",
+        "source_to_consult": "Commissione europea per il monitoraggio dei semiconduttori; dati doganali Eurostat; scorte dichiarate dalle imprese.",
+        "url": null
+      },
+      "reactivation_triggers": [
+        "Scadenza del 10 gennaio 2027 senza proroga cinese.",
+        "Nuovi controlli statunitensi o cinesi con effetto su imprese UE."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Le dipendenze sono documentate ma già presenti nel record. Manca il modello che indichi quale combinazione superi le scorte.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H18",
+      "strongest_case_it": "BIG e reti russe hanno colpito lo stesso bersaglio francese. DFRLab mostra che, durante i disordini in Nuova Caledonia del maggio 2024, account localizzati in Azerbaigian e account collegati a Doppelganger intervennero sullo stesso tema. Il messaggio di Voice of Europe è riferito tramite un account terzo.",
+      "strongest_rebuttal_it": "L'analisi descrive due attività separate. Non segnala account, infrastrutture o contenuti condivisi, né rilanci reciproci. G-0061 e G-0062 riguardano il lato azero; nessuna relazione unisce BIG a reti russe. Il bersaglio comune resta l'unico punto accertato.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile ma senza traccia: servirebbero rilanci reciproci ripetuti, amministratori o pagamenti comuni.",
+          "evidence_refs": ["TL-0049", "G-0061"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "La più compatibile: due apparati con motivi propri sfruttano la stessa crisi francese negli stessi giorni.",
+          "evidence_refs": ["TL-0049", "G-0062"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: i disordini e l'attenzione mediatica offrono un'occasione simultanea ad attori diversi.",
+          "evidence_refs": ["TL-0049"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: utenti e testate rilanciano contenuti virali di qualunque provenienza senza accordo.",
+          "evidence_refs": ["TL-0049"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: localizzazione degli account e parole chiave comuni possono essere scambiate per una rete unica.",
+          "evidence_refs": ["TL-0049"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022",
+          "ref": "TL-0032",
+          "step": "technique_analogy",
+          "note_it": "Doppelganger già attivo contro la Francia. Tecnica diversa, nessun legame con BIG."
+        },
+        {
+          "date": "2024",
+          "ref": "TL-0049",
+          "step": "documented",
+          "note_it": "Attività di BIG documentata da VIGINUM. Nessuna amplificazione russa registrata."
+        },
+        {
+          "date": "2024-05-27",
+          "ref": "TL-0060",
+          "step": "temporal_succession_only",
+          "note_it": "Sanzioni a Voice of Europe nello stesso mese dei disordini. Non riguardano BIG."
+        }
+      ],
+      "falsifiers": [
+        "Il grafo completo dei rilanci del maggio 2024 non mostra scambi fra account di BIG e reti russe oltre il livello casuale.",
+        "Le due reti risultano usare infrastrutture, orari e contenuti sempre distinti in più crisi francesi."
+      ],
+      "discriminating_check": {
+        "check_it": "Costruire il grafo temporale dei rilanci fra account BIG e account russi noti. Scambi ripetuti e bidirezionali indicano reciprocità; stessa fonte terza indica causa comune; nessuno scambio indica attività parallele.",
+        "source_to_consult": "DFRLab per i dati di partenza; VIGINUM per gli account attribuiti a BIG.",
+        "url": "https://dfrlab.org/2025/02/07/france-azerbaijan-new-caledonia/"
+      },
+      "reactivation_triggers": [
+        "Nuova crisi in un territorio francese con dati di rilancio disponibili.",
+        "Attribuzione ufficiale di account comuni."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "DFRLab aggiunge una coincidenza di tema e periodo, ma descrive attività parallele. L'amplificazione reciproca resta priva di traccia.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "L'intervento di Voice of Europe è riferito da DFRLab tramite un account terzo su X: è di seconda mano. G-0206 indica solo la Francia come bersaglio e non sostiene la spiegazione a cui è allegato."
+    },
+    {
+      "hypothesis": "H19",
+      "strongest_case_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico.",
+      "strongest_rebuttal_it": "Secondo la tesi dell'accusa riportata dalla CPS, il condannato agiva per conto di Foxtrot, per 25.000 euro e con bersaglio mai identificato. La pagina non indica uno Stato come committente. G-0400 vieta di trasferire il mandato a ogni reato e G-0401 precisa che la condanna non lo prova.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile ma non accertata: servirebbe un ordine riferito a questo specifico incarico.",
+          "evidence_refs": ["EXT-003", "G-0401"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: Foxtrot esegue sia incarichi propri sia incarichi per terzi, senza che un caso spieghi l'altro.",
+          "evidence_refs": ["EXT-001", "EXT-003"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: lo stesso mercato di giovani esecutori reclutati a pagamento serve committenti criminali e statali.",
+          "evidence_refs": ["EXT-001", "EXT-003"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Compatibile con gli atti: omicidio su commissione con compenso e intermediari. Il movente resta ignoto, perché il bersaglio non è stato identificato.",
+          "evidence_refs": ["EXT-003", "G-0401"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: la menzione dei legami della rete può essere letta come prova sul singolo reato.",
+          "evidence_refs": ["EXT-002", "G-0400"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01",
+          "ref": "EXT-001",
+          "step": "technique_analogy",
+          "note_it": "person_claim_withheld: passaggio su una persona fisica omesso dal repository pubblico."
+        },
+        {
+          "date": "2025-03-12",
+          "ref": "EXT-002",
+          "step": "documented",
+          "note_it": "Designazione di Foxtrot. Cooperazione con il MOIS dichiarata per il capo della rete."
+        },
+        {
+          "date": "2026-10-16",
+          "ref": "EXT-003",
+          "step": "documented",
+          "note_it": "Pena di 20 anni nella data del record. Il verdetto CPS risale a luglio 2026. Nessun ordine iraniano accertato."
+        },
+        {
+          "date": "2026-11-10",
+          "ref": "EXT-017",
+          "step": "temporal_succession_only",
+          "note_it": "Atto statunitense su un'altra rete. La pagina DOJ non cita Foxtrot."
+        }
+      ],
+      "falsifiers": [
+        "Messaggi e pagamenti completi del fascicolo identificano un committente criminale privato.",
+        "Il bersaglio, una volta identificato, risulta coinvolto in una disputa fra bande senza interesse iraniano."
+      ],
+      "discriminating_check": {
+        "check_it": "Identificare chi scelse il bersaglio e chi pagò. Un contatto MOIS sostiene l'ordine; un rivale criminale lo esclude; un intermediario che serve entrambi indica solo un mercato comune.",
+        "source_to_consult": "CPS e tribunale: motivazione della pena, messaggi e tracce di pagamento acquisiti.",
+        "url": "https://www.cps.gov.uk/national-news/news/teen-hitman-guilty-uk-murder-plot"
+      },
+      "reactivation_triggers": [
+        "Identificazione del bersaglio o del committente.",
+        "Atto britannico che attribuisca questo episodio a un apparato iraniano."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "La pagina CPS, già fonte del record, non indica un committente statale né il bersaglio: conferma che la condanna non prova un ordine iraniano, senza escluderlo. Nessun elemento nuovo in un senso o nell'altro.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Nulla di nuovo indebolisce l'ipotesi. La pagina CPS è già la fonte di EXT-003 e il record risponde già di no. Che la CPS non indichi un committente statale e che il bersaglio sia ignoto lascia la domanda aperta: il silenzio non è prova contraria. La stessa pagina cita legami di Foxtrot con lo Stato iraniano."
+    },
+    {
+      "hypothesis": "H20",
+      "strongest_case_it": "Il DOJ contesta un pagamento del 22 agosto per sorvegliare il perimetro. La CPS contesta per lo stesso giorno l'avvicinamento a un luogo vietato, non nominato, e a un altro imputato l'assistenza a un servizio estero fra 31 agosto e 28 settembre. Londra aveva attribuito l'episodio all'Iran.",
+      "strongest_rebuttal_it": "Sono accuse, non fatti accertati: vale la presunzione di innocenza e Teheran nega. La pagina CPS parla di un servizio estero senza nominare Iran o HAYI. G-0451 precisa che la responsabilità non è accertata. Le due autorità possono condividere le stesse informazioni.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Sostenuta sul piano accusatorio: pagamento, sorveglianza e mezzi formano una sequenza contestata. Serve la prova in giudizio.",
+          "evidence_refs": ["EXT-017", "EXT-018"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Possibile: esecutori locali con motivi propri, poi rivendicati o raccolti da una rete esterna.",
+          "evidence_refs": ["EXT-004", "EXT-018"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: il conflitto con l'Iran spinge simpatizzanti e intermediari ad agire contro basi collegate agli Stati Uniti.",
+          "evidence_refs": ["TL-0100", "EXT-004"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Debole: i furgoni con carburante e i pagamenti contestati dal DOJ, se provati, superano la protesta o il reato comune occasionale.",
+          "evidence_refs": ["EXT-017"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Possibile: la concordanza fra DOJ e CPS può derivare da un unico scambio informativo e non da due prove indipendenti.",
+          "evidence_refs": ["EXT-017", "EXT-018"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-09-27",
+          "ref": "EXT-004",
+          "step": "documented",
+          "note_it": "Episodio e arresti documentati. Il record non è collegato all'ipotesi."
+        },
+        {
+          "date": "2026-10-27",
+          "ref": "EXT-018",
+          "step": "documented",
+          "note_it": "Imputazioni CPS documentate. Colpevolezza non accertata."
+        },
+        {
+          "date": "2026-11-10",
+          "ref": "EXT-017",
+          "step": "documented",
+          "note_it": "Atto d'accusa DOJ documentato. Il mandato IRGC è un'accusa, non una sentenza."
+        }
+      ],
+      "falsifiers": [
+        "Il processo britannico accerta che i pagamenti provenivano da un soggetto senza rapporti con apparati iraniani.",
+        "Messaggi e flussi di denaro completi riconducono ideazione e fondi a un soggetto privato che agì in proprio."
+      ],
+      "discriminating_check": {
+        "check_it": "Seguire il pagamento contestato del 22 agosto fino all'ordinante. Conto o contatto IRGC indica incarico; intermediario criminale autonomo indica subappalto; provenienza unica delle prove riduce la conferma incrociata.",
+        "source_to_consult": "Atto d'accusa SDNY e fascicolo CPS, con prove finanziarie e messaggi.",
+        "url": "https://www.justice.gov/opa/pr/three-iranian-backed-operatives-indicted-their-roles-nearly-20-terrorist-attacks-and"
+      },
+      "reactivation_triggers": [
+        "Udienza o verdetto britannico sulle accuse di assistenza a un servizio estero.",
+        "Deposito di prove finanziarie nel procedimento statunitense."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "La data del 22 agosto ricorre in entrambi gli atti, ma la CPS non nomina il luogo e per quel giorno non contesta l'assistenza a un servizio estero. È una coincidenza fra accuse, forse di fonte comune: non rende l'incarico iraniano più dimostrabile.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "La coincidenza prova meno di quanto scritto. Il 22 agosto la CPS contesta a un imputato la presenza presso un luogo vietato, che la pagina non nomina. L'assistenza a un servizio estero è contestata a un altro imputato, dal 31 agosto. Ingresso ripetuto e furgoni non compaiono nella pagina CPS."
+    },
+    {
+      "hypothesis": "H21",
+      "strongest_case_it": "Le designazioni del 2026 riguardano soggetti in più Paesi e filiere affini: dual-use, flotta ombra, finanza (TL-0109, TL-0114). Le reti di aggiramento usano spesso società schermo. Dopo l'adozione del 16 novembre gli elenchi sono atti pubblici, quindi il confronto fra società è eseguibile.",
+      "strongest_rebuttal_it": "Nessuna fonte del corpus indica amministratori, titolari effettivi, wallet o navi in comune. La presenza nello stesso elenco riflette una scelta amministrativa, non un controllo comune. Il record ricorda che entità sanzionate non equivalgono a colpevolezza dei Paesi terzi.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile per singoli gruppi societari. Va provata società per società, non per elenco.",
+          "evidence_refs": ["TL-0114", "EXT-045"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Forte: imprese diverse colgono la stessa domanda russa di beni e trasporto senza rapporti fra loro.",
+          "evidence_refs": ["TL-0109", "TL-0114"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: le stesse sanzioni spingono molti operatori verso gli stessi Paesi e servizi.",
+          "evidence_refs": ["TL-0109", "EXT-053"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: domiciliatari, registri navali e agenti servono migliaia di clienti. Un indirizzo comune prova poco.",
+          "evidence_refs": ["TL-0114"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: omonimie, traslitterazioni e cambi di nome delle navi possono creare falsi collegamenti.",
+          "evidence_refs": ["EXT-045"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-04",
+          "ref": "TL-0109",
+          "step": "documented",
+          "note_it": "Misure contro entità extra-russe. Nessun titolare comune indicato."
+        },
+        {
+          "date": "2026-06",
+          "ref": "TL-0114",
+          "step": "documented",
+          "note_it": "Designazioni in più Paesi. Nessun legame societario fra i soggetti nel record."
+        },
+        {
+          "date": "2026-11-11",
+          "ref": "EXT-024",
+          "step": "documented",
+          "note_it": "Accordo politico su 145 designazioni, poi superato dall'adozione."
+        },
+        {
+          "date": "2026-11-16",
+          "ref": "EXT-044",
+          "step": "documented",
+          "note_it": "Adozione di 32 designazioni nei regimi attività destabilizzanti e cyber."
+        },
+        {
+          "date": "2026-11-16",
+          "ref": "EXT-045",
+          "step": "documented",
+          "note_it": "Adozione di 113 designazioni. Titolari effettivi non riportati."
+        },
+        {
+          "date": "2026-11-25",
+          "ref": "EXT-053",
+          "step": "documented",
+          "note_it": "Restrizioni all'export verso 15 entità russe. Regime diverso dal congelamento dei beni."
+        }
+      ],
+      "falsifiers": [
+        "Il confronto completo di registri, numeri IMO e titolari effettivi non trova alcun elemento condiviso.",
+        "Le coincidenze trovate riguardano solo domiciliatari o agenti con molti clienti estranei."
+      ],
+      "discriminating_check": {
+        "check_it": "Incrociare allegati, registri societari e numeri IMO. Stesso titolare effettivo indica controllo comune; solo stesso domiciliatario indica servizio ordinario; nessuna coincidenza indica soggetti indipendenti.",
+        "source_to_consult": "Allegato in Gazzetta ufficiale UE per le 113 designazioni di EXT-045, registri societari nazionali, banca dati IMO.",
+        "url": null
+      },
+      "reactivation_triggers": [
+        "Pubblicazione di titolari effettivi in un registro o atto giudiziario.",
+        "Adozione del ventiduesimo pacchetto con nuove motivazioni."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "L'adozione rende la verifica possibile ma non ne anticipa l'esito. Nessun dato societario comune è documentato.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "L'URL indicato riguarda solo la lista sulle attività destabilizzanti: persone della propaganda, nessuna nave o filiera. Non è un punto di partenza per una verifica societaria."
+    },
+    {
+      "hypothesis": "H22",
+      "strongest_case_it": "L'Albania ha un precedente forense: la campagna del 2022, attribuita a gruppi collegati al MOIS (TL-0040). Un interesse iraniano verso il Paese è quindi documentato. Il capo del governo dichiara di avere molte informazioni su interferenze online, che potrebbero contenere indicatori verificabili.",
+      "strongest_rebuttal_it": "Le informazioni non sono pubbliche. Il Sole 24 Ore riferisce due elementi citati dal premier: un post che elogia le proteste e un drone con esplosivo, attribuito a una mano straniera senza perizia pubblicata. Mosca respinge l'accusa. Il precedente del 2022 riguarda un attacco informatico, non le manifestazioni.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile per l'amplificazione online, non provata per i disordini. Nessun dato tecnico pubblico.",
+          "evidence_refs": ["TL-0121"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: account esteri commentano una protesta interna già in corso senza dirigerla.",
+          "evidence_refs": ["TL-0121"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: tensioni regionali e malcontento interno aumentano insieme proteste e attenzione estera.",
+          "evidence_refs": ["TL-0121", "TL-0124"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Forte: corruzione, istruzione e progetti turistici sono motivi interni documentati.",
+          "evidence_refs": ["TL-0121"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: un'accusa politica e un precedente reale possono fondersi in una falsa conferma.",
+          "evidence_refs": ["TL-0040", "TL-0121"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-07",
+          "ref": "TL-0040",
+          "step": "technique_analogy",
+          "note_it": "Attacco informatico con analisi forense. Precedente di attore, non prova sulle proteste."
+        },
+        {
+          "date": "2026-09",
+          "ref": "TL-0121",
+          "step": "documented",
+          "note_it": "Proteste documentate. Accuse istituzionali non corroborate nel record."
+        }
+      ],
+      "falsifiers": [
+        "Un'analisi indipendente degli account citati trova solo utenti locali e nessuna infrastruttura iraniana o russa.",
+        "Gli atti di indagine sui disordini riconducono organizzazione e fondi a soli soggetti interni."
+      ],
+      "discriminating_check": {
+        "check_it": "Sottoporre a perizia indipendente il drone, gli account e i pagamenti citati dal governo. Componenti o infrastruttura già attribuiti indicano rete estera; materiale commerciale e rilanci tardivi non bastano; assenza di dati indica accusa politica non verificata.",
+        "source_to_consult": "Autorità albanese per la cibersicurezza, procura albanese, laboratori indipendenti con accesso agli indicatori.",
+        "url": "https://en.ilsole24ore.com/art/tirana-is-ablaze-and-rama-blames-moscow-and-tehran-for-the-protests-AJvgyynB"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione della perizia sul drone o degli indicatori tecnici da parte del governo.",
+        "Rapporto indipendente su reti attive durante le proteste."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "L'accusa resta senza indicatori forensi pubblici. Il precedente del 2022 rende il controllo utile, ma non sostituisce la prova.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Affermazione falsa sulla fonte. Il Sole 24 Ore non cita solo il post: riporta anche che il premier parla di un drone con esplosivo neutralizzato, attribuito a una mano straniera. È proprio il reperto che consentirebbe una perizia indipendente. G-0347 indica solo un luogo."
+    },
+    {
+      "hypothesis": "H23",
+      "strongest_case_it": "Tre elementi sono vicini nel tempo e colpiscono lo stesso tipo di impianti: la campagna di ottobre attribuita a SHAHID KAVEH, la seconda ondata e la rivendicazione filorussa (EXT-005, EXT-006, EXT-008). Strumenti o accessi comuni sono quindi un controllo tecnico sensato.",
+      "strongest_rebuttal_it": "L'attribuzione francese copre solo ottobre (G-0447). La dichiarazione UE sulla seconda ondata non nomina autori (G-0448). La rivendicazione non è verificata. L'UE ha poi designato i due soggetti con atti distinti, e il testo Reuters aperto non collega l'unità iraniana a gruppi filorussi.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile ma priva di prova: servirebbero credenziali, server, codice o pagamenti comuni.",
+          "evidence_refs": ["EXT-005", "EXT-008"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Forte: un secondo attore può imitare una tecnica diventata pubblica dopo ottobre.",
+          "evidence_refs": ["EXT-006", "EXT-008"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: gli stessi controllori esposti a internet offrono la medesima debolezza a chiunque.",
+          "evidence_refs": ["EXT-007", "EXT-035"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile per una parte: guasti e anomalie ordinarie possono essere conteggiati nella seconda ondata per effetto dell'allerta.",
+          "evidence_refs": ["EXT-007"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: una rivendicazione opportunistica può attribuirsi attacchi altrui.",
+          "evidence_refs": ["EXT-008", "EXT-015"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-01",
+          "ref": "EXT-006",
+          "step": "documented",
+          "note_it": "Seconda ondata confermata. Autori non stabiliti."
+        },
+        {
+          "date": "2026-11-02",
+          "ref": "EXT-007",
+          "step": "temporal_succession_only",
+          "note_it": "Anomalie italiane vicine nel tempo. Attribuzione aperta."
+        },
+        {
+          "date": "2026-11-04",
+          "ref": "EXT-008",
+          "step": "documented",
+          "note_it": "Rivendicazione documentata come tale, non come responsabilità."
+        },
+        {
+          "date": "2026-11-09",
+          "ref": "EXT-005",
+          "step": "documented",
+          "note_it": "Attribuzione francese limitata all'11 e 12 ottobre."
+        },
+        {
+          "date": "2026-11-11",
+          "ref": "EXT-015",
+          "step": "technique_analogy",
+          "note_it": "Rivendicazione su riscaldamento. Confronto di condotta, non catena tecnica."
+        },
+        {
+          "date": "2026-11-16",
+          "ref": "EXT-044",
+          "step": "documented",
+          "note_it": "Designazioni UE nei regimi attività destabilizzanti e cyber. Non provano un coordinamento con l'Iran."
+        },
+        {
+          "date": "2026-12-14",
+          "ref": "EXT-058",
+          "step": "documented",
+          "note_it": "Designazione UE dell'unità iraniana per attacchi informatici. Atto distinto."
+        }
+      ],
+      "falsifiers": [
+        "Gli indicatori delle due ondate mostrano server, strumenti e credenziali del tutto diversi.",
+        "I dimostrativi pubblicati dai rivendicatori risultano copiati da materiale altrui."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare indicatori, orari di accesso e pagamenti delle due ondate. Infrastruttura privata comune indica catena unica; sola vulnerabilità comune indica imitazione; prove copiate indicano falsa rivendicazione.",
+        "source_to_consult": "Rete CSIRT ed Europol per la seconda ondata; autorità francese per ottobre; atto UE del 14 dicembre.",
+        "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/14/eu-adopts-sanctions-against-iran-over-french-supermarket-cyber-attack"
+      },
+      "reactivation_triggers": [
+        "Attribuzione ufficiale della seconda ondata.",
+        "Pubblicazione di indicatori tecnici confrontabili."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Le designazioni distinte confermano la separazione già indicata dal record, ma non escludono contatti tecnici. Nessun indicatore comune è pubblico.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H24",
+      "strongest_case_it": "L'allerta CERTFR-2026-ALE-012 dichiara numerose compromissioni di controllori Danfoss AK-SM e AK-SC, Copeland xweb e Dixell xweb. Raccomanda di togliere l'esposizione a internet, aggiornare il firmware e cambiare le password predefinite. Per la Francia le famiglie colpite sono quindi indicate da una fonte istituzionale.",
+      "strongest_rebuttal_it": "L'allerta non dichiara la via di accesso: le raccomandazioni non sono una causa accertata. Riguarda la Francia e non la seconda ondata di novembre. Per i casi italiani EXT-007 indica fattori di esposizione, non una causa. Nessuna fonte aperta ripartisce i siti per dispositivo.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile per la campagna francese: attacco deliberato con metodo ripetuto. Non dimostra un unico operatore per tutte le ondate.",
+          "evidence_refs": ["EXT-005", "EXT-006"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: attori diversi sfruttano le stesse debolezze pubbliche in momenti diversi.",
+          "evidence_refs": ["EXT-006", "EXT-035"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: gestione da remoto, software non aggiornabile e credenziali deboli sono comuni a molti impianti.",
+          "evidence_refs": ["EXT-007", "EXT-035"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile per alcuni episodi locali: guasti o errori di configurazione emersi durante i controlli.",
+          "evidence_refs": ["EXT-007"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: famiglie vulnerabili, famiglie colpite e vulnerabilità sfruttate altrove vengono facilmente confuse.",
+          "evidence_refs": ["EXT-007", "EXT-035"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-01",
+          "ref": "EXT-006",
+          "step": "documented",
+          "note_it": "Seconda ondata documentata. Dispositivi e accessi non indicati nel record."
+        },
+        {
+          "date": "2026-11-02",
+          "ref": "EXT-007",
+          "step": "documented",
+          "note_it": "Casi italiani: software obsoleto e gestione remota come esposizione, non causa accertata."
+        },
+        {
+          "date": "2026-11-09",
+          "ref": "EXT-005",
+          "step": "documented",
+          "note_it": "Controllori francesi compromessi. Il record non elenca le famiglie."
+        },
+        {
+          "date": "2026-11-13",
+          "ref": "EXT-035",
+          "step": "documented",
+          "note_it": "Avviso BSI su Danfoss AK-SM 800A. Non prova che fosse la via usata."
+        }
+      ],
+      "falsifiers": [
+        "Le analisi forensi mostrano che i siti colpiti usavano in prevalenza dispositivi estranei alle famiglie elencate.",
+        "I registri dimostrano un accesso tramite il fornitore di manutenzione e non tramite controllori esposti."
+      ],
+      "discriminating_check": {
+        "check_it": "Raccogliere per ogni sito modello, versione, esposizione e registro del primo accesso. Password deboli, vulnerabilità nota o fornitore compromesso lasciano tracce diverse; registri assenti lasciano la via ignota.",
+        "source_to_consult": "CERT-FR e ACN per i casi nazionali; allerta CERTFR-2026-ALE-012 come elenco di partenza.",
+        "url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-012/"
+      },
+      "reactivation_triggers": [
+        "Rapporto tecnico CERT-FR o ACN con la via di accesso.",
+        "Conferma di sfruttamento di una vulnerabilità specifica in Europa."
+      ],
+      "assessment": "strengthened",
+      "assessment_reason_it": "L'allerta CERT-FR, assente dal record, nomina le famiglie compromesse in Francia. Rafforza solo la parte sui dispositivi. La via di accesso e i dispositivi della seconda ondata restano non confermati.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "La pagina CSA ha risposto 403 e non è stato possibile verificarla: la causa probabile francese con password deboli resta senza riscontro. Esiste la fonte primaria: l'allerta CERT-FR nomina le famiglie compromesse, non solo vulnerabili. Il giudizio regge su questa."
+    },
+    {
+      "hypothesis": "H25",
+      "strongest_case_it": "La diffusione dei dati e le minacce sono documentate, ed è aperto un fascicolo che comprende l'accesso abusivo (EXT-009). Nelle stesse settimane altre organizzazioni hanno comunicato intrusioni (EXT-010, EXT-011). Una provenienza da archivi violati è quindi verificabile confrontando campi e date dei dati.",
+      "strongest_rebuttal_it": "Nessuna fonte indica la provenienza. L'ipotesi di reato non prova un'intrusione riuscita. EXT-011 esclude collegamenti tecnici pubblici e riguarda soli nomi ed email. Per l'organismo antimafia il ministero non ha rilevato sottrazioni (EXT-014). Il legame con NoName057(16) è riferito dalla stampa.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: raccolta mirata per intimidire. L'intenzione della pubblicazione non rivela però come i dati furono ottenuti.",
+          "evidence_refs": ["EXT-009"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: soggetti diversi pubblicano dati presi da fonti diverse, imitandosi.",
+          "evidence_refs": ["EXT-009", "EXT-008"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: vecchi archivi già in circolazione alimentano più campagne senza rapporto fra gli autori.",
+          "evidence_refs": ["EXT-009", "EXT-011"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Forte: registri pubblici, social e intermediari di dati permettono di comporre un profilo senza intrusione.",
+          "evidence_refs": ["EXT-009"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: materiale attribuito a un ente può non provenire da quell'ente, come mostra la correzione ministeriale.",
+          "evidence_refs": ["EXT-014"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-03",
+          "ref": "EXT-011",
+          "step": "temporal_succession_only",
+          "note_it": "Accesso abusivo a un'azienda. Nessun collegamento pubblico con le minacce."
+        },
+        {
+          "date": "2026-11-07",
+          "ref": "EXT-009",
+          "step": "documented",
+          "note_it": "Divulgazione e minacce documentate. Provenienza dei dati ignota."
+        },
+        {
+          "date": "2026-11-07",
+          "ref": "EXT-010",
+          "step": "temporal_succession_only",
+          "note_it": "Intrusione resa nota lo stesso giorno. La coincidenza non indica la fonte dei dati."
+        },
+        {
+          "date": "2026-11-09",
+          "ref": "EXT-014",
+          "step": "technique_analogy",
+          "note_it": "Correzione su un presunto attacco: mostra il rischio di dedurre una violazione dalla sola pubblicazione."
+        }
+      ],
+      "falsifiers": [
+        "Tutti i campi diffusi risultano già presenti in archivi divulgati prima del 2026.",
+        "Le verifiche forensi escludono accessi abusivi ai sistemi che contenevano quei dati."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare, in ambito giudiziario, combinazione dei campi, errori e data di aggiornamento. Dati recenti e riservati indicano intrusione; errori identici a un archivio noto indicano riuso; soli dati pubblici indicano raccolta aperta.",
+        "source_to_consult": "Procura di Roma e Polizia postale; Garante per la protezione dei dati per le notifiche di violazione.",
+        "url": null
+      },
+      "reactivation_triggers": [
+        "Comunicazione della Procura sulla provenienza dei dati.",
+        "Notifica di violazione da parte di un ente che custodiva gli stessi campi."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "La provenienza è ignota e le spiegazioni concorrenti restano tutte aperte. Il confronto richiede dati che non devono essere riprodotti.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H26",
+      "strongest_case_it": "Le due ondate sono ravvicinate (EXT-012, EXT-013). Il Sole 24 Ore riferisce che la stessa firma fittizia compare in messaggi a scuole, voli ed emittenti, e che gli investigatori sospettano una forma di coordinamento. Le email alle scuole risultano inviate da un account universitario compromesso a Taiwan.",
+      "strongest_rebuttal_it": "Per i voli l'articolo non dà dettagli tecnici e segnala anche messaggi con firma diversa. Una firma pubblica si copia facilmente. Gli investigatori valutano pure imitazione e falsa bandiera. Nessuna infrastruttura comune è documentata e i mittenti restano ignoti.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: un solo gruppo con canali diversi. Servono account, server o modelli di testo comuni.",
+          "evidence_refs": ["EXT-012", "EXT-013"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: autori separati adottano lo stesso metodo perché ottiene grande attenzione a basso costo.",
+          "evidence_refs": ["EXT-012", "EXT-013"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: la copertura mediatica degli allarmi ai voli stimola l'ondata successiva sulle scuole.",
+          "evidence_refs": ["EXT-012", "EXT-013"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Parziale: falsi allarmi a scuole e aerei esistono da tempo, ma la scala di novembre è insolita.",
+          "evidence_refs": ["EXT-013"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: la firma può essere una traccia falsa, e messaggi differenti possono essere sommati in una sola campagna.",
+          "evidence_refs": ["EXT-012", "EXT-013"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-05",
+          "ref": "EXT-012",
+          "step": "documented",
+          "note_it": "Falsi allarmi ai voli documentati. Mittenti e nessi non stabiliti."
+        },
+        {
+          "date": "2026-11-11",
+          "ref": "EXT-013",
+          "step": "documented",
+          "note_it": "Email alle scuole documentate. La successione ai voli non prova lo stesso autore."
+        }
+      ],
+      "falsifiers": [
+        "Intestazioni e server mostrano canali, orari e testi senza alcun elemento tecnico comune.",
+        "Un responsabile identificato per le scuole risulta estraneo agli allarmi sui voli."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare intestazioni complete, account compromessi e testi originali. Stesso account o server indica un operatore; solo la firma pubblica indica imitazione; indizi deliberatamente contraddittori indicano una possibile traccia falsa.",
+        "source_to_consult": "Polizia postale ed Europol per le intestazioni; autorità taiwanesi per l'account universitario.",
+        "url": "https://en.ilsole24ore.com/art/a-single-source-emulation-or-false-flag-operation-investigations-into-chaos-perhaps-also-used-in-AJ52bMDC"
+      },
+      "reactivation_triggers": [
+        "Identificazione dell'utilizzatore dell'account compromesso.",
+        "Pubblicazione di indicatori tecnici sui messaggi ai voli."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "La firma comune è un indizio falsificabile. È nota in parte l'infrastruttura usata per le scuole, non quella dei voli: il confronto manca.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H27",
+      "strongest_case_it": "Gli esperti citati in EXT-021 rilevano indicatori compatibili con Storm-1516, attivo anche nella campagna tedesca (TL-0073). PolitiFact, citando Graphika, descrive account già noti come amplificatori. La somiglianza con una narrazione del 2024 riguarda però gli Stati Uniti, non l'Europa.",
+      "strongest_rebuttal_it": "Metodo e narrazione non sono infrastruttura. La pagina non elenca domini, server o account europei comuni e riporta che molti account del 2024 non partecipano più. EXT-021 riporta continuità di infrastruttura senza identificativi verificabili. L'attribuzione è di ricercatori (E3) e non misura effetti sul voto.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: stesso apparato su più Paesi. Serve almeno un nodo tecnico presente in entrambe le campagne.",
+          "evidence_refs": ["EXT-021", "TL-0073"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: altri gruppi copiano uno stile ormai pubblico, con video falsi e notiziari contraffatti.",
+          "evidence_refs": ["EXT-021", "TL-0045"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: fornitori e amplificatori comuni servono operazioni diverse senza un'unica regia.",
+          "evidence_refs": ["TL-0045", "TL-0080"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile per la diffusione: utenti reali rilanciano accuse elettorali senza conoscerne l'origine.",
+          "evidence_refs": ["EXT-021"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: Storm-1516 è un'etichetta analitica. Usarla per contenuti simili può creare una continuità apparente.",
+          "evidence_refs": ["EXT-021", "TL-0045"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023",
+          "ref": "TL-0045",
+          "step": "documented",
+          "note_it": "Consolidamento della campagna documentato. Non elenca nodi comuni alle elezioni statunitensi del 2026."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0073",
+          "step": "documented",
+          "note_it": "Campagna tedesca con attribuzione istituzionale parziale."
+        },
+        {
+          "date": "2025",
+          "ref": "TL-0080",
+          "step": "documented",
+          "note_it": "Tattiche russe in più elezioni europee. Non tutte riferite a Storm-1516."
+        },
+        {
+          "date": "2026-10-27",
+          "ref": "EXT-021",
+          "step": "documented",
+          "note_it": "Falsi contro candidati statunitensi. Compatibilità tecnica valutata da ricercatori."
+        }
+      ],
+      "falsifiers": [
+        "Il confronto di domini, account e server mostra insiemi disgiunti fra midterm e campagne europee.",
+        "Gli account amplificatori statunitensi risultano creati dopo e gestiti da un altro operatore."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare identificativi di account, domini, registrazioni e primi diffusori. Nodi privati comuni indicano lo stesso operatore; soli amplificatori comuni indicano un servizio condiviso; solo stile comune indica imitazione.",
+        "source_to_consult": "Dati Graphika sulle midterm; indicatori tecnici VIGINUM su Storm-1516.",
+        "url": "https://politifact.com/article/2026/oct/30/russia-talarico-jackson-brown-storm-1516-senate/"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione degli identificativi degli account statunitensi.",
+        "Rapporto VIGINUM o SEAE che confronti le due campagne."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "La pagina aperta conferma account amplificatori e temi ricorrenti, ma non un nodo tecnico coincidente con le campagne europee.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Omessa dalla stessa pagina la prova contraria più utile: un ricercatore afferma che molti account della campagna 2024 non partecipano più e che la rete si è ampliata. La narrazione quasi identica del 2024 è statunitense, non europea."
+    },
+    {
+      "hypothesis": "H28",
+      "strongest_case_it": "Mediazona dichiara i dati autentici dopo confronti con il proprio elenco nominativo, il registro delle successioni, sentenze e statistiche Rosstat pubblicate. Descrive la rimozione dei duplicati e conta almeno 490.000 morti militari registrati a fine settembre 2026. L'autenticazione e il confronto sono quindi in parte avvenuti.",
+      "strongest_rebuttal_it": "Le verifiche sono di redazioni con accesso agli stessi file, non repliche su dati pubblici. Mediazona segnala circa 20.000 decessi noti assenti dall'archivio e possibili duplicati residui. Rosstat nega la compromissione di database sensibili (EXT-016). La nuova cifra copre un periodo e criteri diversi dalle tre del record.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: dati manipolati da chi li ha diffusi. Mediazona ha provato scenari di inserimento e li giudica incompatibili con la struttura.",
+          "evidence_refs": ["EXT-016"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: redazioni diverse, con filtri propri sugli stessi file, ottengono conteggi vicini. Conferma il metodo di conteggio, non l'autenticità dei file.",
+          "evidence_refs": ["EXT-016"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte per le discrepanze: date di estrazione, codici di morte e cittadinanza considerati differiscono.",
+          "evidence_refs": ["EXT-016"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: ritardi di registrazione e correzioni anagrafiche normali spiegano versioni successive.",
+          "evidence_refs": ["EXT-016"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Ridotta ma presente: errori di abbinamento, duplicati residui e civili classificati come militari.",
+          "evidence_refs": ["EXT-016"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-10-29",
+          "ref": "EXT-016",
+          "step": "documented",
+          "note_it": "Diffusione e stime giornalistiche documentate. Autenticità integrale non verificata nel record."
+        }
+      ],
+      "falsifiers": [
+        "Un campione casuale confrontato con atti di morte originali mostra una quota rilevante di record inesistenti.",
+        "Una replica indipendente con lo stesso metodo ottiene conteggi incompatibili sugli stessi file."
+      ],
+      "discriminating_check": {
+        "check_it": "Far replicare a un gruppo senza accesso precedente abbinamento e deduplicazione su un campione cieco. Alta concordanza sostiene l'autenticità; duplicati spiegano le cifre; record senza riscontro indicano manipolazione.",
+        "source_to_consult": "Metodo e risultati Mediazona; demografi indipendenti; registro delle successioni russo.",
+        "url": "https://en.zona.media/article/2026/11/23/rosstat_leaked"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione di metodo, codice o campione verificabile.",
+        "Replica di un istituto demografico indipendente."
+      ],
+      "assessment": "strengthened",
+      "assessment_reason_it": "La verifica Mediazona, assente dal record, documenta autenticazione, deduplicazione e confronto con registri indipendenti; riferisce conteggi vicini di altre redazioni sugli stessi file. Resta giornalistica e non replicabile pubblicamente.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il giudizio regge, ma la scheda omette due fatti della stessa pagina: altre redazioni hanno esaminato gli stessi file con conteggi vicini, e circa 20.000 decessi noti mancano dall'archivio. La prima omissione indebolisce la tesi a favore, la seconda nasconde un limite."
+    },
+    {
+      "hypothesis": "H29",
+      "strongest_case_it": "Uno strumento concreto è identificabile: la legge annuale sulla difesa. Il Kyiv Independent riferisce che la bozza del Senato autorizzava fino a 750 milioni di dollari per l'Ucraina e la condivisione di intelligence. La nuova maggioranza potrà riproporla o modificarla dal gennaio 2027.",
+      "strongest_rebuttal_it": "Il 20 dicembre 2026 il testo non ha raggiunto i 60 voti, soprattutto per le richieste democratiche sulle operazioni contro l'Iran, dopo tre bocciature alla Camera. Autorizzare non equivale a stanziare o consegnare. Il presidente conserva deroghe sulle sanzioni (TL-0141) e veto. Il controllo delle camere è una proiezione AP.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile: una maggioranza coordina fondi, audizioni e sanzioni. Finora il corpus non contiene un programma legislativo del 2027.",
+          "evidence_refs": ["EXT-020"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: parlamentari dei due partiti sostengono Kiev per ragioni diverse, senza strategia comune.",
+          "evidence_refs": ["EXT-020"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: andamento della guerra e negoziati spingono insieme Congresso e presidenza, a prescindere dal voto.",
+          "evidence_refs": ["EXT-038", "TL-0132"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Forte: bilancio, ostruzionismo e veto rendono lento ogni cambiamento anche con nuove maggioranze.",
+          "evidence_refs": ["EXT-020", "TL-0141"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: vittoria elettorale, autorizzazione, stanziamento e consegna vengono confusi in un unico effetto.",
+          "evidence_refs": ["EXT-020"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-10",
+          "ref": "TL-0132",
+          "step": "documented",
+          "note_it": "Allentamento statunitense sul diesel russo: decisione dell'esecutivo."
+        },
+        {
+          "date": "2026-10-16",
+          "ref": "TL-0141",
+          "step": "documented",
+          "note_it": "Ordine presidenziale sulle deroghe: mostra il margine dell'esecutivo sulle sanzioni."
+        },
+        {
+          "date": "2026-11-03",
+          "ref": "EXT-020",
+          "step": "documented",
+          "note_it": "Voto e proiezioni AP. Effetti su Kiev e sanzioni solo possibili."
+        },
+        {
+          "date": "2026-11-18",
+          "ref": "EXT-048",
+          "step": "temporal_succession_only",
+          "note_it": "Proposta UE di prestito. Decisione europea distinta, non effetto delle midterm."
+        }
+      ],
+      "falsifiers": [
+        "Nel 2027 fondi e sanzioni cambiano solo per atti presidenziali, senza alcun voto parlamentare rilevante.",
+        "Le norme approvate risultano prive di obblighi e l'esecutivo le disapplica senza conseguenze."
+      ],
+      "discriminating_check": {
+        "check_it": "Seguire ogni atto da voto a esecuzione. Fondi obbligatori spesi indicano leva effettiva; deroga presidenziale indica prevalenza dell'esecutivo; consegne decise prima del voto indicano una dinamica indipendente dalle midterm.",
+        "source_to_consult": "Congress.gov per testi e voti; rapporti dell'ufficio contabile del Congresso sulla spesa; atti della Casa Bianca.",
+        "url": "https://kyivindependent.com/u-s-senate-fails-to-pass-national-defense-bill-stalling-ukraine-funding/"
+      },
+      "reactivation_triggers": [
+        "Nuovo voto sulla legge di difesa dopo l'insediamento del Congresso.",
+        "Legge che limiti le deroghe presidenziali sulle sanzioni."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "Il voto del 20 dicembre, assente dal record, identifica uno strumento possibile, ma è del Congresso uscente ed è fallito per motivi legati soprattutto all'Iran. Non dice nulla sull'effetto delle leve dal 2027.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Il voto è del Congresso uscente, il testo è stato respinto e la causa principale riferita è l'Iran. Un tentativo fallito nel 2026 non mostra quali leve incidano dal 2027. Omesso che la Camera l'aveva già respinto tre volte e che il blocco viene soprattutto dai democratici, futura maggioranza."
+    },
+    {
+      "hypothesis": "H30",
+      "strongest_case_it": "Il DOJ contesta una rete unica dietro circa 18 attacchi rivendicati da HAYI e il piano di RAF Fairford (EXT-017). La pagina aperta cita complici criminali nel Regno Unito. Una condivisione di intermediari con altre operazioni attribuite all'Iran è quindi verificabile.",
+      "strongest_rebuttal_it": "La pagina DOJ non nomina Foxtrot né il MOIS. HAYI è collegata dall'accusa a IRGC e Kata'ib Hizballah, mentre per Foxtrot OFAC indica il MOIS (G-0400): apparati diversi. EXT-039 riguarda un altro procedimento, senza persone comuni nel record.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile dentro la rete contestata dal DOJ. Verso altre reti manca una persona, un conto o un contatto comune.",
+          "evidence_refs": ["EXT-017", "EXT-039"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Forte: apparati iraniani distinti possono scegliere metodi simili e intermediari propri.",
+          "evidence_refs": ["EXT-017", "EXT-001"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Plausibile: lo stesso Stato committente, se provato, può usare reti separate per ridurre i rischi.",
+          "evidence_refs": ["EXT-002", "EXT-017"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: esecutori criminali a pagamento lavorano per chi offre denaro, senza appartenenza a una rete politica.",
+          "evidence_refs": ["EXT-003", "EXT-017"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: chiamare proxy iraniano ogni gruppo unisce per etichetta soggetti che gli atti tengono separati.",
+          "evidence_refs": ["EXT-017", "EXT-039"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01",
+          "ref": "EXT-001",
+          "step": "technique_analogy",
+          "note_it": "Attribuzione OFAC su Foxtrot. Metodo simile, rete e apparato indicati diversi."
+        },
+        {
+          "date": "2025-03-12",
+          "ref": "EXT-002",
+          "step": "documented",
+          "note_it": "Designazione di Foxtrot con riferimento al MOIS. HAYI non compare nel record."
+        },
+        {
+          "date": "2026-10-27",
+          "ref": "EXT-018",
+          "step": "documented",
+          "note_it": "Imputazioni CPS per Fairford. Nessuna persona collegata ad altre reti nel record."
+        },
+        {
+          "date": "2026-11-10",
+          "ref": "EXT-017",
+          "step": "documented",
+          "note_it": "Rete HAYI descritta come accusa. Imputati presunti innocenti."
+        },
+        {
+          "date": "2026-11-12",
+          "ref": "EXT-039",
+          "step": "documented",
+          "note_it": "Verdetti per assistenza a intelligence iraniana. Non verificata la partecipazione ad altre campagne."
+        }
+      ],
+      "falsifiers": [
+        "Il confronto fra telefoni, conti e reclutatori dei procedimenti non trova alcun nodo comune.",
+        "I complici britannici citati dal DOJ risultano reclutati solo per Fairford e senza precedenti con altre reti."
+      ],
+      "discriminating_check": {
+        "check_it": "Confrontare reclutatori, conti e contatti nei fascicoli DOJ, CPS e svedesi. Un reclutatore comune indica risorse condivise; solo lo stesso mercato criminale indica convergenza; nessun nodo indica reti separate.",
+        "source_to_consult": "Atti SDNY e CPS; Europol per il confronto fra indagini nazionali.",
+        "url": "https://www.justice.gov/opa/pr/three-iranian-backed-operatives-indicted-their-roles-nearly-20-terrorist-attacks-and"
+      },
+      "reactivation_triggers": [
+        "Atto giudiziario che nomini un intermediario in due procedimenti.",
+        "Nuove designazioni che uniscano HAYI e altre reti."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "L'atto statunitense descrive una rete propria e non indica risorse comuni con altre. Gli apparati attribuiti restano distinti.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "hypothesis": "H31",
+      "strongest_case_it": "Le designazioni non sono più una proposta: il 16 novembre 2026 il Consiglio ne ha adottate 32 e 113 in regimi diversi (EXT-044, EXT-045). Gli elenchi comprendono banche, energia e commercio petrolifero, settori in cui titolari, broker e assicuratori sono identificabili nei registri.",
+      "strongest_rebuttal_it": "Il corpus non riporta titolari effettivi, armatori, broker o assicuratori. La designazione indica una motivazione istituzionale, non una catena proprietaria. Molte entità sono banche note, per le quali la domanda su navi e assicurazioni non è pertinente.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile per la flotta ombra: società schermo create per nascondere il controllo. Va provato nave per nave.",
+          "evidence_refs": ["EXT-045"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: armatori diversi entrano nello stesso commercio per profitto, senza controllo comune.",
+          "evidence_refs": ["TL-0109", "EXT-045"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: sanzioni e tetto al prezzo spingono molti operatori verso gli stessi registri e servizi.",
+          "evidence_refs": ["EXT-045", "EXT-053"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: proprietà tramite società veicolo e cambi di bandiera sono frequenti nel trasporto marittimo ordinario.",
+          "evidence_refs": ["EXT-045"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: il limite attuale del record è superato, e nomi traslitterati o navi rinominate generano abbinamenti errati.",
+          "evidence_refs": ["EXT-024", "EXT-045"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-11",
+          "ref": "EXT-024",
+          "step": "documented",
+          "note_it": "Accordo politico, allora non ancora adottato."
+        },
+        {
+          "date": "2026-11-16",
+          "ref": "EXT-044",
+          "step": "documented",
+          "note_it": "Adozione di 32 designazioni nei regimi FIMI e cyber. Armatori non indicati nel record."
+        },
+        {
+          "date": "2026-11-16",
+          "ref": "EXT-045",
+          "step": "documented",
+          "note_it": "Adozione di 113 designazioni in finanza, energia e commercio. Titolari effettivi non riportati."
+        },
+        {
+          "date": "2026-12-02",
+          "ref": "EXT-056",
+          "step": "temporal_succession_only",
+          "note_it": "Designazioni britanniche successive. Elenco e regime distinti."
+        }
+      ],
+      "falsifiers": [
+        "Registri completi mostrano che i soggetti designati sono controllati direttamente da titolari già pubblici, senza intermediari.",
+        "Le polizze e i contratti delle navi risultano intestati a operatori privi di rapporti con i soggetti designati."
+      ],
+      "discriminating_check": {
+        "check_it": "Per ogni entità ricostruire titolare, nave, broker e polizza alla stessa data. Nomi ricorrenti in più catene indicano controllo; soli fornitori comuni indicano servizi ordinari; dati incoerenti indicano errore di identità.",
+        "source_to_consult": "Allegato in Gazzetta ufficiale UE per le 113 designazioni di EXT-045, IMO, registri di bandiera e P&I.",
+        "url": null
+      },
+      "reactivation_triggers": [
+        "Accesso a registri di titolarità o assicurazione delle navi designate.",
+        "Sequestro di una nave con documenti di proprietà."
+      ],
+      "assessment": "unchanged",
+      "assessment_reason_it": "L'adozione supera il limite scritto nel record, ma nessuna fonte del corpus identifica i soggetti dietro le entità designate.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "L'URL indicato riguarda solo la lista sulle attività destabilizzanti, che non contiene armatori, banche o navi: non serve alla verifica proposta."
+    },
+    {
+      "hypothesis": "H32",
+      "strongest_case_it": "Distinguere è concepibile caso per caso. L'Osservatorio europeo separa episodi confermati, segnalati e attribuiti. Per la Polonia le autorità hanno raccolto reperti in tre siti (EXT-051). Rotta, frammenti, carico e dati di navigazione sono criteri già usati nelle indagini.",
+      "strongest_rebuttal_it": "Per il Baltico i criteri spesso non bastano. Secondo LIGA.net, il ministro estone della Difesa indica errore umano, guasto o interferenza russa come cause possibili e riferisce che i rottami non smentiscono l'involontarietà. Identificare un drone come ucraino o russo non rivela l'intenzione.",
+      "rival_explanations": [
+        {
+          "type": "intentional_coordination",
+          "plausibility_it": "Possibile per singoli casi: traiettoria controllata, bersaglio riconoscibile e ripetizione la sosterrebbero.",
+          "evidence_refs": ["TL-0119", "EXT-051"]
+        },
+        {
+          "type": "independent_convergence",
+          "plausibility_it": "Plausibile: ricognizione, transiti e droni civili producono segnalazioni simultanee e non collegate.",
+          "evidence_refs": ["EXT-030"]
+        },
+        {
+          "type": "common_cause",
+          "plausibility_it": "Forte: raid ucraini su porti russi e disturbi elettronici nella stessa area possono deviare molti droni.",
+          "evidence_refs": ["EXT-031", "TL-0090"]
+        },
+        {
+          "type": "ordinary_dynamics",
+          "plausibility_it": "Plausibile: guasti, errori di rotta e meteo spiegano una parte degli sconfinamenti.",
+          "evidence_refs": ["EXT-031"]
+        },
+        {
+          "type": "information_error",
+          "plausibility_it": "Concreta: falsi avvistamenti e classificazioni iniziali provvisorie alterano il conteggio.",
+          "evidence_refs": ["EXT-030", "EXT-051"]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-07",
+          "ref": "TL-0090",
+          "step": "documented",
+          "note_it": "Disturbi GNSS attribuiti dall'UE a un centro russo. Contesto, non causa di ogni deviazione."
+        },
+        {
+          "date": "2026-08-04",
+          "ref": "TL-0119",
+          "step": "technique_analogy",
+          "note_it": "Attacco con drone attribuito alla Russia dalla Germania. Caso deliberato fuori dal Baltico, utile per confronto."
+        },
+        {
+          "date": "2026-09",
+          "ref": "TL-0123",
+          "step": "documented",
+          "note_it": "Valutazione NATO su una serie aggregata. Non distingue i singoli episodi."
+        },
+        {
+          "date": "2026-10-28",
+          "ref": "EXT-030",
+          "step": "documented",
+          "note_it": "Velivoli russi in spazio internazionale e droni eterogenei: categorie da tenere separate."
+        },
+        {
+          "date": "2026-11-11",
+          "ref": "EXT-031",
+          "step": "temporal_succession_only",
+          "note_it": "Raid su Ust-Luga e allerte nello stesso giorno. La successione non prova la causa."
+        },
+        {
+          "date": "2026-11-20",
+          "ref": "EXT-051",
+          "step": "documented",
+          "note_it": "Oggetti caduti in Polonia. Origine attribuita, intenzione non provata."
+        }
+      ],
+      "falsifiers": [
+        "Dati completi mostrano che incursioni deliberate e deviazioni hanno rotte, frammenti e comandi indistinguibili.",
+        "Un caso classificato come deliberato risulta deviato da un disturbo registrato."
+      ],
+      "discriminating_check": {
+        "check_it": "Unire rotta radar, memoria di navigazione, frammenti e mappa dei disturbi. Correzioni verso un obiettivo indicano intenzione; deviazione all'ingresso nell'area disturbata indica interferenza; perdita di controllo isolata indica guasto.",
+        "source_to_consult": "Forze armate baltiche e procure per rotte e reperti; Osservatorio europeo per lo stato dei casi.",
+        "url": "https://news.liga.net/en/war/news/estonia-has-recorded-39-ukrainian-drones-since-march-but-says-they-strayed-in-unintentionally"
+      },
+      "reactivation_triggers": [
+        "Pubblicazione dei dati di navigazione di un drone recuperato.",
+        "Rapporto tecnico che confronti disturbi e deviazioni."
+      ],
+      "assessment": "undeterminable",
+      "assessment_reason_it": "I criteri esistono, ma i dati pubblici non bastano ad applicarli ai casi baltici. Per i droni entrati in Estonia le autorità ritengono lo sconfinamento involontario, senza una causa provata.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "L'articolo sul ministro estone non è identificato né collegato, e la frase secondo cui nessuno può provare la causa non è stata ritrovata. Una fonte aperta ora dice altro: cause possibili diverse, ma nessun elemento nei rottami contro l'involontarietà. La Polonia non è il Baltico."
+    }
+  ]
+}
