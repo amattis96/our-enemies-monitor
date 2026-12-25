@@ -3,6 +3,7 @@ import { PRIORITY_LABELS } from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths } from "../../../../../src/site/i18n.ts";
 import { projectLaboratory } from "../../../../../src/site/laboratory.ts";
 import { projectTechniques, type TechniqueProjection } from "../../../../../src/site/stix.ts";
+import Icon from "../../../components/Icon.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
 import { assetHref, href } from "../../../lib/links.ts";
@@ -67,14 +68,14 @@ const isCyber = tech.theme === "cyber";
                 <span class="lab-pill">{ev.evidence_level ? `${ev.evidence_level} · ` : ""}{ev.date.start}</span>
               </div>
               <p class="mb-0 font-semibold"><T text={ev.title} lang={lang} /></p>
-              <a class="meta" href={href(`events/${ev.id}/`, lang)}>{c("Scheda evento", "Event record")} →</a>
+              <a class="card-link card-cta" href={href(`events/${ev.id}/`, lang)}>{c("Scheda evento", "Event record")} <Icon name="ui-arrow-right" /></a>
             </article>
           ))}
         </div>
       )}
       {events.length > 12 && (
         <p class="meta mt-3">
-          <a href={href("timeline/", lang)}>{c("Tutti gli eventi nella cronologia", "All events in the timeline")} →</a>
+          <a class="btn btn-soft" href={href("timeline/", lang)}>{c("Tutti gli eventi nella cronologia", "All events in the timeline")} <Icon name="ui-arrow-right" /></a>
         </p>
       )}
     </section>
@@ -98,7 +99,7 @@ const isCyber = tech.theme === "cyber";
                 <span class="lab-pill">E5 · {c("priorità", "priority")} {PRIORITY_LABELS[q.priority][lang].toLowerCase()}</span>
               </div>
               <p class="mb-0"><T text={q.question} lang={lang} /></p>
-              <a class="meta" href={href(`piste/${q.id}/`, lang)}>{c("Scheda della domanda", "Question record")} →</a>
+              <a class="card-link card-cta" href={href(`piste/${q.id}/`, lang)}>{c("Scheda della domanda", "Question record")} <Icon name="ui-arrow-right" /></a>
             </article>
           ))}
         </div>

@@ -40,26 +40,26 @@ const lab = projectLaboratory(getModel());
       <a href={href("copertura/", lang)} aria-current="page">{c("Copertura", "Coverage")}</a>
     </nav>
 
-    <section class="grid gap-4 md:grid-cols-5 mt-6">
+    <section class="grid grid-cols-2 gap-3 md:grid-cols-5 mt-6">
       <div class="card">
         <p class="meta">{c("Eventi", "Events")}</p>
-        <p class="text-xl font-mono font-semibold">{lab.coverage.events_total}</p>
+        <p class="figure-number">{lab.coverage.events_total}</p>
       </div>
       <div class="card">
         <p class="meta">{c("Entità", "Entities")}</p>
-        <p class="text-xl font-mono font-semibold">{lab.coverage.entities_total}</p>
+        <p class="figure-number">{lab.coverage.entities_total}</p>
       </div>
       <div class="card">
         <p class="meta">{c("Relazioni", "Relationships")}</p>
-        <p class="text-xl font-mono font-semibold">{lab.coverage.relationships_total}</p>
+        <p class="figure-number">{lab.coverage.relationships_total}</p>
       </div>
       <div class="card">
         <p class="meta">{c("Ipotesi", "Hypotheses")}</p>
-        <p class="text-xl font-mono font-semibold">{lab.coverage.hypotheses_total}</p>
+        <p class="figure-number">{lab.coverage.hypotheses_total}</p>
       </div>
       <div class="card">
         <p class="meta">{c("Schede «Perché lo sappiamo?»", "«Why do we know?» records")}</p>
-        <p class="text-xl font-mono font-semibold">{lab.coverage.records_with_why_we_know}</p>
+        <p class="figure-number">{lab.coverage.records_with_why_we_know}</p>
       </div>
     </section>
 

@@ -56,6 +56,15 @@ function archiveEntry(path: string, kind: ArchivedResearch["kind"]): ArchivedRes
   return { id, title: rawTitle.trim(), createdAt, kind, path, url };
 }
 
+/** Title without the file name and the date, which the page shows beside it. */
+export function archiveTitle(title: string): string {
+  return (
+    title
+      .replace(/^Fonte[_ ](?:\d+|TEMA)\s*[|—-]\s*/, "")
+      .replace(/\s*[|—]\s*(?:\d{4}-\d{2}-\d{2}|\d{1,2} \p{L}+ \d{4})$/u, "") || title
+  );
+}
+
 /** Latest documentary sources committed to main, including noncanonical proposals. */
 export function archivedResearch(): ArchivedResearch[] {
   const dirs = [

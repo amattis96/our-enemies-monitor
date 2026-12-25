@@ -27,9 +27,11 @@ or glows. Motion always explains a change of state or place.
 | **Page transition** | All pages | Cross-document view transitions (`@view-transition { navigation: auto; }`, CSS only, no client router): the browser cross-fades between pages where supported, plain navigation elsewhere |
 | **Masthead** | Home | Full masthead on the home page only; every page has the compact sticky bar. *Deferred:* scroll-driven collapse |
 | **Reveal on scroll** | Timeline items | 10 px rise + fade driven by a CSS view timeline (`animation-timeline: view()`, the `.reveal` class), no JavaScript; browsers without support show items at once |
+| **Settle** | Cards in grids, steps of the illustrations | 18 px rise on a CSS view timeline, without fading, so a page at rest never hides a card or an evidence level; `translate` keeps the hover and press states free; illustration steps follow each other |
+| **Card and button response** | Every clickable card and button | Border and shadow on hover, arrow moves 3 px, cover grows 4 %, press shrinks to 98 % (cards) or 97 % (buttons) |
 | **Year scrub** | Timeline density bar | Selected bar fills with signal and filters the list to that year (click again to clear); bar heights ease when other filters change |
 | **Stamp tooltip** | Evidence stamps | Native tooltip with the level definition (also in visually hidden text). *Deferred:* styled popover |
-| **Drawer / sheet** | Board case file, mobile menu, search palette | The case file enters from the bottom below 760 px and from the right at 760 px and above; the menu enters from the right, all with `--dur-slow` / `--ease-enter`; the palette fades and settles 8 px; dialogs dim the page behind |
+| **Drawer / sheet** | Board case file, mobile menu, search palette | The case file enters from the bottom below 760 px and from the right at 760 px and above; the menu enters from the right, all with `--dur-slow` / `--ease-enter`; the palette fades and settles 10 px; menu and palette also animate when they close (`@starting-style`, `allow-discrete`); dialogs dim the page behind |
 | **Pin drop** | Board initial render | Cards (with their pin) fall 14 px with `--ease-paper`, staggered 18 ms; skipped above 150 visible cards |
 | **Thread draw** | Board | Solid threads draw with `stroke-dashoffset` over 600 ms; patterned threads (E3/E4/E5) fade in instead, so the pattern never animates into a false solid |
 | **Card lift** | Board hover/focus | Paper rises 3 px with `--ease-paper` and its drawn shadow moves out (no CSS filters, cheap on phones) |
