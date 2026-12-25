@@ -292,11 +292,16 @@
   .rows > li {
     position: relative;
   }
+  /* Room for the hairline: two highlighted neighbours never touch. */
+  .rows > li + li {
+    margin-top: 3px;
+  }
   .rows > li + li::before {
     content: "";
     position: absolute;
-    inset: 0 var(--space-3) auto;
+    inset: -2px var(--space-3) auto;
     border-top: 1px solid var(--rule);
+    transition: opacity var(--dur-fast) var(--ease-standard);
   }
   .rows > li > a:any-link {
     display: flex;
@@ -324,9 +329,24 @@
     color: var(--ink-3);
     font: 500 var(--text-xs) / 1.4 var(--font-mono);
   }
-  .rows a:hover,
-  .rows a[aria-current="page"] {
+  .rows a[aria-current="page"],
+  .rows a:active {
     background: var(--paper-sunken);
+  }
+  /* A highlighted row is a shape of its own: the hairlines beside it give way. */
+  .rows > li:has(> a:is([aria-current="page"], :active, :focus-visible))::before,
+  .rows > li:has(> a:is([aria-current="page"], :active, :focus-visible)) + li::before {
+    opacity: 0;
+  }
+  /* Only where a pointer can hover: a tap would leave the row highlighted. */
+  @media (hover: hover) {
+    .rows a:hover:not([aria-current="page"], :active) {
+      background: color-mix(in srgb, var(--paper-sunken) 60%, transparent);
+    }
+    .rows > li:has(> a:hover)::before,
+    .rows > li:has(> a:hover) + li::before {
+      opacity: 0;
+    }
   }
 
   /* Article cards and their abstract cover */

@@ -173,6 +173,8 @@ corners, not its brand, colours or icons.
 5. **Air before lines.** Group with space first, a hairline second, a heavy
    rule never. One surface is enough: no frame inside a frame without a
    reason.
+   A highlighted row (hover, press, current page) hides the hairlines above
+   and below it, and hover styles apply only to devices that can hover.
 6. **Aligned and consistent.** Same gap, padding and title position in sibling
    cards; labels do not wrap at 402 px when a small change avoids it.
 7. **Actions look like actions.** Opening a page is a `.btn` / `.btn-soft`, a
