@@ -699,7 +699,7 @@ Pending work escalates at 72 hours. Task A overlaps the latest coverage window b
 
 ## Daily orders and prechecks (21 December 2026)
 
-[Daily orders](docs/automation/ACQUISITION.md) replace the initial lookup of an absent packet. Only complete orders are actionable. Unfinished days become gaps. The [precheck](docs/automation/DELIVERY.md) is advisory. C must use separate HEAD: and Verdict: lines and append new decisions. Consecutive qualifying blocks on the same HEAD share one 48-hour clock. All release and review gates remain in force.
+[Daily orders](docs/automation/ACQUISITION.md) replace the initial lookup of an absent packet. Only complete orders are actionable. Unfinished days become gaps. The [precheck](docs/automation/DELIVERY.md) is advisory. Its [archive comparison](docs/automation/DELIVERY.md#archive-comparison-in-the-precheck-22-december-2026) provides the full-archive search for deduplication when base and HEAD match. C still reads the listed records and decides. C must use separate HEAD: and Verdict: lines and append new decisions. Consecutive qualifying blocks on the same HEAD share one 48-hour clock. All release and review gates remain in force.
 
 ### Weekly audit PRs
 

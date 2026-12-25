@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-146",
+  "type": "external_reference",
+  "title": {
+    "it": "TechCrunch: consulenza delle procure di Roma e Napoli sullo spyware, 5 marzo 2026",
+    "en": "TechCrunch: technical report of the Rome and Naples prosecutors on spyware, 5 March 2026"
+  },
+  "publisher": "TechCrunch",
+  "files": [],
+  "urls": [
+    "https://techcrunch.com/2026/03/05/italian-prosecutors-confirm-journalist-was-hacked-with-paragon-spyware/"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0078."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "dc208ee15ea4677c",
+        "target_hash": "94bfaba37e180f34"
+      }
+    }
+  },
+  "provenance": []
+}

@@ -7,6 +7,8 @@ import {
 } from "../../../../../src/site/format.ts";
 import { choose, langParam, languageFromParam, textOf } from "../../../../../src/site/i18n.ts";
 import { annotationsFor, forbiddenFor } from "../../../../../src/site/inferences.ts";
+import { breadcrumbJsonLd, hypothesisJsonLd } from "../../../../../src/site/jsonld.ts";
+import { hypothesisDescription } from "../../../../../src/site/page-metadata.ts";
 import ArticleBacklinks from "../../../components/ArticleBacklinks.astro";
 import CiteThisPage from "../../../components/CiteThisPage.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
@@ -33,9 +35,19 @@ const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const audit = getInferenceAudit();
 const pageUrl = new URL(href(`hypotheses/${h.id}/`, lang), Astro.site ?? "http://localhost").href;
+const jsonLd = [
+  hypothesisJsonLd({ lang, pageUrl, hypothesis: h }),
+  breadcrumbJsonLd([
+    {
+      name: c("Ipotesi", "Hypotheses"),
+      url: new URL(href("hypotheses/", lang), Astro.site ?? "http://localhost").href,
+    },
+    { name: h.id, url: pageUrl },
+  ]),
+];
 ---
 
-<Base title={`${c("Ipotesi", "Hypothesis")} ${h.id}`} lang={lang} description={textOf(h.question, lang)} alternates={packageAlternate(h.id)} searchable>
+<Base title={`${c("Ipotesi", "Hypothesis")} ${h.id}`} lang={lang} description={hypothesisDescription(h, lang)} jsonLd={jsonLd} alternates={packageAlternate(h.id)} searchable>
   <header class="page-head">
     <p class="kicker flex flex-wrap items-center gap-2">
       <a href={href("hypotheses/", lang)}>{c("Ipotesi", "Hypotheses")}</a> / {h.id}

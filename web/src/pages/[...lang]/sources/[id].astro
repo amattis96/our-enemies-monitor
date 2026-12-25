@@ -2,6 +2,8 @@
 import type { Source } from "../../../../../src/model/index.ts";
 import { formatDateRange, SOURCE_TYPE_LABELS } from "../../../../../src/site/format.ts";
 import { choose, langParam, languageFromParam, textOf, ui } from "../../../../../src/site/i18n.ts";
+import { breadcrumbJsonLd, sourceJsonLd } from "../../../../../src/site/jsonld.ts";
+import { sourceDescription } from "../../../../../src/site/page-metadata.ts";
 import NodeLink from "../../../components/NodeLink.astro";
 import RecordFooter from "../../../components/RecordFooter.astro";
 import SourceRefs from "../../../components/SourceRefs.astro";
@@ -26,9 +28,18 @@ const model = getModel();
 const citing = model.citing(s.id);
 const exposures = model.dataset.exposures.filter((x) => x.sources.includes(s.id));
 const repo = "https://github.com/amattis96/our-enemies-monitor/blob/main";
+const absolute = (path: string) => new URL(href(path, lang), Astro.site ?? "http://localhost").href;
+const pageUrl = absolute(`sources/${s.id}/`);
+const jsonLd = [
+  sourceJsonLd({ lang, pageUrl, source: s }),
+  breadcrumbJsonLd([
+    { name: ui(lang).navSources, url: absolute("sources/") },
+    { name: s.id, url: pageUrl },
+  ]),
+];
 ---
 
-<Base title={`${s.id} · ${textOf(s.title, lang)}`} lang={lang} alternates={packageAlternate(s.id)} searchable>
+<Base title={`${s.id} · ${textOf(s.title, lang)}`} lang={lang} description={sourceDescription(s, citing.events.length + citing.relationships.length + citing.hypotheses.length + exposures.length, lang)} jsonLd={jsonLd} alternates={packageAlternate(s.id)} searchable>
   <header class="page-head">
     <p class="kicker"><a href={href("sources/", lang)}>{ui(lang).navSources}</a> / {SOURCE_TYPE_LABELS[s.type][lang]} · {s.id}</p>
     <h1><T text={s.title} lang={lang} /></h1>
