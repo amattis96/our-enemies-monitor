@@ -200,7 +200,7 @@ body {
   font-family: var(--font-sans);
 }
 
-@media (min-width: 760px) {
+@media (min-width: 47.5rem) {
   .site-tools .tool-wide {
     display: inline-flex;
   }
@@ -212,7 +212,7 @@ body {
     width: 2.4rem;
   }
 }
-@media (min-width: 1180px) {
+@media (min-width: 73.75rem) {
   .primary-nav {
     display: block;
   }
@@ -220,7 +220,7 @@ body {
     display: none;
   }
 }
-@media (min-width: 1440px) {
+@media (min-width: 90rem) {
   .search-trigger {
     min-width: 13rem;
     justify-content: flex-start;
@@ -237,13 +237,13 @@ body {
     margin-left: auto;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 26.25rem) {
   .brand-name {
     font-size: 1.02rem;
   }
 }
 /* 320 px (and 200% zoom on small phones): the brand and the two tools must fit. */
-@media (max-width: 350px) {
+@media (max-width: 21.875rem) {
   .site-header-inner {
     gap: var(--space-2);
   }
@@ -536,7 +536,7 @@ dialog.palette[open] {
   gap: var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
-@media (min-width: 960px) {
+@media (min-width: 60rem) {
   .site-footer-inner {
     grid-template-columns: minmax(16rem, 1.3fr) 1fr 1fr 0.8fr;
     gap: var(--space-6);
@@ -557,7 +557,7 @@ dialog.palette[open] {
   padding: 0;
   list-style: none;
 }
-@media (max-width: 959px) {
+@media (max-width: 59.9375rem) {
   .footer-group ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-4);
