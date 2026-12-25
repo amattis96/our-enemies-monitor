@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Consiglio europeo informale di Dublino: proposta di squadra europea a cinque paesi"
+    "it": "Consiglio europeo informale di Dublino: proposta di squadra europea a cinque paesi",
+    "en": "Informal European Council in Dublin: proposal for a five-country European team"
   },
   "description": {
-    "it": "Il 13 novembre 2026 il presidente del Consiglio europeo ha annunciato il formato di coordinamento della squadra europea per i colloqui sull'Ucraina: istituzioni UE con Francia, Germania, Italia, Polonia e Regno Unito. La partecipazione effettiva al prossimo round e l'accettazione russa non risultano ancora formalizzate."
+    "it": "Il 13 novembre 2026 il presidente del Consiglio europeo ha annunciato il formato di coordinamento della squadra europea per i colloqui sull'Ucraina: istituzioni UE con Francia, Germania, Italia, Polonia e Regno Unito. La partecipazione effettiva al prossimo round e l'accettazione russa non risultano ancora formalizzate.",
+    "en": "On 13 November 2026 the President of the European Council announced the coordination format of the European team for the talks on Ukraine: EU institutions with France, Germany, Italy, Poland and the United Kingdom. Actual participation in the next round and Russian acceptance do not yet appear to have been formalised."
   },
   "category": null,
   "themes": [
@@ -19,7 +21,8 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Dublino, Irlanda; Unione europea e Regno Unito"
+    "it": "Dublino, Irlanda; Unione europea e Regno Unito",
+    "en": "Dublin, Ireland; European Union and United Kingdom"
   },
   "places": [
     "IE",
@@ -31,7 +34,8 @@
     "UA"
   ],
   "evidence_note": {
-    "it": "E1 dichiarazione ufficiale del Consiglio europeo sulla composizione; E3 riscontri giornalistici sulla controversia diplomatica."
+    "it": "E1 dichiarazione ufficiale del Consiglio europeo sulla composizione; E3 riscontri giornalistici sulla controversia diplomatica.",
+    "en": "E1 official European Council statement on the composition; E3 press corroboration on the diplomatic controversy."
   },
   "evidence_level": "E1",
   "publisher": "European Council",
@@ -53,7 +57,14 @@
       "Context only, not a duplicate or causal link: EXT-022, EXT-032.",
       "Sidecar note: Decisione sul formato della rappresentanza europea, non un accordo negoziale con la Russia.",
       "AI-Event: Task C; reviewed_head=8226afc9ebc7a9b6d999cacb25b2822f03c8707b; date=2026-12-20; primary=WEB-EXT-057; crosscheck=WEB-EXT-058; risk=ordinary; basis=European Council record confirms the proposed team and names all five participating countries; limits=Participation in the next round and Russian acceptance were not yet formalized"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "9c67a94ff988e27c",
+        "target_hash": "5796cff798ce2ccb"
+      }
+    }
   },
   "provenance": []
 }

@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Commissione europea: proposta di ulteriore prestito fino a 45 miliardi per l'Ucraina nel 2027"
+    "it": "Commissione europea: proposta di ulteriore prestito fino a 45 miliardi per l'Ucraina nel 2027",
+    "en": "European Commission: proposal for a further loan of up to €45 billion for Ukraine in 2027"
   },
   "description": {
-    "it": "Il 18 novembre 2026 la Commissione europea ha adottato un pacchetto di proposte legislative per un nuovo prestito UE fino a 45 miliardi di euro per l'Ucraina nel 2027, finanziato sui mercati con garanzia del bilancio UE. Sono proposti fino a 25 miliardi per assistenza militare e 20 miliardi per sostegno al bilancio. Il testo deve ancora essere approvato dagli organi legislativi competenti e non costituisce un'erogazione."
+    "it": "Il 18 novembre 2026 la Commissione europea ha adottato un pacchetto di proposte legislative per un nuovo prestito UE fino a 45 miliardi di euro per l'Ucraina nel 2027, finanziato sui mercati con garanzia del bilancio UE. Sono proposti fino a 25 miliardi per assistenza militare e 20 miliardi per sostegno al bilancio. Il testo deve ancora essere approvato dagli organi legislativi competenti e non costituisce un'erogazione.",
+    "en": "On 18 November 2026 the European Commission adopted a package of legislative proposals for a new EU loan of up to €45 billion for Ukraine in 2027, financed on the markets with an EU budget guarantee. Up to €25 billion is proposed for military assistance and €20 billion for budget support. The text has yet to be approved by the competent legislative bodies and does not constitute a disbursement."
   },
   "category": null,
   "themes": [
@@ -20,14 +22,16 @@
     "geopolitics_diplomacy"
   ],
   "geography": {
-    "it": "Unione europea e Ucraina"
+    "it": "Unione europea e Ucraina",
+    "en": "European Union and Ukraine"
   },
   "places": [
     "EU",
     "UA"
   ],
   "evidence_note": {
-    "it": "E1: comunicato ufficiale della Commissione relativo all'adozione di proposte legislative; AP e Reuters confermano l'annuncio. Non si tratta di approvazione definitiva o disbursement."
+    "it": "E1: comunicato ufficiale della Commissione relativo all'adozione di proposte legislative; AP e Reuters confermano l'annuncio. Non si tratta di approvazione definitiva o disbursement.",
+    "en": "E1: official Commission press release on the adoption of legislative proposals; AP and Reuters confirm the announcement. This is not final approval or disbursement."
   },
   "evidence_level": "E1",
   "publisher": "European Commission",
@@ -49,7 +53,14 @@
       "Sidecar note: Il 18 novembre è la data della proposta della Commissione, non dell'approvazione o dell'erogazione.",
       "Sidecar note: Distinguere il nuovo prestito proposto di 45 miliardi dal prestito già adottato di 90 miliardi per 2026–2027; controllare duplicati in data/ prima dell'ingest.",
       "AI-Event: Task C; reviewed_head=71b47c432c707f98e8c754d27058a1f6547745cc; date=2026-12-21; primary=WEB-EXT-088; crosscheck=WEB-EXT-090; risk=ordinary; basis=European Commission record confirms adoption of legislative proposals for an additional loan of up to EUR 45 billion; limits=Parliament and Council adoption remained pending and no disbursement was established"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "1ea899acceb60d05",
+        "target_hash": "c5ae33551a77af0e"
+      }
+    }
   },
   "provenance": []
 }

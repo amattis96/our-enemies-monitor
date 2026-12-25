@@ -8,21 +8,25 @@
     "precision": "day"
   },
   "title": {
-    "it": "UE: orientamento comune dei ministri dell'interno sulla politica dei visti verso la Russia"
+    "it": "UE: orientamento comune dei ministri dell'interno sulla politica dei visti verso la Russia",
+    "en": "EU: common approach by interior ministers on visa policy towards Russia"
   },
   "description": {
-    "it": "Il 3 dicembre 2026 i ministri dell'interno dell'UE hanno concordato un orientamento più restrittivo per i viaggi non essenziali dalla Russia e un maggiore scrutinio delle domande di visto, chiedendo la rapida attivazione del divieto per combattenti ed ex combattenti russi."
+    "it": "Il 3 dicembre 2026 i ministri dell'interno dell'UE hanno concordato un orientamento più restrittivo per i viaggi non essenziali dalla Russia e un maggiore scrutinio delle domande di visto, chiedendo la rapida attivazione del divieto per combattenti ed ex combattenti russi.",
+    "en": "On 3 December 2026 the EU interior ministers agreed on a more restrictive approach to non-essential travel from Russia and closer scrutiny of visa applications, calling for the rapid activation of the ban on Russian combatants and former combatants."
   },
   "category": null,
   "themes": [
     "finance_sanctions"
   ],
   "geography": {
-    "it": "Unione europea; Russia"
+    "it": "Unione europea; Russia",
+    "en": "European Union; Russia"
   },
   "places": [],
   "evidence_note": {
-    "it": "E1 limitato all'accordo ministeriale documentato da R01; R02 e R03 descrivono il successivo stato negoziale."
+    "it": "E1 limitato all'accordo ministeriale documentato da R01; R02 e R03 descrivono il successivo stato negoziale.",
+    "en": "E1 limited to the ministerial agreement documented by R01; R02 and R03 describe the subsequent state of negotiations."
   },
   "evidence_level": "E1",
   "publisher": "Council of the EU",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: L'accordo politico non equivale all'entrata in vigore del ventiduesimo pacchetto. Reuters ed Euronews l'11 dicembre riportano un successivo accordo preliminare degli ambasciatori, ancora soggetto ad adozione ministeriale. Nessun effetto operativo o responsabilità individuale accertati.",
       "Sidecar note: Candidate only; targeted research, not exhaustive. Coverage ends on the documented event date.",
       "AI-Event: Task C; reviewed_head=e988f9a6d3c9cdb27029dd8759babe32cdcccfe1; date=2026-12-22; primary=WEB-EXT-114; crosscheck=WEB-EXT-115; risk=ordinary; basis=Council meeting results confirm the ministers' common restrictive visa approach and requested rapid activation; limits=This records the 3 December political agreement, while the combatant visa ban was adopted only on 17 December"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "827913f4623a688f",
+        "target_hash": "8405a00abf0ef837"
+      }
+    }
   },
   "provenance": []
 }
