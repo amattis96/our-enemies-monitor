@@ -36,6 +36,7 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - run: pnpm check:links
+      - run: pnpm check:seo
       - name: Test delivery controls and capture public projection
         run: |
           python3 -m unittest discover -s ops
