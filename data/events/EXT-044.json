@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "UE: nuove designazioni per FIMI russa e cyberattacchi"
+    "it": "UE: nuove designazioni per FIMI russa e cyberattacchi",
+    "en": "EU: new listings for Russian FIMI and cyberattacks"
   },
   "description": {
-    "it": "Il 16 novembre 2026 il Consiglio UE ha adottato misure restrittive contro 30 persone e due entità nei regimi relativi alle attività destabilizzanti russe e ai cyberattacchi."
+    "it": "Il 16 novembre 2026 il Consiglio UE ha adottato misure restrittive contro 30 persone e due entità nei regimi relativi alle attività destabilizzanti russe e ai cyberattacchi.",
+    "en": "On 16 November 2026 the EU Council adopted restrictive measures against 30 persons and two entities under the regimes on Russian destabilising activities and cyberattacks."
   },
   "category": null,
   "themes": [
@@ -21,11 +23,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "E1: adozione di misure restrittive da parte del Consiglio UE; le attribuzioni e motivazioni dei singoli designati sono istituzionali E2, non verdetti penali."
+    "it": "E1: adozione di misure restrittive da parte del Consiglio UE; le attribuzioni e motivazioni dei singoli designati sono istituzionali E2, non verdetti penali.",
+    "en": "E1: adoption of restrictive measures by the EU Council; the attributions and reasons for the individual listings are institutional (E2), not criminal verdicts."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell'Unione europea",
@@ -46,7 +50,14 @@
       "Sidecar note: L'atto E1 è distinto dalle attribuzioni E2 relative a SDA e NoName057(16).",
       "Sidecar note: Non attribuire singoli attacchi o controllo operativo alle persone senza riscontro individuale.",
       "AI-Event: Task C; reviewed_head=768b3d1aef37edf7256df7122f1a1ea5add7c31a; date=2026-12-24; primary=WEB-EXT-078; crosscheck=WEB-EXT-079; risk=ordinary; basis=The Council release and both Official Journal decisions establish the adoption date and the aggregate of thirty individuals and two entities across the two regimes; limits=The record establishes adoption only. The Council's reasons remain institutional attributions and do not establish criminal liability or operational effects"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "6f2b7a8ac1647909",
+        "target_hash": "443004b2a1f9256e"
+      }
+    }
   },
   "provenance": []
 }
