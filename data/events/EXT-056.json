@@ -1,7 +1,7 @@
 {
   "id": "EXT-056",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-02",
     "end": null,
@@ -36,12 +36,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S24 OEM-20261210-001] OEM-20261210-001 (S24). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-02; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Le designazioni amministrative non sono condanne penali. Le capacità militari prospettate dal governo non sono dimostrate dal provvedimento; nessun impatto realizzato viene quantificato.",
-      "Sidecar note: Candidate only; independent Task C verification required. Ricerca tematica non esaustiva; nessuna copertura dichiarata dopo il 2 dicembre."
+      "Sidecar note: Candidate only; independent Task C verification required. Ricerca tematica non esaustiva; nessuna copertura dichiarata dopo il 2 dicembre.",
+      "AI-Event: Task C; reviewed_head=5620cfc9d471902da47b4f0b309bbdbabac0901b; date=2026-12-25; primary=WEB-EXT-111; crosscheck=WEB-EXT-113; risk=ordinary; basis=The dated FCDO sanctions notice records seventeen additions and the accompanying release specifies the sixteen-entity and one-individual split; limits=The record establishes the administrative update. Satellite capability forecasts and economic effects remain outside the verified claim"
     ]
   },
   "provenance": []
