@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2018",
+    "start": "2018-11-17",
     "end": null,
-    "precision": "year"
+    "precision": "day"
   },
   "title": {
     "it": "Proteste dei Gilet gialli",
@@ -37,12 +37,15 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S02"
+    "S02",
+    "WEB-EXT-130"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: first day of protest (WEB-EXT-130)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
