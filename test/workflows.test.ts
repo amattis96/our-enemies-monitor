@@ -71,6 +71,20 @@ describe("workflow contract", () => {
     expect(workflow("evidence-diff.yml").concurrency?.group).toContain("pull_request.number");
   });
 
+  it("checks links and withheld IDs on the built site before it can be uploaded", () => {
+    const steps = workflow("ci.yml").jobs.check?.steps ?? [];
+    const at = (test: (s: Record<string, unknown>) => boolean) => steps.findIndex(test);
+    const build = at((s) => s.run === "pnpm build");
+    const links = at((s) => s.run === "pnpm check:links");
+    const seo = at((s) => s.run === "pnpm check:seo");
+    const upload = at((s) => String(s.uses).startsWith("actions/upload-pages-artifact@"));
+    expect(build).toBeGreaterThan(-1);
+    expect(links).toBeGreaterThan(build);
+    expect(seo).toBeGreaterThan(links);
+    expect(upload).toBeGreaterThan(seo);
+    expect(steps[seo]).toEqual({ run: "pnpm check:seo" });
+  });
+
   it("deploys only the tip of main, in a serialized pages-deploy group", () => {
     const deploy = workflow("ci.yml").jobs.deploy;
     expect(deploy?.concurrency).toEqual({ group: "pages-deploy", "cancel-in-progress": false });
