@@ -1,4 +1,4 @@
-/** Path of a rectangle with superellipse corners: the SVG counterpart of CSS `corner-shape: squircle`. */
+/** Path of a rectangle with continuous corners: the SVG counterpart of `corner-shape` in tokens.css. */
 export function squirclePath(
   x: number,
   y: number,
@@ -7,8 +7,8 @@ export function squirclePath(
   radius: number,
 ): string {
   const r = Math.min(radius, width / 2, height / 2);
-  // Handle length that puts the curve's midpoint on the superellipse x⁴ + y⁴ = 1.
-  const h = Math.round(r * 0.909 * 1000) / 1000;
+  // Handle length that puts the curve's midpoint on the superellipse(1.38).
+  const h = Math.round(r * 0.709 * 1000) / 1000;
   const c = Math.round((r - h) * 1000) / 1000;
   return [
     `M${x} ${y + r}`,
