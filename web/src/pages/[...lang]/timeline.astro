@@ -71,6 +71,8 @@ const textItems = items.slice(0, 50).map((item) => ({
   @media (max-width: 759px) {
     .tl-filters {
       position: static;
+      background: none;
+      backdrop-filter: none; /* would trap the open list under the sheet button */
     }
   }
   .tl-field {
@@ -82,10 +84,9 @@ const textItems = items.slice(0, 50).map((item) => ({
     margin: 0;
     padding: 0;
   }
-  .tl-field input[type="search"],
-  .tl-field select {
+  .tl-field > input[type="search"] {
     height: 2.5rem;
-    padding: 0 0.6rem;
+    padding: 0 0.85rem;
     font-size: var(--text-sm);
   }
   .tl-toggles {

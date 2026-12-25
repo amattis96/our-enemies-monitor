@@ -159,16 +159,21 @@ always ship with icon + label and are never reused as data colours.
 ## Space, shape, elevation, texture
 
 - **Space:** 4 px base scale `--space-1`…`--space-9` (4 → 96 px).
-- **Shape:** every rounded corner is a superellipse (Apple-style squircle),
-  through `corner-shape: squircle` in `tokens.css`: Chrome and Edge 139+,
-  Safari and iOS 27.3+. Other browsers keep circular corners. Circles (dots,
-  legend markers) stay round. SVG boxes use `squirclePath()` in
-  `web/src/lib/squircle.ts`.
-- **Radius:** tokens only, no literal values (tested). 0 for editorial
-  surfaces; `--radius-1` for stamps and tags (5 px, fallback 3 px);
-  `--radius-2` for controls and panels (12 px, fallback 8 px); `--radius-3`
-  for drawers and popovers (20 px, fallback 14 px); pill for segmented
-  controls and chips. The superellipse needs the larger value to look as soft.
+- **Shape:** every rounded corner is an Apple-style continuous corner,
+  `corner-shape: superellipse(1.38)` in `tokens.css`, with a radius 1.24 times
+  the circular one. Do not use the keyword `squircle`: it is
+  `superellipse(2)` and looks almost square at the same radius. Supported by
+  Chrome and Edge 139+, Safari and iOS 27.3+. Older Safari draws the same
+  curve with masked layers (`web/src/styles/corners.css`): a new component
+  with a rounded box is added to its lists. Firefox keeps circular corners.
+  Square icon buttons use `--radius-icon` and take the whole outline of an
+  app icon. Circles (dots, legend markers) stay round. SVG boxes use
+  `squirclePath()` in `web/src/lib/squircle.ts`.
+- **Radius:** tokens only, no literal values (tested); fallback in brackets. 0
+  for editorial surfaces; `--radius-1` 6 px (5) for stamps and tags;
+  `--radius-2` 16 px (13) for controls; `--radius-panel` 25 px (20) for cards
+  and panels; `--radius-3` 35 px (28) for drawers and popovers; pill for
+  segmented controls and chips.
 - **Elevation is paper, not glow:** `--shadow-1` (resting), `--shadow-2`
   (hover/popover), `--shadow-card` and `--shadow-lifted` for board cards.
   Dark mode deepens shadows instead of adding light halos.
