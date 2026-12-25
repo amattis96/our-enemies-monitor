@@ -181,7 +181,7 @@ const repo = "https://github.com/amattis96/our-enemies-monitor/blob/main/data/ex
   .chain-stage {
     padding: 0.75rem;
     border: 1px solid var(--rule);
-    border-radius: 2px;
+    border-radius: var(--radius-2);
     background: var(--paper-raised);
   }
   .chain-stage strong,
@@ -218,13 +218,13 @@ const repo = "https://github.com/amattis96/our-enemies-monitor/blob/main/data/ex
     height: 0.5rem;
     margin-top: 0.4rem;
     background: var(--paper-sunken);
-    border-radius: 2px;
+    border-radius: var(--radius-1);
     overflow: hidden;
   }
   .meter > div {
     height: 100%;
     background: var(--ink);
-    border-radius: 2px;
+    border-radius: var(--radius-1);
   }
   .meter-target > div {
     background: repeating-linear-gradient(135deg, var(--ink) 0 3px, transparent 3px 6px);
