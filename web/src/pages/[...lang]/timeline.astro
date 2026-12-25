@@ -21,15 +21,15 @@ const textItems = items.slice(0, 50).map((item) => ({
 }));
 ---
 
-<Base title={ui(lang).navTimeline} lang={lang} wide description={it ? "Cronologia degli eventi documentati, 2007–2026." : "Timeline of documented events, 2007–2026."}>
+<Base title={ui(lang).navTimeline} lang={lang} wide description={it ? "Cronologia degli eventi documentati su ingerenze straniere e minacce ibride in Europa, 2007–2026, con livello di evidenza e fonti." : "Timeline of documented events on foreign interference and hybrid threats in Europe, 2007–2026, with evidence level and sources."}>
   <header class="page-head">
     <p class="kicker">{ui(lang).navExplore}</p>
     <h1>{it ? "Cronologia 2026–2007" : "Timeline 2026–2007"}</h1>
     <p class="lede">
       {
         it
-          ? "Eventi, decisioni, attribuzioni e sentenze riportati nel corpus, dal più recente al più lontano. Le date note solo al mese o all'anno sono segnate come imprecise e non pretendono una posizione esatta. La data dell'attribuzione o della sentenza è una voce distinta dalla data del fatto."
-          : "Events, decisions, attributions and judgments reported in the corpus, from the most recent backwards. Dates known only to the month or year are marked as imprecise and do not claim an exact position. The date of an attribution or judgment is a separate entry from the date of the fact."
+          ? "Eventi, decisioni, attribuzioni e sentenze, dal più recente. Le date note solo al mese o all'anno sono segnate come imprecise. La data di un'attribuzione o sentenza è distinta da quella del fatto."
+          : "Events, decisions, attributions and judgments, most recent first. Dates known only to the month or year are marked as imprecise. The date of an attribution or judgment is separate from the date of the fact."
       }
     </p>
   </header>

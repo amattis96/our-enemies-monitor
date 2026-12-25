@@ -43,5 +43,8 @@ const layout = layoutBoard(graph.nodes, graph.edges, { spacing: 100 });
     kindLabels={labels(ENTITY_KIND_LABELS)}
     priorityLabels={labels(PRIORITY_LABELS)}
     sprite={assetHref("icons.svg")}
-  />
+  >
+    <div slot="fallback" class="board-space board-space-hypotheses" aria-hidden="true"></div>
+  </EvidenceBoard>
+  <noscript><style is:inline>.board-space { display: none; }</style></noscript>
 </Base>
