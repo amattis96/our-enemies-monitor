@@ -6,9 +6,7 @@
   "relation_class": "influence",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
-  "events": [
-    "TL-0030"
-  ],
+  "events": [],
   "valid_from": null,
   "valid_to": null,
   "primary_url": null,
@@ -21,7 +19,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0030 removed: TL-0030 is an EU sanctions package on Belarus and no event in the corpus covers the network. The wrong reference is already in the original file, kept in provenance."
+    ],
     "translations": {
       "en": {
         "status": "machine",

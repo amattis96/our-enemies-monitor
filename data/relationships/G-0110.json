@@ -6,9 +6,7 @@
   "relation_class": "infrastructure",
   "evidence_level": "E1",
   "evidence_status": "documented",
-  "events": [
-    "TL-0101"
-  ],
+  "events": [],
   "valid_from": null,
   "valid_to": null,
   "primary_url": null,
@@ -21,7 +19,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0101 removed: TL-0101 concerns mining agreements in Congo and no event in the corpus covers the port. The wrong reference is already in the original file, kept in provenance."
+    ],
     "translations": {
       "en": {
         "status": "machine",

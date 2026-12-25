@@ -13,21 +13,24 @@
   "valid_to": null,
   "primary_url": null,
   "caveat": {
-    "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
-    "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
+    "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori. Il Regno Unito attribuisce ad APT31 solo le ricognizioni contro parlamentari, non l'intrusione nella Electoral Commission.",
+    "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors. The United Kingdom attributes to APT31 only the reconnaissance against parliamentarians, not the Electoral Commission intrusion."
   },
   "sources": [
     "S06",
-    "S03"
+    "S03",
+    "WEB-EXT-120"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): scope of the attribution stated (WEB-EXT-120)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "3a020bf03353aa3c",
-        "target_hash": "6ffe930bb372f68c"
+        "source_hash": "826cb5924819deee",
+        "target_hash": "be13b393b17da809"
       }
     }
   },

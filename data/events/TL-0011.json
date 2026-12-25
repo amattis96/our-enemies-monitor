@@ -12,8 +12,8 @@
     "en": "MacronLeaks in the French presidential election"
   },
   "description": {
-    "it": "Operazione hack-and-leak, phishing e amplificazione online; la Francia non attribuisce formalmente l’episodio a uno Stato, pur emergendo indizi russi in analisi successive.",
-    "en": "Hack-and-leak operation, phishing and online amplification; France does not formally attribute the episode to a state, although later analyses point to Russian indicators."
+    "it": "Operazione hack-and-leak, phishing e amplificazione online. Il 29 aprile 2025 la Francia ha attribuito al GRU russo (APT28) il tentativo di destabilizzare le elezioni del 2017; il comunicato non nomina i MacronLeaks.",
+    "en": "Hack-and-leak operation, phishing and online amplification. On 29 April 2025 France attributed to the Russian GRU (APT28) the attempt to destabilise the 2017 elections; the statement does not name the MacronLeaks."
   },
   "category": {
     "it": "Interferenza elettorale",
@@ -30,24 +30,27 @@
     "FR"
   ],
   "evidence_note": {
-    "it": "Evento accertato; attribuzione statale non conclusiva",
-    "en": "Event established; state attribution not conclusive"
+    "it": "Evento accertato; attribuzione istituzionale francese al GRU dal 2025",
+    "en": "Event established; French institutional attribution to the GRU since 2025"
   },
   "evidence_level": null,
   "publisher": null,
   "url": null,
   "sources": [
-    "S02"
+    "S02",
+    "WEB-EXT-119"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the text said that France does not formally attribute the episode to a state. The French foreign ministry did so on 2025-04-29 (WEB-EXT-119)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "5087e761a5eeae17",
-        "target_hash": "4abda56a443fe157"
+        "source_hash": "6abd8ba5be91e2bc",
+        "target_hash": "6c01c8042c4b1331"
       }
     }
   },

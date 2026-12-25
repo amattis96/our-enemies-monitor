@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-124",
+  "type": "external_reference",
+  "title": {
+    "it": "NCSC Irlanda: avviso sull'attacco ransomware al settore sanitario, aggiornamento del 16 maggio 2021",
+    "en": "NCSC Ireland: alert on the ransomware attack on the health sector, update of 16 May 2021"
+  },
+  "publisher": "National Cyber Security Centre (Ireland)",
+  "files": [],
+  "urls": [
+    "https://www.ncsc.gov.ie/pdfs/HSE_Conti_140521_UPDATE.pdf"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0029 and G-0166. It names the ransomware, not the group responsible."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "ed6c59778a500e4d",
+        "target_hash": "3106b812573e70f0"
+      }
+    }
+  },
+  "provenance": []
+}

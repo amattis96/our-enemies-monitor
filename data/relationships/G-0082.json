@@ -7,7 +7,7 @@
   "evidence_level": "E1",
   "evidence_status": "documented",
   "events": [
-    "TL-0029",
+    "TL-0037",
     "TL-0097"
   ],
   "valid_from": null,
@@ -20,7 +20,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0029 replaced by TL-0037: TL-0029 is the Irish health service attack; TL-0037 mentions Starlink networks in Ukraine. The wrong reference is already in the original file, kept in provenance."
+    ]
   },
   "provenance": [
     {

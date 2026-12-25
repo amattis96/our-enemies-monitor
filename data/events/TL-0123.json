@@ -12,8 +12,8 @@
     "en": "Increase in airspace violations and sabotage"
   },
   "description": {
-    "it": "NATO nel settembre 2026 osserva aumento di episodi con droni, cyberattacchi e sabotaggi, nel contesto di campagna attribuita alla Russia.",
-    "en": "In September 2026 NATO observes an increase in drone incidents, cyberattacks and sabotage, in the context of a campaign attributed to Russia."
+    "it": "Una pagina NATO aggiornata il 29 settembre 2026 descrive in aumento violazioni dello spazio aereo, cyberattacchi e sabotaggi attribuiti alla Russia. La stessa frase era già nella versione del 23 ottobre 2025: non misura un aumento avvenuto a settembre 2026.",
+    "en": "A NATO page updated on 29 September 2026 describes airspace violations, cyberattacks and sabotage attributed to Russia as increasing. The same sentence was already in the version of 23 October 2025: it does not measure an increase that occurred in September 2026."
   },
   "category": {
     "it": "Attacchi / NATO",
@@ -36,17 +36,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-126"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the text presented the increase as observed in September 2026; the same NATO sentence was already online on 2025-10-23 (WEB-EXT-126). The record date is that of the page version."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "dd5254c62fe78c5f",
-        "target_hash": "264b6fd03f1cd335"
+        "source_hash": "4e3c305719d1d1d0",
+        "target_hash": "83a04ca39a2cb769"
       }
     }
   },

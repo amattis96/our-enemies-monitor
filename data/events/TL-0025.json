@@ -12,8 +12,8 @@
     "en": "Intrusions against the UK Electoral Commission"
   },
   "description": {
-    "it": "Campagna 2021-2022 e ricognizioni contro parlamentari, successivamente attribuite dal Regno Unito ad APT31; nessuna alterazione del voto accertata.",
-    "en": "2021-2022 campaign and reconnaissance against parliamentarians, later attributed by the United Kingdom to APT31; no alteration of the vote established."
+    "it": "Sistemi compromessi fra fine 2021 e ottobre 2022; nel 2024 Londra attribuisce l'intrusione a un attore affiliato allo Stato cinese, non nominato. Ad APT31 attribuisce una campagna distinta: ricognizioni contro parlamentari nel 2021. Nessun impatto elettorale, secondo la Commission.",
+    "en": "Systems compromised between late 2021 and October 2022; in 2024 London attributes the intrusion to an unnamed actor affiliated with the Chinese state. It attributes a separate campaign to APT31: reconnaissance against parliamentarians in 2021. No electoral impact, according to the Commission."
   },
   "category": {
     "it": "Cyber / spionaggio",
@@ -38,17 +38,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-120"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the text attributed the Electoral Commission intrusion to APT31. The UK statement attributes to APT31 only the reconnaissance against parliamentarians (WEB-EXT-120)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "650c71d90987ec3b",
-        "target_hash": "987f7ad4acacc31d"
+        "source_hash": "2f84aba67cb09824",
+        "target_hash": "a08ce241881a2f25"
       }
     }
   },

@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-121",
+  "type": "external_reference",
+  "title": {
+    "it": "Avviso AA22-264A: operazioni cyber di attori statali iraniani contro il governo albanese, 21 settembre 2022",
+    "en": "Advisory AA22-264A: Iranian state actors conduct cyber operations against the Government of Albania, 21 September 2022"
+  },
+  "publisher": "CISA / FBI",
+  "files": [],
+  "urls": [
+    "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0040 (timeline of the intrusion). It does not name the MOIS."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "ee0e9443872fe09b",
+        "target_hash": "769fb86c8ce3dc6f"
+      }
+    }
+  },
+  "provenance": []
+}

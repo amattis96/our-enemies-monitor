@@ -7,7 +7,7 @@
   "evidence_level": "E1",
   "evidence_status": "documented",
   "events": [
-    "TL-0035"
+    "TL-0031"
   ],
   "valid_from": null,
   "valid_to": null,
@@ -18,7 +18,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0035 replaced by TL-0031: TL-0035 is a UK interference alert; TL-0031 is the acquisition of Twitter. The wrong reference is already in the original file, kept in provenance."
+    ]
   },
   "provenance": [
     {

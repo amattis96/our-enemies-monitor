@@ -14,20 +14,23 @@
   "valid_to": null,
   "primary_url": null,
   "caveat": {
-    "it": "Nessuna alterazione del voto dimostrata",
-    "en": "No alteration of the vote demonstrated"
+    "it": "Nessuna alterazione del voto dimostrata. La dichiarazione britannica del 25 marzo 2024 non attribuisce questa intrusione ad APT31, ma a un attore affiliato allo Stato cinese non nominato.",
+    "en": "No alteration of the vote demonstrated. The UK statement of 25 March 2024 does not attribute this intrusion to APT31, but to an unnamed actor affiliated with the Chinese state."
   },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-120"
   ],
   "review": {
-    "status": "imported_unreviewed",
-    "notes": [],
+    "status": "needs_review",
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the relationship is not supported by the UK statement (WEB-EXT-120). Status moved from imported_unreviewed to needs_review, which withholds it from publication until a human decides."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "415ae2d167020187",
-        "target_hash": "ed509750136db8ce"
+        "source_hash": "5c4709ad798cb311",
+        "target_hash": "9d5e9e7d512b7804"
       }
     }
   },

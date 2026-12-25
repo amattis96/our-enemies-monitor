@@ -7,7 +7,7 @@
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [
-    "TL-0026"
+    "TL-0028"
   ],
   "valid_from": null,
   "valid_to": null,
@@ -23,7 +23,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0026 replaced by TL-0028: TL-0026 is a UK intelligence case; TL-0028 is the instrumentalisation of migration from Belarus. The wrong reference is already in the original file, kept in provenance."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -8,12 +8,12 @@
     "precision": "month"
   },
   "title": {
-    "it": "Attacco Conti al servizio sanitario irlandese",
-    "en": "Conti attack on the Irish health service"
+    "it": "Attacco con ransomware Conti al servizio sanitario irlandese",
+    "en": "Conti ransomware attack on the Irish health service"
   },
   "description": {
-    "it": "Ransomware colpisce Health Service Executive; attribuzione al gruppo criminale Conti, non a un mandato del Cremlino.",
-    "en": "Ransomware hits the Health Service Executive; attributed to the Conti criminal group, not to Kremlin instructions."
+    "it": "Il ransomware Conti colpisce l'Health Service Executive. L'avviso del centro nazionale per la cibersicurezza irlandese identifica il ransomware, non il gruppo responsabile; nessun mandato statale documentato.",
+    "en": "Conti ransomware hits the Health Service Executive. The alert by the Irish National Cyber Security Centre identifies the ransomware, not the group responsible; no state instruction is documented."
   },
   "category": {
     "it": "Ransomware / salute",
@@ -39,17 +39,20 @@
   "url": null,
   "sources": [
     "S00",
-    "S03"
+    "S03",
+    "WEB-EXT-124"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the text attributed the attack to the Conti group; the official alert names only the ransomware (WEB-EXT-124)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "d10588aac917b59c",
-        "target_hash": "176de5a91ffd2d8e"
+        "source_hash": "652c49d7249190b8",
+        "target_hash": "f9171c064e94dfa3"
       }
     }
   },
