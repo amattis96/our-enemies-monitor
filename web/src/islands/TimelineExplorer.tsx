@@ -16,6 +16,7 @@ import {
 import { EVIDENCE_ICON, EVIDENCE_SHORT, THEME_ICON } from "../../../src/site/visual.ts";
 import { CSV_TYPE, downloadText, JSON_TYPE } from "../lib/download.ts";
 import { ExportMenu } from "./ExportMenu.tsx";
+import { SelectMenu } from "./SelectMenu.tsx";
 
 export type TimelineExtendedFilters = TimelineFilters & {
   domain: string;
@@ -121,6 +122,8 @@ const LABELS = {
     moreFilters: "Filtri avanzati",
     theme: "Tema",
     allThemes: "Tutti i temi",
+    selectSearch: "Cerca nell'elenco",
+    selectEmpty: "Nessuna voce corrisponde",
     text: "Testo, ID o luogo",
     placeholder: "es. Baltico, TL-0060",
     domain: "Dominio",
@@ -175,6 +178,8 @@ const LABELS = {
     moreFilters: "Advanced filters",
     theme: "Theme",
     allThemes: "All themes",
+    selectSearch: "Search the list",
+    selectEmpty: "No matching entry",
     text: "Text, ID or place",
     placeholder: "e.g. Baltic, TL-0060",
     domain: "Domain",
@@ -410,17 +415,23 @@ export default function TimelineExplorer({
           placeholder={t.placeholder}
         />
       </label>
-      <label className="tl-field">
-        <span className="kicker">{t.theme}</span>
-        <select value={f.theme} onChange={(e) => update({ theme: e.target.value })}>
-          <option value="">{t.allThemes}</option>
-          {themes.map((th) => (
-            <option key={th.id} value={th.id}>
-              {th.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="tl-field">
+        <span className="kicker" aria-hidden="true">
+          {t.theme}
+        </span>
+        <SelectMenu
+          label={t.theme}
+          value={f.theme}
+          options={[
+            { value: "", label: t.allThemes },
+            ...themes.map((th) => ({ value: th.id, label: th.label })),
+          ]}
+          onChange={(theme) => update({ theme })}
+          sprite={sprite}
+          searchLabel={t.selectSearch}
+          emptyLabel={t.selectEmpty}
+        />
+      </div>
       <fieldset className="tl-field">
         <legend className="kicker">{t.order}</legend>
         <div className="seg self-start">
@@ -486,29 +497,41 @@ export default function TimelineExplorer({
               placeholder={t.relationPlaceholder}
             />
           </label>
-          <label className="tl-field">
-            <span className="kicker">{t.level}</span>
-            <select value={f.level} onChange={(e) => update({ level: e.target.value })}>
-              <option value="">{t.allLevels}</option>
-              <option value="E1">E1</option>
-              <option value="E2">E2</option>
-              <option value="E3">E3</option>
-              <option value="E4">E4</option>
-            </select>
-          </label>
-          <label className="tl-field">
-            <span className="kicker">{t.status}</span>
-            <select
+          <div className="tl-field">
+            <span className="kicker" aria-hidden="true">
+              {t.level}
+            </span>
+            <SelectMenu
+              label={t.level}
+              value={f.level}
+              options={["", "E1", "E2", "E3", "E4"].map((level) => ({
+                value: level,
+                label: level || t.allLevels,
+              }))}
+              onChange={(level) => update({ level })}
+              sprite={sprite}
+              searchLabel={t.selectSearch}
+              emptyLabel={t.selectEmpty}
+            />
+          </div>
+          <div className="tl-field">
+            <span className="kicker" aria-hidden="true">
+              {t.status}
+            </span>
+            <SelectMenu
+              label={t.status}
               value={f.status}
-              onChange={(e) =>
-                update({ status: e.target.value as TimelineExtendedFilters["status"] })
-              }
-            >
-              <option value="">{t.statusAll}</option>
-              <option value="integrated">{t.statusIntegrated}</option>
-              <option value="pending">{t.statusPending}</option>
-            </select>
-          </label>
+              options={[
+                { value: "", label: t.statusAll },
+                { value: "integrated", label: t.statusIntegrated },
+                { value: "pending", label: t.statusPending },
+              ]}
+              onChange={(status) => update({ status: status as TimelineExtendedFilters["status"] })}
+              sprite={sprite}
+              searchLabel={t.selectSearch}
+              emptyLabel={t.selectEmpty}
+            />
+          </div>
           <label className="tl-field">
             <span className="kicker">{t.provenance}</span>
             <input

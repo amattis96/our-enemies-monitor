@@ -1,0 +1,282 @@
+/*
+ * Continuous corners for Safari before 27.3, which has no corner-shape.
+ * -apple-system-body selects Safari; the build rewrites mask-box-image queries.
+ *
+ * The element keeps its own colours, but they are painted by two masked
+ * layers: ::before draws the border colour, ::after the fill. The mask is a
+ * superellipse stretched in nine slices, so it fits any size. Outline,
+ * shadow and children are untouched. Firefox has neither property and keeps
+ * circular corners, as do scrolling panels and boxes with an accent edge.
+ */
+@supports (not (corner-shape: superellipse(1.38))) and (font: -apple-system-body) {
+  :root {
+    --sq-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='102' height='102' viewBox='0 0 102 102'%3E%3Cpath d='M0 50C0 14.55 14.55 0 50 0h2C87.45 0 102 14.55 102 50v2c0 35.45 -14.55 50 -50 50h-2C14.55 102 0 87.45 0 52z'/%3E%3C/svg%3E");
+    --sq-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='102' height='102' viewBox='0 0 102 102'%3E%3Cpath d='M0 50C0 0.6 0.6 0 50 0h2C101.4 0 102 0.6 102 50v2c0 49.4 -0.6 50 -50 50h-2C0.6 102 0 101.4 0 52z'/%3E%3C/svg%3E");
+  }
+  :where(
+    .search-trigger,
+    .menu-button,
+    .select-trigger,
+    .select-panel,
+    .copy-btn,
+    .board-zoom button,
+    .atlas-zoom button,
+    .btn,
+    dialog.palette,
+    .seg,
+    .card:not(pre, .card-test),
+    .chip,
+    .stamp:not([data-level="E5"]),
+    .badge,
+    .chain-stage,
+    .lab-pill,
+    .lab-register-badge,
+    .lab-subnav a,
+    .why-we-know,
+    .why-dimension,
+    .why-status,
+    .record-footer,
+    .glossary-item,
+    .seg > a,
+    .seg > button,
+    .seg > span,
+    .status
+  ) {
+    --sq-mask: var(--sq-corner);
+    --sq-r: 16px;
+    --sq-line: 1px;
+    isolation: isolate;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+  }
+  :is(
+    .search-trigger,
+    .menu-button,
+    .select-trigger,
+    .copy-btn,
+    .board-zoom button,
+    .atlas-zoom button,
+    .btn,
+    .seg,
+    .card:not(pre, .card-test, .dossier-rail),
+    .chip,
+    .stamp:not([data-level="E5"]),
+    .badge,
+    .chain-stage,
+    .lab-pill,
+    .lab-register-badge,
+    .lab-subnav a,
+    .why-we-know,
+    .why-dimension,
+    .why-status,
+    .record-footer,
+    .glossary-item,
+    .seg > a,
+    .seg > button,
+    .seg > span,
+    .status
+  ) {
+    position: relative;
+  }
+  /* Keeps the border's size and colour, without painting it. */
+  :is(
+    .search-trigger,
+    .menu-button,
+    .select-trigger,
+    .select-panel,
+    .copy-btn,
+    .board-zoom button,
+    .atlas-zoom button,
+    .btn,
+    dialog.palette,
+    .seg,
+    .card:not(pre, .card-test),
+    .chip,
+    .stamp:not([data-level="E5"]),
+    .badge,
+    .chain-stage,
+    .lab-pill,
+    .lab-register-badge,
+    .lab-subnav a,
+    .why-we-know,
+    .why-dimension,
+    .why-status,
+    .record-footer,
+    .glossary-item
+  ) {
+    border-image: linear-gradient(transparent, transparent) 1 !important;
+  }
+  :is(
+    .search-trigger,
+    .menu-button,
+    .select-trigger,
+    .select-panel,
+    .copy-btn,
+    .board-zoom button,
+    .atlas-zoom button,
+    .btn,
+    dialog.palette,
+    .seg,
+    .card:not(pre, .card-test),
+    .chip,
+    .stamp:not([data-level="E5"]),
+    .badge,
+    .chain-stage,
+    .lab-pill,
+    .lab-register-badge,
+    .lab-subnav a,
+    .why-we-know,
+    .why-dimension,
+    .why-status,
+    .record-footer,
+    .glossary-item
+  )::before,
+  :is(
+    .search-trigger,
+    .menu-button,
+    .select-trigger,
+    .select-panel,
+    .copy-btn,
+    .board-zoom button,
+    .atlas-zoom button,
+    .btn,
+    dialog.palette,
+    .seg,
+    .card:not(pre, .card-test),
+    .chip,
+    .stamp:not([data-level="E5"]),
+    .badge,
+    .chain-stage,
+    .lab-pill,
+    .lab-register-badge,
+    .lab-subnav a,
+    .why-we-know,
+    .why-dimension,
+    .why-status,
+    .record-footer,
+    .glossary-item,
+    .seg > a,
+    .seg > button,
+    .seg > span,
+    .status
+  )::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    box-sizing: border-box;
+    pointer-events: none;
+    -webkit-mask-box-image-source: var(--sq-mask);
+    -webkit-mask-box-image-slice: 50 fill;
+    -webkit-mask-box-image-repeat: stretch;
+  }
+  :is(
+    .search-trigger,
+    .menu-button,
+    .select-trigger,
+    .select-panel,
+    .copy-btn,
+    .board-zoom button,
+    .atlas-zoom button,
+    .btn,
+    dialog.palette,
+    .seg,
+    .card:not(pre, .card-test),
+    .chip,
+    .stamp:not([data-level="E5"]),
+    .badge,
+    .chain-stage,
+    .lab-pill,
+    .lab-register-badge,
+    .lab-subnav a,
+    .why-we-know,
+    .why-dimension,
+    .why-status,
+    .record-footer,
+    .glossary-item
+  )::before {
+    inset: calc(-1 * var(--sq-line));
+    border: var(--sq-ring, 8px) solid;
+    border-color: inherit;
+    -webkit-mask-box-image-width: var(--sq-r);
+  }
+  :is(
+    .search-trigger,
+    .menu-button,
+    .select-trigger,
+    .select-panel,
+    .copy-btn,
+    .board-zoom button,
+    .atlas-zoom button,
+    .btn,
+    dialog.palette,
+    .seg,
+    .card:not(pre, .card-test),
+    .chip,
+    .stamp:not([data-level="E5"]),
+    .badge,
+    .chain-stage,
+    .lab-pill,
+    .lab-register-badge,
+    .lab-subnav a,
+    .why-we-know,
+    .why-dimension,
+    .why-status,
+    .record-footer,
+    .glossary-item,
+    .seg > a,
+    .seg > button,
+    .seg > span,
+    .status
+  )::after {
+    inset: 0;
+    background-color: inherit;
+    -webkit-mask-box-image-width: calc(var(--sq-r) - var(--sq-line));
+  }
+  .btn-ghost {
+    background-color: var(--paper);
+  }
+  .chain-top {
+    --sq-line: 2px;
+  }
+  .stamp:not([data-level="E5"]),
+  .badge,
+  .status,
+  .lab-pill,
+  .lab-register-badge,
+  .lab-subnav a,
+  .why-status {
+    --sq-r: 6px;
+  }
+  .card:not(pre, .card-test),
+  .chain-stage,
+  .record-footer,
+  .glossary-item,
+  .select-panel,
+  .why-we-know {
+    --sq-r: 25px;
+    --sq-ring: 14px;
+  }
+  dialog.palette {
+    --sq-r: 35px;
+    --sq-ring: 18px;
+  }
+  .seg,
+  .seg > *,
+  .chip {
+    --sq-r: 999px;
+  }
+  .search-trigger,
+  .menu-button,
+  .copy-btn,
+  .btn-icon,
+  .board-zoom button,
+  .atlas-zoom button {
+    --sq-mask: var(--sq-icon);
+    --sq-r: 999px;
+  }
+  /* Inputs have no pseudo-elements: the whole frame is an image. */
+  input:not([type="checkbox"], [type="radio"], .palette-bar input) {
+    border-image: var(--field-frame) 16 fill / 16px / 0 stretch;
+    background-color: transparent;
+  }
+}
