@@ -179,6 +179,7 @@ by type and recent searches.
 | `SectionHeader` | Kicker + serif H2 + optional "see all" link with `ui-arrow-right` |
 | `StoryCard` (Press) | Kicker (theme), serif title, deck, meta (date, reading time, status). Variants: lead (display title, 2/3 width), standard, compact list row. Standard stories are separate `.card` boxes |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
+| `RelationshipCards` | Same content as the relationship table, one `.card` per relationship; for the few links of a single record, while long lists stay tables. A restricted relationship shows only its subject, level, codes and the restriction label |
 | `KpiTile` | Serif tabular figure, mono uppercase caption, optional sparkline; separate `.card` boxes with a gap |
 | `DataTable` | Inside a `.table-wrap` panel. Sticky header, mono IDs, tabular numbers, zebra-free with hairlines, sortable headers (`aria-sort`), row hover, horizontal scroll inside a labelled region with shadow cues; on < 760 px rows collapse into stacked cards via `display: grid` per row |
 | `FilterBar` | Console: sticky under the nav; segmented controls, chips, selects, search field; active filters summarised as removable chips + "Reset"; result count in `aria-live` |

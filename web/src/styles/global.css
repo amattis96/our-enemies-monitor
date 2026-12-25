@@ -296,8 +296,9 @@
     align-items: center;
     padding: var(--space-4);
     margin: var(--space-5) 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--paper-sunken);
     color: var(--ink);
   }
   @media (min-width: 760px) {
@@ -830,6 +831,7 @@
     font-size: var(--text-sm);
     color: var(--ink-2);
   }
+  .cite-this-page h2,
   .record-footer h2 {
     margin-top: 0;
     font-size: var(--text-lg);

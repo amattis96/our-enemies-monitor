@@ -19,9 +19,9 @@ const articles = articlesLinking(id);
   articles.length > 0 && (
     <section>
       <h2>{choose(lang, "Articoli che citano questo record", "Articles citing this record")}</h2>
-      <ul class="list-disc pl-5">
+      <ul class="grid gap-3">
         {articles.map((article) => (
-          <li>
+          <li class="card">
             {article.fixture && <><FixtureBanner lang={lang} compact />{" "}</>}
             <a href={href(`articles/${article.id}/`, lang)}><T text={article.title} lang={lang} /></a>
           </li>

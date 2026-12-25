@@ -268,14 +268,19 @@ RecordFooter (ID copy, review status, provenance, report a correction)
 
 ## Event page
 
-- Header: date with precision, place (atlas or "no location" icon), ID,
-  evidence stamp when the record has a level, pending status.
+- Header: ID, title, date, pending or AI-verification status.
+- Top, two columns from 1024 px and stacked below: the description card, the
+  evidence card (stamp, plain definition, corpus assessment) and the reading
+  limits; beside them "At a glance" (date with precision, place, countries,
+  themes, sources) with the button to the public document.
 - A `LimitsNote` with *separate-claims.svg* explains that event,
   perpetrator, sponsor, motive and impact are separate claims (the data does
   not yet model them as five fields, so no five-row block is shown). Participation rows keep the
   current wording ("presence or role, not command, financing or
   coordination").
-- Actors and roles table → `DataTable`; related events (same theme ±1 year).
+- Actors, roles and citing relationships → `RelationshipCards`, one card each
+  with stamp, caveat, primary source and codes; open hypotheses as E5
+  cards. *Deferred:* related events (same theme ±1 year).
 
 ## Source page
 

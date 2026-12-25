@@ -1,0 +1,113 @@
+---
+import type { Language, Relationship } from "../../../src/model/index.ts";
+import {
+  EVIDENCE_STATUS_LABELS,
+  formatPredicate,
+  RELATION_GROUP_LABELS,
+} from "../../../src/site/format.ts";
+import { choose, ui } from "../../../src/site/i18n.ts";
+import { relationGroup } from "../../../src/site/read-model.ts";
+import { RELATION_GROUP_COLOR, RELATION_GROUP_ICON } from "../../../src/site/visual.ts";
+import { getModel } from "../lib/model.ts";
+import EvidenceStamp from "./EvidenceStamp.astro";
+import Icon from "./Icon.astro";
+import NodeLink from "./NodeLink.astro";
+import SourceRefs from "./SourceRefs.astro";
+import StatusLabel from "./StatusLabel.astro";
+import T from "./T.astro";
+
+// The same content as RelationshipTable, one card per relationship. Use it for
+// the few relationships of a single record; long lists stay tables.
+interface Props {
+  relationships: Relationship[];
+  label: string;
+  lang: Language;
+  /** Record the page is about: its name is not repeated on every card. */
+  about?: string;
+}
+const { relationships, label, lang, about } = Astro.props;
+const model = getModel();
+const t = ui(lang);
+---
+
+<ul class="rel-cards" aria-label={label}>
+  {
+    relationships.map((r) => {
+      const group = relationGroup(r);
+      const restricted = model.isRestricted(r);
+      return (
+        <li class="card rel-card">
+          <p class="rel-card-line">
+            <NodeLink id={r.subject} lang={lang} />
+            {!restricted && <>{" "}<span class="rel-predicate" lang="it">{formatPredicate(r.predicate)}</span></>}
+            {!restricted && r.object !== about && <>{" "}<Icon name="ui-arrow-right" />{" "}<NodeLink id={r.object} lang={lang} /></>}
+          </p>
+          <EvidenceStamp level={r.evidence_level} lang={lang} />
+          {restricted ? (
+            <StatusLabel icon="st-restricted">{t.restricted}</StatusLabel>
+          ) : (
+            <>
+              <p class="rel-group">
+                <span class="dot" style={`background:${RELATION_GROUP_COLOR[group]}`} />
+                <Icon name={RELATION_GROUP_ICON[group]} />
+                {RELATION_GROUP_LABELS[group][lang]} · {EVIDENCE_STATUS_LABELS[r.evidence_status][lang]}
+              </p>
+              {r.caveat && <p class="rel-card-caveat"><strong>{choose(lang, "Avvertenza:", "Caveat:")}</strong> <T text={r.caveat} lang={lang} /></p>}
+              {r.primary_url && (
+                <a class="meta" href={r.primary_url} rel="noopener"><Icon name="st-primary" /> {t.primarySource}</a>
+              )}
+            </>
+          )}
+          <p class="rel-card-foot">
+            <span class="mono">{r.id}</span>
+            <SourceRefs ids={r.sources} lang={lang} />
+          </p>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .rel-cards {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 760px) {
+    .rel-cards {
+      grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    }
+  }
+  .rel-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .rel-card p {
+    margin: 0;
+  }
+  .rel-card-line {
+    font-size: var(--text-base);
+    line-height: 1.4;
+  }
+  .rel-card-caveat {
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+  .rel-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+  }
+</style>
