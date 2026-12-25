@@ -861,6 +861,186 @@
       "proposed_by": "Claude Opus 5.5 (esecuzione non sorvegliata, 2026-11-15)",
       "reviewer": null,
       "reviewed_on": null
+    },
+    {
+      "relationship": "G-0461",
+      "categories": ["not_established", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": null,
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0462",
+      "categories": ["reported_position", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": null,
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0465",
+      "categories": ["reported_position", "not_established"],
+      "interrupts_composition": true,
+      "note": "Mandato attribuito, non accertato in giudizio.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0467",
+      "categories": ["scope_precision"],
+      "interrupts_composition": false,
+      "note": "Natura dell'atto (misura amministrativa, non condanna), non un limite di composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0468",
+      "categories": ["scope_precision"],
+      "interrupts_composition": false,
+      "note": "Natura dell'atto (misura amministrativa, non condanna), non un limite di composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0469",
+      "categories": ["reported_position", "scope_precision"],
+      "interrupts_composition": true,
+      "note": "Solo una parte delle voci riguarda la flotta ombra.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0470",
+      "categories": ["reported_position", "not_established"],
+      "interrupts_composition": false,
+      "note": "Data d'avvio non indicata: non limita la composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0471",
+      "categories": ["not_established"],
+      "interrupts_composition": false,
+      "note": "Stato di un atto (proposta non adottata), non un limite di composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0472",
+      "categories": ["not_established"],
+      "interrupts_composition": true,
+      "note": "Autore non attribuito.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0473",
+      "categories": ["reported_position", "not_established"],
+      "interrupts_composition": true,
+      "note": "Responsabilità non accertata in giudizio.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0474",
+      "categories": ["not_established"],
+      "interrupts_composition": false,
+      "note": "Stato di un atto (proposta non adottata), non un limite di composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0475",
+      "categories": ["not_established"],
+      "interrupts_composition": false,
+      "note": "Stato di un atto (proposta, misure non in vigore), non un limite di composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0476",
+      "categories": ["transitivity_limit"],
+      "interrupts_composition": true,
+      "note": null,
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0477",
+      "categories": ["reported_position", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": null,
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0478",
+      "categories": ["scope_precision"],
+      "interrupts_composition": false,
+      "note": "Natura dell'atto (misura amministrativa, non condanna), non un limite di composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0479",
+      "categories": ["reported_position", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": null,
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0480",
+      "categories": ["scope_precision"],
+      "interrupts_composition": false,
+      "note": "Natura dell'atto (misura amministrativa, non condanna), non un limite di composizione.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0481",
+      "categories": ["reported_position"],
+      "interrupts_composition": false,
+      "note": "Attribuzione istituzionale che riguarda la relazione stessa.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-25)",
+      "reviewer": null,
+      "reviewed_on": null
     }
   ]
 }

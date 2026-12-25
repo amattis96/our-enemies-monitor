@@ -1,0 +1,36 @@
+{
+  "id": "G-0481",
+  "subject": "SHAHIDKAVEH",
+  "predicate": "E_GESTITA_SECONDO_UE_DA",
+  "object": "IRGC",
+  "relation_class": "intelligence",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-058"
+  ],
+  "valid_from": null,
+  "valid_to": null,
+  "primary_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2748/oj/eng",
+  "caveat": {
+    "it": "Tramite il centro elettronico e cyber dell’IRGC, secondo le motivazioni dell’atto; attribuzione istituzionale, non accertamento giudiziario.",
+    "en": "Through the IRGC electronic and cyber centre, according to the statement of reasons; institutional attribution, not a judicial finding."
+  },
+  "sources": [
+    "WEB-EXT-175"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "145b7ad364faba0e",
+        "target_hash": "8328c79e6e2d3c3f"
+      }
+    }
+  },
+  "provenance": []
+}

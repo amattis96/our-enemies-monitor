@@ -1,0 +1,36 @@
+{
+  "id": "G-0469",
+  "subject": "EXT-045",
+  "predicate": "COMPRENDE_DESIGNAZIONI_LEGATE_A",
+  "object": "SHADOW",
+  "relation_class": "legal",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-045"
+  ],
+  "valid_from": "2026-11-16",
+  "valid_to": null,
+  "primary_url": "https://www.eeas.europa.eu/eeas/eu-extends-sanctions-nearly-all-major-russian-banks_en",
+  "caveat": {
+    "it": "Solo una parte delle 113 voci riguarda la flotta ombra, secondo la qualificazione del SEAE; misure amministrative, non condanne.",
+    "en": "Only some of the 113 entries concern the shadow fleet, as described by the EEAS; administrative measures, not convictions."
+  },
+  "sources": [
+    "WEB-EXT-173"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "47cd05c9ced64d32",
+        "target_hash": "7975718ee1b5a960"
+      }
+    }
+  },
+  "provenance": []
+}

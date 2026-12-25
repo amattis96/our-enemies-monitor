@@ -1,0 +1,36 @@
+{
+  "id": "G-0475",
+  "subject": "EXT-052",
+  "predicate": "PROPONE_MISURE_SU",
+  "object": "SHADOW",
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-052"
+  ],
+  "valid_from": "2026-11-23",
+  "valid_to": null,
+  "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
+  "caveat": {
+    "it": "Inserimento proposto di oltre 70 ulteriori navi e divieti; la fonte non le elenca e non descrive misure in vigore.",
+    "en": "Proposed listing of over 70 more ships and bans; the source does not list them and does not describe measures in force."
+  },
+  "sources": [
+    "WEB-EXT-101"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "4b4126c00de70b75",
+        "target_hash": "c493060bc36a82f1"
+      }
+    }
+  },
+  "provenance": []
+}

@@ -1,0 +1,36 @@
+{
+  "id": "G-0478",
+  "subject": "GB",
+  "predicate": "HA_AGGIORNATO_SANZIONI_CONTRO",
+  "object": "RU",
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-056"
+  ],
+  "valid_from": "2026-12-02",
+  "valid_to": null,
+  "primary_url": "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf#page=1",
+  "caveat": {
+    "it": "17 designazioni amministrative nel regime Russia, fondate su ragionevoli motivi di sospetto, non condanne; una riguarda un’entità con sede in Togo.",
+    "en": "17 administrative designations under the Russia regime, based on reasonable grounds to suspect, not convictions; one concerns an entity based in Togo."
+  },
+  "sources": [
+    "WEB-EXT-111"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "8e3879266680f190",
+        "target_hash": "6dc8dae7b879f00c"
+      }
+    }
+  },
+  "provenance": []
+}

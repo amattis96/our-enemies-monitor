@@ -1,0 +1,36 @@
+{
+  "id": "G-0462",
+  "subject": "EXT-039",
+  "predicate": "HA_RIGUARDATO_CONDOTTE_DI_ASSISTENZA_A",
+  "object": "IRGC",
+  "relation_class": "intelligence",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-039"
+  ],
+  "valid_from": "2026-11-12",
+  "valid_to": null,
+  "primary_url": "https://news.met.police.uk/news/two-iranian-men-convicted-of-spying-for-the-islamic-republic-guards-corp-514944?site=uk",
+  "caveat": {
+    "it": "Verdetto per assistenza a un servizio d’intelligence straniero; l’identificazione con l’IRGC è della Metropolitan Police. Non estendere ad altri casi.",
+    "en": "Verdict for assisting a foreign intelligence service; the identification with the IRGC is by the Metropolitan Police. Do not extend it to other cases."
+  },
+  "sources": [
+    "WEB-EXT-067"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "a7709ca15bd875de",
+        "target_hash": "40729359cfe522f5"
+      }
+    }
+  },
+  "provenance": []
+}

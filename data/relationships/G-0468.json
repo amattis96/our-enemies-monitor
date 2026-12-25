@@ -1,0 +1,36 @@
+{
+  "id": "G-0468",
+  "subject": "EU",
+  "predicate": "HA_DESIGNATO",
+  "object": "NONAME057",
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-044"
+  ],
+  "valid_from": "2026-11-16",
+  "valid_to": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602546",
+  "caveat": {
+    "it": "Misura restrittiva nel regime cyber, non accertamento giudiziario.",
+    "en": "Restrictive measure under the cyber regime, not a judicial finding."
+  },
+  "sources": [
+    "WEB-EXT-080"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "562703d839401ec9",
+        "target_hash": "b1f7a39dfd5f5c72"
+      }
+    }
+  },
+  "provenance": []
+}

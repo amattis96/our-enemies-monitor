@@ -1,0 +1,36 @@
+{
+  "id": "G-0470",
+  "subject": "FR",
+  "predicate": "HA_CONFERMATO_PERSONALE_MILITARE_IN",
+  "object": "UA",
+  "relation_class": "military",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-047"
+  ],
+  "valid_from": "2026-11-17",
+  "valid_to": null,
+  "primary_url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/france-5-entretien-de-jean-noel-barrot-0",
+  "caveat": {
+    "it": "Alcune decine di militari per formazione e manutenzione, lontano dal fronte, secondo il ministro, che esclude la cobelligeranza. Data d’avvio non indicata.",
+    "en": "A few dozen military personnel for training and maintenance, far from the front, according to the minister, who rules out co-belligerence. Start date not given."
+  },
+  "sources": [
+    "WEB-EXT-174"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "04981f0aa6311aa2",
+        "target_hash": "171cf8d381685004"
+      }
+    }
+  },
+  "provenance": []
+}

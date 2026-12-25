@@ -1,0 +1,36 @@
+{
+  "id": "G-0466",
+  "subject": "EE",
+  "predicate": "HA_DISPOSTO_LA_CHIUSURA_DEI_VALICHI_STRADALI_CON",
+  "object": "RU",
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-042"
+  ],
+  "valid_from": "2026-12-01",
+  "valid_to": null,
+  "primary_url": "https://www.emta.ee/en/news/estonian-russian-road-border-crossing-points-will-be-closed-1-december-2026",
+  "caveat": {
+    "it": "Valichi stradali di Narva, Koidula e Luhamaa, con riesame dopo sei mesi; il traffico ferroviario doganale via Narva continua.",
+    "en": "Road crossing points of Narva, Koidula and Luhamaa, with a review after six months; rail customs traffic via Narva continues."
+  },
+  "sources": [
+    "WEB-EXT-172"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "af710420c178bdd6",
+        "target_hash": "c508b35c70c7625f"
+      }
+    }
+  },
+  "provenance": []
+}

@@ -1,0 +1,36 @@
+{
+  "id": "G-0461",
+  "subject": "EXT-035",
+  "predicate": "RIGUARDA_VULNERABILITA_DI_SISTEMI_IN",
+  "object": "COLDCHAIN",
+  "relation_class": "technical",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-035"
+  ],
+  "valid_from": "2026-11-13",
+  "valid_to": null,
+  "primary_url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261113_Kuehlgeraete-Danfoss.html",
+  "caveat": {
+    "it": "Avviso su controllori di refrigerazione industriale: a quella data il BSI non ha notizia di sfruttamento attivo. L’aggiornamento delle 13:25 non esclude più la versione firmware 5.4.0. Non prova che siano il vettore di altri episodi.",
+    "en": "Alert on industrial refrigeration controllers: at that date the BSI is not aware of active exploitation. The 13:25 update no longer excludes firmware version 5.4.0. It does not prove that they are the vector of other incidents."
+  },
+  "sources": [
+    "WEB-EXT-170"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "7032ff7a62dd24a6",
+        "target_hash": "4477f5e61746993a"
+      }
+    }
+  },
+  "provenance": []
+}
