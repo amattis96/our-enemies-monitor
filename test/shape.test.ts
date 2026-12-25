@@ -7,10 +7,26 @@ describe("rounded corners", () => {
     const literal = globSync("web/src/**/*.{css,astro}").flatMap((file) =>
       [...readFileSync(file, "utf8").matchAll(/border-radius:\s*([^;]+);/g)]
         .map((match) => match[1] ?? "")
-        .filter((value) => !/^(50%|(var\(--radius-(1|2|3|panel|icon|pill)\)|0| )+)$/.test(value))
+        .filter(
+          (value) =>
+            !/^(50%|(var\(--radius-(1|2|3|panel|icon|pill|frame|well|sheet|leaf)\)|0| )+)$/.test(
+              value,
+            ),
+        )
         .map((value) => `${file}: ${value}`),
     );
     expect(literal).toEqual([]);
+  });
+
+  it("nests the board surfaces around one centre", () => {
+    const css = readFileSync("docs/design/tokens.css", "utf8");
+    const token = (name: string) => css.match(new RegExp(`--${name}: ([^;]+);`))?.[1] ?? "";
+    const px = (name: string) => Number.parseFloat(token(name));
+    expect(token("nest-well")).toBe("calc(var(--nest-frame) - var(--board-frame-width))");
+    expect(token("nest-sheet")).toBe("calc(var(--nest-well) - var(--board-gap))");
+    expect(token("nest-leaf")).toBe("calc(var(--nest-sheet) - var(--sheet-gap))");
+    const gaps = px("board-frame-width") + px("board-gap") + px("sheet-gap");
+    expect(px("nest-frame") - gaps).toBeGreaterThan(0);
   });
 
   it("draws a closed superellipse in SVG and clamps the radius", () => {
@@ -35,7 +51,12 @@ describe("rounded corners", () => {
     };
     const painted = selectors("--sq-mask: var(--sq-corner)");
     // These two are already absolutely positioned.
-    const positioned = [...selectors("position: relative"), "dialog.palette", ".select-panel"];
+    const positioned = [
+      ...selectors("position: relative"),
+      "dialog.palette",
+      ".select-panel",
+      ".case-file",
+    ];
     expect(painted.length).toBeGreaterThan(20);
     expect(painted.filter((selector) => !positioned.includes(selector))).toEqual([]);
   });

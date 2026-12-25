@@ -44,12 +44,18 @@
   gap: var(--space-2);
 }
 
-.board {
-  position: relative;
+.board-frame {
   height: min(78vh, 52rem);
   min-height: 26rem;
-  border: 14px solid var(--board-frame);
-  border-radius: var(--radius-panel);
+  padding: var(--board-frame-width);
+  border-radius: var(--radius-frame);
+  background-color: var(--board-frame);
+  box-shadow: var(--shadow-2);
+}
+.board {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-well);
   background-color: var(--cork);
   background-image:
     radial-gradient(circle at 50% 50%, transparent 55%, rgb(0 0 0 / 0.22) 100%),
@@ -63,9 +69,7 @@
     0 0,
     0 0,
     4px 6px;
-  box-shadow:
-    inset 0 2px 6px rgb(0 0 0 / 0.35),
-    var(--shadow-2);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
   overflow: hidden;
   touch-action: none;
 }
@@ -81,8 +85,8 @@
 .board-zoom {
   position: absolute;
   z-index: 3;
-  left: 0.6rem;
-  top: 0.6rem;
+  left: var(--board-gap);
+  top: var(--board-gap);
   display: grid;
   gap: 0.35rem;
 }
@@ -199,20 +203,35 @@
   }
 }
 
-/* Case file drawer */
+.board .board-context-card {
+  left: var(--board-gap);
+  bottom: var(--board-gap);
+  max-width: min(20rem, calc(100% - 2 * var(--board-gap)));
+  border-radius: var(--radius-sheet);
+}
+
+/* Case file drawer: the sheet keeps its shape while its content scrolls */
 .case-file {
   position: absolute;
   z-index: 4;
-  right: 0.75rem;
-  top: 0.75rem;
-  bottom: 0.75rem;
-  width: min(24rem, calc(100% - 1.5rem));
-  overflow-y: auto;
-  padding: var(--space-5) var(--space-4) var(--space-4);
+  right: var(--board-gap);
+  top: var(--board-gap);
+  bottom: var(--board-gap);
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100% - 2 * var(--board-gap)));
   background: #e7d3a4;
   color: #1d2026;
-  border-radius: var(--radius-1) var(--radius-panel) var(--radius-panel);
+  border-radius: var(--radius-sheet);
   box-shadow: var(--shadow-lifted);
+}
+.case-file-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-5) var(--sheet-gap) var(--sheet-gap);
+  border-radius: var(--radius-sheet);
 }
 @media (prefers-reduced-motion: no-preference) {
   .case-file {
@@ -232,8 +251,7 @@
 @media (max-width: 759px) {
   .case-file {
     top: auto;
-    left: 0.5rem;
-    right: 0.5rem;
+    left: var(--board-gap);
     width: auto;
     max-height: 62%;
   }
@@ -246,7 +264,7 @@
 .case-file-tab {
   position: absolute;
   top: 0.4rem;
-  left: var(--space-4);
+  left: var(--sheet-gap);
   color: #5b4a24;
 }
 .case-file .kicker {
@@ -254,14 +272,14 @@
 }
 .case-file-close {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: var(--sheet-gap);
+  right: var(--sheet-gap);
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   border: 0;
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-leaf);
   background: rgb(255 255 255 / 0.35);
   color: #1d2026;
   cursor: pointer;
@@ -276,8 +294,9 @@
   border-color: #1d2026;
   color: #f7f4ee;
 }
+/* Opaque: Safari paints the border behind the fill (corners.css). */
 .case-file .btn-ghost {
-  background: transparent;
+  background: #e7d3a4;
   color: #1d2026;
 }
 .case-file .meta {
@@ -285,7 +304,7 @@
 }
 .case-file .stamp {
   color: #1d2026;
-  background: rgb(255 255 255 / 0.5);
+  background: #fffefa;
 }
 .case-file .stamp[data-level="E5"] {
   color: #8f1d17;
@@ -299,6 +318,7 @@
   grid-template-columns: 4px 1fr;
   gap: 0.6rem;
   padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-leaf);
   background: #fffdf6;
   font-size: var(--text-sm);
 }
@@ -320,6 +340,7 @@
   color: #163a6b;
   font: inherit;
   font-weight: 600;
+  text-align: start;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -349,6 +370,8 @@
 }
 .is-hypotheses .board {
   --cork: #c3a98a;
+}
+.is-hypotheses .board-frame {
   filter: saturate(0.85);
 }
 @media (max-width: 759px) {
