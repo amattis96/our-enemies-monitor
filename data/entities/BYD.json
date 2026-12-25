@@ -7,9 +7,16 @@
   },
   "domain": "commerce-infrastructure",
   "country": null,
+  "external_ids": {
+    "lei": "5299005557VL7ULJ7A69",
+    "wikidata_qid": "Q2608329",
+    "official_website": "https://www.bydglobal.com/"
+  },
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata and GLEIF; not reviewed by a person."
+    ],
     "translations": {
       "en": {
         "status": "machine",

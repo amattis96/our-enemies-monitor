@@ -7,9 +7,15 @@
   },
   "domain": "geopolitics",
   "country": "BE",
+  "external_ids": {
+    "wikidata_qid": "Q31",
+    "official_website": "https://www.belgium.be/"
+  },
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata; not reviewed by a person."
+    ],
     "translations": {
       "en": {
         "status": "machine",

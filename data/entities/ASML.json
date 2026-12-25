@@ -7,9 +7,16 @@
   },
   "domain": "commerce-infrastructure",
   "country": null,
+  "external_ids": {
+    "lei": "724500Y6DUVHQD6OXN27",
+    "wikidata_qid": "Q297879",
+    "official_website": "https://www.asml.com/en"
+  },
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata and GLEIF; not reviewed by a person."
+    ],
     "translations": {
       "en": {
         "status": "machine",

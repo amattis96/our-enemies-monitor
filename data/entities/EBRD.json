@@ -7,10 +7,16 @@
   },
   "domain": "institutional",
   "country": null,
+  "external_ids": {
+    "lei": "549300HTGDOVDU6OGK19",
+    "wikidata_qid": "Q488981",
+    "official_website": "https://www.ebrd.com/"
+  },
   "review": {
     "status": "needs_review",
     "notes": [
-      "Created for Fonte_09."
+      "Created for Fonte_09.",
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata and GLEIF; not reviewed by a person."
     ],
     "translations": {
       "en": {

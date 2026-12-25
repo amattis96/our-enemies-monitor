@@ -7,9 +7,16 @@
   },
   "domain": "commerce-infrastructure",
   "country": null,
+  "external_ids": {
+    "lei": "549300UVN46B3BBDHO85",
+    "wikidata_qid": "Q2047336",
+    "official_website": "https://www.palantir.com/"
+  },
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata and GLEIF; not reviewed by a person."
+    ],
     "translations": {
       "en": {
         "status": "machine",
