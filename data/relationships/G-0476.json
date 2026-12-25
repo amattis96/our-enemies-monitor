@@ -1,0 +1,36 @@
+{
+  "id": "G-0476",
+  "subject": "EU",
+  "predicate": "HA_RISTRETTO_ESPORTAZIONI_VERSO",
+  "object": "RUMIC",
+  "relation_class": "trade",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-053"
+  ],
+  "valid_from": "2026-11-25",
+  "valid_to": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602632",
+  "caveat": {
+    "it": "Restrizioni verso 15 entità del complesso militare-industriale o a esso collegate, non verso l’intera base industriale.",
+    "en": "Restrictions on 15 entities in or linked to the military-industrial complex, not on the whole industrial base."
+  },
+  "sources": [
+    "WEB-EXT-104"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "8c0dc11aa9bb1101",
+        "target_hash": "55e10df6c0ddf58a"
+      }
+    }
+  },
+  "provenance": []
+}

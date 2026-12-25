@@ -1,0 +1,36 @@
+{
+  "id": "G-0464",
+  "subject": "EXT-041",
+  "predicate": "HA_AVUTO_LUOGO_IN",
+  "object": "EE",
+  "relation_class": "context",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-041"
+  ],
+  "valid_from": "2026-11-14",
+  "valid_to": null,
+  "primary_url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonias-rapid-and-decisive-action-makes-it-increasingly-difficult",
+  "caveat": {
+    "it": "Tentativo sventato, senza danni rilevanti secondo il governo estone.",
+    "en": "Foiled attempt, without significant damage according to the Estonian government."
+  },
+  "sources": [
+    "WEB-EXT-072"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "9d206e51378f16fe",
+        "target_hash": "62b90ff6b4db115a"
+      }
+    }
+  },
+  "provenance": []
+}
