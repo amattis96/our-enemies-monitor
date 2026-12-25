@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Mar Nero: tre navi commerciali colpite da droni presso il canale di Sulina"
+    "it": "Mar Nero: tre navi commerciali colpite da droni presso il canale di Sulina",
+    "en": "Black Sea: three commercial ships hit by drones near the Sulina canal"
   },
   "description": {
-    "it": "Nella serata del 14 novembre 2026 tre navi commerciali sono state colpite da droni presso il delta del Danubio e il canale di Sulina. Il governo rumeno ha comunicato che non risultavano vittime e che la difesa aerea ha fatto decollare caccia in due occasioni. Due delle navi sarebbero state colpite nelle acque territoriali rumene secondo Reuters."
+    "it": "Nella serata del 14 novembre 2026 tre navi commerciali sono state colpite da droni presso il delta del Danubio e il canale di Sulina. Il governo rumeno ha comunicato che non risultavano vittime e che la difesa aerea ha fatto decollare caccia in due occasioni. Due delle navi sarebbero state colpite nelle acque territoriali rumene secondo Reuters.",
+    "en": "On the evening of 14 November 2026 three commercial ships were hit by drones near the Danube delta and the Sulina canal. The Romanian government stated that no casualties had been reported and that air defence had scrambled fighter jets on two occasions. Two of the ships were reportedly hit in Romanian territorial waters, according to Reuters."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Mar Nero, acque prossime al canale di Sulina, Romania"
+    "it": "Mar Nero, acque prossime al canale di Sulina, Romania",
+    "en": "Black Sea, waters near the Sulina canal, Romania"
   },
   "places": [
     "RO"
   ],
   "evidence_note": {
-    "it": "E2: dichiarazioni delle autorità rumene riportate da Reuters ed Euronews; attribuzione materiale dei droni non stabilita."
+    "it": "E2: dichiarazioni delle autorità rumene riportate da Reuters ed Euronews; attribuzione materiale dei droni non stabilita.",
+    "en": "E2: statements by the Romanian authorities reported by Reuters and Euronews; who launched the drones is not established."
   },
   "evidence_level": "E2",
   "publisher": "Reuters",
@@ -46,7 +50,14 @@
       "Contrary evidence and uncertainty: Nessuna identificazione pubblica conclusiva di chi abbia lanciato i droni; non inferire responsabilità russe dalla sola prossimità al conflitto ucraino.",
       "Sidecar note: Tre navi distinte colpite nell'episodio notturno del 14 novembre; non moltiplicare l'evento in tre attacchi attribuiti a un unico autore.",
       "Sidecar note: Nessuna attribuzione forense certa dei droni da parte delle autorità rumene nelle fonti consultate."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "29a08535d979d4e7",
+        "target_hash": "47c9578d0afb93f5"
+      }
+    }
   },
   "provenance": []
 }

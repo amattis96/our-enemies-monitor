@@ -2,7 +2,8 @@
   "id": "WEB-EXT-064",
   "type": "external_reference",
   "title": {
-    "it": "US floated idea of Ukraine ceding Donbas for NATO membership, Zelenskiy says"
+    "it": "US floated idea of Ukraine ceding Donbas for NATO membership, Zelenskiy says",
+    "en": "US floated idea of Ukraine ceding Donbas for NATO membership, Zelenskiy says"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S13 R03] S13 reference R03, published 2026-11-14."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "23fb230c075e6e6e",
+        "target_hash": "23fb230c075e6e6e"
+      }
+    }
   },
   "provenance": []
 }

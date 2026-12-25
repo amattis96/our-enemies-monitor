@@ -2,7 +2,8 @@
   "id": "WEB-EXT-066",
   "type": "external_reference",
   "title": {
-    "it": "Two men who spied on journalists and lawyer guilty of spying on behalf of Iran"
+    "it": "Two men who spied on journalists and lawyer guilty of spying on behalf of Iran",
+    "en": "Two men who spied on journalists and lawyer guilty of spying on behalf of Iran"
   },
   "publisher": "Crown Prosecution Service",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S14 R01] S14 reference R01, published 2026-11-12."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "f67bba26f1842fc2",
+        "target_hash": "f67bba26f1842fc2"
+      }
+    }
   },
   "provenance": []
 }

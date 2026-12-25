@@ -2,7 +2,8 @@
   "id": "WEB-EXT-111",
   "type": "external_reference",
   "title": {
-    "it": "Sanctions Notice: 2 December 2026"
+    "it": "Sanctions Notice: 2 December 2026",
+    "en": "Sanctions Notice: 2 December 2026"
   },
   "publisher": "FCDO",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S24 R01] S24 reference R01, published 2026-12-02."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "1b82ddcb41698e43",
+        "target_hash": "1b82ddcb41698e43"
+      }
+    }
   },
   "provenance": []
 }

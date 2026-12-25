@@ -2,7 +2,8 @@
   "id": "WEB-EXT-098",
   "type": "external_reference",
   "title": {
-    "it": "Aktualny stan czynności procesowych w sprawie ujawnienia obiektow latajacych"
+    "it": "Aktualny stan czynności procesowych w sprawie ujawnienia obiektow latajacych",
+    "en": "Current state of proceedings in the case of the discovery of flying objects"
   },
   "publisher": "Prokuratura Okręgowa w Lublinie",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S21 R02] S21 reference R02, published 2026-11-21."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "5816589a7565ed02",
+        "target_hash": "79fae84ede66e8a7"
+      }
+    }
   },
   "provenance": []
 }

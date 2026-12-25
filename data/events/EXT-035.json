@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "BSI tedesco: avviso sui controllori Danfoss della refrigerazione industriale"
+    "it": "BSI tedesco: avviso sui controllori Danfoss della refrigerazione industriale",
+    "en": "German BSI: alert on Danfoss controllers for industrial refrigeration"
   },
   "description": {
-    "it": "Il 13 novembre 2026 Reuters ha riportato una nuova allerta del BSI sulle vulnerabilità persistenti nei sistemi di controllo Danfoss AK-SM 800A, con raccomandazioni per isolamento dall'Internet pubblico, VPN e aggiornamenti. L'avviso segue incidenti cyber europei già documentati; non costituisce prova di un nuovo attacco né di un autore comune."
+    "it": "Il 13 novembre 2026 Reuters ha riportato una nuova allerta del BSI sulle vulnerabilità persistenti nei sistemi di controllo Danfoss AK-SM 800A, con raccomandazioni per isolamento dall'Internet pubblico, VPN e aggiornamenti. L'avviso segue incidenti cyber europei già documentati; non costituisce prova di un nuovo attacco né di un autore comune.",
+    "en": "On 13 November 2026 Reuters reported a new BSI alert on persistent vulnerabilities in Danfoss AK-SM 800A control systems, with recommendations for isolation from the public internet, VPN and updates. The alert follows European cyber incidents already documented; it is not evidence of a new attack or of a common perpetrator."
   },
   "category": null,
   "themes": [
@@ -19,13 +21,15 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Germania e sistemi di refrigerazione commerciale europei"
+    "it": "Germania e sistemi di refrigerazione commerciale europei",
+    "en": "Germany and European commercial refrigeration systems"
   },
   "places": [
     "DE"
   ],
   "evidence_note": {
-    "it": "E3 resoconto Reuters di un'allerta BSI; il testo originale del bollettino BSI non è stato acquisito con URL puntuale."
+    "it": "E3 resoconto Reuters di un'allerta BSI; il testo originale del bollettino BSI non è stato acquisito con URL puntuale.",
+    "en": "E3 Reuters report of a BSI alert; the original text of the BSI bulletin was not acquired with a specific URL."
   },
   "evidence_level": "E3",
   "publisher": "Reuters",
@@ -43,7 +47,14 @@
       "New evidence published 2026-11-13; this date refers to the BSI security advisory as reported by Reuters, not to an established intrusion or exploitation event.",
       "Contrary evidence and uncertainty: Non è dimostrato che la stessa vulnerabilità sia stata sfruttata in tutti gli incidenti; versioni e copertura delle patch richiedono verifica primaria.",
       "Sidecar note: Avviso tecnico, non nuovo incidente di sabotaggio; verificare bollettino BSI primario prima di affermare versioni firmware."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "ca64ba81ad887a4e",
+        "target_hash": "1260bc4791e7724a"
+      }
+    }
   },
   "provenance": []
 }

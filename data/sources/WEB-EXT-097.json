@@ -2,7 +2,8 @@
   "id": "WEB-EXT-097",
   "type": "external_reference",
   "title": {
-    "it": "Naruszenie polskiej przestrzeni powietrznej. Komentarz Szefa BBN"
+    "it": "Naruszenie polskiej przestrzeni powietrznej. Komentarz Szefa BBN",
+    "en": "Violation of Polish airspace. Comment by the Head of the BBN"
   },
   "publisher": "Biuro Bezpieczeństwa Narodowego",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S21 R01] S21 reference R01, published 2026-11-20."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "4f30c286658211ff",
+        "target_hash": "6295f21d9af5ff03"
+      }
+    }
   },
   "provenance": []
 }
