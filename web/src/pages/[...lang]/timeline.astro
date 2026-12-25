@@ -218,6 +218,15 @@ const textItems = items.slice(0, 50).map((item) => ({
       transform var(--dur-base) var(--ease-standard),
       box-shadow var(--dur-base) var(--ease-standard);
   }
+  .tl-item summary {
+    padding-block: 0.3rem;
+  }
+  @media (max-width: 759px) {
+    .tl-item {
+      margin: var(--space-3) 0;
+      padding: var(--space-2) var(--space-3);
+    }
+  }
   .tl-item:hover {
     transform: translateX(3px);
     box-shadow: var(--shadow-2);
