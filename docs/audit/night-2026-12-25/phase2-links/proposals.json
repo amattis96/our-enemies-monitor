@@ -1,0 +1,1465 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "items": [
+    {
+      "event": "EXT-007",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-007",
+        "predicate": "HA_COINVOLTO_SISTEMI_DI",
+        "object": "COLDCHAIN",
+        "caveat_it": "Riguarda la refrigerazione di punti vendita in Sicilia e di aziende alimentari oggetto di verifiche in Toscana, secondo operatori e stampa; per Valpizza manca una conferma aziendale. Non indica autore né una vulnerabilità comune."
+      },
+      "source_url": "https://www.ansa.it/sito/notizie/mondo/europa/2026/11/02/supermercati-sotto-attacco-hacker-anche-in-italia-riunione-a-palazzo-chigi-con_5e6f0b27-05c9-468a-9004-087167137119.html",
+      "source_locator": "Parte sull'Italia (dichiarazioni del gruppo Radenza)",
+      "evidence_level": "E3",
+      "inference_limit_it": "La relazione descrive il settore colpito. Le verifiche sulle aziende toscane non sono state controllate: fonte Rainews non raggiunta.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Relazione e verso reggono (ANSA, dichiarazioni del direttore generale Radenza). Due errori: 1) inference_limit_it dichiara Rainews non raggiunta, ma oggi risponde HTTP 200 e il testo si legge (https://www.rainews.it/tgr/toscana/articoli/2026/11/allarme-hacker-nella-filiera-alimentare-verifiche-su-due-aziende-toscane-6359a32e-616f-4efd-a209-9bf27bb2d48a.html): SIAF conferma un attacco del 2 novembre ai controlli della refrigerazione; per Valpizza non c'e' dichiarazione aziendale. 2) Il caveat limita il caso ai punti vendita, mentre EXT-007 comprende ristorazione collettiva e surgelati. Correggere anche inference_limit_it.",
+      "local_id": "b01-00"
+    },
+    {
+      "event": "EXT-006",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-006",
+        "relation": "same_modus_operandi",
+        "basis_it": "ANSA descrive in Italia e in altri Stati UE alterazioni notturne delle temperature degli impianti di refrigerazione; il collegamento tra i casi italiani e gli altri era ancora in verifica da parte della polizia postale."
+      },
+      "source_url": "https://www.ansa.it/sito/notizie/mondo/europa/2026/11/02/supermercati-sotto-attacco-hacker-anche-in-italia-riunione-a-palazzo-chigi-con_5e6f0b27-05c9-468a-9004-087167137119.html",
+      "source_locator": "Parti sull'Italia e sugli altri Stati UE",
+      "evidence_level": "E3",
+      "inference_limit_it": "Somiglianza e contemporaneità non provano un unico autore, infrastruttura o accesso. Le date dei due record non coincidono esattamente (1-2 e 2-3 novembre).",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Il modus operandi simile regge (parametri di temperatura alterati da remoto, di notte). Non regge 'nella stessa ondata notturna' come dato acquisito per l'Italia: nello stesso articolo la polizia postale sta ancora verificando se esistano collegamenti con gli altri Paesi. In inference_limit_it la data e' sbagliata: EXT-007 e' registrato 2-4 novembre, non 2-3.",
+      "local_id": "b01-01"
+    },
+    {
+      "event": "EXT-008",
+      "kind": "entity",
+      "proposal": {
+        "local_id": "NEW-ENT-b01-01",
+        "kind": "organization",
+        "name_it": "Z-Pentest",
+        "why_it": "Corivendicante del video insieme a NoName057(16); assente dall'indice delle entità (compare solo come testo in EXT-008, G-0447 e H23). Grafie riportate da CISA AA25-343A: Z-Pentest Beograd, Z-Pentest Alliance, Z-Alliance. Identità discussa: CISA e partner lo distinguono da CARR, il DOJ riferisce CARR come noto anche come Z-Pentest."
+      },
+      "source_url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/04/tg1-due-gruppi-di-hacker-filorussi-rivendicano-attacchi-ai-supermercati_0cc61f52-06bc-4f69-8ba2-fb6d70f5dc79.html",
+      "source_locator": "Testo dell'articolo sul video di rivendicazione",
+      "evidence_level": "E4",
+      "inference_limit_it": "L'esistenza della rivendicazione non prova capacità, identità o mandato del collettivo. Grafie alternative non verificate.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Entita' assente dall'indice, nessun doppione trovato; serve. Ma e' fondata sulla fonte piu' debole (E4) e tace un problema di identita'. Fonti istituzionali aperte oggi: l'avviso congiunto CISA AA25-343A (https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-343a, ultima revisione 18/12/2025) descrive Z-Pentest come gruppo nato nel settembre 2024 da amministratori di CARR e NoName057(16), distinto da CARR, ed elenca le grafie Z-Pentest Beograd, Z-Pentest Alliance, Z-Alliance; il DOJ (https://www.justice.gov/opa/pr/justice-department-announces-actions-combat-two-russian-state-sponsored-cyber-criminal, 9/12/2025) riferisce invece che secondo l'atto d'accusa CARR e' 'also known as Z-Pentest'. Le due versioni divergono e vanno annotate. Usare CISA come source_url, livello E2. Errata anche la frase su G-0447 e H23: il nome compare pure in EXT-008.",
+      "local_id": "b01-02"
+    },
+    {
+      "event": "EXT-008",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "NONAME057",
+        "predicate": "HA_RIVENDICATO",
+        "object": "EXT-007",
+        "caveat_it": "Rivendicazione in un video, non verificata; l'estensione all'Italia è riferita da ANSA/Tg1, il messaggio citato parla genericamente di Europa. Non è un'attribuzione né prova di un mandato statale."
+      },
+      "source_url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/04/tg1-due-gruppi-di-hacker-filorussi-rivendicano-attacchi-ai-supermercati_0cc61f52-06bc-4f69-8ba2-fb6d70f5dc79.html",
+      "source_locator": "Testo dell'articolo sul video di rivendicazione",
+      "evidence_level": "E4",
+      "inference_limit_it": "La rivendicazione riguarda diversi Paesi europei, Italia compresa; non identifica i singoli siti italiani.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Soggetto, verso, predicato e livello E4 reggono. Manca pero' che l'inclusione dell'Italia e' nella sintesi ANSA/Tg1: il messaggio citato parla di centinaia di localita' in tutta Europa e non nomina l'Italia. Legare la rivendicazione solo a EXT-007 e' parziale: la stessa fonte riguarda diversi Paesi europei, quindi va valutata anche la relazione verso EXT-006, non proposta.",
+      "local_id": "b01-03"
+    },
+    {
+      "event": "EXT-008",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "NEW-ENT-b01-01",
+        "predicate": "HA_RIVENDICATO",
+        "object": "EXT-007",
+        "caveat_it": "Rivendicazione congiunta in un video diffuso a nome di NoName057(16) in collaborazione con Z-Pentest; non verificata. L'estensione all'Italia è riferita da ANSA/Tg1. Subordinata all'approvazione della nuova entità."
+      },
+      "source_url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/04/tg1-due-gruppi-di-hacker-filorussi-rivendicano-attacchi-ai-supermercati_0cc61f52-06bc-4f69-8ba2-fb6d70f5dc79.html",
+      "source_locator": "Testo dell'articolo sul video di rivendicazione",
+      "evidence_level": "E4",
+      "inference_limit_it": "Stessi limiti della rivendicazione di NoName057(16); nessuna prova di cooperazione tecnica o statale.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "La relazione regge solo come rivendicazione congiunta: il messaggio e' in prima persona di NoName057(16) 'in collaborazione con' Z-Pentest. inference_limit_it e' fuorviante: 'nessuna prova di cooperazione' ignora che la collaborazione e' autodichiarata nella fonte e che CISA AA25-343A (https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-343a) documenta membri comuni tra i due gruppi. Resta non provata la cooperazione tecnica in QUESTI attacchi. Dipende dalla voce 2; stessa omissione di EXT-006 della voce 3.",
+      "local_id": "b01-04"
+    },
+    {
+      "event": "EXT-007",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-007",
+        "relation": "same_case",
+        "basis_it": "Secondo ANSA/Tg1 il video rivendica gli attacchi alla refrigerazione in diversi Paesi europei, Italia compresa; il legame riguarda l'oggetto della rivendicazione, non la sua veridicità."
+      },
+      "source_url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/04/tg1-due-gruppi-di-hacker-filorussi-rivendicano-attacchi-ai-supermercati_0cc61f52-06bc-4f69-8ba2-fb6d70f5dc79.html",
+      "source_locator": "Testo dell'articolo sul video di rivendicazione",
+      "evidence_level": "E4",
+      "inference_limit_it": "Il collegamento riguarda l'oggetto della rivendicazione, non la sua veridicità.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Il collegamento regge come oggetto della rivendicazione. basis_it attribuisce al video la menzione dell'Italia, che nella fonte e' della sintesi ANSA/Tg1. Manca il collegamento parallelo a EXT-006, che la stessa frase sostiene almeno quanto EXT-007. 'same_case' indica solo lo stesso oggetto: la rivendicazione non prova che gli autori siano quelli.",
+      "local_id": "b01-05"
+    },
+    {
+      "event": "EXT-009",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "NONAME057",
+        "predicate": "E_INDICATO_DALLA_STAMPA_IN_RELAZIONE_A",
+        "object": "EXT-009",
+        "caveat_it": "Attribuzione giornalistica in voce redazionale (ANSA, 9 novembre 2026); la fonte non la presenta come risultanza della Procura di Roma. Non è un'accusa formalizzata né un accertamento; vedi H25."
+      },
+      "source_url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/09/avviata-una-indagine-sulla-diffusione-dei-dati-di-tajani-e-gabrielli-e-lo-voi_217a25ea-2d5f-432d-98ba-51fd3560f4ca.html",
+      "source_locator": "Parte sul fascicolo di Roma",
+      "evidence_level": "E3",
+      "inference_limit_it": "Il comunicato della Farnesina consultato non indica autori. La provenienza dei dati resta ignota. Serve un atto o una fonte istituzionale.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Non promuovere. L'articolo ANSA attribuisce la diffusione a Noname in voce redazionale: non cita un atto e non riferisce che la Procura indaghi sul gruppo. Il caveat, legando il nesso all'indagine, lo fa sembrare un elemento del fascicolo. Il nesso e' gia' in H25 (NONAME057 / EXT-009), le cui note richiedono fonte primaria e approvazione umana per la promozione: senza queste la relazione duplica l'ipotesi. Il comunicato della Farnesina non e' stato ricontrollato (accesso bloccato come traffico automatizzato), quindi l'affermazione che non indichi autori resta non verificata in questa revisione.",
+      "local_id": "b01-06"
+    },
+    {
+      "event": "EXT-011",
+      "kind": "no_link_justified",
+      "proposal": {
+        "why_it": "Le due fonti di stampa consultate (Repubblica, citata dal record, e Sky TG24) riportano la comunicazione di Smartbox senza indicare autori né legami con entità, ipotesi o eventi esistenti; la compresenza con il caso BBT nello stesso articolo non è una relazione."
+      },
+      "source_url": "https://tg24.sky.it/mondo/2026/11/07/attacco-hacker-smartbox",
+      "source_locator": "Testo dell'articolo sulla comunicazione ai clienti",
+      "evidence_level": "E3",
+      "inference_limit_it": "fonte unreachable: la pagina di Repubblica citata non è raggiungibile e non è stata trovata una comunicazione ufficiale Smartbox; aperta solo una fonte di stampa, non ufficiale.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "La conclusione regge: Sky e Repubblica non indicano autore ne' legami tecnici, e la compresenza con BBT nello stesso articolo non e' una relazione. E' falsa la motivazione 'fonte unreachable': la pagina di Repubblica oggi risponde HTTP 200 e riporta la comunicazione Smartbox (https://www.repubblica.it/cronaca/2026/11/07/news/attacco_hacker_tunnel_brennero-425706419/). Usarla come source_url, togliere 'unreachable' e portare outcome a proposed. Resta vero che la comunicazione e' letta solo tramite stampa (E3).",
+      "local_id": "b01-07"
+    },
+    {
+      "event": "EXT-012",
+      "kind": "no_link_justified",
+      "proposal": {
+        "why_it": "La fonte consultata non identifica un autore né un'entità dell'indice responsabile degli allarmi. L'eventuale nesso con EXT-013 è trattato nella voce di EXT-013."
+      },
+      "source_url": "https://www.ksat.com/business/2026/11/05/multiple-flights-in-europe-diverted-because-of-bomb-threats-after-earlier-hoaxes/",
+      "source_locator": "Parti sui voli coinvolti e sui mittenti",
+      "evidence_level": "E3",
+      "inference_limit_it": "Fonte citata unreachable: apnews.com rifiutata dallo strumento di lettura in due tentativi (nessun codice HTTP). Usata una ripubblicazione di stampa del lancio AP, non una fonte ufficiale.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b02-00"
+    },
+    {
+      "event": "EXT-013",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-012",
+        "relation": "same_modus_operandi",
+        "basis_it": "Falsi allarmi bomba senza ordigni; per le scuole, e per almeno parte dei voli secondo AP, le minacce sono arrivate via email. Mittente comune non accertato (H26)."
+      },
+      "source_url": "https://lespresso.it/c/attualita/2026/11/11/allarme-bomba-scuole-cosa-sta-succedendo/65863",
+      "source_locator": "Parti sulla firma e sui precedenti verso voli ed emittenti",
+      "evidence_level": "E3",
+      "inference_limit_it": "Sintesi redazionale di una rivendicazione non verificata; non prova mittente, infrastruttura o coordinamento comuni. Fonte citata unreachable: apnews.com rifiutata dallo strumento di lettura in due tentativi (nessun codice HTTP). H26 copre già la coppia come ipotesi.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "basis_it salta un passaggio: secondo L'Espresso la rivendicazione dei voli e' del mittente delle email alle emittenti (RTE, Nova TV), che ha la stessa firma di quelle alle scuole; il testo non dice che la rivendicazione sia nei messaggi alle scuole. L'identita' tra i mittenti e' proprio la domanda aperta di H26 e non va usata come base. Regge solo il modus operandi: falsi allarmi inviati per email, senza ordigni. Non promuovere oltre needs_review.",
+      "local_id": "b02-01"
+    },
+    {
+      "event": "EXT-014",
+      "kind": "no_link_justified",
+      "proposal": {
+        "why_it": "Secondo fonti e verifiche riferite dalla stampa non risultano sistemi compromessi ne' dati riservati sottratti; eventuali collegamenti con altri episodi erano ancora cercati dagli investigatori."
+      },
+      "source_url": "https://it.euronews.com/2026/11/09/italia-nessun-attacco-hacker-ai-sistemi-della-dia-verifiche-in-corso-su-dark-web-dice-mini",
+      "source_locator": "Dichiarazioni del ministro e quadro dei casi citati",
+      "evidence_level": "E3",
+      "inference_limit_it": "Stato delle verifiche alla data del record (2026-11-09) secondo la stampa; possibili esiti successivi non controllati.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "La conclusione regge, la motivazione no. Nel testo Euronews la mancata compromissione e' attribuita a 'fonti' e a 'verifiche'; al ministro e' attribuito solo che non c'e' un'emergenza in atto. Il ministro ha escluso la sottrazione di dati riservati in un'informativa alla Camera riportata il 19 novembre (https://www.italiaoggi.it/economia-e-politica/cybersicurezza-piantedosi-7261-attacchi-informatici-da-inizio-anno-o7jtctrl). Lo stesso errore e' nel record pubblicato. Inoltre l'articolo dice che gli investigatori cercano eventuali collegamenti: assenza di prova, non esclusione.",
+      "local_id": "b02-02"
+    },
+    {
+      "event": "EXT-015",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "NONAME057",
+        "predicate": "E_AUTORE_DELLA_RIVENDICAZIONE_DESCRITTA_IN",
+        "object": "EXT-015",
+        "caveat_it": "Rivendicazione su Telegram. ACN, citata dalla stampa, ritiene verosimile il colpo a un piccolo sistema non usato in ambito industriale; bersaglio e impatto non accertati."
+      },
+      "source_url": "https://www.ilfattoquotidiano.it/2026/11/11/noname057-attacco-hacker-sistemi-industriali-notizie/8568458/",
+      "source_locator": "Parti sulla rivendicazione e sui primi accertamenti ACN",
+      "evidence_level": "E4",
+      "inference_limit_it": "Autenticità e impatto non verificati; la valutazione ACN è riportata dalla stampa.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "EXT-015 e' gia' la rivendicazione: 'ha rivendicato EXT-015' significa rivendicare una rivendicazione. Il caveat tace il dato piu' limitante della fonte: per ACN e' verosimile il colpo a un sistema piccolo, NON usato in ambito industriale, il che contraddice il testo del gruppo.",
+      "local_id": "b02-03"
+    },
+    {
+      "event": "EXT-015",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-008",
+        "relation": "same_modus_operandi",
+        "basis_it": "Secondo la sintesi dell'articolo, stesso soggetto rivendicante e analogia tecnica con gli attacchi alla catena del freddo."
+      },
+      "source_url": "https://www.ilfattoquotidiano.it/2026/11/11/noname057-attacco-hacker-sistemi-industriali-notizie/8568458/",
+      "source_locator": "Parte di confronto con i supermercati",
+      "evidence_level": "E3",
+      "inference_limit_it": "Nesso formulato dal giornalista, non da una citazione istituzionale: non prova un accesso, uno strumento o un autore comune.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Non promuovere. L'analogia tecnica e' solo del giornalista e riguarda gli attacchi ai frigoriferi (EXT-005/006/007), mentre EXT-008 e' un video di rivendicazione: oggetto sbagliato. ACN esclude l'uso industriale del sistema colpito e non fa alcun confronto. Di documentato c'e' solo lo stesso soggetto rivendicante, gia' espresso dalla relazione NONAME057/EXT-015.",
+      "local_id": "b02-04"
+    },
+    {
+      "event": "EXT-016",
+      "kind": "entity",
+      "proposal": {
+        "local_id": "NEW-ENT-b03-01",
+        "kind": "organization",
+        "name_it": "Silent Crow",
+        "why_it": "Uno dei due collettivi rivendicanti la sottrazione dei dati Rosstat; assente dall'indice delle entità."
+      },
+      "source_url": "https://therecord.media/hackers-ukraine-belarus-russia",
+      "source_locator": "Parte sui gruppi rivendicanti e sulla replica di Rosstat",
+      "evidence_level": "E4",
+      "inference_limit_it": "Cercata senza esito una fonte istituzionale su identità e alias; The Record (https://therecord.media/russia-seeks-extremist-label-for-hacker-groups) non riporta alias. Identità e capacità non verificate. Guardian e Le Monde unreachable (rifiutati dallo strumento in due tentativi, nessun codice HTTP).",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Entita' assente e identificabile, ma e' un nodo orfano: nessuna relazione la usa, quindi non e' 'indispensabile'. Manca la proposta 'Silent Crow ha rivendicato EXT-016'. Esiste una fonte migliore, specifica sui fatti e non usata: The Record del 2 novembre nomina entrambi i gruppi (https://therecord.media/hackers-ukraine-belarus-russia). Rosstat nega la compromissione: va detto.",
+      "local_id": "b03-00"
+    },
+    {
+      "event": "EXT-016",
+      "kind": "entity",
+      "proposal": {
+        "local_id": "NEW-ENT-b03-02",
+        "kind": "organization",
+        "name_it": "Cyber Partisans bielorussi (Belarusian Cyber Partisans)",
+        "why_it": "Secondo rivendicante indicato nel record; assente dall'indice delle entità."
+      },
+      "source_url": "https://therecord.media/hackers-ukraine-belarus-russia",
+      "source_locator": "Parte sui gruppi rivendicanti e sulla replica di Rosstat",
+      "evidence_level": "E4",
+      "inference_limit_it": "Fonte di stampa sull'identità del gruppo, precedente ai fatti: non conferma la rivendicazione Rosstat. Nessuna fonte istituzionale trovata. Stars and Stripes, nel riscontro ottenuto, parla solo di un collettivo bielorusso senza nome.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Stesso difetto: entita' senza relazione. La fonte scelta precede i fatti e non sostiene il nesso con EXT-016; l'inferenza lo ammette ma la voce passa lo stesso. The Record del 2 novembre 2026 nomina i Belarusian Cyber Partisans come rivendicanti: usare quella e aggiungere la relazione verso EXT-016.",
+      "local_id": "b03-01"
+    },
+    {
+      "event": "EXT-021",
+      "kind": "no_link_justified",
+      "proposal": {
+        "why_it": "Il nesso tra l'episodio e Storm-1516, attribuito da ricercatori, è già oggetto di H27 (e l'evento compare in H13): non va trasformato in relazione né ripetuto."
+      },
+      "source_url": "https://politifact.com/article/2026/oct/30/russia-talarico-jackson-brown-storm-1516-senate/",
+      "source_locator": "Parti sull'analisi dei ricercatori",
+      "evidence_level": "E3",
+      "inference_limit_it": "Letti i primi 100000 caratteri della pagina. L'attribuzione non prova un ordine statale né l'effetto sul voto.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b03-02"
+    },
+    {
+      "event": "EXT-022",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "US",
+        "predicate": "HA_MEDIATO_I_COLLOQUI_DI",
+        "object": "EXT-022",
+        "caveat_it": "Mediazione dei colloqui di Abu Dhabi; nessuna svolta su cessate il fuoco o territori."
+      },
+      "source_url": "https://aljazeera.com/news/2026/11/11/russia-ukraine-talks-in-abu-dhabi-end-with-prisoner-exchange-agreement",
+      "source_locator": "Parti sulla conferenza stampa finale e sugli esiti",
+      "evidence_level": "E3",
+      "inference_limit_it": "Esiti riferiti dalla stampa; scambio di prigionieri concordato, esecuzione non verificata.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Fonte superata: e' l'annuncio del 2 novembre, mentre EXT-022 comprende i colloqui svolti. Al Jazeera ed Euronews dell'11 novembre, leggibili, confermano mediazione USA e due giorni di colloqui.",
+      "local_id": "b03-03"
+    },
+    {
+      "event": "EXT-022",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "RU",
+        "predicate": "HA_PARTECIPATO_CON_UNA_DELEGAZIONE_A",
+        "object": "EXT-022",
+        "caveat_it": "Partecipazione ai colloqui, non accettazione di proposte."
+      },
+      "source_url": "https://aljazeera.com/news/2026/11/11/russia-ukraine-talks-in-abu-dhabi-end-with-prisoner-exchange-agreement",
+      "source_locator": "Parti sulle delegazioni e sugli esiti",
+      "evidence_level": "E3",
+      "inference_limit_it": "Nessuna svolta su cessate il fuoco o territori.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "'Annunciata come partecipante' e' falso per difetto: la delegazione russa ha partecipato. L'inferenza 'svolgimento non confermato da fonti raggiunte' dipende solo da una ricerca incompleta.",
+      "local_id": "b03-04"
+    },
+    {
+      "event": "EXT-022",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "UA",
+        "predicate": "HA_PARTECIPATO_CON_UNA_DELEGAZIONE_A",
+        "object": "EXT-022",
+        "caveat_it": "Partecipazione ai colloqui, non accettazione di proposte."
+      },
+      "source_url": "https://aljazeera.com/news/2026/11/11/russia-ukraine-talks-in-abu-dhabi-end-with-prisoner-exchange-agreement",
+      "source_locator": "Parti sulle delegazioni e sugli esiti",
+      "evidence_level": "E3",
+      "inference_limit_it": "Nessuna svolta su cessate il fuoco o territori.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Come la voce precedente: la delegazione ucraina ha partecipato, non era solo annunciata.",
+      "local_id": "b03-05"
+    },
+    {
+      "event": "EXT-023",
+      "kind": "no_link_justified",
+      "proposal": {
+        "why_it": "Nessuna fonte aperta per questo evento: nessun collegamento valutabile."
+      },
+      "source_url": null,
+      "source_locator": null,
+      "evidence_level": null,
+      "inference_limit_it": "fonte unreachable: apnews.com rifiutata dallo strumento di lettura in due tentativi (nessun codice HTTP); ripubblicazioni di stampa non ottenute (usnews timeout, who13 HTTP 403, santamariatimes HTTP 429).",
+      "outcome": "rejected",
+      "reviewer_verdict": "reject",
+      "reviewer_objection_it": "Motivazione smentita: l'evento e' documentato da fonti apribili. Al Jazeera del 6 novembre riferisce la conferma della presidenza (https://www.aljazeera.com/news/2026/11/6/trump-met-russian-envoy-after-he-appeared-with-melania-trump-and-ukrainians). 'Nessun collegamento giustificato' non puo' derivare da fonti non lette. Rifare la voce valutando US e RU verso EXT-023 come incontro diplomatico, senza inferire coordinamento.",
+      "local_id": "b03-06"
+    },
+    {
+      "event": "EXT-026",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "CN",
+        "predicate": "HA_PROROGATO_LA_SOSPENSIONE_DI_CONTROLLI_ALL_EXPORT_SU",
+        "object": "REE",
+        "caveat_it": "Proroga temporanea fino al 10 gennaio 2027; il ministero non ha dettagliato le misure coperte."
+      },
+      "source_url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/09/china-extends-suspension-of-new-rare-earth-controls-until-january",
+      "source_locator": "Annuncio del ministero del Commercio e storia delle misure",
+      "evidence_level": "E3",
+      "inference_limit_it": "Annuncio riportato da un lancio Reuters ripubblicato; non implica interruzione o ripristino delle forniture all'Europa.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Livello errato: E2 e' un'attribuzione istituzionale; qui c'e' un atto amministrativo cinese letto solo in un lancio Reuters (nel repo il caso analogo G-0459 e' E3). 'Altri controlli restano' non e' detto in modo esplicito dalla fonte, che precisa solo che il ministero non ha dato dettagli.",
+      "local_id": "b04-00"
+    },
+    {
+      "event": "EXT-027",
+      "kind": "no_link_justified",
+      "proposal": {
+        "why_it": "Nessuna fonte aperta documenta i fatti del periodo: nessun collegamento valutabile."
+      },
+      "source_url": null,
+      "source_locator": null,
+      "evidence_level": null,
+      "inference_limit_it": "fonte unreachable: Reuters rifiutata dallo strumento in due tentativi (nessun codice HTTP), qz.com HTTP 403 in due tentativi; le pagine IMO aperte precedono il periodo.",
+      "outcome": "rejected",
+      "reviewer_verdict": "reject",
+      "reviewer_objection_it": "Motivazione smentita: fonti apribili documentano il periodo. TimesLIVE ripubblica Reuters del 10 novembre (31 navi LNG uscite in ottobre: https://www.timeslive.co.za/news/world/2026-11-10-hormuz-lng-traffic-in-october-at-highest-since-iran-war-began/) e Al Jazeera del 9 novembre riporta i conteggi IMO (https://aljazeera.com/news/2026/11/9/who-are-the-seafarers-caught-in-the-us-israeli-war-on-iran). HORMUZ, LNG, US e IR esistono nell'indice e H16 include gia' EXT-027. Rifare la voce.",
+      "local_id": "b04-01"
+    },
+    {
+      "event": "EXT-029",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "RU",
+        "predicate": "E_INDICATA_DAL_SIS_COME_IMPEGNATA_IN_ATTIVITA_DI_INFLUENZA_IN",
+        "object": "MD",
+        "caveat_it": "Allerta del direttore del SIS (2026-11-09) in vista di elezioni; il riferimento alla Gagauzia e' esplicitato dalla redazione. Non prova singole operazioni."
+      },
+      "source_url": "https://radiomoldova.md/p/89312/sis-chief-warns-of-increased-russian-interference-ahead-of-elections",
+      "source_locator": "Dichiarazioni del direttore del SIS",
+      "evidence_level": "E2",
+      "inference_limit_it": "Attribuzione istituzionale senza elementi operativi pubblicati; non estendibile alla rete Șor per questo episodio.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Relazione, verso ed E2 reggono. Il caveat attribuisce al direttore il riferimento alla Gagauzia: nella citazione diretta parla di 'una delle regioni' senza nominarla; il nome e' della redazione.",
+      "local_id": "b04-02"
+    },
+    {
+      "event": "EXT-030",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "NATO",
+        "predicate": "HA_FATTO_INTERVENIRE_CACCIA_IN",
+        "object": "LT",
+        "caveat_it": "Allerta droni della notte 10-11 novembre; abbattimento tentato e non riuscito. Origine e responsabile non attribuiti."
+      },
+      "source_url": "https://droneobservatory.eu/en/EODI-2026-00792",
+      "source_locator": "Scheda EODI-2026-00792, risposta e attribuzione",
+      "evidence_level": "E3",
+      "inference_limit_it": "Osservatorio aggregatore. Le due pagine del Ministero della Difesa lituano hanno dato HTTP 403, quindi le intercettazioni di velivoli russi non sono riscontrate. H32 riguarda la distinzione tra incursioni e sconfinamenti, non questo intervento.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Regge, ma la scheda specifica dell'osservatorio era apribile e dice di piu': notte tra 10 e 11 novembre, due tentativi di abbattimento falliti, nessuna attribuzione. L'elenco generale non basta come locator.",
+      "local_id": "b04-03"
+    },
+    {
+      "event": "EXT-031",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-031",
+        "predicate": "HA_CAUSATO_INCENDIO_IN",
+        "object": "RU",
+        "caveat_it": "Attacco con droni confermato dal governatore russo; incendio indicato da rilevazioni NASA FIRMS e immagini, secondo la stampa."
+      },
+      "source_url": "https://maritime-executive.com/article/video-ukrainian-strike-causes-major-fire-at-russian-oil-port-of-ust-luga",
+      "source_locator": "Corpo dell’articolo, attacco e dichiarazione del governatore",
+      "evidence_level": "E3",
+      "inference_limit_it": "Entita' dei danni non accertata in modo indipendente. Gli allarmi nei Paesi baltici non sono confermati da questa fonte.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Regge il fatto, non il caveat: nella fonte il governatore conferma l'attacco e tre feriti; l'incendio e' ricavato da NASA FIRMS e immagini. La 'divergenza di data' e' inventata: la fonte colloca l'attacco nella notte di martedi' e cita rilevazioni e post dell'11 novembre, come il record.",
+      "local_id": "b05-00"
+    },
+    {
+      "event": "EXT-031",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "UA",
+        "predicate": "HA_RIVENDICATO_TRAMITE_SBU_E_STATO_MAGGIORE",
+        "object": "EXT-031",
+        "caveat_it": "Rivendicazione ufficiale ucraina; i danni dichiarati non sono verificati in modo indipendente."
+      },
+      "source_url": "https://en.interfax.com.ua/news/general/1235061-amp.html",
+      "source_locator": "Dichiarazioni di SBU e Stato maggiore",
+      "evidence_level": "E3",
+      "inference_limit_it": "Rivendicazione di parte belligerante letta tramite agenzia.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Ricerca insufficiente: non serve l'OSINT. SBU e Stato maggiore ucraino hanno rivendicato l'operazione l'11 novembre (Interfax-Ukraine). Cambiare predicato e fonte.",
+      "local_id": "b05-01"
+    },
+    {
+      "event": "EXT-032",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-032",
+        "predicate": "RIGUARDA_IL_FINANZIAMENTO_A",
+        "object": "UA",
+        "caveat_it": "Fabbisogno 2027; nessuna decisione finale."
+      },
+      "source_url": "https://eualive.net/merz-issues-ultimatum-on-eu-budget-ukraine-financing-must-be-guaranteed-by-all-members/",
+      "source_locator": "Fabbisogno 2027 e contrasti tra Stati membri",
+      "evidence_level": "E3",
+      "inference_limit_it": "Le Monde unreachable (due tentativi: lo strumento di lettura rifiuta il dominio, nessun codice HTTP); usata stampa alternativa.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b05-02"
+    },
+    {
+      "event": "EXT-032",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "DE",
+        "predicate": "HA_CONDIZIONATO_IL_BILANCIO_UE_AL_SOSTEGNO_A",
+        "object": "UA",
+        "caveat_it": "Posizione negoziale del cancelliere: chiede l'impegno di tutti gli Stati membri a finanziare l'Ucraina. Non e' un atto adottato."
+      },
+      "source_url": "https://eualive.net/merz-issues-ultimatum-on-eu-budget-ukraine-financing-must-be-guaranteed-by-all-members/",
+      "source_locator": "Parte sul legame con il bilancio 2028-2034",
+      "evidence_level": "E3",
+      "inference_limit_it": "Lettera citata dalla stampa, non letta in originale.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Regge meglio di quanto dichiarato: la fonte cita testualmente la lettera di Merz. Il caveat deve dire che la condizione e' l'impegno di TUTTI gli Stati, altrimenti sembra una condizione posta all'Ucraina.",
+      "local_id": "b05-03"
+    },
+    {
+      "event": "EXT-032",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-048",
+        "relation": "same_case",
+        "basis_it": "EXT-048 e' la proposta della Commissione per coprire circa due terzi del fabbisogno 2027 di 70 miliardi su cui verte la disputa di EXT-032."
+      },
+      "source_url": "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en",
+      "source_locator": "Parti su fabbisogno 2027 e nuovo prestito",
+      "evidence_level": "E3",
+      "inference_limit_it": "Proposta non adottata; distinta dai 45 miliardi residui del prestito esistente.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Lettura sbagliata della fonte. La proposta del 30 ottobre riguarda i 45 miliardi RESIDUI del prestito esistente da 90; il nuovo prestito e' distinto, nella fonte e' ancora in preparazione ed e' quello di EXT-048. Non c'e' incertezza di identita': il comunicato della Commissione del 18 novembre lo colloca 'in aggiunta' e lo lega allo stesso fabbisogno di 70 miliardi.",
+      "local_id": "b05-04"
+    },
+    {
+      "event": "EXT-034",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "FR_MFA",
+        "predicate": "HA_CONVOCATO_AMBASCIATORE_DI",
+        "object": "IR",
+        "caveat_it": "Atto diplomatico; non e' un accertamento giudiziario."
+      },
+      "source_url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/10/france-summons-iran-envoy-over-supermarket-fridge-hack-warns-of-response",
+      "source_locator": "Sintesi Reuters del 10 novembre, convocazione",
+      "evidence_level": "E3",
+      "inference_limit_it": "Reuters unreachable (due tentativi: lo strumento di lettura rifiuta il dominio, nessun codice HTTP). Testo Reuters ripubblicato da terzi; fonte del Ministero francese non aperta.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Verso e fatto reggono, ma l'atto e' del ministero degli Esteri, che la fonte cita direttamente: l'entita' FR_MFA esiste ed e' gia' usata in G-0447. Usare FR crea un doppio nodo per lo stesso attore.",
+      "local_id": "b05-05"
+    },
+    {
+      "event": "EXT-034",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "FR",
+        "predicate": "HA_ATTRIBUITO_ATTACCO_INFORMATICO_A",
+        "object": "IRGC",
+        "caveat_it": "Attribuzione di Stato, non condanna; l’Iran di norma nega."
+      },
+      "source_url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/10/france-summons-iran-envoy-over-supermarket-fridge-hack-warns-of-response",
+      "source_locator": "Parte sull’attribuzione del 9 novembre",
+      "evidence_level": "E2",
+      "inference_limit_it": "Attribuzione letta tramite stampa. La fonte riferisce che la missione iraniana non aveva risposto: la contestazione specifica indicata nel record non è confermata.",
+      "outcome": "rejected",
+      "reviewer_verdict": "reject",
+      "reviewer_objection_it": "Doppione meno preciso di G-0447 (FR_MFA ATTRIBUISCE_A SHAHIDKAVEH, EXT-005, E2): stesso fatto, altro evento, livello piu' grossolano. Falsa anche l'inferenza: il ministero degli Esteri iraniano ha respinto l'accusa il 10 novembre (https://www.euronews.com/2026/11/11/iran-rejects-frances-baseless-accusations-on-fridge-cyberattacks), quindi il record e' corretto. Manca invece la relazione utile: IR ha respinto l'attribuzione in EXT-034.",
+      "local_id": "b05-06"
+    },
+    {
+      "event": "EXT-034",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-005",
+        "relation": "same_case",
+        "basis_it": "La convocazione segue l’attribuzione francese del sabotaggio della refrigerazione indicato in EXT-005."
+      },
+      "source_url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/10/france-summons-iran-envoy-over-supermarket-fridge-hack-warns-of-response",
+      "source_locator": "Parte sull’attacco e sull’attribuzione",
+      "evidence_level": "E3",
+      "inference_limit_it": "Il collegamento non prova la responsabilità tecnica.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b05-07"
+    },
+    {
+      "event": "EXT-035",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-035",
+        "predicate": "RIGUARDA_VULNERABILITA_DI_SISTEMI_IN",
+        "object": "COLDCHAIN",
+        "caveat_it": "Avviso su controllori di refrigerazione industriale; nessun attacco accertato da questo comunicato."
+      },
+      "source_url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261113_Kuehlgeraete-Danfoss.html",
+      "source_locator": "Comunicato BSI del 13 novembre, prodotti interessati",
+      "evidence_level": "E1",
+      "inference_limit_it": "Il BSI non ha notizia di sfruttamento attivo a quella data; dopo la correzione delle 13:25 non esclude che sia coinvolta anche la versione firmware 5.4.0.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "E2 e' sbagliato: un avviso tecnico del BSI e' un atto primario dell'autorita' competente, non l'attribuzione di un attacco. Il limite sull'assenza di sfruttamento noto e' corretto; aggiungere che l'aggiornamento delle 13:25 non esclude piu' la versione 5.4.0.",
+      "local_id": "b05-08"
+    },
+    {
+      "event": "EXT-035",
+      "kind": "hypothesis_link",
+      "proposal": {
+        "hypothesis": "H24",
+        "effect": "context",
+        "why_it": "Individua una famiglia di controllori OT esposta e le misure di accesso raccomandate."
+      },
+      "source_url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261113_Kuehlgeraete-Danfoss.html",
+      "source_locator": "Comunicato BSI, prodotti e raccomandazioni",
+      "evidence_level": "E1",
+      "inference_limit_it": "Non dimostra che questi controllori siano stati il vettore delle compromissioni di EXT-005, EXT-006 o EXT-007.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Effetto 'context' corretto, non e' supporto. Stesso errore di livello della voce precedente.",
+      "local_id": "b05-09"
+    },
+    {
+      "event": "EXT-036",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EU",
+        "predicate": "E_INCLUSO_NEL_FORMATO_NEGOZIALE_ANNUNCIATO_A",
+        "object": "EXT-036",
+        "caveat_it": "Istituzioni UE nel formato negoziale europeo, con cinque Stati tra cui l'Italia, assente dall'indice. Non indica accettazione russa."
+      },
+      "source_url": "https://euobserver.com/248871/eu-leaders-hand-ukraine-peace-talks-to-france-germany-uk-italy-poland-plus-brussels-instead-of-a-single-envoy/",
+      "source_locator": "Composizione della squadra europea",
+      "evidence_level": "E3",
+      "inference_limit_it": "Consiglio europeo unreachable (due tentativi, HTTP 403). Formato riportato da stampa specializzata; non indica l’accettazione russa.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il predicato con un vertice come oggetto e' malformato: EXT-036 e' la riunione di Dublino, non la squadra. EUobserver cita Costa: decisione concordata dai leader, quindi il nesso regge solo come formato annunciato in quella sede. Il gruppo di voci resta incompleto: l'Italia e' nella composizione ma manca dall'indice, e il lotto non propone l'entita'; pubblicare gli altri senza Italia falsa la composizione.",
+      "local_id": "b06-00"
+    },
+    {
+      "event": "EXT-036",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "FR",
+        "predicate": "E_INCLUSO_NEL_FORMATO_NEGOZIALE_ANNUNCIATO_A",
+        "object": "EXT-036",
+        "caveat_it": "Formato negoziale europeo concordato dai leader UE; comprende anche l'Italia, assente dall'indice. Non indica accettazione russa."
+      },
+      "source_url": "https://euobserver.com/248871/eu-leaders-hand-ukraine-peace-talks-to-france-germany-uk-italy-poland-plus-brussels-instead-of-a-single-envoy/",
+      "source_locator": "Composizione della squadra europea",
+      "evidence_level": "E3",
+      "inference_limit_it": "Consiglio europeo unreachable (due tentativi, HTTP 403). Formato riportato da stampa specializzata; non indica l’accettazione russa.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il predicato con un vertice come oggetto e' malformato: EXT-036 e' la riunione di Dublino, non la squadra. EUobserver cita Costa: decisione concordata dai leader, quindi il nesso regge solo come formato annunciato in quella sede. Il gruppo di voci resta incompleto: l'Italia e' nella composizione ma manca dall'indice, e il lotto non propone l'entita'; pubblicare gli altri senza Italia falsa la composizione.",
+      "local_id": "b06-01"
+    },
+    {
+      "event": "EXT-036",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "DE",
+        "predicate": "E_INCLUSO_NEL_FORMATO_NEGOZIALE_ANNUNCIATO_A",
+        "object": "EXT-036",
+        "caveat_it": "Formato negoziale europeo concordato dai leader UE; comprende anche l'Italia, assente dall'indice. Non indica accettazione russa."
+      },
+      "source_url": "https://euobserver.com/248871/eu-leaders-hand-ukraine-peace-talks-to-france-germany-uk-italy-poland-plus-brussels-instead-of-a-single-envoy/",
+      "source_locator": "Composizione della squadra europea",
+      "evidence_level": "E3",
+      "inference_limit_it": "Consiglio europeo unreachable (due tentativi, HTTP 403). Formato riportato da stampa specializzata; non indica l’accettazione russa.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il predicato con un vertice come oggetto e' malformato: EXT-036 e' la riunione di Dublino, non la squadra. EUobserver cita Costa: decisione concordata dai leader, quindi il nesso regge solo come formato annunciato in quella sede. Il gruppo di voci resta incompleto: l'Italia e' nella composizione ma manca dall'indice, e il lotto non propone l'entita'; pubblicare gli altri senza Italia falsa la composizione.",
+      "local_id": "b06-02"
+    },
+    {
+      "event": "EXT-036",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "GB",
+        "predicate": "E_INCLUSO_NEL_FORMATO_NEGOZIALE_ANNUNCIATO_A",
+        "object": "EXT-036",
+        "caveat_it": "Stato non UE incluso nel formato negoziale europeo; comprende anche l'Italia, assente dall'indice. Non indica accettazione russa."
+      },
+      "source_url": "https://euobserver.com/248871/eu-leaders-hand-ukraine-peace-talks-to-france-germany-uk-italy-poland-plus-brussels-instead-of-a-single-envoy/",
+      "source_locator": "Composizione della squadra europea",
+      "evidence_level": "E3",
+      "inference_limit_it": "Consiglio europeo unreachable (due tentativi, HTTP 403). Formato riportato da stampa specializzata; non indica l’accettazione russa.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il predicato con un vertice come oggetto e' malformato: EXT-036 e' la riunione di Dublino, non la squadra. EUobserver cita Costa: decisione concordata dai leader, quindi il nesso regge solo come formato annunciato in quella sede. Il gruppo di voci resta incompleto: l'Italia e' nella composizione ma manca dall'indice, e il lotto non propone l'entita'; pubblicare gli altri senza Italia falsa la composizione.",
+      "local_id": "b06-03"
+    },
+    {
+      "event": "EXT-036",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "PL",
+        "predicate": "E_INCLUSO_NEL_FORMATO_NEGOZIALE_ANNUNCIATO_A",
+        "object": "EXT-036",
+        "caveat_it": "Formato negoziale europeo concordato dai leader UE; comprende anche l'Italia, assente dall'indice. Non indica accettazione russa."
+      },
+      "source_url": "https://euobserver.com/248871/eu-leaders-hand-ukraine-peace-talks-to-france-germany-uk-italy-poland-plus-brussels-instead-of-a-single-envoy/",
+      "source_locator": "Composizione della squadra europea",
+      "evidence_level": "E3",
+      "inference_limit_it": "Consiglio europeo unreachable (due tentativi, HTTP 403). Formato riportato da stampa specializzata; non indica l’accettazione russa. Anche l’Italia è inclusa dalla fonte ma manca nell’indice entità.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il predicato con un vertice come oggetto e' malformato: EXT-036 e' la riunione di Dublino, non la squadra. EUobserver cita Costa: decisione concordata dai leader, quindi il nesso regge solo come formato annunciato in quella sede. Il gruppo di voci resta incompleto: l'Italia e' nella composizione ma manca dall'indice, e il lotto non propone l'entita'; pubblicare gli altri senza Italia falsa la composizione.",
+      "local_id": "b06-04"
+    },
+    {
+      "event": "EXT-037",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "UA",
+        "predicate": "HA_CONTESTATO_LIMITAZIONI_AL_SERVIZIO",
+        "object": "STARSHIELD",
+        "caveat_it": "Dichiarazione presidenziale, non misurazione tecnica; chi abbia disposto il limite non e' stabilito (H08)."
+      },
+      "source_url": "https://www.investing.com/news/world-news/zelenskiy-says-restrictions-still-in-place-on-starshield-hampering-operations-inside-ukraine-5026383",
+      "source_locator": "Dichiarazioni del presidente nel messaggio serale",
+      "evidence_level": "E3",
+      "inference_limit_it": "Presidenza ucraina unreachable (due tentativi, HTTP 403). La fonte aperta è datata 13 novembre e non indica chi abbia disposto il limite.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "'Restrizioni DI Starshield' fa di Starshield l'autore del limite: la fonte dice che ne' l'azienda ne' il governo USA se ne assumono la responsabilita', ed e' la domanda aperta di H08.",
+      "local_id": "b06-05"
+    },
+    {
+      "event": "EXT-037",
+      "kind": "event_link",
+      "proposal": {
+        "event": "TL-0137",
+        "relation": "same_case",
+        "basis_it": "Nuova limitazione di velocita' con la stessa soglia di circa 160 km/h di ottobre, dopo il ripristino del 24 ottobre; continuita' e autore non accertati."
+      },
+      "source_url": "https://www.investing.com/news/world-news/zelenskiy-says-restrictions-still-in-place-on-starshield-hampering-operations-inside-ukraine-5026383",
+      "source_locator": "Parte di contesto sulle restrizioni di ottobre",
+      "evidence_level": "E3",
+      "inference_limit_it": "Presidenza ucraina unreachable (due tentativi, HTTP 403). Nesso redazionale; la fonte riferisce un ripristino il 24 ottobre, quindi la continuità tra i due episodi va verificata.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "'same_case' non e' dimostrato: la stessa fonte riferisce il ripristino del servizio il 24 ottobre, quindi EXT-037 e' una nuova limitazione, non la prosecuzione di TL-0137. L'elemento comune documentato e' la soglia di circa 160 km/h. Nessuna delle tre relazioni ammesse descrive bene una ricorrenza; decidere prima il tipo.",
+      "local_id": "b06-06"
+    },
+    {
+      "event": "EXT-037",
+      "kind": "hypothesis_link",
+      "proposal": {
+        "hypothesis": "H08",
+        "effect": "context",
+        "why_it": "Riporta la contestazione ucraina; non identifica chi abbia autorizzato il limite."
+      },
+      "source_url": "https://www.investing.com/news/world-news/zelenskiy-says-restrictions-still-in-place-on-starshield-hampering-operations-inside-ukraine-5026383",
+      "source_locator": "Parte sulle posizioni di SpaceX e Stati Uniti",
+      "evidence_level": "E3",
+      "inference_limit_it": "Presidenza ucraina unreachable (due tentativi, HTTP 403). Non sostiene né indebolisce una specifica autorizzazione.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b06-07"
+    },
+    {
+      "event": "EXT-038",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "US",
+        "predicate": "SECONDO_ZELENSKYY_HA_CHIESTO_SE_ACCETTEREBBE_RITIRO_DAL_DONBAS_PER_ADESIONE_NATO_A",
+        "object": "UA",
+        "caveat_it": "Domanda riferita dal presidente ucraino; nessuna offerta formale ne' conferma statunitense."
+      },
+      "source_url": "https://www.pravda.com.ua/eng/news/2026/11/14/8062849/",
+      "source_locator": "Dichiarazioni del presidente del 14 novembre",
+      "evidence_level": "E4",
+      "inference_limit_it": "Reuters unreachable (due tentativi: lo strumento di lettura rifiuta il dominio, nessun codice HTTP). AP unreachable (due tentativi, dominio rifiutato dallo strumento). Solo stampa; manca conferma statunitense.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il predicato presenta come fatto cio' che riferisce una sola parte; il caveat non basta. Omette anche che il ritiro riguarda il Donbas. Senza conferma USA e' un'affermazione non corroborata: E4, non E3.",
+      "local_id": "b06-08"
+    },
+    {
+      "event": "EXT-038",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-038",
+        "predicate": "RIGUARDA_IPOTESI_DI_ADESIONE_A",
+        "object": "NATO",
+        "caveat_it": "Ipotesi riferita, non decisione della NATO."
+      },
+      "source_url": "https://www.pravda.com.ua/eng/news/2026/11/14/8062849/",
+      "source_locator": "Dichiarazioni sull’ipotesi di adesione",
+      "evidence_level": "E3",
+      "inference_limit_it": "Non prova una posizione della NATO.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b06-09"
+    },
+    {
+      "event": "EXT-039",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-039",
+        "predicate": "HA_RIGUARDATO_CONDOTTE_DI_ASSISTENZA_A",
+        "object": "IRGC",
+        "caveat_it": "Verdetto per assistenza a un servizio d'intelligence straniero; l'identificazione con l'IRGC e' della Metropolitan Police. Non estendere ad altri casi."
+      },
+      "source_url": "https://news.met.police.uk/news/two-iranian-men-convicted-of-spying-for-the-islamic-republic-guards-corp-514944?site=uk",
+      "source_locator": "Comunicato della polizia metropolitana, apertura",
+      "evidence_level": "E2",
+      "inference_limit_it": "La pagina CPS indica solo intelligence iraniana. La CPS ora riporta anche pene al 17 dicembre: il testo del record risulta da aggiornare.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "E1 copre il verdetto, non l'IRGC: il capo di condanna e' assistenza a un servizio d'intelligence straniero (National Security Act, s. 3). L'identificazione con l'IRGC e' della polizia, quindi E2, come gia' indicato nella nota del record.",
+      "local_id": "b06-10"
+    },
+    {
+      "event": "EXT-039",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "CPS",
+        "predicate": "HA_ANNUNCIATO_I_VERDETTI_DI",
+        "object": "EXT-039",
+        "caveat_it": "Annuncio dell’accusa pubblica; la decisione è della giuria."
+      },
+      "source_url": "https://www.cps.gov.uk/national-news/news/updated-sentence-two-men-who-spied-journalists-and-lawyer-guilty-spying-behalf",
+      "source_locator": "Sezione sui verdetti",
+      "evidence_level": "E1",
+      "inference_limit_it": "La pagina mescola annuncio dei verdetti e pene successive.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Regge. L'indirizzo citato reindirizza alla pagina aggiornata con le pene del 17 dicembre 2026: usare l'URL finale.",
+      "local_id": "b06-11"
+    },
+    {
+      "event": "EXT-040",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-040",
+        "predicate": "RIGUARDA_SABOTAGGIO_FERROVIARIO_IN",
+        "object": "PL",
+        "caveat_it": "Procedimento pendente; nessuna condanna."
+      },
+      "source_url": "https://notesfrompoland.com/2026/11/12/poland-indicts-ukrainian-man-for-assisting-in-rail-sabotage-on-behalf-of-russia/",
+      "source_locator": "Parte sugli episodi ferroviari",
+      "evidence_level": "E3",
+      "inference_limit_it": "fonte unreachable: gov.pl senza risposta in due tentativi (nessun dato per 30 s, nessun codice HTTP). Fonte solo stampa. person_claim_withheld.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b07-00"
+    },
+    {
+      "event": "EXT-040",
+      "kind": "event_link",
+      "proposal": {
+        "event": "TL-0091",
+        "relation": "judicial_followup",
+        "basis_it": "Il procedimento riguarda i sabotaggi ferroviari dell’autunno 2025 sulla linea Varsavia-Lublino."
+      },
+      "source_url": "https://notesfrompoland.com/2026/11/12/poland-indicts-ukrainian-man-for-assisting-in-rail-sabotage-on-behalf-of-russia/",
+      "source_locator": "Parte sugli episodi ferroviari",
+      "evidence_level": "E3",
+      "inference_limit_it": "fonte unreachable: gov.pl senza risposta in due tentativi (nessun dato per 30 s, nessun codice HTTP). Collegamento tra fatti, non accertamento di responsabilità. person_claim_withheld.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b07-01"
+    },
+    {
+      "event": "EXT-041",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-041",
+        "predicate": "HA_AVUTO_LUOGO_IN",
+        "object": "EE",
+        "caveat_it": "Tentativo sventato."
+      },
+      "source_url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonias-rapid-and-decisive-action-makes-it-increasingly-difficult",
+      "source_locator": "Comunicato del 15 novembre, fatti",
+      "evidence_level": "E1",
+      "inference_limit_it": "Non descrive un attacco riuscito.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "E2 errato: luogo e fatto sono accertati dalle autorita', solo il mandante e' attribuzione (nel repo LOCATION di TL-0091 e' E1).",
+      "local_id": "b07-02"
+    },
+    {
+      "event": "EXT-041",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "GRU",
+        "predicate": "E_INDICATO_DALLA_SICUREZZA_ESTONE_COME_MANDANTE_DI",
+        "object": "EXT-041",
+        "caveat_it": "Attribuzione istituzionale, non sentenza."
+      },
+      "source_url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonias-rapid-and-decisive-action-makes-it-increasingly-difficult",
+      "source_locator": "Parte sull’attribuzione del servizio di sicurezza interna",
+      "evidence_level": "E2",
+      "inference_limit_it": "Procedimento penale in corso a quella data; nessuna responsabilità individuale.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b07-03"
+    },
+    {
+      "event": "EXT-041",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-042",
+        "relation": "same_case",
+        "basis_it": "Il governo estone motiva la chiusura dei valichi con il tentativo contro Threod Systems."
+      },
+      "source_url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonia-close-road-border-crossings-russia",
+      "source_locator": "Motivazione della misura",
+      "evidence_level": "E1",
+      "inference_limit_it": "Il nesso è la motivazione dichiarata dal governo.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b07-04"
+    },
+    {
+      "event": "EXT-041",
+      "kind": "event_link",
+      "proposal": {
+        "event": "TL-0120",
+        "relation": "same_modus_operandi",
+        "basis_it": "Il comunicato del primo ministro richiama l’incendio di agosto contro Milrem Robotics come sabotaggio commissionato dall’intelligence russa."
+      },
+      "source_url": "https://www.valitsus.ee/en/news/prime-minister-michal-preparedness-and-cooperation-stopped-another-sabotage-attempt-russian",
+      "source_locator": "Parte sul precedente di Milrem Robotics",
+      "evidence_level": "E2",
+      "inference_limit_it": "Due episodi contro aziende della difesa: non prova stessi esecutori o una catena comune.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b07-05"
+    },
+    {
+      "event": "EXT-042",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EE",
+        "predicate": "HA_DISPOSTO_LA_CHIUSURA_DEI_VALICHI_STRADALI_CON",
+        "object": "RU",
+        "caveat_it": "Narva, Koidula e Luhamaa dal 1 dicembre 2026, con riesame dopo sei mesi; annunciata il 15 novembre."
+      },
+      "source_url": "https://www.emta.ee/en/news/estonian-russian-road-border-crossing-points-will-be-closed-1-december-2026",
+      "source_locator": "Avviso su decisione, valichi e riesame",
+      "evidence_level": "E1",
+      "inference_limit_it": "La fonte non indica la data della decisione formale.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Relazione corretta ma ferma all'annuncio. L'autorita' fiscale e doganale estone (30 novembre) conferma la decisione del governo, i tre valichi e la decorrenza: l'inferenza sulla pagina che non nomina i valichi e sulla misura 'in esame' e' superata.",
+      "local_id": "b07-06"
+    },
+    {
+      "event": "EXT-042",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-041",
+        "relation": "same_case",
+        "basis_it": "La chiusura è annunciata in risposta al tentato sabotaggio."
+      },
+      "source_url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonia-close-road-border-crossings-russia",
+      "source_locator": "Motivazione della misura",
+      "evidence_level": "E1",
+      "inference_limit_it": "Non prova la responsabilità giudiziaria dell’attribuzione.",
+      "outcome": "rejected",
+      "reviewer_verdict": "reject",
+      "reviewer_objection_it": "Doppione speculare della voce EXT-041 verso EXT-042 nello stesso lotto: stessa coppia, stessa relazione, stessa fonte.",
+      "local_id": "b07-07"
+    },
+    {
+      "event": "EXT-043",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-043",
+        "predicate": "HA_AVUTO_LUOGO_PRESSO_LE_COSTE_DI",
+        "object": "RO",
+        "caveat_it": "Due delle tre navi in acque territoriali romene secondo il ministero della Difesa; origine dei droni non identificata."
+      },
+      "source_url": "https://gcaptain.com/three-ships-struck-by-drones-in-black-sea-near-romanian-shipping-canal/",
+      "source_locator": "Parti su posizione delle navi e dichiarazioni romene",
+      "evidence_level": "E3",
+      "inference_limit_it": "Posizione della terza nave non indicata; nessuna attribuzione dei lanci.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Regge, ma il limite dichiarato e' superabile: Reuters ripubblicata da gCaptain riporta dal ministero della Difesa romeno due navi colpite a 4 e 5 miglia nautiche da Sulina, in acque territoriali.",
+      "local_id": "b07-08"
+    },
+    {
+      "event": "EXT-044",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EU",
+        "predicate": "HA_DESIGNATO",
+        "object": "SDA",
+        "caveat_it": "Misura restrittiva amministrativa, non condanna penale."
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602556",
+      "source_locator": "Considerando 4; allegato, sezione B (voce 21)",
+      "evidence_level": "E1",
+      "inference_limit_it": "Pagina del Consiglio non raggiunta (HTTP 403 in due tentativi); usato l'atto in EUR-Lex, aperto nel browser. Riguarda il solo soggetto giuridico; le persone fisiche non sono trattate (person_claim_withheld).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b08-00"
+    },
+    {
+      "event": "EXT-044",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EU",
+        "predicate": "HA_DESIGNATO",
+        "object": "NONAME057",
+        "caveat_it": "Misura restrittiva nel regime cyber, non accertamento giudiziario."
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602546",
+      "source_locator": "Considerando 2; allegato, voce 12",
+      "evidence_level": "E1",
+      "inference_limit_it": "Pagina del Consiglio non raggiunta (HTTP 403 in due tentativi); usato l'atto in EUR-Lex, aperto nel browser. La designazione non attribuisce a NoName057(16) gli episodi di altri record.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b08-01"
+    },
+    {
+      "event": "EXT-045",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-045",
+        "predicate": "COMPRENDE_DESIGNAZIONI_LEGATE_A",
+        "object": "SHADOW",
+        "caveat_it": "Solo una parte delle 113 voci riguarda la flotta ombra, secondo la qualificazione del SEAE; misure amministrative, non condanne."
+      },
+      "source_url": "https://www.eeas.europa.eu/eeas/eu-extends-sanctions-nearly-all-major-russian-banks_en",
+      "source_locator": "Sezione sui ricavi energetici russi, capoverso sulla flotta ombra",
+      "evidence_level": "E2",
+      "inference_limit_it": "La qualificazione 'flotta ombra' è del SEAE; l'allegato del regolamento (UE) 2026/2574 parla di navi con pratiche irregolari e ad alto rischio. Persone fisiche: person_claim_withheld.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il regolamento 2026/2574 non usa mai l'espressione 'flotta ombra': descrive navi con pratiche ad alto rischio secondo la risoluzione IMO A.1192(33). Con quella fonte il collegamento a SHADOW sarebbe una equivalenza redazionale. Il nesso esplicito sta nella pagina SEAE, aperta oggi (HTTP 200). Anche il locator era insufficiente: le voci pertinenti sono anche tra le entità.",
+      "local_id": "b08-02"
+    },
+    {
+      "event": "EXT-045",
+      "kind": "hypothesis_link",
+      "proposal": {
+        "hypothesis": "H31",
+        "effect": "context",
+        "why_it": "L'allegato indica società proprietarie e gestrici di navi, alcuni loro azionisti e un assicuratore tra le nuove designazioni."
+      },
+      "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2574/oj/eng",
+      "source_locator": "Allegato, motivazioni delle voci su società armatrici, gestori navali e assicuratore",
+      "evidence_level": "E1",
+      "inference_limit_it": "Contesto soltanto: risposta parziale su armatori e assicuratori; beneficiari finali ultimi e broker non risultano identificati in modo completo.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Effetto 'context' corretto, ma il limite è sbagliato: l'allegato nomina anche azionisti di società armatrici e un assicuratore russo che ha coperto una petroliera già sottoposta a misure. La motivazione va aggiornata; non basta comunque per 'supports'.",
+      "local_id": "b08-03"
+    },
+    {
+      "event": "EXT-045",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-024",
+        "relation": "same_case",
+        "basis_it": "EXT-024 registra 113 designazioni concordate nel regime sull'integrità territoriale; il regolamento del 16 novembre ne adotta 113 nello stesso regime."
+      },
+      "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2574/oj/eng",
+      "source_locator": "Considerando 4",
+      "evidence_level": "E3",
+      "inference_limit_it": "L'atto non cita l'accordo di EXT-024: corrispondenza redazionale fondata su regime, numero e data. Le altre 32 voci sono in EXT-044.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Nessuna fonte aperta cita l'accordo degli ambasciatori: il nesso è redazionale, quindi E1 non è ammesso (massimo E3). La base va rafforzata: EXT-024 registra 113 + 31 + 1 designazioni, e gli atti del 16 novembre contengono esattamente 113 (2026/2574), 31 (2026/2556) e 1 (2026/2546). Lo stesso collegamento manca per EXT-044, che copre le altre 32.",
+      "local_id": "b08-04"
+    },
+    {
+      "event": "EXT-046",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "UA",
+        "predicate": "HA_RIVENDICATO_TRAMITE_SBU",
+        "object": "EXT-046",
+        "caveat_it": "Rivendicazione ufficiale ucraina, di SBU e Stato maggiore; entità dei danni dichiarata da Kyiv e non verificata in modo indipendente."
+      },
+      "source_url": "https://en.interfax.com.ua/news/general/1237738.html",
+      "source_locator": "Capoversi con le citazioni dirette di Stato maggiore e SBU",
+      "evidence_level": "E3",
+      "inference_limit_it": "Citazione diretta riprodotta da agenzia; comunicato originale SBU ad accesso negato (403). Non prova l'estensione dei danni.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Fonte SBU ad accesso negato (403): non utilizzabile. Trovata alternativa accessibile (HTTP 200): Interfax-Ukraine riporta tra virgolette il messaggio Telegram dello SBU e quello dello Stato maggiore. È stampa, quindi E3 e non E2. La rivendicazione non è del solo SBU. Anche president.gov.ua risponde 403.",
+      "local_id": "b08-05"
+    },
+    {
+      "event": "EXT-047",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "FR",
+        "predicate": "HA_CONFERMATO_PERSONALE_MILITARE_IN",
+        "object": "UA",
+        "caveat_it": "Formatori e operatori di manutenzione lontano dal fronte e in numero limitato, secondo il ministro, che esclude la cobelligeranza."
+      },
+      "source_url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/france-5-entretien-de-jean-noel-barrot-0",
+      "source_locator": "Trascrizione, prime risposte sulla presenza di militari francesi in Ucraina",
+      "evidence_level": "E2",
+      "inference_limit_it": "Dichiarazione del governo francese; numero esatto, nome della missione e data d'avvio non sono confermati dal ministro.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Falso che manchi una pagina ufficiale francese: il ministero degli Esteri pubblica la trascrizione dell'intervista a France 5, datata 17 novembre 2026 (aperta oggi, HTTP 200). Il ministro parla di formatori e operatori di manutenzione e risponde sulla sicurezza dei militari. Livello E2, non E3.",
+      "local_id": "b08-06"
+    },
+    {
+      "event": "EXT-048",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EC",
+        "predicate": "HA_PROPOSTO_PRESTITO_A",
+        "object": "UA",
+        "caveat_it": "Proposta legislativa fino a 45 miliardi per il 2027: non è adottata né erogata."
+      },
+      "source_url": "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en",
+      "source_locator": "Capoversi iniziali e sull'iter legislativo",
+      "evidence_level": "E1",
+      "inference_limit_it": "Serve l'approvazione di Parlamento europeo e Consiglio.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b09-00"
+    },
+    {
+      "event": "EXT-048",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-032",
+        "relation": "same_case",
+        "basis_it": "Entrambi riguardano la copertura UE del fabbisogno ucraino 2027, indicato in circa 70 miliardi di euro in tutti e due."
+      },
+      "source_url": "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en",
+      "source_locator": "Capoversi iniziali sul fabbisogno 2027",
+      "evidence_level": "E3",
+      "inference_limit_it": "La fonte non cita la disputa di EXT-032; il nesso è redazionale e non indica che la proposta l'abbia risolta.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "La fonte non cita la disputa di EXT-032: nesso redazionale, quindi E1 non è ammesso. Punto comune verificabile: il fabbisogno di circa 70 miliardi per il 2027 compare sia nella pagina della Commissione sia in EXT-032.",
+      "local_id": "b09-01"
+    },
+    {
+      "event": "EXT-049",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-049",
+        "predicate": "CAMPAGNA_INFORMATICA_CONTRO",
+        "object": "EC",
+        "caveat_it": "Alcune applicazioni disattivate in via preventiva; servizi colpiti non precisati e nessuna attribuzione."
+      },
+      "source_url": "https://audiovisual.ec.europa.eu/de/media/video/I-298222",
+      "source_locator": "Trascrizione, risposte del portavoce su data e misure adottate",
+      "evidence_level": "E1",
+      "inference_limit_it": "Nessun autore o Stato attribuito. Il portavoce conferma l'uso di uno strumento AI pubblicamente disponibile ma non quale; i nomi citati dai giornalisti non sono conferme.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Predicato non sostenuto: il portavoce dice che alcune applicazioni sono state disattivate come misura preventiva, non che fossero coinvolte; alla domanda su quali servizi fossero colpiti non risponde. La fonte sostiene solo una campagna contro la Commissione. Il portavoce conferma però l'uso di uno strumento AI, che il limite taceva.",
+      "local_id": "b09-02"
+    },
+    {
+      "event": "EXT-050",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-050",
+        "predicate": "E_ATTRIBUITO_DALL_INTELLIGENCE_DANESE_A",
+        "object": "RU",
+        "caveat_it": "Valutazione di intelligence (PET) del 20 novembre 2026; non è una sentenza, la responsabilità penale resta da accertare."
+      },
+      "source_url": "https://pet.dk/en/about-pet/news-list/russia-uses-danish-criminal-networks-in-assassination-attempt-on-danish-soil/2026/11/20",
+      "source_locator": "Primo capoverso e sezione sulla valutazione PET",
+      "evidence_level": "E2",
+      "inference_limit_it": "Nessuna responsabilità individuale. Persone coinvolte: person_claim_withheld.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b09-03"
+    },
+    {
+      "event": "EXT-050",
+      "kind": "entity",
+      "proposal": {
+        "local_id": "NEW-ENT-b09-01",
+        "kind": "organization",
+        "name_it": "Loyal to Familia (LTF)",
+        "why_it": "Gruppo criminale vietato richiamato da PET e dalla polizia; assente dall'indice delle entità."
+      },
+      "source_url": "https://pet.dk/en/about-pet/news-list/russia-uses-danish-criminal-networks-in-assassination-attempt-on-danish-soil/2026/11/20",
+      "source_locator": "Primo capoverso; identità confermata anche dal comunicato di Nordsjællands Politi",
+      "evidence_level": "E2",
+      "inference_limit_it": "Alias: sigla LTF in entrambe le fonti ufficiali; altre grafie non verificate. L'entità non implica responsabilità del gruppo in quanto tale.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Identità confermata da PET e Nordsjaellands Politi (entrambe HTTP 200), nessun doppione. Non è però dimostrata indispensabile: l'attribuzione a RU regge senza. PET parla di persone collegate al gruppo, non del gruppo come autore. L'atto che ne dispone il divieto non è stato aperto. Decisione editoriale.",
+      "local_id": "b09-04"
+    },
+    {
+      "event": "EXT-050",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-050",
+        "predicate": "ESECUTORI_PREVISTI_COLLEGATI_SECONDO_PET_A",
+        "object": "NEW-ENT-b09-01",
+        "caveat_it": "PET riferisce il ruolo a persone collegate al gruppo, non al gruppo; subordinata alla nuova entità."
+      },
+      "source_url": "https://pet.dk/en/about-pet/news-list/russia-uses-danish-criminal-networks-in-assassination-attempt-on-danish-soil/2026/11/20",
+      "source_locator": "Primo capoverso",
+      "evidence_level": "E2",
+      "inference_limit_it": "Valutazione di intelligence, non accertamento giudiziario; non descrive un mandato del gruppo. person_claim_withheld.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Il predicato introduce 'membri': PET e polizia parlano di persone collegate o con relazioni con il gruppo, mai di membri. Anche il verso va invertito, perché il soggetto non è il gruppo. Dipende dalla nuova entità, non ancora approvata.",
+      "local_id": "b09-05"
+    },
+    {
+      "event": "EXT-051",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-051",
+        "predicate": "E_ATTRIBUITO_DAL_GOVERNO_POLACCO_A",
+        "object": "RU",
+        "caveat_it": "Attribuzione governativa del 20 novembre; il carattere intenzionale è espresso con cautela e non accertato."
+      },
+      "source_url": "https://notesfrompoland.com/2026/11/20/unidentified-object-hits-poland-amid-russian-attacks-on-western-ukraine/",
+      "source_locator": "Dichiarazioni citate del ministro della Difesa e del primo ministro",
+      "evidence_level": "E3",
+      "inference_limit_it": "Solo stampa. Fonti ufficiali polacche non raggiunte in due tentativi (bbn.gov.pl: errore HTTP/2 INTERNAL_ERROR; gov.pl: timeout, nessun codice HTTP); Reuters HTTP 401.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Il contenuto regge: ministro e primo ministro indicano oggetti russi. Resta solo stampa: gov.pl e bbn.gov.pl non raggiungibili anche oggi (timeout e nessuna risposta, nessun codice HTTP). Non promuovere senza la fonte ufficiale.",
+      "local_id": "b09-06"
+    },
+    {
+      "event": "EXT-052",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EC",
+        "predicate": "HA_PROPOSTO_SANZIONI_CONTRO",
+        "object": "RU",
+        "caveat_it": "Proposta del 22º pacchetto, non adozione."
+      },
+      "source_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
+      "source_locator": "Pagina 1, dichiarazione della presidente",
+      "evidence_level": "E1",
+      "inference_limit_it": "Descrive la proposta al 23 novembre, non le misure poi concordate.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b10-00"
+    },
+    {
+      "event": "EXT-052",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EXT-052",
+        "predicate": "PROPONE_MISURE_SU",
+        "object": "SHADOW",
+        "caveat_it": "Inserimento proposto di ulteriori navi e divieti; non ancora in vigore."
+      },
+      "source_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
+      "source_locator": "Pagina 1, punto sul settore energetico",
+      "evidence_level": "E1",
+      "inference_limit_it": "Nessun elenco delle navi nella fonte.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b10-01"
+    },
+    {
+      "event": "EXT-053",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EU",
+        "predicate": "HA_RISTRETTO_ESPORTAZIONI_VERSO",
+        "object": "RUMIC",
+        "caveat_it": "Restrizioni su 15 entità, non sull'intera base industriale."
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602632",
+      "source_locator": "Considerando 4; allegato",
+      "evidence_level": "E1",
+      "inference_limit_it": "Pagina del Consiglio non raggiunta (HTTP 403 in due tentativi); usato l'atto in EUR-Lex, aperto nel browser. Le entità fanno parte del complesso militare-industriale o hanno legami con esso, secondo il considerando.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b10-02"
+    },
+    {
+      "event": "EXT-054",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "UKINT",
+        "predicate": "HA_ALLERTATO_SU_MINACCE_RUSSE",
+        "object": "UKRLOG",
+        "caveat_it": "Allerta NPSA (parte di MI5) alle imprese britanniche che riforniscono le forze armate ucraine; attribuzione governativa, non accertamento di singoli attacchi."
+      },
+      "source_url": "https://www.gov.uk/government/news/ceos-from-sensitive-sectors-receive-briefings-on-russia-threats",
+      "source_locator": "Capoversi iniziali del comunicato del governo",
+      "evidence_level": "E2",
+      "inference_limit_it": "mi5.gov.uk: HTTP 403 in due tentativi; usato l'equivalente ufficiale gov.uk. Il testo dell'avviso non è stato letto.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b10-03"
+    },
+    {
+      "event": "EXT-055",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "IISS",
+        "predicate": "HA_PUBBLICATO_ANALISI",
+        "object": "EXT-055",
+        "caveat_it": "Analisi di un istituto di ricerca: le operazioni descritte non diventano fatti accertati."
+      },
+      "source_url": "https://smallwarsjournal.com/2026/11/27/russias-unconventional-war-on-europe-sabotage-deterrence-and-future-scenarios/",
+      "source_locator": "Titolo e sintesi del rapporto",
+      "evidence_level": "E3",
+      "inference_limit_it": "Rapporto originale ad accesso negato (iiss.org 403); letta solo la presentazione di terzi. Dati numerici non verificati.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Non è più vero che nessuna fonte sia leggibile: Small Wars Journal (HTTP 200) presenta il rapporto e ne riporta la sintesi, e l'entità IISS esiste già nell'indice. È quindi giustificata almeno la relazione tra editore e pubblicazione. ATTENZIONE: il fix cambia anche kind, da no_link_justified a relationship.",
+      "local_id": "b10-04"
+    },
+    {
+      "event": "EXT-056",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "GB",
+        "predicate": "HA_AGGIORNATO_SANZIONI_CONTRO",
+        "object": "RU",
+        "caveat_it": "17 designazioni amministrative nel regime Russia, fondate su ragionevoli motivi di sospetto; una riguarda un'entità con sede in Togo."
+      },
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf",
+      "source_locator": "Intestazione e motivazioni delle voci",
+      "evidence_level": "E1",
+      "inference_limit_it": "Il soggetto individuale non è trattato (person_claim_withheld).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Caveat errato al plurale: nell'avviso un solo soggetto ha sede fuori dalla Russia (Togo); le altre 15 entità hanno indirizzo russo.",
+      "local_id": "b11-00"
+    },
+    {
+      "event": "EXT-056",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "GB",
+        "predicate": "HA_SANZIONATO_RETI_DI_APPROVVIGIONAMENTO_PER",
+        "object": "RUMIC",
+        "caveat_it": "Qualificazione del governo britannico; riguarda una parte delle 17 voci, tra cui otto fornitori di beni prioritari G7."
+      },
+      "source_url": "https://www.gov.uk/government/news/uk-targets-kremlins-attempts-to-weaponise-space-with-new-round-of-sanctions",
+      "source_locator": "Sommario iniziale e capoverso sulla ripartizione delle 16 entità",
+      "evidence_level": "E2",
+      "inference_limit_it": "Attribuzione del governo che designa, non accertamento giudiziario.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "La fonte non dice che i designati siano fornitori della base industriale militare: parla di otto fornitori di beni della lista prioritaria G7 e, nel sommario, di fornitori e reti di approvvigionamento a sostegno della guerra. L'avviso ufficiale usa una formula ancora più generica. Predicato da attenuare.",
+      "local_id": "b11-01"
+    },
+    {
+      "event": "EXT-057",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EU",
+        "predicate": "HA_CONCORDATO_IMPEGNI_SUI_VISTI_VERSO",
+        "object": "RU",
+        "caveat_it": "Impegni non vincolanti dei ministri sui visti ai cittadini russi; l'attuazione resta nazionale."
+      },
+      "source_url": "https://kyivindependent.com/eu-agrees-on-8-steps-to-choke-off-schengen-visas-for-russians/",
+      "source_locator": "Citazioni dirette del ministro irlandese sugli otto impegni",
+      "evidence_level": "E3",
+      "inference_limit_it": "Solo stampa con citazioni dirette. Pagina del Consiglio: HTTP 403.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "La sostanza regge, ma il predicato parla di restrizioni mentre si tratta di impegni non vincolanti, riferiti ai cittadini russi. Fonte migliore disponibile: il Kyiv Independent (HTTP 200) cita direttamente il ministro che presiedeva il Consiglio. Pagina del Consiglio ancora 403; nessun testo ufficiale aperto.",
+      "local_id": "b11-02"
+    },
+    {
+      "event": "EXT-058",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "EU",
+        "predicate": "HA_DESIGNATO",
+        "object": "SHAHIDKAVEH",
+        "caveat_it": "Misura restrittiva amministrativa, non condanna."
+      },
+      "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2748/oj/eng",
+      "source_locator": "Considerando 2; allegato",
+      "evidence_level": "E1",
+      "inference_limit_it": "Pagina del Consiglio non raggiunta (HTTP 403 in due tentativi); usato l'atto in EUR-Lex, aperto nel browser. Persone fisiche: person_claim_withheld.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b11-03"
+    },
+    {
+      "event": "EXT-058",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "SHAHIDKAVEH",
+        "predicate": "E_GESTITA_SECONDO_UE_DA",
+        "object": "IRGC",
+        "caveat_it": "Tramite il centro elettronico e cyber dell'IRGC, secondo le motivazioni dell'atto."
+      },
+      "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2748/oj/eng",
+      "source_locator": "Allegato, motivazioni",
+      "evidence_level": "E2",
+      "inference_limit_it": "Attribuzione istituzionale dell'UE, non accertamento giudiziario.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b11-04"
+    },
+    {
+      "event": "EXT-058",
+      "kind": "event_link",
+      "proposal": {
+        "event": "EXT-005",
+        "relation": "same_case",
+        "basis_it": "Le motivazioni richiamano l'interruzione della refrigerazione in 700 supermercati francesi, oggetto dell'attribuzione francese in EXT-005."
+      },
+      "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2748/oj/eng",
+      "source_locator": "Allegato, motivazioni",
+      "evidence_level": "E2",
+      "inference_limit_it": "L'atto non riporta la data degli episodi e non estende il nesso alle ondate in altri Stati.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null,
+      "local_id": "b11-05"
+    },
+    {
+      "event": "EXT-058",
+      "kind": "hypothesis_link",
+      "proposal": {
+        "hypothesis": "H23",
+        "effect": "context",
+        "why_it": "L'atto descrive l'inquadramento di Shahid Kaveh nell'IRGC."
+      },
+      "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2748/oj/eng",
+      "source_locator": "Allegato, motivazioni",
+      "evidence_level": "E2",
+      "inference_limit_it": "L'allegato, letto per intero, non nomina NoName057(16) né Z-Pentest e non descrive catene tecniche o finanziarie comuni; l'assenza non prova che non esistano.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Effetto 'context' corretto, ma il limite dichiara una lettura parziale. L'allegato è breve ed è stato letto per intero: non nomina NoName057(16) né Z-Pentest ed elenca altre identità di copertura.",
+      "local_id": "b11-06"
+    },
+    {
+      "event": "EXT-023",
+      "kind": "relationship",
+      "proposal": {
+        "subject": "RU",
+        "predicate": "HA_TENUTO_INCONTRO_DIPLOMATICO_CON",
+        "object": "US",
+        "caveat_it": "Incontro diplomatico riferito nel record; non dimostra coordinamento né accordi."
+      },
+      "source_url": "https://www.aljazeera.com/news/2026/11/6/trump-met-russian-envoy-after-he-appeared-with-melania-trump-and-ukrainians",
+      "source_locator": null,
+      "evidence_level": "E3",
+      "inference_limit_it": "Fonte aperta dal solo revisore; la fonte AP del record non è stata raggiunta.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Voce riscritta dopo il rigetto della precedente; da rileggere sulla fonte.",
+      "local_id": "b12-00"
+    },
+    {
+      "event": "EXT-027",
+      "kind": "hypothesis_link",
+      "proposal": {
+        "hypothesis": "H16",
+        "effect": "context",
+        "why_it": "L'ipotesi include già l'evento: il dato sul traffico di GNL è contesto, non prova di intenti."
+      },
+      "source_url": "https://www.timeslive.co.za/news/world/2026-11-10-hormuz-lng-traffic-in-october-at-highest-since-iran-war-began/",
+      "source_locator": null,
+      "evidence_level": "E3",
+      "inference_limit_it": "Ripubblicazione di un dispaccio Reuters, aperta dal solo revisore.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Voce riscritta dopo il rigetto della precedente; da rileggere sulla fonte.",
+      "local_id": "b12-01"
+    }
+  ]
+}

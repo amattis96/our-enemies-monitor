@@ -21,15 +21,15 @@ const textItems = items.slice(0, 50).map((item) => ({
 }));
 ---
 
-<Base title={ui(lang).navTimeline} lang={lang} wide description={it ? "Cronologia degli eventi documentati, 2007–2026." : "Timeline of documented events, 2007–2026."}>
+<Base title={ui(lang).navTimeline} lang={lang} wide description={it ? "Cronologia degli eventi documentati su ingerenze straniere e minacce ibride in Europa, 2007–2026, con livello di evidenza e fonti." : "Timeline of documented events on foreign interference and hybrid threats in Europe, 2007–2026, with evidence level and sources."}>
   <header class="page-head">
     <p class="kicker">{ui(lang).navExplore}</p>
     <h1>{it ? "Cronologia 2026–2007" : "Timeline 2026–2007"}</h1>
     <p class="lede">
       {
         it
-          ? "Eventi, decisioni, attribuzioni e sentenze riportati nel corpus, dal più recente al più lontano. Le date note solo al mese o all'anno sono segnate come imprecise e non pretendono una posizione esatta. La data dell'attribuzione o della sentenza è una voce distinta dalla data del fatto."
-          : "Events, decisions, attributions and judgments reported in the corpus, from the most recent backwards. Dates known only to the month or year are marked as imprecise and do not claim an exact position. The date of an attribution or judgment is a separate entry from the date of the fact."
+          ? "Eventi, decisioni, attribuzioni e sentenze, dal più recente. Le date note solo al mese o all'anno sono segnate come imprecise. La data di un'attribuzione o sentenza è distinta da quella del fatto."
+          : "Events, decisions, attributions and judgments, most recent first. Dates known only to the month or year are marked as imprecise. The date of an attribution or judgment is separate from the date of the fact."
       }
     </p>
   </header>
@@ -71,6 +71,8 @@ const textItems = items.slice(0, 50).map((item) => ({
   @media (max-width: 759px) {
     .tl-filters {
       position: static;
+      background: none;
+      backdrop-filter: none; /* would trap the open list under the sheet button */
     }
   }
   .tl-field {
@@ -82,10 +84,9 @@ const textItems = items.slice(0, 50).map((item) => ({
     margin: 0;
     padding: 0;
   }
-  .tl-field input[type="search"],
-  .tl-field select {
+  .tl-field > input[type="search"] {
     height: 2.5rem;
-    padding: 0 0.6rem;
+    padding: 0 0.85rem;
     font-size: var(--text-sm);
   }
   .tl-toggles {
@@ -121,7 +122,7 @@ const textItems = items.slice(0, 50).map((item) => ({
     width: 100%;
     background: var(--ink-3);
     opacity: 0.55;
-    border-radius: 2px 2px 0 0;
+    border-radius: var(--radius-1) var(--radius-1) 0 0;
     transition:
       opacity var(--dur-fast) var(--ease-standard),
       background-color var(--dur-fast) var(--ease-standard),
@@ -217,6 +218,15 @@ const textItems = items.slice(0, 50).map((item) => ({
     transition:
       transform var(--dur-base) var(--ease-standard),
       box-shadow var(--dur-base) var(--ease-standard);
+  }
+  .tl-item summary {
+    padding-block: 0.3rem;
+  }
+  @media (max-width: 759px) {
+    .tl-item {
+      margin: var(--space-3) 0;
+      padding: var(--space-2) var(--space-3);
+    }
   }
   .tl-item:hover {
     transform: translateX(3px);

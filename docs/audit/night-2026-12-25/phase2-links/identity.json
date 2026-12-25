@@ -1,0 +1,4012 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "items": [
+    {
+      "entity": "A16Z",
+      "aliases": [
+        {
+          "name": "a16z",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q4034010",
+      "lei": null,
+      "official_website": "https://a16z.com/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q4034010",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "AE",
+      "aliases": [
+        {
+          "name": "UAE",
+          "basis": "sigla"
+        },
+        {
+          "name": "الإمارات العربية المتحدة",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q878",
+      "lei": null,
+      "official_website": "https://u.ae",
+      "country_iso2": "AE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q878",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "AFD",
+      "aliases": [
+        {
+          "name": "AfD",
+          "basis": "sigla"
+        },
+        {
+          "name": "Alternative für Deutschland",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q6721203",
+      "lei": null,
+      "official_website": "https://www.afd.de",
+      "country_iso2": "DE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q6721203",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "AL",
+      "aliases": [
+        {
+          "name": "Republika e Shqipërisë",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q222",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "AL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q222",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il sito proposto è quello della presidenza del Consiglio albanese, non un sito dello Stato. QID corretto."
+    },
+    {
+      "entity": "ALHASSANI",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ALSAADI",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "AO",
+      "aliases": [
+        {
+          "name": "República de Angola",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q916",
+      "lei": null,
+      "official_website": "https://www.governo.gov.ao/",
+      "country_iso2": "AO",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q916",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "AP",
+      "aliases": [
+        {
+          "name": "AP",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q40469",
+      "lei": "549300JTLJBPW24WC760",
+      "official_website": null,
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q40469",
+      "note_it": "LEI controllato su GLEIF (https://api.gleif.org/api/v1/lei-records/549300JTLJBPW24WC760): registrazione LAPSED. Sito non aperto (HTTP 403).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "APT28",
+      "aliases": [
+        {
+          "name": "APT28",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q20757678",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q20757678",
+      "note_it": "Gruppo cyber: nessun paese assegnato, per non tradurre un'attribuzione in attributo anagrafico.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "APT31",
+      "aliases": [
+        {
+          "name": "APT31",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q104416682",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q104416682",
+      "note_it": "Gruppo cyber: nessun paese assegnato, per non tradurre un'attribuzione in attributo anagrafico.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ASML",
+      "aliases": [
+        {
+          "name": "ASML Holding N.V.",
+          "basis": "nome originale"
+        },
+        {
+          "name": "ASM Lithography",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q297879",
+      "lei": "724500Y6DUVHQD6OXN27",
+      "official_website": "https://www.asml.com/en",
+      "country_iso2": "NL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q297879",
+      "note_it": "LEI controllato su GLEIF (https://api.gleif.org/api/v1/lei-records/724500Y6DUVHQD6OXN27).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "AZ",
+      "aliases": [
+        {
+          "name": "Azərbaycan Respublikası",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q227",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "AZ",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q227",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "mfa.gov.az è il sito del Ministero degli Esteri, non un sito dello Stato. QID corretto."
+    },
+    {
+      "entity": "AZBIG",
+      "aliases": [],
+      "wikidata_qid": "Q126852562",
+      "lei": null,
+      "official_website": "https://bakuinitiative.com/",
+      "country_iso2": "AZ",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q126852562",
+      "note_it": "Q126852562 è l’unico dei tre elementi Wikidata omonimi con sito ufficiale (bakuinitiative.com) e sede. Q125983650 e Q126916071 sembrano doppioni interni a Wikidata.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "QID accettabile, ma la nota ometteva un terzo elemento omonimo, Q126916071."
+    },
+    {
+      "entity": "BALTICSENTRY",
+      "aliases": [],
+      "wikidata_qid": "Q131762072",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q131762072",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BATT",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato tematico.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BBT",
+      "aliases": [
+        {
+          "name": "BBT SE",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": "https://www.bbt-se.com/",
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.bbt-se.com/",
+      "note_it": "Trovata solo la voce della galleria (Q697347), non della società BBT SE: QID non assegnato. Sede legale non verificata.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "“Galleria di Base del Brennero” è il nome dell’opera, non della società: alias da togliere. QID assente confermato."
+    },
+    {
+      "entity": "BE",
+      "aliases": [
+        {
+          "name": "Royaume de Belgique",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Koninkrijk België",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Königreich Belgien",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q31",
+      "lei": null,
+      "official_website": "https://www.belgium.be/",
+      "country_iso2": "BE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q31",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BINANCE",
+      "aliases": [],
+      "wikidata_qid": "Q51403327",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q51403327",
+      "note_it": "Wikidata indica gli Emirati Arabi Uniti: sede non confermata da fonte primaria. Sito non verificato (HTTP 202 senza contenuto).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BIS",
+      "aliases": [
+        {
+          "name": "BIS",
+          "basis": "sigla"
+        },
+        {
+          "name": "Bezpečnostní informační služba",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q854461",
+      "lei": null,
+      "official_website": "https://www.bis.cz",
+      "country_iso2": "CZ",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q854461",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BLACK",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Candidati Q142594909 senza descrizione e Q140357912 (riguarda una vicenda, non l'organizzazione).",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BR",
+      "aliases": [
+        {
+          "name": "República Federativa do Brasil",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q155",
+      "lei": null,
+      "official_website": "https://www.gov.br/pt-br",
+      "country_iso2": "BR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q155",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BREXIT",
+      "aliases": [],
+      "wikidata_qid": "Q21812812",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "GB",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q21812812",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BRICS",
+      "aliases": [],
+      "wikidata_qid": "Q243630",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q243630",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BY",
+      "aliases": [
+        {
+          "name": "Беларусь",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Рэспубліка Беларусь",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q184",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "BY",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q184",
+      "note_it": "Sito non aperto (HTTP 403).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "BYD",
+      "aliases": [
+        {
+          "name": "BYD",
+          "basis": "sigla"
+        },
+        {
+          "name": "比亚迪股份有限公司",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q2608329",
+      "lei": "5299005557VL7ULJ7A69",
+      "official_website": "https://www.bydglobal.com/",
+      "country_iso2": "CN",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q2608329",
+      "note_it": "LEI controllato su GLEIF (https://api.gleif.org/api/v1/lei-records/5299005557VL7ULJ7A69).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CABLES",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CANDIRU",
+      "aliases": [],
+      "wikidata_qid": "Q107804119",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "IL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q107804119",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CD",
+      "aliases": [
+        {
+          "name": "DRC",
+          "basis": "sigla"
+        },
+        {
+          "name": "République démocratique du Congo",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q974",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "CD",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q974",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CEUTA",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato/episodio, non un soggetto.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CHANCAY",
+      "aliases": [],
+      "wikidata_qid": "Q26863968",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "PE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q26863968",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CHIPSACT",
+      "aliases": [],
+      "wikidata_qid": "Q110868019",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q110868019",
+      "note_it": "Q110868019 identifica il Regolamento (UE) 2023/1781, cioè il Chips Act adottato nel 2023. Il Chips Act 2.0, compreso nel nome del record, non è coperto.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "La nota era sbagliata: la scheda riporta titolo e CELEX del regolamento adottato, anche se la descrizione parla ancora di proposta. Il QID copre solo una parte del record."
+    },
+    {
+      "entity": "CHNREFINE",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CIVEU",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CMOC",
+      "aliases": [],
+      "wikidata_qid": "Q5099785",
+      "lei": "2549008KG3638J59U652",
+      "official_website": "https://en.cmoc.com/",
+      "country_iso2": "CN",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q5099785",
+      "note_it": "LEI trovato su GLEIF per corrispondenza esatta della ragione sociale (https://api.gleif.org/api/v1/lei-records/2549008KG3638J59U652).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CN",
+      "aliases": [
+        {
+          "name": "PRC",
+          "basis": "sigla"
+        },
+        {
+          "name": "中华人民共和国",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q148",
+      "lei": null,
+      "official_website": "https://english.www.gov.cn/",
+      "country_iso2": "CN",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q148",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "COLDCHAIN",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato; Q592197 è il concetto generico di catena del freddo.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CONTIG",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento dedicato al gruppo Conti. Q104698272 (Wizard Spider) è un attore cyber distinto nella scheda: coincidenza non dimostrata, QID non assegnato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "QID assente corretto; mancava il candidato vicino Q104698272, da non usare come equivalente."
+    },
+    {
+      "entity": "COPYCOP",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "COSCO",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "CN",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Candidato Q26263180 (gruppo China COSCO Shipping). Il record non distingue tra capogruppo e controllate (rilevante per Chancay).",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Il candidato Q26263180 è la capogruppo statale nata nel 2016. La relazione con Chancay riguarda la gestione del porto, dove opera una controllata: giusto non assegnare il QID finché il perimetro non è deciso."
+    },
+    {
+      "entity": "CPS",
+      "aliases": [
+        {
+          "name": "CPS",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q1141790",
+      "lei": null,
+      "official_website": "https://www.cps.gov.uk/",
+      "country_iso2": "GB",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1141790",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CRMA",
+      "aliases": [
+        {
+          "name": "CRMA",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q133592766",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q133592766",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CSIS",
+      "aliases": [
+        {
+          "name": "CSIS",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q1053614",
+      "lei": null,
+      "official_website": "https://www.csis.org/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1053614",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CZ",
+      "aliases": [
+        {
+          "name": "Česká republika",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q213",
+      "lei": null,
+      "official_website": "https://www.czechia.eu/",
+      "country_iso2": "CZ",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q213",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "CZECH_MFA",
+      "aliases": [
+        {
+          "name": "Ministerstvo zahraničních věcí",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q6867005",
+      "lei": null,
+      "official_website": "https://mzv.gov.cz/jnp/",
+      "country_iso2": "CZ",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q6867005",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "DE",
+      "aliases": [
+        {
+          "name": "Bundesrepublik Deutschland",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q183",
+      "lei": null,
+      "official_website": "https://verwaltung.bund.de",
+      "country_iso2": "DE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q183",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "DIALOG",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "DISCOVER",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Q141818438 ha nome corrispondente ma nessuna descrizione. Il corpus lo collega a CANDIRU come vettore: non risultano basi per dichiararlo doppione.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "DOJ",
+      "aliases": [
+        {
+          "name": "DOJ",
+          "basis": "sigla"
+        },
+        {
+          "name": "USDOJ",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q1553390",
+      "lei": null,
+      "official_website": "https://www.justice.gov/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1553390",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "DOPP",
+      "aliases": [],
+      "wikidata_qid": "Q123469357",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q123469357",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EAGLES",
+      "aliases": [],
+      "wikidata_qid": "Q105764703",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q105764703",
+      "note_it": "È una nave (petroliera), pur essendo classificata company nel record.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Il QID è della nave giusta, ma il record ha kind company: una petroliera non è una società."
+    },
+    {
+      "entity": "EASA",
+      "aliases": [
+        {
+          "name": "EASA",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q276255",
+      "lei": null,
+      "official_website": "https://www.easa.europa.eu/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q276255",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EBRD",
+      "aliases": [
+        {
+          "name": "EBRD",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q488981",
+      "lei": "549300HTGDOVDU6OGK19",
+      "official_website": "https://www.ebrd.com/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q488981",
+      "note_it": "Organizzazione internazionale. LEI trovato su GLEIF (https://api.gleif.org/api/v1/lei-records/549300HTGDOVDU6OGK19).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EC",
+      "aliases": [
+        {
+          "name": "EC",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q8880",
+      "lei": null,
+      "official_website": "https://commission.europa.eu/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q8880",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EE",
+      "aliases": [
+        {
+          "name": "Eesti Vabariik",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q191",
+      "lei": null,
+      "official_website": "https://valitsus.ee/",
+      "country_iso2": "EE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q191",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EEAS",
+      "aliases": [
+        {
+          "name": "EEAS",
+          "basis": "sigla"
+        },
+        {
+          "name": "SEAE",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q672941",
+      "lei": null,
+      "official_website": "https://eeas.europa.eu/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q672941",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ELECTCOM",
+      "aliases": [],
+      "wikidata_qid": "Q5354978",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "GB",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q5354978",
+      "note_it": "Sito non verificato (HTTP 403, pagina di controllo).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EMA",
+      "aliases": [
+        {
+          "name": "EMA",
+          "basis": "sigla"
+        },
+        {
+          "name": "European Agency for the Evaluation of Medicinal Products",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q130146",
+      "lei": null,
+      "official_website": "https://www.ema.europa.eu/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q130146",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EMENNET",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ENISA",
+      "aliases": [
+        {
+          "name": "ENISA",
+          "basis": "sigla"
+        },
+        {
+          "name": "European Network and Information Security Agency",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q1377194",
+      "lei": null,
+      "official_website": "https://www.enisa.europa.eu/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1377194",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EPRS",
+      "aliases": [
+        {
+          "name": "EPRS",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q55394398",
+      "lei": null,
+      "official_website": "https://research.europarl.europa.eu/home.html",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q55394398",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ES",
+      "aliases": [
+        {
+          "name": "Reino de España",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q29",
+      "lei": null,
+      "official_website": "https://administracion.gob.es/",
+      "country_iso2": "ES",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q29",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EU",
+      "aliases": [
+        {
+          "name": "EU",
+          "basis": "sigla"
+        },
+        {
+          "name": "UE",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q458",
+      "lei": null,
+      "official_website": "https://european-union.europa.eu/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q458",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EU24",
+      "aliases": [],
+      "wikidata_qid": "Q70253009",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q70253009",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EUDEF",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EUENERGY",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EUENVOYS",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Candidato Q780116 (COREPER, organo del Consiglio): il record indica le persone/rappresentanti, non è certo che coincidano.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "L’alias COREPER afferma proprio l’equivalenza che la nota dichiara non certa: da togliere."
+    },
+    {
+      "entity": "EUPARTIES",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato; Q24649 è il concetto di partito politico europeo, non questo insieme.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EUROPARL",
+      "aliases": [],
+      "wikidata_qid": "Q8889",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q8889",
+      "note_it": "Sito non aperto (HTTP 403).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EUROPORTS",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EVRAZIA",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "EW841",
+      "aliases": [
+        {
+          "name": "841-й центр радиоэлектронной борьбы",
+          "basis": "nome originale"
+        },
+        {
+          "name": "841st Separate EW Center",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q141474359",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q141474359",
+      "note_it": "Elemento Wikidata dell’841º centro della Flotta del Baltico, con sede a Yantarny (Kaliningrad).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "QID mancato: Q141474359 corrisponde per nome, natura (unità militare russa) e attività (guerra elettronica)."
+    },
+    {
+      "entity": "FALSOS",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "FI",
+      "aliases": [
+        {
+          "name": "Suomen tasavalta",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Republiken Finland",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q33",
+      "lei": null,
+      "official_website": "https://finland.fi/",
+      "country_iso2": "FI",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q33",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "FIDELITY",
+      "aliases": [
+        {
+          "name": "FMR LLC",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q1411292",
+      "lei": "6X064LF7Y6B4DKF2GZ26",
+      "official_website": null,
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1411292",
+      "note_it": "Nome breve del record abbinato a Fidelity Investments (FMR LLC); LEI controllato su GLEIF (https://api.gleif.org/api/v1/lei-records/6X064LF7Y6B4DKF2GZ26). Sito non aperto (HTTP 403).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "FOXTROT",
+      "aliases": [],
+      "wikidata_qid": "Q118733663",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q118733663",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "FR",
+      "aliases": [
+        {
+          "name": "République française",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q142",
+      "lei": null,
+      "official_website": "https://www.service-public.gouv.fr/",
+      "country_iso2": "FR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q142",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "FRELEC",
+      "aliases": [],
+      "wikidata_qid": "Q127588360",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "FR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q127588360",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "FRJ",
+      "aliases": [],
+      "wikidata_qid": "Q671680",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "FR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q671680",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "FR_MFA",
+      "aliases": [
+        {
+          "name": "ministère de l'Europe et des Affaires étrangères",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q789848",
+      "lei": null,
+      "official_website": "https://www.diplomatie.gouv.fr/en",
+      "country_iso2": "FR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q789848",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "G7",
+      "aliases": [],
+      "wikidata_qid": "Q1764511",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1764511",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "g7italy.it è il sito della presidenza italiana, non un sito permanente del G7. QID corretto."
+    },
+    {
+      "entity": "GATES",
+      "aliases": [],
+      "wikidata_qid": "Q42429771",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q42429771",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GB",
+      "aliases": [
+        {
+          "name": "UK",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q145",
+      "lei": null,
+      "official_website": "https://www.gov.uk/",
+      "country_iso2": "GB",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q145",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GELEC",
+      "aliases": [],
+      "wikidata_qid": "Q108761711",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "DE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q108761711",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GILL",
+      "aliases": [],
+      "wikidata_qid": "Q16945593",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q16945593",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GNSS",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato tecnico.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GRAPHITE",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Prodotto software collegato a PARAGON nel corpus; non è un doppione. Nessun abbinamento Wikidata trovato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GRU",
+      "aliases": [
+        {
+          "name": "ГРУ",
+          "basis": "nome originale"
+        },
+        {
+          "name": "GRU",
+          "basis": "traslitterazione"
+        }
+      ],
+      "wikidata_qid": "Q115782",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q115782",
+      "note_it": "Sito non aperto (timeout).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GRU29155",
+      "aliases": [],
+      "wikidata_qid": "Q70389486",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q70389486",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GUGI",
+      "aliases": [
+        {
+          "name": "GUGI",
+          "basis": "sigla"
+        },
+        {
+          "name": "Главное управление глубоководных исследований Министерства обороны Российской Федерации",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q61360193",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q61360193",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "GVA",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HAIMAI",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HAL9001",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessuna corrispondenza su Wikidata o GLEIF.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HAPSBURG",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Q65237883 ha nome corrispondente ma nessuna descrizione né tipo.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HAYI",
+      "aliases": [],
+      "wikidata_qid": "Q138685981",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q138685981",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HEALTH",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HELSINKICOURT",
+      "aliases": [
+        {
+          "name": "Helsingin käräjäoikeus",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q11862158",
+      "lei": null,
+      "official_website": "https://www.tuomioistuimet.fi/tuomioistuimet/helsingin-karajaoikeus/",
+      "country_iso2": "FI",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q11862158",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "URL con porta :443 superflua. QID corretto."
+    },
+    {
+      "entity": "HERITAGE",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nome generico: su GLEIF nessuna corrispondenza sicura.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HORMUZ",
+      "aliases": [],
+      "wikidata_qid": "Q79883",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q79883",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "HSE",
+      "aliases": [
+        {
+          "name": "HSE",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q5690681",
+      "lei": null,
+      "official_website": "https://www.hse.ie/",
+      "country_iso2": "IE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q5690681",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ICC",
+      "aliases": [
+        {
+          "name": "ICC",
+          "basis": "sigla"
+        },
+        {
+          "name": "CPI",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q47488",
+      "lei": null,
+      "official_website": "https://icc-cpi.int",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q47488",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "IEA",
+      "aliases": [
+        {
+          "name": "IEA",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q826700",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q826700",
+      "note_it": "Sito non aperto (HTTP 403).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "IISS",
+      "aliases": [
+        {
+          "name": "IISS",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q1206709",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "GB",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1206709",
+      "note_it": "Sito non aperto (HTTP 403).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "IL",
+      "aliases": [
+        {
+          "name": "ישראל",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q801",
+      "lei": null,
+      "official_website": "https://www.gov.il/",
+      "country_iso2": "IL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q801",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "INTELLEXA",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "La ricerca restituisce solo Cytrox (Q122775553), soggetto diverso.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "IPI",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "IR",
+      "aliases": [
+        {
+          "name": "جمهوری اسلامی ایران",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q794",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "IR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q794",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "president.ir è il sito della presidenza, non un sito dello Stato. QID corretto."
+    },
+    {
+      "entity": "IRGC",
+      "aliases": [
+        {
+          "name": "IRGC",
+          "basis": "sigla"
+        },
+        {
+          "name": "سپاه پاسداران انقلاب اسلامی",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q271110",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "IR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q271110",
+      "note_it": "Sito non verificato (errore di certificato TLS).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "IRIS2",
+      "aliases": [
+        {
+          "name": "IRIS2",
+          "basis": "sigla"
+        },
+        {
+          "name": "Infrastructure for Resilience, Interconnectivity and Security by Satellite",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q115266452",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q115266452",
+      "note_it": "SpaceRISE non è trattato come alias: non coincide con il nome del programma.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Il QID copre il programma IRIS², non il consorzio SpaceRISE citato nel nome del record."
+    },
+    {
+      "entity": "ISREMB",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "IL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Q10538001 descrive l'edificio, non la rappresentanza diplomatica. Il paese indicato è lo Stato rappresentato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "JIANG",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "KAPO",
+      "aliases": [
+        {
+          "name": "KAPO",
+          "basis": "sigla"
+        },
+        {
+          "name": "Kaitsepolitseiamet",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q1721811",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "EE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1721811",
+      "note_it": "Sito non aperto (HTTP 403).",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "KERIMOV",
+      "aliases": [],
+      "wikidata_qid": "Q447250",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q447250",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "KOUL",
+      "aliases": [],
+      "wikidata_qid": "Q14476134",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q14476134",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "LEE",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "LITHCOERCION",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata identificato per il dossier.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "LNG",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Wikidata ha l’elemento sulla sostanza (Q358333), non sul mercato: QID non assegnato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "LNG e GNL indicano la sostanza, non il mercato descritto dal record: alias da togliere."
+    },
+    {
+      "entity": "LOBITO",
+      "aliases": [],
+      "wikidata_qid": "Q137261233",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q137261233",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "LT",
+      "aliases": [
+        {
+          "name": "Lietuva",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q37",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "LT",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q37",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MA",
+      "aliases": [],
+      "wikidata_qid": "Q1028",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "MA",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1028",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MAJID",
+      "aliases": [],
+      "wikidata_qid": "Q118477652",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q118477652",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MAJIDOV",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MAKSIMENKO",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MANAFORT",
+      "aliases": [],
+      "wikidata_qid": "Q3371760",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q3371760",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MAR",
+      "aliases": [],
+      "wikidata_qid": "Q126923561",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q126923561",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MATRY",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata pertinente tra i risultati.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MD",
+      "aliases": [
+        {
+          "name": "Republica Moldova",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q217",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "MD",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q217",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MED",
+      "aliases": [],
+      "wikidata_qid": "Q1859524",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1859524",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "META",
+      "aliases": [
+        {
+          "name": "Meta Platforms, Inc.",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q380",
+      "lei": "BQ4BKCS1HXDV9HN80Z93",
+      "official_website": "https://www.meta.com/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q380",
+      "note_it": "LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MILREM",
+      "aliases": [],
+      "wikidata_qid": "Q65262297",
+      "lei": null,
+      "official_website": "https://milremrobotics.com/",
+      "country_iso2": "EE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q65262297",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MOHAJERI",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MOIS",
+      "aliases": [
+        {
+          "name": "MOIS",
+          "basis": "sigla"
+        },
+        {
+          "name": "وزارت اطلاعات جمهوری اسلامی ایران",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q1365657",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "IR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1365657",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MOLDELEC",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "MD",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Il dossier copre 2024-2025; Q104821709 riguarda solo le presidenziali 2024.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MOLDP",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato di reti: nessun elemento Wikidata identificato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "MUSK",
+      "aliases": [],
+      "wikidata_qid": "Q317521",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q317521",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "NATLAND",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "NATO",
+      "aliases": [
+        {
+          "name": "OTAN",
+          "basis": "sigla"
+        },
+        {
+          "name": "North Atlantic Treaty Organization",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q7184",
+      "lei": null,
+      "official_website": "https://nato.int",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q7184",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "NDB",
+      "aliases": [
+        {
+          "name": "NDB",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q8579145",
+      "lei": null,
+      "official_website": "https://www.ndb.int",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q8579145",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "NEWNEW",
+      "aliases": [
+        {
+          "name": "IMO 9313204",
+          "basis": "sigla"
+        },
+        {
+          "name": "Reinbek",
+          "basis": "nome precedente"
+        },
+        {
+          "name": "Baltic Fulmar",
+          "basis": "nome precedente"
+        },
+        {
+          "name": "Cast Prestige",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q52375347",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q52375347",
+      "note_it": "Nave; bandiera non rilevata nei dati aperti.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Il QID è della nave giusta, ma il record ha kind company. Il numero IMO è un identificativo, non una sigla."
+    },
+    {
+      "entity": "NONAME057",
+      "aliases": [
+        {
+          "name": "NoName05716",
+          "basis": "altra denominazione"
+        }
+      ],
+      "wikidata_qid": "Q115793742",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q115793742",
+      "note_it": "Sito non aperto.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Variante grafica, non traslitterazione. QID corretto."
+    },
+    {
+      "entity": "NSO",
+      "aliases": [
+        {
+          "name": "NSO",
+          "basis": "sigla"
+        },
+        {
+          "name": "NSO Group Technologies Ltd.",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q26701567",
+      "lei": null,
+      "official_website": "https://www.nsogroup.com",
+      "country_iso2": "IL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q26701567",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "NVIDIA",
+      "aliases": [
+        {
+          "name": "NVIDIA Corporation",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q182477",
+      "lei": "549300S4KLFTLO7GSQ80",
+      "official_website": "https://www.nvidia.com/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q182477",
+      "note_it": "LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "OFAC",
+      "aliases": [
+        {
+          "name": "Office of Foreign Assets Control",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q1620015",
+      "lei": null,
+      "official_website": "https://ofac.treasury.gov/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1620015",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "OILMARKET",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Mercato aggregato: nessun QID assegnato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "OPCW",
+      "aliases": [
+        {
+          "name": "OIAC",
+          "basis": "sigla"
+        },
+        {
+          "name": "Organisation for the Prohibition of Chemical Weapons",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q842490",
+      "lei": null,
+      "official_website": "https://www.opcw.org/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q842490",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PALANTIR",
+      "aliases": [
+        {
+          "name": "Palantir Technologies Inc.",
+          "basis": "nome originale"
+        },
+        {
+          "name": "PLTR",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q2047336",
+      "lei": "549300UVN46B3BBDHO85",
+      "official_website": "https://www.palantir.com/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q2047336",
+      "note_it": "LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PAPER",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata trovato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PAPP",
+      "aliases": [],
+      "wikidata_qid": "Q111036212",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q111036212",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PARACRIM",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Categoria aggregata: nessun QID.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PARAGON",
+      "aliases": [],
+      "wikidata_qid": "Q134275982",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "IL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q134275982",
+      "note_it": "Paese ricavato dalla descrizione Wikidata.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PARTYREG",
+      "aliases": [
+        {
+          "name": "Партія регіонів",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Party of the Regions",
+          "basis": "altra denominazione"
+        }
+      ],
+      "wikidata_qid": "Q4266",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "UA",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q4266",
+      "note_it": "Sito indicato da Wikidata non aperto.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "“Party of the Regions” è una variante inglese, non una traslitterazione. QID corretto."
+    },
+    {
+      "entity": "PE",
+      "aliases": [
+        {
+          "name": "República del Perú",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q419",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "PE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q419",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PEGASUS",
+      "aliases": [],
+      "wikidata_qid": "Q26734737",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q26734737",
+      "note_it": "L’elemento è un software spia di NSO Group; il record ha kind organization. Non è un doppione di NSO.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Il QID identifica lo spyware giusto, coerente con la relazione “NSO produce Pegasus”. È un prodotto: sbagliato il kind organization del record, non il QID."
+    },
+    {
+      "entity": "PL",
+      "aliases": [
+        {
+          "name": "Polska",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q36",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "PL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q36",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PORTALK",
+      "aliases": [
+        {
+          "name": "Réseau Portal Kombat",
+          "basis": "altra denominazione"
+        },
+        {
+          "name": "Pravda network",
+          "basis": "altra denominazione"
+        }
+      ],
+      "wikidata_qid": "Q124709119",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q124709119",
+      "note_it": "Wikidata tratta Portal Kombat e Pravda network come lo stesso elemento.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Portal Kombat è alias esplicito della scheda: QID confermato. “Pravda network” non è un nome originale."
+    },
+    {
+      "entity": "PROTEST26",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato di eventi: nessun QID.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PSB",
+      "aliases": [
+        {
+          "name": "PSB",
+          "basis": "sigla"
+        },
+        {
+          "name": "Промсвязьбанк",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q649100",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q649100",
+      "note_it": "Sito non incluso: errore di certificato TLS.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PT",
+      "aliases": [
+        {
+          "name": "República Portuguesa",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q45",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "PT",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q45",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "PUTIN",
+      "aliases": [],
+      "wikidata_qid": "Q7747",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q7747",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "QA",
+      "aliases": [],
+      "wikidata_qid": "Q846",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "QA",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q846",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "QHOLD",
+      "aliases": [
+        {
+          "name": "Qatar Holding LLC",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q135242003",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q135242003",
+      "note_it": "Controllata di Qatar Investment Authority (Q1571175), che è un ente diverso.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "La nota era sbagliata: Q135242003 ha etichetta (lingua mul) “Qatar Holding”, alias “Qatar Holding LLC” e proprietario Qatar Investment Authority."
+    },
+    {
+      "entity": "RAFFAIR",
+      "aliases": [],
+      "wikidata_qid": "Q1427413",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "GB",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1427413",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "READINESS",
+      "aliases": [
+        {
+          "name": "ReArm Europe",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q133020202",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q133020202",
+      "note_it": "L’elemento riguarda Readiness 2030; la copertura di SAFE non è verificata.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "REE",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Q428788 copre solo i magneti, non le terre rare: QID non assegnato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "REPOWER",
+      "aliases": [],
+      "wikidata_qid": "Q111529850",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q111529850",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "RHEIN",
+      "aliases": [
+        {
+          "name": "Rheinmetall Aktiengesellschaft",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Rheinmetall-Borsig AG",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q161544",
+      "lei": "5299001OU9CSE29O6S05",
+      "official_website": "https://www.rheinmetall.com/en",
+      "country_iso2": "DE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q161544",
+      "note_it": "LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "RO",
+      "aliases": [
+        {
+          "name": "România",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q218",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RO",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q218",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ROKH",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata pertinente.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ROMELEC",
+      "aliases": [],
+      "wikidata_qid": "Q84029141",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RO",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q84029141",
+      "note_it": "Verificare la distinzione dalla ripetizione del voto nel 2025.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "ROSSTAT",
+      "aliases": [
+        {
+          "name": "Росстат",
+          "basis": "sigla"
+        },
+        {
+          "name": "Федеральная служба государственной статистики",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Goskomstat",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q2624680",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q2624680",
+      "note_it": "Sito non incluso: errore di certificato TLS.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "RU",
+      "aliases": [
+        {
+          "name": "Россия",
+          "basis": "nome originale"
+        },
+        {
+          "name": "Российская Федерация",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q159",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q159",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "RUMIC",
+      "aliases": [],
+      "wikidata_qid": "Q4329663",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q4329663",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "RUSANCTIONS",
+      "aliases": [],
+      "wikidata_qid": "Q17373979",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q17373979",
+      "note_it": "L’elemento copre le sanzioni internazionali legate alla guerra dal 2014, perimetro forse più ampio.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "RU_GAS",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata trovato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "RU_PRESS",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Voce aggregata (RT e Sputnik): nessun QID unico.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SA",
+      "aliases": [
+        {
+          "name": "المملكة العربية السعودية",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q851",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "SA",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q851",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SANDWORM",
+      "aliases": [
+        {
+          "name": "Military Unit 74455",
+          "basis": "altra denominazione"
+        },
+        {
+          "name": "Sandworm Team",
+          "basis": "altra denominazione"
+        },
+        {
+          "name": "Voodoo Bear",
+          "basis": "altra denominazione"
+        },
+        {
+          "name": "Iron Viking",
+          "basis": "altra denominazione"
+        }
+      ],
+      "wikidata_qid": "Q100605916",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q100605916",
+      "note_it": "Unità GRU 74455, distinta da APT28 (Fancy Bear). La scheda Wikidata la dice anche parte di Fancy Bear: dato da non importare. Paese lasciato unknown: dipende da attribuzione.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "QID corretto (la scheda riporta l’unità 74455). Gli alias sono nomi dati da analisti o traduzioni, non nomi originali."
+    },
+    {
+      "entity": "SDA",
+      "aliases": [
+        {
+          "name": "SDA",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q140800522",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "RU",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q140800522",
+      "note_it": "Paese da Wikidata; non implica direzione statale, che è un’attribuzione separata.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "QID mancato: Q140800522 ha nome identico, alias SDA, tipo agenzia di pubbliche relazioni e paese Russia. La sola assenza di descrizione non bastava a scartarlo."
+    },
+    {
+      "entity": "SEMICON",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Categoria di prodotto: nessun QID assegnato al dossier.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SEQUOIA",
+      "aliases": [],
+      "wikidata_qid": "Q1852025",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1852025",
+      "note_it": "Sito non incluso: la richiesta risponde 308.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SHADOW",
+      "aliases": [],
+      "wikidata_qid": "Q131537824",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q131537824",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SHAHIDKAVEH",
+      "aliases": [],
+      "wikidata_qid": "Q142097764",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q142097764",
+      "note_it": "Paese unknown: il legame statale è un’attribuzione.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SHOR",
+      "aliases": [],
+      "wikidata_qid": "Q4526147",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q4526147",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SOB",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": null,
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SPACEX",
+      "aliases": [
+        {
+          "name": "Space Exploration Technologies Corp.",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q193701",
+      "lei": "549300B9WLO96RQCXP87",
+      "official_website": "https://spacex.com",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q193701",
+      "note_it": "LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "SPAM",
+      "aliases": [
+        {
+          "name": "Dragonbridge",
+          "basis": "altra denominazione"
+        },
+        {
+          "name": "Storm-1376",
+          "basis": "altra denominazione"
+        },
+        {
+          "name": "Taizi Flood",
+          "basis": "altra denominazione"
+        }
+      ],
+      "wikidata_qid": "Q125885660",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q125885660",
+      "note_it": "Alias di analisti riportati da Wikidata.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Nomi assegnati da analisti, non nomi originali. QID corretto."
+    },
+    {
+      "entity": "STARLINK",
+      "aliases": [],
+      "wikidata_qid": "Q127785902",
+      "lei": null,
+      "official_website": "https://www.starlink.com/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q127785902",
+      "note_it": "Elemento della divisione di SpaceX; la costellazione è Q19867977. Collegata a SpaceX, non doppione.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "STARSHIELD",
+      "aliases": [],
+      "wikidata_qid": "Q115576467",
+      "lei": null,
+      "official_website": "https://www.spacex.com/starshield/",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q115576467",
+      "note_it": "L’elemento descrive una serie di satelliti, non una società.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Prodotto contro azienda: il QID è una famiglia di satelliti, il record ha kind company. La scheda dà solo il paese d’origine del prodotto, non una sede."
+    },
+    {
+      "entity": "STORM",
+      "aliases": [],
+      "wikidata_qid": "Q130713785",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q130713785",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "STRUCTURA",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata pertinente.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TEAMJORGE",
+      "aliases": [],
+      "wikidata_qid": "Q116785957",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "IL",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q116785957",
+      "note_it": "Ragione sociale riportata da Wikidata non inclusa tra gli alias: da verificare su fonte primaria.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TELEGRAM",
+      "aliases": [],
+      "wikidata_qid": "Q32049814",
+      "lei": null,
+      "official_website": "https://telegram.org",
+      "country_iso2": "AE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q32049814",
+      "note_it": "Elemento del soggetto operatore (Telegram FZ-LLC), tipizzato come non profit; il servizio è Q15616276.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Piattaforma contro società: il QID è Telegram FZ-LLC, coerente con kind company, ma le relazioni del record usano Telegram come piattaforma (Q15616276). La scheda è contraddittoria: non profit e insieme società privata."
+    },
+    {
+      "entity": "TESLA",
+      "aliases": [
+        {
+          "name": "Tesla, Inc.",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q478214",
+      "lei": "54930043XZGB27CTOV49",
+      "official_website": null,
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q478214",
+      "note_it": "Sito non incluso: la richiesta risponde 403. LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TIGERWEB",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata trovato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TIKTOK",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": "https://tiktok.com",
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids=Q48938223&props=labels%7Cdescriptions&languages=en",
+      "note_it": "Q48938223 è la piattaforma. Società candidate: TikTok Inc. (Q141009853) e TikTok Limited (Q138874246). Il soggetto inteso va deciso.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Piattaforma contro società: Q48938223 non è una società, mentre il record ha kind company. Esistono almeno due società distinte e il record non dice quale."
+    },
+    {
+      "entity": "TOMALES",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata pertinente.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TR",
+      "aliases": [
+        {
+          "name": "Türkiye",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q43",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "TR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q43",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TRUMP",
+      "aliases": [],
+      "wikidata_qid": "Q22686",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q22686",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TSMC",
+      "aliases": [
+        {
+          "name": "台灣積體電路製造股份有限公司",
+          "basis": "nome originale"
+        },
+        {
+          "name": "台積電",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q713418",
+      "lei": "549300KB6NK5SBD14S87",
+      "official_website": null,
+      "country_iso2": "TW",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q713418",
+      "note_it": "Sito non incluso: la richiesta risponde 403. LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TUR_BRA_MOR",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato di mercati: nessun QID.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "TW",
+      "aliases": [
+        {
+          "name": "中華民國",
+          "basis": "nome originale"
+        },
+        {
+          "name": "ROC",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q865",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "TW",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q865",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "UA",
+      "aliases": [
+        {
+          "name": "Україна",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q212",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "UA",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q212",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "UFWD",
+      "aliases": [
+        {
+          "name": "UFWD",
+          "basis": "sigla"
+        },
+        {
+          "name": "中共中央统战部",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q3274087",
+      "lei": null,
+      "official_website": "https://www.zytzb.gov.cn/",
+      "country_iso2": "CN",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q3274087",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il sito reindirizza a https. QID corretto."
+    },
+    {
+      "entity": "UKINT",
+      "aliases": [
+        {
+          "name": "Security Service",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q210175",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "GB",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q210175",
+      "note_it": "Q210175 identifica solo MI5, mentre il record dice anche intelligence del Regno Unito. Sito: risposta 403.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Q210175 è solo MI5; “intelligence del Regno Unito” comprende altri enti. Il record va ristretto a MI5 oppure lasciato senza QID."
+    },
+    {
+      "entity": "UKRLOG",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Aggregato logistico: nessun QID.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "UK_BUNDESTAG",
+      "aliases": [
+        {
+          "name": "Deutscher Bundestag",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q154797",
+      "lei": null,
+      "official_website": "https://www.bundestag.de/",
+      "country_iso2": "DE",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q154797",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "US",
+      "aliases": [
+        {
+          "name": "USA",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q30",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q30",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "VIASAT",
+      "aliases": [
+        {
+          "name": "Viasat Inc.",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q7924358",
+      "lei": "UFC8NYMNFSYIHNSM2I38",
+      "official_website": "https://www.viasat.com/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q7924358",
+      "note_it": "QID e LEI della società Viasat, non del satellite KA-SAT. LEI verificato su GLEIF.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Il sito reindirizza a https. Il QID è della società, coerente con kind company; KA-SAT, citato nel nome, è un satellite distinto."
+    },
+    {
+      "entity": "VIGINUM",
+      "aliases": [
+        {
+          "name": "Service de vigilance et de protection contre les ingérences numériques étrangères",
+          "basis": "nome originale"
+        }
+      ],
+      "wikidata_qid": "Q107398134",
+      "lei": null,
+      "official_website": "https://www.sgdsn.gouv.fr/notre-organisation/composantes/service-de-vigilance-et-protection-contre-les-ingerences-numeriques",
+      "country_iso2": "FR",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q107398134",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "VLAAH",
+      "aliases": [],
+      "wikidata_qid": "Q12731069",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q12731069",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "VOE",
+      "aliases": [],
+      "wikidata_qid": "Q125252667",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q125252667",
+      "note_it": "Q125252667 è la testata/rete. Elementi distinti: Voice of Europe s.r.o. (Q125209952, società ceca indicata come sanzionata), The Voice of Europe B.V. (Q125292950), agenzia (Q126209518).",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Il QID regge per le relazioni sulla rete, ma il record compare anche come soggetto sanzionato e la scheda che porta le sanzioni è quella della società ceca. La descrizione Wikidata contiene accuse: non importarla."
+    },
+    {
+      "entity": "VOL",
+      "aliases": [],
+      "wikidata_qid": "Q30961751",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q30961751",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "VYCAP",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Nessun elemento Wikidata trovato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "WAGNER",
+      "aliases": [
+        {
+          "name": "ЧВК «Вагнер»",
+          "basis": "nome originale"
+        },
+        {
+          "name": "PMC Wagner",
+          "basis": "altra denominazione"
+        }
+      ],
+      "wikidata_qid": "Q36597284",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q36597284",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "“PMC Wagner” è una traduzione, non una traslitterazione. Il QID copre il Gruppo Wagner, non i “collegati” citati nel record."
+    },
+    {
+      "entity": "WTO",
+      "aliases": [
+        {
+          "name": "OMC",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q7825",
+      "lei": null,
+      "official_website": "https://wto.org",
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q7825",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "X",
+      "aliases": [
+        {
+          "name": "Twitter",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q117617480",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q117617480",
+      "note_it": "X Corp., società. La piattaforma è Q918; Twitter, Inc. (Q1390577) è la società precedente, confluita in X Corp. nel 2023.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Piattaforma contro società: Q918 è il servizio, ma il record ha kind company e relazioni societarie (controllo, acquisizione, sanzione DSA). Gli impegni del 2022 riguardavano però Twitter, Inc. e altre relazioni la piattaforma: il record mescola tre soggetti."
+    },
+    {
+      "entity": "XAI",
+      "aliases": [
+        {
+          "name": "X.AI Corp.",
+          "basis": "altra denominazione"
+        },
+        {
+          "name": "SpaceXAI",
+          "basis": "altra denominazione"
+        }
+      ],
+      "wikidata_qid": "Q120599684",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q120599684",
+      "note_it": "Elemento confermato da sito x.ai, fondatore e prodotto Grok. L’etichetta inglese attuale è “SpaceX Super Intelligence”; altre lingue usano SpaceXAI.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "QID corretto nonostante l’etichetta insolita. “SpaceXAI” non è una traslitterazione e la ragione sociale non risulta su GLEIF."
+    },
+    {
+      "entity": "XDSA",
+      "aliases": [],
+      "wikidata_qid": null,
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "not_applicable",
+      "possible_duplicate_of": null,
+      "source_url": null,
+      "note_it": "Dossier normativo: nessun QID assegnato.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "YANUKOVYCH",
+      "aliases": [],
+      "wikidata_qid": "Q1459658",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q1459658",
+      "note_it": null,
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": null
+    },
+    {
+      "entity": "YIPENG",
+      "aliases": [
+        {
+          "name": "伊鹏3",
+          "basis": "nome originale"
+        },
+        {
+          "name": "IMO 9224984",
+          "basis": "sigla"
+        },
+        {
+          "name": "Leda",
+          "basis": "nome precedente"
+        },
+        {
+          "name": "Avra",
+          "basis": "nome precedente"
+        }
+      ],
+      "wikidata_qid": "Q117023033",
+      "lei": null,
+      "official_website": null,
+      "country_iso2": null,
+      "country_status": "unknown",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q117023033",
+      "note_it": "Nave; bandiera non rilevata nei dati aperti.",
+      "outcome": "proposed",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Il QID è della nave giusta, ma il record ha kind company. Il numero IMO è un identificativo, non una sigla."
+    },
+    {
+      "entity": "YOUTUBE",
+      "aliases": [
+        {
+          "name": "YT",
+          "basis": "sigla"
+        }
+      ],
+      "wikidata_qid": "Q112247183",
+      "lei": null,
+      "official_website": "https://www.youtube.com/",
+      "country_iso2": "US",
+      "country_status": "proposed",
+      "possible_duplicate_of": null,
+      "source_url": "https://www.wikidata.org/wiki/Q112247183",
+      "note_it": "YouTube LLC, società controllata da Google. La piattaforma è Q866.",
+      "outcome": "needs_review",
+      "reviewer_verdict": "needs_review",
+      "reviewer_objection_it": "Piattaforma contro società: Q866 è il servizio, mentre il record ha kind company. Confermare che il soggetto inteso sia la società."
+    }
+  ]
+}

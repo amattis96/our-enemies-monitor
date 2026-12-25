@@ -13,22 +13,25 @@
   "valid_to": null,
   "primary_url": null,
   "caveat": {
-    "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
-    "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
+    "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori. L'avviso ufficiale irlandese identifica il ransomware Conti, non il gruppo come autore.",
+    "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors. The official Irish alert identifies the Conti ransomware, not the group as the author."
   },
   "sources": [
     "S06",
     "S00",
-    "S03"
+    "S03",
+    "WEB-EXT-124"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): limit of the official source stated (WEB-EXT-124)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "3a020bf03353aa3c",
-        "target_hash": "6ffe930bb372f68c"
+        "source_hash": "8fab81c6464a035a",
+        "target_hash": "b85f8a23ddaf41cb"
       }
     }
   },
