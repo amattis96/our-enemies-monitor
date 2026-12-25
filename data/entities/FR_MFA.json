@@ -7,10 +7,15 @@
   },
   "domain": "institutional",
   "country": null,
+  "external_ids": {
+    "wikidata_qid": "Q789848",
+    "official_website": "https://www.diplomatie.gouv.fr/en"
+  },
   "review": {
     "status": "needs_review",
     "notes": [
-      "Created for Fonte_09."
+      "Created for Fonte_09.",
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata; not reviewed by a person."
     ],
     "translations": {
       "en": {
