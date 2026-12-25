@@ -2,6 +2,7 @@
 import { choose, languageFromParam, languagePaths } from "../../../../../src/site/i18n.ts";
 import { projectLaboratory } from "../../../../../src/site/laboratory.ts";
 import { buildSituationRoom } from "../../../../../src/site/stix.ts";
+import Icon from "../../../components/Icon.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
 import { assetHref, href } from "../../../lib/links.ts";
@@ -48,7 +49,7 @@ const situation = buildSituationRoom(model, projectLaboratory(model));
             </div>
             <p class="mb-0 font-semibold"><T text={item.title} lang={lang} /></p>
             <p class="meta mb-0">{choose(lang, item.caveat.it, item.caveat.en ?? item.caveat.it)}</p>
-            <a class="meta" href={href(item.hrefPath, lang)}>{c("Scheda", "Record")} →</a>
+            <a class="card-link card-cta" href={href(item.hrefPath, lang)}>{c("Scheda", "Record")} <Icon name="ui-arrow-right" /></a>
           </article>
         ))}
       </div>

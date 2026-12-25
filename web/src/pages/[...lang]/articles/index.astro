@@ -1,6 +1,11 @@
 ---
-import { formatPartialDate, REVIEW_STATUS_LABELS } from "../../../../../src/site/format.ts";
+import {
+  ARTICLE_GENERATOR_LABELS,
+  formatPartialDate,
+  REVIEW_STATUS_LABELS,
+} from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
+import ArticleCard from "../../../components/ArticleCard.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import FixtureBanner from "../../../components/FixtureBanner.astro";
 import T from "../../../components/T.astro";
@@ -50,7 +55,7 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
       ))}
       {generatorKinds.map((gk) => (
         <button type="button" class="chip" data-filter-kind={gk} aria-pressed="false">
-          {gk}
+          {ARTICLE_GENERATOR_LABELS[gk][lang]}
         </button>
       ))}
     </div>
@@ -71,22 +76,14 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
     articles.length === 0 ? (
       <p class="meta">{c("Nessun articolo pubblicato.", "No article published.")}</p>
     ) : (
-      <ul class="grid gap-6 md:grid-cols-2 mt-6" data-article-list>
-        {articles.map((article) => (
+      <ul class="article-cards mt-6" data-article-list>
+        {articles.map((article, index) => (
           <li
-            class:list={["card", article.fixture && "card-test"]}
+            class:list={[index === 0 && "article-lead"]}
             data-status={article.review.status}
             data-kind={article.generated_by.kind}
           >
-            <p class="meta">
-              {article.fixture && <><FixtureBanner lang={lang} compact />{" "}</>}
-              <time datetime={article.date}>{formatPartialDate(article.date, lang)}</time> ·{" "}
-              <span class="font-mono">{article.id}</span> · {REVIEW_STATUS_LABELS[article.review.status][lang]}
-            </p>
-            <h2 class="mt-2 text-xl">
-              <a href={href(`articles/${article.id}/`, lang)}><T text={article.title} lang={lang} /></a>
-            </h2>
-            <p class="mb-0"><T text={article.summary} lang={lang} /></p>
+            <ArticleCard article={article} lang={lang} heading="h2" featured={index === 0} />
           </li>
         ))}
       </ul>
@@ -128,3 +125,25 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
     }
   })();
 </script>
+
+<style>
+  @media (min-width: 1024px) {
+    .article-lead {
+      grid-column: 1 / -1;
+    }
+    .article-lead :global(.article-card) {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .article-lead :global(.cover) {
+      height: 100%;
+    }
+    .article-lead :global(.article-card-body) {
+      justify-content: center;
+      padding-left: var(--space-5);
+    }
+    .article-lead :global(.article-card-meta) {
+      margin-top: 0;
+    }
+  }
+</style>

@@ -31,9 +31,9 @@ const c = (it: string, en: string) => choose(lang, it, en);
       `Local archive: ${totalEvents} events and ${totalEntities} published entities (latest event: ${latestDate}).`,
     )}
   </p>
-  <div class="flex flex-wrap items-center gap-3">
-    <a href={href("changes/", lang)}>{c("Vedi registro modifiche", "View change log")}</a>{" "}
-    <a href={href("timeline/", lang)}>{c("Apri cronologia", "Open timeline")}</a>{" "}
+  <div class="flex flex-wrap items-center gap-2">
+    <a class="btn btn-soft" href={href("changes/", lang)}>{c("Vedi registro modifiche", "View change log")}</a>{" "}
+    <a class="btn btn-soft" href={href("timeline/", lang)}>{c("Apri cronologia", "Open timeline")}</a>{" "}
     <button type="button" class="btn btn-ghost new-since-mark">
       {c("Segna come visto", "Mark as seen")}
     </button>

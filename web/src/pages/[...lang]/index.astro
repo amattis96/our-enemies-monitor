@@ -1,21 +1,17 @@
 ---
 import { EVIDENCE_LEVELS, THEME_LABELS, type Theme } from "../../../../src/model/index.ts";
 import { summarize } from "../../../../src/pipeline/validate.ts";
-import {
-  formatDateRange,
-  formatPartialDate,
-  REVIEW_STATUS_LABELS,
-} from "../../../../src/site/format.ts";
+import { formatDateRange, formatPartialDate } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, textOf, ui } from "../../../../src/site/i18n.ts";
 import { websiteJsonLd } from "../../../../src/site/jsonld.ts";
-import { archivedResearch } from "../../../../src/site/research.ts";
+import { archivedResearch, archiveTitle } from "../../../../src/site/research.ts";
 import { THEME_ICON } from "../../../../src/site/visual.ts";
+import ArticleCard from "../../components/ArticleCard.astro";
 import EvidenceStamp from "../../components/EvidenceStamp.astro";
 import GlossaryTerm from "../../components/GlossaryTerm.astro";
 import Icon from "../../components/Icon.astro";
 import Illustration from "../../components/Illustration.astro";
 import T from "../../components/T.astro";
-import ThemeList from "../../components/ThemeList.astro";
 import Base from "../../layouts/Base.astro";
 import { inlineSvg } from "../../lib/design.ts";
 import { href } from "../../lib/links.ts";
@@ -27,7 +23,7 @@ const t = ui(lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
 const counts = summarize(model.dataset);
-const latestResearch = archivedResearch().slice(0, 5);
+const latestResearch = archivedResearch().slice(0, 4);
 
 // Most recent integrated events, newest first (the "wire").
 const recent = model.events
@@ -106,8 +102,6 @@ const dateline = [
     `${c("Archivio OSINT", "OSINT archive")} ${formatPartialDate(latestResearch[0].createdAt, lang)}`,
   lead &&
     `${c("Ultimo evento in cronologia", "Latest timeline event")} ${formatPartialDate(lead.date.start, lang)}`,
-  `${counts.timeline_events} ${c("eventi", "events")}`,
-  `${counts.relationships} ${c("relazioni", "relationships")}`,
 ]
   .filter(Boolean)
   .join(" · ");
@@ -119,7 +113,7 @@ const dateline = [
       <div class="dateline-inner">
         <span>{t.editionLabel}</span>
         <span class="live">
-          <span>{dateline}</span>
+          <span>{dateline}<span class="dateline-extra"> · {counts.timeline_events} {c("eventi", "events")} · {counts.relationships} {c("relazioni", "relationships")}</span></span>
         </span>
       </div>
     </div>
@@ -129,8 +123,8 @@ const dateline = [
         <h1 class="masthead-title">Our Enemies Monitor</h1>
       </div>
       <p class="masthead-tagline">{t.siteTagline}</p>
-      <p class="masthead-start meta">
-        <a href={href("inizia-qui/", lang)}>{c("Prima visita? Inizia qui", "First visit? Start here")} →</a>
+      <p class="masthead-start">
+        <a class="btn btn-soft" href={href("inizia-qui/", lang)}>{c("Prima visita? Inizia qui", "First visit? Start here")} <Icon name="ui-arrow-right" /></a>
       </p>
     </header>
   </Fragment>
@@ -138,67 +132,51 @@ const dateline = [
   <section aria-labelledby="now-title">
     <h2 id="now-title" class="section-title">{c("Cosa succede adesso", "What's happening now")}</h2>
     <div class="front">
-      <section class="front-lead" aria-labelledby="lead-title">
-        <p class="kicker kicker-signal">
-          {leadArticle
-            ? c("In primo piano · indagine", "Featured · investigation")
-            : c("Dalla cronologia · ultimo evento integrato", "From the timeline · latest integrated event")}
-        </p>
-        {
-          leadArticle ? (
-            <article>
-              <h3 id="lead-title" class="front-lead-title">
-                <a href={href(`articles/${leadArticle.id}/`, lang)}><T text={leadArticle.title} lang={lang} /></a>
-              </h3>
-              <p class="lede"><T text={leadArticle.summary} lang={lang} /></p>
-              <p class="front-meta">
-                <span class="mono">{formatPartialDate(leadArticle.date, lang)}</span>
-                <span class="mono">{leadArticle.id}</span>
-                <span>{REVIEW_STATUS_LABELS[leadArticle.review.status][lang]}</span>
-              </p>
-            </article>
-          ) : lead && (
-            <article>
-              <h3 id="lead-title" class="front-lead-title">
-                <a href={href(`events/${lead.id}/`, lang)}><T text={lead.title} lang={lang} /></a>
-              </h3>
-              <p class="lede"><T text={lead.description} lang={lang} /></p>
-              <p class="front-meta">
-                <span class="mono">{formatDateRange(lead.date.start, lead.date.end, lang)}</span>
-                {lead.geography && <span><T text={lead.geography} lang={lang} /></span>}
-                <span class="mono">{lead.id}</span>
-                {lead.evidence_level && <EvidenceStamp level={lead.evidence_level} lang={lang} />}
-              </p>
-              <ThemeList themes={lead.themes} lang={lang} />
-            </article>
-          )
-        }
-      </section>
+      {leadArticle ? (
+        <ArticleCard article={leadArticle} lang={lang} featured kicker={c("In primo piano · indagine", "Featured · investigation")} />
+      ) : lead && (
+        <article class="card front-event">
+          <p class="kicker kicker-signal">{c("Dalla cronologia · ultimo evento integrato", "From the timeline · latest integrated event")}</p>
+          <h3 class="article-card-title">
+            <a class="card-link" href={href(`events/${lead.id}/`, lang)}><T text={lead.title} lang={lang} /></a>
+          </h3>
+          <p class="lede"><T text={lead.description} lang={lang} /></p>
+          <p class="article-card-meta">
+            <span>{formatDateRange(lead.date.start, lead.date.end, lang)}</span>
+            {lead.geography && <span><T text={lead.geography} lang={lang} /></span>}
+            {lead.evidence_level && <EvidenceStamp level={lead.evidence_level} lang={lang} />}
+          </p>
+        </article>
+      )}
 
-      <section class="front-wire" aria-labelledby="wire-title">
-        <h3 id="wire-title" class="kicker">{c("Ultimi eventi integrati", "Latest integrated events")}</h3>
-        <ol>
+      <section class="card front-wire" aria-labelledby="wire-title">
+        <h3 id="wire-title">{c("Ultimi eventi", "Latest events")}</h3>
+        <ol class="rows">
           {
             wire.map((event) => (
               <li>
-                <span class="mono meta">{formatDateRange(event.date.start, event.date.end, lang)}</span>
-                <a href={href(`events/${event.id}/`, lang)}><T text={event.title} lang={lang} /></a>
+                <a href={href(`events/${event.id}/`, lang)}>
+                  <span class="row-text">
+                    <span class="front-date">{formatDateRange(event.date.start, event.date.end, lang)}</span>
+                    <T text={event.title} lang={lang} />
+                  </span>
+                </a>
               </li>
             ))
           }
         </ol>
-        <a class="more" href={href("timeline/", lang)}>{c("Tutta la cronologia", "Full timeline")} <Icon name="ui-arrow-right" /></a>
+        <a class="btn btn-soft" href={href("timeline/", lang)}>{c("Tutta la cronologia", "Full timeline")} <Icon name="ui-arrow-right" /></a>
       </section>
     </div>
   </section>
 
   {
     latestResearch.length > 0 && (
-      <section aria-labelledby="research-title" class="mt-10">
-        <p class="kicker kicker-signal">{c("Ricerca", "Research")} <GlossaryTerm id="osint" lang={lang} /> · {c("archivio aggiornato", "updated archive")}</p>
-        <h2 id="research-title" class="section-title">
-          {c("Nuove fonti e dossier acquisiti", "New research sources and dossiers")}
-        </h2>
+      <section aria-labelledby="research-title" class="band">
+        <div class="band-head">
+          <h2 id="research-title">{c("Nuove fonti e dossier acquisiti", "New research sources and dossiers")}</h2>
+          <a class="btn btn-soft" href={href("sources/", lang)}>{c("Tutte le fonti", "All sources")} <Icon name="ui-arrow-right" /></a>
+        </div>
         <p class="meta max-w-3xl">
           {c(
             "Documenti acquisiti e versionati su GitHub. Le nuove informazioni non diventano automaticamente",
@@ -210,31 +188,23 @@ const dateline = [
             "those require data ingestion and review.",
           )}
         </p>
-        <ul class="grid gap-3 md:grid-cols-2 mt-6">
+        <ul class="research-cards">
           {latestResearch.map((source) => (
-            <li class="card">
-              <p class="meta font-mono">
-                {formatPartialDate(source.createdAt, lang)} · {source.id} · {
-                  source.kind === "incremental"
-                    ? c("Aggiornamento OSINT", "OSINT update")
-                    : c("Dossier tematico", "Thematic dossier")
-                }
-              </p>
-              <h3 class="mt-2 text-xl">
-                <a href={source.url}>{source.title}</a>
-              </h3>
-              <p class="meta mb-0">
-                {c("Documento originale nel repository, non ancora equivalente a un evento approvato.", "Original source document in the repository, not an approved timeline record.")}
+            <li class="card research-card">
+              <p class="meta">{formatPartialDate(source.createdAt, lang)} · <span class="mono">{source.id}</span></p>
+              <h3><a class="card-link" href={source.url} rel="noopener">{archiveTitle(source.title)}</a></h3>
+              <p class="research-foot">
+                <span class="status">{c("Documento d'archivio, non un evento approvato", "Archive document, not an approved event")}</span>
+                <Icon name="ui-external" />
               </p>
             </li>
           ))}
         </ul>
-        <p class="mt-4"><a href={href("sources/", lang)}>{c("Archivio completo delle fonti", "Full source archive")}</a></p>
       </section>
     )
   }
 
-  <section aria-labelledby="console-title" class="mt-12">
+  <section aria-labelledby="console-title" class="band">
     <h2 id="console-title" class="section-title">{c("Il monitor in cifre", "The monitor in figures")}</h2>
     <div class="kpis">
       {
@@ -248,7 +218,7 @@ const dateline = [
     </div>
   </section>
 
-  <section aria-labelledby="explore-title" class="mt-12">
+  <section aria-labelledby="explore-title" class="band">
     <h2 id="explore-title" class="section-title">{t.navExplore}</h2>
     <ul class="explore">
       {
@@ -276,22 +246,21 @@ const dateline = [
 
   {
     stories.length > 0 && (
-      <section aria-labelledby="stories-title" class="mt-12">
-        <h2 id="stories-title" class="section-title">{t.navArticles}</h2>
-        <ul class="grid gap-3 md:grid-cols-3">
+      <section aria-labelledby="stories-title" class="band">
+        <div class="band-head">
+          <h2 id="stories-title">{t.navArticles}</h2>
+          <a class="btn btn-soft" href={href("articles/", lang)}>{c("Tutte le indagini", "All investigations")} <Icon name="ui-arrow-right" /></a>
+        </div>
+        <ul class="article-cards">
           {stories.map((article) => (
-            <li class="card story">
-              <p class="kicker">{formatPartialDate(article.date, lang)} · {REVIEW_STATUS_LABELS[article.review.status][lang]}</p>
-              <h3><a href={href(`articles/${article.id}/`, lang)}><T text={article.title} lang={lang} /></a></h3>
-              <p class="meta"><T text={article.summary} lang={lang} /></p>
-            </li>
+            <li><ArticleCard article={article} lang={lang} /></li>
           ))}
         </ul>
       </section>
     )
   }
 
-  <section aria-labelledby="read-title" class="mt-12">
+  <section aria-labelledby="read-title" class="band">
     <h2 id="read-title" class="section-title">{c("Come leggere il monitor", "How to read the monitor")}</h2>
     <div class="read-grid">
       <Illustration name="evidence-ladder" />
@@ -320,14 +289,16 @@ const dateline = [
             "al 21 ottobre 2026, ancora in revisione editoriale. Le proposte di Fonte_09 (fino all’11 novembre 2026) restano nel repository e non sono incluse nel portale finché non saranno integrate e revisionate. La presenza di un record della baseline non implica verifica indipendente.",
             "of 21 October 2026, not an exhaustive census. Fonte_09 proposals (up to 11 November 2026) remain in Git and are not published until integrated and reviewed. Baseline records have not all been independently verified; English texts are machine translations pending review.",
           )}{" "}
-          <a href={href("methodology/", lang)}>{t.navMethodology}</a> ·{" "}
-          <a href={href("glossario/", lang)}>{c("Glossario", "Glossary")}</a>
+        </p>
+        <p class="flex flex-wrap gap-2">
+          <a class="btn btn-soft" href={href("methodology/", lang)}>{t.navMethodology} <Icon name="ui-arrow-right" /></a>
+          <a class="btn btn-soft" href={href("glossario/", lang)}>{c("Glossario", "Glossary")} <Icon name="ui-arrow-right" /></a>
         </p>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="themes-title" class="mt-12">
+  <section aria-labelledby="themes-title" class="band">
     <h2 id="themes-title" class="section-title">{c("Temi", "Themes")}</h2>
     <ul class="flex flex-wrap gap-2">
       {
@@ -370,69 +341,83 @@ const dateline = [
 <style>
   .front {
     display: grid;
-    gap: var(--space-6);
-    padding-top: var(--space-3);
+    gap: var(--space-4);
+  }
+  .front > :global(*) {
+    min-width: 0;
   }
   @media (min-width: 1024px) {
     .front {
-      grid-template-columns: 2fr 1fr;
-    }
-    .front-wire {
-      border-left: 1px solid var(--rule);
-      padding-left: var(--space-5);
+      grid-template-columns: minmax(0, 1.9fr) minmax(20rem, 1fr);
     }
   }
-  .front-lead-title {
-    margin: var(--space-2) 0 var(--space-3);
-    font-size: var(--text-3xl);
-    line-height: var(--leading-tight);
-    font-variation-settings: "opsz" 72;
+  .front :global(.cover) {
+    flex: 1 1 auto;
+    min-height: 9rem;
+    max-height: 24rem;
   }
-  .front-lead-title a {
-    color: var(--ink);
-    text-decoration: none;
+  .front :global(.article-card-body) {
+    flex: 0 0 auto;
   }
-  .front-lead-title a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--signal);
-    text-decoration-thickness: 2px;
+  .front-event {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-5);
   }
-  .front-meta {
+  .front-wire {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    align-items: center;
-    color: var(--ink-3);
-    font-size: var(--text-sm);
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-2) var(--space-3);
   }
-  .front-wire h2 {
-    margin: 0 0 var(--space-3);
+  .front-wire h3 {
+    margin: 0 var(--space-3);
+    font-size: var(--text-lg);
   }
-  .front-wire ol {
-    display: grid;
-  }
-  .front-wire li {
-    display: grid;
-    gap: 0.2rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .front-wire li a {
-    color: var(--ink);
-    text-decoration: none;
+  .front-wire .rows a {
     font: 600 var(--text-base) / 1.3 var(--font-serif);
   }
-  .front-wire li a:hover {
-    text-decoration: underline;
+  .front-wire > .btn {
+    margin: auto var(--space-2) 0;
   }
-  .more {
-    display: inline-flex;
+  .front-date {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--ink-3);
+    font: 400 var(--text-xs) / 1.3 var(--font-sans);
+  }
+  .research-cards {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .research-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .research-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+  .research-card > * {
+    margin: 0;
+  }
+  .research-card h3 {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+  .research-foot {
+    display: flex;
     align-items: center;
-    gap: 0.4em;
-    margin-top: var(--space-3);
-    font-weight: 600;
-    font-size: var(--text-sm);
-    text-decoration: none;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    color: var(--ink-3);
   }
   .explore {
     display: grid;
@@ -457,9 +442,6 @@ const dateline = [
     color: var(--ink);
     text-decoration: none;
   }
-  .explore a:hover {
-    background: var(--paper-sunken);
-  }
   .explore a :global(.explore-icon) {
     width: 2rem;
     height: 2rem;
@@ -477,13 +459,6 @@ const dateline = [
     flex-wrap: wrap;
     gap: var(--space-2);
     margin-top: var(--space-3);
-  }
-  .story h3 {
-    margin-top: 0.35rem;
-  }
-  .story h3 a {
-    color: var(--ink);
-    text-decoration: none;
   }
   .read-grid {
     display: grid;

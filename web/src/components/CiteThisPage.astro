@@ -1,5 +1,6 @@
 ---
 import type { Language } from "../../../src/model/index.ts";
+import { exportCommit } from "../../../src/site/exports.ts";
 import { choose } from "../../../src/site/i18n.ts";
 import {
   formatApaCitation,
@@ -12,7 +13,8 @@ interface Props {
   url: string;
   lang: Language;
   id?: string;
-  generatedAt: string;
+  /** Defaults to the date of the commit the site is built from. */
+  generatedAt?: string;
   snapshotId?: string;
   snapshotStatus?: "accepted" | "published" | "superseded" | "withdrawn" | "deployment_failed";
   supersededByUrl?: string;
@@ -25,7 +27,7 @@ const {
   url,
   lang,
   id,
-  generatedAt,
+  generatedAt = exportCommit().commit_date ?? new Date().toISOString(),
   snapshotId,
   snapshotStatus,
   supersededByUrl,

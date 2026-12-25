@@ -19,17 +19,17 @@ import { href } from "../lib/links.ts";
 
     <div id="notfound-suggestions" class="notfound-suggestions" hidden>
       <p class="kicker" style="margin:0 0 0.35rem;">Percorsi suggeriti / Suggested paths</p>
-      <ul id="notfound-list" class="list-disc pl-5"></ul>
+      <ul id="notfound-list" class="rows"></ul>
     </div>
 
     <div class="notfound-links">
-      <a href={href()}>Pagina iniziale</a> ·{" "}
-      <a href={href("inizia-qui/")}>Inizia qui</a> ·{" "}
-      <a href={href("timeline/")}>Cronologia</a> ·{" "}
-      <a href={href("network/")}>Bacheca</a> ·{" "}
-      <a href={href("entities/")}>Entità</a> ·{" "}
-      <a href={href("articles/")}>Indagini</a> ·{" "}
-      <a href={href("api/")}>API v1</a>
+      <a class="btn btn-soft" href={href()}>Pagina iniziale</a>
+      <a class="btn btn-soft" href={href("inizia-qui/")}>Inizia qui</a>
+      <a class="btn btn-soft" href={href("timeline/")}>Cronologia</a>
+      <a class="btn btn-soft" href={href("network/")}>Bacheca</a>
+      <a class="btn btn-soft" href={href("entities/")}>Entità</a>
+      <a class="btn btn-soft" href={href("articles/")}>Indagini</a>
+      <a class="btn btn-soft" href={href("api/")}>API v1</a>
     </div>
 
     <h2 lang="en" class="mt-6">Page not found</h2>
@@ -37,13 +37,13 @@ import { href } from "../lib/links.ts";
       The requested page does not exist or has moved. Try searching or jump to a section:
     </p>
     <div lang="en" class="notfound-links">
-      <a href={href("", "en")}>Home page</a> ·{" "}
-      <a href={href("inizia-qui/", "en")}>Start here</a> ·{" "}
-      <a href={href("timeline/", "en")}>Timeline</a> ·{" "}
-      <a href={href("network/", "en")}>Evidence board</a> ·{" "}
-      <a href={href("entities/", "en")}>Entities</a> ·{" "}
-      <a href={href("articles/", "en")}>Investigations</a> ·{" "}
-      <a href={href("api/", "en")}>API v1</a>
+      <a class="btn btn-soft" href={href("", "en")}>Home page</a>
+      <a class="btn btn-soft" href={href("inizia-qui/", "en")}>Start here</a>
+      <a class="btn btn-soft" href={href("timeline/", "en")}>Timeline</a>
+      <a class="btn btn-soft" href={href("network/", "en")}>Evidence board</a>
+      <a class="btn btn-soft" href={href("entities/", "en")}>Entities</a>
+      <a class="btn btn-soft" href={href("articles/", "en")}>Investigations</a>
+      <a class="btn btn-soft" href={href("api/", "en")}>API v1</a>
     </div>
   </div>
 </Base>
@@ -104,7 +104,11 @@ import { href } from "../lib/links.ts";
     background: var(--paper-raised);
   }
   .notfound-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    max-width: 40rem;
     margin-top: var(--space-3);
-    font-size: var(--text-sm);
   }
 </style>

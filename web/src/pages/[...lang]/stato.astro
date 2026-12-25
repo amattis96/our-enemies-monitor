@@ -67,18 +67,18 @@ const CADENCE_STATUS: Record<string, { it: string; en: string }> = {
     )}
   </p>
 
-  <section class="mt-6 grid gap-4 md:grid-cols-4 max-w-4xl">
+  <section class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 max-w-4xl">
     <div class="card">
       <p class="meta">{c("Versione motore", "Engine version")}</p>
-      <p class="text-xl font-mono font-semibold">{engine.engine_version}</p>
+      <p class="figure-number">{engine.engine_version}</p>
     </div>
     <div class="card">
       <p class="meta">{c("Esecuzioni registrate", "Recorded runs")}</p>
-      <p class="text-xl font-mono font-semibold">{Math.max(runs.length, engine.operational_metrics.runs_recorded)}</p>
+      <p class="figure-number">{Math.max(runs.length, engine.operational_metrics.runs_recorded)}</p>
     </div>
     <div class="card">
       <p class="meta">{c("Esecuzioni mancanti", "Missed runs")}</p>
-      <p class="text-xl font-mono font-semibold">{Math.max(missedRuns.length, engine.operational_metrics.missed_runs)}</p>
+      <p class="figure-number">{Math.max(missedRuns.length, engine.operational_metrics.missed_runs)}</p>
     </div>
     <div class="card">
       <p class="meta">{c("Ultimo snapshot", "Latest snapshot")}</p>

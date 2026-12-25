@@ -102,7 +102,7 @@ const jsonLd = [
     <a href={href(`trace/${h.id}/`, lang)}>{c("Apri il tracciato fra i due soggetti", "Open the trace between the two subjects")}</a>
   </p>
   <InferencePath annotations={annotationsFor(audit, h.id)} forbidden={forbiddenFor(audit, h.id)} lang={lang} />
-  <CiteThisPage title={`${c("Ipotesi", "Hypothesis")} ${h.id}`} url={pageUrl} lang={lang} id={h.id} generatedAt="2026-11-25" />
+  <CiteThisPage title={`${c("Ipotesi", "Hypothesis")} ${h.id}`} url={pageUrl} lang={lang} id={h.id} />
 
   <ArticleBacklinks id={h.id} lang={lang} />
 

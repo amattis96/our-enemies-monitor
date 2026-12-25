@@ -2,9 +2,10 @@
 import { SOURCE_TYPES } from "../../../../../src/model/index.ts";
 import { formatPartialDate, SOURCE_TYPE_LABELS } from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
-import { archivedResearch } from "../../../../../src/site/research.ts";
+import { archivedResearch, archiveTitle } from "../../../../../src/site/research.ts";
 import ArchiveTabs from "../../../components/ArchiveTabs.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
+import Icon from "../../../components/Icon.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
 import { collectionExports } from "../../../lib/exports.ts";
@@ -38,11 +39,17 @@ const groups = SOURCE_TYPES.map((type) => ({
     groups.map((g) => (
       <section>
         <h2>{SOURCE_TYPE_LABELS[g.type][lang]} ({g.sources.length})</h2>
-        <ul class="space-y-1">
+        <ul class="rows source-rows">
           {g.sources.map((s) => (
             <li>
-              <a class="font-mono" href={href(`sources/${s.id}/`, lang)}>{s.id}</a> <T text={s.title} lang={lang} />
-              {s.publisher && <span class="meta"> · {s.publisher}</span>}
+              <a href={href(`sources/${s.id}/`, lang)}>
+                <span class="row-code">{s.id}</span>
+                <span class="row-text">
+                  <T text={s.title} lang={lang} />
+                  {s.publisher && <span class="meta source-publisher">{s.publisher}</span>}
+                </span>
+                <Icon name="ui-arrow-right" />
+              </a>
             </li>
           ))}
         </ul>
@@ -58,13 +65,25 @@ const groups = SOURCE_TYPES.map((type) => ({
         "These documents are archived in full on GitHub, but are not automatically validated canonical records. The timeline and graphs expose only data that passes ingestion and publication controls.",
       )}
     </p>
-    <ul class="space-y-3">
+    <ul class="rows source-rows">
       {research.map((source) => (
         <li>
-          <span class="meta font-mono">{formatPartialDate(source.createdAt, lang)} · {source.id} · {source.kind === "incremental" ? "OSINT" : choose(lang, "Tematico", "Thematic")}</span>
-          <a class="block" href={source.url}>{source.title}</a>
+          <a href={source.url} rel="noopener">
+            <span class="row-code">{source.id}</span>
+            <span class="row-text">
+              {archiveTitle(source.title)}
+              <span class="meta source-publisher">{formatPartialDate(source.createdAt, lang)} · {source.kind === "incremental" ? "OSINT" : choose(lang, "Tematico", "Thematic")}</span>
+            </span>
+            <Icon name="ui-external" />
+          </a>
         </li>
       ))}
     </ul>
   </section>
 </Base>
+
+<style>
+  .source-publisher {
+    display: block;
+  }
+</style>

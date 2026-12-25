@@ -175,7 +175,13 @@ corners, not its brand, colours or icons.
    reason.
 6. **Aligned and consistent.** Same gap, padding and title position in sibling
    cards; labels do not wrap at 402 px when a small change avoids it.
-7. **Evidence first.** Harmony never hides a level, a caveat, a review status
+7. **Actions look like actions.** Opening a page is a `.btn` / `.btn-soft`, a
+   grouped row (`.rows`) or a whole card with one `.card-link`; the title of a
+   clickable card is never underlined. Underlined links stay inside sentences
+   and data. No coloured stripe on one side of a box.
+8. **Rhythm.** Sections are `--space-section` apart (40 → 80 px with the
+   viewport), siblings in a grid 12–16 px.
+9. **Evidence first.** Harmony never hides a level, a caveat, a review status
    or a limit, and never lowers contrast below WCAG AA.
 
 `test/shape.test.ts` rejects literal radii, bordered boxes without a radius,
@@ -184,7 +190,8 @@ page at 402 px and 1280 px, in Chromium and in Safari for iOS.
 
 ## Space, shape, elevation, texture
 
-- **Space:** 4 px base scale `--space-1`…`--space-9` (4 → 96 px).
+- **Space:** 4 px base scale `--space-1`…`--space-9` (4 → 96 px), plus the fluid
+  `--space-section` between page sections.
 - **Shape:** every rounded corner is an Apple-style continuous corner,
   `corner-shape: superellipse(1.38)` in `tokens.css`, with a radius 1.24 times
   the circular one. Do not use the keyword `squircle`: it is

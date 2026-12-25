@@ -2,6 +2,7 @@
 import { PRIORITY_LABELS } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths } from "../../../../src/site/i18n.ts";
 import { projectLaboratory } from "../../../../src/site/laboratory.ts";
+import Icon from "../../components/Icon.astro";
 import T from "../../components/T.astro";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
@@ -68,9 +69,7 @@ const lab = projectLaboratory(getModel());
                 <span class="lab-voi-fill" style={`width: ${item.voi_score}%`}></span>
               </span>
             </span>
-            <a class="meta" href={href(`hypotheses/${item.id}/`, lang)}>
-              {c("Scheda", "Record")} →
-            </a>
+            <a class="card-link card-cta" href={href(`hypotheses/${item.id}/`, lang)}>{c("Scheda", "Record")} <Icon name="ui-arrow-right" /></a>
           </div>
         </article>
       ))}

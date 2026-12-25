@@ -5,6 +5,7 @@ import {
   type ElectionDossierProjection,
   projectElectionDossiers,
 } from "../../../../../src/site/stix.ts";
+import Icon from "../../../components/Icon.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
 import { href } from "../../../lib/links.ts";
@@ -50,7 +51,7 @@ const ev = dossier.event;
       <h2>{c("Fatto o evento registrato", "Recorded fact or event")}</h2>
       <p class="mt-2"><T text={ev.description} lang={lang} /></p>
       <p class="meta">
-        <a href={href(`events/${ev.id}/`, lang)}>{c("Apri scheda evento completa", "Open full event record")} →</a>
+        <a class="btn btn-soft" href={href(`events/${ev.id}/`, lang)}>{c("Apri scheda evento completa", "Open full event record")} <Icon name="ui-arrow-right" /></a>
       </p>
     </section>
 

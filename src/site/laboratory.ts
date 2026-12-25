@@ -47,7 +47,7 @@ export type WhyWeKnowAssertion = {
   uncertain_origins: number;
   unknown_origins: number;
   independent_established_origins: string[];
-  provenance_summary_it: string;
+  provenance_summary: { it: string; en: string };
 };
 
 export type WhyWeKnowDimensionBreakdown = {
@@ -690,7 +690,7 @@ export function buildWhyWeKnow(
       uncertain_origins: independence.uncertain_origins.length,
       unknown_origins: independence.unknown_origins.length,
       independent_established_origins: independence.independent_established_origins,
-      provenance_summary_it: independence.summary_it,
+      provenance_summary: { it: independence.summary_it, en: independence.summary_en },
     });
   }
 
@@ -714,7 +714,7 @@ export function buildWhyWeKnow(
         uncertain_origins: independence.uncertain_origins.length,
         unknown_origins: independence.unknown_origins.length,
         independent_established_origins: independence.independent_established_origins,
-        provenance_summary_it: independence.summary_it,
+        provenance_summary: { it: independence.summary_it, en: independence.summary_en },
       });
     }
 
@@ -749,7 +749,7 @@ export function buildWhyWeKnow(
         uncertain_origins: independence.uncertain_origins.length,
         unknown_origins: independence.unknown_origins.length,
         independent_established_origins: independence.independent_established_origins,
-        provenance_summary_it: independence.summary_it,
+        provenance_summary: { it: independence.summary_it, en: independence.summary_en },
       });
     }
   }

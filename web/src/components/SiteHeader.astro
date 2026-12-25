@@ -77,7 +77,7 @@ const mark = inlineSvg("logo-mark.svg", "hdr");
   </div>
 </header>
 
-<dialog id="site-menu" class="sheet" aria-label={t.mainNav}>
+<dialog id="site-menu" class="sheet" aria-label={t.mainNav} tabindex="-1" autofocus>
   <div class="sheet-head">
     <a class="brand" href={home}>
       <span class="brand-mark" set:html={inlineSvg("logo-mark.svg", "menu")} />
@@ -88,30 +88,30 @@ const mark = inlineSvg("logo-mark.svg", "hdr");
     </form>
   </div>
   <nav aria-label={t.mainNav}>
-    <ul class="sheet-nav">
+    <ul class="rows sheet-nav">
       <li>
-        <a href={home} aria-current={current === home ? "page" : undefined}><Icon name="nav-observatory" />{t.navHome}</a>
+        <a href={home} aria-current={current === home ? "page" : undefined}><Icon name="nav-observatory" /><span class="row-text">{t.navHome}</span></a>
       </li>
       {
         items.map((item) => (
           <li>
             <a href={item.target} aria-current={item.active ? "page" : undefined}>
               <Icon name={item.icon} />
-              {item.label}
+              <span class="row-text">{item.label}</span>
             </a>
           </li>
         ))
       }
     </ul>
     <ul class="sheet-secondary">
-      <li><a href={href("inizia-qui/", lang)}>{c("Inizia qui", "Start here")}</a></li>
-      <li><a href={href("laboratorio/", lang)}>{c("Laboratorio", "Laboratory")}</a></li>
-      <li><a href={href("situazione/", lang)}>{c("Sala situazione", "Situation room")}</a></li>
-      <li><a href={href("hypotheses/", lang)}>{t.navHypotheses}</a></li>
-      <li><a href={href("sources/", lang)}>{t.navSources}</a></li>
-      <li><a href={href("glossario/", lang)}>{c("Glossario", "Glossary")}</a></li>
-      <li><a href={href("data/", lang)}>{t.navData}</a></li>
-      <li><a href={href("changes/", lang)}>{t.navChanges}</a></li>
+      <li><a class="btn btn-soft" href={href("inizia-qui/", lang)}>{c("Inizia qui", "Start here")}</a></li>
+      <li><a class="btn btn-soft" href={href("laboratorio/", lang)}>{c("Laboratorio", "Laboratory")}</a></li>
+      <li><a class="btn btn-soft" href={href("situazione/", lang)}>{c("Sala situazione", "Situation room")}</a></li>
+      <li><a class="btn btn-soft" href={href("hypotheses/", lang)}>{t.navHypotheses}</a></li>
+      <li><a class="btn btn-soft" href={href("sources/", lang)}>{t.navSources}</a></li>
+      <li><a class="btn btn-soft" href={href("glossario/", lang)}>{c("Glossario", "Glossary")}</a></li>
+      <li><a class="btn btn-soft" href={href("data/", lang)}>{t.navData}</a></li>
+      <li><a class="btn btn-soft" href={href("changes/", lang)}>{t.navChanges}</a></li>
     </ul>
   </nav>
   <div class="sheet-tools">

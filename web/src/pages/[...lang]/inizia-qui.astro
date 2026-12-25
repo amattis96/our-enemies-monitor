@@ -1,6 +1,7 @@
 ---
 import { summarize } from "../../../../src/pipeline/validate.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
+import Icon from "../../components/Icon.astro";
 import NewSinceLastVisit from "../../components/NewSinceLastVisit.astro";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
@@ -92,10 +93,10 @@ const paths = [
         <p class="kicker">{c("Percorso", "Path")} {index + 1}</p>
         <h2 style="margin-top:0.25rem;">{item.role}</h2>
         <p>{item.summary}</p>
-        <ul class="list-disc pl-5 space-y-1">
+        <ul class="rows">
           {item.links.map((link) => (
             <li>
-              <a href={href(link.to, lang)}>{link.label}</a>
+              <a href={href(link.to, lang)}><span class="row-text">{link.label}</span><Icon name="ui-arrow-right" /></a>
             </li>
           ))}
         </ul>

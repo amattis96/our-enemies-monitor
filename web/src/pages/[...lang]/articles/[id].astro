@@ -21,6 +21,7 @@ import {
 } from "../../../../../src/site/i18n.ts";
 import { articleJsonLd } from "../../../../../src/site/jsonld.ts";
 import CiteThisPage from "../../../components/CiteThisPage.astro";
+import Cover from "../../../components/Cover.astro";
 import DateRange from "../../../components/DateRange.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import FixtureBanner from "../../../components/FixtureBanner.astro";
@@ -93,6 +94,7 @@ const generation = [
 <Base title={textOf(article.title, lang)} lang={lang} description={textOf(article.summary, lang)} alternates={markdownAlternates} jsonLd={jsonLd} searchable>
   {article.fixture && <FixtureBanner lang={lang} />}
   <article class="article">
+    <Cover id={article.id} class="article-cover" />
     <p class="kicker kicker-signal">
       <a href={href("articles/", lang)} class="text-inherit no-underline">{ui(lang).navArticles}</a> · {article.id}
     </p>
@@ -251,7 +253,7 @@ const generation = [
     url={pageUrl}
     lang={lang}
     id={article.id}
-    generatedAt={article.generated_by.run_date ?? "2026-11-25"}
+    generatedAt={article.generated_by.run_date ?? article.date}
   />
 </Base>
 
@@ -259,6 +261,11 @@ const generation = [
   .article {
     max-width: 46rem;
     margin: 0 auto;
+  }
+  .article > :global(.article-cover) {
+    aspect-ratio: 16 / 6;
+    margin-bottom: var(--space-5);
+    border-radius: var(--radius-panel);
   }
   .article-title {
     margin-top: 0.5rem;

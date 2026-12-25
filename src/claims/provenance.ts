@@ -161,6 +161,7 @@ export type IndependenceAnalysis = {
   independent_count: number;
   evidence_natures: Partial<Record<EvidenceNature, number>>;
   summary_it: string;
+  summary_en: string;
 };
 
 function isUnknownOrigin(node: ProvenanceNode): boolean {
@@ -194,6 +195,19 @@ export function formatProvenanceSummaryIt(params: {
     const unkLabel = params.unknownCount === 1 ? "ignota" : "ignote";
     parts.push(`${params.unknownCount} ${unkLabel}`);
   }
+  return parts.join(", ");
+}
+
+/** English wording of the same counts. */
+export function formatProvenanceSummaryEn(
+  params: Parameters<typeof formatProvenanceSummaryIt>[0],
+): string {
+  const parts = [
+    `${params.publicationCount} ${params.publicationCount === 1 ? "publication" : "publications"}`,
+    `${params.establishedCount} confirmed ${params.establishedCount === 1 ? "origin" : "origins"}`,
+    `${params.uncertainCount} uncertain`,
+  ];
+  if (params.unknownCount > 0) parts.push(`${params.unknownCount} unknown`);
   return parts.join(", ");
 }
 
@@ -264,6 +278,13 @@ export function analyzeAssertionIndependence(
   const uncertainList = [...uncertain].sort();
   const unknownList = [...unknown].sort();
 
+  const counts = {
+    publicationCount: entryIds.length,
+    establishedCount: independentEstablished.length,
+    uncertainCount: uncertainList.length,
+    unknownCount: unknownList.length,
+  };
+
   return {
     assertion_id: graph.assertion_id,
     publication_count: entryIds.length,
@@ -272,12 +293,8 @@ export function analyzeAssertionIndependence(
     unknown_origins: unknownList,
     independent_count: independentEstablished.length,
     evidence_natures: evidenceNatures,
-    summary_it: formatProvenanceSummaryIt({
-      publicationCount: entryIds.length,
-      establishedCount: independentEstablished.length,
-      uncertainCount: uncertainList.length,
-      unknownCount: unknownList.length,
-    }),
+    summary_it: formatProvenanceSummaryIt(counts),
+    summary_en: formatProvenanceSummaryEn(counts),
   };
 }
 
