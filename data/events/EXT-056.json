@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Regno Unito: 17 nuove designazioni nel regime sanzionatorio Russia"
+    "it": "Regno Unito: 17 nuove designazioni nel regime sanzionatorio Russia",
+    "en": "United Kingdom: 17 new designations under the Russia sanctions regime"
   },
   "description": {
-    "it": "Il 2 dicembre il FCDO ha aggiornato la lista sanzionatoria britannica con 17 aggiunte. Il comunicato distingue 16 entità e una persona e include cinque imprese che, secondo il governo, sviluppano il sistema satellitare Rassvet."
+    "it": "Il 2 dicembre il FCDO ha aggiornato la lista sanzionatoria britannica con 17 aggiunte. Il comunicato distingue 16 entità e una persona e include cinque imprese che, secondo il governo, sviluppano il sistema satellitare Rassvet.",
+    "en": "On 2 December the FCDO updated the UK sanctions list with 17 additions. The press release distinguishes 16 entities and one person and includes five companies that, according to the government, are developing the Rassvet satellite system."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Regno Unito; Russia"
+    "it": "Regno Unito; Russia",
+    "en": "United Kingdom; Russia"
   },
   "places": [],
   "evidence_note": {
-    "it": "E1 per l'atto amministrativo documentato da R01; R02 espone le motivazioni governative, non una verifica tecnica indipendente. R03 conferma giornalisticamente l'annuncio."
+    "it": "E1 per l'atto amministrativo documentato da R01; R02 espone le motivazioni governative, non una verifica tecnica indipendente. R03 conferma giornalisticamente l'annuncio.",
+    "en": "E1 for the administrative act documented by R01; R02 sets out the government's stated reasons, not an independent technical verification. R03 confirms the announcement through press reporting."
   },
   "evidence_level": "E1",
   "publisher": "FCDO",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: Le designazioni amministrative non sono condanne penali. Le capacità militari prospettate dal governo non sono dimostrate dal provvedimento; nessun impatto realizzato viene quantificato.",
       "Sidecar note: Candidate only; independent Task C verification required. Ricerca tematica non esaustiva; nessuna copertura dichiarata dopo il 2 dicembre.",
       "AI-Event: Task C; reviewed_head=5620cfc9d471902da47b4f0b309bbdbabac0901b; date=2026-12-25; primary=WEB-EXT-111; crosscheck=WEB-EXT-113; risk=ordinary; basis=The dated FCDO sanctions notice records seventeen additions and the accompanying release specifies the sixteen-entity and one-individual split; limits=The record establishes the administrative update. Satellite capability forecasts and economic effects remain outside the verified claim"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "62f7218b4b3d13ab",
+        "target_hash": "6eae77ba2c9d04fe"
+      }
+    }
   },
   "provenance": []
 }

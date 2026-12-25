@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "UE: 113 nuove designazioni in settori finanziari, energetici e flotta ombra"
+    "it": "UE: 113 nuove designazioni in settori finanziari, energetici e flotta ombra",
+    "en": "EU: 113 new designations in the financial and energy sectors and the shadow fleet"
   },
   "description": {
-    "it": "Il 16 novembre 2026 il Consiglio UE ha adottato misure restrittive contro 12 persone e 101 entità nel regime relativo all'integrità territoriale ucraina, comprendendo istituzioni finanziarie e soggetti nei settori energia, e-commerce e commercio petrolifero."
+    "it": "Il 16 novembre 2026 il Consiglio UE ha adottato misure restrittive contro 12 persone e 101 entità nel regime relativo all'integrità territoriale ucraina, comprendendo istituzioni finanziarie e soggetti nei settori energia, e-commerce e commercio petrolifero.",
+    "en": "On 16 November 2026 the EU Council adopted restrictive measures against 12 persons and 101 entities under the regime relating to Ukraine's territorial integrity, including financial institutions and parties in the energy, e-commerce and oil trading sectors."
   },
   "category": null,
   "themes": [
@@ -21,11 +23,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "E1: adozione di misure restrittive da parte del Consiglio UE; le attribuzioni e motivazioni dei singoli designati sono istituzionali E2, non verdetti penali."
+    "it": "E1: adozione di misure restrittive da parte del Consiglio UE; le attribuzioni e motivazioni dei singoli designati sono istituzionali E2, non verdetti penali.",
+    "en": "E1: adoption of restrictive measures by the EU Council; the attributions and stated reasons concerning individual designees are institutional (E2), not criminal verdicts."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell'Unione europea",
@@ -45,7 +49,14 @@
       "Sidecar note: Il totale Reuters 145 include anche le 32 designazioni del diverso pacchetto FIMI/cyber.",
       "Sidecar note: Non interpretare la designazione come condanna penale o prova di responsabilità individuale in attacchi.",
       "AI-Event: Task C; reviewed_head=5620cfc9d471902da47b4f0b309bbdbabac0901b; date=2026-12-25; primary=WEB-EXT-081; crosscheck=WEB-EXT-082; risk=ordinary; basis=The Council release and operative annex confirm adoption on 16 November and the split of twelve individuals and 101 entities; limits=The record covers aggregate administrative listings and sector scope. It establishes no individual criminal liability or realized economic impact"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "56eea17ac2109e4f",
+        "target_hash": "e9d115573cd0182d"
+      }
+    }
   },
   "provenance": []
 }
