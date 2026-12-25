@@ -335,26 +335,11 @@ const description = entityDescription(
   <RecordFooter id={entity.id} collection="entities" review={entity.review} provenance={entity.provenance} lang={lang} />
 </Base>
 
-<script is:inline>
-  (() => {
-    const root = document.querySelector("[data-entity-tabs]");
-    if (!root) return;
-    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
-    const activate = (tabId) => {
-      for (const t of tabs) {
-        const active = t.id === tabId;
-        t.setAttribute("aria-selected", String(active));
-      }
-      for (const p of panels) {
-        p.hidden = p.getAttribute("aria-labelledby") !== tabId;
-      }
-    };
-    activate("tab-overview");
-    for (const t of tabs) {
-      t.addEventListener("click", () => activate(t.id));
-    }
-  })();
+<script>
+  import { setupTabs } from "../../../lib/tabs.ts";
+
+  const root = document.querySelector("[data-entity-tabs]");
+  if (root) setupTabs(root);
 </script>
 
 <style>
