@@ -49,7 +49,7 @@ const groups = HYPOTHESIS_PRIORITIES.map((priority) => ({
     groups.map((g) => (
       <section>
         <h2>{c("Priorità", "Priority")}: {PRIORITY_LABELS[g.priority][lang].toLowerCase()} ({g.items.length})</h2>
-        <div class="relative overflow-x-auto">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>

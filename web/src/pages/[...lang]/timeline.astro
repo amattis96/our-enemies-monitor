@@ -175,10 +175,6 @@ const textItems = items.slice(0, 50).map((item) => ({
     .tl-year {
       grid-template-columns: 6rem 1fr;
     }
-    .tl-items {
-      border-left: 2px solid var(--rule);
-      padding-left: var(--space-5);
-    }
   }
   .tl-year-label {
     position: sticky;
@@ -214,10 +210,8 @@ const textItems = items.slice(0, 50).map((item) => ({
     padding: var(--space-3) var(--space-4);
     background: var(--paper-raised);
     border: 1px solid var(--rule);
-    border-left: 3px solid var(--ink);
-    transition:
-      transform var(--dur-base) var(--ease-standard),
-      box-shadow var(--dur-base) var(--ease-standard);
+    border-radius: var(--radius-panel);
+    transition: box-shadow var(--dur-base) var(--ease-standard);
   }
   .tl-item summary {
     padding-block: 0.3rem;
@@ -225,35 +219,17 @@ const textItems = items.slice(0, 50).map((item) => ({
   @media (max-width: 759px) {
     .tl-item {
       margin: var(--space-3) 0;
-      padding: var(--space-2) var(--space-3);
+      padding: var(--space-3) var(--space-4);
     }
   }
   .tl-item:hover {
-    transform: translateX(3px);
     box-shadow: var(--shadow-2);
-  }
-  @media (min-width: 760px) {
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: calc(-1 * var(--space-5) - 7px);
-      top: 1.1rem;
-      width: 10px;
-      height: 10px;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      transform: rotate(45deg);
-    }
-    .tl-item.is-pending::before {
-      border-style: dashed;
-    }
   }
   .tl-item.is-pending {
     border-style: dashed;
     background: transparent;
   }
   .tl-item.is-meta {
-    border-left-color: var(--ink-3);
     opacity: 0.85;
   }
   .tl-meta {
