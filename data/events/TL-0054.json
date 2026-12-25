@@ -3,17 +3,17 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2024",
+    "start": "2024-03-25",
     "end": null,
-    "precision": "year"
+    "precision": "day"
   },
   "title": {
-    "it": "Regno Unito attribuisce ad APT31 operazioni contro il processo politico",
-    "en": "United Kingdom attributes operations against the political process to APT31"
+    "it": "Regno Unito attribuisce a soggetti legati allo Stato cinese operazioni contro il processo politico",
+    "en": "United Kingdom attributes operations against the political process to actors linked to the Chinese state"
   },
   "description": {
-    "it": "Attribuzione pubblica di attacchi e ricognizioni 2021-2022 contro Electoral Commission e parlamentari a soggetti affiliati allo Stato cinese.",
-    "en": "Public attribution of 2021-2022 attacks and reconnaissance against the Electoral Commission and parliamentarians to actors affiliated with the Chinese state."
+    "it": "Londra attribuisce ad APT31 le ricognizioni del 2021 contro parlamentari e a un attore affiliato allo Stato cinese, non nominato, la compromissione della Electoral Commission fra 2021 e 2022.",
+    "en": "London attributes the 2021 reconnaissance against parliamentarians to APT31, and the compromise of the Electoral Commission between 2021 and 2022 to an unnamed actor affiliated with the Chinese state."
   },
   "category": {
     "it": "Controspionaggio",
@@ -37,17 +37,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-120"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): title and text extended the APT31 attribution to the Electoral Commission intrusion; date set to the day of the UK statement (WEB-EXT-120)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "4aa97b62f4029701",
-        "target_hash": "8c6e0737dad30245"
+        "source_hash": "5568bba0a0f31b22",
+        "target_hash": "deb6c77f02f2174a"
       }
     }
   },

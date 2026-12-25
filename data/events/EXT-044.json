@@ -1,7 +1,7 @@
 {
   "id": "EXT-044",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-16",
     "end": null,
@@ -38,13 +38,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S16 OEM-20261117-001] OEM-20261117-001 (S16). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-16; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Nessuna sentenza penale è implicata dalla designazione; non esaminate singolarmente le difese o impugnazioni di tutti i soggetti.",
       "Sidecar note: L'atto E1 è distinto dalle attribuzioni E2 relative a SDA e NoName057(16).",
-      "Sidecar note: Non attribuire singoli attacchi o controllo operativo alle persone senza riscontro individuale."
+      "Sidecar note: Non attribuire singoli attacchi o controllo operativo alle persone senza riscontro individuale.",
+      "AI-Event: Task C; reviewed_head=768b3d1aef37edf7256df7122f1a1ea5add7c31a; date=2026-12-24; primary=WEB-EXT-078; crosscheck=WEB-EXT-079; risk=ordinary; basis=The Council release and both Official Journal decisions establish the adoption date and the aggregate of thirty individuals and two entities across the two regimes; limits=The record establishes adoption only. The Council's reasons remain institutional attributions and do not establish criminal liability or operational effects"
     ]
   },
   "provenance": []

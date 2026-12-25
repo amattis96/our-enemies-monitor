@@ -12,8 +12,8 @@
     "en": "Fire at the London warehouse holding aid for Kyiv"
   },
   "description": {
-    "it": "Materiali Starlink e aiuti destinati all’Ucraina colpiti; condanne contro esecutori collegati a una rete Wagner.",
-    "en": "Starlink equipment and aid destined for Ukraine hit; convictions of perpetrators linked to a Wagner network."
+    "it": "Colpiti materiali Starlink e aiuti destinati all'Ucraina. Condannati gli organizzatori, che agivano per il gruppo Wagner, e gli incendiari da loro reclutati, che secondo la procura non sapevano per chi lavoravano.",
+    "en": "Starlink equipment and aid destined for Ukraine hit. The organisers, who acted for the Wagner Group, were convicted, as were the arsonists they recruited, who according to prosecutors did not know whom they were working for."
   },
   "category": {
     "it": "Sabotaggio / logistica",
@@ -38,17 +38,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-123"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the text linked the perpetrators to a Wagner network; the CPS refers that link to the organisers and says the recruited arsonists were unaware of it (WEB-EXT-123)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "690d376529b0d03c",
-        "target_hash": "36d60de7882e9939"
+        "source_hash": "fbf6eb1cf93a846e",
+        "target_hash": "6b60b54b0b1e28fa"
       }
     }
   },

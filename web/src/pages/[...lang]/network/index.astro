@@ -61,7 +61,10 @@ const textItems = graph.nodes.map((node) => ({
     groupLabels={labels(RELATION_GROUP_LABELS)}
     kindLabels={labels(ENTITY_KIND_LABELS)}
     sprite={assetHref("icons.svg")}
-  />
+  >
+    <div slot="fallback" class="board-space" aria-hidden="true"></div>
+  </EvidenceBoard>
+  <noscript><style is:inline>.board-space { display: none; }</style></noscript>
   <noscript>
     <p class="notice">{c("La bacheca richiede JavaScript: i dati sono anche nelle schede delle entità e in", "The board requires JavaScript: the data is also on the entity pages and in")} <a href={assetHref("data/v1/graph.json")}>graph.json</a>.</p>
   </noscript>

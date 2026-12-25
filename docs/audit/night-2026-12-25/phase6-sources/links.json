@@ -1,0 +1,1603 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "limits_it": "content_changed non verificato: il controllo non confronta i contenuti.",
+  "items": [
+    {
+      "url": "https://apnews.com/article/0f312fda4ee2e9cdcebd0d6e1a40d9e8",
+      "used_by": ["WEB-EXT-019"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/17406e53d24d5a71f3beaf551fdf1a99",
+      "used_by": ["WEB-EXT-106"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/210ff22c6746b9ec66438ac80740bc0e",
+      "used_by": ["F09"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/2a96d57210055edd2e76f71693e0a37c",
+      "used_by": ["WEB-EXT-059"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/385eb944f6c34990bdf21f624416b820",
+      "used_by": ["F18"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/3ae35835dbc87ab348478c62c6c25ee3",
+      "used_by": ["WEB-EXT-038"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/6585ff565ee1ccb9f19b73074aa2fec4",
+      "used_by": ["WEB-EXT-018"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/79705095e8141cd650196dbff1cf3c70",
+      "used_by": ["WEB-EXT-093"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/8c1baf00b55973a3534096aae2cc73a2",
+      "used_by": ["WEB-EXT-089"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/90ce111a971a0f70ba938d27fe69f65d",
+      "used_by": ["WEB-EXT-032"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/b9c7812aeb1d74a2cfbc4c4df1431095",
+      "used_by": ["WEB-EXT-026"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/df4b867cf8f70e88843d8fefea5d643c",
+      "used_by": ["WEB-EXT-084"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://apnews.com/article/f9a8629626c087424f05adc85d127780",
+      "used_by": ["WEB-EXT-065"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf#page=1",
+      "used_by": ["WEB-EXT-111"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://audiovisual.ec.europa.eu/de/media/video/I-298222",
+      "used_by": ["WEB-EXT-091"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://citizenlab.ca/research/",
+      "used_by": ["F22", "G-0051"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://citizenlab.ca/research/blackcores-influence-operations-for-hire/",
+      "used_by": ["F23"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/",
+      "used_by": ["F29", "G-0054", "G-0055"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/",
+      "used_by": ["G-0327"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://commission.europa.eu/topics/competitiveness/green-deal-industrial-plan/european-critical-raw-materials-act_en",
+      "used_by": ["F08", "G-0102"],
+      "http_status": 429,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://cpj.org/2026/11/cpj-welcomes-conviction-of-2-iranians-who-spied-on-journalists-in-the-uk/",
+      "used_by": ["WEB-EXT-069"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/news/joint-statement-cyber-incidents-refrigeration-systems-across-eu",
+      "used_by": ["G-0448", "G-0449", "WEB-EXT-007"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/it/news/commission-fines-x-eu120-million-under-digital-services-act",
+      "used_by": ["F28"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://droneobservatory.eu/en/incidents/2026",
+      "used_by": ["WEB-EXT-047"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
+      "used_by": ["WEB-EXT-101"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-16102026-ap",
+      "used_by": ["P08"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-02102026-ap",
+      "used_by": ["F10"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-16102026-ap",
+      "used_by": ["F10"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260410-2",
+      "used_by": ["F30"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en",
+      "used_by": ["WEB-EXT-088"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://eprs.europarl.europa.eu/contents/publications/EPRS/2026/10/EPRS_BRI%282026%29791481.html",
+      "used_by": ["F16"],
+      "http_status": 200,
+      "final_url": "https://research.europarl.europa.eu/EPRS_BRI(2026)791481",
+      "error": null,
+      "classification": "redirect",
+      "note_it": null
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/dec/2023/891/2026-06-15/eng",
+      "used_by": ["G-0018", "G-0020"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602546",
+      "used_by": ["WEB-EXT-080"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602556",
+      "used_by": ["WEB-EXT-079"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602632",
+      "used_by": ["WEB-EXT-104"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://home.treasury.gov/news/press-releases/jy0841",
+      "used_by": ["G-0089", "G-0132"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://home.treasury.gov/news/press-releases/jy1049",
+      "used_by": ["G-0179"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://home.treasury.gov/news/press-releases/sb0047",
+      "used_by": [
+        "G-0394",
+        "G-0395",
+        "G-0396",
+        "G-0397",
+        "G-0398",
+        "G-0399",
+        "G-0400",
+        "WEB-EXT-001",
+        "WEB-EXT-002"
+      ],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://home.treasury.gov/news/press-releases/sm0338",
+      "used_by": ["G-0137"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://isc.independent.gov.uk/wp-content/uploads/2021/01/20200721_Russia_Press_Notice.pdf",
+      "used_by": ["F11"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://it.euronews.com/2025/11/22/la-condanna-a-nathan-gill-solleva-nuovi-interrogativi-sui-legami-tra-europarlamentari-e-cr",
+      "used_by": ["G-0016", "G-0017"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://it.euronews.com/2026/11/09/italia-nessun-attacco-hacker-ai-sistemi-della-dia-verifiche-in-corso-su-dark-web-dice-mini",
+      "used_by": ["WEB-EXT-020"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://kam.lt/en/data-on-interceptions-of-aircraft-completed-near-the-baltic-states-borders-on-november-2-8-2026/",
+      "used_by": ["WEB-EXT-046"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://kam.lt/en/data-on-interceptions-of-aircraft-completed-near-the-baltic-states-borders-on-october-26-november-1-2026/",
+      "used_by": ["WEB-EXT-046"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://kyivindependent.com/musk-asked-trump-to-restrict-ukraines-starlink-service-telegraph-reports/",
+      "used_by": ["F26"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration",
+      "used_by": ["F05", "G-0063"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://news.met.police.uk/news/two-iranian-men-convicted-of-spying-for-the-islamic-republic-guards-corp-514944?site=uk",
+      "used_by": ["WEB-EXT-067"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://notesfrompoland.com/2026/11/12/poland-indicts-ukrainian-man-for-assisting-in-rail-sabotage-on-behalf-of-russia/",
+      "used_by": ["WEB-EXT-071"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ofac.treasury.gov/recent-actions/20250612",
+      "used_by": ["G-0088", "G-0274"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ofac.treasury.gov/recent-actions/20251202",
+      "used_by": ["G-0090"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://pet.dk/en/about-pet/news-list/russia-uses-danish-criminal-networks-in-assassination-attempt-on-danish-soil/2026/11/20",
+      "used_by": ["WEB-EXT-094"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://policy.trade.ec.europa.eu/enforcement-and-protection/dispute-settlement/wto-dispute-settlement/wto-disputes-cases-involving-eu/wtds610-china-measures-concerning-trade-goods-and-services_en",
+      "used_by": ["F14", "G-0101"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://politi.dk/nordsjaellands-politi/nyhedsliste/nordsjaellands_politi_udvider_faengslingsgrundlag/2026/11/20",
+      "used_by": ["WEB-EXT-095"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://politifact.com/article/2026/oct/30/russia-talarico-jackson-brown-storm-1516-senate/",
+      "used_by": ["WEB-EXT-033"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://procuratura.md/anticoruptie/en/comunicate/comunicate-de-presa/decizie-irevocabila-dosarul-de-condamnare-lui-ilan-sor",
+      "used_by": ["G-0193"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://procuratura.md/web/stiri-si-mass-media/comunicate-de-presa/noi-perchezitii-riscani-si-chisinau",
+      "used_by": ["G-0213"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://qz.com/trump-hold-off-iran-strikes-hormuz-blockade-111026",
+      "used_by": ["WEB-EXT-043"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://radiomoldova.md/p/89312/sis-chief-warns-of-increased-russian-interference-ahead-of-elections",
+      "used_by": ["WEB-EXT-045"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://rollcall.com/2026/11/03/key-midterm-election-results/",
+      "used_by": ["WEB-EXT-031"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://spotlight.ebu.ch/p/russia-hybrid-war-europe-incidents-map",
+      "used_by": ["WEB-EXT-050"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://ssu.gov.ua/en/novyny/sbu-spilno-iz-sylamy-oborony-urazyla-krymskyi-mist-odnu-z-arok-ta-avtomobilnyi-prolit-povnistiu-znyshcheno-video",
+      "used_by": ["WEB-EXT-083"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.afd.de/afd-kanzlerkandidatin-alice-weidel-und-bundessprecher-tino-chrupalla-eroeffneten-in-halle-an-der-saale-vor-rund-4-500-gaesten-den-bundestagswahlkampf/",
+      "used_by": ["G-0077", "G-0266"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ansa.it/emiliaromagna/notizie/2026/11/02/attacchi-hacker-ai-supermercati-alert-agenzia-cyber-in-italia_eff28fef-14f0-46e0-b627-2b25473a9613.html",
+      "used_by": ["WEB-EXT-008"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/04/tg1-due-gruppi-di-hacker-filorussi-rivendicano-attacchi-ai-supermercati_0cc61f52-06bc-4f69-8ba2-fb6d70f5dc79.html",
+      "used_by": ["WEB-EXT-012"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/lagenzia-per-la-cybersicurezza-gli-attacchi-hacker-ai-frigo-favoriti-da-software-non_4fba4e05-6c60-4229-b452-d361a91e23be.html",
+      "used_by": ["WEB-EXT-011"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/09/avviata-una-indagine-sulla-diffusione-dei-dati-di-tajani-e-gabrielli-e-lo-voi_217a25ea-2d5f-432d-98ba-51fd3560f4ca.html",
+      "used_by": ["WEB-EXT-014"],
+      "http_status": 200,
+      "final_url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/09/allarme-hacker-stretta-sui-protocolli-per-chi-e-scoperto_217a25ea-2d5f-432d-98ba-51fd3560f4ca.html",
+      "error": null,
+      "classification": "redirect",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ansa.it/sito/notizie/mondo/europa/2026/11/02/supermercati-sotto-attacco-hacker-anche-in-italia-riunione-a-palazzo-chigi-con_5e6f0b27-05c9-468a-9004-087167137119.html",
+      "used_by": ["WEB-EXT-009"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ansa.it/sito/notizie/mondo/europa/2026/11/09/tajani-attacchi-ibridi-da-iran-quelli-contro-italia-sono-di-hacker-filorussi_7ac25056-1510-46cf-998b-97dbec48cf0c.html",
+      "used_by": ["WEB-EXT-052"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ap.org/the-definitive-source/behind-the-news/calling-control-of-congress-in-the-2026-midterm-elections/",
+      "used_by": ["G-0457", "WEB-EXT-030"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.bbn.gov.pl/pl/wydarzenia/10584,Naruszenie-polskiej-przestrzeni-powietrznej-Komentarz-Szefa-BBN.html",
+      "used_by": ["WEB-EXT-097"],
+      "http_status": null,
+      "final_url": null,
+      "error": "timeout: The read operation timed out",
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.bis.cz/aktuality/bis-odhalila-ruskou-vlivovou-sit-akteri-skoncili-na-sankcnim-seznamu-ff8aacba.html",
+      "used_by": ["G-0219"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.consilium.europa.eu/en/meetings/european-council/2026/11/13/",
+      "used_by": ["WEB-EXT-057"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/en/meetings/jha/2026/12/03/",
+      "used_by": ["WEB-EXT-114"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2021/12/02/belarus-eu-adopts-5th-package-of-sanctions-over-continued-human-rights-abuses-and-the-instrumentalisation-of-migrants/",
+      "used_by": ["F13", "G-0060"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/15/republic-of-moldova-council-lists-six-individuals-for-actions-destabilising-the-country/",
+      "used_by": ["G-0259", "G-0336"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/russia-s-fimi-and-malicious-cyber-activities-council-imposes-sanctions-on-30-individuals-and-two-entities/",
+      "used_by": ["WEB-EXT-078"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/16/ukraine-eu-lists-113-individuals-and-entities-to-further-restrict-russia-s-ability-to-finance-its-war-of-aggression/pdf/",
+      "used_by": ["WEB-EXT-081"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex/",
+      "used_by": ["WEB-EXT-103"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/it/press/press-releases/2024/05/27/information-manipulation-in-russia-s-war-of-aggression-against-ukraine-eu-lists-two-individuals-and-one-entity/",
+      "used_by": ["F02", "G-0008", "G-0009", "G-0010", "G-0011", "G-0012", "G-0013", "P02"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/06/15/republic-of-moldova-council-lists-six-individuals-for-actions-destabilising-the-country/",
+      "used_by": ["F03", "G-0019", "G-0022", "G-0023", "P04"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/cyber-attacks-council-lists-four-iranian-individuals-and-entity-over-recent-hacks-against-france-and-the-eu/pdf/",
+      "used_by": ["WEB-EXT-117"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.counterterrorism.police.uk/news/former-mep-jailed-after-accepting-bribes-to-make-pro-russian-statements/",
+      "used_by": ["G-0139"],
+      "http_status": 404,
+      "final_url": null,
+      "error": null,
+      "classification": "gone",
+      "note_it": "Risposta 404. Copia ufficiale spostata o archiviata da cercare."
+    },
+    {
+      "url": "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes",
+      "used_by": ["G-0014", "G-0015", "G-0138", "G-0287", "G-0446", "P03"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.cps.gov.uk/national-news/news/cps-announces-two-men-charged-national-security-act-offences-following-raf",
+      "used_by": ["G-0451", "WEB-EXT-027"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.cps.gov.uk/national-news/news/teen-hitman-guilty-uk-murder-plot",
+      "used_by": ["G-0401", "G-0402", "G-0403", "WEB-EXT-003"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.cps.gov.uk/national-news/news/two-men-who-spied-journalists-and-lawyer-guilty-spying-behalf-iran",
+      "used_by": ["WEB-EXT-066"],
+      "http_status": 200,
+      "final_url": "https://www.cps.gov.uk/national-news/news/updated-sentence-two-men-who-spied-journalists-and-lawyer-guilty-spying-behalf",
+      "error": null,
+      "classification": "redirect",
+      "note_it": null
+    },
+    {
+      "url": "https://www.csis.org/analysis/russias-shadow-war-against-west",
+      "used_by": ["F01"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france",
+      "used_by": ["G-0447", "WEB-EXT-005"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.ebrd.com/home/what-we-do/focus-areas/nuclear-safety/making-chornobyl-safe.html",
+      "used_by": ["G-0460", "WEB-EXT-044"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.eeas.europa.eu/eeas/4th-eeas-annual-report-foreign-information-manipulation-and-interference-threats_en",
+      "used_by": ["F04"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.eeas.europa.eu/eeas/4th-eeas-report-foreign-information-manipulation-and-interference-threats_en",
+      "used_by": ["P05"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.enisa.europa.eu/news/checking-up-on-health-ransomware-accounts-for-54-of-cybersecurity-threats",
+      "used_by": ["F24"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2026/11/dichiarazione-congiunta-a-seguito-della-riunione-dei-ministri-degli-esteri-del-g7-tenutasi-a-parigi-il-9-e-10-novembre-2026/",
+      "used_by": ["G-0458", "WEB-EXT-040"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Il sito rimanda a un controllo anti-bot: contenuto non letto."
+    },
+    {
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2026/11/tajani-dati-personali-diffusi-sul-dark-web-chiesto-di-trattare-minacce-ibride-al-prossimo-g7-esteri-solidarieta-a-lo-voi-gabrielli-e-tassan-zanin/",
+      "used_by": ["WEB-EXT-013"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Il sito rimanda a un controllo anti-bot: contenuto non letto."
+    },
+    {
+      "url": "https://www.euronews.com/2026/12/11/eu-sanctions-russias-banks-soldiers-and-athletes-as-bulgaria-lifts-veto",
+      "used_by": ["WEB-EXT-116"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.euronews.ro/articole/zona-dintre-sulina-si-sfantu-gheorghe-declarata-periculoasa-pentru-navigatie-dupa",
+      "used_by": ["WEB-EXT-077"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.gov.pl/web/po-lublin/aktualny-stan-czynnosci-procesowych-w-sprawie-ujawnienia-obiektow-latajacych-na-terenie-wojewodztwa-lubelskiego-i-podkarpackiego",
+      "used_by": ["WEB-EXT-098"],
+      "http_status": null,
+      "final_url": null,
+      "error": "URLError: <urlopen error timed out>",
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.gov.pl/web/premier/rosyjskie-obiekty-naruszyly-polska-przestrzen-powietrzna-kolejna-odslona-rosyjskiej-eskalacji",
+      "used_by": ["WEB-EXT-099"],
+      "http_status": null,
+      "final_url": null,
+      "error": "URLError: <urlopen error timed out>",
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.gov.pl/web/prokuratura-krajowa/akt-oskarzenia-przeciwko-volodymyrowi-b-za-pomoc-w-aktach-dywersji-na-kolei",
+      "used_by": ["WEB-EXT-070"],
+      "http_status": null,
+      "final_url": null,
+      "error": "URLError: <urlopen error timed out>",
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.gov.uk/government/news/ceos-from-sensitive-sectors-receive-briefings-on-russia-threats",
+      "used_by": ["WEB-EXT-107"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.gov.uk/government/news/joint-statement-on-iran-12-october",
+      "used_by": ["WEB-EXT-054"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.gov.uk/government/news/uk-targets-kremlins-attempts-to-weaponise-space-with-new-round-of-sanctions",
+      "used_by": ["WEB-EXT-112"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/the-rycroft-review-report-of-the-independent-review-into-countering-foreign-financial-influence-and-interference-in-uk-politics/the-rycroft-review-report-of-the-independent-review-into-countering-foreign-financial-influence-and-interference-in-uk-politics",
+      "used_by": ["G-0040", "G-0041", "G-0159", "G-0176"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict",
+      "used_by": ["P11"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.iea.org/reports/oil-market-report-march-2026",
+      "used_by": ["F15", "G-0428"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+      "used_by": ["F07", "G-0097", "G-0098", "P06"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.iiss.org/press/2026/11/russian-sabotage-in-europe-growing-more-capable-even-as-more-plots-are-foiled-iiss-finds/",
+      "used_by": ["WEB-EXT-110"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.iiss.org/research-paper/2026/11/russias-unconventional-war-on-europe-sabotage-deterrence-and-future-scenarios",
+      "used_by": ["WEB-EXT-108"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.ilfattoquotidiano.it/2026/11/11/noname057-attacco-hacker-sistemi-industriali-notizie/8568458/",
+      "used_by": ["WEB-EXT-021"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.intelligence.senate.gov/2020/08/18/press-senate-intel-releases-volume-5-bipartisan-russia-report/",
+      "used_by": ["F12"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/09/china-extends-suspension-of-new-rare-earth-controls-until-january",
+      "used_by": ["WEB-EXT-041"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/10/france-summons-iran-envoy-over-supermarket-fridge-hack-warns-of-response",
+      "used_by": ["WEB-EXT-051"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/11/12/iranian-men-found-guilty-in-uk-of-assisting-iranian-intelligence",
+      "used_by": ["WEB-EXT-068"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/02/uk-targets-russia-s-space-ambitions-with-new-round-of-sanctions",
+      "used_by": ["WEB-EXT-113"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/11/eu-envoys-agree-new-russia-sanctions-banning-russian-combatants-and-athletes",
+      "used_by": ["WEB-EXT-115"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/14/eu-adopts-sanctions-against-iran-over-french-supermarket-cyber-attack",
+      "used_by": ["WEB-EXT-118"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.investing.com/news/world-news/us-to-hold-trilateral-talks-with-ukraine-russia-in-abu-dhabi-next-weekus-official-4993163",
+      "used_by": ["WEB-EXT-036"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.investing.com/news/world-news/zelenskiy-says-restrictions-still-in-place-on-starshield-hampering-operations-inside-ukraine-5026383",
+      "used_by": ["WEB-EXT-063"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.it-daily.net/shortnews/bsi-danfoss-kuehlsteuerungen",
+      "used_by": ["WEB-EXT-056"],
+      "http_status": 500,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.justice.gov/archives/sco/file/1094156",
+      "used_by": ["G-0024", "G-0025", "G-0026", "G-0027", "G-0117"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.justice.gov/opa/pr/three-iranian-backed-operatives-indicted-their-roles-nearly-20-terrorist-attacks-and",
+      "used_by": ["G-0452", "G-0453", "G-0454", "WEB-EXT-025"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.lamoncloa.gob.es/lang/en/presidente/intervenciones/Paginas/2026/20260903-appearance-ceuta-statement.aspx?mode=Dark",
+      "used_by": ["F17"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.lemonde.fr/en/international/article/2026/11/10/the-death-toll-putin-has-tried-to-hide-nearly-400-000-russians-killed-in-the-ukraine-war_6776332_4.html",
+      "used_by": ["WEB-EXT-023"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.lemonde.fr/en/international/article/2026/11/11/merz-threatens-to-cut-eu-funds-for-member-states-that-don-t-support-ukraine_6778019_4.html",
+      "used_by": ["WEB-EXT-049"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.medienservice.sachsen.de/medien/news/1090967",
+      "used_by": ["G-0042", "G-0043", "G-0254"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.mi5.gov.uk/npsa-and-mod-issue-joint-alert",
+      "used_by": ["WEB-EXT-105"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration",
+      "used_by": ["P01"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.president.gov.ua/en/news/situaciya-z-pereboyami-v-roboti-starshield-i-neobhidnist-pos-107301",
+      "used_by": ["WEB-EXT-061"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.propublica.org/article/spacex-elon-musk-ipo-foreign-investors-china",
+      "used_by": ["F27", "G-0084", "G-0085", "G-0086", "G-0087"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.rainews.it/articoli/2026/11/tajani-denuncia-nuove-minacce-hacker-intimidita-anche-la-mia-famiglia-compresi-i-minori-85e7c1c5-ed9a-4506-b28e-abdd1c1659b5.html",
+      "used_by": ["WEB-EXT-015"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.rainews.it/tgr/toscana/articoli/2026/11/allarme-hacker-nella-filiera-alimentare-verifiche-su-due-aziende-toscane-6359a32e-616f-4efd-a209-9bf27bb2d48a.html",
+      "used_by": ["WEB-EXT-010"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.rainews.it/tgr/trento/articoli/2026/11/attacco-ai-server-del-tunnel-del-brennero-bbt-se-nessun-impatto-sui-lavori-societa-bbt-se-23898787-f31f-42d4-8988-8c26f0460347.html",
+      "used_by": ["WEB-EXT-016"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.repubblica.it/cronaca/2026/11/07/news/attacco_hacker_tunnel_brennero-425706419/",
+      "used_by": ["WEB-EXT-017"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.reuters.com/business/aerospace-defense/russian-sabotage-attacks-europe-up-16-iiss-says-2026-11-27/",
+      "used_by": ["WEB-EXT-109"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/business/aerospace-defense/three-ships-struck-by-drones-black-sea-near-romanian-shipping-canal-pm-says-2026-11-15/",
+      "used_by": ["WEB-EXT-076"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/business/aerospace-defense/ukraines-zelenskiy-escalates-criticism-spacex-over-speed-caps-2026-11-14/",
+      "used_by": ["WEB-EXT-062"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/business/aerospace-defense/zelenskiy-says-ukraine-struck-crimea-bridge-response-russian-attacks-2026-11-17/",
+      "used_by": ["WEB-EXT-086"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/business/finance/eu-commission-proposes-22nd-sanctions-package-russia-2026-11-23/",
+      "used_by": ["WEB-EXT-102"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/business/finance/eu-envoys-agree-new-russia-sanctions-listings-banks-shadow-fleet-misinformation-2026-11-11/",
+      "used_by": ["WEB-EXT-039"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/business/finance/eu-expands-russia-sanctions-list-by-145-names-entities-2026-11-16/",
+      "used_by": ["WEB-EXT-082"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/legal/litigation/eu-commission-targeted-cyberattack-politico-reports-2026-11-19/",
+      "used_by": ["WEB-EXT-092"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/drone-attack-causes-fire-russias-baltic-sea-port-ust-luga-governor-says-2026-11-11/",
+      "used_by": ["WEB-EXT-048"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/eu-proposes-new-45-billion-loan-ukraine-2027-be-repaid-by-russia-2026-11-18/",
+      "used_by": ["WEB-EXT-090"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/estonia-close-russian-border-crossings-after-attempted-arson-attack-2026-11-15/",
+      "used_by": ["WEB-EXT-074"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/france-summons-iran-envoy-over-supermarket-fridge-hack-warns-response-2026-11-10/",
+      "used_by": ["WEB-EXT-006"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/russia-says-europeans-can-join-ukraine-peace-talks-if-they-show-readiness-2026-11-13/",
+      "used_by": ["WEB-EXT-060"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/trump-zelenskiy-rift-threatens-vital-support-kyiv-2026-10-17/",
+      "used_by": ["F20"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/two-danes-suspected-being-hired-by-russia-kill-us-ukrainian-rapper-2026-11-20/",
+      "used_by": ["WEB-EXT-096"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/ukraine-strikes-crimean-bridge-second-day-russia-pounds-kyiv-bridges-2026-11-17/",
+      "used_by": ["WEB-EXT-085"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/us-floated-idea-ukraine-ceding-donbas-nato-membership-zelenskiy-says-2026-11-14/",
+      "used_by": ["WEB-EXT-064"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europe/us-russia-ukraine-start-second-day-abu-dhabi-peace-talks-2026-11-11/",
+      "used_by": ["WEB-EXT-035"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/europes-security-cannot-be-part-ukraine-peace-talks-eu-leaders-say-2026-11-13/",
+      "used_by": ["WEB-EXT-058"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/france-is-not-co-belligerent-ukraine-french-minister-says-2026-11-17/",
+      "used_by": ["WEB-EXT-087"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/german-watchdog-warns-some-cooling-systems-remain-vulnerable-hacking-2026-11-13/",
+      "used_by": ["WEB-EXT-055"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/middle-east/hormuz-traffic-is-up-so-are-attacks-2026-11-11/",
+      "used_by": ["WEB-EXT-042"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/three-russian-missiles-flew-into-poland-friday-prosecutors-say-2026-11-22/",
+      "used_by": ["WEB-EXT-100"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/uk/uk-police-re-arrest-pair-suspicion-helping-iranian-intelligence-over-raf-2026-10-20/",
+      "used_by": ["G-0404", "G-0405", "G-0406", "WEB-EXT-004"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.reuters.com/world/us/midterms-upended-congress-trump-still-commands-foreign-policy-2026-11-05/",
+      "used_by": ["WEB-EXT-053"],
+      "http_status": 401,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "used_by": ["G-0074"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+      "used_by": ["G-0073"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1418091/000119312522272772/d411753d8k.htm",
+      "used_by": ["G-0170"],
+      "http_status": 403,
+      "final_url": null,
+      "error": null,
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.sgdsn.gouv.fr/",
+      "used_by": ["F21"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.sgdsn.gouv.fr/viginum/publications/rokh-solis-analyse-dun-mode-operatoire-informationnel-ayant-cible-les",
+      "used_by": ["G-0047", "G-0048", "P07"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.stripes.com/theaters/europe/2026-11-09/ukraine-war-russian-casualty-numbers-23410343.html",
+      "used_by": ["WEB-EXT-024"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.theguardian.com/world/2026/nov/09/russians-killed-ukraine-war-leaked-data",
+      "used_by": ["WEB-EXT-022"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.theguardian.com/world/2026/nov/11/ukraine-talks-in-abu-dhabi-bring-progress-on-prisoners-but-not-on-peace",
+      "used_by": ["WEB-EXT-037"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.tuomioistuimet.fi/ajankohtaista/tiedotteet/karajaoikeus-on-antanut-tuomion-ns-fitburg-asiassa/",
+      "used_by": ["G-0455", "G-0456", "WEB-EXT-028"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.valitsus.ee/en/news/prime-minister-michal-preparedness-and-cooperation-stopped-another-sabotage-attempt-russian",
+      "used_by": ["WEB-EXT-073"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonia-close-road-border-crossings-russia",
+      "used_by": ["WEB-EXT-075"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonias-rapid-and-decisive-action-makes-it-increasingly-difficult",
+      "used_by": ["WEB-EXT-072"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.washingtonpost.com/politics/2026/10/27/midterm-election-disinformation-russia-talarico-brown/bcafa960-d264-11f1-9931-2a41b76fc976_story.html",
+      "used_by": ["WEB-EXT-034"],
+      "http_status": null,
+      "final_url": null,
+      "error": "timeout: The read operation timed out",
+      "classification": "blocked",
+      "note_it": "Accesso automatico rifiutato o senza risposta: non significa pagina scomparsa."
+    },
+    {
+      "url": "https://www.whitehouse.gov/administration/",
+      "used_by": ["G-0071", "G-0262"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/10/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026/",
+      "used_by": ["F19", "G-0424", "G-0426", "P10"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf",
+      "used_by": ["F06", "G-0072", "P09"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://www.who.int/europe/publications/i/item/9789289061162",
+      "used_by": ["F25"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    },
+    {
+      "url": "https://yle.fi/a/74-20255306",
+      "used_by": ["WEB-EXT-029"],
+      "http_status": 200,
+      "final_url": null,
+      "error": null,
+      "classification": "ok",
+      "note_it": null
+    }
+  ]
+}
