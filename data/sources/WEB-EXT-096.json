@@ -2,7 +2,8 @@
   "id": "WEB-EXT-096",
   "type": "external_reference",
   "title": {
-    "it": "Denmark says it thwarted Russian plot to assassinate US-Ukrainian rapper"
+    "it": "Denmark says it thwarted Russian plot to assassinate US-Ukrainian rapper",
+    "en": "Denmark says it thwarted Russian plot to assassinate US-Ukrainian rapper"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S20 R03] S20 reference R03, published 2026-11-20."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "1a62a4b3ab9523a5",
+        "target_hash": "1a62a4b3ab9523a5"
+      }
+    }
   },
   "provenance": []
 }

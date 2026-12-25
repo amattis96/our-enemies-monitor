@@ -2,7 +2,8 @@
   "id": "WEB-EXT-074",
   "type": "external_reference",
   "title": {
-    "it": "Estonia to close Russian border crossings after attempted arson attack"
+    "it": "Estonia to close Russian border crossings after attempted arson attack",
+    "en": "Estonia to close Russian border crossings after attempted arson attack"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S15 R04] S15 reference R04, published 2026-11-15."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "469809f2a9aef2b5",
+        "target_hash": "469809f2a9aef2b5"
+      }
+    }
   },
   "provenance": []
 }

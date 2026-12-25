@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Ucraina: protesta ufficiale per le restrizioni Starshield e richiesta di chiarimenti a SpaceX e Stati Uniti"
+    "it": "Ucraina: protesta ufficiale per le restrizioni Starshield e richiesta di chiarimenti a SpaceX e Stati Uniti",
+    "en": "Ukraine: official protest over Starshield restrictions and request for clarification from SpaceX and the United States"
   },
   "description": {
-    "it": "Il 12 novembre la Presidenza ucraina ha pubblicato un resoconto dell'incontro Zelenskyy-Rutte che segnala interruzioni di Starshield sulla linea del fronte e nei territori occupati. Il 13 e 14 novembre Zelenskyy ha reiterato pubblicamente la richiesta di ripristino e chiarimenti, affermando che il limite a 161 km/h persiste da cinque giorni. La dichiarazione è verificata come comunicazione istituzionale, non come misurazione tecnica indipendente."
+    "it": "Il 12 novembre la Presidenza ucraina ha pubblicato un resoconto dell'incontro Zelenskyy-Rutte che segnala interruzioni di Starshield sulla linea del fronte e nei territori occupati. Il 13 e 14 novembre Zelenskyy ha reiterato pubblicamente la richiesta di ripristino e chiarimenti, affermando che il limite a 161 km/h persiste da cinque giorni. La dichiarazione è verificata come comunicazione istituzionale, non come misurazione tecnica indipendente.",
+    "en": "On 12 November the Ukrainian Presidency published an account of the Zelenskyy-Rutte meeting reporting Starshield disruptions on the front line and in the occupied territories. On 13 and 14 November Zelenskyy publicly repeated the request for restoration and clarification, stating that the 161 km/h limit had persisted for five days. The statement is verified as an institutional communication, not as an independent technical measurement."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "armed_conflict"
   ],
   "geography": {
-    "it": "Ucraina, linea del fronte e territori temporaneamente occupati"
+    "it": "Ucraina, linea del fronte e territori temporaneamente occupati",
+    "en": "Ukraine, front line and temporarily occupied territories"
   },
   "places": [
     "UA"
   ],
   "evidence_note": {
-    "it": "E1 comunicazioni ufficiali ucraine; E3 Reuters sulle contestazioni e sulla risposta di SpaceX. Le prestazioni effettive non sono state verificate indipendentemente."
+    "it": "E1 comunicazioni ufficiali ucraine; E3 Reuters sulle contestazioni e sulla risposta di SpaceX. Le prestazioni effettive non sono state verificate indipendentemente.",
+    "en": "E1 official Ukrainian communications; E3 Reuters on the disputes and on SpaceX's response. Actual performance has not been independently verified."
   },
   "evidence_level": "E1",
   "publisher": "Presidenza dell'Ucraina",
@@ -46,7 +50,14 @@
       "Impact claim (E2; WEB-EXT-061, WEB-EXT-062): Secondo Zelenskyy, i limiti ostacolano i droni intercettori contro Shahed a reazione; il nesso operativo è una valutazione della parte ucraina e non una perizia indipendente.",
       "Contrary evidence and uncertainty: SpaceX nega di aver introdotto nuove restrizioni o modifiche operative. Non è documentato chi abbia disposto eventuali limiti, né una motivazione politica. L'episodio era già emerso il 12 novembre: questa voce riguarda l'escalation istituzionale e la risposta del 14, non un secondo guasto autonomo.",
       "Sidecar note: Il dato operativo sulle restrizioni è una dichiarazione delle autorità ucraine, non una misura indipendente dei terminali. Non inferire sabotaggio, mandante o finalità politica."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "37dd300f9f51ec0a",
+        "target_hash": "64bb77e5b4d48efb"
+      }
+    }
   },
   "provenance": []
 }

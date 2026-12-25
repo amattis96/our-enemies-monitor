@@ -2,7 +2,8 @@
   "id": "WEB-EXT-063",
   "type": "external_reference",
   "title": {
-    "it": "Zelenskiy says restrictions still in place on Starshield, hampering operations inside Ukraine"
+    "it": "Zelenskiy says restrictions still in place on Starshield, hampering operations inside Ukraine",
+    "en": "Zelenskiy says restrictions still in place on Starshield, hampering operations inside Ukraine"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S13 R05] S13 reference R05, published 2026-11-13."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "6ac1e10310c134cb",
+        "target_hash": "6ac1e10310c134cb"
+      }
+    }
   },
   "provenance": []
 }

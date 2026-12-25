@@ -2,7 +2,8 @@
   "id": "WEB-EXT-056",
   "type": "external_reference",
   "title": {
-    "it": "BSI warnt vor weiteren Lücken in Danfoss-Kühlsteuerungen"
+    "it": "BSI warnt vor weiteren Lücken in Danfoss-Kühlsteuerungen",
+    "en": "BSI warns of further vulnerabilities in Danfoss refrigeration controllers"
   },
   "publisher": "IT-Daily",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S12 R02] S12 reference R02, published 2026-11-13."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "29cfc8ad258e65be",
+        "target_hash": "7bc81f2f41efc63e"
+      }
+    }
   },
   "provenance": []
 }

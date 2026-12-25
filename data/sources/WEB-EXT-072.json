@@ -2,7 +2,8 @@
   "id": "WEB-EXT-072",
   "type": "external_reference",
   "title": {
-    "it": "Foreign Minister Tsahkna: Estonia’s rapid and decisive action makes it increasingly difficult for Russia to carry out acts of sabotage"
+    "it": "Foreign Minister Tsahkna: Estonia’s rapid and decisive action makes it increasingly difficult for Russia to carry out acts of sabotage",
+    "en": "Foreign Minister Tsahkna: Estonia’s rapid and decisive action makes it increasingly difficult for Russia to carry out acts of sabotage"
   },
   "publisher": "Estonian Ministry of Foreign Affairs",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S15 R01] S15 reference R01, published 2026-11-15."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "037abb6a4e4a255e",
+        "target_hash": "037abb6a4e4a255e"
+      }
+    }
   },
   "provenance": []
 }

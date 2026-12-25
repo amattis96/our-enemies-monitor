@@ -2,7 +2,8 @@
   "id": "WEB-EXT-101",
   "type": "external_reference",
   "title": {
-    "it": "Statement by President von der Leyen on the 22nd package of sanctions against Russia"
+    "it": "Statement by President von der Leyen on the 22nd package of sanctions against Russia",
+    "en": "Statement by President von der Leyen on the 22nd package of sanctions against Russia"
   },
   "publisher": "Commissione europea",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S22 R01] S22 reference R01, published 2026-11-23."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "110bafb12f948fc4",
+        "target_hash": "110bafb12f948fc4"
+      }
+    }
   },
   "provenance": []
 }
