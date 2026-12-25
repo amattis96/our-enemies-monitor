@@ -6,7 +6,7 @@
  * layers: ::before draws the border colour, ::after the fill. The mask is a
  * superellipse stretched in nine slices, so it fits any size. Outline,
  * shadow and children are untouched. Firefox has neither property and keeps
- * circular corners, as do scrolling panels and boxes with an accent edge.
+ * circular corners, as do boxes with an accent edge.
  */
 @supports (not (corner-shape: superellipse(1.38))) and (font: -apple-system-body) {
   :root {
@@ -40,7 +40,10 @@
     .seg > a,
     .seg > button,
     .seg > span,
-    .status
+    .status,
+    .board-frame,
+    .case-file,
+    .case-file-list li
   ) {
     --sq-mask: var(--sq-corner);
     --sq-r: 16px;
@@ -75,7 +78,9 @@
     .seg > a,
     .seg > button,
     .seg > span,
-    .status
+    .status,
+    .board-frame,
+    .case-file-list li
   ) {
     position: relative;
   }
@@ -159,7 +164,10 @@
     .seg > a,
     .seg > button,
     .seg > span,
-    .status
+    .status,
+    .board-frame,
+    .case-file,
+    .case-file-list li
   )::after {
     content: "";
     position: absolute;
@@ -227,7 +235,10 @@
     .seg > a,
     .seg > button,
     .seg > span,
-    .status
+    .status,
+    .board-frame,
+    .case-file,
+    .case-file-list li
   )::after {
     inset: 0;
     background-color: inherit;
@@ -274,6 +285,33 @@
   .atlas-zoom button {
     --sq-mask: var(--sq-icon);
     --sq-r: 999px;
+  }
+  /* Nested board surfaces: same radii as the tokens, scaled like the rest. */
+  .board-frame,
+  .case-file,
+  .case-file-list li {
+    --sq-line: 0px;
+  }
+  .board-frame {
+    --sq-r: calc(1.24 * var(--nest-frame));
+  }
+  .case-file,
+  .board .board-context-card {
+    --sq-r: calc(1.24 * var(--nest-sheet));
+  }
+  .case-file-list li {
+    --sq-r: calc(1.24 * var(--nest-leaf));
+  }
+  /* These two clip what is inside them, so the whole box is masked. */
+  .board,
+  .case-file-scroll {
+    -webkit-mask-box-image-source: var(--sq-corner);
+    -webkit-mask-box-image-slice: 50 fill;
+    -webkit-mask-box-image-repeat: stretch;
+    -webkit-mask-box-image-width: calc(1.24 * var(--nest-well));
+  }
+  .case-file-scroll {
+    -webkit-mask-box-image-width: calc(1.24 * var(--nest-sheet));
   }
   /* Inputs have no pseudo-elements: the whole frame is an image. */
   input:not([type="checkbox"], [type="radio"], .palette-bar input) {

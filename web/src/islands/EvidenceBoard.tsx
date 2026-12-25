@@ -1157,399 +1157,402 @@ export default function EvidenceBoard(props: Props) {
       </div>
 
       {view === "board" ? (
-        <div className={`board detail-${detail}${selected ? " has-selection" : ""}`}>
-          {hypotheses && <span className="board-tape">{t.tape}</span>}
-          <div className="board-zoom">
-            <button
-              type="button"
-              onClick={() => zoomBy(1.35)}
-              aria-label={t.zoomIn}
-              title={t.zoomIn}
-            >
-              <svg className="icon" aria-hidden="true">
-                <use href={`${sprite}#ui-zoom-in`} />
-              </svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => zoomBy(1 / 1.35)}
-              aria-label={t.zoomOut}
-              title={t.zoomOut}
-            >
-              <svg className="icon" aria-hidden="true">
-                <use href={`${sprite}#ui-zoom-out`} />
-              </svg>
-            </button>
-            <button type="button" onClick={() => fitView()} aria-label={t.fit} title={t.fit}>
-              <svg className="icon" aria-hidden="true">
-                <use href={`${sprite}#ui-fit`} />
-              </svg>
-            </button>
-          </div>
-          {!data && !failed ? (
-            <div className="board-empty" role="status">
-              <p>{t.loading}</p>
-            </div>
-          ) : null}
-          {visible.edges.length === 0 && data ? (
-            <div className="board-empty">
-              <p>{t.empty}</p>
-              <button type="button" className="btn" onClick={resetFilters}>
-                {t.reset}
-              </button>
-            </div>
-          ) : null}
-          <svg ref={svgRef} className="board-svg" aria-label={t.boardLabel} role="application">
-            <g ref={viewportRef}>
-              <g className="board-threads">
-                {visible.edges.map((edge, index) => {
-                  const [x1, y1] = pinOf(edge.source);
-                  const [x2, y2] = pinOf(edge.target);
-                  const length = Math.hypot(x2 - x1, y2 - y1);
-                  const mx = (x1 + x2) / 2;
-                  const my = (y1 + y2) / 2 + Math.min(70, length * 0.14);
-                  const d = `M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`;
-                  const style = EVIDENCE_THREAD[edge.level];
-                  const color = colorOf(edge);
-                  const dim =
-                    neighbours && !(neighbours.has(edge.source) && neighbours.has(edge.target));
-                  // Tag at t = 0.55 on the quadratic curve, pointing source → target.
-                  const tt = 0.55;
-                  const tx = (1 - tt) ** 2 * x1 + 2 * (1 - tt) * tt * mx + tt ** 2 * x2;
-                  const ty = (1 - tt) ** 2 * y1 + 2 * (1 - tt) * tt * my + tt ** 2 * y2;
-                  const angle =
-                    (Math.atan2(
-                      2 * (1 - tt) * (my - y1) + 2 * tt * (y2 - my),
-                      2 * (1 - tt) * (mx - x1) + 2 * tt * (x2 - mx),
-                    ) *
-                      180) /
-                    Math.PI;
-                  const width = detail === "pin" ? style.width * 0.8 : style.width;
-                  return (
-                    <g
-                      key={edge.id}
-                      className={`thread${dim ? " is-dim" : ""}`}
-                      data-group={edge.group}
-                      data-level={edge.level}
-                    >
-                      <title>{`${nameOf(edge.source)} → ${edge.label} → ${nameOf(edge.target)} (${edge.id}, ${edge.level})${edge.caveat ? ` · ${lang === "it" ? "Avvertenza" : "Caveat"}: ${pick(edge.caveat, lang).value}` : ""}`}</title>
-                      <path
-                        d={d}
-                        stroke="var(--thread-casing)"
-                        strokeWidth={width + 3.5}
-                        fill="none"
-                        strokeLinecap="round"
-                      />
-                      {style.double ? (
-                        <>
-                          <path
-                            d={d}
-                            stroke={color}
-                            strokeWidth={width}
-                            fill="none"
-                            transform="translate(0 -1.6)"
-                          />
-                          <path
-                            d={d}
-                            stroke={color}
-                            strokeWidth={width}
-                            fill="none"
-                            transform="translate(0 1.6)"
-                          />
-                        </>
-                      ) : (
-                        <path
-                          d={d}
-                          stroke={color}
-                          strokeWidth={width}
-                          fill="none"
-                          strokeDasharray={style.dash ?? undefined}
-                          strokeLinecap="round"
-                          className={
-                            animate && !style.dash
-                              ? "thread-draw"
-                              : animate
-                                ? "thread-fade"
-                                : undefined
-                          }
-                          style={
-                            animate ? { animationDelay: `${300 + (index % 30) * 25}ms` } : undefined
-                          }
-                          pathLength={animate && !style.dash ? 1 : undefined}
-                        />
-                      )}
-                      {detail !== "pin" && (
-                        <path
-                          d="M-6 -4.5 6 0-6 4.5-3.5 0z"
-                          transform={`translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${angle.toFixed(1)})`}
-                          fill={color}
-                          stroke="var(--thread-casing)"
-                          strokeWidth={0.8}
-                        />
-                      )}
-                      {hypotheses && detail !== "pin" && (
-                        <g transform={`translate(${tx.toFixed(1)} ${(ty + 14).toFixed(1)})`}>
-                          <rect x={-17} y={-8} width={34} height={15} fill="#f6e27a" />
-                          <text
-                            textAnchor="middle"
-                            y={3.5}
-                            fontFamily="var(--font-mono)"
-                            fontSize={9}
-                            fontWeight={600}
-                            fill="#3d3420"
-                          >
-                            {edge.id}
-                          </text>
-                        </g>
-                      )}
-                    </g>
-                  );
-                })}
-              </g>
-              <g className="board-cards">
-                {visible.nodes.map((node, index) => {
-                  const [x, y] = position(node.id);
-                  const [, h] = sizeOf(node.kind);
-                  const label = localized(node.label, lang);
-                  const dim = neighbours && !neighbours.has(node.id);
-                  const isSelected = node.id === selected;
-                  return (
-                    // biome-ignore lint/a11y/useSemanticElements: an SVG group cannot be a <button>; it gets the button role and keyboard handling.
-                    <g
-                      key={node.id}
-                      data-node-id={node.id}
-                      transform={`translate(${x} ${y})`}
-                      className={`board-card${dim ? " is-dim" : ""}${isSelected ? " is-selected" : ""}`}
-                      role="button"
-                      tabIndex={0}
-                      aria-pressed={isSelected}
-                      aria-label={`${kindLabels[node.kind] ?? node.kind}: ${label}`}
-                      onPointerDown={(e) => onPointerDown(e, node.id)}
-                      onPointerMove={onPointerMove}
-                      onPointerUp={() => onPointerUp(node.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setSelected(isSelected ? null : node.id);
-                        } else if (e.key === "Escape") {
-                          setSelected(null);
-                          setIsolated(false);
-                        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-                          e.preventDefault();
-                          const nextId = nextThreadNeighbor(node.id, visible.edges, "next");
-                          if (nextId) {
-                            setSelected(nextId);
-                            svgRef.current
-                              ?.querySelector<SVGGElement>(`[data-node-id="${nextId}"]`)
-                              ?.focus();
-                          }
-                        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-                          e.preventDefault();
-                          const prevId = nextThreadNeighbor(node.id, visible.edges, "prev");
-                          if (prevId) {
-                            setSelected(prevId);
-                            svgRef.current
-                              ?.querySelector<SVGGElement>(`[data-node-id="${prevId}"]`)
-                              ?.focus();
-                          }
-                        }
-                      }}
-                    >
-                      <g
-                        className={animate ? "card-drop" : undefined}
-                        style={animate ? { animationDelay: `${(index % 40) * 18}ms` } : undefined}
-                      >
-                        <g className="card-paper" transform={`rotate(${cardTilt(node.id)})`}>
-                          <rect
-                            className="card-drop-shadow"
-                            x={-sizeOf(node.kind)[0] / 2 + 2}
-                            y={-h / 2 + 4}
-                            width={sizeOf(node.kind)[0]}
-                            height={h}
-                            fill="#1e1204"
-                            opacity={0.28}
-                          />
-                          <g className="card-shadow">
-                            <CardFace
-                              node={node}
-                              label={label}
-                              kindLabel={kindLabels[node.kind] ?? node.kind}
-                              detail={detail}
-                              sprite={sprite}
-                            />
-                          </g>
-                          {isSelected && (
-                            <rect
-                              x={-sizeOf(node.kind)[0] / 2 - 5}
-                              y={-h / 2 - 5}
-                              width={sizeOf(node.kind)[0] + 10}
-                              height={h + 10}
-                              fill="none"
-                              stroke="var(--accent)"
-                              strokeWidth={detail === "pin" ? 8 : 3}
-                              rx={3}
-                            />
-                          )}
-                        </g>
-                        <g transform={`translate(0 ${-h / 2 + 4})`}>
-                          <circle
-                            cx={1.2}
-                            cy={2}
-                            r={detail === "pin" ? 11 : 6.5}
-                            fill="#000"
-                            opacity={0.25}
-                          />
-                          <circle
-                            r={detail === "pin" ? 11 : 6.5}
-                            fill={node.kind === "event" ? "var(--pin-brass)" : "var(--pin)"}
-                            stroke="rgb(0 0 0 / .35)"
-                          />
-                          <circle cx={-2.2} cy={-2.2} r={2} fill="#fff" opacity={0.6} />
-                        </g>
-                      </g>
-                    </g>
-                  );
-                })}
-              </g>
-            </g>
-          </svg>
-
-          {selectedNode && (
-            <section
-              className="board-context-card card"
-              aria-label={localized(selectedNode.label, lang)}
-              style={{
-                position: "absolute",
-                left: "0.75rem",
-                bottom: "0.75rem",
-                zIndex: 3,
-                maxWidth: "min(20rem, calc(100% - 1.5rem))",
-                background: "var(--card)",
-                color: "var(--card-ink)",
-                border: "1px solid var(--rule-strong)",
-                boxShadow: "var(--shadow-card)",
-                padding: "var(--space-3)",
-              }}
-            >
-              <p className="kicker" style={{ margin: 0, color: "var(--ink-3)" }}>
-                {kindLabels[selectedNode.kind]} · {selectedNode.id}
-              </p>
-              <p
-                style={{
-                  margin: "0.25rem 0 0.4rem",
-                  fontFamily: "var(--font-serif)",
-                  fontWeight: 600,
-                }}
-              >
-                {localized(selectedNode.label, lang)}
-              </p>
-              <p className="meta" style={{ margin: "0 0 0.5rem" }}>
-                {t.links(selectedEdges.length)}
-              </p>
-              {selectedEdges[0]?.caveat && (
-                <BoardCaveat caveat={selectedEdges[0].caveat} lang={lang} />
-              )}
-              <div className="flex flex-wrap gap-2 mt-2">
-                <a className="btn" href={pageOf(selectedNode.id)}>
-                  {t.open}
-                </a>
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => setIsolated((v) => !v)}
-                >
-                  {isolated ? t.release : t.isolate}
-                </button>
-              </div>
-            </section>
-          )}
-
-          {selectedNode && (
-            <aside className="case-file" aria-label={t.caseFile}>
-              <div className="case-file-tab kicker">{t.caseFile}</div>
+        <div className="board-frame">
+          <div className={`board detail-${detail}${selected ? " has-selection" : ""}`}>
+            {hypotheses && <span className="board-tape">{t.tape}</span>}
+            <div className="board-zoom">
               <button
                 type="button"
-                className="case-file-close"
-                onClick={() => {
-                  setSelected(null);
-                  setIsolated(false);
-                }}
-                aria-label={t.close}
+                onClick={() => zoomBy(1.35)}
+                aria-label={t.zoomIn}
+                title={t.zoomIn}
               >
                 <svg className="icon" aria-hidden="true">
-                  <use href={`${sprite}#ui-close`} />
+                  <use href={`${sprite}#ui-zoom-in`} />
                 </svg>
               </button>
-              <p className="kicker flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => zoomBy(1 / 1.35)}
+                aria-label={t.zoomOut}
+                title={t.zoomOut}
+              >
                 <svg className="icon" aria-hidden="true">
-                  <use href={`${sprite}#${KIND_ICON[selectedNode.kind]}`} />
+                  <use href={`${sprite}#ui-zoom-out`} />
                 </svg>
-                {kindLabels[selectedNode.kind]} · {selectedNode.id}
-              </p>
-              <h2 className="case-file-title">{localized(selectedNode.label, lang)}</h2>
-              <div className="flex flex-wrap gap-2 mb-3">
-                <a className="btn" href={pageOf(selectedNode.id)}>
-                  {t.open}
-                </a>
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => setIsolated((v) => !v)}
-                >
-                  {isolated ? t.release : t.isolate}
+              </button>
+              <button type="button" onClick={() => fitView()} aria-label={t.fit} title={t.fit}>
+                <svg className="icon" aria-hidden="true">
+                  <use href={`${sprite}#ui-fit`} />
+                </svg>
+              </button>
+            </div>
+            {!data && !failed ? (
+              <div className="board-empty" role="status">
+                <p>{t.loading}</p>
+              </div>
+            ) : null}
+            {visible.edges.length === 0 && data ? (
+              <div className="board-empty">
+                <p>{t.empty}</p>
+                <button type="button" className="btn" onClick={resetFilters}>
+                  {t.reset}
                 </button>
               </div>
-              <p className="meta">{t.links(selectedEdges.length)}</p>
-              <ul className="case-file-list">
-                {selectedEdges.map((e) => {
-                  const other = e.source === selected ? e.target : e.source;
-                  return (
-                    <li key={e.id}>
-                      <span className="case-file-line" style={{ background: colorOf(e) }} />
-                      <div>
-                        <p className="m-0">
-                          {e.source === selected ? (
-                            <>
-                              <em lang="it">{e.label}</em> →{" "}
-                              <button
-                                type="button"
-                                className="link-btn"
-                                onClick={() => setSelected(other)}
-                              >
-                                {nameOf(other)}
-                              </button>
-                            </>
-                          ) : (
-                            <>
-                              <button
-                                type="button"
-                                className="link-btn"
-                                onClick={() => setSelected(other)}
-                              >
-                                {nameOf(other)}
-                              </button>{" "}
-                              → <em lang="it">{e.label}</em>
-                            </>
-                          )}
-                        </p>
-                        <p className="meta m-0 flex flex-wrap items-center gap-2">
-                          <span className="stamp" data-level={e.level}>
-                            <svg className="icon" aria-hidden="true">
-                              <use href={`${sprite}#${EVIDENCE_ICON[e.level]}`} />
-                            </svg>
-                            {e.level}
-                          </span>
-                          <span className="mono">{e.id}</span>
-                          {!hypotheses && groupLabels[e.group]}
-                        </p>
-                        <BoardCaveat caveat={e.caveat} lang={lang} />
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </aside>
-          )}
+            ) : null}
+            <svg ref={svgRef} className="board-svg" aria-label={t.boardLabel} role="application">
+              <g ref={viewportRef}>
+                <g className="board-threads">
+                  {visible.edges.map((edge, index) => {
+                    const [x1, y1] = pinOf(edge.source);
+                    const [x2, y2] = pinOf(edge.target);
+                    const length = Math.hypot(x2 - x1, y2 - y1);
+                    const mx = (x1 + x2) / 2;
+                    const my = (y1 + y2) / 2 + Math.min(70, length * 0.14);
+                    const d = `M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`;
+                    const style = EVIDENCE_THREAD[edge.level];
+                    const color = colorOf(edge);
+                    const dim =
+                      neighbours && !(neighbours.has(edge.source) && neighbours.has(edge.target));
+                    // Tag at t = 0.55 on the quadratic curve, pointing source → target.
+                    const tt = 0.55;
+                    const tx = (1 - tt) ** 2 * x1 + 2 * (1 - tt) * tt * mx + tt ** 2 * x2;
+                    const ty = (1 - tt) ** 2 * y1 + 2 * (1 - tt) * tt * my + tt ** 2 * y2;
+                    const angle =
+                      (Math.atan2(
+                        2 * (1 - tt) * (my - y1) + 2 * tt * (y2 - my),
+                        2 * (1 - tt) * (mx - x1) + 2 * tt * (x2 - mx),
+                      ) *
+                        180) /
+                      Math.PI;
+                    const width = detail === "pin" ? style.width * 0.8 : style.width;
+                    return (
+                      <g
+                        key={edge.id}
+                        className={`thread${dim ? " is-dim" : ""}`}
+                        data-group={edge.group}
+                        data-level={edge.level}
+                      >
+                        <title>{`${nameOf(edge.source)} → ${edge.label} → ${nameOf(edge.target)} (${edge.id}, ${edge.level})${edge.caveat ? ` · ${lang === "it" ? "Avvertenza" : "Caveat"}: ${pick(edge.caveat, lang).value}` : ""}`}</title>
+                        <path
+                          d={d}
+                          stroke="var(--thread-casing)"
+                          strokeWidth={width + 3.5}
+                          fill="none"
+                          strokeLinecap="round"
+                        />
+                        {style.double ? (
+                          <>
+                            <path
+                              d={d}
+                              stroke={color}
+                              strokeWidth={width}
+                              fill="none"
+                              transform="translate(0 -1.6)"
+                            />
+                            <path
+                              d={d}
+                              stroke={color}
+                              strokeWidth={width}
+                              fill="none"
+                              transform="translate(0 1.6)"
+                            />
+                          </>
+                        ) : (
+                          <path
+                            d={d}
+                            stroke={color}
+                            strokeWidth={width}
+                            fill="none"
+                            strokeDasharray={style.dash ?? undefined}
+                            strokeLinecap="round"
+                            className={
+                              animate && !style.dash
+                                ? "thread-draw"
+                                : animate
+                                  ? "thread-fade"
+                                  : undefined
+                            }
+                            style={
+                              animate
+                                ? { animationDelay: `${300 + (index % 30) * 25}ms` }
+                                : undefined
+                            }
+                            pathLength={animate && !style.dash ? 1 : undefined}
+                          />
+                        )}
+                        {detail !== "pin" && (
+                          <path
+                            d="M-6 -4.5 6 0-6 4.5-3.5 0z"
+                            transform={`translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${angle.toFixed(1)})`}
+                            fill={color}
+                            stroke="var(--thread-casing)"
+                            strokeWidth={0.8}
+                          />
+                        )}
+                        {hypotheses && detail !== "pin" && (
+                          <g transform={`translate(${tx.toFixed(1)} ${(ty + 14).toFixed(1)})`}>
+                            <rect x={-17} y={-8} width={34} height={15} fill="#f6e27a" />
+                            <text
+                              textAnchor="middle"
+                              y={3.5}
+                              fontFamily="var(--font-mono)"
+                              fontSize={9}
+                              fontWeight={600}
+                              fill="#3d3420"
+                            >
+                              {edge.id}
+                            </text>
+                          </g>
+                        )}
+                      </g>
+                    );
+                  })}
+                </g>
+                <g className="board-cards">
+                  {visible.nodes.map((node, index) => {
+                    const [x, y] = position(node.id);
+                    const [, h] = sizeOf(node.kind);
+                    const label = localized(node.label, lang);
+                    const dim = neighbours && !neighbours.has(node.id);
+                    const isSelected = node.id === selected;
+                    return (
+                      // biome-ignore lint/a11y/useSemanticElements: an SVG group cannot be a <button>; it gets the button role and keyboard handling.
+                      <g
+                        key={node.id}
+                        data-node-id={node.id}
+                        transform={`translate(${x} ${y})`}
+                        className={`board-card${dim ? " is-dim" : ""}${isSelected ? " is-selected" : ""}`}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={isSelected}
+                        aria-label={`${kindLabels[node.kind] ?? node.kind}: ${label}`}
+                        onPointerDown={(e) => onPointerDown(e, node.id)}
+                        onPointerMove={onPointerMove}
+                        onPointerUp={() => onPointerUp(node.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setSelected(isSelected ? null : node.id);
+                          } else if (e.key === "Escape") {
+                            setSelected(null);
+                            setIsolated(false);
+                          } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                            e.preventDefault();
+                            const nextId = nextThreadNeighbor(node.id, visible.edges, "next");
+                            if (nextId) {
+                              setSelected(nextId);
+                              svgRef.current
+                                ?.querySelector<SVGGElement>(`[data-node-id="${nextId}"]`)
+                                ?.focus();
+                            }
+                          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                            e.preventDefault();
+                            const prevId = nextThreadNeighbor(node.id, visible.edges, "prev");
+                            if (prevId) {
+                              setSelected(prevId);
+                              svgRef.current
+                                ?.querySelector<SVGGElement>(`[data-node-id="${prevId}"]`)
+                                ?.focus();
+                            }
+                          }
+                        }}
+                      >
+                        <g
+                          className={animate ? "card-drop" : undefined}
+                          style={animate ? { animationDelay: `${(index % 40) * 18}ms` } : undefined}
+                        >
+                          <g className="card-paper" transform={`rotate(${cardTilt(node.id)})`}>
+                            <rect
+                              className="card-drop-shadow"
+                              x={-sizeOf(node.kind)[0] / 2 + 2}
+                              y={-h / 2 + 4}
+                              width={sizeOf(node.kind)[0]}
+                              height={h}
+                              fill="#1e1204"
+                              opacity={0.28}
+                            />
+                            <g className="card-shadow">
+                              <CardFace
+                                node={node}
+                                label={label}
+                                kindLabel={kindLabels[node.kind] ?? node.kind}
+                                detail={detail}
+                                sprite={sprite}
+                              />
+                            </g>
+                            {isSelected && (
+                              <rect
+                                x={-sizeOf(node.kind)[0] / 2 - 5}
+                                y={-h / 2 - 5}
+                                width={sizeOf(node.kind)[0] + 10}
+                                height={h + 10}
+                                fill="none"
+                                stroke="var(--accent)"
+                                strokeWidth={detail === "pin" ? 8 : 3}
+                                rx={3}
+                              />
+                            )}
+                          </g>
+                          <g transform={`translate(0 ${-h / 2 + 4})`}>
+                            <circle
+                              cx={1.2}
+                              cy={2}
+                              r={detail === "pin" ? 11 : 6.5}
+                              fill="#000"
+                              opacity={0.25}
+                            />
+                            <circle
+                              r={detail === "pin" ? 11 : 6.5}
+                              fill={node.kind === "event" ? "var(--pin-brass)" : "var(--pin)"}
+                              stroke="rgb(0 0 0 / .35)"
+                            />
+                            <circle cx={-2.2} cy={-2.2} r={2} fill="#fff" opacity={0.6} />
+                          </g>
+                        </g>
+                      </g>
+                    );
+                  })}
+                </g>
+              </g>
+            </svg>
+
+            {selectedNode && (
+              <section
+                className="board-context-card card"
+                aria-label={localized(selectedNode.label, lang)}
+                style={{
+                  position: "absolute",
+                  zIndex: 3,
+                  background: "var(--card)",
+                  color: "var(--card-ink)",
+                  border: "1px solid var(--rule-strong)",
+                  boxShadow: "var(--shadow-card)",
+                  padding: "var(--space-3)",
+                }}
+              >
+                <p className="kicker" style={{ margin: 0, color: "var(--ink-3)" }}>
+                  {kindLabels[selectedNode.kind]} · {selectedNode.id}
+                </p>
+                <p
+                  style={{
+                    margin: "0.25rem 0 0.4rem",
+                    fontFamily: "var(--font-serif)",
+                    fontWeight: 600,
+                  }}
+                >
+                  {localized(selectedNode.label, lang)}
+                </p>
+                <p className="meta" style={{ margin: "0 0 0.5rem" }}>
+                  {t.links(selectedEdges.length)}
+                </p>
+                {selectedEdges[0]?.caveat && (
+                  <BoardCaveat caveat={selectedEdges[0].caveat} lang={lang} />
+                )}
+                <div className="flex flex-wrap gap-2 mt-2">
+                  <a className="btn" href={pageOf(selectedNode.id)}>
+                    {t.open}
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => setIsolated((v) => !v)}
+                  >
+                    {isolated ? t.release : t.isolate}
+                  </button>
+                </div>
+              </section>
+            )}
+
+            {selectedNode && (
+              <aside className="case-file" aria-label={t.caseFile}>
+                <div className="case-file-scroll">
+                  <div className="case-file-tab kicker">{t.caseFile}</div>
+                  <button
+                    type="button"
+                    className="case-file-close"
+                    onClick={() => {
+                      setSelected(null);
+                      setIsolated(false);
+                    }}
+                    aria-label={t.close}
+                  >
+                    <svg className="icon" aria-hidden="true">
+                      <use href={`${sprite}#ui-close`} />
+                    </svg>
+                  </button>
+                  <p className="kicker flex items-center gap-1.5">
+                    <svg className="icon" aria-hidden="true">
+                      <use href={`${sprite}#${KIND_ICON[selectedNode.kind]}`} />
+                    </svg>
+                    {kindLabels[selectedNode.kind]} · {selectedNode.id}
+                  </p>
+                  <h2 className="case-file-title">{localized(selectedNode.label, lang)}</h2>
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <a className="btn" href={pageOf(selectedNode.id)}>
+                      {t.open}
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={() => setIsolated((v) => !v)}
+                    >
+                      {isolated ? t.release : t.isolate}
+                    </button>
+                  </div>
+                  <p className="meta">{t.links(selectedEdges.length)}</p>
+                  <ul className="case-file-list">
+                    {selectedEdges.map((e) => {
+                      const other = e.source === selected ? e.target : e.source;
+                      return (
+                        <li key={e.id}>
+                          <span className="case-file-line" style={{ background: colorOf(e) }} />
+                          <div>
+                            <p className="m-0">
+                              {e.source === selected ? (
+                                <>
+                                  <em lang="it">{e.label}</em> →{" "}
+                                  <button
+                                    type="button"
+                                    className="link-btn"
+                                    onClick={() => setSelected(other)}
+                                  >
+                                    {nameOf(other)}
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    className="link-btn"
+                                    onClick={() => setSelected(other)}
+                                  >
+                                    {nameOf(other)}
+                                  </button>{" "}
+                                  → <em lang="it">{e.label}</em>
+                                </>
+                              )}
+                            </p>
+                            <p className="meta m-0 flex flex-wrap items-center gap-2">
+                              <span className="stamp" data-level={e.level}>
+                                <svg className="icon" aria-hidden="true">
+                                  <use href={`${sprite}#${EVIDENCE_ICON[e.level]}`} />
+                                </svg>
+                                {e.level}
+                              </span>
+                              <span className="mono">{e.id}</span>
+                              {!hypotheses && groupLabels[e.group]}
+                            </p>
+                            <BoardCaveat caveat={e.caveat} lang={lang} />
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </aside>
+            )}
+          </div>
         </div>
       ) : (
         <div className="table-wrap board-list">

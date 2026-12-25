@@ -173,7 +173,11 @@ always ship with icon + label and are never reused as data colours.
   for editorial surfaces; `--radius-1` 6 px (5) for stamps and tags;
   `--radius-2` 16 px (13) for controls; `--radius-panel` 25 px (20) for cards
   and panels; `--radius-3` 35 px (28) for drawers and popovers; pill for
-  segmented controls and chips.
+  segmented controls and chips. Nested surfaces share one centre: each inner
+  radius is the outer one minus the gap (`--nest-*` in `tokens.css`, used by
+  the evidence board from the wooden frame down to the case-file cards).
+- **Groups of tiles** (figures, entry points) are separate `.card` boxes with
+  a gap, never cells joined by hairlines; tables stay tables.
 - **Elevation is paper, not glow:** `--shadow-1` (resting), `--shadow-2`
   (hover/popover), `--shadow-card` and `--shadow-lifted` for board cards.
   Dark mode deepens shadows instead of adding light halos.
