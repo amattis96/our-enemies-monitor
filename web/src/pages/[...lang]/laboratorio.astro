@@ -3,6 +3,7 @@ import { EVIDENCE_LEVELS, THEME_LABELS } from "../../../../src/model/index.ts";
 import { PRIORITY_LABELS } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, textOf } from "../../../../src/site/i18n.ts";
 import { buildWhyWeKnow, projectLaboratory } from "../../../../src/site/laboratory.ts";
+import Icon from "../../components/Icon.astro";
 import T from "../../components/T.astro";
 import WhyWeKnow from "../../components/WhyWeKnow.astro";
 import Base from "../../layouts/Base.astro";
@@ -94,9 +95,7 @@ const sampleWhyWeKnow = sampleEvent ? buildWhyWeKnow(sampleEvent.id, model) : nu
                     <span class="lab-voi-fill" style={`width: ${item.voi_score}%`}></span>
                   </span>
                 </span>
-                <a class="meta" href={href(`hypotheses/${item.id}/`, lang)}>
-                  {c("Scheda", "Record")} →
-                </a>
+                <a class="card-link card-cta" href={href(`hypotheses/${item.id}/`, lang)}>{c("Scheda", "Record")} <Icon name="ui-arrow-right" /></a>
               </div>
             </article>
           ))}
@@ -195,22 +194,22 @@ const sampleWhyWeKnow = sampleEvent ? buildWhyWeKnow(sampleEvent.id, model) : nu
 
     <section id="panel-coverage" class="lab-panel" role="tabpanel" aria-labelledby="tab-coverage" hidden>
       <h2>{c("Copertura del dataset", "Dataset coverage")}</h2>
-      <div class="grid gap-4 md:grid-cols-4 mt-4">
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4 mt-4">
         <div class="card">
           <p class="meta">{c("Eventi pubblici", "Public events")}</p>
-          <p class="text-xl font-mono font-semibold">{lab.coverage.events_total}</p>
+          <p class="figure-number">{lab.coverage.events_total}</p>
         </div>
         <div class="card">
           <p class="meta">{c("Entità", "Entities")}</p>
-          <p class="text-xl font-mono font-semibold">{lab.coverage.entities_total}</p>
+          <p class="figure-number">{lab.coverage.entities_total}</p>
         </div>
         <div class="card">
           <p class="meta">{c("Relazioni", "Relationships")}</p>
-          <p class="text-xl font-mono font-semibold">{lab.coverage.relationships_total}</p>
+          <p class="figure-number">{lab.coverage.relationships_total}</p>
         </div>
         <div class="card">
           <p class="meta">{c("Fonti", "Sources")}</p>
-          <p class="text-xl font-mono font-semibold">{lab.coverage.sources_total}</p>
+          <p class="figure-number">{lab.coverage.sources_total}</p>
         </div>
       </div>
 

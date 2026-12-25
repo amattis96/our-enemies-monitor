@@ -50,6 +50,7 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
+  --space-section: clamp(2.5rem, 1.6rem + 3.4vw, 5rem); /* between page sections */
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
   --page-max: 80rem; /* 1280px */
   --page-wide: 96rem; /* 1536px, console views */

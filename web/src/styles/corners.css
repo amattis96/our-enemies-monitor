@@ -27,6 +27,11 @@
     .card:not(pre, .card-test),
     .tl-item:not(.is-pending),
     .limits,
+    .lab-card,
+    .rows,
+    .notice,
+    .callout,
+    .lab-tab,
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -67,6 +72,11 @@
     .card:not(pre, .card-test),
     .tl-item:not(.is-pending),
     .limits,
+    .lab-card,
+    .rows,
+    .notice,
+    .callout,
+    .lab-tab,
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -103,6 +113,11 @@
     .card:not(pre, .card-test),
     .tl-item:not(.is-pending),
     .limits,
+    .lab-card,
+    .rows,
+    .notice,
+    .callout,
+    .lab-tab,
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -132,6 +147,11 @@
     .card:not(pre, .card-test),
     .tl-item:not(.is-pending),
     .limits,
+    .lab-card,
+    .rows,
+    .notice,
+    .callout,
+    .lab-tab,
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -159,6 +179,11 @@
     .card:not(pre, .card-test),
     .tl-item:not(.is-pending),
     .limits,
+    .lab-card,
+    .rows,
+    .notice,
+    .callout,
+    .lab-tab,
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -202,6 +227,11 @@
     .card:not(pre, .card-test),
     .tl-item:not(.is-pending),
     .limits,
+    .lab-card,
+    .rows,
+    .notice,
+    .callout,
+    .lab-tab,
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -234,6 +264,11 @@
     .card:not(pre, .card-test),
     .tl-item:not(.is-pending),
     .limits,
+    .lab-card,
+    .rows,
+    .notice,
+    .callout,
+    .lab-tab,
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -269,13 +304,17 @@
   .status,
   .lab-pill,
   .lab-register-badge,
-  .lab-subnav a,
   .why-status {
     --sq-r: 6px;
   }
   .card:not(pre, .card-test),
   .tl-item:not(.is-pending),
   .limits,
+  .lab-card,
+  .rows,
+  .notice,
+  .callout,
+  .lab-tab,
   .chain-stage,
   .record-footer,
   .glossary-item,
@@ -290,6 +329,8 @@
   }
   .seg,
   .seg > *,
+  .lab-subnav a,
+  .lab-tab,
   .chip {
     --sq-r: 999px;
   }
@@ -328,6 +369,16 @@
   }
   .case-file-scroll {
     -webkit-mask-box-image-width: calc(1.24 * var(--nest-sheet));
+  }
+  .cover {
+    -webkit-mask-box-image-source: var(--sq-corner);
+    -webkit-mask-box-image-slice: 50 fill;
+    -webkit-mask-box-image-repeat: stretch;
+    -webkit-mask-box-image-width: 16px;
+  }
+  .card .rows::before,
+  .card .rows::after {
+    content: none;
   }
   /* Inputs have no pseudo-elements: the whole frame is an image. */
   input:not([type="checkbox"], [type="radio"], .palette-bar input) {

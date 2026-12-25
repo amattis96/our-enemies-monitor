@@ -11,7 +11,7 @@ body {
   min-width: 0;
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: var(--space-5) var(--gutter) var(--space-8);
+  padding: var(--space-5) var(--gutter) 0;
   flex: 1;
 }
 .page-wide {
@@ -275,23 +275,51 @@ dialog.palette::backdrop {
   background: rgb(10 12 16 / 0.45);
   backdrop-filter: blur(2px);
 }
-@media (prefers-reduced-motion: no-preference) {
+/* Dialogs enter and leave; browsers without @starting-style show them at once. */
+dialog.sheet,
+dialog.palette {
+  opacity: 0;
+  transition:
+    opacity var(--dur-base) var(--ease-standard),
+    translate var(--dur-slow) var(--ease-enter),
+    overlay var(--dur-slow) allow-discrete,
+    display var(--dur-slow) allow-discrete;
+}
+dialog.sheet {
+  translate: 100% 0;
+}
+dialog.palette {
+  translate: 0 -10px;
+}
+dialog.sheet[open],
+dialog.palette[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+dialog.sheet::backdrop,
+dialog.palette::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-standard),
+    overlay var(--dur-slow) allow-discrete,
+    display var(--dur-slow) allow-discrete;
+}
+dialog.sheet[open]::backdrop,
+dialog.palette[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
   dialog.sheet[open] {
-    animation: sheet-in var(--dur-slow) var(--ease-enter);
+    opacity: 0;
+    translate: 100% 0;
   }
   dialog.palette[open] {
-    animation: palette-in var(--dur-base) var(--ease-enter);
-  }
-}
-@keyframes sheet-in {
-  from {
-    transform: translateX(100%);
-  }
-}
-@keyframes palette-in {
-  from {
     opacity: 0;
-    transform: translateY(-8px) scale(0.98);
+    translate: 0 -10px;
+  }
+  dialog.sheet[open]::backdrop,
+  dialog.palette[open]::backdrop {
+    opacity: 0;
   }
 }
 
@@ -303,48 +331,45 @@ dialog.sheet {
   padding: var(--space-4) var(--space-4) var(--space-6);
   overflow-y: auto;
 }
+.sheet:focus {
+  outline: none;
+}
 .sheet-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding-bottom: var(--space-4);
-  border-bottom: var(--rule-double) double var(--rule-strong);
-}
-.sheet-nav {
-  margin: var(--space-3) 0;
 }
 .sheet-nav a {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
   min-height: 3rem;
-  padding: 0 0.5rem;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-  font: 500 var(--text-lg) / 1 var(--font-serif);
-  text-decoration: none;
+  font: 500 var(--text-lg) / 1.1 var(--font-serif);
 }
-.sheet-nav a[aria-current="page"] {
-  box-shadow: inset 3px 0 0 var(--signal);
+.sheet-nav a > .icon:first-child {
+  color: var(--ink);
+}
+.sheet-nav a[aria-current="page"] > .icon:first-child {
+  color: var(--signal);
 }
 .sheet-secondary {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.25rem 1rem;
-  padding: 0.25rem 0.5rem var(--space-4);
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-5);
 }
-.sheet-secondary a {
-  display: block;
-  padding: 0.6rem 0;
-  color: var(--ink-2);
-  font-size: var(--text-sm);
+.sheet-secondary .btn {
+  width: 100%;
+  min-height: 2.75rem;
+  justify-content: flex-start;
+  font-weight: 500;
 }
 .sheet-tools {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-2);
   justify-items: start;
-  padding: var(--space-4) 0.5rem 0;
-  border-top: 1px solid var(--rule);
+  padding: 0 var(--space-1);
+}
+.sheet-tools .kicker:not(:first-child) {
+  margin-top: var(--space-3);
 }
 
 /* ── Search palette ───────────────────────────────────────────── */
@@ -546,14 +571,14 @@ dialog.palette[open] {
   margin: var(--space-3) 0 0;
   text-align: center;
 }
-/* The rule of the first section title closes the masthead. */
 .masthead ~ main > section:first-child > .section-title {
   margin-top: 0;
 }
 
 /* ── Footer ───────────────────────────────────────────────────── */
 .site-footer {
-  border-top: var(--rule-double) double var(--rule-strong);
+  margin-top: var(--space-section);
+  border-top: 1px solid var(--rule);
   background: var(--paper-sunken);
   color: var(--ink-2);
   font-size: var(--text-sm);
@@ -561,9 +586,9 @@ dialog.palette[open] {
 .site-footer-inner {
   max-width: var(--page-wide);
   margin: 0 auto;
-  padding: var(--space-5) var(--gutter) var(--space-4);
+  padding: var(--space-6) var(--gutter) var(--space-5);
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
 @media (min-width: 60rem) {
@@ -641,4 +666,9 @@ dialog.palette[open] {
   width: 1em;
   height: 1em;
   margin-right: 0.2em;
+}
+@media (max-width: 47.4375rem) {
+  .dateline-extra {
+    display: none;
+  }
 }

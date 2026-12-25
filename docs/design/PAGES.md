@@ -14,9 +14,9 @@ interaction change. ASCII sketches are desktop; mobile notes follow.
 │                    (mark)  Our Enemies Monitor                            │
 │        Osservatorio indipendente su interferenze, minacce ibride…         │
 ╞═══════════════════════════════════════════════════════════════════════════╡
-│ LEAD INVESTIGATION (2/3)                 │ LATEST IN THE TIMELINE (1/3)   │
-│ kicker · display title · deck · meta     │ 5 most recent events, stamps   │
-│                                          │ → Cronologia                   │
+│ LEAD INVESTIGATION card (2/3)            │ LATEST EVENTS card (1/3)       │
+│ cover · kicker · display title · summary │ 6 most recent, grouped rows    │
+│ date · review status                     │ [ Cronologia → ]               │
 ├───────────────────────────────────────────────────────────────────────────┤
 │ THE CONSOLE  KPI tiles: events · relationships · entities · hypotheses ·  │
 │ sources · exposures (published counts, count-up once on view)            │
@@ -38,11 +38,15 @@ interaction change. ASCII sketches are desktop; mobile notes follow.
 - The baseline/cut-off paragraph stays in the How-to-read block; the
   dateline shows edition, data cut-off and counts (no build date, which
   would go stale on a static site).
+- New sources: four clickable cards with date and code; the title drops the
+  file name and the date, and a label says it is an archive document, not an
+  approved event.
 - Mobile: masthead compresses, sections stack, KPI tiles 2 × 3.
 
 ## Investigations index (Press)
 
-- Grid of story cards, newest first. *Deferred:* filter chips (theme,
+- `ArticleCard` grid, newest first; the first one is featured and spans the
+  row from 1024 px. *Deferred:* filter chips (theme,
   region, actor) until there are enough real articles.
 - Fixture articles shown only with the magenta DEMO/TEST styling and grouped
   at the end (current gate rules unchanged).

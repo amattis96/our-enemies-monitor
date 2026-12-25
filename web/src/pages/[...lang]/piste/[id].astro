@@ -2,6 +2,7 @@
 import { PRIORITY_LABELS } from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths } from "../../../../../src/site/i18n.ts";
 import { type PublicOpenQuestion, projectLaboratory } from "../../../../../src/site/laboratory.ts";
+import Icon from "../../../components/Icon.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
 import { href } from "../../../lib/links.ts";
@@ -61,8 +62,8 @@ const { lead } = Astro.props as { lead: PublicOpenQuestion };
         </p>
       )}
       <p class="meta mb-0">
-        <a href={href(`hypotheses/${lead.id}/`, lang)}>{c("Scheda ipotesi canonica", "Canonical hypothesis record")} →</a>{" "}
-        · <a href={href("domande/", lang)}>{c("Tutte le domande aperte", "All open questions")}</a>
+        <a class="btn btn-soft" href={href(`hypotheses/${lead.id}/`, lang)}>{c("Scheda ipotesi canonica", "Canonical hypothesis record")} <Icon name="ui-arrow-right" /></a>{" "}
+        <a class="btn btn-soft" href={href("domande/", lang)}>{c("Tutte le domande aperte", "All open questions")}</a>
       </p>
     </article>
   </div>

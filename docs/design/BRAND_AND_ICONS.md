@@ -87,18 +87,20 @@ symbol, so a new theme or kind cannot ship without an icon.
 
 ## Explanatory illustrations
 
-Line drawings in ink with one accent (`--signal` or a sequential blue) on
-one 480 × 270 canvas. Three line weights (2 primary, 1.25 secondary,
-0.75–1 detail), engraving-style hatching for shaded surfaces (45°, 4–5
-units, 0.8 stroke at ~28 % opacity), and cards, pins and threads drawn
-exactly as on the evidence board, so the drawings read as one family; themed through CSS variables with light-mode
-fallbacks, and **no words**: the only glyphs are evidence codes (E1–E5)
-and the letters A/B/C, which are language-neutral. Captions and `alt`
-texts are HTML in both languages.
+Flat drawings from the same family as the interface: raised cards with
+continuous corners and a soft shadow, tinted steps, round icon discs, 1.5–3 px
+strokes with round caps and one accent (`--signal`, dashed for hypotheses and
+broken inferences). No hatching, tick marks or paper texture; the canvas ends
+where the drawing ends, so no blank band surrounds it. *empty-board* keeps the
+cork of the evidence board. Groups marked `data-step` enter one after the other
+(see [Motion](MOTION.md)). Themed through CSS variables with light-mode
+fallbacks, and **no words**: the only glyphs are evidence codes (E1–E5) and the
+letters A/B/C, which are language-neutral. Captions and `alt` texts are HTML in
+both languages.
 
 | File | Explains | Placement |
 | --- | --- | --- |
-| [evidence-ladder.svg](assets/illustrations/evidence-ladder.svg) | E1–E4 as an ordinal ladder with glyph and thread style; E5 stands apart | Methodology hero, evidence legend popover, home "how to read" strip |
+| [evidence-ladder.svg](assets/illustrations/evidence-ladder.svg) | E1–E4 as an ordinal ladder with glyph and code; E5 stands apart, dashed | Methodology hero, evidence legend popover, home "how to read" strip |
 | [not-transitive.svg](assets/illustrations/not-transitive.svg) | A → B and B → C do not imply A → C | Board limits note, methodology |
 | [location-not-responsibility.svg](assets/illustrations/location-not-responsibility.svg) | Where an event happened ≠ who is responsible (abstract territory, no real country) | Atlas limits note |
 | [separate-claims.svg](assets/illustrations/separate-claims.svg) | Event, perpetrator, sponsor, motive and impact are separate claims with separate evidence | Event pages, methodology |

@@ -55,10 +55,12 @@
     color: var(--accent);
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur-fast) var(--ease-standard);
   }
   a:hover {
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -215,26 +217,246 @@
       box-shadow var(--dur-base) var(--ease-standard),
       border-color var(--dur-base) var(--ease-standard);
   }
-  .card:hover {
+  /* Only a card that opens something reacts to the pointer. */
+  a.card,
+  :is(.card, .lab-card):has(.card-link) {
+    position: relative;
+    transition:
+      box-shadow var(--dur-base) var(--ease-standard),
+      border-color var(--dur-base) var(--ease-standard),
+      scale var(--dur-fast) var(--ease-standard);
+  }
+  a.card:hover,
+  :is(.card, .lab-card):has(.card-link:hover) {
+    border-color: color-mix(in srgb, var(--ink) 22%, var(--rule));
     box-shadow: var(--shadow-2);
+  }
+  a.card:active,
+  :is(.card, .lab-card):has(.card-link:active) {
+    scale: 0.985;
+  }
+  /* The link of a card covers all of it: one target, no underlined title. */
+  .card-link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--radius-panel);
+  }
+  .card-link:focus-visible {
+    outline: none;
+  }
+  .card-link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  :is(.card, .lab-card):has(.card-link) a:not(.card-link) {
+    position: relative;
+    z-index: 2;
+  }
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: auto;
+    padding-top: var(--space-1);
+    color: var(--ink-2);
+    font: 600 var(--text-sm) / 1.3 var(--font-sans);
+  }
+  :is(.card-cta, .btn-soft) .icon {
+    transition: translate var(--dur-base) var(--ease-standard);
+  }
+  :is(.card-cta, .btn-soft):hover .icon {
+    translate: 3px 0;
+  }
+
+  /* Grouped rows, like a settings list: one panel, one target per row. */
+  .rows {
+    margin: 0;
+    padding: var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--paper-raised);
+    list-style: none;
+  }
+  .card .rows {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .rows > li {
+    position: relative;
+  }
+  .rows > li + li::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--space-3) auto;
+    border-top: 1px solid var(--rule);
+  }
+  .rows > li > a:any-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: 0.6rem var(--space-3);
+    border-radius: var(--radius-2);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-standard);
+  }
+  .rows a > .row-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .rows a > .icon {
+    flex: none;
+    color: var(--ink-3);
+  }
+  .rows a > .row-code {
+    flex: none;
+    min-width: 3.2rem;
+    color: var(--ink-3);
+    font: 500 var(--text-xs) / 1.4 var(--font-mono);
+  }
+  .rows a:hover,
+  .rows a[aria-current="page"] {
+    background: var(--paper-sunken);
+  }
+
+  /* Article cards and their abstract cover */
+  .cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    border-radius: var(--radius-2);
+    overflow: hidden;
+  }
+  .cover-blue {
+    color: var(--seq-4);
+    background: var(--accent-wash);
+  }
+  .cover-brass {
+    color: var(--pin-brass);
+    background: var(--caution-wash);
+  }
+  .cover-green {
+    color: var(--ok);
+    background: var(--ok-wash);
+  }
+  .cover-ink {
+    color: var(--ink-2);
+    background: var(--paper-sunken);
+  }
+  .cover-art {
+    transform-origin: center;
+    transition: scale var(--dur-deliberate) var(--ease-standard);
+  }
+  .card:has(.card-link:hover) .cover-art {
+    scale: 1.04;
+  }
+  .article-cards {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .article-cards {
+      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    }
+  }
+  .article-cards > * {
+    min-width: 0;
+  }
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-2);
+  }
+  .article-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+  .article-card-body > * {
+    margin: 0;
+  }
+  .article-card-title {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+  .article-card-text {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+  }
+  .article-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+  }
+  .is-featured .article-card-title {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    font-variation-settings: "opsz" 72;
+  }
+  .is-featured .article-card-text {
+    max-width: 58ch;
+    font: 400 var(--text-lg) / 1.5 var(--font-serif);
+  }
+  @media (min-width: 760px) {
+    .is-featured .article-card-body {
+      gap: var(--space-3);
+      padding: var(--space-5) var(--space-4) var(--space-4);
+    }
+  }
+  .band {
+    margin-top: var(--space-section);
+  }
+  .band > h2:first-child,
+  .band-head h2 {
+    margin-top: 0;
+  }
+  .band-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+  .band-head h2 {
+    margin-bottom: 0;
   }
 
   /* Callouts */
   .notice,
   .callout {
-    border-left: 3px solid var(--caution);
+    border: 1px solid color-mix(in srgb, var(--caution) 24%, var(--caution-wash));
     background: var(--caution-wash);
     color: var(--ink);
     padding: 0.85rem 1rem;
     margin: 1rem 0;
-    border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
+    border-radius: var(--radius-panel);
   }
   .notice > :last-child,
   .callout > :last-child {
     margin-bottom: 0;
   }
   .callout-info {
-    border-left-color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 24%, var(--accent-wash));
     background: var(--accent-wash);
   }
   .callout-plain {
@@ -444,11 +666,25 @@
     text-decoration: none;
     cursor: pointer;
     transition:
-      transform var(--dur-instant) var(--ease-standard),
+      scale var(--dur-fast) var(--ease-standard),
+      border-color var(--dur-fast) var(--ease-standard),
       background-color var(--dur-fast) var(--ease-standard);
   }
+  .btn:not(.btn-ghost, .btn-soft):hover {
+    background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  }
   .btn:active {
-    transform: translateY(1px);
+    scale: 0.97;
+  }
+  /* Secondary action: opens another page. */
+  .btn-soft {
+    border-color: var(--rule);
+    background: var(--paper-raised);
+    color: var(--ink);
+  }
+  .btn-soft:hover {
+    border-color: var(--ink-3);
+    background: var(--paper-sunken);
   }
   .btn-ghost {
     background: transparent;
@@ -596,6 +832,12 @@
   }
   a.kpi:hover {
     background: var(--paper-sunken);
+  }
+
+  .figure-number {
+    margin: var(--space-1) 0 0;
+    font: 600 var(--text-2xl) / 1 var(--font-serif);
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   /* Definition grid used on record pages */
@@ -754,6 +996,35 @@
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
+    :is(.article-cards, .explore, .kpis, .lab-cards, .rel-cards, .start-grid, .research-cards) > * {
+      animation: settle var(--ease-standard) both;
+      animation-timeline: view();
+      animation-range: entry 0 entry 9rem;
+    }
+    .illustration [data-step] {
+      animation: settle var(--ease-standard) both;
+      animation-timeline: view();
+      animation-range: entry calc(20% + var(--step, 0) * 14%) entry calc(60% + var(--step, 0) * 14%);
+    }
+    [data-step="1"] {
+      --step: 1;
+    }
+    [data-step="2"] {
+      --step: 2;
+    }
+    [data-step="3"] {
+      --step: 3;
+    }
+    [data-step="4"] {
+      --step: 4;
+    }
+  }
+}
+/* Movement only: a page at rest never hides or fades a card or an evidence
+   level. translate, not transform: hover and press states stay free. */
+@keyframes settle {
+  from {
+    translate: 0 18px;
   }
 }
 @keyframes reveal {

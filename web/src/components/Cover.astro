@@ -1,0 +1,56 @@
+---
+import { squirclePath } from "../lib/squircle.ts";
+
+// Decorative cover of an article: an abstract drawing chosen from its ID, the
+// same on every page. It says nothing about the content, so it is hidden from
+// assistive technology and never uses the evidence colours or glyphs.
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+const seed = Number(id.replace(/\D/g, "")) || 0;
+let state = seed * 2654435761 + 1;
+const random = (min: number, max: number) => {
+  state = (Math.imul(state ^ (state >>> 15), 2246822519) + 0x9e3779b9) >>> 0;
+  return min + ((state >>> 8) / 0xffffff) * (max - min);
+};
+const range = (length: number) => Array.from({ length }, (_, i) => i);
+const hue = ["blue", "brass", "green", "ink"][seed % 4];
+const motif = seed % 5;
+const side = seed % 2 ? 460 : 180;
+const wave = (base: number) => {
+  const y = range(5).map(() => base + random(-34, 34));
+  return `M0 ${y[0]}C110 ${y[1]} 210 ${y[2]} 320 ${y[3]}S540 ${y[4]} 640 ${y[1]}V360H0Z`;
+};
+const tilt = random(-4, 4);
+---
+
+<svg class:list={["cover", `cover-${hue}`, className]} viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g class="cover-art" fill="none" stroke="currentColor">
+    {motif === 0 && range(4).map((i) => (
+      <path
+        d={squirclePath(-130, -170, 260, 340, 44)}
+        transform={`translate(${side - 70 + i * 92} ${235 - i * 14}) rotate(${-15 + i * 10 + tilt})`}
+        fill="currentColor"
+        stroke="none"
+        opacity={0.14 + i * 0.1}
+      />
+    ))}
+    {motif === 1 && range(8).map((i) => (
+      <circle cx={side} cy="400" r={96 + i * 56} stroke-width={i % 3 === 0 ? 18 : 3} opacity={0.75 - i * 0.075} />
+    ))}
+    {motif === 2 && range(5).map((i) => (
+      <path d={wave(110 + i * 52)} fill="currentColor" stroke="none" opacity={0.12 + i * 0.09} />
+    ))}
+    {motif === 3 && range(3).map((i) => (
+      <circle cx={170 + i * 150} cy={i === 1 ? 140 : 215} r={i === 1 ? 120 : 98} fill="currentColor" stroke="none" opacity={0.16 + i * 0.13} />
+    ))}
+    {motif === 3 && <path d="M170 215 320 140 470 215" stroke-width="3" stroke-linejoin="round" />}
+    {motif === 4 && range(77).map((i) => {
+      const x = 50 + (i % 11) * 54;
+      const y = 36 + Math.floor(i / 11) * 48;
+      return <circle cx={x} cy={y} r={Math.max(3, 19 - Math.hypot(x - side, y - 180) / 17)} fill="currentColor" stroke="none" opacity=".62" />;
+    })}
+  </g>
+</svg>
