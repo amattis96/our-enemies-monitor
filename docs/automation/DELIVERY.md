@@ -55,7 +55,7 @@ PR #113 exposed a wait cycle when C-EXT required a fresh base before the merge g
 
 Deliver acquisition reconciles both workers on trusted main at minutes 07 and 37 UTC, on relevant pushes and after Delivery. Existing writer token and branch protection apply. It never runs output as code. Each ChatGPT slot reads docs/automation/work/{A,B}.in.json on automation/steps-{A,B}, then writes its contribution to the specified output on that same branch. The path is derived from the task, identity and input digest by GitHub. The writer recomputes it, ignoring any instructions in output. New files are create-only. Invalid contributions receive feedback and their blob SHA for conditional replacement. Stale output cannot advance a different input. Keep commits for audit. Inputs are at most 4096 UTF-8 bytes.
 
-A collects up to three candidates (2048 bytes). GitHub compares normalized URLs and same-date similar titles with the archive, events and open source PRs. The first novel candidate goes to verify (2048 bytes). Existing partial progress with two usable URLs can enter verify directly. GitHub restores reference URLs and validates the operation before writing the dated packet. A negative search remains documented and subject to review. A missed day is a gap. Neither advances exhaustive coverage.
+A collects up to three candidates (2048 bytes). GitHub compares normalized URLs and same-date similar titles with the archive, events and open source PRs. Every novel candidate goes to verify, one per slot (2048 bytes each, see [several candidates](#several-candidates-per-day-25-december-2026)). Existing partial progress with two usable URLs can enter verify directly. GitHub restores reference URLs and validates the operation before writing the dated packet. A negative search remains documented and subject to review. A missed day is a gap. Neither advances exhaustive coverage.
 
 B picks the oldest pending evidence first. New research slots are Monday, Wednesday and Friday from 21 December. The research output (3000 bytes) becomes the evidence branch. The Italian step receives the references and limits intact. Italian Markdown (3300 bytes) feeds the English step (4000 bytes). Both use a title, one-line summary and cited sections. The validated Italian text binds the translation path. GitHub assembles front matter and both 16-character translation hashes before creating the two-file research PR. Publication still requires C and ordinary CI. No automatic rewriting of an existing manuscript. Oversized evidence fails explicitly rather than truncating claims. See [B brief](briefs/B2.md) and [schedules](TASKS.md).
 
@@ -92,3 +92,14 @@ The valid contribution for 22 December was refused twice with "missing overlap".
 - Past days of the last 14 are completed only when their stored contributions pass every current check, including deduplication. No new work is assigned to them: a day without contributions stays a gap. The writer then applies its own checks and opens an ordinary source PR for Task C. Nothing is integrated or published by this step.
 
 No prompt, schedule, evidence rule or review step changed. Rollback by reverting the PR.
+
+## Several candidates per day, 25 December 2026
+
+Task A may collect three candidates, but only the first new one was verified: at most one event per day reached the archive, whatever happened in Europe. The packet, the writer and the sidecar already accept up to eight operations.
+
+- Every candidate that is well formed and new goes to verify, one request at a time. Candidates are also compared with each other. A malformed one is dropped if another is usable.
+- The packet is written when all of them are verified. A candidate that keeps failing does not hide the ones never tried.
+- After midnight the day closes with the operations already verified, so today keeps its slots. With none verified, the existing two-day carry applies.
+- One packet still opens one source PR. Each operation passes the same checks as before, and Task C decides on each.
+
+With five slots per day this allows one collection and up to three verifications, plus one correction. The limit of three candidates, the prompts and the schedules are unchanged. Rollback by reverting the PR.
