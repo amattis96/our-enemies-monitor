@@ -63,6 +63,20 @@
   --radius-3: 28px; /* drawers, popovers */
   --radius-pill: 999px;
   --radius-icon: 10px; /* square icon buttons */
+  /* Nested surfaces of the evidence board. Each radius is the one outside it
+     minus the gap between the two edges, so all corners share one centre. */
+  --corner-scale: 1;
+  --board-frame-width: 14px;
+  --board-gap: 8px; /* cork to case file */
+  --sheet-gap: 12px; /* case file to its cards */
+  --nest-frame: 40px;
+  --nest-well: calc(var(--nest-frame) - var(--board-frame-width));
+  --nest-sheet: calc(var(--nest-well) - var(--board-gap));
+  --nest-leaf: calc(var(--nest-sheet) - var(--sheet-gap));
+  --radius-frame: calc(var(--nest-frame) * var(--corner-scale));
+  --radius-well: calc(var(--nest-well) * var(--corner-scale));
+  --radius-sheet: calc(var(--nest-sheet) * var(--corner-scale));
+  --radius-leaf: calc(var(--nest-leaf) * var(--corner-scale));
   --rule-hair: 1px;
   --rule-heavy: 3px; /* masthead / section rules */
   --rule-double: 4px; /* double rule = 1 + 2 gap + 1 */
@@ -277,6 +291,7 @@
  * markers) stay round. */
 @supports (corner-shape: superellipse(1.38)) {
   :root {
+    --corner-scale: 1.24;
     --radius-1: 6px;
     --radius-2: 16px;
     --radius-panel: 25px;
