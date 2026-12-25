@@ -36,7 +36,7 @@ Da verificare anche G-0190: attribuisce alla voce "cavi" le esplosioni di Nord S
 | Record | Correzione |
 |---|---|
 | TL-0003 | Inizio 2011, non 2012 |
-| TL-0018 | La fonte attesta il sequestro delle apparecchiature |
+| TL-0018 | Voce ritirata: le pagine lette parlano di possesso, non di sequestro, ma non lo smentiscono. Si può precisare il giorno, 13 aprile 2018 |
 | TL-0027 | Manca la chiusura della causa OMC DS610 il 28 novembre 2025 |
 | TL-0044 | Periodo gennaio 2021 - marzo 2023, non un triennio intero |
 | TL-0050 | Periodo 2023-2024 |
@@ -58,7 +58,7 @@ Da verificare anche G-0190: attribuisce alla voce "cavi" le esplosioni di Nord S
 | TL-0135 | Pubblicazione 10 settembre 2026; l'8 ottobre è l'aggiornamento |
 | TL-0136 | 106 è la somma di 93 progetti UE e 13 di Paesi partner |
 | TL-0137 | Fine il 24 ottobre 2026, non il 21 |
-| TL-0142 | Prima ricostruzione il 15 ottobre 2026 |
+| TL-0142 | Voce ritirata: la differenza fra 15 e 16 ottobre può dipendere dal fuso orario |
 | TL-0145 | Ritorno a destinazioni abituali dopo la revoca di un divieto, non nuovi flussi |
 | EXT-014 | Livello E3, non E1: la fonte non regge il livello indicato |
 | EXT-036 | "Formato concordato dai leader", non "proposta" |
