@@ -242,7 +242,7 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 
 ## Event release exception (19 December 2026)
 
-Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is deployed on main may C propose a separate `agent/publish-EXT-NNN` PR for an already merged, eligible incremental event. A subsequent C execution must independently verify it. This narrow exception supersedes article-only AI status language for events. No human status, source, claim or evidence change is authorized. All other publication and merge gates remain.
+Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is deployed on main may C propose a separate `agent/publish-EXT-NNN` PR for an already merged, eligible incremental event. A subsequent C execution must independently verify it. This narrow exception supersedes article-only AI status language for events. No human status, source, claim or evidence change is authorized. All other publication and merge gates remain. Released events stay frozen, except for a first complete `machine` English translation (owner decision, 25 December 2026).
 
 ## Translations
 
