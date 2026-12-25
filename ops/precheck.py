@@ -2,8 +2,11 @@
 import datetime as dt
 import difflib
 import json
+import math
 import os
 import re
+import unicodedata
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -54,7 +57,62 @@ def matches(item, corpus):
     return hits
 
 
-def inspect(pr, base, corpus):
+def words(text):
+    plain = unicodedata.normalize("NFKD", text.casefold())
+    return Counter(re.findall(r"[^\W_]{3,}", "".join(c for c in plain if not unicodedata.combining(c))))
+
+
+def statements(obj):
+    """Title and description of each event or proposed event, for comparison only."""
+    rows = obj.get("operations", [obj])
+    return [(r.get("item") or r.get("id"), (r.get("date") or {}).get("start"), (r.get("title") or {}).get("it") or "",
+             (r.get("description") or {}).get("it") or "")
+            for r in rows if ("operations" not in obj or r.get("op") == "create_event")]
+
+
+class Archive:
+    """Every archived event, proposal and source paragraph on trusted main."""
+
+    def __init__(self, root):
+        self.files, self.rows = {}, []
+        for path in sorted([*root.glob("data/**/*.json"), *root.glob("sources/**/*.*")]):
+            if not path.is_file():
+                continue
+            name = path.relative_to(root).as_posix()
+            text = self.files[name] = path.read_text(encoding="utf-8-sig", errors="replace")
+            if name.startswith("data/events/") or name.endswith(".proposals.json"):
+                self.rows += [(f"{i} ({name})", day, title, words(title + " " + body))
+                              for i, day, title, body in statements(json.loads(text))]
+            elif name.endswith(".md"):
+                line = 1
+                for block in text.split("\n\n"):
+                    if len(block) >= 80:
+                        self.rows.append((f"{name}:{line}", None, " ".join(block.split())[:140], words(block)))
+                    line += block.count("\n") + 2
+        seen = Counter(w for row in self.rows for w in row[3])
+        self.weight = {w: math.log(len(self.rows) / n) for w, n in seen.items()}
+        self.norms = [self.norm(row[3]) for row in self.rows]
+
+    def norm(self, bag):
+        return math.sqrt(sum((n * self.weight.get(w, 0)) ** 2 for w, n in bag.items())) or 1
+
+    def compare(self, item, day, title, body, links):
+        bag = words(title + " " + body)
+        size, scored = self.norm(bag), []
+        for row, norm in zip(self.rows, self.norms):
+            if row[0].startswith(str(item) + " ("):
+                continue
+            dot = sum(n * row[3][w] * self.weight[w] ** 2 for w, n in bag.items() if w in row[3])
+            scored.append((dot / size / norm, row))
+        closest = sorted(scored, key=lambda x: -x[0])[:10]
+        return dict(item=item, date=day,
+                    same_url=[[u, name] for u in links for name, text in self.files.items()
+                              if u in text][:20],
+                    same_date=[r[0] for r in self.rows if day and r[1] == day and not r[0].startswith(str(item) + " (")][:20],
+                    closest=[[row[0], row[1], row[2], round(score, 2)] for score, row in closest])
+
+
+def inspect(pr, base, corpus, archive=None):
     n, tip = pr["number"], pr["head"]["sha"]
     tree = api(f"git/trees/{tip}?recursive=1")
     if tree["truncated"]:
@@ -64,7 +122,7 @@ def inspect(pr, base, corpus):
     for c in api(f"commits/{tip}/check-runs?per_page=100")["check_runs"]:
         if c["name"] in ("check", "evidence-diff") and c["app"]["slug"] == "github-actions" and c["head_sha"] == tip:
             checks.setdefault(c["name"], [c["conclusion"] or c["status"], c["html_url"]])
-    inventory, proposed, links, notes = [], [], set(), []
+    inventory, proposed, links, notes, compared = [], [], set(), [], []
     for f in pages(f"pulls/{n}/files"):
         path = f["filename"]
         entry = entries.get(path, {})
@@ -90,7 +148,11 @@ def inspect(pr, base, corpus):
                 if obj.get("id"):
                     notes.append(["id", obj["id"], "matches file" if obj["id"] == Path(path).stem else "check ID"])
                 if path.startswith("data/events/") or path.endswith(".proposals.json"):
-                    proposed.extend(facts(obj))
+                    found = facts(obj)
+                    proposed.extend(found)
+                    if archive and f["status"] == "added":
+                        by_id = {x["id"]: x["urls"] for x in found}
+                        compared += [archive.compare(*row, by_id.get(row[0], [])) for row in statements(obj)]
                 for code in obj.get("sources", []):
                     if isinstance(code, str) and re.fullmatch(r"WEB-EXT-\d+", code):
                         source = Path("data/sources") / (code + ".json")
@@ -105,6 +167,11 @@ def inspect(pr, base, corpus):
     report = dict(base=base, pr_base=pr["base"]["sha"], head=tip, inventory=inventory, checks={k: checks.get(k, "pending")
                   for k in ("check", "evidence-diff")}, metadata=notes, urls=sorted(links),
                   possible_duplicates=[[o["id"], matches(o, corpus)] for o in proposed])
+    if compared:
+        report["archive_comparison"] = dict(
+            scope=dict(base=base, files=len(archive.files), passages=len(archive.rows)),
+            method="Every passage scored by shared words. The score is not a verdict. Read the listed records before deciding.",
+            items=compared[:8], omitted=len(compared[8:]))
     body = json.dumps(report, ensure_ascii=False, indent=2).replace(chr(96), "\\u0060").replace("@", "\\u0040")
     if len(body) > 55000:
         body = "Incomplete inventory. Inspect full diff at " + tip
@@ -121,7 +188,7 @@ def plan(root, base, day):
     events = [json.loads(p.read_bytes()) for p in sorted(root.glob("data/events/*.json"))]
     themes = {t for item in events for t in item.get("themes", [])}
     corpus = [x for obj in events + sidecars for x in facts(obj)]
-    comments, active, errors = [], [], []
+    archive, comments, active, errors = Archive(root), [], [], []
     try:
         candidates = list(pages("pulls?state=open&base=main"))
     except Exception as exc:
@@ -133,7 +200,7 @@ def plan(root, base, day):
                 or any(l["name"] == "automerge:hold" for l in p["labels"])):
             continue
         try:
-            comment, items = inspect(p, base, corpus)
+            comment, items = inspect(p, base, corpus, archive)
         except Exception as exc:
             print("Precheck failed", p["number"], type(exc).__name__)
             errors.append(p["number"])
