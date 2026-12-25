@@ -35,7 +35,7 @@ Il tasso di errore viene da un campione casuale di 77 voci, riaperte da agenti c
 1. TL-0011: la Francia ha attribuito al GRU l'interferenza del 2017 (diplomatie.gouv.fr, 29 aprile 2025). Il record dice il contrario.
 2. G-0091–G-0096, G-0007, G-0060, G-0082, G-0046, G-0110: collegate all'evento sbagliato già nel file originale.
 3. TL-0054 e TL-0025: ad APT31 è attribuita la ricognizione contro parlamentari, non l'intrusione nella Electoral Commission (gov.uk).
-4. TL-0076: gas russo dal 45% del 2021 al 12% del 2025 (Commissione europea).
+4. TL-0076: la quota di gas russo non indica la base. 40% e 10% sono sulla domanda; sulle importazioni la Commissione europea dà 45% e 12%.
 5. PK-14 e PK-38: alla data del 1° giugno 2024 la prova a ritroso lascia passare riferimenti a eventi futuri in 10 candidati su 221 (`src/discovery/backtest.ts:254`).
 6. PK-08: `/stato/` mostra zero esecuzioni, ma una è archiviata (`src/engine/manifest.ts:463`).
 7. H31 ed EXT-024: superati dalle 145 designazioni UE del 16 novembre 2026.

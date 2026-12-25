@@ -11,7 +11,7 @@ Elenco per il titolare: nessun file in `data/` è stato modificato. Ogni voce de
 | TL-0040 | Accesso iniziale in Albania | Circa 14 mesi prima del luglio 2022, secondo CISA |
 | TL-0058 | Legame con Wagner | Riguarda gli organizzatori; gli esecutori ne erano all'oscuro |
 | TL-0029 | Il gruppo Conti come autore | La fonte ufficiale parla solo del ransomware Conti |
-| TL-0076 | Quota di gas russo da circa 40% a circa 10% | 45% nel 2021, 12% nel 2025 |
+| TL-0076 | Quota di gas russo da circa 40% a circa 10%, senza base di calcolo | Le due cifre sono quote della domanda (S04, X-011). Sulle importazioni la Commissione indica 45% nel 2021 e 12% nel 2025. Voce rettificata: la prima versione di questo elenco le dava per errate |
 | TL-0123 | Osservazione NATO di settembre 2026 | La stessa frase era già pubblicata nell'ottobre 2025 |
 
 ## 2. Relazioni collegate all'evento sbagliato
@@ -26,6 +26,8 @@ Lettura diretta, da parte della sessione principale, di tutte le relazioni con I
 | G-0091, G-0092, G-0093, G-0094, G-0095, G-0096 (acquisto di Twitter) | TL-0035, allerta MI5 | TL-0031 |
 | G-0046 (Spamouflage) | TL-0030, sanzioni alla Bielorussia | nessun evento adatto |
 | G-0110 (porto di Chancay) | TL-0101, accordi minerari in Congo | nessun evento adatto |
+
+Ripete l'errore di TL-0025 anche G-0415: attribuisce ad APT31 l'accesso alla Electoral Commission, cosa che la dichiarazione britannica non dice.
 
 Da verificare anche G-0190: attribuisce alla voce "cavi" le esplosioni di Nord Stream, che riguardano gasdotti.
 
