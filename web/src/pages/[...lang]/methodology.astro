@@ -182,7 +182,7 @@ const CONTENT = {
 const t = CONTENT[lang];
 ---
 
-<Base title={ui(lang).navMethodology} lang={lang} searchable>
+<Base title={ui(lang).navMethodology} lang={lang} description={choose(lang, "Come il sito classifica le prove: livelli da E1 a E5, stati di revisione, dati trattenuti e limiti di ogni affermazione pubblicata.", "How the site classifies evidence: levels E1 to E5, review states, withheld data and the limits of every published statement.")} searchable>
   <p class="kicker">{ui(lang).navMethod}</p>
   <h1>{ui(lang).navMethodology}</h1>
   <p class="lede">{t.intro}</p>

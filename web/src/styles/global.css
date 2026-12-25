@@ -396,6 +396,7 @@
     background: var(--paper-raised);
     text-decoration: none;
     white-space: nowrap;
+    min-height: 1.6rem;
   }
   .chip .icon {
     width: 1.15em;
@@ -410,13 +411,16 @@
   button.chip {
     cursor: pointer;
   }
-  .chip[aria-pressed="true"] {
+  .chip[aria-pressed="true"],
+  .chip[aria-selected="true"] {
     border-color: var(--ink);
     color: var(--ink);
     background: var(--paper-sunken);
   }
-  .chip[aria-pressed="false"] {
-    opacity: 0.6;
+  /* Off state by colour only: opacity would drop the label below AA contrast. */
+  .chip[aria-pressed="false"],
+  .chip[aria-selected="false"] {
+    color: var(--ink-3);
   }
   .chip .dot {
     width: 0.6rem;
@@ -761,6 +765,17 @@
 }
 
 @layer components {
+  /* WCAG 2.5.8: 24 px hit area for stand-alone links, without moving the text
+     (vertical padding on an inline box does not affect the line height). */
+  .node-link {
+    padding-block: 0.25rem;
+  }
+  .kicker > a {
+    padding-block: 0.4rem;
+  }
+  li > a:only-child {
+    padding-block: 0.1875rem;
+  }
   .node-link .node-icon {
     width: 1em;
     height: 1em;

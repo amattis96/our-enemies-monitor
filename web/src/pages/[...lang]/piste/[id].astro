@@ -28,8 +28,8 @@ const { lead } = Astro.props as { lead: PublicOpenQuestion };
   lang={lang}
   wide={true}
   description={c(
-    "Domanda investigativa aperta (E5): una verifica da fare, non un fatto né un'attribuzione. Code interne e riferimenti a persone fisiche sono esclusi.",
-    "Open investigative question (E5): a check still to be made, not a fact or an attribution. Internal queues and natural-person references are excluded.",
+    `${lead.id}, domanda investigativa aperta (E5): una verifica da fare, non un fatto né un'attribuzione. Code interne e riferimenti a persone fisiche sono esclusi.`,
+    `${lead.id}, open investigative question (E5): a check still to be made, not a fact or an attribution. Internal queues and natural-person references are excluded.`,
   )}
 >
   <div class="lab-sheet">

@@ -27,7 +27,7 @@ const groups = HYPOTHESIS_PRIORITIES.map((priority) => ({
 })).filter((g) => g.items.length > 0);
 ---
 
-<Base title={c("Ipotesi aperte", "Open hypotheses")} lang={lang}>
+<Base title={c("Ipotesi aperte", "Open hypotheses")} lang={lang} description={choose(lang, "Ipotesi investigative aperte (E5): domande da verificare, con limiti e prove necessarie. Non sono fatti accertati.", "Open investigative hypotheses (E5): questions to verify, with limits and the evidence needed. They are not established facts.")}>
   <ArchiveTabs lang={lang} current="hypotheses" counts={{ entities: getModel().dataset.entities.length, hypotheses: getModel().dataset.hypotheses.length, sources: getModel().dataset.sources.length }} />
   <div class="title-row">
     <h1>{c("Registro delle ipotesi aperte", "Register of open hypotheses")}</h1>

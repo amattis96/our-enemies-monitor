@@ -12,7 +12,7 @@ const c = (it: string, en: string) => choose(lang, it, en);
 const traces = getTraces();
 ---
 
-<Base title={c("Tracciati", "Traces")} lang={lang}>
+<Base title={c("Tracciati", "Traces")} lang={lang} description={choose(lang, "Percorsi documentati fra due attori, passo per passo, con le avvertenze e i punti in cui la catena si interrompe.", "Documented paths between two actors, step by step, with caveats and the points where the chain breaks.")}>
   <header class="page-head">
     <h1>{c("Tracciati fra gli estremi delle ipotesi", "Traces between the ends of the hypotheses")}</h1>
   </header>

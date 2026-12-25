@@ -359,3 +359,36 @@
 .is-hypotheses .board-zoom {
   top: 2.8rem;
 }
+
+/* Space kept while the board loads, so that the text below does not jump.
+   Heights measured on the rendered board; removed without JavaScript. */
+.board-space {
+  min-height: 74rem;
+}
+.board-space-hypotheses {
+  min-height: 49rem;
+}
+@media (min-width: 24rem) {
+  .board-space {
+    min-height: 65rem;
+  }
+  .board-space-hypotheses {
+    min-height: 46rem;
+  }
+}
+@media (min-width: 48rem) {
+  .board-space {
+    min-height: 59rem;
+  }
+  .board-space-hypotheses {
+    min-height: 46rem;
+  }
+}
+@media (min-width: 64rem) {
+  .board-space {
+    min-height: 52rem;
+  }
+  .board-space-hypotheses {
+    min-height: 44rem;
+  }
+}

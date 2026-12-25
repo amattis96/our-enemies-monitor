@@ -397,7 +397,8 @@ const CardFace = memo(function CardFace({
         fontSize={size}
         fill={ink}
       >
-        {line}
+        {/* The trailing space keeps wrapped lines apart in the element's text. */}
+        {`${line} `}
       </text>
     ));
   const header =

@@ -7,6 +7,7 @@ import {
   REVIEW_STATUS_LABELS,
 } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, textOf, ui } from "../../../../src/site/i18n.ts";
+import { websiteJsonLd } from "../../../../src/site/jsonld.ts";
 import { archivedResearch } from "../../../../src/site/research.ts";
 import { THEME_ICON } from "../../../../src/site/visual.ts";
 import EvidenceStamp from "../../components/EvidenceStamp.astro";
@@ -112,7 +113,7 @@ const dateline = [
   .join(" · ");
 ---
 
-<Base title="Our Enemies Monitor" lang={lang} description={t.siteTagline} searchable>
+<Base title="Our Enemies Monitor" lang={lang} description={t.siteTagline} jsonLd={websiteJsonLd({ lang, pageUrl: new URL(href("", lang), Astro.site ?? "http://localhost").href, description: t.siteTagline })} searchable>
   <Fragment slot="masthead">
     <div class="dateline" data-pagefind-ignore>
       <div class="dateline-inner">

@@ -26,7 +26,7 @@ const title = `${textOf(model.nodeName(from), lang)} → ${textOf(model.nodeName
 const n = trace.steps.length;
 ---
 
-<Base title={`${c("Tracciato", "Trace")} ${trace.id}`} lang={lang} description={title}>
+<Base title={`${c("Tracciato", "Trace")} ${trace.id}`} lang={lang} description={c(`${trace.id}, percorso documentato in ${n} passi: ${title}. Un percorso non dimostra coordinamento.`, `${trace.id}, documented path in ${n} steps: ${title}. A path does not prove coordination.`)}>
   <header class="page-head">
     <p class="kicker">
       <a href={href("trace/", lang)}>{c("Tracciato", "Trace")}</a> / {trace.id}

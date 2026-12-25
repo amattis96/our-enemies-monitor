@@ -12,6 +12,7 @@ import "../styles/lab.css";
 import type { Language } from "../../../src/model/index.ts";
 import { ui } from "../../../src/site/i18n.ts";
 import { serializeJsonLd } from "../../../src/site/jsonld.ts";
+import { clampText, DESCRIPTION_MAX, documentTitle } from "../../../src/site/page-metadata.ts";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { alternatePath, assetHref } from "../lib/links.ts";
@@ -44,10 +45,16 @@ const {
 } = Astro.props;
 const ldObjects = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean);
 const t = ui(lang);
-const fullTitle = title === "Our Enemies Monitor" ? title : `${title} · Our Enemies Monitor`;
+const fullTitle = documentTitle(title);
 const current = Astro.url.pathname;
 const site = Astro.site?.origin ?? "";
-const pageDescription = description ?? t.siteTagline;
+const pageDescription = clampText(description ?? t.siteTagline, DESCRIPTION_MAX);
+// Raster on purpose: the main social platforms do not render SVG previews.
+const previewImage = `${site}${assetHref("og-default.png")}`;
+const previewAlt =
+  lang === "it"
+    ? "Our Enemies Monitor: osservatorio su fonti aperte, con livelli di evidenza da E1 a E5"
+    : "Our Enemies Monitor: open-source observatory with evidence levels E1 to E5";
 ---
 
 <!doctype html>
@@ -64,6 +71,13 @@ const pageDescription = description ?? t.siteTagline;
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Our Enemies Monitor" />
+    <meta property="og:url" content={`${site}${current}`} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={previewAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === "it" ? "it_IT" : "en_GB"} />
     <link rel="icon" href={assetHref("favicon.svg")} type="image/svg+xml" />
     <link rel="sitemap" href={assetHref("sitemap-index.xml")} />
@@ -102,5 +116,18 @@ const pageDescription = description ?? t.siteTagline;
       <slot />
     </main>
     <SiteFooter lang={lang} />
+    <script>
+      // A region that scrolls sideways must be reachable from the keyboard
+      // (WCAG 2.1.1); it becomes a tab stop only while its content overflows.
+      const scrollers = document.querySelectorAll<HTMLElement>(".table-wrap, .overflow-x-auto");
+      const observer = new ResizeObserver((entries) => {
+        for (const { target } of entries) {
+          const el = target as HTMLElement;
+          if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+          else el.removeAttribute("tabindex");
+        }
+      });
+      for (const el of scrollers) observer.observe(el);
+    </script>
   </body>
 </html>
