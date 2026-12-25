@@ -52,6 +52,10 @@ def put(branch, parent, files, message):
     return tip
 
 
+def output(step, key, job):
+    return WORK + key + "-" + digest(encode(job)) + (".body.md" if step in ("it", "en") else ".out.json")
+
+
 def request(kind, step, key, payload, validate, limit, replay_only=False):
     """Derive output path from the expected input, never from a branch instruction."""
     branch = "automation/steps-" + kind
@@ -59,14 +63,13 @@ def request(kind, step, key, payload, validate, limit, replay_only=False):
     path = WORK + kind + ".in.json"
     job = dict(step=step, key=key, **payload)
     if step != "idle":
-        ext = "body.md" if step in ("it", "en") else "out.json"
-        out = WORK + key + "-" + digest(encode(job)) + "." + ext
+        out = output(step, key, job)
         job.update(output=out, max_bytes=limit)
         raw, blob = read(out, tip) if tip else (None, None)
         if raw is not None:
             try:
                 check(0 < len(raw) <= limit, "output size")
-                value = raw.decode() if ext == "body.md" else json.loads(raw)
+                value = raw.decode() if out.endswith(".md") else json.loads(raw)
                 result = validate(value)
                 print("validated", step, key, tip)
                 return result
@@ -109,17 +112,33 @@ def catalogue():
     return corpus
 
 
+def entry(c, name="candidate"):
+    """A candidate in the form used by the deduplication corpus."""
+    return dict(id=name, date=c["date"], title=ac.field(c, "title"),
+                urls=[url(c[k]) for k in ("primary", "crosscheck")])
+
+
 def choose(items, corpus, window):
+    """Every candidate that is well formed and new, also with respect to the others."""
     check(isinstance(items, list) and 1 <= len(items) <= 3, "1-3 candidates")
-    rejected = []
+    novel, rejected, malformed = [], [], None
     for c in items:
-        urls = [url(c[k]) for k in ("primary", "crosscheck")]
-        check(urls[0][0] != urls[1][0] and window["start"] <= ac.iso(c["date"]) <= window["end"],
-              "hosts or date")
-        hits = matches(dict(id="new", date=c["date"], title=ac.field(c, "title"), urls=urls), corpus)
-        if not hits:
-            return {k: c[k] for k in ("title", "date", "primary", "crosscheck")}
-        rejected.append(hits[0][0])
+        try:
+            new = entry(c, "new")
+            check(new["urls"][0][0] != new["urls"][1][0]
+                  and window["start"] <= ac.iso(c["date"]) <= window["end"], "hosts or date")
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            malformed = malformed or exc
+            continue
+        hits = matches(new, corpus + [entry(n) for n in novel])
+        if hits:
+            rejected.append(hits[0][0])
+        else:
+            novel.append({k: c[k] for k in ("title", "date", "primary", "crosscheck")})
+    if novel:
+        return novel
+    if malformed:
+        raise malformed
     raise ValueError("Duplicati " + ", ".join(rejected) + ". Cambia candidato.")
 
 
@@ -199,11 +218,11 @@ def process_day(day, replay_only=False):
     corpus = catalogue()
     key = "A-" + day
     progress = order.get("progress", [])
-    candidate = None
+    candidates = None
     if len(progress) >= 2 and all(isinstance(x, dict) and x.get("url") for x in progress[:2]):
         try:
-            candidate = choose([dict(title=progress[0]["fact"], date=progress[0]["date"],
-                                     primary=progress[0]["url"], crosscheck=progress[1]["url"])], corpus, window)
+            candidates = choose([dict(title=progress[0]["fact"], date=progress[0]["date"],
+                                      primary=progress[0]["url"], crosscheck=progress[1]["url"])], corpus, window)
         except (ValueError, KeyError):
             pass
 
@@ -214,37 +233,17 @@ def process_day(day, replay_only=False):
             return value
         return choose(obj["candidates"], corpus, window)
 
-    if not candidate:
-        candidate = request("A", "collect", key, dict(window=window,
+    if not candidates:
+        candidates = request("A", "collect", key, dict(window=window,
             schema={"candidates": [dict(title="", date="", primary="", crosscheck="")]},
             alternative=dict(negative=dict(sources=["https://...", "https://..."], dedup="", reason=""))), select, 2048, replay_only=day != TODAY)
-    if not candidate or (day != TODAY and "negative" in candidate):
+    if not candidates or (day != TODAY and "negative" in candidates):
         return False
-    if "negative" in candidate:
-        complete = candidate
+    if "negative" in candidates:
+        complete = candidates
         complete["dedup_incomplete"] = False
     else:
-        def verify(op):
-            refs = op["references"]
-            check(len(refs) == 2 and op["date"] == candidate["date"], "date or references")
-            for r, k in zip(refs, ("primary", "crosscheck")):
-                r["url"] = candidate[k]
-            check(set(op["themes"]) <= set(order["themes"]), "unknown theme")
-            for code in op["related"]:
-                check(re.fullmatch(r"(?:TL-\d{4}|EXT-\d{3})", code)
-                      and Path("data/events", code + ".json").is_file(), "related ID")
-            choose([dict(candidate, title=op["title"])], corpus, window)
-            d = dict(version=1, baseline=order["baseline"], operations=[op])
-            packet = dict(order, delivery=d, state="complete", dedup_incomplete=False)
-            ac.render(packet, day)
-            return packet
-
-        schema = dict(title="", date=candidate["date"], fact="", type="NEW_POLICY|NEW_EVENT", level="E1|E2",
-                      themes=[], geography="", basis="", limits="", dedup="", related=[],
-                      references=[dict(title="", publisher="", date="", locator="")]*2)
-        complete = request("A", "verify", key, dict(candidate=candidate, schema=schema,
-                           themes=order["themes"], context=order.get("reason", "")[:250]), verify, 2048,
-                           replay_only=replay_only)
+        complete = verified(order, candidates, corpus, day, replay_only)
     if complete:
         # previous_end stays out of the packet: the writer derives it again from current main.
         for old in ("recent", "reason", "progress", "instructions", "schema", "previous_end"):
@@ -254,6 +253,58 @@ def process_day(day, replay_only=False):
             idle("A")
         return False
     return True
+
+
+def verified(order, candidates, corpus, day, replay_only):
+    """One verify step per candidate. The packet holds every operation that passed."""
+    key = "A-" + day
+
+    def packet(operations):
+        return dict(order, state="complete", dedup_incomplete=False,
+                    delivery=dict(version=1, baseline=order["baseline"], operations=operations))
+
+    def step(candidate, replay):
+        others = [entry(c) for c in candidates if c is not candidate]
+
+        def verify(op):
+            refs = op["references"]
+            check(len(refs) == 2 and op["date"] == candidate["date"], "date or references")
+            for r, k in zip(refs, ("primary", "crosscheck")):
+                r["url"] = candidate[k]
+            check(set(op["themes"]) <= set(order["themes"]), "unknown theme")
+            for code in op["related"]:
+                check(re.fullmatch(r"(?:TL-\d{4}|EXT-\d{3})", code)
+                      and Path("data/events", code + ".json").is_file(), "related ID")
+            choose([dict(candidate, title=op["title"])], corpus + others, order["window"])
+            ac.render(packet(done + [op]), day)
+            return op
+
+        return request("A", "verify", key, payload(candidate), verify, 2048, replay_only=replay)
+
+    def payload(candidate):
+        schema = dict(title="", date=candidate["date"], fact="", type="NEW_POLICY|NEW_EVENT", level="E1|E2",
+                      themes=[], geography="", basis="", limits="", dedup="", related=[],
+                      references=[dict(title="", publisher="", date="", locator="")]*2)
+        return dict(candidate=candidate, schema=schema, themes=order["themes"],
+                    context=order.get("reason", "")[:250])
+
+    done, missing = [], []
+    for candidate in candidates:
+        operation = step(candidate, True)
+        if operation:
+            done.append(operation)
+        else:
+            missing.append(candidate)
+    # A past day closes with what it has: waiting would take the slots of today.
+    if done and (not missing or day != TODAY):
+        return packet(done)
+    if missing and not replay_only:
+        # A candidate that keeps failing must not hide the ones never tried.
+        tip = ac.ref("automation/steps-A")
+        tried = [bool(tip and read(output("verify", key, dict(step="verify", key=key, **payload(c))), tip)[0])
+                 for c in missing]
+        step(missing[tried.index(False) if False in tried else 0], False)
+    return None
 
 
 def evidence(packet):
