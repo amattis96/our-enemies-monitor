@@ -21,7 +21,7 @@ const groups = SOURCE_TYPES.map((type) => ({
 })).filter((g) => g.sources.length > 0);
 ---
 
-<Base title={ui(lang).navSources} lang={lang}>
+<Base title={ui(lang).navSources} lang={lang} description={choose(lang, "Elenco delle fonti citate nel corpus, con editore, tipo, collegamento originale e record che le usano.", "The sources cited in the corpus, with publisher, type, original link and the records that use them.")}>
   <ArchiveTabs lang={lang} current="sources" counts={{ entities: getModel().dataset.entities.length, hypotheses: getModel().dataset.hypotheses.length, sources: getModel().dataset.sources.length }} />
   <div class="title-row">
     <h1>{ui(lang).navSources}</h1>

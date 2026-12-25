@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-160",
+  "type": "external_reference",
+  "title": {
+    "it": "OFAC: licenza generale sul diesel russo, valida fino al 7 aprile 2027",
+    "en": "OFAC: general licence on Russian diesel, valid until 7 April 2027"
+  },
+  "publisher": "OFAC",
+  "files": [],
+  "urls": [
+    "https://ofac.treasury.gov/media/937216/download"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0132."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "4b316eaf769a2b5d",
+        "target_hash": "68cdc28e542ebd9d"
+      }
+    }
+  },
+  "provenance": []
+}
