@@ -293,7 +293,7 @@ const labels = {
         [d.count, labels.events],
         [d.direct, labels.direct],
       ] as const) {
-        const box = el("div");
+        const box = el("div", "card");
         box.append(el("b", "", String(value)), el("span", "kicker", label));
         kpis.append(box);
       }
@@ -782,6 +782,9 @@ const labels = {
   }
   .atlas-panel .kicker {
     margin: var(--space-4) 0 0.4rem;
+  }
+  .atlas-panel .atlas-kpis .kicker {
+    margin: 0;
   }
   .atlas-roles li,
   .atlas-events li {
