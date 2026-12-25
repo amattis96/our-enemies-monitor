@@ -1,0 +1,36 @@
+{
+  "id": "G-0463",
+  "subject": "CPS",
+  "predicate": "HA_ANNUNCIATO_I_VERDETTI_DI",
+  "object": "EXT-039",
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-039"
+  ],
+  "valid_from": "2026-11-12",
+  "valid_to": null,
+  "primary_url": "https://www.cps.gov.uk/national-news/news/updated-sentence-two-men-who-spied-journalists-and-lawyer-guilty-spying-behalf",
+  "caveat": {
+    "it": "Annuncio dell’accusa pubblica; la decisione sulla colpevolezza è della giuria.",
+    "en": "Announcement by the public prosecution; the decision on guilt is the jury’s."
+  },
+  "sources": [
+    "WEB-EXT-171"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "8e69afa365d3bf0f",
+        "target_hash": "9a56f899e07c5801"
+      }
+    }
+  },
+  "provenance": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-170",
+  "type": "external_reference",
+  "title": {
+    "it": "BSI: altre vulnerabilità nel controllore Danfoss AK-SM800A, 13 novembre 2026",
+    "en": "BSI: further vulnerabilities in the Danfoss AK-SM800A controller, 13 November 2026"
+  },
+  "publisher": "BSI",
+  "files": [],
+  "urls": [
+    "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261113_Kuehlgeraete-Danfoss.html"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a candidate relationship. Supports EXT-035."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "20bf6a40a824787b",
+        "target_hash": "4c41d9efd3ae9f71"
+      }
+    }
+  },
+  "provenance": []
+}
