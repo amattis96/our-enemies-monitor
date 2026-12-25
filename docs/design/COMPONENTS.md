@@ -61,7 +61,7 @@ dependencies.
 
 ### `StatusLabel`
 
-Icon + text label, 2 px radius, wash background:
+Icon + text label, `radius-1`, wash background:
 
 | Status | Icon | Tone |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Full-width dashed magenta tape across the top of fixture articles with the
 
 ### `Masthead` (Press pages)
 
-Dateline row → lockup → tagline → double rule (see
+Dateline row → lockup → tagline → first section rule (see
 [BRAND_AND_ICONS.md](BRAND_AND_ICONS.md#wordmark-and-masthead)). Collapses
 on scroll into `NavBar`.
 
@@ -132,6 +132,15 @@ a tooltip. When a third language arrives, the same component becomes a
 popover listbox (globe `ui-language` + current code + chevron) with native
 names and a check on the current one.
 
+### `SelectMenu`
+
+Single-choice list used instead of the native select (`SelectMenu.tsx`, no
+library). A button shows the current value; the panel holds the options and,
+from 7 options on, a search box that ignores case and accents. Arrow keys,
+Home, End, Enter and Escape work; on touch screens the keyboard opens only
+when the search box is tapped. Native `<select>` elements are not used
+(tested).
+
 ### `ExportMenu`
 
 Ghost button «Esporta / Export» (`ui-download` + chevron) opening a
@@ -169,11 +178,11 @@ by type and recent searches.
 | `Kicker` | Mono 11 px uppercase, `--ink-3`; signal red only for the article section kicker |
 | `SectionHeader` | Heavy rule + kicker + serif H2 + optional "see all" link with `ui-arrow-right` |
 | `StoryCard` (Press) | Kicker (theme), serif title, deck, meta (date, reading time, status). Variants: lead (display title, 2/3 width), standard, compact list row. Square corners, rule separators, no shadows |
-| `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; 4 px radius panel, hover `--shadow-2` |
+| `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
 | `KpiTile` | Serif tabular figure, mono uppercase caption, optional sparkline; tile grid with 1 px rule gaps |
 | `DataTable` | Sticky header, mono IDs, tabular numbers, zebra-free with hairlines, sortable headers (`aria-sort`), row hover, horizontal scroll inside a labelled region with shadow cues; on < 760 px rows collapse into stacked cards via `display: grid` per row |
 | `FilterBar` | Console: sticky under the nav; segmented controls, chips, selects, search field; active filters summarised as removable chips + "Reset"; result count in `aria-live` |
-| `Drawer` | Right-side panel (bottom sheet on mobile), 8 px radius, scrim, focus trap, close button and Esc, deep-linkable via URL hash |
+| `Drawer` | Right-side panel (bottom sheet on mobile), `radius-3`, scrim, focus trap, close button and Esc, deep-linkable via URL hash |
 | `Popover / Tooltip` | Popover API + CSS anchor positioning with fallback; tooltip only for supplementary text, never essential |
 | `Tabs` | Underline tabs (signal underline on active) for Archive and entity pages |
 | `Callout` | Variants: info (accent wash), caution (caution wash), limits (`LimitsNote`), fixture |

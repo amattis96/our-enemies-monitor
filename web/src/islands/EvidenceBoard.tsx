@@ -21,6 +21,7 @@ import {
 import { CSV_TYPE, downloadText, JSON_TYPE } from "../lib/download.ts";
 import { BoardCaveat } from "./BoardCaveat.tsx";
 import { ExportMenu } from "./ExportMenu.tsx";
+import { SelectMenu } from "./SelectMenu.tsx";
 
 const LABELS = {
   it: {
@@ -35,6 +36,8 @@ const LABELS = {
     status: "Stato evidenza",
     statusAll: "Tutte",
     statusCaveat: "Con avvertenza",
+    selectSearch: "Cerca nell'elenco",
+    selectEmpty: "Nessuna voce corrisponde",
     statusNoCaveat: "Senza avvertenza",
     provenance: "Provenienza / ID",
     knowledgeDate: "Data conoscenza",
@@ -92,6 +95,8 @@ const LABELS = {
     status: "Evidentiary status",
     statusAll: "All",
     statusCaveat: "With caveat",
+    selectSearch: "Search the list",
+    selectEmpty: "No matching entry",
     statusNoCaveat: "Without caveat",
     provenance: "Provenance / ID",
     knowledgeDate: "Knowledge date",
@@ -397,7 +402,8 @@ const CardFace = memo(function CardFace({
         fontSize={size}
         fill={ink}
       >
-        {line}
+        {/* The trailing space keeps wrapped lines apart in the element's text. */}
+        {`${line} `}
       </text>
     ));
   const header =
@@ -1081,18 +1087,24 @@ export default function EvidenceBoard(props: Props) {
                 style={{ height: "2.25rem", padding: "0 0.5rem", fontSize: "var(--text-sm)" }}
               />
             </label>
-            <label style={{ display: "grid", gap: "0.25rem" }}>
-              <span className="kicker">{t.status}</span>
-              <select
+            <div style={{ display: "grid", gap: "0.25rem" }}>
+              <span className="kicker" aria-hidden="true">
+                {t.status}
+              </span>
+              <SelectMenu
+                label={t.status}
                 value={status}
-                onChange={(e) => setStatus(e.target.value as "" | "with_caveat" | "no_caveat")}
-                style={{ height: "2.25rem", padding: "0 0.5rem", fontSize: "var(--text-sm)" }}
-              >
-                <option value="">{t.statusAll}</option>
-                <option value="with_caveat">{t.statusCaveat}</option>
-                <option value="no_caveat">{t.statusNoCaveat}</option>
-              </select>
-            </label>
+                options={[
+                  { value: "", label: t.statusAll },
+                  { value: "with_caveat", label: t.statusCaveat },
+                  { value: "no_caveat", label: t.statusNoCaveat },
+                ]}
+                onChange={(next) => setStatus(next as "" | "with_caveat" | "no_caveat")}
+                sprite={sprite}
+                searchLabel={t.selectSearch}
+                emptyLabel={t.selectEmpty}
+              />
+            </div>
             <label style={{ display: "grid", gap: "0.25rem" }}>
               <span className="kicker">{t.provenance}</span>
               <input

@@ -8,7 +8,7 @@
   position: relative;
   padding: var(--space-5);
   border: 1px dashed var(--rule-strong);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-panel);
   background-color: var(--paper-raised);
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--rule) 28%, transparent) 1px, transparent 1px),
@@ -107,6 +107,7 @@
 
 .lab-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   margin-top: var(--space-4);
 }
@@ -124,8 +125,9 @@
   padding: var(--space-4);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--accent);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-panel);
   background: var(--paper-raised);
+  overflow-wrap: anywhere;
 }
 
 .lab-card-header {
@@ -185,7 +187,7 @@
 .why-we-know {
   padding: var(--space-4);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-panel);
   background: var(--paper-raised);
 }
 
@@ -227,10 +229,13 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius-2);
   background: var(--paper);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .why-dimension-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;

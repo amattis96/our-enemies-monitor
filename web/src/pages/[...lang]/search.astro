@@ -19,7 +19,7 @@ const config = {
 };
 ---
 
-<Base title={ui(lang).navSearch} lang={lang}>
+<Base title={ui(lang).navSearch} lang={lang} description={choose(lang, "Ricerca nel testo di eventi, entità, ipotesi, fonti e indagini pubblicati, con filtri per tipo di record.", "Full-text search across published events, entities, hypotheses, sources and investigations.")}>
   <h1>{ui(lang).navSearch}</h1>
   <p class="meta">
     {c(
@@ -57,7 +57,7 @@ const config = {
     --pagefind-ui-border: var(--rule);
     --pagefind-ui-tag: var(--paper-sunken);
     --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 4px;
+    --pagefind-ui-border-radius: var(--radius-2);
     --pagefind-ui-font: var(--font-sans);
   }
   .pagefind-dossier .pagefind-ui__result-link {

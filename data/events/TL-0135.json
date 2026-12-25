@@ -12,8 +12,8 @@
     "en": "EPRS briefing on the Ceuta crisis"
   },
   "description": {
-    "it": "Il briefing cita ~80.000 ingressi e almeno 141 decessi nella sintesi, con discrepanze interne; non trasformare in conteggio consolidato.",
-    "en": "The briefing cites ~80,000 entries and at least 141 deaths in its summary, with internal discrepancies; do not turn this into a consolidated count."
+    "it": "Il briefing, pubblicato il 10 settembre 2026 e aggiornato l'8 ottobre, cita ~80.000 ingressi e almeno 141 decessi nella sintesi, con discrepanze interne; non trasformare in conteggio consolidato.",
+    "en": "The briefing, published on 10 September 2026 and updated on 8 October, cites ~80,000 entries and at least 141 deaths in the summary, with internal discrepancies; do not turn it into a consolidated count."
   },
   "category": {
     "it": "Migrazione / rapporto",
@@ -37,17 +37,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S00"
+    "S00",
+    "WEB-EXT-163"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): first publication date added; the record date is that of the update (WEB-EXT-163)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "b59ca042e7e0e8e9",
-        "target_hash": "8a66e22813a2d7a8"
+        "source_hash": "813e312b9aa20426",
+        "target_hash": "d9e03b906a5350b9"
       }
     }
   },

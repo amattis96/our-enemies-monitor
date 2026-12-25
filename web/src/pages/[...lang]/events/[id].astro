@@ -2,7 +2,9 @@
 import type { Event } from "../../../../../src/model/index.ts";
 import { countryName, PRECISION_LABELS } from "../../../../../src/site/format.ts";
 import { choose, langParam, languageFromParam, textOf, ui } from "../../../../../src/site/i18n.ts";
+import { breadcrumbJsonLd, eventJsonLd } from "../../../../../src/site/jsonld.ts";
 import { buildWhyWeKnow } from "../../../../../src/site/laboratory.ts";
+import { eventDescription } from "../../../../../src/site/page-metadata.ts";
 import { atlasCountries, isParticipation } from "../../../../../src/site/read-model.ts";
 import ArticleBacklinks from "../../../components/ArticleBacklinks.astro";
 import CiteThisPage from "../../../components/CiteThisPage.astro";
@@ -42,9 +44,18 @@ const citing = model.relationshipsCiting(event.id);
 const hypotheses = model.dataset.hypotheses.filter((h) => h.events.includes(event.id));
 const whyWeKnow = buildWhyWeKnow(event.id, model);
 const pageUrl = new URL(href(`events/${event.id}/`, lang), Astro.site ?? "http://localhost").href;
+const absolute = (path: string) => new URL(href(path, lang), Astro.site ?? "http://localhost").href;
+const sources = model.dataset.sources.filter((s) => event.sources.includes(s.id));
+const jsonLd = [
+  eventJsonLd({ lang, pageUrl, event, sources }),
+  breadcrumbJsonLd([
+    { name: ui(lang).navTimeline, url: absolute("timeline/") },
+    { name: textOf(event.title, lang), url: pageUrl },
+  ]),
+];
 ---
 
-<Base title={textOf(event.title, lang)} lang={lang} description={textOf(event.description, lang)} alternates={packageAlternate(event.id)} searchable>
+<Base title={textOf(event.title, lang)} lang={lang} description={eventDescription(event, lang)} jsonLd={jsonLd} alternates={packageAlternate(event.id)} searchable>
   <header class="page-head">
     <p class="kicker flex flex-wrap items-center gap-x-2">
       <a href={href("timeline/", lang)}>{ui(lang).navTimeline}</a> /

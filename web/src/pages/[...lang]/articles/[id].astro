@@ -108,7 +108,7 @@ const generation = [
         E1:{evidenceCounts.E1} · E2:{evidenceCounts.E2} · E3:{evidenceCounts.E3} · E4:{evidenceCounts.E4} · E5:{evidenceCounts.E5}
       </p>
       {linkedEntities.length > 0 && (
-        <ul class="list-disc pl-5 text-sm my-2">
+        <ul class="list-disc pl-5 text-sm my-2 space-y-1">
           {linkedEntities.slice(0, 5).map((ent) => (
             <li><a href={href(ent.path, lang)}>{ent.label}</a></li>
           ))}
@@ -222,7 +222,7 @@ const generation = [
 
   <section class="record-footer" data-pagefind-ignore>
     <h2>{c("Download e provenienza", "Download and provenance")}</h2>
-    <ul class="list-disc pl-5 wrap-anywhere">
+    <ul class="list-disc pl-5 wrap-anywhere space-y-1">
       {
         downloads.map((code) => (
           <li>

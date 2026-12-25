@@ -87,7 +87,9 @@ export function dataHistory(): DataCommit[] {
     .filter((chunk) => chunk.trim() !== "")
     .map((chunk) => {
       const [header = "", ...lines] = chunk.trim().split("\n");
-      const [sha = "", date = "", subject = ""] = header.split("\t");
+      const [sha = "", committed = "", subject = ""] = header.split("\t");
+      // One time zone for every commit: offsets differ between local and GitHub merges.
+      const date = new Date(committed).toISOString().replace(".000Z", "Z");
       const records = lines.flatMap((line): RecordTouch[] => {
         const match = /^([AMD])\tdata\/([a-z]+)\/([^/]+)\.json$/.exec(line.trim());
         if (!match) return [];

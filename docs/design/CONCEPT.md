@@ -30,7 +30,7 @@ contains the exhibits.
 | Register | Mood | Where | Type | Density | Surfaces |
 | --- | --- | --- | --- | --- | --- |
 | **Press** | Authoritative, calm, editorial | Home (Observatory), Investigations, articles, methodology, entity/event narrative | Newsreader serif leads; Plex Sans for UI | Low; generous measure (66ch) | Newsprint paper, hairline and heavy rules, square corners |
-| **Console** | Precise, operational, quiet | Timeline, atlas, dependencies, archive lists, data, changes, search | Plex Sans leads; Plex Mono for codes, dates, numbers | High; panels, sticky filter bars, tabular figures | Raised panels with 4 px radius, sunken wells for controls |
+| **Console** | Precise, operational, quiet | Timeline, atlas, dependencies, archive lists, data, changes, search | Plex Sans leads; Plex Mono for codes, dates, numbers | High; panels, sticky filter bars, tabular figures | Raised panels with superellipse corners, sunken wells for controls |
 | **Board** | Tactile, investigative, a little theatrical | Network (evidence board) and hypotheses board | Plex Mono "typewritten" labels on paper cards, serif titles | Medium; semantic zoom | Cork, paper cards, pins, sagging threads |
 
 The registers are chosen **per region, not per theme**: light and dark are

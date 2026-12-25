@@ -130,7 +130,17 @@ const mark = inlineSvg("logo-mark.svg", "hdr");
   menu?.addEventListener("click", (event) => {
     if (event.target === menu) menu.close();
   });
-  window.matchMedia("(min-width: 1180px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 73.75rem)").addEventListener("change", (event) => {
     if (event.matches) menu?.close();
   });
+  // Filters and the open section live in the address: keep them when the reader
+  // changes language. The link works without this script.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".site-header a[hreflang], #site-menu a[hreflang]")) {
+    const keepPlace = () => {
+      link.search = location.search;
+      link.hash = location.hash;
+    };
+    link.addEventListener("pointerdown", keepPlace);
+    link.addEventListener("click", keepPlace);
+  }
 </script>

@@ -10,6 +10,8 @@ import {
   RELATION_GROUP_LABELS,
 } from "../../../../../src/site/format.ts";
 import { choose, langParam, languageFromParam, textOf, ui } from "../../../../../src/site/i18n.ts";
+import { breadcrumbJsonLd, entityJsonLd } from "../../../../../src/site/jsonld.ts";
+import { entityDescription } from "../../../../../src/site/page-metadata.ts";
 import { isParticipation } from "../../../../../src/site/read-model.ts";
 import { roleMatrix } from "../../../../../src/site/roles.ts";
 import { KIND_ICON, RELATION_GROUP_ICON } from "../../../../../src/site/visual.ts";
@@ -26,6 +28,7 @@ import Base from "../../../layouts/Base.astro";
 import { packageExport } from "../../../lib/exports.ts";
 import { assetHref, href, packageAlternate } from "../../../lib/links.ts";
 import { getModel } from "../../../lib/model.ts";
+import { squirclePath } from "../../../lib/squircle.ts";
 
 export function getStaticPaths() {
   return (["it", "en"] as const).flatMap((lang) =>
@@ -71,9 +74,22 @@ const miniNodes = neighbourIds.map((id, i) => {
     href: href(`${model.nodeKind(id) === "event" ? "events" : "entities"}/${id}/`, lang),
   };
 });
+const profileUrl = absolute(`entities/${entity.id}/`);
+const jsonLd = [
+  entityJsonLd({ lang, pageUrl: profileUrl, entity }),
+  breadcrumbJsonLd([
+    { name: ui(lang).navEntities, url: absolute("entities/") },
+    { name: textOf(entity.name, lang), url: profileUrl },
+  ]),
+];
+const description = entityDescription(
+  entity,
+  { direct: direct.length, events: participations.length, hypotheses: hypotheses.length },
+  lang,
+);
 ---
 
-<Base title={textOf(entity.name, lang)} lang={lang} alternates={packageAlternate(entity.id)} searchable>
+<Base title={textOf(entity.name, lang)} lang={lang} description={description} jsonLd={jsonLd} alternates={packageAlternate(entity.id)} searchable>
   <header class="page-head">
     <p class="kicker flex flex-wrap items-center gap-x-2">
       <a href={href("entities/", lang)}>{ui(lang).navArchive}</a> /
@@ -247,13 +263,13 @@ const miniNodes = neighbourIds.map((id, i) => {
               <line x1="160" y1="110" x2={n.x} y2={n.y} stroke="var(--rule-strong)" stroke-width="1.5" />
             ))}
             <g transform="translate(160 110)">
-              <rect x="-46" y="-16" width="92" height="32" rx="3" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.5" />
+              <path d={squirclePath(-46, -16, 92, 32, 11)} fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.5" />
               <text text-anchor="middle" y="4" font-size="10" font-family="var(--font-mono)" fill="var(--ink)">{entity.id}</text>
             </g>
             {miniNodes.map((n) => (
               <a href={n.href}>
                 <g transform={`translate(${n.x} ${n.y})`}>
-                  <rect x="-42" y="-13" width="84" height="26" rx="2" fill="var(--paper-raised)" stroke="var(--rule-strong)" />
+                  <path d={squirclePath(-42, -13, 84, 26, 10)} fill="var(--paper-raised)" stroke="var(--rule-strong)" />
                   <text text-anchor="middle" y="4" font-size="9" font-family="var(--font-sans)" fill="var(--ink)">
                     {n.label.length > 14 ? `${n.label.slice(0, 13)}…` : n.label}
                   </text>
@@ -320,27 +336,11 @@ const miniNodes = neighbourIds.map((id, i) => {
   <RecordFooter id={entity.id} collection="entities" review={entity.review} provenance={entity.provenance} lang={lang} />
 </Base>
 
-<script is:inline>
-  (() => {
-    const root = document.querySelector("[data-entity-tabs]");
-    if (!root) return;
-    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
-    const activate = (tabId) => {
-      for (const t of tabs) {
-        const active = t.id === tabId;
-        t.setAttribute("aria-selected", String(active));
-        t.setAttribute("aria-pressed", String(active));
-      }
-      for (const p of panels) {
-        p.hidden = p.getAttribute("aria-labelledby") !== tabId;
-      }
-    };
-    activate("tab-overview");
-    for (const t of tabs) {
-      t.addEventListener("click", () => activate(t.id));
-    }
-  })();
+<script>
+  import { setupTabs } from "../../../lib/tabs.ts";
+
+  const root = document.querySelector("[data-entity-tabs]");
+  if (root) setupTabs(root);
 </script>
 
 <style>

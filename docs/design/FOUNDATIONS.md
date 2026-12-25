@@ -153,14 +153,26 @@ always ship with icon + label and are never reused as data colours.
   (desktop), 1536 (wide). Design mobile first; test at 320 px.
 - **Touch targets:** at least 44 × 44 px on touch, 32 × 32 px with pointer.
 - **Rules as structure.** Press uses rules instead of boxes: heavy 3 px rule
-  above section titles, double rule under the masthead, hairlines between
+  above section titles, which also closes the masthead, hairlines between
   items. Console uses boxes (panels) and hairline dividers.
 
 ## Space, shape, elevation, texture
 
 - **Space:** 4 px base scale `--space-1`…`--space-9` (4 → 96 px).
-- **Radius:** 0 for editorial surfaces, 2 px for stamps and tags, 4 px for
-  console controls and panels, 8 px for drawers and popovers, pill for
+- **Shape:** every rounded corner is an Apple-style continuous corner,
+  `corner-shape: superellipse(1.38)` in `tokens.css`, with a radius 1.24 times
+  the circular one. Do not use the keyword `squircle`: it is
+  `superellipse(2)` and looks almost square at the same radius. Supported by
+  Chrome and Edge 139+, Safari and iOS 27.3+. Older Safari draws the same
+  curve with masked layers (`web/src/styles/corners.css`): a new component
+  with a rounded box is added to its lists. Firefox keeps circular corners.
+  Square icon buttons use `--radius-icon` and take the whole outline of an
+  app icon. Circles (dots, legend markers) stay round. SVG boxes use
+  `squirclePath()` in `web/src/lib/squircle.ts`.
+- **Radius:** tokens only, no literal values (tested); fallback in brackets. 0
+  for editorial surfaces; `--radius-1` 6 px (5) for stamps and tags;
+  `--radius-2` 16 px (13) for controls; `--radius-panel` 25 px (20) for cards
+  and panels; `--radius-3` 35 px (28) for drawers and popovers; pill for
   segmented controls and chips.
 - **Elevation is paper, not glow:** `--shadow-1` (resting), `--shadow-2`
   (hover/popover), `--shadow-card` and `--shadow-lifted` for board cards.
