@@ -29,7 +29,7 @@ contains the exhibits.
 
 | Register | Mood | Where | Type | Density | Surfaces |
 | --- | --- | --- | --- | --- | --- |
-| **Press** | Authoritative, calm, editorial | Home (Observatory), Investigations, articles, methodology, entity/event narrative | Newsreader serif leads; Plex Sans for UI | Low; generous measure (66ch) | Newsprint paper, hairline and heavy rules, square corners |
+| **Press** | Authoritative, calm, editorial | Home (Observatory), Investigations, articles, methodology, entity/event narrative | Newsreader serif leads; Plex Sans for UI | Low; generous measure (66ch) | Warm paper, generous space, separate cards with superellipse corners |
 | **Console** | Precise, operational, quiet | Timeline, atlas, dependencies, archive lists, data, changes, search | Plex Sans leads; Plex Mono for codes, dates, numbers | High; panels, sticky filter bars, tabular figures | Raised panels with superellipse corners, sunken wells for controls |
 | **Board** | Tactile, investigative, a little theatrical | Network (evidence board) and hypotheses board | Plex Mono "typewritten" labels on paper cards, serif titles | Medium; semantic zoom | Cork, paper cards, pins, sagging threads |
 
@@ -52,16 +52,18 @@ read under the lamp of the operations room.
 3. **Say what it does not prove.** Each exploratory view carries a short
    "limits" note with an explanatory illustration (not-transitive,
    location-not-responsibility, separate-claims, dependency-not-coercion).
-4. **Newspaper calm, console precision.** No neon, no fake military HUD, no
+4. **Modern and harmonious.** Soft continuous corners, separate cards, air
+   between groups; no wiki look. Rules in [Harmony](FOUNDATIONS.md#harmony).
+5. **Newspaper calm, console precision.** No neon, no fake military HUD, no
    glowing radars. The crisis room is a ministry room: graphite, paper, ink,
    one red signal colour used sparingly.
-5. **Every view has a text twin.** The board has a list view, the atlas a
+6. **Every view has a text twin.** The board has a list view, the atlas a
    country table, the timeline is already text; no information is available
    only by pointing at a picture.
-6. **One click from story to exhibit.** From an article you open an entity,
+7. **One click from story to exhibit.** From an article you open an entity,
    its board neighbourhood or its timeline; from the board you reach the
    investigations that cite a node.
-7. **Honest provenance chrome.** Review status, machine translation, pending
+8. **Honest provenance chrome.** Review status, machine translation, pending
    integration and DEMO/TEST fixtures are always visible, in a consistent
    place and form.
 

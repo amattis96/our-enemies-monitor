@@ -204,6 +204,12 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   never colour alone), icon/colour/thread choices in `src/site/visual.ts`,
   illustrations without words. A new theme, kind or relation group needs a
   sprite symbol (tested). Run `pnpm check:contrast` after changing colours.
+  **Harmony is mandatory (owner decision, 25 December 2026):** pages look modern
+  and harmonious, like a current iOS app, never like a wiki. Superellipse
+  corners from the tokens, concentric nesting, separate cards instead of joined
+  cells, tables only for tabular data and inside `.table-wrap`, space before
+  lines. Follow [Harmony](docs/design/FOUNDATIONS.md#harmony) and look at every
+  changed page at 402 px and 1280 px. It never hides evidence or caveats.
 - `content/articles/` — editorial articles (Markdown + YAML front matter),
   not canonical records. Model in `src/model/article.ts`, loading and checks
   in `src/pipeline/articles.ts`, publication gate and rendering in
