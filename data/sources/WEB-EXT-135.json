@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-135",
+  "type": "external_reference",
+  "title": {
+    "it": "Meta: rapporto sulle minacce del terzo trimestre 2022",
+    "en": "Meta: adversarial threat report, third quarter 2022"
+  },
+  "publisher": "Meta",
+  "files": [],
+  "urls": [
+    "https://about.fb.com/news/2022/11/metas-adversarial-threat-report-q3-2022/"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0034."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "abb7c5d144f1bc81",
+        "target_hash": "5e34cc340e1e3bdb"
+      }
+    }
+  },
+  "provenance": []
+}

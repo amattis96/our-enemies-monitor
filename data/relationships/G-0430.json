@@ -13,20 +13,23 @@
   "valid_to": null,
   "primary_url": null,
   "caveat": {
-    "it": "Quota 40% circa nel 2021 poi 10% nel 2025",
-    "en": "Share about 40% in 2021, then 10% in 2025"
+    "it": "Quota sulla domanda UE: 40% circa nel 2021, poi 10% circa nel 2025. Sulle importazioni: 45% e 12% (Commissione europea)",
+    "en": "Share of EU demand: about 40% in 2021, then about 10% in 2025. Share of imports: 45% and 12% (European Commission)"
   },
   "sources": [
-    "S04"
+    "S04",
+    "WEB-EXT-125"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): basis of the shares stated (WEB-EXT-125)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "18d65a8eda3fb7fd",
-        "target_hash": "4de8cdfd2e0c9a08"
+        "source_hash": "aad218d70fa9cc25",
+        "target_hash": "67042dc4f2aa5fdc"
       }
     }
   },
