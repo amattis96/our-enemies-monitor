@@ -56,9 +56,10 @@
 
   /* ── Shape ──────────────────────────────────────────────────── */
   --radius-0: 0; /* editorial surfaces are square */
-  --radius-1: 2px; /* stamps, tags */
-  --radius-2: 4px; /* inputs, buttons, console panels */
-  --radius-3: 8px; /* drawers, popovers */
+  /* Circular fallback; the superellipse values below apply where supported. */
+  --radius-1: 3px; /* stamps, tags */
+  --radius-2: 8px; /* inputs, buttons, console panels */
+  --radius-3: 14px; /* drawers, popovers */
   --radius-pill: 999px;
   --rule-hair: 1px;
   --rule-heavy: 3px; /* masthead / section rules */
@@ -260,5 +261,27 @@
     --series-6: CanvasText;
     --accent: LinkText;
     --signal: Highlight;
+  }
+}
+
+/* ── Superellipse corners (squircle) ──────────────────────────────
+ * A superellipse stays closer to the corner than an arc, so it needs a
+ * larger radius to look equally soft. Browsers without corner-shape keep
+ * the circular radii above. Circles (dots, markers) stay round. */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-1: 5px;
+    --radius-2: 12px;
+    --radius-3: 20px;
+  }
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
+  .dot,
+  .live::before,
+  .rounded-full {
+    corner-shape: round;
   }
 }

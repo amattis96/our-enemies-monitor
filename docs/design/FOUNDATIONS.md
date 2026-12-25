@@ -153,15 +153,22 @@ always ship with icon + label and are never reused as data colours.
   (desktop), 1536 (wide). Design mobile first; test at 320 px.
 - **Touch targets:** at least 44 × 44 px on touch, 32 × 32 px with pointer.
 - **Rules as structure.** Press uses rules instead of boxes: heavy 3 px rule
-  above section titles, double rule under the masthead, hairlines between
+  above section titles, which also closes the masthead, hairlines between
   items. Console uses boxes (panels) and hairline dividers.
 
 ## Space, shape, elevation, texture
 
 - **Space:** 4 px base scale `--space-1`…`--space-9` (4 → 96 px).
-- **Radius:** 0 for editorial surfaces, 2 px for stamps and tags, 4 px for
-  console controls and panels, 8 px for drawers and popovers, pill for
-  segmented controls and chips.
+- **Shape:** every rounded corner is a superellipse (Apple-style squircle),
+  through `corner-shape: squircle` in `tokens.css`: Chrome and Edge 139+,
+  Safari and iOS 27.3+. Other browsers keep circular corners. Circles (dots,
+  legend markers) stay round. SVG boxes use `squirclePath()` in
+  `web/src/lib/squircle.ts`.
+- **Radius:** tokens only, no literal values (tested). 0 for editorial
+  surfaces; `--radius-1` for stamps and tags (5 px, fallback 3 px);
+  `--radius-2` for controls and panels (12 px, fallback 8 px); `--radius-3`
+  for drawers and popovers (20 px, fallback 14 px); pill for segmented
+  controls and chips. The superellipse needs the larger value to look as soft.
 - **Elevation is paper, not glow:** `--shadow-1` (resting), `--shadow-2`
   (hover/popover), `--shadow-card` and `--shadow-lifted` for board cards.
   Dark mode deepens shadows instead of adding light halos.

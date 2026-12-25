@@ -63,7 +63,7 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: var(--radius-1);
   }
   h1,
   h2,
@@ -714,7 +714,7 @@
     font-size: 0.85em;
     background: var(--paper-sunken);
     padding: 0 0.25rem;
-    border-radius: 0.2rem;
+    border-radius: var(--radius-1);
   }
   .article-body pre {
     max-width: 100%;

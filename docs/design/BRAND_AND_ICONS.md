@@ -37,7 +37,8 @@ web manifest.
 - **Masthead (Press pages):** dateline row in Plex Mono (date in the reader's
   language, edition, data cut-off with a pulsing signal dot, record counts
   from `pnpm validate`) → centred lockup (mark + wordmark) → italic serif
-  tagline → double rule. Implemented on the home page; the dateline shows
+  tagline → heavy rule of the first section. Below 40rem the mark sits above
+  the title. Implemented on the home page; the dateline shows
   edition, data cut-off and counts (no date, which would go stale).
 - **Every other page** uses only the compact sticky bar (mark + wordmark),
   which leaves the height to the content and to the console canvases.
