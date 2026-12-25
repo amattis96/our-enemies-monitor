@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2020-08",
+    "start": "2020-08-18",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "Rapporto Senato USA sull’interferenza del 2016",
@@ -38,12 +38,15 @@
   "url": null,
   "sources": [
     "S00",
-    "S05"
+    "S05",
+    "WEB-EXT-134"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: day of publication of Volume 5 (WEB-EXT-134)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

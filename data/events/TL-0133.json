@@ -3,17 +3,17 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-10",
+    "start": "2026-10-09",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "Nuove sanzioni USA contro CPI e reazione UE",
     "en": "New US sanctions against the ICC and the EU response"
   },
   "description": {
-    "it": "Nel mese di ottobre Washington estende misure restrittive, mentre l’UE riafferma il sostegno all’indipendenza della Corte.",
-    "en": "In October Washington extends restrictive measures, while the EU reaffirms its support for the Court's independence."
+    "it": "Il 9 ottobre Washington designa la Corte come istituzione, con una licenza transitoria fino al 7 aprile 2027, mentre l’UE riafferma il sostegno all’indipendenza della Corte.",
+    "en": "On 9 October Washington designates the Court as an institution, with a transitional licence until 7 April 2027, while the EU reaffirms its support for the Court's independence."
   },
   "category": {
     "it": "Diplomazia / CPI",
@@ -39,17 +39,21 @@
   "url": null,
   "sources": [
     "S00",
-    "S05"
+    "S05",
+    "WEB-EXT-161",
+    "WEB-EXT-162"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the Court itself was designated on that day (WEB-EXT-161, WEB-EXT-162)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "e270cc43f4f6f1b6",
-        "target_hash": "d4c2021d110f6aba"
+        "source_hash": "0eeddfaa6ca6deba",
+        "target_hash": "b055283f0b4ce20b"
       }
     }
   },

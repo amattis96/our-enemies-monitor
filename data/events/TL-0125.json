@@ -3,17 +3,17 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-09",
-    "end": "2026-10",
-    "precision": "month"
+    "start": "2026-10-10",
+    "end": null,
+    "precision": "day"
   },
   "title": {
     "it": "Mobilitazioni per abitazioni e sindacati in Portogallo",
     "en": "Housing and trade-union mobilisations in Portugal"
   },
   "description": {
-    "it": "Movimenti e forme di emulazione con manifestazioni iberiche; nessuna prova di comando estero.",
-    "en": "Movements and emulation of the Iberian demonstrations; no evidence of foreign command."
+    "it": "Le proteste per la casa iniziano a Porto il 10 ottobre e si estendono a Lisbona e ad altre città, con mobilitazioni sindacali; nessuna prova di comando estero.",
+    "en": "Housing protests start in Porto on 10 October and spread to Lisbon and other cities, alongside trade union mobilisation; no evidence of foreign command."
   },
   "category": {
     "it": "Proteste / Portogallo",
@@ -38,17 +38,20 @@
   "url": null,
   "sources": [
     "S00",
-    "S02"
+    "S02",
+    "WEB-EXT-159"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the housing protests started on 10 October; for September only a union announcement was found (WEB-EXT-159)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "036f9f5e9f0ad868",
-        "target_hash": "a20c57307309340d"
+        "source_hash": "5dbd2dd018a003ff",
+        "target_hash": "7a702c565d3b9625"
       }
     }
   },

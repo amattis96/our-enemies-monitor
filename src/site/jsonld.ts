@@ -1,4 +1,4 @@
-import type { Article, Entity, Event, Language, Source } from "../model/index.ts";
+import type { Article, Entity, Event, Hypothesis, Language, Source } from "../model/index.ts";
 import { pick, textOf } from "./i18n.ts";
 import { REPOSITORY_URL } from "./packages.ts";
 
@@ -256,5 +256,80 @@ export function sourceJsonLd({ lang, pageUrl, source }: SourceJsonLdInput) {
         }
       : {}),
     creativeWorkStatus: source.review.status,
+  };
+}
+
+type HypothesisJsonLdInput = {
+  lang: Language;
+  pageUrl: string;
+  hypothesis: Hypothesis;
+};
+
+/**
+ * JSON-LD for an open hypothesis: a `CreativeWork` that records a question.
+ * Name and abstract say that it is unproven, so the object cannot be read as a
+ * statement of fact once separated from the page. Never `Claim`/`ClaimReview`.
+ */
+export function hypothesisJsonLd({ lang, pageUrl, hypothesis }: HypothesisJsonLdInput) {
+  const question = pick(hypothesis.question, lang);
+  const it = lang === "it";
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    identifier: hypothesis.id,
+    name: it
+      ? `Ipotesi aperta ${hypothesis.id} (E5, non dimostrata)`
+      : `Open hypothesis ${hypothesis.id} (E5, unproven)`,
+    abstract: it
+      ? "Ipotesi aperta (E5): non è un fatto accertato né una relazione documentata."
+      : "Open hypothesis (E5): not an established fact nor a documented relationship.",
+    text: question.value,
+    url: pageUrl,
+    inLanguage: question.fallback ? "it" : lang,
+    creativeWorkStatus: hypothesis.status,
+    license: CC0_URL,
+    isAccessibleForFree: true,
+  };
+}
+
+/** Breadcrumb trail of a record page; `items` are ordered from the section to the page itself. */
+export function breadcrumbJsonLd(items: readonly { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    name: items.map((item) => item.name).join(" / "),
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/** The site and its publisher, on the home page of each language. */
+export function websiteJsonLd({
+  lang,
+  pageUrl,
+  description,
+}: {
+  lang: Language;
+  pageUrl: string;
+  description: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Our Enemies Monitor",
+    url: pageUrl,
+    description,
+    inLanguage: lang,
+    license: CC0_URL,
+    publisher: {
+      "@type": "Organization",
+      name: "Our Enemies Monitor",
+      url: pageUrl,
+      sameAs: [REPOSITORY_URL],
+    },
   };
 }

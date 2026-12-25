@@ -52,6 +52,15 @@ node src/cli/check-seo.ts [--dist web/dist] [--published-urls <file.json>]
 - `eventJsonLd` (`Event` for events; `CreativeWork` for `dataset_metadata`), using country-level `Country` locations only (never invented coordinates).
 - `entityJsonLd` / `organizationJsonLd` / `personJsonLd` (`Person`, `Organization`, `Country`, or `Thing` depending on `entity.kind`).
 - `sourceJsonLd` (`CreativeWork` with publisher and `sameAs` URLs).
+- `hypothesisJsonLd` (`CreativeWork` whose name and abstract state E5, unproven; never `Claim` or `ClaimReview`), `breadcrumbJsonLd` on every record page and `websiteJsonLd` on the home page.
+
+Event, entity, hypothesis and source pages embed these objects through the `jsonLd` prop of `Base.astro`.
+
+## 6b. Titles, descriptions and preview image (`src/site/page-metadata.ts`)
+
+- `documentTitle` keeps `<title>` within 65 characters: the site name is dropped before the record's own name is shortened.
+- `eventDescription`, `entityDescription`, `hypothesisDescription` and `sourceDescription` build unique descriptions from public fields, at most 160 characters. The evidence level, or the open-hypothesis caveat, comes first so that shortening can never remove it.
+- Every page declares `web/public/og-default.png` (1200×630) as `og:image`. The per-record cards in `/og/<ID>.svg` stay available, but the main social platforms do not render SVG previews.
 
 ## 7. Search Console, Bing Webmaster Tools & IndexNow (Decision D10)
 

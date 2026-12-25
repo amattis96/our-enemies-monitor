@@ -32,7 +32,7 @@ const groups = ENTITY_KINDS.map((kind) => ({
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 ---
 
-<Base title={ui(lang).navEntities} lang={lang}>
+<Base title={ui(lang).navEntities} lang={lang} description={choose(lang, "Stati, istituzioni, organizzazioni, aziende e persone citati nel corpus, con relazioni documentate e livelli di evidenza.", "States, institutions, organisations, companies and people cited in the corpus, with documented relationships and evidence levels.")}>
   <ArchiveTabs lang={lang} current="entities" counts={{ entities: entities.length, hypotheses: hypotheses.length, sources: sources.length }} />
   <div class="title-row">
     <h1>{ui(lang).navEntities}</h1>
