@@ -1,0 +1,1798 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "items": [
+    {
+      "event": "TL-0035",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://investigatorypowerstribunal.org.uk/judgement/christine-lee-daniel-wilkes-v-security-service/",
+          "publisher": "Investigatory Powers Tribunal",
+          "published": "2023-09-22",
+          "type": "court",
+          "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.gov.uk/government/publications/the-rycroft-review-report-of-the-independent-review-into-countering-foreign-financial-influence-and-interference-in-uk-politics/the-rycroft-review-report-of-the-independent-review-into-countering-foreign-financial-influence-and-interference-in-uk-politics",
+          "publisher": "UK Government",
+          "published": null,
+          "type": "institution",
+          "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.euronews.com/2022/01/13/uk-spies-accuse-political-donor-of-pro-china-interference",
+          "publisher": "Euronews con AP",
+          "published": "2022-01-13",
+          "type": "agency",
+          "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.voanews.com/a/british-intelligence-shines-light-on-chinese-spy-hiding-in-plain-sight-/6397338.html",
+          "publisher": "VOA",
+          "published": "2022-01-14",
+          "type": "press",
+          "opened_on": "2026-12-25"
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "differs",
+        "attribution": "differs",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "person_claim_withheld. Il record attribuisce all'avviso di sicurezza un elemento che nella sentenza compare in un documento diverso. Il tribunale non ha accertato i fatti nel merito.",
+      "suggested_correction_it": "Portare la data a 2022-01-13 (precisione giorno). Distinguere i due documenti e citare la sentenza del 2024-12-17, precisando che i fatti non sono stati accertati nel merito.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 1
+    },
+    {
+      "event": "TL-0060",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/eli/dec/2024/1508/oj/eng",
+          "publisher": "Consiglio dell'Unione europea (EUR-Lex)",
+          "published": null,
+          "type": "legislation",
+          "opened_on": "2026-12-25"
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 2
+    },
+    {
+      "event": "TL-0053",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/eli/dec/2023/891/2026-06-15/eng",
+          "publisher": "Consiglio dell'Unione europea (EUR-Lex)",
+          "published": null,
+          "type": "legislation",
+          "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://procuratura.md/web/stiri-si-mass-media/comunicate-de-presa/noi-perchezitii-riscani-si-chisinau",
+          "publisher": "Procuratura della Repubblica di Moldova",
+          "published": "2024-11-02",
+          "type": "institution",
+          "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.moldpres.md/eng/interviews/moldpres-interview-igp-head-russia-whether-through-ilan-sor-or-other-means-will-constantly-try-to-find-ways-to-create-disorder-and-destabilization",
+          "publisher": "MOLDPRES",
+          "published": "2025-09-08",
+          "type": "agency",
+          "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.rferl.org/a/moldova-police-accuse-shor-russia-oligarch-39m-vote-buying/33172951.html",
+          "publisher": "RFE/RL",
+          "published": null,
+          "type": "press",
+          "opened_on": "2026-12-25"
+        },
+        {
+          "url": "https://radiomoldova.md/p/41894",
+          "publisher": "Radio Moldova",
+          "published": "2024-10-24",
+          "type": "press",
+          "opened_on": "2026-12-25"
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Nessuna correzione sostanziale al record. Facoltativo: precisare che l'attribuzione UE letta riguarda le elezioni del 2025, mentre referendum e PSB risultano da autorita' moldave, e che i procedimenti citati non equivalgono a condanne.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 3
+    },
+    {
+      "event": "TL-0003",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.justice.gov/file/1094131/download",
+          "publisher": "US District Court for DC, atto del Special Counsel",
+          "published": "2018-09-14",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.justice.gov/pardon/pardons-granted-president-donald-j-trump-2017-2021",
+          "publisher": "US DOJ, Office of the Pardon Attorney",
+          "published": null,
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors"]
+        }
+      ],
+      "checks": {
+        "date": "differs",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Data di avvio diversa: ingaggio dal 2011; 2012-2014 e' il periodo dei pagamenti.",
+      "suggested_correction_it": "Portare l'avvio al 2011, oppure precisare che 2012-2014 riguarda i pagamenti. Aggiungere lo stato processuale: condanna, poi grazia del 2020-12-23. Sostituire l'URL noto.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 4
+    },
+    {
+      "event": "TL-0015",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.judiciary.uk/wp-content/uploads/2025/11/R-v-Nathan-Gill.pdf",
+          "publisher": "Central Criminal Court (Judiciary of England and Wales)",
+          "published": "2025-11-21",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes",
+          "publisher": "Crown Prosecution Service",
+          "published": "2025-11-21",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: precisare il periodo dei fatti contestati, dicembre 2018 - luglio 2019; le motivazioni citano anche una consegna del dicembre 2020. Togliere l'URL che risponde 404.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 5
+    },
+    {
+      "event": "TL-0084",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://ofac.treasury.gov/recent-actions/20250612",
+          "publisher": "OFAC",
+          "published": "2025-06-12",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://ofac.treasury.gov/recent-actions/20251202",
+          "publisher": "OFAC",
+          "published": "2025-12-02",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 6
+    },
+    {
+      "event": "TL-0116",
+      "outcome": "partially_supported",
+      "sources": [],
+      "checks": {
+        "date": "not_stated",
+        "actors": "not_stated",
+        "fact": "not_stated",
+        "attribution": "not_stated",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "person_claim_withheld. Unica fonte di stampa con nome di persona nell'indirizzo; nessuna fonte ufficiale. Le negazioni sul flusso finanziario e sul programma satellitare non compaiono nell'articolo letto.",
+      "suggested_correction_it": "Presentare le due negazioni come cautela redazionale e non come esito dell'inchiesta.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 7
+    },
+    {
+      "event": "TL-0077",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://igp.gov.md/en/print/pdf/node/1373",
+          "publisher": "Ispettorato generale di polizia della Moldova",
+          "published": "2025-09-18",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://procuratura.md/stiri-si-mass-media/comunicate-de-presa/coruperea-alegatorilor9-invinuiti-din-edinet-judecata-dupa",
+          "publisher": "Procura della Moldova",
+          "published": "2025-05-06",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://eur-lex.europa.eu/eli/dec/2024/2701/oj",
+          "publisher": "Consiglio UE (EUR-Lex), Decisione (PESC) 2024/2701",
+          "published": "2024-10-14",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601357",
+          "publisher": "Consiglio UE (EUR-Lex), Decisione (PESC) 2026/1357",
+          "published": "2026-06-15",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Nessuna correzione sostanziale. Facoltativo: precisare che indagini e rinvii a giudizio non equivalgono a condanne.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 8
+    },
+    {
+      "event": "TL-0092",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.judiciary.uk/wp-content/uploads/2025/11/R-v-Nathan-Gill.pdf",
+          "publisher": "Central Criminal Court (Judiciary of England and Wales)",
+          "published": "2025-11-21",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes",
+          "publisher": "Crown Prosecution Service",
+          "published": "2025-11-21",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Portare la data a 2025-11-21 (precisione giorno). Un provvedimento successivo e' riportato solo da stampa: person_claim_withheld finche' non si trova l'atto ufficiale.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 9
+    },
+    {
+      "event": "TL-0075",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026249.html",
+          "publisher": "Bundesgerichtshof",
+          "published": "2026-12-14",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://www.medienservice.sachsen.de/medien/news/1090967",
+          "publisher": "Oberlandesgericht Dresden (Medienservice Sachsen)",
+          "published": "2025-09-30",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "fact", "attribution", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Portare la data a 2025-09-30 (precisione giorno) e aggiungere che la condanna e' definitiva dalla decisione del 2026-10-14.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 10
+    },
+    {
+      "event": "TL-0081",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.afd.de/afd-kanzlerkandidatin-alice-weidel-und-bundessprecher-tino-chrupalla-eroeffneten-in-halle-an-der-saale-vor-rund-4-500-gaesten-den-bundestagswahlkampf/",
+          "publisher": "AfD",
+          "published": "2025-01-25",
+          "type": "organisation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "not_stated",
+        "attribution": "not_stated",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "person_claim_withheld. La fonte attesta un solo intervento in collegamento video (2025-01-25). Precisione 'year' incoerente con una fine indicata al mese.",
+      "suggested_correction_it": "Limitare il fatto all'intervento attestato o aggiungere fonti primarie; correggere la precisione della data.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 11
+    },
+    {
+      "event": "TL-0111",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/",
+          "publisher": "Citizen Lab",
+          "published": "2026-07-03",
+          "type": "organisation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "differs",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Data diversa: pubblicazione 2026-07-03, analisi a maggio 2026; l'inizio 2026-06 non e' attestato.",
+      "suggested_correction_it": "Portare la data a 2026-07-03 (precisione giorno). Precisare che la persona era membro supplente della commissione e che le infezioni risalgono a ottobre 2022 e marzo 2023.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 12
+    },
+    {
+      "event": "TL-0115",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601357",
+          "publisher": "Consiglio UE (EUR-Lex), Decisione (PESC) 2026/1357",
+          "published": "2026-06-15",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 13
+    },
+    {
+      "event": "TL-0012",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://home.treasury.gov/news/press-releases/jy0841",
+          "publisher": "US Department of the Treasury",
+          "published": "2022-06-30",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://ofac.treasury.gov/recent-actions/20251202",
+          "publisher": "OFAC",
+          "published": "2025-12-02",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Precisare che il blocco del trust e' del 2022-06-30, successivo al periodo indicato.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 14
+    },
+    {
+      "event": "TL-0014",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://home.treasury.gov/news/press-releases/sm0338",
+          "publisher": "US Department of the Treasury",
+          "published": "2018-04-06",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://home.treasury.gov/news/press-releases/jy0841",
+          "publisher": "US Department of the Treasury",
+          "published": "2022-06-30",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["fact", "actors"]
+        },
+        {
+          "url": "https://ofac.treasury.gov/recent-actions/20250612",
+          "publisher": "OFAC",
+          "published": "2025-06-12",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://ofac.treasury.gov/recent-actions/20251202",
+          "publisher": "OFAC",
+          "published": "2025-12-02",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Portare la data a 2018-04-06 (precisione giorno).",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 15
+    },
+    {
+      "event": "TL-0026",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://investigatorypowerstribunal.org.uk/judgement/lee-and-wilkes-v-security-service/",
+          "publisher": "Investigatory Powers Tribunal",
+          "published": "2024-12-17",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://investigatorypowerstribunal.org.uk/wp-content/uploads/2024/12/Lee-and-Wilkes-v-Security-Service-Press-Summary-IPT-17-December-2024.pdf",
+          "publisher": "Investigatory Powers Tribunal",
+          "published": "2024-12-17",
+          "type": "court",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "not_stated",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "L'avviso e' del 2022-01-13; l'inizio dell'indagine nel 2021 non e' attestato. Il primo URL noto (sanzioni sulla Bielorussia) non e' pertinente.",
+      "suggested_correction_it": "Sostenere o togliere il 2021, rimuovere l'URL non pertinente, citare la sentenza del 2024-12-17 precisando che i fatti non sono stati accertati nel merito.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 16
+    },
+    {
+      "event": "TL-0031",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1418091/000110465922056055/tm2214608-1_sc13da.htm",
+          "publisher": "SEC, Schedule 13D/A",
+          "published": "2022-05-05",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1418091/000119312522272772/d411753d8k.htm",
+          "publisher": "SEC, Form 8-K",
+          "published": "2022-10-28",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "fact"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "not_stated",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Nell'elenco degli impegni finanziari depositato il 2022-05-05 nessun soggetto e' identificato come cinese.",
+      "suggested_correction_it": "Togliere il riferimento a soggetti cinesi o aggiungere una fonte primaria; citare lo Schedule 13D/A. Data di chiusura: 2022-10-27.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 17
+    },
+    {
+      "event": "TL-0056",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.bis.cz/aktuality/bis-odhalila-ruskou-vlivovou-sit-akteri-skoncili-na-sankcnim-seznamu-ff8aacba.html",
+          "publisher": "BIS (servizio di informazione ceco)",
+          "published": "2024-03-28",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.abw.gov.pl/pl/aktualnosci/2471,Miedzynarodowe-sledztwo-w-sprawie-dzialalnosci-szpiegowskiej-na-rzecz-Federacji-.pdf",
+          "publisher": "ABW (servizio di sicurezza interna polacco)",
+          "published": "2024-03-28",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://eur-lex.europa.eu/eli/dec/2024/1508/oj/eng",
+          "publisher": "Consiglio UE (EUR-Lex), Decisione (PESC) 2024/1508",
+          "published": "2024-05-27",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Aggiungere il comunicato ABW e la decisione (PESC) 2024/1508. Facoltativo: precisare che ABW non nomina le due persone.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 18
+    },
+    {
+      "event": "TL-0079",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+          "publisher": "White House",
+          "published": "2025-01-20",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors"]
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf",
+          "publisher": "White House",
+          "published": "2025-11",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "not_stated",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Inizio del mandato confermato (2025-01-20). La divergenza con la UE sulle sanzioni non e' attestata dalle fonti lette.",
+      "suggested_correction_it": "Aggiungere una fonte specifica sulle sanzioni o togliere il riferimento; portare la data a 2025-01-20.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 19
+    },
+    {
+      "event": "TL-0036",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://home.treasury.gov/news/press-releases/jy1049",
+          "publisher": "US Department of the Treasury",
+          "published": "2022-10-26",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Portare la data a 2022-10-26 (precisione giorno).",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 20
+    },
+    {
+      "event": "TL-0063",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.themoscowtimes.com/2024/07/11/foiled-russian-assassination-plot-targeted-ceo-of-german-arms-maker-rheinmetall-cnn-a85694",
+          "publisher": "The Moscow Times (riprende CNN)",
+          "published": "2024-07-11",
+          "type": "press",
+          "opened_on": "2026-12-25",
+          "covers": ["date"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "not_stated",
+        "fact": "not_stated",
+        "attribution": "not_stated",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "person_claim_withheld",
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 21
+    },
+    {
+      "event": "TL-0043",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://procuratura.md/anticoruptie/comunicate/comunicate-de-presa/chisinau-court-appeals-definitively-sentenced-ilan-sor-15-years",
+          "publisher": "Procura anticorruzione della Moldova",
+          "published": "2023-04-13",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://procuratura.md/anticoruptie/en/comunicate/comunicate-de-presa/decizie-irevocabila-dosarul-de-condamnare-lui-ilan-sor",
+          "publisher": "Procura anticorruzione della Moldova",
+          "published": "2024-12-13",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "figures"]
+        },
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601357",
+          "publisher": "Consiglio UE (EUR-Lex), Decisione (PESC) 2026/1357",
+          "published": "2026-06-15",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Portare la data a 2023-04-13 (precisione giorno) e aggiungere che la condanna e' irrevocabile dal 2024-12-12.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Obiezione presente: dettaglio omesso perché l'evento riguarda persone fisiche.",
+      "sources_withheld": 0,
+      "rank": 22
+    },
+    {
+      "event": "TL-0047",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://therecord.media/doj-seizes-russian-disinfo-domains-election",
+          "publisher": "The Record",
+          "published": "2024-09-04",
+          "type": "press",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://mcac.maryland.gov/2024/09/justice-department-disrupts-covert-russian-government-sponsored-foreign-malign-influence-operation-targeting-audiences-in-the-united-states-and-elsewhere/",
+          "publisher": "Maryland Coordination and Analysis Center (sintesi del comunicato DOJ)",
+          "published": "2024-09-05",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://home.treasury.gov/news/press-releases/jy2559",
+          "publisher": "US Department of the Treasury",
+          "published": "2024-09-04",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Portare la data a 2024-09-04 (precisione giorno).",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Esito corretto, fonti deboli: il comunicato del Tesoro non riporta il numero 32 ne' Structura e attribuisce il sequestro all'FBI. Il comunicato del Dipartimento di Giustizia restituisce una pagina vuota in due tentativi e l'atto giurato supera il limite di lettura. Aggiunta la sintesi di un ente pubblico del Maryland con cifra e societa'.",
+      "sources_withheld": 0,
+      "rank": 23
+    },
+    {
+      "event": "TL-0049",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.sgdsn.gouv.fr/publications/un-notorious-big-une-campagne-numerique-de-manipulation-de-linformation-ciblant-les",
+          "publisher": "SGDSN / VIGINUM",
+          "published": "2024-12-02",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.sgdsn.gouv.fr/files/files/Publications/20241202_NP_SGDSN_VIGINUM_RAPPORT-BIG_ENG.pdf",
+          "publisher": "SGDSN / VIGINUM",
+          "published": "2024-12-02",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: indicare il periodo osservato (2023-07 / 2024-10) e la pubblicazione del 2024-12-02.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Pagina e rapporto VIGINUM riletti nel testo: attivita' da luglio 2023 a ottobre 2024, territori d'oltremare e Corsica, legame diretto con lo Stato azerbaigiano affermato espressamente. Nessuna obiezione.",
+      "sources_withheld": 0,
+      "rank": 24
+    },
+    {
+      "event": "TL-0029",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.ncsc.gov.ie/pdfs/HSE_Conti_140521.pdf",
+          "publisher": "NCSC Irlanda",
+          "published": "2021-05-14",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact"]
+        },
+        {
+          "url": "https://www.ncsc.gov.ie/pdfs/HSE_Conti_140521_UPDATE.pdf",
+          "publisher": "NCSC Irlanda",
+          "published": "2021-05-16",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact"]
+        },
+        {
+          "url": "https://www.audit.gov.ie/en/find-report/publications/2022/12-financial-impact-of-cyber-security-attack.pdf",
+          "publisher": "Comptroller and Auditor General (Irlanda)",
+          "published": null,
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "not_stated",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Le fonti ufficiali lette attestano il ransomware Conti e probabili attori criminali, non un'attribuzione esplicita al gruppo. Sull'esclusione di un mandato statale: secondo la NCA membri chiave del gruppo hanno molto probabilmente legami con i servizi russi.",
+      "suggested_correction_it": "Scrivere 'ransomware Conti, probabili attori criminali' o aggiungere una fonte con attribuzione esplicita; riformulare l'esclusione del mandato come 'nessun mandato statale documentato per questo attacco'.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "attribution=ok non regge: i due avvisi NCSC, letti per intero, parlano di variante ransomware Conti e di probabili attori criminali, mai del gruppo Conti come autore. Anche la Corte dei conti irlandese cita solo il ransomware. Il comunicato NCA del 2023-02-09 elenca l'ente irlandese fra i bersagli, ma il nesso col gruppo resta implicito.",
+      "sources_withheld": 0,
+      "rank": 25
+    },
+    {
+      "event": "TL-0040",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a",
+          "publisher": "CISA / FBI",
+          "published": "2022-09-21",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://home.treasury.gov/news/press-releases/jy0941",
+          "publisher": "US Department of the Treasury",
+          "published": "2022-09-09",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "differs",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Data diversa per accesso ed esfiltrazione: inizio circa 14 mesi prima di luglio 2022. Solo la fase distruttiva e la seconda ondata cadono fra luglio e settembre. Il legame col MOIS e' attestato dal Tesoro, non da un'analisi forense citata.",
+      "suggested_correction_it": "Distinguere accesso ed esfiltrazione (da circa maggio 2021) dalla fase distruttiva (luglio e settembre 2022); attribuire il legame col MOIS al Tesoro USA o citare l'analisi forense.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "date=ok troppo generoso: l'avviso CISA/FBI colloca l'accesso iniziale circa 14 mesi prima dell'attacco distruttivo e l'esfiltrazione di posta nei mesi intermedi, non fra luglio e settembre 2022. L'avviso inoltre non nomina il MOIS: l'attribuzione viene solo dal Tesoro.",
+      "sources_withheld": 0,
+      "rank": 26
+    },
+    {
+      "event": "TL-0054",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/news/uk-holds-china-state-affiliated-organisations-and-individuals-responsible-for-malicious-cyber-activity",
+          "publisher": "UK Government",
+          "published": "2024-03-25",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "differs",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Il titolo estende ad APT31 anche l'operazione contro la commissione elettorale, che la fonte non le attribuisce.",
+      "suggested_correction_it": "Titolo: \"Regno Unito attribuisce a soggetti affiliati allo Stato cinese operazioni contro il processo politico\"; in descrizione limitare APT31 ai parlamentari. Data: 2024-03-25.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Comunicato del 2024-03-25 riletto: ad APT31 e' attribuita solo la ricognizione del 2021 contro parlamentari; la compromissione della commissione elettorale e' attribuita a un diverso soggetto affiliato allo Stato cinese, non identificato. La correzione proposta regge.",
+      "sources_withheld": 0,
+      "rank": 27
+    },
+    {
+      "event": "TL-0058",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.cps.gov.uk/cps/news/updated-sentence-how-cps-used-new-national-security-act-legislation-prosecute-plot",
+          "publisher": "Crown Prosecution Service",
+          "published": "2025-10-24",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.counterterrorism.police.uk/news/men-who-organised-russia-backed-arson-at-london-warehouse-jailed/",
+          "publisher": "Counter Terrorism Policing",
+          "published": "2025-10-24",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "differs",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Il record attribuisce agli esecutori il collegamento con la rete Wagner; per il CPS il collegamento riguarda gli organizzatori, mentre gli incendiari non ne erano a conoscenza.",
+      "suggested_correction_it": "Scrivere: condanne contro organizzatori che agivano per conto del gruppo Wagner e contro gli incendiari da loro reclutati, ignari del committente.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Conferma troppo generosa. Data, Starlink, aiuti e condanne reggono (CPS). Non regge il legame come scritto: il CPS riferisce il rapporto con Wagner agli organizzatori e dice che gli incendiari reclutati non sapevano di agire per quel gruppo; questi ultimi sono stati condannati per incendio aggravato, non per reati del National Security Act. La pagina Counter Terrorism Policing non nomina Starlink.",
+      "sources_withheld": 0,
+      "rank": 28
+    },
+    {
+      "event": "TL-0070",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_by_the_government_of_the_czech.html",
+          "publisher": "Ministero degli Esteri della Cechia",
+          "published": "2025-05-28",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Nessuna obiezione che regga: dichiarazione del governo ceco del 2025-05-28, attivita' dal 2022, rete non classificata del ministero, APT31 associato al ministero cinese della Sicurezza di Stato.",
+      "sources_withheld": 0,
+      "rank": 29
+    },
+    {
+      "event": "TL-0106",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202600589",
+          "publisher": "EUR-Lex, Gazzetta ufficiale UE",
+          "published": "2026-03-16",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Nessuna obiezione che regga: regolamento (UE) 2026/589 del 2026-03-16 riletto, con voce su Emennet Pasargad, Svezia (servizio SMS) e Francia (banca dati abbonati, pannelli pubblicitari con disinformazione). L'atto qualifica l'ente come societa' iraniana, non come organo statale; il record non dice altro.",
+      "sources_withheld": 0,
+      "rank": 30
+    },
+    {
+      "event": "TL-0120",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://valitsus.ee/en/news/russia-responsible-arson-attack-milrem",
+          "publisher": "Governo dell'Estonia",
+          "published": "2026-09-29",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://vdd.gov.lv/en/news/press-releases/vdd-detains-three-latvian-citizens-on-suspicion-of-arson-in-estonia",
+          "publisher": "VDD Lettonia",
+          "published": "2026-08-20",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "not_stated",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": "L'operazione 'tramite intermediari' non risulta dalle fonti ufficiali lette, che parlano di attacco commissionato dai servizi speciali russi. I tre sospetti sono stati fermati in Lettonia (17 e 18 agosto 2026) e poi consegnati all'Estonia.",
+      "suggested_correction_it": "Sostituire 'tramite intermediari' con 'commissionato dai servizi speciali russi'; precisare che i tre sospetti sono stati fermati in Lettonia e che il procedimento e' in corso.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Conferma troppo generosa. Data, bersaglio, attribuzione KAPO/governo ai servizi russi e tre arresti reggono. La modalita' 'tramite intermediari' non compare ne' nella pagina del governo estone ne' in quella del VDD lettone (che non nomina la Russia): il testo dice attacco 'commissionato' e presenta i tre come presunti esecutori diretti. Il passo sul reclutamento e' generale, non riferito al caso.",
+      "sources_withheld": 0,
+      "rank": 31
+    },
+    {
+      "event": "TL-0008",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32020R1536",
+          "publisher": "EUR-Lex",
+          "published": "2020-10-22",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.gov.uk/government/news/uk-enforces-new-sanctions-against-russia-for-cyber-attack-on-german-parliament",
+          "publisher": "UK Government",
+          "published": "2020-10-22",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: precisare il periodo aprile-maggio 2015.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Nessuna obiezione che regga: regolamento (UE) 2020/1536 e pagina gov.uk concordano su aprile-maggio 2015, dati sottratti, unita' 26165/APT28 e sanzioni del 2020-10-22.",
+      "sources_withheld": 0,
+      "rank": 32
+    },
+    {
+      "event": "TL-0013",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32020R1125",
+          "publisher": "EUR-Lex",
+          "published": "2020-07-30",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks",
+          "publisher": "UK Government",
+          "published": "2018-02-15",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "L'esito regge sull'insieme delle due fonti. Limiti: il regolamento (UE) 2020/1125 collega NotPetya a Sandworm e al GRU ma, nel testo letto, non ne descrive gli effetti in Ucraina; la pagina britannica indica settori ucraini colpiti e forze armate russe, senza nominare GRU o Sandworm.",
+      "sources_withheld": 0,
+      "rank": 33
+    },
+    {
+      "event": "TL-0021",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://vm.ee/en/news/estonia-names-russias-military-intelligence-first-ever-attribution-cyberattacks",
+          "publisher": "Ministero degli Esteri estone",
+          "published": "2024-09-05",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "attribution"]
+        },
+        {
+          "url": "https://www.ria.ee/en/russian-intelligence-ramps-cyber-pressure-west",
+          "publisher": "RIA (autorita' informatica estone)",
+          "published": null,
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact"]
+        },
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202500173",
+          "publisher": "Consiglio dell'Unione europea (EUR-Lex)",
+          "published": "2025-01-27",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "L'esito regge. La sottrazione di documenti e' attestata solo dalla pagina RIA (circa 350 GB dal ministero dell'Economia); la pagina del ministero degli Esteri non la conferma e il regolamento (UE) 2025/173 parla di piu' istituzioni e di finalita' di raccolta dati, senza nominare i ministeri.",
+      "sources_withheld": 0,
+      "rank": 34
+    },
+    {
+      "event": "TL-0022",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.eeas.europa.eu/delegations/georgia/eeas-special-report-update-short-assessment-narratives-and-disinformation-around-covid-19-pandemic_en",
+          "publisher": "SEAE",
+          "published": "2021-05-17",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "not_stated",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Il periodo 2020-2022 e' coperto dalla fonte solo fino ad aprile 2021. Gli attacchi all'EMA sono attribuiti a media pro-Cremlino. L'assenza di misura dell'impatto clinico non e' affermata dalla fonte.",
+      "suggested_correction_it": "Limitare il periodo a 2020-2021 o aggiungere una fonte per il 2022; riferire le accuse all'EMA ai soli media pro-Cremlino; presentare il limite sull'impatto clinico come nota redazionale.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Conferma troppo generosa sulla data. Il rapporto SEAE copre dicembre 2020 - aprile 2021 e aggiorna quello di maggio-novembre 2020: nulla sul 2022. La pagina SEAE sul rapporto 2022 (2023-02-07), aperta ora, non menziona COVID-19 ne' vaccini. Inoltre gli attacchi all'EMA sono riferiti a media pro-Cremlino, non cinesi, e il rapporto non dichiara che l'impatto clinico non sia stato misurato.",
+      "sources_withheld": 0,
+      "rank": 35
+    },
+    {
+      "event": "TL-0025",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/news/uk-holds-china-state-affiliated-organisations-and-individuals-responsible-for-malicious-cyber-activity",
+          "publisher": "Governo del Regno Unito",
+          "published": "2024-03-25",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "differs",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "La fonte attribuisce ad APT31 la ricognizione del 2021 contro parlamentari; la compromissione dell'Electoral Commission (fine 2021 - ottobre 2022) e' attribuita a un soggetto affiliato allo Stato cinese non identificato come APT31.",
+      "suggested_correction_it": "Distinguere: compromissione dell'Electoral Commission attribuita a un attore affiliato allo Stato cinese; ricognizione contro parlamentari attribuita ad APT31.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Obiezione della proposta fondata: la pagina britannica attribuisce ad APT31 solo la ricognizione del 2021 contro parlamentari e la compromissione della commissione elettorale a un soggetto affiliato allo Stato cinese non nominato. L'assenza di impatto sui processi elettorali e' riportata come dichiarazione della commissione stessa.",
+      "sources_withheld": 0,
+      "rank": 36
+    },
+    {
+      "event": "TL-0050",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/eli/dec/2026/588/oj",
+          "publisher": "Consiglio dell'Unione europea",
+          "published": "2026-03-16",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/cybersecurite-l-union-europeenne-sanctionne-plusieurs-acteurs-de-l-ecosysteme-cyber-offensif-prive",
+          "publisher": "Ministere de l'Europe et des Affaires etrangeres",
+          "published": "2026-03-17",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://via.tt.se/pressmeddelande/3627880/grovt-dataintrang-utfort-av-iran?publisherId=3235540",
+          "publisher": "Aklagarmyndigheten (via Via TT)",
+          "published": "2024-09-24",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "differs",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Il record data tutto al 2024. Episodio svedese: 2023 (messaggi emersi il 2023-08-01). Francia: 2023 (banca dati abbonati) e 2024 (Giochi di Parigi).",
+      "suggested_correction_it": "Portare il periodo a 2023-2024 (inizio 2023, fine 2024).",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Esito giusto, discrepanza incompleta: la data dell'episodio svedese esiste in fonte ufficiale. Comunicato della procura svedese del 2024-09-24: circa 15.000 SMS a nome 'Anzu team', emersi il 2023-08-01, attribuiti allo Stato iraniano tramite i Pasdaran. La decisione (PESC) 2026/588 indica Anzu Team come nome usato da Emennet Pasargad. Quindi Svezia 2023, Francia 2023 e 2024: solo l'episodio dei Giochi e' del 2024.",
+      "sources_withheld": 0,
+      "rank": 37
+    },
+    {
+      "event": "TL-0073",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/regierungspressekonferenz-vom-12-dezember-2025-2399440",
+          "publisher": "Governo federale tedesco",
+          "published": "2025-12-12",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Nessuna obiezione che regga: nella conferenza stampa del 2025-12-12 il ministero degli Esteri nomina Storm 1516, le elezioni federali, deepfake, siti pseudo-giornalistici e testimonianze inventate. Il GRU e' indicato come sostenitore delle strutture dietro la campagna: la formula 'ecosistema russo/GRU' resta corretta.",
+      "sources_withheld": 0,
+      "rank": 38
+    },
+    {
+      "event": "TL-0090",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.eeas.europa.eu/delegations/ukraine/russian-hybrid-threats-eu-lists-nine-individuals-and-six-entities-responsible-destabilising-actions_en",
+          "publisher": "SEAE (comunicato del Consiglio UE)",
+          "published": "2025-07-16",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Nessuna obiezione che regga: decisione del 2025-07-15, comunicato del 2025-07-16, 841esimo centro, Kaliningrad, jamming e spoofing GNSS, aviazione civile. La fonte precisa che gli effetti riguardano soprattutto gli Stati baltici.",
+      "sources_withheld": 0,
+      "rank": 39
+    },
+    {
+      "event": "TL-0119",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://medienservice.sachsen.de/medien/news/1099149/download_pdf",
+          "publisher": "Generalstaatsanwaltschaft Dresden",
+          "published": "2026-08-05",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "fact"]
+        },
+        {
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/reaktion-angriff-leipzig-2451522",
+          "publisher": "Bundesregierung",
+          "published": "2026-09-04",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "attribution"]
+        },
+        {
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/hybride-bedrohung-fragen-antworten-faq-2449150",
+          "publisher": "Bundesregierung",
+          "published": null,
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "fact"]
+        },
+        {
+          "url": "https://www.eeas.europa.eu/delegations/vienna-international-organisations/eu-statement-incident-leipzig-airport-4th-august-osce-permanent-council-no-1577-vienna-17-september_en?s=66",
+          "publisher": "SEAE",
+          "published": "2026-09-18",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "not_stated",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Il ritrovamento nell'area di sicurezza delle operazioni cargo e' ufficiale; che il bersaglio fosse l'hub logistico cargo non e' dichiarato nelle fonti ufficiali lette.",
+      "suggested_correction_it": "Scrivere: drone con ordigno esplosivo trovato nell'area di sicurezza delle operazioni cargo dell'aeroporto, nella notte fra 4 e 5 agosto 2026.",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Esito giusto, ma manca una fonte ufficiale che chiarisce il luogo: la procura generale di Dresda (2026-08-05) colloca il drone con ordigno nell'area di sicurezza delle operazioni cargo, vicino alla pista sud, nella notte fra 4 e 5 agosto. Luogo cargo quindi confermato. Resta non dichiarato che il bersaglio fosse l'hub logistico: nessuna pagina governativa o UE letta lo identifica.",
+      "sources_withheld": 0,
+      "rank": 40
+    },
+    {
+      "event": "TL-0122",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-16102026-ap",
+          "publisher": "Eurostat",
+          "published": "2026-10-16",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "figures"]
+        },
+        {
+          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-02102026-ap",
+          "publisher": "Eurostat",
+          "published": "2026-10-02",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "fact", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "not_applicable",
+        "figures": "ok"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Cifre rilette in entrambi i comunicati Eurostat: 3,8% a settembre 2026 (3,2% ad agosto), energia 18,9% nel dato finale e 18,8% nella stima flash. La frase sulle proteste e' una cautela del record, non un dato Eurostat.",
+      "sources_withheld": 0,
+      "rank": 41
+    },
+    {
+      "event": "TL-0007",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.ceskenoviny.cz/zpravy/2512142",
+          "publisher": "CTK",
+          "published": "2024-04-29",
+          "type": "agency",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution", "figures"]
+        },
+        {
+          "url": "https://vlada.gov.cz/scripts/detail.php?id=187857&tmplid=50",
+          "publisher": "Governo della Repubblica Ceca",
+          "published": "2021-04-20",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "attribution", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: indicare le date esatte 2014-10-16 e 2014-12-03 e che il caso e' stato archiviato nel 2024 senza processo.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Il dubbio sulla data cade. L'agenzia CTK (2024-04-29), aperta ora, riporta le due esplosioni il 2014-10-16 e il 2014-12-03, due morti e la conclusione della polizia ceca sul GRU. La pagina della polizia risponde 503 anche in questa revisione, due tentativi. Il testo del governo del 2021 parla di fondato sospetto; la conclusione della polizia e' del 2024.",
+      "sources_withheld": 0,
+      "rank": 42
+    },
+    {
+      "event": "TL-0009",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CRPT-116srpt290/html/CRPT-116srpt290.htm",
+          "publisher": "U.S. Senate Select Committee on Intelligence",
+          "published": "2020-11-10",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "not_stated",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": "Aperto solo il frontespizio ufficiale del rapporto del Senato (titolo su misure attive russe e interferenza 2016). Il contenuto, inclusi i limiti su effetto sul voto e cospirazione, non e' stato letto; pagine del comitato e del Congresso rifiutate (403).",
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Esito giusto, copertura dichiarata sbagliata: la pagina govinfo e' solo il frontespizio e rinvia al PDF, quindi non puo' coprire fact. In questa revisione il PDF supera il limite di lettura, il sito del comitato risponde 403 e la valutazione dell'intelligence del 2017 risponde 404 dopo i reindirizzamenti: i limiti su voto e cospirazione restano non riscontrati.",
+      "sources_withheld": 0,
+      "rank": 43
+    },
+    {
+      "event": "TL-0017",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/speeches/pm-statement-on-the-salisbury-investigation-5-september-2018",
+          "publisher": "UK Government",
+          "published": "2018-09-05",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.gov.uk/government/news/uk-cracks-down-on-russian-intelligence-agency-authorised-by-putin-to-target-skripals",
+          "publisher": "UK Government",
+          "published": "2025-12-04",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: aggiungere la relazione finale dell'inchiesta pubblica britannica (2025-12-04).",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Esito giusto, fonte superata: manca l'atto ufficiale piu' recente. Il comunicato gov.uk del 2025-12-04 riporta la relazione finale dell'inchiesta pubblica, che conferma la responsabilita' del servizio militare russo e l'autorizzazione al vertice dello Stato. La conferma OPCW e' riportata nella dichiarazione del 2018, non letta sul sito OPCW. Le incriminazioni non sono condanne.",
+      "sources_withheld": 0,
+      "rank": 44
+    },
+    {
+      "event": "TL-0018",
+      "outcome": "partially_supported",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/speeches/minister-for-europe-statement-attempted-hacking-of-the-opcw-by-russian-military-intelligence",
+          "publisher": "Governo del Regno Unito",
+          "published": "2018-10-04",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.ministryofdefence.nl/topics/c/cyber-security/russian-cyber-operation",
+          "publisher": "Ministero della Difesa dei Paesi Bassi",
+          "published": null,
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://news.un.org/en/story/2018/10/1022262",
+          "publisher": "UN News",
+          "published": "2018-10-04",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "figures"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "not_stated",
+        "attribution": "ok",
+        "figures": "ok"
+      },
+      "discrepancy_it": "Operazione, data e attribuzione al GRU confermate; i quattro agenti e il possesso di attrezzatura sono riportati da UN News in forma attributiva, ma il sequestro dell'attrezzatura non risulta nei testi letti.",
+      "suggested_correction_it": "Facoltativo: data esatta 2018-04-13; sostituire 'sequestrata attrezzatura' con 'trovati in possesso di attrezzatura' finche' manca una fonte ufficiale sul sequestro.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Esito giusto. Nessuna delle tre pagine attesta il sequestro: UN News dice che gli agenti erano in possesso di attrezzatura specialistica, la pagina della difesa olandese non parla di attrezzatura. Il comunicato del governo olandese cercato risponde 404 e quello della giustizia USA arriva vuoto.",
+      "sources_withheld": 0,
+      "rank": 45
+    },
+    {
+      "event": "TL-0020",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.ema.europa.eu/en/news/cyberattack-european-medicines-agency",
+          "publisher": "EMA",
+          "published": "2020-12-09",
+          "type": "organisation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact"]
+        },
+        {
+          "url": "https://www.ema.europa.eu/en/news/cyberattack-ema-update-5",
+          "publisher": "EMA",
+          "published": "2021-01-15",
+          "type": "organisation",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: estendere il periodo a gennaio 2021 per il leak.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "L'esito regge. Riserva sulla data: l'attacco e' reso noto il 2020-12-09, ma la diffusione dei documenti e la manipolazione risultano dall'aggiornamento EMA del 2021-01-15; il solo anno 2020 copre l'attacco, non la comunicazione sul leak. Nessuna attribuzione a uno Stato nelle due pagine.",
+      "sources_withheld": 0,
+      "rank": 46
+    },
+    {
+      "event": "TL-0028",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=JOIN:2021:32:FIN",
+          "publisher": "Commissione europea e Alto rappresentante (EUR-Lex)",
+          "published": "2021-11-23",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Nessuna obiezione che regga: comunicazione JOIN(2021) 32 del 2021-11-23, responsabilita' del regime bielorusso, Lituania, Polonia e Lettonia come Stati colpiti.",
+      "sources_withheld": 0,
+      "rank": 47
+    },
+    {
+      "event": "TL-0038",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://www.eeas.europa.eu/delegations/ukraine/russian-cyber-operations-against-ukraine-declaration-high-representative-behalf_en",
+          "publisher": "SEAE",
+          "published": "2022-05-10",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion",
+          "publisher": "Governo del Regno Unito",
+          "published": "2022-05-10",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": null,
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "Nessuna obiezione che regga: dichiarazione UE e pagina britannica del 2022-05-10 concordano su 2022-02-24, KA-SAT, effetti in Stati membri e attribuzione alla Russia.",
+      "sources_withheld": 0,
+      "rank": 48
+    },
+    {
+      "event": "TL-0042",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://valtioneuvosto.fi/en/-/1410869/finland-s-entire-eastern-border-to-be-closed",
+          "publisher": "Governo finlandese",
+          "published": "2023-11-28",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://valtioneuvosto.fi/en/-/1410869/finland-s-eastern-border-to-remain-closed",
+          "publisher": "Governo finlandese",
+          "published": "2024-01-11",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://valtioneuvosto.fi/en/-/1410869/finland-s-eastern-border-to-remain-closed-until-further-notice-2",
+          "publisher": "Governo finlandese",
+          "published": "2026-06-04",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: riferire l'aumento degli arrivi al 2023 e le chiusure al 2023-2024 (tuttora in vigore al 2026-06-04).",
+      "reviewer_verdict": "agree_with_fix",
+      "reviewer_objection_it": "Esito giusto, 2024 coperto male: la pagina del 2026-06-04 non cita il 2024. Lo copre il comunicato del governo finlandese del 2024-01-11, aperto ora (proroga della chiusura fino al 2024-02-11 e ruolo delle autorita' russe). L'aumento degli arrivi e' documentato per agosto-novembre 2023, non per il 2024.",
+      "sources_withheld": 0,
+      "rank": 49
+    },
+    {
+      "event": "TL-0048",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://news.un.org/en/story/2024/11/1157286",
+          "publisher": "UN News",
+          "published": "2024-11-21",
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202500234/html/DCPD-202500234.htm",
+          "publisher": "Presidenza USA (govinfo)",
+          "published": "2025-02-06",
+          "type": "legislation",
+          "opened_on": "2026-12-25",
+          "covers": ["actors", "fact"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: data esatta 2024-11-21; precisare che nella stessa data e' stato emesso un mandato anche contro un comandante di Hamas.",
+      "reviewer_verdict": "agree",
+      "reviewer_objection_it": "L'esito regge: UN News (2024-11-21) attesta l'emissione dei mandati, l'ordine esecutivo USA del 2025-02-06 le sanzioni alla Corte e richiama i mandati. Limiti: le pagine della Corte rispondono 403, quindi l'atto primario e gli sviluppi successivi sulla giurisdizione non sono stati letti; lo stato attuale dei mandati non e' stato riscontrato. Un mandato non e' una condanna.",
+      "sources_withheld": 0,
+      "rank": 50
+    },
+    {
+      "event": "TL-0059",
+      "outcome": "confirmed",
+      "sources": [
+        {
+          "url": "https://abw.gov.pl/pl/aktualnosci/2635,Wspolne-oswiadczenie-Ministra-Sprawiedliwosci-Prokuratora-Generalnego-i-Ministra.pdf",
+          "publisher": "Agencja Bezpieczenstwa Wewnetrznego",
+          "published": null,
+          "type": "institution",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/5/12/diplomatic-spat-ignites-as-poland-accuses-russia-of-sabotage",
+          "publisher": "Al Jazeera",
+          "published": "2025-05-12",
+          "type": "press",
+          "opened_on": "2026-12-25",
+          "covers": ["date", "actors", "fact", "attribution"]
+        }
+      ],
+      "checks": {
+        "date": "ok",
+        "actors": "ok",
+        "fact": "ok",
+        "attribution": "ok",
+        "figures": "not_applicable"
+      },
+      "discrepancy_it": null,
+      "suggested_correction_it": "Facoltativo: data esatta 2024-05-12.",
+      "reviewer_verdict": "disagree",
+      "reviewer_objection_it": "Motivazione della proposta superata: una fonte ufficiale esiste ed e' stata letta ora. Dichiarazione congiunta dei ministri polacchi della Giustizia e dell'Interno sul sito ABW: incendio del 2024-05-12, circa 1400 esercizi distrutti, incendio doloso su ordine dei servizi speciali russi. La smentita russa resta coperta da stampa, sufficiente per una dichiarazione pubblica. Tutti i checks erano gia' ok: l'esito parziale era incoerente.",
+      "sources_withheld": 0,
+      "rank": 51
+    }
+  ]
+}
