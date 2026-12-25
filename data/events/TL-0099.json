@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-02",
+    "start": "2026-02-02",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "SpaceX acquisisce xAI",
@@ -38,12 +38,15 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S04"
+    "S04",
+    "WEB-EXT-137"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: day of the announcement (WEB-EXT-137)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

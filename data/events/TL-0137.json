@@ -4,7 +4,7 @@
   "timeline_status": "integrated",
   "date": {
     "start": "2026-10-14",
-    "end": "2026-10-21",
+    "end": "2026-10-24",
     "precision": "day"
   },
   "title": {
@@ -40,12 +40,16 @@
     "S00",
     "S03",
     "S04",
-    "S05"
+    "S05",
+    "WEB-EXT-165",
+    "WEB-EXT-166"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): service above 161 km/h resumed on 24 October, not on the 21st (WEB-EXT-165, WEB-EXT-166)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

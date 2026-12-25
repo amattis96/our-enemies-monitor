@@ -3,7 +3,7 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-09",
+    "start": "2026-06",
     "end": "2026-10",
     "precision": "month"
   },
@@ -37,12 +37,15 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S00"
+    "S00",
+    "WEB-EXT-157"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): protests had been under way for a month on 2026-07-04, so they did not start in September; another source says spring 2026 (WEB-EXT-157)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

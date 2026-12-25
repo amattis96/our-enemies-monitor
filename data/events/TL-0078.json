@@ -12,8 +12,8 @@
     "en": "Graphite/Paragon against European journalists"
   },
   "description": {
-    "it": "Citizen Lab e successive indagini forensi documentano compromissioni, fra cui casi italiani, senza identificare in modo pubblico e univoco cliente e autorità ordinante.",
-    "en": "Citizen Lab and later forensic investigations document compromises, including Italian cases, without publicly and unambiguously identifying the client and the ordering authority."
+    "it": "Citizen Lab e successive indagini forensi documentano compromissioni, fra cui casi italiani, senza identificare in modo pubblico e univoco cliente e autorità ordinante. Il 5 marzo 2026 le procure di Roma e Napoli comunicano tracce di spyware su tre telefoni, secondo la stampa.",
+    "en": "Citizen Lab and later forensic investigations document compromises, including Italian cases, without publicly and unambiguously identifying the client and the ordering authority. On 5 March 2026 the Rome and Naples prosecutors report traces of spyware on three phones, according to the press."
   },
   "category": {
     "it": "Spyware / sorveglianza",
@@ -39,17 +39,20 @@
   "sources": [
     "S01",
     "S03",
-    "S04"
+    "S04",
+    "WEB-EXT-146"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the prosecutors' technical report was missing; it is known only from the press (WEB-EXT-146)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "9d62cca48328edd6",
-        "target_hash": "e1a275e57bdd0736"
+        "source_hash": "fa47e30daf932f5c",
+        "target_hash": "0df634587739ef33"
       }
     }
   },

@@ -12,8 +12,8 @@
     "en": "US-Russia understanding on Russian diesel"
   },
   "description": {
-    "it": "Washington attenua restrizioni e favorisce il ritorno di flussi di gasolio russo a mercati terzi; beneficio economico a Mosca non prova coordinamento clandestino.",
-    "en": "Washington eases restrictions and enables the return of Russian diesel flows to third markets; an economic benefit to Moscow does not prove covert coordination."
+    "it": "Una licenza OFAC autorizza fino al 7 aprile 2027 vendita, consegna e importazione di diesel russo, anche negli Stati Uniti; favorisce il ritorno dei flussi verso mercati terzi. Il beneficio economico per Mosca non prova coordinamento clandestino.",
+    "en": "An OFAC licence authorises the sale, delivery and importation of Russian diesel until 7 April 2027, including into the United States; it favours the return of flows to third markets. The economic benefit to Moscow does not prove covert coordination."
   },
   "category": {
     "it": "Energia / Russia-USA",
@@ -42,17 +42,20 @@
     "S00",
     "S03",
     "S04",
-    "S05"
+    "S05",
+    "WEB-EXT-160"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the licence also covers imports into the United States and has an expiry date (WEB-EXT-160)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "34a1a74bd9d61b64",
-        "target_hash": "75d5f463c4eeafcf"
+        "source_hash": "893b70a2efb59b06",
+        "target_hash": "b1edbfd506baaec0"
       }
     }
   },

@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026",
+    "start": "2026-02",
     "end": null,
-    "precision": "year"
+    "precision": "month"
   },
   "title": {
     "it": "SpaceX contrasta terminali russi non autorizzati",
@@ -37,12 +37,15 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S00"
+    "S00",
+    "WEB-EXT-136"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: month of the measure (WEB-EXT-136)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

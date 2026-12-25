@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-138",
+  "type": "external_reference",
+  "title": {
+    "it": "NPR: annuncio IEA sul rilascio di 400 milioni di barili, 11 marzo 2026",
+    "en": "NPR: IEA announcement on the release of 400 million barrels, 11 March 2026"
+  },
+  "publisher": "NPR",
+  "files": [],
+  "urls": [
+    "https://www.npr.org/2026/03/11/nx-s1-5743816/iran-war-oil-reserves-iea"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0105."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "651850c24029e38b",
+        "target_hash": "940323aad31fb406"
+      }
+    }
+  },
+  "provenance": []
+}

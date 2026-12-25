@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2020-07",
+    "start": "2020-07-21",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "Russia Report del comitato intelligence britannico",
@@ -39,12 +39,15 @@
   "sources": [
     "S00",
     "S01",
-    "S02"
+    "S02",
+    "WEB-EXT-133"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: day of publication (WEB-EXT-133)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

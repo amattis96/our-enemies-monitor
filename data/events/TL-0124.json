@@ -4,7 +4,7 @@
   "timeline_status": "integrated",
   "date": {
     "start": "2026-09",
-    "end": "2026-10",
+    "end": null,
     "precision": "month"
   },
   "title": {
@@ -12,8 +12,8 @@
     "en": "Autumn mobilisations in several European countries"
   },
   "description": {
-    "it": "Proteste in Francia, Italia, Albania, Spagna, Portogallo e Belgio, su motivazioni domestiche differenti; non dimostrata una regia estera unica.",
-    "en": "Protests in France, Italy, Albania, Spain, Portugal and Belgium, over different domestic motives; no single foreign direction demonstrated."
+    "it": "Proteste in Francia, Italia, Albania, Spagna, Portogallo e Belgio, su motivazioni domestiche differenti; il 20 novembre 2026 nuove manifestazioni in 25 Paesi europei. Non dimostrata una regia estera unica.",
+    "en": "Protests in France, Italy, Albania, Spain, Portugal and Belgium, on different domestic grounds; on 20 November 2026 new demonstrations in 25 European countries. No single foreign direction demonstrated."
   },
   "category": {
     "it": "Proteste / società",
@@ -37,17 +37,20 @@
   "sources": [
     "S00",
     "S02",
-    "S03"
+    "S03",
+    "WEB-EXT-158"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the end date of October did not hold (WEB-EXT-158)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "8c558faadf99cd95",
-        "target_hash": "a6523ef7a07fb681"
+        "source_hash": "04f351707f7cf2dc",
+        "target_hash": "acbcac0371a753fd"
       }
     }
   },

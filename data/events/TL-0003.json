@@ -3,7 +3,7 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2012",
+    "start": "2011",
     "end": "2014",
     "precision": "year"
   },
@@ -37,12 +37,15 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S01"
+    "S01",
+    "WEB-EXT-127"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: the court filing places the start of the Hapsburg group engagement in 2011, not 2012 (WEB-EXT-127)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

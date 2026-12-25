@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-06",
+    "start": "2026-06-15",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "UE amplia designazioni su propaganda e filiere militari russe",
@@ -35,12 +35,15 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S05"
+    "S05",
+    "WEB-EXT-140"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: day of the legal acts (WEB-EXT-140)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

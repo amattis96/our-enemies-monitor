@@ -3,17 +3,17 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026",
+    "start": "2026-02-05",
     "end": null,
-    "precision": "year"
+    "precision": "day"
   },
   "title": {
     "it": "Cable Security Toolbox e finanziamenti UE",
     "en": "Cable Security Toolbox and EU funding"
   },
   "description": {
-    "it": "La Commissione vara strumenti di protezione delle reti subacquee e mette a disposizione ulteriori €347 milioni; le fonti non specificano qui il giorno del provvedimento.",
-    "en": "The Commission launches protection tools for undersea networks and makes a further €347 million available; the sources do not specify the day of the measure here."
+    "it": "La Commissione vara strumenti di protezione delle reti subacquee e destina €347 milioni.",
+    "en": "The Commission launches tools to protect undersea networks and allocates €347 million."
   },
   "category": {
     "it": "Infrastrutture / cavi",
@@ -28,24 +28,27 @@
   },
   "places": [],
   "evidence_note": {
-    "it": "Intervento UE, data annuale indicativa",
-    "en": "EU intervention, indicative annual date"
+    "it": "Intervento UE",
+    "en": "EU measure"
   },
   "evidence_level": null,
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-150"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the day is known, contrary to the previous text (WEB-EXT-150)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "7bd590d9fdc9fa35",
-        "target_hash": "434479009d59d853"
+        "source_hash": "78e2594eb7ae6e22",
+        "target_hash": "919ec741c2062b8e"
       }
     }
   },

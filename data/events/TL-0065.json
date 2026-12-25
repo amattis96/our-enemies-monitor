@@ -12,8 +12,8 @@
     "en": "NATO Washington Summit Declaration"
   },
   "description": {
-    "it": "NATO descrive la minaccia ibrida russa e definisce la Cina “decisive enabler” della base industriale della guerra russa tramite dual-use.",
-    "en": "NATO describes the Russian hybrid threat and calls China a “decisive enabler” of Russia's war industrial base through dual-use goods."
+    "it": "NATO descrive la minaccia ibrida russa e definisce la Cina “decisive enabler” della guerra russa contro l'Ucraina, per la partnership con Mosca e il sostegno su larga scala alla base industriale della difesa russa.",
+    "en": "NATO describes the Russian hybrid threat and calls China a “decisive enabler” of Russia's war against Ukraine, through its partnership with Moscow and its large-scale support for Russia's defence industrial base."
   },
   "category": {
     "it": "NATO / geopolitica",
@@ -41,17 +41,20 @@
     "S00",
     "S03",
     "S04",
-    "S05"
+    "S05",
+    "F05"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the quoted expression refers to the war against Ukraine, not to the industrial base (F05)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "23db02648dd2eb97",
-        "target_hash": "56ac59652c752e62"
+        "source_hash": "86a12ecb42ee2d5e",
+        "target_hash": "c5053bb2f8da9dc8"
       }
     }
   },

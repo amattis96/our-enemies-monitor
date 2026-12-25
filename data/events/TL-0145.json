@@ -12,8 +12,8 @@
     "en": "Reuters reconstructs Russian diesel shipments"
   },
   "description": {
-    "it": "Nuovi flussi verso Turchia, Brasile e Marocco dopo attenuazioni USA; gli effetti economici sono distinti da ipotesi di coordinamento politico.",
-    "en": "New flows to Turkey, Brazil and Morocco after US relaxations; the economic effects are distinct from hypotheses of political coordination."
+    "it": "Riprendono i flussi verso Turchia, Brasile e Marocco dopo la revoca del divieto russo di esportazione e la sospensione delle sanzioni USA; gli effetti economici sono distinti da ipotesi di coordinamento politico.",
+    "en": "Flows to Turkey, Brazil and Morocco resume after Russia lifted its export ban and the US suspended sanctions; the economic effects are distinct from hypotheses of political coordination."
   },
   "category": {
     "it": "Energia / trasporti",
@@ -42,17 +42,20 @@
   "url": null,
   "sources": [
     "S04",
-    "S05"
+    "S05",
+    "WEB-EXT-167"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): a return to usual destinations, not new flows (WEB-EXT-167)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "abfe270aa92935c9",
-        "target_hash": "b5d91a94494d9d64"
+        "source_hash": "7e6c093a5fae6a79",
+        "target_hash": "e82237eadba379a9"
       }
     }
   },

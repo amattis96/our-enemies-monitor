@@ -8,12 +8,12 @@
     "precision": "year"
   },
   "title": {
-    "it": "ENISA documenta 215 incidenti sanitari nel triennio",
-    "en": "ENISA documents 215 health-sector incidents over three years"
+    "it": "ENISA documenta 215 incidenti sanitari fra gennaio 2021 e marzo 2023",
+    "en": "ENISA documents 215 health sector incidents between January 2021 and March 2023"
   },
   "description": {
-    "it": "Rapporto su incidenti 2021-2023 in sanità UE/limitrofi; 54% include ransomware. Serie aggregata, non un singolo attacco.",
-    "en": "Report on 2021-2023 incidents in EU/neighbouring health sectors; 54% involve ransomware. Aggregate series, not a single attack."
+    "it": "Rapporto su incidenti da gennaio 2021 a marzo 2023 in sanità UE/limitrofi; 54% include ransomware. Serie aggregata, non un singolo attacco.",
+    "en": "Report on incidents from January 2021 to March 2023 in health care in the EU and neighbouring countries; 54% include ransomware. Aggregate series, not a single attack."
   },
   "category": {
     "it": "Cyber / salute",
@@ -37,17 +37,20 @@
   "url": null,
   "sources": [
     "S00",
-    "S03"
+    "S03",
+    "WEB-EXT-143"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the period covered is about 27 months, not three years (WEB-EXT-143)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "121ac1e72c41189e",
-        "target_hash": "60e8fd5b5140eeff"
+        "source_hash": "ede5fa2b9653f691",
+        "target_hash": "2d7709abeb3e30e5"
       }
     }
   },

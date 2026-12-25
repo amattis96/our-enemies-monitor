@@ -3,8 +3,8 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2024",
-    "end": null,
+    "start": "2023",
+    "end": "2024",
     "precision": "year"
   },
   "title": {
@@ -39,12 +39,16 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-144",
+    "WEB-EXT-145"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the Swedish episode and one French episode date from 2023; the Paris Games episode from 2024 (WEB-EXT-144, WEB-EXT-145)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

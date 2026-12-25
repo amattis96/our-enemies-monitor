@@ -1,0 +1,28 @@
+{
+  "id": "WEB-EXT-134",
+  "type": "external_reference",
+  "title": {
+    "it": "PBS/AP: quinto volume dell'indagine del Senato USA, 18 agosto 2020",
+    "en": "PBS/AP: fifth volume of the US Senate investigation, 18 August 2020"
+  },
+  "publisher": "PBS NewsHour / AP",
+  "files": [],
+  "urls": [
+    "https://www.pbs.org/newshour/politics/senate-panel-finds-russia-interfered-in-the-2016-us-election"
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Opened 2026-12-25 to support a record correction. Supports TL-0024."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "7fd4859881461c95",
+        "target_hash": "f1ca56985eb0acde"
+      }
+    }
+  },
+  "provenance": []
+}

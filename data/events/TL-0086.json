@@ -12,8 +12,8 @@
     "en": "Series of cable damage incidents in the Baltic"
   },
   "description": {
-    "it": "Fonti Reuters riportano almeno 11 cavi danneggiati fra ottobre 2023 e fine 2025, con cause differenti e attribuzioni da distinguere.",
-    "en": "Reuters sources report at least 11 cables damaged between October 2023 and the end of 2025, with different causes and attributions to be distinguished."
+    "it": "Funzionari citati da BNS e LRT contano almeno 11 cavi danneggiati fra ottobre 2023 e gennaio 2025. Reuters elenca altri danni a fine 2025, senza un totale. Cause differenti e attribuzioni da distinguere.",
+    "en": "Officials quoted by BNS and LRT count at least 11 cables damaged between October 2023 and January 2025. Reuters lists further damage in late 2025, without a total. Different causes, and attributions to be kept distinct."
   },
   "category": {
     "it": "Infrastrutture / cavi",
@@ -35,17 +35,21 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-147",
+    "WEB-EXT-148"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the total of 11 stops at January 2025 and does not come from Reuters (WEB-EXT-147, WEB-EXT-148)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "b97558b3abdbecfb",
-        "target_hash": "588cdb6205bc1c78"
+        "source_hash": "6438edb64096573c",
+        "target_hash": "44bf02b1ce8227de"
       }
     }
   },

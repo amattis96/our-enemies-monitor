@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-07",
-    "end": null,
-    "precision": "month"
+    "start": "2026-07-30",
+    "end": "2026-07-31",
+    "precision": "day"
   },
   "title": {
     "it": "Afflusso massivo a Ceuta",
@@ -40,12 +40,15 @@
   "url": null,
   "sources": [
     "S00",
-    "S05"
+    "S05",
+    "WEB-EXT-141"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: days of the mass crossing (WEB-EXT-141)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

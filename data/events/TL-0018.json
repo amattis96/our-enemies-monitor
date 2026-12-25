@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2018-04",
+    "start": "2018-04-13",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "Tentativo GRU contro OPCW",
@@ -39,12 +39,15 @@
   "url": null,
   "sources": [
     "S00",
-    "S03"
+    "S03",
+    "WEB-EXT-131"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: day of the disruption (WEB-EXT-131)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

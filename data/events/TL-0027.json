@@ -12,8 +12,8 @@
     "en": "Chinese measures against Lithuania and supply chains"
   },
   "description": {
-    "it": "La Commissione contesta restrizioni discriminatorie su beni e imprese; il caso arriva alla controversia WTO WT/DS610.",
-    "en": "The Commission challenges discriminatory restrictions on goods and companies; the case goes to WTO dispute WT/DS610."
+    "it": "La Commissione contesta restrizioni discriminatorie su beni e imprese; il caso arriva alla controversia WTO WT/DS610, chiusa dall'UE il 28 novembre 2025 perché gli scambi erano ripresi, senza pronuncia nel merito.",
+    "en": "The Commission challenges discriminatory restrictions on goods and companies; the case reaches WTO dispute WT/DS610, closed by the EU on 28 November 2025 because trade had resumed, without a ruling on the merits."
   },
   "category": {
     "it": "Coercizione commerciale",
@@ -41,17 +41,20 @@
   "sources": [
     "S00",
     "S04",
-    "S05"
+    "S05",
+    "WEB-EXT-142"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the text omitted that the dispute was closed (WEB-EXT-142)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "7926e5ed30895afa",
-        "target_hash": "27876c76440f2422"
+        "source_hash": "059caf2d47806d63",
+        "target_hash": "38c5974117608171"
       }
     }
   },

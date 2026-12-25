@@ -3,17 +3,17 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-05",
+    "start": "2026-05-20",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "Xi e Putin rafforzano il coordinamento strategico",
     "en": "Xi and Putin strengthen strategic coordination"
   },
   "description": {
-    "it": "Nuova dichiarazione congiunta e firma di venti documenti economici, commerciali, educativi, scientifici e tecnologici.",
-    "en": "New joint statement and signing of twenty economic, trade, educational, scientific and technological documents."
+    "it": "Due dichiarazioni congiunte; venti documenti firmati alla presenza dei capi di Stato in economia, commercio, istruzione, scienza e tecnologia, e altri venti conclusi in altri settori.",
+    "en": "Two joint statements; twenty documents signed in the presence of the heads of state on economy, trade, education, science and technology, and another twenty concluded in other areas."
   },
   "category": {
     "it": "Diplomazia / Cina-Russia",
@@ -38,17 +38,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S05"
+    "S05",
+    "WEB-EXT-156"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the source gives two joint statements and two sets of twenty documents (WEB-EXT-156)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "de91f619c790d463",
-        "target_hash": "05054d9f5ac49d40"
+        "source_hash": "44c1b298be1fe479",
+        "target_hash": "ad76f3809f76d456"
       }
     }
   },

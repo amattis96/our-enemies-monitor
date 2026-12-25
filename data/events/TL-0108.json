@@ -12,8 +12,8 @@
     "en": "New phase of Chinese export controls on EU entities"
   },
   "description": {
-    "it": "La Cina adotta misure e contromisure nel contesto di tensioni commerciali; la portata precisa varia tra i provvedimenti.",
-    "en": "China adopts measures and countermeasures amid trade tensions; the exact scope varies between measures."
+    "it": "La Cina vieta l'export dual-use verso sette entità UE ad aprile, citando le vendite di armi a Taiwan, e verso altre 14 a luglio, in risposta al 21º pacchetto di sanzioni UE sulla Russia.",
+    "en": "China bans dual-use exports to seven EU entities in April, citing arms sales to Taiwan, and to 14 more in July, in response to the EU's 21st sanctions package on Russia."
   },
   "category": {
     "it": "Commercio / industria",
@@ -37,17 +37,21 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S05"
+    "S05",
+    "WEB-EXT-154",
+    "WEB-EXT-155"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the official reasons are stated instead of generic trade tensions (WEB-EXT-154, WEB-EXT-155)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "23bcfbb2d0eb449e",
-        "target_hash": "3120169038fb3a07"
+        "source_hash": "c5c1621046273c02",
+        "target_hash": "ea3a0b66bf752f98"
       }
     }
   },
