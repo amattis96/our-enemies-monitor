@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it } from "vitest";
 import { compareMonthlyRuns, scoreAiBenchmarkRun } from "../src/audit/ai-benchmark.ts";
 import type { Entity, Event, Source } from "../src/model/index.ts";
@@ -24,10 +25,10 @@ function makeTempDist(): string {
   return dir;
 }
 
-function writeDistFile(distDir: string, relPath: string, content: string): void {
+function writeDistFile(distDir: string, relPath: string, content: string | Uint8Array): void {
   const full = path.join(distDir, relPath);
   mkdirSync(path.dirname(full), { recursive: true });
-  writeFileSync(full, content, "utf8");
+  writeFileSync(full, content);
 }
 
 function validPageHtml(options: {
@@ -222,6 +223,52 @@ describe("PK-20: check-seo & SEO helpers", () => {
         "/",
       ]),
     );
+  });
+
+  it("checks the decompressed search index, not its compressed bytes", () => {
+    const pagefind = (payload: string) => gzipSync(`pagefind_dcd${payload}`);
+    const fragment = (url: string, content: string) =>
+      pagefind(JSON.stringify({ url, content, meta: { title: "Title" } }));
+    const errorsWith = (files: Record<string, string | Uint8Array>) => {
+      const dist = makeTempDist();
+      setupBaselineDist(dist);
+      writeDistFile(
+        dist,
+        "data/v1/withheld.json",
+        JSON.stringify(
+          ["EXT-001", "H28", "AP", "G7", "S26"].map((id) => ({
+            id,
+            collection: "events",
+            reason: "needs_review",
+          })),
+        ),
+      );
+      for (const [name, content] of Object.entries(files)) {
+        writeDistFile(dist, `pagefind/${name}`, content);
+      }
+      return auditSeoDist({ distDir: dist }).errors.map((e) => `${e.code}: ${e.message}`);
+    };
+    const leak = (id: string) => `withheld_leak: Withheld ID ${id} leaked in search index`;
+
+    // Acronyms and document codes are ordinary words in the text of a public page.
+    expect(
+      errorsWith({ "fragment/a.pf_fragment": fragment("/events/TL-0001/", "AP, G7, S26.") }),
+    ).toEqual([]);
+    // In the URL of an indexed page every withheld ID is a leak.
+    expect(errorsWith({ "fragment/a.pf_fragment": fragment("/entities/AP/", "") })).toEqual([
+      leak("AP"),
+    ]);
+    // Record IDs are leaks anywhere, in fragments and in metadata.
+    expect(
+      errorsWith({ "fragment/a.pf_fragment": fragment("/events/TL-0001/", "EXT-001 and H28") }),
+    ).toEqual([leak("EXT-001"), leak("H28")]);
+    expect(errorsWith({ "pagefind.it_1.pf_meta": pagefind("x EXT-001 ") })).toEqual([
+      leak("EXT-001"),
+    ]);
+    // A file that cannot be read is an error, never a silent pass.
+    expect(errorsWith({ "pagefind.it_1.pf_meta": "AP" })).toEqual([
+      expect.stringContaining("unreadable_search_index"),
+    ]);
   });
 
   it("blocks missing essential caveat, invalid canonical, inconsistent hreflang, invalid JSON-LD, broken essential link, and removed URL without redirect", () => {

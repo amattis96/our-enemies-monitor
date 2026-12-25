@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 import type { Language } from "../model/index.ts";
 import type { Withheld } from "./publication.ts";
 import { leakedIds, leakedInCsv, leakedInSitemap, withheldIdSet } from "./surface.ts";
@@ -8,6 +9,7 @@ export type SeoIssueSeverity = "error" | "warning";
 
 export type SeoIssueCode =
   | "withheld_leak"
+  | "unreadable_search_index"
   | "missing_essential_caveat"
   | "invalid_canonical"
   | "inconsistent_hreflang"
@@ -141,6 +143,34 @@ function isWithheldIdMentionedInText(text: string, withheld: ReadonlySet<string>
     }
   }
   return found.sort();
+}
+
+const PAGEFIND_SIGNATURE = "pagefind_dcd";
+
+/** Text of a Pagefind binary file: gzip, then a signature, then the payload. */
+function pagefindPayload(file: string): string {
+  const text = gunzipSync(readFileSync(file)).toString("utf8");
+  if (!text.startsWith(PAGEFIND_SIGNATURE)) throw new Error("missing Pagefind signature");
+  return text.slice(PAGEFIND_SIGNATURE.length);
+}
+
+/**
+ * Withheld IDs that are unambiguous in prose: record IDs with a number after a
+ * hyphen (`EXT-001`) and hypotheses (`H28`). Acronyms (`AP`, `G7`) and corpus
+ * document codes (`S26`) are ordinary words there; they are checked in the URL.
+ */
+const unambiguousInProse = (id: string) => /-\d/.test(id) || /^H\d{2,}$/.test(id);
+
+/** Withheld IDs in a compressed Pagefind file; throws when it cannot be read. */
+function leakedInPagefind(file: string, withheld: ReadonlySet<string>): string[] {
+  const payload = pagefindPayload(file);
+  const found = new Set(isWithheldIdMentionedInText(payload, withheld).filter(unambiguousInProse));
+  if (file.endsWith(".pf_fragment")) {
+    const { url } = JSON.parse(payload) as { url?: unknown };
+    if (typeof url !== "string") throw new Error("fragment without a URL");
+    for (const id of leakedIds(url, withheld)) found.add(id);
+  }
+  return [...found].sort();
 }
 
 function validateJsonLdObject(
@@ -281,10 +311,35 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
     }
   }
 
-  // Search index files (pagefind or search-index.json)
+  // Compressed search index: page fragments (URL, text, title) and metadata. The
+  // word index (.pf_index) is derived from the same fragments.
   for (const searchFile of collectFiles(
     path.join(distDir, "pagefind"),
-    (n) => n.endsWith(".json") || n.endsWith(".pf_meta"),
+    (n) => n.endsWith(".pf_fragment") || n.endsWith(".pf_meta"),
+  )) {
+    const location = path.relative(distDir, searchFile);
+    try {
+      for (const id of leakedInPagefind(searchFile, withheld)) {
+        issues.push({
+          severity: "error",
+          code: "withheld_leak",
+          location,
+          message: `Withheld ID ${id} leaked in search index`,
+        });
+      }
+    } catch (error) {
+      issues.push({
+        severity: "error",
+        code: "unreadable_search_index",
+        location,
+        message: `Search index file cannot be checked: ${error instanceof Error ? error.message : String(error)}`,
+      });
+    }
+  }
+
+  // Plain JSON search files
+  for (const searchFile of collectFiles(path.join(distDir, "pagefind"), (n) =>
+    n.endsWith(".json"),
   )) {
     const content = readFileSync(searchFile, "utf8");
     for (const id of isWithheldIdMentionedInText(content, withheld)) {

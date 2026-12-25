@@ -735,6 +735,12 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
   `pnpm dev` / `pnpm preview` serve it locally (search works only on a build).
 - `pnpm check:links` verifies every internal link and `#anchor` of the built
   site (CI runs it after the build).
+- `pnpm check:seo` checks the search and GEO contracts of the built site and
+  that no withheld ID leaks. In the Pagefind files it reads the decompressed
+  payload: any withheld ID in the URL of an indexed page is an error, and so is
+  a numbered record or hypothesis ID in the indexed text. Acronyms (`AP`, `G7`)
+  and document codes (`S26`) are allowed in the text. A file that cannot be
+  read is an error.
 - `pnpm data:diff` writes the strict evidence and path-policy diff of a branch
   against its merge base with a Git ref (see Editorial workflow); `pnpm check:pr`
   is its CI companion that decides the maintainer waiver.
