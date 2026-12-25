@@ -1,0 +1,101 @@
+[
+  {
+    "event": "EXT-016",
+    "kind": "entity",
+    "proposal": {
+      "local_id": "NEW-ENT-b03-01",
+      "kind": "organization",
+      "name_it": "Silent Crow",
+      "why_it": "Uno dei due collettivi rivendicanti la sottrazione dei dati Rosstat; assente dall'indice delle entità."
+    },
+    "source_url": "https://www.stripes.com/theaters/europe/2026-11-09/ukraine-war-russian-casualty-numbers-23410343.html",
+    "source_locator": "Parte sugli autori della rivendicazione",
+    "evidence_level": "E4",
+    "inference_limit_it": "Cercata senza esito una fonte istituzionale su identità e alias; The Record (https://therecord.media/russia-seeks-extremist-label-for-hacker-groups) non riporta alias. Identità e capacità non verificate. Guardian e Le Monde unreachable (rifiutati dallo strumento in due tentativi, nessun codice HTTP).",
+    "outcome": "needs_review"
+  },
+  {
+    "event": "EXT-016",
+    "kind": "entity",
+    "proposal": {
+      "local_id": "NEW-ENT-b03-02",
+      "kind": "organization",
+      "name_it": "Cyber Partisans bielorussi (Belarusian Cyber Partisans)",
+      "why_it": "Secondo rivendicante indicato nel record; assente dall'indice delle entità."
+    },
+    "source_url": "https://therecord.media/russia-seeks-extremist-label-for-hacker-groups",
+    "source_locator": "Descrizione dei due gruppi",
+    "evidence_level": "E4",
+    "inference_limit_it": "Fonte di stampa sull'identità del gruppo, precedente ai fatti: non conferma la rivendicazione Rosstat. Nessuna fonte istituzionale trovata. Stars and Stripes, nel riscontro ottenuto, parla solo di un collettivo bielorusso senza nome.",
+    "outcome": "needs_review"
+  },
+  {
+    "event": "EXT-021",
+    "kind": "no_link_justified",
+    "proposal": {
+      "why_it": "Il nesso tra l'episodio e Storm-1516, attribuito da ricercatori, è già oggetto di H27 (e l'evento compare in H13): non va trasformato in relazione né ripetuto."
+    },
+    "source_url": "https://politifact.com/article/2026/oct/30/russia-talarico-jackson-brown-storm-1516-senate/",
+    "source_locator": "Parti sull'analisi dei ricercatori",
+    "evidence_level": "E3",
+    "inference_limit_it": "Letti i primi 100000 caratteri della pagina. L'attribuzione non prova un ordine statale né l'effetto sul voto.",
+    "outcome": "proposed"
+  },
+  {
+    "event": "EXT-022",
+    "kind": "relationship",
+    "proposal": {
+      "subject": "US",
+      "predicate": "HA_ANNUNCIATO_LA_MEDIAZIONE_IN",
+      "object": "EXT-022",
+      "caveat_it": "Annuncio dei colloqui, con data di inizio del record 2026-11-02."
+    },
+    "source_url": "https://www.investing.com/news/world-news/us-to-hold-trilateral-talks-with-ukraine-russia-in-abu-dhabi-next-weekus-official-4993163",
+    "source_locator": "Parte sull'annuncio dell'inviato statunitense",
+    "evidence_level": "E3",
+    "inference_limit_it": "La fonte precede i colloqui. Reuters rifiutata dallo strumento in due tentativi; Consiglio UE HTTP 403 in due tentativi.",
+    "outcome": "proposed"
+  },
+  {
+    "event": "EXT-022",
+    "kind": "relationship",
+    "proposal": {
+      "subject": "RU",
+      "predicate": "ERA_ANNUNCIATA_COME_PARTECIPANTE_A",
+      "object": "EXT-022",
+      "caveat_it": "Partecipazione annunciata, non accettazione di proposte."
+    },
+    "source_url": "https://www.investing.com/news/world-news/us-to-hold-trilateral-talks-with-ukraine-russia-in-abu-dhabi-next-weekus-official-4993163",
+    "source_locator": "Parte sulle delegazioni",
+    "evidence_level": "E3",
+    "inference_limit_it": "Svolgimento ed esiti non confermati da fonti raggiunte in questa esecuzione.",
+    "outcome": "needs_review"
+  },
+  {
+    "event": "EXT-022",
+    "kind": "relationship",
+    "proposal": {
+      "subject": "UA",
+      "predicate": "ERA_ANNUNCIATA_COME_PARTECIPANTE_A",
+      "object": "EXT-022",
+      "caveat_it": "Partecipazione annunciata, non accettazione di proposte."
+    },
+    "source_url": "https://www.investing.com/news/world-news/us-to-hold-trilateral-talks-with-ukraine-russia-in-abu-dhabi-next-weekus-official-4993163",
+    "source_locator": "Parte sulle delegazioni",
+    "evidence_level": "E3",
+    "inference_limit_it": "Svolgimento ed esiti non confermati da fonti raggiunte in questa esecuzione.",
+    "outcome": "needs_review"
+  },
+  {
+    "event": "EXT-023",
+    "kind": "no_link_justified",
+    "proposal": {
+      "why_it": "Nessuna fonte aperta per questo evento: nessun collegamento valutabile."
+    },
+    "source_url": null,
+    "source_locator": null,
+    "evidence_level": null,
+    "inference_limit_it": "fonte unreachable: apnews.com rifiutata dallo strumento di lettura in due tentativi (nessun codice HTTP); ripubblicazioni di stampa non ottenute (usnews timeout, who13 HTTP 403, santamariatimes HTTP 429).",
+    "outcome": "needs_review"
+  }
+]
