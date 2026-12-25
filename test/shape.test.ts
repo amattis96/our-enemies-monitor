@@ -18,6 +18,35 @@ describe("rounded corners", () => {
     expect(literal).toEqual([]);
   });
 
+  it("frames no box without a radius and joins no tiles with hairlines", () => {
+    const styles = (file: string) => {
+      const text = readFileSync(file, "utf8");
+      const css = file.endsWith(".astro")
+        ? [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n")
+        : text;
+      return css.replace(/\/\*[\s\S]*?\*\//g, "");
+    };
+    const files = globSync("web/src/**/*.{css,astro}");
+    const broken = files.flatMap((file) =>
+      [...styles(file).matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+        .filter(([, , body = ""]) => {
+          const framed = /(^|[\s;])border: *[1-9][\d.]*px/.test(body);
+          return (framed && !body.includes("radius")) || /[\s;]gap: *1px/.test(body);
+        })
+        .map(([, selector = ""]) => `${file}: ${selector.trim()}`),
+    );
+    expect(broken).toEqual([]);
+  });
+
+  it("keeps every table inside a panel", () => {
+    const loose = globSync("web/src/**/*.{astro,tsx}").filter((file) => {
+      const text = readFileSync(file, "utf8");
+      const count = (pattern: RegExp) => text.match(pattern)?.length ?? 0;
+      return count(/<table[\s>]/g) > count(/class(Name)?="table-wrap/g);
+    });
+    expect(loose).toEqual([]);
+  });
+
   it("nests the board surfaces around one centre", () => {
     const css = readFileSync("docs/design/tokens.css", "utf8");
     const token = (name: string) => css.match(new RegExp(`--${name}: ([^;]+);`))?.[1] ?? "";

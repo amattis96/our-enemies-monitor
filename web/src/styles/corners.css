@@ -6,7 +6,7 @@
  * layers: ::before draws the border colour, ::after the fill. The mask is a
  * superellipse stretched in nine slices, so it fits any size. Outline,
  * shadow and children are untouched. Firefox has neither property and keeps
- * circular corners, as do boxes with an accent edge.
+ * circular corners, as do scrolling tables and boxes with an accent edge.
  */
 @supports (not (corner-shape: superellipse(1.38))) and (font: -apple-system-body) {
   :root {
@@ -25,6 +25,7 @@
     dialog.palette,
     .seg,
     .card:not(pre, .card-test),
+    .tl-item:not(.is-pending),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -63,6 +64,7 @@
     .btn,
     .seg,
     .card:not(pre, .card-test),
+    .tl-item:not(.is-pending),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -97,6 +99,7 @@
     dialog.palette,
     .seg,
     .card:not(pre, .card-test),
+    .tl-item:not(.is-pending),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -124,6 +127,7 @@
     dialog.palette,
     .seg,
     .card:not(pre, .card-test),
+    .tl-item:not(.is-pending),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -149,6 +153,7 @@
     dialog.palette,
     .seg,
     .card:not(pre, .card-test),
+    .tl-item:not(.is-pending),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -190,6 +195,7 @@
     dialog.palette,
     .seg,
     .card:not(pre, .card-test),
+    .tl-item:not(.is-pending),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -220,6 +226,7 @@
     dialog.palette,
     .seg,
     .card:not(pre, .card-test),
+    .tl-item:not(.is-pending),
     .chip,
     .stamp:not([data-level="E5"]),
     .badge,
@@ -260,6 +267,7 @@
     --sq-r: 6px;
   }
   .card:not(pre, .card-test),
+  .tl-item:not(.is-pending),
   .chain-stage,
   .record-footer,
   .glossary-item,
