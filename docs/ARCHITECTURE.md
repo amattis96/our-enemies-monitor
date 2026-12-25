@@ -740,7 +740,8 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
   payload: any withheld ID in the URL of an indexed page is an error, and so is
   a numbered record or hypothesis ID in the indexed text. Acronyms (`AP`, `G7`)
   and document codes (`S26`) are allowed in the text. A file that cannot be
-  read is an error.
+  read is an error. CI runs it after `check:links`, before the site
+  can be published; warnings do not block.
 - `pnpm data:diff` writes the strict evidence and path-policy diff of a branch
   against its merge base with a Git ref (see Editorial workflow); `pnpm check:pr`
   is its CI companion that decides the maintainer waiver.
