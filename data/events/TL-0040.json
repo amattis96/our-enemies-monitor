@@ -12,8 +12,8 @@
     "en": "Iranian destructive campaign against Albania"
   },
   "description": {
-    "it": "Accesso persistente, esfiltrazione, wiper/ransomware e operazioni informative fra luglio e settembre; gruppi collegati al MOIS secondo analisi forensi e autorità.",
-    "en": "Persistent access, exfiltration, wiper/ransomware and information operations between July and September; groups linked to MOIS according to forensic analyses and authorities."
+    "it": "Wiper, ransomware e operazioni informative fra luglio e settembre 2022. L'indagine FBI colloca l'accesso iniziale circa 14 mesi prima dell'attacco distruttivo, con esfiltrazione di posta nel frattempo. Il Tesoro USA collega gli autori al MOIS.",
+    "en": "Wiper, ransomware and information operations between July and September 2022. The FBI investigation places initial access about 14 months before the destructive attack, with email exfiltration in between. The US Treasury links the perpetrators to the MOIS."
   },
   "category": {
     "it": "Cyber / guerra ibrida",
@@ -38,17 +38,21 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-121",
+    "WEB-EXT-122"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the text placed access and exfiltration between July and September; the FBI/CISA advisory places initial access about 14 months earlier (WEB-EXT-121). The dates of the record still describe the destructive phase."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "db86b733e65272a4",
-        "target_hash": "00b3deb7833ad7ea"
+        "source_hash": "dc59d238d6e46e50",
+        "target_hash": "a8a3258b6655fc14"
       }
     }
   },

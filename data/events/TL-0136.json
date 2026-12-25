@@ -12,8 +12,8 @@
     "en": "106 strategic CRMA projects recognised"
   },
   "description": {
-    "it": "La Commissione registra 106 progetti al 9 ottobre, nel quadro degli obiettivi 2030 di estrazione, lavorazione e riciclo.",
-    "en": "The Commission records 106 projects as of 9 October, within the 2030 targets for extraction, processing and recycling."
+    "it": "Il 9 ottobre la Commissione seleziona 46 nuovi progetti: il totale sale a 106, di cui 93 nell'UE e 13 in Paesi partner, nel quadro degli obiettivi 2030 di estrazione, lavorazione e riciclo.",
+    "en": "On 9 October the Commission selects 46 new projects: the total rises to 106, of which 93 in the EU and 13 in partner countries, within the 2030 targets for extraction, processing and recycling."
   },
   "category": {
     "it": "Materie prime / UE",
@@ -35,17 +35,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S04"
+    "S04",
+    "WEB-EXT-164"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the total of 106 is the sum of 93 EU and 13 partner country projects (WEB-EXT-164)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "0705b385c1e69ba1",
-        "target_hash": "673ee7fc9f317856"
+        "source_hash": "04780f7f18b46c6a",
+        "target_hash": "c74f94f89b924dff"
       }
     }
   },

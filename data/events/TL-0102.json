@@ -3,17 +3,17 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-03",
+    "start": "2026-03-04",
     "end": null,
-    "precision": "month"
+    "precision": "day"
   },
   "title": {
     "it": "EU Ports Strategy",
     "en": "EU Ports Strategy"
   },
   "description": {
-    "it": "La Commissione introduce criteri di valutazione del controllo straniero di infrastrutture portuali essenziali.",
-    "en": "The Commission introduces criteria for assessing foreign control of essential port infrastructure."
+    "it": "La Commissione annuncia che definirà criteri e orientamenti su proprietà e controllo stranieri dei porti, a partire dalle infrastrutture strategiche a duplice uso.",
+    "en": "The Commission announces that it will develop criteria and guidance on foreign ownership and control of ports, starting with strategic dual-use infrastructure."
   },
   "category": {
     "it": "Industria / infrastrutture",
@@ -36,17 +36,20 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S04"
+    "S04",
+    "WEB-EXT-153"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): the criteria are announced, not introduced (WEB-EXT-153)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "0aeed9a3878e8fdc",
-        "target_hash": "e8d2544295d66d7a"
+        "source_hash": "399035c957c1cf60",
+        "target_hash": "f876766fa6a9772e"
       }
     }
   },

@@ -3,9 +3,9 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2022",
+    "start": "2022-09-27",
     "end": null,
-    "precision": "year"
+    "precision": "day"
   },
   "title": {
     "it": "Meta rimuove una grande rete Doppelganger",
@@ -36,12 +36,15 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S02"
+    "S02",
+    "WEB-EXT-135"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-25 (AI-assisted, pending human review): date made precise: day of the first report of the removal (WEB-EXT-135)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
