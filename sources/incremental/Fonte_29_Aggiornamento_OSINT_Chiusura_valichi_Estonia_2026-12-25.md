@@ -20,7 +20,7 @@ Il comunicato parla di tutti i valichi terrestri, ma dogana, ERR e OSW indicano 
 
 ### Confronto con l'archivio
 
-EXT-042 registra l'annuncio del 15 novembre, quando la misura non era in vigore; EXT-041 il tentato incendio contro Threod Systems. La chiusura eseguita il 30 novembre è un fatto distinto e successivo. Ricerca di Narva, Koidula, Luhamaa e Saatse in data/, sources/ e content/ e controllo delle PR aperte: nessun altro record sulla chiusura.
+EXT-042 registra l'annuncio del 15 novembre, quando la misura non era in vigore; EXT-041 il tentato incendio contro Threod Systems. La chiusura eseguita il 30 novembre è un fatto distinto e successivo. Ricerca di Narva, Koidula, Luhamaa e Saatse in data/, sources/ e content/ e controllo delle PR aperte: la misura compare anche in G-0466, relazione candidata tra Estonia e Russia che cita lo stesso avviso della dogana (R03), con decorrenza dal 1 dicembre. È una relazione, non un evento, ed è collegata a EXT-042. Nessun altro evento registra la chiusura eseguita.
 
 Stato candidato, needs_review.
 
