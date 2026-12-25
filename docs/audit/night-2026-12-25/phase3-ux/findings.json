@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "items": [
+    {
+      "id": "UX-overflow-320",
+      "type": "horizontal_overflow",
+      "width_px": 320,
+      "pages_before": 117,
+      "max_px_before": 1382,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-360",
+      "type": "horizontal_overflow",
+      "width_px": 360,
+      "pages_before": 22,
+      "max_px_before": 1342,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-390",
+      "type": "horizontal_overflow",
+      "width_px": 390,
+      "pages_before": 20,
+      "max_px_before": 1312,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-430",
+      "type": "horizontal_overflow",
+      "width_px": 430,
+      "pages_before": 20,
+      "max_px_before": 1273,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-768",
+      "type": "horizontal_overflow",
+      "width_px": 768,
+      "pages_before": 20,
+      "max_px_before": 940,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-844",
+      "type": "horizontal_overflow",
+      "width_px": 844,
+      "pages_before": 20,
+      "max_px_before": 866,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-1024",
+      "type": "horizontal_overflow",
+      "width_px": 1024,
+      "pages_before": 18,
+      "max_px_before": 688,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-1280",
+      "type": "horizontal_overflow",
+      "width_px": 1280,
+      "pages_before": 8,
+      "max_px_before": 436,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-1440",
+      "type": "horizontal_overflow",
+      "width_px": 1440,
+      "pages_before": 4,
+      "max_px_before": 358,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-overflow-1920",
+      "type": "horizontal_overflow",
+      "width_px": 1920,
+      "pages_before": 3,
+      "max_px_before": 118,
+      "pages_after": 0,
+      "status": "fixed"
+    },
+    {
+      "id": "UX-axe-aria-allowed-attr",
+      "type": "axe",
+      "impact": "critical",
+      "rule": "aria-allowed-attr",
+      "pages_before": 6,
+      "nodes_before": 96,
+      "pages_after": 0,
+      "nodes_after": 0,
+      "status": "fixed",
+      "reason_it": null
+    },
+    {
+      "id": "UX-axe-button-name",
+      "type": "axe",
+      "impact": "critical",
+      "rule": "button-name",
+      "pages_before": 117,
+      "nodes_before": 234,
+      "pages_after": 0,
+      "nodes_after": 0,
+      "status": "fixed",
+      "reason_it": null
+    },
+    {
+      "id": "UX-axe-color-contrast",
+      "type": "axe",
+      "impact": "serious",
+      "rule": "color-contrast",
+      "pages_before": 10,
+      "nodes_before": 104,
+      "pages_after": 0,
+      "nodes_after": 0,
+      "status": "fixed",
+      "reason_it": null
+    },
+    {
+      "id": "UX-axe-label-content-name-mismatch",
+      "type": "axe",
+      "impact": "serious",
+      "rule": "label-content-name-mismatch",
+      "pages_before": 2,
+      "nodes_before": 64,
+      "pages_after": 0,
+      "nodes_after": 0,
+      "status": "fixed",
+      "description_it": "Le righe dei nomi nelle schede della bacheca risultavano unite senza spazio. Corretto dopo la verifica finale. Il valore dopo la correzione viene da un controllo equivalente nel browser integrato, 36 schede in italiano e 36 in inglese, non da una nuova corsa di axe."
+    },
+    {
+      "id": "UX-axe-scrollable-region-focusable",
+      "type": "axe",
+      "impact": "serious",
+      "rule": "scrollable-region-focusable",
+      "pages_before": 12,
+      "nodes_before": 24,
+      "pages_after": 0,
+      "nodes_after": 0,
+      "status": "fixed",
+      "reason_it": null
+    },
+    {
+      "id": "UX-axe-target-size",
+      "type": "axe",
+      "impact": "serious",
+      "rule": "target-size",
+      "pages_before": 14,
+      "nodes_before": 2592,
+      "pages_after": 2,
+      "nodes_after": 80,
+      "status": "accepted_with_reason",
+      "reason_it": "Barre degli anni nell'istogramma della cronologia, larghe circa 16 px a 390 px. Lo stesso filtro esiste nei campi da/a, quindi vale l'eccezione del controllo equivalente (WCAG 2.5.8). Allargarle richiede di ridisegnare l'istogramma: proposta."
+    },
+    {
+      "id": "UX-tabs",
+      "type": "journey_or_review",
+      "status": "fixed",
+      "description_it": "Le schede di entità e laboratorio non rispondevano alle frecce; i link interni verso un pannello chiuso non lo aprivano."
+    },
+    {
+      "id": "UX-board-cls",
+      "type": "journey_or_review",
+      "status": "fixed",
+      "description_it": "La bacheca spostava il testo sottostante mentre caricava: CLS da 0,63 a 0,01 a 390 px."
+    },
+    {
+      "id": "UX-timeline-length",
+      "type": "journey_or_review",
+      "status": "proposal",
+      "description_it": "La cronologia a 390 px resta lunga circa 41 schermate. Proposta: anni comprimibili, aperto solo il più recente."
+    },
+    {
+      "id": "UX-menu-names",
+      "type": "journey_or_review",
+      "status": "proposal",
+      "description_it": "I nomi Metodo e Metodologia, Archivio ed Entità possono confondere: rinominare è una scelta di navigazione del titolare."
+    },
+    {
+      "id": "UX-counts",
+      "type": "journey_or_review",
+      "status": "proposal",
+      "description_it": "La testata conta tutte le relazioni pubbliche, le statistiche solo quelle dirette fra entità. Aggiungere una nota accanto ai due numeri."
+    },
+    {
+      "id": "UX-text-200",
+      "type": "journey_or_review",
+      "status": "fixed",
+      "description_it": "Con il testo del browser ingrandito al 200% la testata allargava la pagina di 59 px. Le soglie della testata ora seguono la dimensione del testo: nessuno scorrimento sulle 55 pagine italiane provate."
+    },
+    {
+      "id": "UX-firefox",
+      "type": "journey_or_review",
+      "status": "not_tested",
+      "description_it": "Firefox non si è avviato su questo Mac (errore di profilo). Nessun risultato disponibile."
+    },
+    {
+      "id": "UX-visual-review",
+      "type": "journey_or_review",
+      "status": "partial",
+      "description_it": "Revisione visiva limitata a sei schermate, guardate dalla sessione principale: manca la revisione completa per gruppi di modelli prevista dal piano."
+    },
+    {
+      "id": "UX-header-overlap-en",
+      "type": "journey_or_review",
+      "status": "fixed",
+      "description_it": "Nella testata inglese le voci del menu si sovrapponevano al nome del sito e alla ricerca a 1440 px. Il difetto esisteva già e le misure automatiche non lo vedevano. Dopo la correzione nessuna sovrapposizione a 16 larghezze, da 320 a 1920 px, in italiano e inglese."
+    }
+  ]
+}

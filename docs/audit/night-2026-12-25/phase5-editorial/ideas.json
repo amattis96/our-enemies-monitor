@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "items": [
+    {
+      "title_it": "Archiviato: quando la pista porta a un paese amico",
+      "question_it": "Che cosa succede alle indagini europee quando la pista porta a un paese amico?",
+      "provisional_thesis_it": "Le chiusure hanno ragioni diverse: in Spagna rogatorie inevase da Israele, che non è per questo indicato come autore; in Belgio, secondo la stampa, il rifiuto britannico di cooperare; in Germania un documento non autentico come ordine e non acquisibile in originale; in Danimarca nessun motivo di critica. Un'archiviazione non prova né smentisce il sospetto: va letta con il suo motivo.",
+      "strongest_objection_it": "Un'archiviazione può significare semplicemente che le prove non c'erano. Solo in due casi su quattro l'ostacolo riferito è la mancata cooperazione: metterli insieme può creare uno schema che non esiste.",
+      "decisive_evidence_it": "I testi integrali dei quattro provvedimenti e l'elenco delle rogatorie: richieste, date, risposte. Decisivo un confronto con rogatorie inevase da Stati ostili.",
+      "related": ["TL-0111", "TL-0078", "H05", "US", "GB", "IL"],
+      "interest": "high",
+      "source_strength": "high"
+    },
+    {
+      "title_it": "Spinti al confine: che cosa resta vietato quando la migrazione è un'arma",
+      "question_it": "Dopo le sentenze del 24 novembre 2026, come può difendersi uno Stato UE dalla pressione bielorussa?",
+      "provisional_thesis_it": "La Grande Camera riconosce la strumentalizzazione come azione ostile e consente anche di chiudere del tutto i confini. Il rinvio non viola di per sé l'articolo 3, ma restano obblighi verso chi è in evidente vulnerabilità o indica un rischio reale e immediato, con onere iniziale a suo carico. La sentenza restringe quindi le garanzie procedurali senza sospendere il divieto; gli obblighi UE sull'asilo restano a parte.",
+      "strongest_objection_it": "Gli esiti possono dipendere soprattutto dalle prove dei singoli ricorrenti e dalla giurisdizione, non da una regola generale. Il voto 11 a 6 sulla Lituania, con opinione dissenziente comune di sei giudici, mostra un punto ancora conteso.",
+      "decisive_evidence_it": "Lettura integrale delle tre sentenze e delle opinioni separate, più le norme nazionali oggi in vigore in Polonia, Lettonia e Lituania.",
+      "related": ["TL-0028", "TL-0030", "TL-0042", "BY", "G-0060"],
+      "interest": "high",
+      "source_strength": "high"
+    },
+    {
+      "title_it": "La società A7 fra banca russa, token e voto moldavo",
+      "question_it": "Che cosa collega i pagamenti elettorali moldavi alla piattaforma A7 e al token A7A5?",
+      "provisional_thesis_it": "Il Consiglio UE (decisione PESC 2025/1435) afferma che A7 servì a trasferire denaro a elettori moldavi nel 2024; OFAC ne attribuisce la proprietà a più soggetti già sanzionati, fra cui PSB. Il nesso fra PSB e i pagamenti nasce dall'unione dei due atti. L'attribuzione istituzionale quindi esiste (E2). Mancano in pubblico importi, date e tracciati, e nessuno degli atti aperti collega il token A7A5 a quei pagamenti.",
+      "strongest_objection_it": "La motivazione di una sanzione è un atto amministrativo, senza prove pubblicate né giudizio. A7 può servire soprattutto al commercio russo sotto sanzioni, e G-0021 descrive i pagamenti moldavi come conti e bonifici PSB, senza A7.",
+      "decisive_evidence_it": "Il fascicolo dietro la voce A7 OOO, atti giudiziari moldavi o tracciamenti verificabili con date e importi, eventuali ricorsi di A7 al Tribunale UE. Senza, la tesi resta un'attribuzione.",
+      "related": ["PSB", "SHOR", "MOLDP", "EXT-029", "TL-0053", "TL-0077", "TL-0115", "G-0021"],
+      "interest": "high",
+      "source_strength": "high"
+    },
+    {
+      "title_it": "Graphite in Italia: tre livelli di verità",
+      "question_it": "Che cosa ammette lo Stato, che cosa provano le analisi, che cosa resta senza autore?",
+      "provisional_thesis_it": "L'atto parlamentare chiude una parte del caso: due agenzie avevano il software e, secondo il Comitato, lo hanno usato con autorizzazione. Non chiude quella dei giornalisti. Nel marzo 2026, secondo la stampa, la consulenza per le procure di Roma e Napoli ha trovato tracce compatibili con Graphite anche sul telefono di un giornalista, ma nessuna attività verso di lui sul server in uso all'AISI. Manca l'operatore.",
+      "strongest_objection_it": "Il Comitato ha consultato i registri e non ha trovato impieghi illeciti, e la consulenza non riconduce il caso del giornalista all'AISI: un altro operatore, anche estero, potrebbe spiegare i casi residui. È un'ipotesi, non un accertamento.",
+      "decisive_evidence_it": "Testo della consulenza del marzo 2026 ed esito delle indagini, oggi contro ignoti; identità dell'operatore comune indicato da Citizen Lab. Secondo il COPASIR i registri di audit stanno presso il cliente, non presso Paragon.",
+      "related": ["TL-0078", "PARAGON", "GRAPHITE", "G-0053"],
+      "interest": "high",
+      "source_strength": "high"
+    },
+    {
+      "title_it": "Quattro giorni a Plovdiv: come nasce e come cade un'attribuzione",
+      "question_it": "Come è passata un'anomalia GPS da sospetto a notizia mondiale, e chi l'ha corretta?",
+      "provisional_thesis_it": "L'attribuzione alla Russia fu diffusa dalla Commissione, che citava le autorità bulgare, prima di qualsiasi dato pubblico. Quattro giorni dopo Sofia ne negò la base, senza escludere anomalie a bordo. Il fenomeno GNSS è documentato altrove; questo singolo caso non può servire da prova.",
+      "strongest_objection_it": "Il pilota segnalò problemi e i disturbi di bordo non sono esclusi: scrivere «caso smentito» sarebbe a sua volta un eccesso.",
+      "decisive_evidence_it": "Rapporto trasmesso a EASA e dati dei computer di bordo, resoconto parlamentare bulgaro del 4 settembre 2025, trascrizione delle dichiarazioni della Commissione e dati ADS-B del volo.",
+      "related": ["ART-0004", "GNSS", "EASA"],
+      "interest": "high",
+      "source_strength": "medium"
+    },
+    {
+      "title_it": "Se a spiare è uno Stato membro",
+      "question_it": "Che strumenti ha l'Unione se il servizio sospettato appartiene a uno dei suoi governi?",
+      "provisional_thesis_it": "Nel caso ungherese l'indagine interna, secondo una lettera riferita dalla stampa, descrive ufficiali di intelligence che avvicinavano funzionari, ma la Commissione dice di non poter attribuire responsabilità individuali. Resta da verificare quali strumenti, disciplinari, penali nazionali o dei trattati, fossero disponibili e perché non risultano usati.",
+      "strongest_objection_it": "La Commissione non ha rilevato violazioni gravi della sicurezza: potrebbe trattarsi di raccolta diplomatica aggressiva, senza danno accertato. Inoltre l'assenza di misure note non prova l'assenza di strumenti.",
+      "decisive_evidence_it": "Il testo della lettera ai deputati, il mandato e i poteri del gruppo di lavoro, eventuali indagini penali belghe.",
+      "related": ["EU", "EC", "EUROPARL", "TL-0075"],
+      "interest": "high",
+      "source_strength": "medium"
+    },
+    {
+      "title_it": "Depositi esplosi fra Bulgaria e Cechia, 2011-2026: una serie o casi distinti?",
+      "question_it": "Gli scoppi nei depositi bulgari e cechi sono una sola campagna?",
+      "provisional_thesis_it": "Per Vrbětice 2014 esiste un'attribuzione istituzionale ceca al GRU; per quattro esplosioni bulgare fra 2011 e 2020 esistono accuse contro cittadini russi, non giudicate. Se le accuse reggessero, il sabotaggio delle forniture militari precederebbe il 2022 di oltre dieci anni; oggi lo sostiene l'attribuzione sul 2014. Gli incendi del 2026 restano fuori dalla serie finché manca una causa.",
+      "strongest_objection_it": "Nessuna sentenza trovata lega i casi bulgari; i depositi di munizioni esplodono anche per cause accidentali, e nel 2026 il ministro ha segnalato carenze di sicurezza del sito e tenuto aperte tutte le ipotesi.",
+      "decisive_evidence_it": "Atti di rinvio o mandati bulgari, perizie sugli inneschi, scambi formali fra procura ceca e bulgara, esito tecnico degli incendi 2026.",
+      "related": ["TL-0007", "GRU29155", "H02", "ART-0002"],
+      "interest": "high",
+      "source_strength": "medium"
+    },
+    {
+      "title_it": "Predator, Pegasus, Graphite: dal telefono infetto al mandante",
+      "question_it": "Perché l'infezione si dimostra più facilmente del cliente che l'ha ordinata?",
+      "provisional_thesis_it": "Le analisi forensi trovano lo spyware, raramente chi lo ha usato. In Italia il cliente è emerso in parte da un atto parlamentare, in Spagna l'indagine si è fermata per rogatorie inevase, ad Atene la difesa ha portato in aula documenti su un presunto acquisto statale. Per arrivare al mandante servono contratti, licenze e registri, non solo telefoni.",
+      "strongest_objection_it": "I documenti greci sono prodotti dalla difesa del venditore, che ha interesse a spostare la responsabilità sul servizio pubblico; il governo nega e l'appello non è concluso. Tre casi non bastano per una regola generale.",
+      "decisive_evidence_it": "Autenticazione del certificato di utente finale, licenze di esportazione, sentenza d'appello, registri di audit dei clienti.",
+      "related": ["INTELLEXA", "TL-0111", "TL-0078", "TL-0138", "H05"],
+      "interest": "high",
+      "source_strength": "medium"
+    },
+    {
+      "title_it": "Sanzionati, e poi?",
+      "question_it": "Quante violazioni delle sanzioni UE finiscono davvero davanti a un giudice?",
+      "provisional_thesis_it": "Gli elenchi UE dicono con precisione chi è colpito; nel nostro archivio manca ciò che accade a chi viola le misure. La direttiva del 2024 chiede agli Stati vincolati statistiche annuali su reati, persone perseguite e condannate, almeno per i dati esistenti: può diventare un metro comune, ma va verificato se i dati siano pubblici e confrontabili.",
+      "strongest_objection_it": "L'assenza di dati aggregati non prova assenza di processi; molte violazioni si prevengono con blocchi doganali e bancari che non arrivano in tribunale.",
+      "decisive_evidence_it": "Statistiche nazionali ex articolo 17, stato di recepimento e almeno cinque sentenze definitive lette in originale.",
+      "related": ["EXT-045", "EXT-052", "TL-0109", "RUSANCTIONS", "ART-0010"],
+      "interest": "high",
+      "source_strength": "medium"
+    },
+    {
+      "title_it": "Chi può aggiornare il tetto solare?",
+      "question_it": "Negli inverter europei, chi autorizza una modifica da remoto e chi ne risponde?",
+      "provisional_thesis_it": "Nelle fonti del dossier non è documentato uno spegnimento di massa in Europa deciso da un produttore. Il punto aperto è chi autorizza le modifiche remote e chi ne risponde. La domanda vale anche per un produttore europeo, che dichiara gli aggiornamenti automatici attivi di default; per Huawei la modalità senza conferma del proprietario poggia su una copia del 2023 non autenticata.",
+      "strongest_objection_it": "Il canale remoto serve anche alla difesa, perché corregge vulnerabilità reali: limitarlo può aumentare il rischio. Inoltre negli Stati Uniti sono stati riportati arresti di dispositivi, quindi l'assenza di casi europei nelle fonti non esclude la capacità.",
+      "decisive_evidence_it": "Visura e titolare effettivo di Energy Orb B.V., politica attuale sul consenso del proprietario, prova indipendente senza rete.",
+      "related": ["T-ENE-001", "CN", "EUENERGY"],
+      "interest": "high",
+      "source_strength": "medium"
+    },
+    {
+      "title_it": "Romania e Moldova: provare l'ingerenza senza contare i voti",
+      "question_it": "Che cosa si può dimostrare quando nessuno sa quanti voti sono cambiati?",
+      "provisional_thesis_it": "Si può provare la condotta senza misurare l'effetto sul voto. In Moldova esistono sentenze penali e sanzioni individuali, in parte impugnate, e la Corte costituzionale ha convalidato il referendum. In Romania il voto è stato annullato, ma nel dossier non risultano condanne a inizio 2026. La multa a TikTok del 17 dicembre 2026 riguarda un altro tema e non colma il vuoto.",
+      "strongest_objection_it": "Senza effetto misurato, annullare un voto può sembrare arbitrario; e l'attribuzione alla Russia della campagna romena resta una valutazione, non un accertamento giudiziario.",
+      "decisive_evidence_it": "Esito del procedimento DSA del 17/12/2024, sentenze moldave definitive e stato aggiornato dei processi romeni. Persone: person_claim_withheld.",
+      "related": ["T-ELE-001", "TL-0067", "TL-0068", "TL-0053", "TL-0077", "H14"],
+      "interest": "high",
+      "source_strength": "medium"
+    },
+    {
+      "title_it": "Podgorica 2016: anatomia di un'accusa caduta",
+      "question_it": "Che cosa resta dell'accusa di complotto filorusso dopo che i tribunali hanno assolto tutti?",
+      "provisional_thesis_it": "Condanne annullate, assoluzione nel 2024 e conferma in appello nel 2026 mostrano perché ogni scheda su un'interferenza debba riportare lo stato processuale aggiornato. L'accusa non è stata provata; questo non dimostra né il complotto né la sua invenzione.",
+      "strongest_objection_it": "Assoluzione per prove insufficienti non significa invenzione, e una parte politica montenegrina contesta l'esito giudiziario.",
+      "decisive_evidence_it": "Motivazioni della sentenza del 2024, testo della decisione d'appello del 2026 (oggi nota da una ONG) e confronto con i capi d'accusa originari.",
+      "related": ["TL-0009", "TL-0010", "GRU"],
+      "interest": "medium",
+      "source_strength": "medium"
+    }
+  ]
+}

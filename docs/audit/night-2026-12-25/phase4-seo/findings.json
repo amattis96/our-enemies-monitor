@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "state": "proposta",
+  "base_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a",
+  "notice_it": "Proposta generata da agenti AI senza supervisione. Nessuna voce è approvata.",
+  "items": [
+    {
+      "id": "SEO-warnings",
+      "status": "fixed",
+      "before": 1667,
+      "after": 17,
+      "description_it": "Avvisi di check:seo; errori sempre 0. I 17 rimasti: 14 aperture lunghe di schede evento (testo in data/, fuori dal perimetro) e 3 aperture di 41 parole."
+    },
+    {
+      "id": "SEO-og-image",
+      "status": "fixed",
+      "description_it": "Ogni pagina dichiara un'immagine PNG di anteprima unica. Immagini per singola scheda: serve una dipendenza, proposta."
+    },
+    {
+      "id": "SEO-jsonld",
+      "status": "fixed",
+      "description_it": "Dati strutturati su eventi, entità, fonti, ipotesi, sito e briciole di pane. Mai ClaimReview; le ipotesi dichiarano di non essere dimostrate."
+    },
+    {
+      "id": "SEO-robots",
+      "status": "owner_decision",
+      "description_it": "https://amattis96.github.io/robots.txt risponde 404. Il robots.txt nella sottocartella esiste ma i crawler non lo leggono: la politica sui crawler AI (D5) oggi non ha effetto."
+    },
+    {
+      "id": "SEO-findability",
+      "status": "open",
+      "description_it": "Tre ricerche (nome, tema, solo dominio) non hanno restituito il sito. Non prova che non sia indicizzato: serve Search Console (D10)."
+    },
+    {
+      "id": "SEO-thin-pages",
+      "status": "proposal",
+      "description_it": "Le pagine piste/, elezioni/ e trace/ potrebbero ripetere testi delle schede: non misurato in questa corsa. Valutare canonical per trace/ e testo proprio per piste/. Nulla applicato."
+    },
+    {
+      "id": "SEO-geo-questions",
+      "status": "partial",
+      "description_it": "Prova con script su 20 domande: 17 pagine contengono gli elementi attesi. Due riguardano affidabilita/, che spiega le fonti ma non dice subito i limiti del sito; una usava un indirizzo sbagliato nella prova stessa. È un controllo di parole, non di qualità della risposta."
+    }
+  ],
+  "lighthouse_mobile": [
+    {
+      "page": "home",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.4 s",
+      "cls": "0",
+      "weight_bytes": 532400
+    },
+    {
+      "page": "articles/ART-0001/",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.5 s",
+      "cls": "0.022",
+      "weight_bytes": 573133
+    },
+    {
+      "page": "atlas/",
+      "performance": 85,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "3.3 s",
+      "cls": "0.018",
+      "weight_bytes": 798729
+    },
+    {
+      "page": "entities/RU/",
+      "performance": 99,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.7 s",
+      "cls": "0.016",
+      "weight_bytes": 526302
+    },
+    {
+      "page": "events/TL-0035/",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.4 s",
+      "cls": "0.014",
+      "weight_bytes": 441889
+    },
+    {
+      "page": "hypotheses/",
+      "performance": 93,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.4 s",
+      "cls": "0.158",
+      "weight_bytes": 377321
+    },
+    {
+      "page": "methodology/",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.4 s",
+      "cls": "0.019",
+      "weight_bytes": 366176
+    },
+    {
+      "page": "network/",
+      "performance": 80,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.7 s",
+      "cls": "0.403",
+      "weight_bytes": 981175
+    },
+    {
+      "page": "sources/",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "1.4 s",
+      "cls": "0.002",
+      "weight_bytes": 407001
+    },
+    {
+      "page": "timeline/",
+      "performance": 86,
+      "accessibility": 95,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp": "2.9 s",
+      "cls": "0.13",
+      "weight_bytes": 1026203
+    }
+  ]
+}
