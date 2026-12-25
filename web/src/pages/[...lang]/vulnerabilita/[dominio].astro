@@ -30,8 +30,8 @@ const { item } = Astro.props as { item: VulnerabilityDomainProjection };
   lang={lang}
   wide={true}
   description={c(
-    "Proiezione pubblica aggregata del dominio di vulnerabilità, priva di dettagli operativi sensibili.",
-    "Aggregated public projection of the vulnerability domain, without sensitive operational details.",
+    `${item.label.it}: proiezione pubblica aggregata del dominio di vulnerabilità, priva di dettagli operativi sensibili.`,
+    `${item.label.en}: aggregated public projection of the vulnerability domain, without sensitive operational details.`,
   )}
 >
   <div class="lab-sheet">
