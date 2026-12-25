@@ -424,10 +424,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "9f7587aae284fc0b0cbef3428fd853afa4d403a6",
       "pr": 138,
       "severity": "pending",
-      "since": 1798221918,
-      "status": "behind"
+      "since": 1798221982,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -445,9 +446,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-27-5169cb3980830f23007bad825fc1de51dbecc481:open": {
-      "severity": "ok",
-      "since": 1798221918,
-      "status": "superseded"
+      "pr": 138,
+      "severity": "pending",
+      "since": 1798221982,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-27-5169cb3980830f23007bad825fc1de51dbecc481:stage": {
       "severity": "ok",
@@ -525,7 +527,7 @@
       "status": "closed"
     },
     "pr:138": {
-      "head": "6f32ec48bdfd0d687e02bb617296044c518b2c42",
+      "head": "9f7587aae284fc0b0cbef3428fd853afa4d403a6",
       "severity": "pending",
       "since": 1798203132,
       "status": "review_or_merge"
@@ -1125,14 +1127,9 @@
       "status": "superseded"
     },
     "sync:138:d730acbde4bbe8321715c061f54b94571737566a:6f32ec48bdfd0d687e02bb617296044c518b2c42": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "6f32ec48bdfd0d687e02bb617296044c518b2c42",
-      "next": 1798223718,
-      "pr": 138,
-      "severity": "pending",
-      "since": 1798221918,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798221982,
+      "status": "superseded"
     },
     "sync:138:e11c6b59355b1d24d9ff7f1292d7cfb118efa2d9:169e945e56fb4d92982208d7a128c24d394580bb": {
       "severity": "ok",
@@ -1173,12 +1170,14 @@
       "status": "superseded"
     },
     "sync:160:d730acbde4bbe8321715c061f54b94571737566a:4e7d470b9cc5512d67ec1d207c1ad53c585cb861": {
+      "attempts": 1,
       "behind": 1,
       "head": "4e7d470b9cc5512d67ec1d207c1ad53c585cb861",
+      "next": 1798223782,
       "pr": 160,
       "severity": "pending",
       "since": 1798221918,
-      "status": "behind"
+      "status": "reserved"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
