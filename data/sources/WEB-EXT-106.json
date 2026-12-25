@@ -2,7 +2,8 @@
   "id": "WEB-EXT-106",
   "type": "external_reference",
   "title": {
-    "it": "British officials warn UK firms aiding Ukraine to brace for Russian sabotage attempts"
+    "it": "British officials warn UK firms aiding Ukraine to brace for Russian sabotage attempts",
+    "en": "British officials warn UK firms aiding Ukraine to brace for Russian sabotage attempts"
   },
   "publisher": "Associated Press",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S23 R04] S23 reference R04, published 2026-11-24."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "7c8fb77c1fee96fb",
+        "target_hash": "7c8fb77c1fee96fb"
+      }
+    }
   },
   "provenance": []
 }

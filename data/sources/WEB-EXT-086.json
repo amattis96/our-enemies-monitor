@@ -2,7 +2,8 @@
   "id": "WEB-EXT-086",
   "type": "external_reference",
   "title": {
-    "it": "Zelenskiy says Ukraine struck Crimea bridge in response to Russian attacks on infrastructure"
+    "it": "Zelenskiy says Ukraine struck Crimea bridge in response to Russian attacks on infrastructure",
+    "en": "Zelenskiy says Ukraine struck Crimea bridge in response to Russian attacks on infrastructure"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S17 R05] S17 reference R05, published 2026-11-17."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "1036c7b4c631a2d7",
+        "target_hash": "1036c7b4c631a2d7"
+      }
+    }
   },
   "provenance": []
 }

@@ -1,0 +1,36 @@
+{
+  "id": "G-0471",
+  "subject": "EC",
+  "predicate": "HA_PROPOSTO_PRESTITO_A",
+  "object": "UA",
+  "relation_class": "financial",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-048"
+  ],
+  "valid_from": "2026-11-18",
+  "valid_to": null,
+  "primary_url": "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en",
+  "caveat": {
+    "it": "Proposta legislativa fino a 45 miliardi di euro per il 2027: non è adottata né erogata.",
+    "en": "Legislative proposal of up to €45 billion for 2027: not adopted or disbursed."
+  },
+  "sources": [
+    "WEB-EXT-088"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "473a1c3907a4e139",
+        "target_hash": "51eba0553c536cbe"
+      }
+    }
+  },
+  "provenance": []
+}

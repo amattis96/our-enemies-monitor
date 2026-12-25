@@ -9,6 +9,10 @@ or deferred is listed in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md#status-
 authority of a serious political newspaper and the precision of a ministry
 crisis room, joined by one shared **evidence grammar**.
 
+**House rule (owner decision, 25 December 2026):** pages must feel modern and
+harmonious, like a current iOS app, never like a wiki or a printed table. See
+[Harmony](FOUNDATIONS.md#harmony).
+
 ## Documents
 
 | File | Content |

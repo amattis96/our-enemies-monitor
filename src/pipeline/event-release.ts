@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import { Event, type Source } from "../model/index.ts";
 import type { Flag } from "./diff.ts";
 import type { DataFile } from "./load.ts";
+import { localizedTexts, translationProblem } from "./translations.ts";
 
 const marker =
   /^AI-Event: Task C; reviewed_head=([a-f0-9]{40}); date=(\d{4}-\d{2}-\d{2}); primary=(WEB-EXT-\d{3}); crosscheck=(WEB-EXT-\d{3}); risk=ordinary; basis=(.{30,}); limits=(.{20,})$/;
@@ -66,6 +67,25 @@ export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
   );
 }
 
+/**
+ * The only edit allowed on a published AI-verified event: a first, complete
+ * machine English translation. Everything else must stay identical.
+ */
+export function onlyAddsMachineEnglish(before: string, after: string): boolean {
+  const old = Event.parse(JSON.parse(before));
+  const next = Event.parse(JSON.parse(after));
+  if (old.review.translations || localizedTexts(old).some((text) => text.en !== undefined)) {
+    return false;
+  }
+  if (next.review.translations?.en?.status !== "machine" || translationProblem(next) !== null) {
+    return false;
+  }
+  const stripped = structuredClone(next);
+  for (const text of localizedTexts(stripped)) delete text.en;
+  delete stripped.review.translations;
+  return isDeepStrictEqual(stripped, old);
+}
+
 export function releaseFlags(
   branch: string,
   touched: string[],
@@ -77,16 +97,22 @@ export function releaseFlags(
     { id, message, severity: "error", waivable: false },
   ];
   const release = branch.startsWith("agent/publish-EXT-");
+  const translated = new Set<string>();
   for (const file of before) {
     if (file.collection === "events" && JSON.parse(file.text).review?.status === "ai_verified") {
+      const now = after.find((f) => f.path === file.path);
+      if (now && onlyAddsMachineEnglish(file.text, now.text)) {
+        translated.add(file.path);
+        continue;
+      }
       return blocked(
         file.path,
-        "AI-verified event is frozen. Use the retraction register for suspension.",
+        "AI-verified event is frozen, except for a first machine English translation. Use the retraction register for suspension.",
       );
     }
   }
   for (const file of after) {
-    if (file.collection !== "events") continue;
+    if (file.collection !== "events" || translated.has(file.path)) continue;
     const raw = JSON.parse(file.text);
     if (raw.review?.status !== "ai_verified") continue;
     const next = Event.parse(raw);

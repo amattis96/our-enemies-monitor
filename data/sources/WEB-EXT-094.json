@@ -2,7 +2,8 @@
   "id": "WEB-EXT-094",
   "type": "external_reference",
   "title": {
-    "it": "Russia uses Danish criminal networks in assassination attempt on Danish soil"
+    "it": "Russia uses Danish criminal networks in assassination attempt on Danish soil",
+    "en": "Russia uses Danish criminal networks in assassination attempt on Danish soil"
   },
   "publisher": "Danish Security and Intelligence Service (PET)",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S20 R01] S20 reference R01, published 2026-11-20."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "cf1c2af9c8622457",
+        "target_hash": "cf1c2af9c8622457"
+      }
+    }
   },
   "provenance": []
 }

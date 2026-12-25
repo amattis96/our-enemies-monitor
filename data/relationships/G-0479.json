@@ -1,0 +1,36 @@
+{
+  "id": "G-0479",
+  "subject": "GB",
+  "predicate": "HA_SANZIONATO_RETI_DI_APPROVVIGIONAMENTO_PER",
+  "object": "RUMIC",
+  "relation_class": "legal",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-056"
+  ],
+  "valid_from": "2026-12-02",
+  "valid_to": null,
+  "primary_url": "https://www.gov.uk/government/news/uk-targets-kremlins-attempts-to-weaponise-space-with-new-round-of-sanctions",
+  "caveat": {
+    "it": "Qualificazione del governo britannico: riguarda una parte delle 17 voci, tra cui otto fornitori di beni della lista prioritaria del G7. Non è un accertamento giudiziario.",
+    "en": "Characterisation by the UK government: it concerns some of the 17 entries, including eight suppliers of goods on the G7 high priority list. It is not a judicial finding."
+  },
+  "sources": [
+    "WEB-EXT-112"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "e0bc5a77a6b2c786",
+        "target_hash": "d57dbef750173716"
+      }
+    }
+  },
+  "provenance": []
+}

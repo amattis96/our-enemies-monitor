@@ -119,7 +119,7 @@
     letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
     color: var(--ink-3);
-    border-bottom: 2px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
     background: transparent;
   }
   tbody tr:hover {
@@ -186,8 +186,7 @@
     border-bottom: 1px solid var(--rule);
   }
   .section-title {
-    border-top: var(--rule-heavy) solid var(--rule-strong);
-    padding-top: var(--space-3);
+    margin-bottom: var(--space-4);
   }
 
   /* Small code tags (source codes, IDs). */
@@ -297,8 +296,9 @@
     align-items: center;
     padding: var(--space-4);
     margin: var(--space-5) 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--paper-sunken);
     color: var(--ink);
   }
   @media (min-width: 760px) {
@@ -511,6 +511,21 @@
   .table-wrap {
     position: relative;
     overflow-x: auto;
+    margin-bottom: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-panel);
+    background: var(--paper-raised);
+  }
+  .table-wrap tr:last-child > :is(td, th):not(thead *) {
+    border-bottom: 0;
+  }
+  /* One surface is enough: a table inside a card adds no second frame. */
+  .card .table-wrap {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
   @media (max-width: 759px) {
     table.stack thead {
@@ -551,12 +566,11 @@
   .kpis {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--rule);
-    border: 1px solid var(--rule);
+    gap: var(--space-2);
   }
   @media (min-width: 760px) {
     .kpis {
+      gap: var(--space-3);
       grid-template-columns: repeat(3, 1fr);
     }
   }
@@ -566,10 +580,13 @@
     }
   }
   .kpis > * {
-    background: var(--paper-raised);
-    padding: 0.85rem 1rem;
+    padding: 0.85rem;
     text-decoration: none;
     color: var(--ink);
+  }
+  .kpis .kicker {
+    display: block;
+    line-height: 1.35;
   }
   .kpis b {
     display: block;
@@ -814,6 +831,7 @@
     font-size: var(--text-sm);
     color: var(--ink-2);
   }
+  .cite-this-page h2,
   .record-footer h2 {
     margin-top: 0;
     font-size: var(--text-lg);

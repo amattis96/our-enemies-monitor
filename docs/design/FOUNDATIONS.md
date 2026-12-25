@@ -152,9 +152,35 @@ always ship with icon + label and are never reused as data colours.
 - **Breakpoints:** 480 (large phone), 760 (tablet), 1024 (laptop), 1280
   (desktop), 1536 (wide). Design mobile first; test at 320 px.
 - **Touch targets:** at least 44 × 44 px on touch, 32 × 32 px with pointer.
-- **Rules as structure.** Press uses rules instead of boxes: heavy 3 px rule
-  above section titles, which also closes the masthead, hairlines between
-  items. Console uses boxes (panels) and hairline dividers.
+- **Space and cards as structure.** Sections are separated by space and a
+  serif title, not by heavy rules. Items that stand alone are cards; hairlines
+  only divide rows inside one surface.
+
+## Harmony
+
+Owner decision of 25 December 2026, for every page and component. The reference
+is the feel of a current iOS app (Claude for iOS): its calm, spacing and system
+corners, not its brand, colours or icons.
+
+1. **One corner family.** Every box is a superellipse from the radius tokens.
+   No square boxes and no circular approximations where the browser can do
+   better.
+2. **Concentric nesting.** Inner radius = outer radius − gap.
+3. **Separate surfaces.** Figures, entry points, events and stories are
+   separate cards with a gap, never cells joined by hairlines.
+4. **Tables only for tabular data,** always inside a `.table-wrap` panel, and
+   stacked on phones when there are more than three columns of text.
+5. **Air before lines.** Group with space first, a hairline second, a heavy
+   rule never. One surface is enough: no frame inside a frame without a
+   reason.
+6. **Aligned and consistent.** Same gap, padding and title position in sibling
+   cards; labels do not wrap at 402 px when a small change avoids it.
+7. **Evidence first.** Harmony never hides a level, a caveat, a review status
+   or a limit, and never lowers contrast below WCAG AA.
+
+`test/shape.test.ts` rejects literal radii, bordered boxes without a radius,
+tile grids joined by 1 px gaps and tables outside a panel. Look at every changed
+page at 402 px and 1280 px, in Chromium and in Safari for iOS.
 
 ## Space, shape, elevation, texture
 
@@ -169,11 +195,13 @@ always ship with icon + label and are never reused as data colours.
   Square icon buttons use `--radius-icon` and take the whole outline of an
   app icon. Circles (dots, legend markers) stay round. SVG boxes use
   `squirclePath()` in `web/src/lib/squircle.ts`.
-- **Radius:** tokens only, no literal values (tested); fallback in brackets. 0
-  for editorial surfaces; `--radius-1` 6 px (5) for stamps and tags;
+- **Radius:** tokens only, no literal values (tested); fallback in brackets.
+  `--radius-1` 6 px (5) for stamps and tags;
   `--radius-2` 16 px (13) for controls; `--radius-panel` 25 px (20) for cards
   and panels; `--radius-3` 35 px (28) for drawers and popovers; pill for
-  segmented controls and chips.
+  segmented controls and chips. Nested surfaces share one centre: each inner
+  radius is the outer one minus the gap (`--nest-*` in `tokens.css`, used by
+  the evidence board from the wooden frame down to the case-file cards).
 - **Elevation is paper, not glow:** `--shadow-1` (resting), `--shadow-2`
   (hover/popover), `--shadow-card` and `--shadow-lifted` for board cards.
   Dark mode deepens shadows instead of adding light halos.

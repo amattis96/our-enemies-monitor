@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "NPSA e Ministero della Difesa britannico: allerta per imprese che sostengono l'Ucraina"
+    "it": "NPSA e Ministero della Difesa britannico: allerta per imprese che sostengono l'Ucraina",
+    "en": "NPSA and UK Ministry of Defence: alert for companies supporting Ukraine"
   },
   "description": {
-    "it": "Le autorità britanniche hanno diffuso un avviso alle imprese che forniscono sostegno materiale alle forze armate ucraine, inclusa la filiera, motivandolo con l'aumento dei tentativi di sabotaggio attribuiti alla Russia contro strutture europee della difesa."
+    "it": "Le autorità britanniche hanno diffuso un avviso alle imprese che forniscono sostegno materiale alle forze armate ucraine, inclusa la filiera, motivandolo con l'aumento dei tentativi di sabotaggio attribuiti alla Russia contro strutture europee della difesa.",
+    "en": "The British authorities issued an alert to companies providing material support to the Ukrainian armed forces, including the supply chain, citing an increase in sabotage attempts attributed to Russia against European defence facilities."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "intelligence"
   ],
   "geography": {
-    "it": "Regno Unito; Europa"
+    "it": "Regno Unito; Europa",
+    "en": "United Kingdom; Europe"
   },
   "places": [],
   "evidence_note": {
-    "it": "E2: valutazione istituzionale riportata da MI5 e dal comunicato governativo britannico del 24 novembre, corroborati da AP per l'esistenza dell'avviso."
+    "it": "E2: valutazione istituzionale riportata da MI5 e dal comunicato governativo britannico del 24 novembre, corroborati da AP per l'esistenza dell'avviso.",
+    "en": "E2: institutional assessment reported by MI5 and by the UK government press release of 24 November, corroborated by AP as to the existence of the alert."
   },
   "evidence_level": "E2",
   "publisher": "MI5",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: L'allerta non dimostra un attacco contro ogni impresa destinataria. AP riporta l'avviso, non una conferma forense indipendente delle attribuzioni.",
       "Sidecar note: Candidate only; independent Task C verification required.",
       "AI-Event: Task C; reviewed_head=7cd3fb300a5a5f69453b03ccd21b16a336e9591d; date=2026-12-23; primary=WEB-EXT-105; crosscheck=WEB-EXT-106; risk=ordinary; basis=MI5/NPSA record confirms the joint alert, its intended recipients and protective-security purpose; limits=The Russian attribution remains an E2 institutional assessment and AP does not independently verify each underlying incident"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "93e7952e171870c2",
+        "target_hash": "daecfe9b59d34bcb"
+      }
+    }
   },
   "provenance": []
 }

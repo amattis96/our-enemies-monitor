@@ -2,7 +2,8 @@
   "id": "WEB-EXT-058",
   "type": "external_reference",
   "title": {
-    "it": "EU settles on five-nation group to speak for Europe at Ukraine peace talks"
+    "it": "EU settles on five-nation group to speak for Europe at Ukraine peace talks",
+    "en": "EU settles on five-nation group to speak for Europe at Ukraine peace talks"
   },
   "publisher": "Reuters",
   "files": [],
@@ -16,7 +17,14 @@
     "status": "needs_review",
     "notes": [
       "[ingest S12 R04] S12 reference R04, published 2026-11-13."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "31279010c207ce8a",
+        "target_hash": "31279010c207ce8a"
+      }
+    }
   },
   "provenance": []
 }

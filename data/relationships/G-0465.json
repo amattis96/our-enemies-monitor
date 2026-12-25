@@ -1,0 +1,36 @@
+{
+  "id": "G-0465",
+  "subject": "GRU",
+  "predicate": "E_INDICATO_DALLA_SICUREZZA_ESTONE_COME_MANDANTE_DI",
+  "object": "EXT-041",
+  "relation_class": "intelligence",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-041"
+  ],
+  "valid_from": null,
+  "valid_to": null,
+  "primary_url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonias-rapid-and-decisive-action-makes-it-increasingly-difficult",
+  "caveat": {
+    "it": "Attribuzione istituzionale, non sentenza; a quella data il procedimento penale è in corso.",
+    "en": "Institutional attribution, not a judgment; at that date criminal proceedings are ongoing."
+  },
+  "sources": [
+    "WEB-EXT-072"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "a8f428b5cac3f8f6",
+        "target_hash": "ed192f4a537e7d8b"
+      }
+    }
+  },
+  "provenance": []
+}
