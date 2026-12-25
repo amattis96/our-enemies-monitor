@@ -18,7 +18,7 @@ const graph = hypothesisGraph(getModel());
 const layout = layoutBoard(graph.nodes, graph.edges, { spacing: 100 });
 ---
 
-<Base title={c("Bacheca delle ipotesi (esplorativa)", "Hypotheses board (exploratory)")} lang={lang} wide>
+<Base title={c("Bacheca delle ipotesi (esplorativa)", "Hypotheses board (exploratory)")} lang={lang} description={choose(lang, "Vista esplorativa delle ipotesi aperte (E5) fra gli attori. I fili sono domande da verificare, non relazioni documentate.", "Exploratory view of open hypotheses (E5) between actors. Threads are questions to verify, not documented relationships.")} wide>
   <header class="page-head">
     <p class="kicker kicker-signal">{c("Ipotesi E5 · esplorativo", "Hypotheses E5 · exploratory")}</p>
     <h1>{c("Bacheca delle ipotesi", "Hypotheses board")}</h1>

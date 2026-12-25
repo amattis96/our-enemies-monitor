@@ -32,8 +32,8 @@ const ev = dossier.event;
   lang={lang}
   wide={true}
   description={c(
-    "Scheda di un evento classificato nel tema elezioni e influenza politica, con le relazioni pubbliche che lo citano e i loro livelli di evidenza.",
-    "Record of an event filed under the elections and political influence theme, with the public relationships citing it and their evidence levels.",
+    `${ev.id}, tema elezioni: relazioni pubbliche che citano «${textOf(ev.title, lang)}», con livello di evidenza.`,
+    `${ev.id}, elections theme: public relationships citing “${textOf(ev.title, lang)}”, with evidence levels.`,
   )}
 >
   <div class="lab-sheet">
