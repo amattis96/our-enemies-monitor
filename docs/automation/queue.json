@@ -39,11 +39,11 @@
       "status": "gap"
     },
     "A:2026-12-25": {
-      "packet": "c8b10eefabefdde14aabda11d754c2b144f87425",
-      "progress": "ready",
+      "packet": "14b20e6ae06200e8b5be4d67dd304ce0bb13d066",
+      "pr": 158,
       "severity": "pending",
-      "since": 1798251404,
-      "status": "partial"
+      "since": 1798275518,
+      "status": "waiting_for_source"
     },
     "A:2026-12-26": {
       "packet": "2f46ce757e2d06a9fc8c8ea4365d9a62d77d62a1",
