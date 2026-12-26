@@ -1,0 +1,48 @@
+{
+  "id": "EXT-060",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-17",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Romania: annuncio di nuovi tentativi di sabotaggio sventati"
+  },
+  "description": {
+    "it": "Il 17 dicembre le autorità rumene hanno annunciato nuovi tentativi di sabotaggio prevenuti contro obiettivi militari, industriali ed energetici, attribuendone il coordinamento a soggetti operanti dalla Russia."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "intelligence",
+    "energy"
+  ],
+  "geography": {
+    "it": "Romania"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato congiunto SRI e riscontro AP del 17 dicembre."
+  },
+  "evidence_level": "E2",
+  "publisher": "Serviciul Român de Informații",
+  "url": "https://www.sri.ro/articole/comunicat-de-presa-17-12-2026.html",
+  "sources": [
+    "S28",
+    "WEB-EXT-177",
+    "WEB-EXT-178"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S28 OEM-20261222-001] OEM-20261222-001 (S28). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-17; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: AP conferma la dichiarazione, non autonomamente le responsabilità. Indagini in corso. Secondo AP, Mosca ha negato il proprio coinvolgimento nell’incendio di Brașov e ha più volte respinto le accuse di sabotaggio in Europa; nessuna replica specifica individuata.",
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
