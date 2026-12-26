@@ -45,11 +45,10 @@
       "status": "awaiting_PR"
     },
     "A:2026-12-26": {
-      "packet": "2f46ce757e2d06a9fc8c8ea4365d9a62d77d62a1",
-      "progress": "ready",
+      "packet": "4e69cc3fd66fa1c6a6a8c8578e236e67cca830a0",
       "severity": "pending",
-      "since": 1798251404,
-      "status": "ready"
+      "since": 1798299502,
+      "status": "pending"
     },
     "ART-0011": {
       "evidence": "77d1dc120e97795b11d91734e5386b9568f9d524",
@@ -448,10 +447,11 @@
       "status": "superseded"
     },
     "ingest": {
-      "base": "c0e140886e71482cfa766c0be30643b6a0fecc98",
+      "head": "609ce56a57e8e4f8f341c34ee1b9556060801f27",
+      "pr": 168,
       "severity": "pending",
-      "since": 1798299349,
-      "status": "pending"
+      "since": 1798299502,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -479,11 +479,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-28-c0e140886e71482cfa766c0be30643b6a0fecc98:open": {
-      "attempts": 1,
-      "next": 1798301149,
+      "pr": 168,
       "severity": "pending",
-      "since": 1798299349,
-      "status": "reserved"
+      "since": 1798299502,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-28-c0e140886e71482cfa766c0be30643b6a0fecc98:stage": {
       "head": "609ce56a57e8e4f8f341c34ee1b9556060801f27",
@@ -583,7 +582,7 @@
       "status": "review_or_merge"
     },
     "pr:160": {
-      "head": "56edf233bde560a32938fe967be41bb9815fe983",
+      "head": "5a7a8a30cadaa5abe21049fab769dd3f4be73d7b",
       "severity": "pending",
       "since": 1798220801,
       "status": "review_or_merge"
@@ -610,6 +609,12 @@
       "head": "cbc86afced7366a11a4ab3228ef446c0122e0c56",
       "severity": "pending",
       "since": 1798249267,
+      "status": "review_or_merge"
+    },
+    "pr:168": {
+      "head": "609ce56a57e8e4f8f341c34ee1b9556060801f27",
+      "severity": "pending",
+      "since": 1798299408,
       "status": "review_or_merge"
     },
     "pr:88": {
@@ -1241,14 +1246,9 @@
       "status": "superseded"
     },
     "sync:160:c0e140886e71482cfa766c0be30643b6a0fecc98:56edf233bde560a32938fe967be41bb9815fe983": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "56edf233bde560a32938fe967be41bb9815fe983",
-      "next": 1798301149,
-      "pr": 160,
-      "severity": "pending",
-      "since": 1798299260,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798299502,
+      "status": "superseded"
     },
     "sync:160:d730acbde4bbe8321715c061f54b94571737566a:4e7d470b9cc5512d67ec1d207c1ad53c585cb861": {
       "severity": "ok",
