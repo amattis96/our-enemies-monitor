@@ -4,7 +4,7 @@ Recupero mirato dal 1º al 26 dicembre 2026. Copertura non esaustiva. Cutoff inv
 
 ## Confronto con l’archivio
 
-Dossier di lavoro #171. Confronto con la cronologia del dossier, EXT-035–059 e proposte S29–33. L’attacco, l’annuncio diplomatico e il bollettino comunale sono fatti distinti. Nessun nuovo record per il singolo ponte. DEC26-EVT-064 riguarda una notte successiva e resta fuori da questo lotto.
+Dossier di lavoro #171. Confronto con la cronologia del dossier, EXT-035–059 e proposte S29–33. Gli attacchi del 23, l’annuncio diplomatico, il bollettino comunale e il nuovo episodio riferito il 26 sono distinti. La segnalazione del 26 riguarda la fine della prima pausa e non ripete gli attacchi del 23.
 
 ## OEM-20261226-341 | Ucraina, attacchi alle infrastrutture prima della tregua natalizia
 
@@ -42,6 +42,18 @@ Si data il bollettino, non l’inizio dei disservizi. Il dato riguarda edifici, 
 
 DEC26-EVT-062. Targeted recovery only. No cutoff advancement.
 
+## OEM-20261226-344 | Kyiv riferisce nuovi attacchi dopo la prima tregua natalizia
+
+Il 26 dicembre la presidenza ucraina ha attribuito alla Russia nuovi attacchi contro una centrale e infrastrutture idriche a Kyiv. Secondo Associated Press, il sindaco ha segnalato l’attacco circa un’ora dopo la fine prevista della prima pausa.
+
+### Evidenze e limiti
+
+E2 · R06, R07 · R06, discorso del 26 dicembre alle 16:35, passaggio sulla centrale. R07, cronologia della segnalazione del sindaco e versione del ministero della Difesa russo.
+
+Si data la comunicazione ucraina. L’orario della segnalazione non determina quello di ogni impatto. Secondo AP, Mosca afferma di aver colpito una centrale al servizio dei militari. Non si presume una violazione della tregua né si dà per verificata la provenienza dei missili.
+
+DEC26-EVT-064. Targeted recovery only. No cutoff advancement.
+
 ## Riferimenti
 
 Titoli descrittivi in italiano. Consultazione del 26 dicembre 2026.
@@ -51,3 +63,5 @@ Titoli descrittivi in italiano. Consultazione del 26 dicembre 2026.
 - R03 | Associated Press via ITV News | 2026-12-23 | Attacchi in Ucraina alla vigilia della tregua natalizia | https://www.itv.com/news/2026-12-23/death-toll-in-hourslong-russian-barrage-on-ukraine-reaches-16
 - R04 | Amministrazione distrettuale di Dnipro, Kyiv | 2026-12-25 | Punti di riscaldamento nei quartieri di Kyiv senza fornitura di calore | https://dnipr.kyivcity.gov.ua/news/u-kyievi-rozghortaiut-punkty-obihrivu-v-raionakh-de-pislia-vorozhoi-ataky-vidsutnie-teplopostachannia
 - R05 | Hromadske | 2026-12-25 | Circa 2.100 condomini di Kyiv senza riscaldamento a Natale | https://hromadske.ua/en/kyyiv/276532-some-2100-kyiv-apartment-buildings-remain-without-heating-over-christmas
+- R06 | Presidenza ucraina | 2026-12-26 | Discorso del 26 dicembre sugli attacchi a Kyiv e sulle prospettive di nuovi raid | https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985
+- R07 | Associated Press via NY1 | 2026-12-26 | Nuovo attacco missilistico a Kyiv dopo la prima tregua | https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/26/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1-and-wounding-13
