@@ -46,8 +46,13 @@
     },
     "A:2026-12-26": {
       "packet": "4e69cc3fd66fa1c6a6a8c8578e236e67cca830a0",
+      "severity": "failed",
+      "since": 1798327997,
+      "status": "awaiting_PR"
+    },
+    "A:2026-12-27": {
       "severity": "pending",
-      "since": 1798299502,
+      "since": 1798327997,
       "status": "pending"
     },
     "ART-0011": {
@@ -652,6 +657,18 @@
       "head": "f9e9488e1c43158a036037f1969dc8580479b956",
       "severity": "pending",
       "since": 1798313800,
+      "status": "review_or_merge"
+    },
+    "pr:175": {
+      "head": "48b6870c09459b11cfa2cfbeab7177a43fb90212",
+      "severity": "pending",
+      "since": 1798315147,
+      "status": "review_or_merge"
+    },
+    "pr:176": {
+      "head": "4711d3a58ab3678367ae0ab63474b0cbe0bd734a",
+      "severity": "pending",
+      "since": 1798315177,
       "status": "review_or_merge"
     },
     "pr:88": {
