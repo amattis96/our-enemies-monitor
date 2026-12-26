@@ -60,6 +60,24 @@
       },
       "published": "2026-12-25",
       "url": "https://hromadske.ua/en/kyyiv/276532-some-2100-kyiv-apartment-buildings-remain-without-heating-over-christmas"
+    },
+    {
+      "key": "R06",
+      "publisher": "Presidenza ucraina",
+      "title": {
+        "it": "Discorso del 26 dicembre sugli attacchi a Kyiv e sulle prospettive di nuovi raid"
+      },
+      "published": "2026-12-26",
+      "url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985"
+    },
+    {
+      "key": "R07",
+      "publisher": "Associated Press via NY1",
+      "title": {
+        "it": "Nuovo attacco missilistico a Kyiv dopo la prima tregua"
+      },
+      "published": "2026-12-26",
+      "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/26/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1-and-wounding-13"
     }
   ],
   "operations": [
@@ -218,6 +236,64 @@
       },
       "contrary_evidence": {
         "it": "Si data il bollettino, non l’inizio dei disservizi. Il dato riguarda edifici, non persone o famiglie. La stampa riprende dati locali e non costituisce un secondo censimento."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-344",
+      "item": "OEM-20261226-344",
+      "sources": [
+        "R06",
+        "R07"
+      ],
+      "notes": [
+        "DEC26-EVT-064. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Kyiv riferisce nuovi attacchi dopo la prima tregua natalizia"
+      },
+      "description": {
+        "it": "Il 26 dicembre la presidenza ucraina ha attribuito alla Russia nuovi attacchi contro una centrale e infrastrutture idriche a Kyiv. Secondo Associated Press, il sindaco ha segnalato l’attacco circa un’ora dopo la fine prevista della prima pausa."
+      },
+      "date": {
+        "start": "2026-12-26",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-26",
+      "themes": [
+        "armed_conflict",
+        "energy"
+      ],
+      "geography": {
+        "it": "Kyiv, Ucraina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R06, discorso del 26 dicembre alle 16:35, passaggio sulla centrale. R07, cronologia della segnalazione del sindaco e versione del ministero della Difesa russo."
+      },
+      "publisher": "Presidenza ucraina",
+      "url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985",
+      "claims": {
+        "perpetrator": {
+          "text": {
+            "it": "La presidenza ucraina attribuisce gli attacchi alla Russia. AP riporta anche la rivendicazione russa limitata alla centrale."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R06",
+            "R07"
+          ]
+        },
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si data la comunicazione ucraina. L’orario della segnalazione non determina quello di ogni impatto. Secondo AP, Mosca afferma di aver colpito una centrale al servizio dei militari. Non si presume una violazione della tregua né si dà per verificata la provenienza dei missili."
       },
       "related": []
     }
