@@ -10,7 +10,7 @@ Il 17 dicembre le autorità rumene hanno annunciato nuovi tentativi di sabotaggi
 
 Comunicato congiunto SRI e riscontro AP del 17 dicembre.
 
-AP conferma la dichiarazione, non autonomamente le responsabilità. Indagini in corso. Mosca nega il precedente incendio e le accuse generali di sabotaggio; nessuna replica specifica individuata.
+AP conferma la dichiarazione, non autonomamente le responsabilità. Indagini in corso. Secondo AP, Mosca ha negato il proprio coinvolgimento nell’incendio di Brașov e ha più volte respinto le accuse di sabotaggio in Europa; nessuna replica specifica individuata.
 
 ### Confronto con l’archivio
 
