@@ -1,4 +1,4 @@
-# Production schedule · 21 December 2026
+# Production schedule · 26 December 2026
 
 Canonical for delivery tasks. Read back from ChatGPT Automations, Europe/Rome. All four enabled. The unrelated benchmark keeps the fifth slot. D remains paused. Do not act on #64 pending a separate 24 December decision.
 
@@ -69,3 +69,19 @@ Only an assigned verify can carry over for the next two Rome dates. Recompute th
 ## Task C article slots, 25 December 2026
 
 The first paragraph of the Task C prompt changed; the maintainer reports it updated in ChatGPT. The 04:30 and 15:30 slots take articles first. The other five take pending reviews first, then sources and ingest by PR age. Every run leaves a verdict comment, and a change to main or AGENTS.md no longer ends a review. Schedules, evidence rules and the conditions for READY_FOR_D are unchanged.
+
+## Task C runs in a fresh chat, 26 December 2026
+
+The active **C Review & Fix** task uses `thread_mode: new_chat` for every run, like C-EXT. The previous `existing_chat` task remains paused with its history intact. Only one copy is active. Both saved tasks have the same prompt and schedule shown above. The evidence requirements, article priorities, CI checks and merge permissions are unchanged.
+
+GitHub carries review state across runs. To resume a review, read the current rules on `main`, the open PRs, their HEADs, prior verdict comments and CI results. Recheck the evidence when the HEAD changes. A previous chat is unnecessary.
+
+The first three scheduled runs each posted a verdict (Europe/Rome). The outcomes below describe those runs only.
+
+| Slot | Review | Outcome |
+| --- | --- | --- |
+| 14:30 | [#138 · Fonte_27 ingest](https://github.com/amattis96/our-enemies-monitor/pull/138#issuecomment-8094242352) | `READY_FOR_D`. Auto-merged at 14:32. The event still required a separate release review. |
+| 15:30 | [#160 · ART-0015](https://github.com/amattis96/our-enemies-monitor/pull/160#issuecomment-8095516991) | Corrected both language versions and recorded `BLOCKED_EVIDENCE` for outstanding checks on R1, R3 and R8. |
+| 16:30 | [#158 · Fonte_28](https://github.com/amattis96/our-enemies-monitor/pull/158#issuecomment-8096601349) | Corrected the description of the Russian denial concerning Brașov. `READY_FOR_D`. Auto-merged at 16:32. |
+
+For future OEM tasks that can reconstruct their state from GitHub, prefer `new_chat` and measure progress through verdicts on the reviewed commits. These three runs show that reviews resumed after the switch. They do not establish why earlier runs stopped or justify migrating every existing task.
