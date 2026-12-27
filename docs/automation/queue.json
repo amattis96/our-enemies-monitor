@@ -39,10 +39,11 @@
       "status": "gap"
     },
     "A:2026-12-25": {
-      "packet": "14b20e6ae06200e8b5be4d67dd304ce0bb13d066",
-      "severity": "failed",
-      "since": 1798299260,
-      "status": "awaiting_PR"
+      "head": "5acca913d9235ad31d9a7b3a26e002951d05b559",
+      "pr": 186,
+      "severity": "ok",
+      "since": 1798387232,
+      "status": "merged"
     },
     "A:2026-12-26": {
       "packet": "4e69cc3fd66fa1c6a6a8c8578e236e67cca830a0",
@@ -210,7 +211,7 @@
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "19219d3c92509421ec8ef5ce35925f60ba09f9d1",
+      "sha": "18153dc9cbb819ab155000d002f8a5e054858023",
       "since": 1798385323,
       "status": "public_verified"
     },
@@ -239,16 +240,21 @@
       "since": 1798342463,
       "status": "superseded"
     },
+    "deploy:18153dc9cbb819ab155000d002f8a5e054858023": {
+      "run": 52133949850,
+      "severity": "ok",
+      "since": 1798387232,
+      "status": "deployed"
+    },
     "deploy:18a1ec1538331777cad76e82149b3e093135f4ef": {
       "severity": "ok",
       "since": 1797859343,
       "status": "superseded"
     },
     "deploy:19219d3c92509421ec8ef5ce35925f60ba09f9d1": {
-      "run": 52133155019,
       "severity": "ok",
-      "since": 1798386845,
-      "status": "deployed"
+      "since": 1798387232,
+      "status": "superseded"
     },
     "deploy:1b158d0cd665987265c5a0b9f450b773cd40dcd4": {
       "severity": "ok",
@@ -581,10 +587,9 @@
       "status": "superseded"
     },
     "ingest": {
-      "reason": "unexpected staging path or edit",
-      "severity": "failed",
-      "since": 1798386895,
-      "status": "failed"
+      "severity": "pending",
+      "since": 1798387232,
+      "status": "staging"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -859,6 +864,11 @@
       "since": 1798342463,
       "status": "superseded"
     },
+    "proof:18153dc9cbb819ab155000d002f8a5e054858023": {
+      "severity": "ok",
+      "since": 1798387232,
+      "status": "available"
+    },
     "proof:18a1ec1538331777cad76e82149b3e093135f4ef": {
       "severity": "ok",
       "since": 1797859343,
@@ -866,8 +876,8 @@
     },
     "proof:19219d3c92509421ec8ef5ce35925f60ba09f9d1": {
       "severity": "ok",
-      "since": 1798386845,
-      "status": "available"
+      "since": 1798387232,
+      "status": "superseded"
     },
     "proof:1b158d0cd665987265c5a0b9f450b773cd40dcd4": {
       "severity": "ok",
