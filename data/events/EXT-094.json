@@ -1,0 +1,47 @@
+{
+  "id": "EXT-094",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-04",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Francia e Regno Unito riuniscono i ministri sul contrasto alla flotta ombra"
+  },
+  "description": {
+    "it": "Francia e Regno Unito hanno presieduto a Parigi una conferenza ministeriale sul contrasto alla flotta ombra e all’elusione delle sanzioni contro la Russia. Vi ha partecipato anche l’Alta rappresentante dell’UE."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Parigi, Francia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, apertura del comunicato del 4 dicembre. R02, partecipazione del 4 documentata il 5 dicembre."
+  },
+  "evidence_level": "E1",
+  "publisher": "Governo britannico",
+  "url": "https://www.gov.uk/government/news/ministerial-conference-on-combatting-the-shadow-fleet-and-the-circumvention-of-sanctions",
+  "sources": [
+    "S39",
+    "WEB-EXT-254",
+    "WEB-EXT-255"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S39 OEM-20261227-391] OEM-20261227-391 (S39). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-04; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La conferenza documenta una posizione politica. Non si presume l’adozione di nuove designazioni, l’interdizione di singole navi o un effetto misurato sui proventi russi.",
+      "Sidecar note: DEC26-EVT-012. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
