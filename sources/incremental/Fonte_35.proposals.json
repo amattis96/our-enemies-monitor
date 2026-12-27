@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S35",
+    "file": "sources/incremental/Fonte_35_Israele_UE_USA_Gaza_2026-12-26.md",
+    "title": {
+      "it": "Fonte_35 | Israele, accesso umanitario e rapporti con UE e Stati Uniti | 2026-12-26"
+    },
+    "created_at": "2026-12-26",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "161d7f692104b22922b42fd8288a6667b925f7a8"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Knesset",
+      "title": {
+        "it": "Voto di fiducia al 38º governo e giuramento dei ministri"
+      },
+      "published": "2026-12-10",
+      "url": "https://main.knesset.gov.il/en/news/pressreleases/pages/press101226e.aspx"
+    },
+    {
+      "key": "R02",
+      "publisher": "The Times of Israel",
+      "title": {
+        "it": "Giuramento del nuovo primo ministro dopo il voto della Knesset"
+      },
+      "published": "2026-12-11",
+      "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/amp/"
+    },
+    {
+      "key": "R03",
+      "publisher": "OCHA",
+      "title": {
+        "it": "Appello del coordinatore ONU per aumentare gli aiuti a Gaza"
+      },
+      "published": "2026-12-14",
+      "url": "https://www.unocha.org/news/un-relief-chief-urges-immediate-action-seize-opening-more-aid-gaza"
+    },
+    {
+      "key": "R04",
+      "publisher": "Arab News",
+      "title": {
+        "it": "Il coordinatore ONU intravede uno spazio per aumentare gli aiuti invernali"
+      },
+      "published": "2026-12-14",
+      "url": "https://www.arabnews.com/middle-east/un-aid-chief-sees-opening-for-winter-aid-surge-in-gaza-as-new-israeli-government-takes-office-3016468"
+    },
+    {
+      "key": "R05",
+      "publisher": "Consiglio dell’Unione europea",
+      "title": {
+        "it": "Consiglio Affari esteri del 14 dicembre 2026"
+      },
+      "published": "2026-12-14",
+      "url": "https://www.consilium.europa.eu/en/meetings/fac/2026/12/14/"
+    },
+    {
+      "key": "R06",
+      "publisher": "Euronews",
+      "title": {
+        "it": "Kallas e il dialogo europeo con il nuovo governo israeliano"
+      },
+      "published": "2026-12-14",
+      "url": "https://www.euronews.com/2026/12/14/kallas-heads-to-israel-as-eu-seeks-reset-with-post-netanyahu-government"
+    },
+    {
+      "key": "R07",
+      "publisher": "Casa Bianca",
+      "title": {
+        "it": "Visita di lavoro del primo ministro israeliano"
+      },
+      "published": "2026-12-22",
+      "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-working-visit-with-the-prime-minister-of-the-state-of-israel/"
+    },
+    {
+      "key": "R08",
+      "publisher": "Reuters via Investing.com",
+      "title": {
+        "it": "Incontro tra i vertici statunitense e israeliano in Florida"
+      },
+      "published": "2026-12-22",
+      "url": "https://www.investing.com/news/world-news/trump-israels-eisenkot-to-meet-for-first-time-with-iran-and-gaza-on-agenda-5099551"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-351",
+      "item": "OEM-20261226-351",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-018. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Israele, fiducia al 38º governo"
+      },
+      "description": {
+        "it": "Il 10 dicembre la Knesset ha votato la fiducia al governo guidato da Gadi Eisenkot, succeduto a Benjamin Netanyahu. Il governo ha ottenuto 58 voti favorevoli e 50 contrari."
+      },
+      "date": {
+        "start": "2026-12-10",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-10",
+      "themes": [
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Gerusalemme"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, notizia parlamentare del 10 dicembre, voto e giuramento. R02, apertura del resoconto dell’11 dicembre."
+      },
+      "publisher": "Knesset",
+      "url": "https://main.knesset.gov.il/en/news/pressreleases/pages/press101226e.aspx",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "R01 consultato tramite estratto indicizzato, non in apertura diretta. R02 conferma il voto. La fiducia non implica una maggioranza assoluta dei seggi o previsioni sulla stabilità del governo."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-352",
+      "item": "OEM-20261226-352",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "DEC26-EVT-023. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Gaza, appello delle Nazioni Unite per aumentare gli aiuti invernali"
+      },
+      "description": {
+        "it": "In una dichiarazione datata 13 dicembre il coordinatore degli aiuti umanitari delle Nazioni Unite ha chiesto di aprire più valichi e aumentare le forniture di tende e materiali per i ripari a Gaza."
+      },
+      "date": {
+        "start": "2026-12-13",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-14",
+      "themes": [
+        "society_health",
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Striscia di Gaza"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03, dichiarazione del 13 pubblicata il 14, paragrafo sulle necessità. R04 riferisce lo stesso appello."
+      },
+      "publisher": "OCHA",
+      "url": "https://www.unocha.org/news/un-relief-chief-urges-immediate-action-seize-opening-more-aid-gaza",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La dichiarazione sul mancato nulla osta all’ingresso è la versione del coordinatore. R04 riprende la stessa fonte. Non si presume che gli aiuti richiesti siano stati consegnati."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-353",
+      "item": "OEM-20261226-353",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "DEC26-EVT-029. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il Consiglio Affari esteri discute le relazioni con il nuovo governo israeliano"
+      },
+      "description": {
+        "it": "Il 14 dicembre i ministri degli Esteri dell’UE hanno espresso ampio consenso sulla necessità di dialogare con il nuovo governo israeliano. Hanno ribadito la richiesta di accesso umanitario a Gaza e di sblocco delle entrate fiscali spettanti all’Autorità palestinese."
+      },
+      "date": {
+        "start": "2026-12-14",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-14",
+      "themes": [
+        "geopolitics_diplomacy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Bruxelles, Belgio"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R05, sezione sul Medio Oriente. R06, apertura e dichiarazioni di Kallas sul dialogo."
+      },
+      "publisher": "Consiglio dell’Unione europea",
+      "url": "https://www.consilium.europa.eu/en/meetings/fac/2026/12/14/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il resoconto descrive orientamenti politici. Non documenta un accordo vincolante, l’effettivo trasferimento delle entrate né la rimozione delle restrizioni."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-354",
+      "item": "OEM-20261226-354",
+      "sources": [
+        "R07",
+        "R08"
+      ],
+      "notes": [
+        "DEC26-EVT-054. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Visita di lavoro del primo ministro israeliano in Florida"
+      },
+      "description": {
+        "it": "Il 22 dicembre il presidente statunitense Donald Trump ha incontrato il primo ministro israeliano Gadi Eisenkot a Mar-a-Lago, in Florida. Tra i temi dell’incontro figuravano Gaza, Siria e Iran."
+      },
+      "date": {
+        "start": "2026-12-22",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-22",
+      "themes": [
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Palm Beach, Florida, Stati Uniti"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R07, titolo e data della pagina della Casa Bianca. R08, attacco da Palm Beach e secondo paragrafo sulla sede della visita."
+      },
+      "publisher": "Casa Bianca",
+      "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-working-visit-with-the-prime-minister-of-the-state-of-israel/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La località Washington nel dossier è rettificata sulla base di Reuters. La pagina della Casa Bianca documenta la visita, non il luogo. Le posizioni espresse dal presidente statunitense non sono trattate come impegni bilaterali."
+      },
+      "related": []
+    }
+  ]
+}
