@@ -1,0 +1,46 @@
+{
+  "id": "EXT-080",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-22",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Visita di lavoro del primo ministro israeliano in Florida"
+  },
+  "description": {
+    "it": "Il 22 dicembre il presidente statunitense Donald Trump ha incontrato il primo ministro israeliano Gadi Eisenkot a Mar-a-Lago, in Florida. Tra i temi dell’incontro figuravano Gaza, Siria e Iran."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Palm Beach, Florida, Stati Uniti"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R07, titolo e data della pagina della Casa Bianca. R08, attacco da Palm Beach e secondo paragrafo sulla sede della visita."
+  },
+  "evidence_level": "E1",
+  "publisher": "Casa Bianca",
+  "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-working-visit-with-the-prime-minister-of-the-state-of-israel/",
+  "sources": [
+    "S35",
+    "WEB-EXT-225",
+    "WEB-EXT-226"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S35 OEM-20261226-354] OEM-20261226-354 (S35). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-22; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La località Washington nel dossier è rettificata sulla base di Reuters. La pagina della Casa Bianca documenta la visita, non il luogo. Le posizioni espresse dal presidente statunitense non sono trattate come impegni bilaterali.",
+      "Sidecar note: DEC26-EVT-054. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

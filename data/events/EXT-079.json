@@ -1,0 +1,47 @@
+{
+  "id": "EXT-079",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-14",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Il Consiglio Affari esteri discute le relazioni con il nuovo governo israeliano"
+  },
+  "description": {
+    "it": "Il 14 dicembre i ministri degli Esteri dell’UE hanno espresso ampio consenso sulla necessità di dialogare con il nuovo governo israeliano. Hanno ribadito la richiesta di accesso umanitario a Gaza e di sblocco delle entrate fiscali spettanti all’Autorità palestinese."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Bruxelles, Belgio"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R05, sezione sul Medio Oriente. R06, apertura e dichiarazioni di Kallas sul dialogo."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’Unione europea",
+  "url": "https://www.consilium.europa.eu/en/meetings/fac/2026/12/14/",
+  "sources": [
+    "S35",
+    "WEB-EXT-223",
+    "WEB-EXT-224"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S35 OEM-20261226-353] OEM-20261226-353 (S35). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-14; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il resoconto descrive orientamenti politici. Non documenta un accordo vincolante, l’effettivo trasferimento delle entrate né la rimozione delle restrizioni.",
+      "Sidecar note: DEC26-EVT-029. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

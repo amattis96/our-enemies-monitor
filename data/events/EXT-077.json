@@ -1,0 +1,46 @@
+{
+  "id": "EXT-077",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-10",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Israele, fiducia al 38º governo"
+  },
+  "description": {
+    "it": "Il 10 dicembre la Knesset ha votato la fiducia al governo guidato da Gadi Eisenkot, succeduto a Benjamin Netanyahu. Il governo ha ottenuto 58 voti favorevoli e 50 contrari."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Gerusalemme"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, notizia parlamentare del 10 dicembre, voto e giuramento. R02, apertura del resoconto dell’11 dicembre."
+  },
+  "evidence_level": "E1",
+  "publisher": "Knesset",
+  "url": "https://main.knesset.gov.il/en/news/pressreleases/pages/press101226e.aspx",
+  "sources": [
+    "S35",
+    "WEB-EXT-219",
+    "WEB-EXT-220"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S35 OEM-20261226-351] OEM-20261226-351 (S35). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-10; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: R01 consultato tramite estratto indicizzato, non in apertura diretta. R02 conferma il voto. La fiducia non implica una maggioranza assoluta dei seggi o previsioni sulla stabilità del governo.",
+      "Sidecar note: DEC26-EVT-018. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
