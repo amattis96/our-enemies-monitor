@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S40",
+    "file": "sources/incremental/Fonte_40_Tecnologia_Difesa_DSA_2026-12-27.md",
+    "title": {
+      "it": "Fonte_40 | Comunicazioni satellitari, forniture militari e vigilanza sulle piattaforme | 2026-12-27"
+    },
+    "created_at": "2026-12-27",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "4e378770d012498d48840fae3c83abef281fee7f"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Consiglio dell’UE",
+      "title": {
+        "it": "Posizione sui servizi mobili satellitari"
+      },
+      "published": "2026-12-01",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/mobile-satellite-services-council-position-further-strengthens-eu-connectivity-and-security/"
+    },
+    {
+      "key": "R02",
+      "publisher": "Consiglio dell’UE",
+      "title": {
+        "it": "Consiglio telecomunicazioni del 1º dicembre"
+      },
+      "published": "2026-12-01",
+      "url": "https://www.consilium.europa.eu/en/meetings/tte/2026/12/01/"
+    },
+    {
+      "key": "R03",
+      "publisher": "Ministero della Difesa norvegese",
+      "title": {
+        "it": "Cooperazione tra Norvegia e Regno Unito"
+      },
+      "published": "2026-12-03",
+      "url": "https://www.regjeringen.no/en/whats-new/norway-and-the-united-kingdom-expand-defence-cooperation/id3195735/"
+    },
+    {
+      "key": "R04",
+      "publisher": "Governo britannico",
+      "title": {
+        "it": "Scelta norvegese degli AW101-600"
+      },
+      "published": "2026-12-03",
+      "url": "https://www.gov.uk/government/news/uk-jobs-and-security-boost-as-norway-chooses-british-helicopters-to-hunt-russian-submarines"
+    },
+    {
+      "key": "R05",
+      "publisher": "Governo britannico",
+      "title": {
+        "it": "Contratto di sviluppo per il progetto NYX"
+      },
+      "published": "2026-12-10",
+      "url": "https://www.gov.uk/government/news/apache-drone-loyal-wingmen-to-be-delivered-by-anduril-uk-as-defence-signs-latest-uncrewed-contract"
+    },
+    {
+      "key": "R06",
+      "publisher": "Reuters via Euronext",
+      "title": {
+        "it": "Anduril UK scelta per sviluppare droni per gli Apache"
+      },
+      "published": "2026-12-10",
+      "url": "https://live.euronext.com/en/financial-news/uk-picks-anduril-develop-apache-loyal-wingman-drones-0"
+    },
+    {
+      "key": "R07",
+      "publisher": "Elbit Systems",
+      "title": {
+        "it": "Due contratti per forniture alla Bundeswehr"
+      },
+      "published": "2026-12-17",
+      "url": "https://www.elbitsystems.com/news/elbit-systems-awarded-contracts-totaling-approximately-5-billion-supply-surface-surface"
+    },
+    {
+      "key": "R08",
+      "publisher": "Elbit Systems via SEC",
+      "title": {
+        "it": "Comunicazione societaria allegata al deposito statunitense"
+      },
+      "published": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1027664/000117891326005760/exhibit_1.htm"
+    },
+    {
+      "key": "R09",
+      "publisher": "Commissione europea",
+      "title": {
+        "it": "Sanzione a TikTok ai sensi del DSA"
+      },
+      "published": "2026-12-17",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf"
+    },
+    {
+      "key": "R10",
+      "publisher": "TikTok",
+      "title": {
+        "it": "Risposta alla decisione della Commissione europea"
+      },
+      "published": "2026-12-17",
+      "url": "https://newsroom.tiktok.com/tiktoks-response-to-the-european-commissions-decision-about-our-dsa-obligations?lang=en-150"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-401",
+      "item": "OEM-20261227-401",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-002. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il Consiglio adotta la posizione negoziale sui servizi mobili satellitari"
+      },
+      "description": {
+        "it": "I ministri delle telecomunicazioni dell’UE hanno concordato una posizione sulle regole per i servizi mobili satellitari nella banda armonizzata dei 2 GHz. Il Consiglio indica tra gli usi la continuità delle comunicazioni in caso di interruzione delle reti terrestri."
+      },
+      "date": {
+        "start": "2026-12-01",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-01",
+      "themes": [
+        "infrastructure_space",
+        "platforms_technology"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, prossimi passi, e R02, sezione sui servizi mobili satellitari, documentano la stessa seduta."
+      },
+      "publisher": "Consiglio dell’UE",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/mobile-satellite-services-council-position-further-strengthens-eu-connectivity-and-security/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Resta il negoziato con il Parlamento. Non si tratta di un regolamento definitivo né di una licenza assegnata."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-402",
+      "item": "OEM-20261227-402",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "DEC26-EVT-007. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Oslo sceglie gli AW101 per le nuove fregate"
+      },
+      "description": {
+        "it": "La Norvegia ha annunciato la scelta degli elicotteri antisommergibile AW101 per le nuove fregate. Londra indica la variante AW101-600, da costruire a Yeovil per operare con le Type 26."
+      },
+      "date": {
+        "start": "2026-12-03",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-03",
+      "themes": [
+        "industry_dependencies",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Norvegia e Regno Unito"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03, sezione sulla cooperazione antisommergibile, conferma la scelta. R04 specifica modello e luogo di produzione."
+      },
+      "publisher": "Ministero della Difesa norvegese",
+      "url": "https://www.regjeringen.no/en/whats-new/norway-and-the-united-kingdom-expand-defence-cooperation/id3195735/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La scelta degli elicotteri è distinta dalla precedente commessa per le fregate. Non si attestano consegne."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-403",
+      "item": "OEM-20261227-403",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "DEC26-EVT-020. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Londra affida ad Anduril UK lo sviluppo dei droni del progetto NYX"
+      },
+      "description": {
+        "it": "Il governo britannico ha annunciato un contratto da 27 milioni di sterline con Anduril UK per sviluppare velivoli autonomi destinati ad affiancare gli elicotteri Apache dell’esercito."
+      },
+      "date": {
+        "start": "2026-12-10",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-10",
+      "themes": [
+        "industry_dependencies",
+        "platforms_technology"
+      ],
+      "geography": {
+        "it": "Regno Unito"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R05 indica partner e importo in apertura. R06 riferisce lo stesso annuncio governativo."
+      },
+      "publisher": "Governo britannico",
+      "url": "https://www.gov.uk/government/news/apache-drone-loyal-wingmen-to-be-delivered-by-anduril-uk-as-defence-signs-latest-uncrewed-contract",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il contratto riguarda lo sviluppo. Non documenta l’entrata in servizio dei velivoli."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-404",
+      "item": "OEM-20261227-404",
+      "sources": [
+        "R07",
+        "R08"
+      ],
+      "notes": [
+        "DEC26-EVT-037. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Elbit annuncia due commesse per la Bundeswehr"
+      },
+      "description": {
+        "it": "Elbit Systems ha annunciato due contratti per circa 4,49 miliardi di euro complessivi. Il primo riguarda missili terra-terra nel quadro di un accordo tra Israele e Germania. Il secondo, affidato da Diehl Defence, comprende anche una linea di produzione in Germania."
+      },
+      "date": {
+        "start": "2026-12-17",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-17",
+      "themes": [
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Germania e Israele"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "E1 circoscritto all’annuncio. R07, primi paragrafi, e R08 riproducono la stessa dichiarazione del fornitore."
+      },
+      "publisher": "Elbit Systems",
+      "url": "https://www.elbitsystems.com/news/elbit-systems-awarded-contracts-totaling-approximately-5-billion-supply-surface-surface",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il deposito alla SEC non costituisce conferma indipendente. Importo e perimetro sono quelli dichiarati da Elbit. Non si attestano pagamenti, consegne o avvio della linea."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-405",
+      "item": "OEM-20261227-405",
+      "sources": [
+        "R09",
+        "R10"
+      ],
+      "notes": [
+        "DEC26-EVT-042. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "La Commissione sanziona TikTok per 1,91 miliardi di euro"
+      },
+      "description": {
+        "it": "La Commissione europea ha inflitto a TikTok una sanzione di 1,91 miliardi di euro ai sensi del Digital Services Act. Secondo la Commissione, la piattaforma ha trascurato i rischi legati alle funzionalità che incoraggiano un uso compulsivo, soprattutto per minori e adulti vulnerabili."
+      },
+      "date": {
+        "start": "2026-12-17",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-17",
+      "themes": [
+        "platforms_technology",
+        "society_health"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R09, IP/26/2854, pagina 1, documenta importo e motivazione. R10 riporta la posizione della società."
+      },
+      "publisher": "Commissione europea",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "TikTok contesta la decisione e annuncia ricorso ai giudici dell’UE. Non si presume che lo abbia già depositato o che la decisione sia definitiva."
+      },
+      "related": []
+    }
+  ]
+}
