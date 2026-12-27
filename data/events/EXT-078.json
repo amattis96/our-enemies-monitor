@@ -1,0 +1,47 @@
+{
+  "id": "EXT-078",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-13",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Gaza, appello delle Nazioni Unite per aumentare gli aiuti invernali"
+  },
+  "description": {
+    "it": "In una dichiarazione datata 13 dicembre il coordinatore degli aiuti umanitari delle Nazioni Unite ha chiesto di aprire più valichi e aumentare le forniture di tende e materiali per i ripari a Gaza."
+  },
+  "category": null,
+  "themes": [
+    "society_health",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Striscia di Gaza"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R03, dichiarazione del 13 pubblicata il 14, paragrafo sulle necessità. R04 riferisce lo stesso appello."
+  },
+  "evidence_level": "E1",
+  "publisher": "OCHA",
+  "url": "https://www.unocha.org/news/un-relief-chief-urges-immediate-action-seize-opening-more-aid-gaza",
+  "sources": [
+    "S35",
+    "WEB-EXT-221",
+    "WEB-EXT-222"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S35 OEM-20261226-352] OEM-20261226-352 (S35). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-14; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La dichiarazione sul mancato nulla osta all’ingresso è la versione del coordinatore. R04 riprende la stessa fonte. Non si presume che gli aiuti richiesti siano stati consegnati.",
+      "Sidecar note: DEC26-EVT-023. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
