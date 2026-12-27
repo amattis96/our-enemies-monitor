@@ -1,0 +1,53 @@
+{
+  "id": "EXT-070",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-18",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Mar Nero: tre navi mercantili colpite da droni presso Sulina, morto un comandante"
+  },
+  "description": {
+    "it": "Il 18 dicembre 2026 alcuni droni hanno colpito tre navi mercantili al largo di Sulina, in Romania: la petroliera Oris Sofi, la nave da carico GMA Sultan e la portacontainer Queen B II. Gli altri 13 membri dell'equipaggio della Oris Sofi sono stati soccorsi. Il corpo del comandante è stato ritrovato nei giorni successivi."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "infrastructure_space"
+  ],
+  "geography": {
+    "it": "Mar Nero, al largo di Sulina, Romania"
+  },
+  "places": [
+    "RO"
+  ],
+  "evidence_note": {
+    "it": "E2: il ministero della Difesa rumeno ha confermato che si trattava di droni aerei. Il ritrovamento del corpo è riferito dalla stampa turca, ripresa da Baird Maritime."
+  },
+  "evidence_level": "E2",
+  "publisher": "Baird Maritime",
+  "url": "https://www.bairdmaritime.com/security/emergency-services/search-and-rescue/oris-sofi-captain-drone-strike",
+  "sources": [
+    "S32",
+    "WEB-EXT-203",
+    "WEB-EXT-204",
+    "WEB-EXT-205"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S32 OEM-20261225-323] OEM-20261225-323 (S32). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-23; the date is that of the conduct.",
+      "Perpetrator claim (E2; WEB-EXT-205, WEB-EXT-203): Il presidente rumeno ha dichiarato il 19 dicembre che i droni erano russi e partiti dalla Crimea, in base alle traiettorie.",
+      "Impact claim (E2; WEB-EXT-203, WEB-EXT-204): Un morto, il comandante della Oris Sofi, e un incendio a bordo di almeno due navi.",
+      "Contrary evidence and uncertainty: Le autorità rumene discordano sulla posizione della Oris Sofi, dentro o appena fuori le acque territoriali. Il presidente cita le traiettorie come prova, ma i dati non sono pubblici. La Russia nega in generale di colpire Paesi della NATO. Le fonti discordano anche sull'incendio a bordo della Queen B II.",
+      "Context only, not a duplicate or causal link: EXT-043.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
