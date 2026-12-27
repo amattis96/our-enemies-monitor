@@ -447,19 +447,21 @@ describe("reconciliation edge cases", () => {
 
   it("keeps two events of one sidecar that share a statement URL (Fonte_34)", () => {
     const url = "https://example.org/statement";
+    // A date without archived events: the real titles enter data/ when Fonte_34 is imported.
+    const day = "1999-01-01";
     const reference = {
       key: "R90",
       title: { it: "Dichiarazione" },
       publisher: "Presidenza",
       url,
-      published: "2026-12-23",
+      published: day,
     };
     const make = (ref: string, title: string) =>
       event(ref, {
         url,
         sources: ["R90"],
         title: { it: title },
-        date: { start: "2026-12-23", end: null, precision: "day" },
+        date: { start: day, end: null, precision: "day" },
       });
     const attacks = make(
       "OEM-A-341",
