@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S45",
+    "file": "sources/incremental/Fonte_45_Aggiornamento_OSINT_2026-12-26.md",
+    "title": {
+      "it": "Fonte_45 | Aggiornamento OSINT mirato | 2026-12-26"
+    },
+    "created_at": "2026-12-26",
+    "coverage": {
+      "start": "2026-12-18",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S44",
+    "repository_commit": "237f03ab188916b357ca3c083c4ce98a28b335b7"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Romanian-Dutch Meeting at the 90th Airlift Base"
+      },
+      "publisher": "Ministero della Difesa rumeno",
+      "url": "https://english.mapn.ro/cpresa/6929_romanian-dutch-meeting-at-the-90th-airlift-base",
+      "published": "2026-12-21"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Romanian president blames Russia for drone strikes on ships in the Black Sea"
+      },
+      "publisher": "Reuters (Internazionale)",
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/19/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea",
+      "published": "2026-12-19"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-001",
+      "item": "OEM-20261226-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Tre mercantili colpiti presso Sulina: attribuzione istituzionale rumena"
+      },
+      "description": {
+        "it": "Il 18 dicembre tre mercantili sono stati colpiti nel Mar Nero presso Sulina. Il 19 dicembre la presidenza rumena ha attribuito gli attacchi alla Russia. Il Ministero della Difesa ha documentato il successivo confronto con i Paesi Bassi sulla sicurezza marittima."
+      },
+      "date": {
+        "start": "2026-12-18",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-21",
+      "themes": [
+        "armed_conflict",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Romania, Mar Nero, area di Sulina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Il comunicato ministeriale conferma gli attacchi al naviglio commerciale e il confronto bilaterale del 19 dicembre; Reuters riporta numero degli episodi e attribuzione presidenziale basata sulle traiettorie."
+      },
+      "publisher": "Ministero della Difesa rumeno",
+      "url": "https://english.mapn.ro/cpresa/6929_romanian-dutch-meeting-at-the-90th-airlift-base",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il comunicato non specifica numero o attribuzione dei singoli attacchi. Le prove tecniche non sono pubblicate nelle due fonti; Mosca nega di prendere di mira Stati NATO. Non dimostrata l'intenzione di colpire la Romania. La finestra originale non è esplicitata nell'ordine verify."
+      },
+      "related": []
+    }
+  ]
+}
