@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S36",
+    "file": "sources/incremental/Fonte_36_UE_Autonomia_Cloud_MATCH_2026-12-26.md",
+    "title": {
+      "it": "Fonte_36 | Autonomia economica europea, cloud, pagamenti e controlli sulle esportazioni | 2026-12-26"
+    },
+    "created_at": "2026-12-26",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "161d7f692104b22922b42fd8288a6667b925f7a8"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Commissione europea",
+      "title": {
+        "it": "Designazione dei servizi cloud di Amazon e Microsoft ai sensi del DMA"
+      },
+      "published": "2026-12-08",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act"
+    },
+    {
+      "key": "R02",
+      "publisher": "Reuters via Investing.com",
+      "title": {
+        "it": "Amazon e Microsoft soggette agli obblighi europei per i gatekeeper del cloud"
+      },
+      "published": "2026-12-08",
+      "url": "https://www.investing.com/news/stock-market-news/amazon-microsoft-ordered-to-comply-witheus-big-tech-gatekeeper-rules-5072750"
+    },
+    {
+      "key": "R03",
+      "publisher": "Commissione europea",
+      "title": {
+        "it": "DiversifyEU e resilienza delle catene di approvvigionamento"
+      },
+      "published": "2026-12-09",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2720/IP_26_2720_EN.pdf"
+    },
+    {
+      "key": "R04",
+      "publisher": "Agence Europe",
+      "title": {
+        "it": "La Commissione presenta DiversifyEU"
+      },
+      "published": "2026-12-10",
+      "url": "https://agenceurope.eu/en/bulletin/article/14000/1/with-diversifyeu-european-commission-embraces-the-language-of-power"
+    },
+    {
+      "key": "R05",
+      "publisher": "Consiglio dell’Unione europea",
+      "title": {
+        "it": "Accordo politico sull’euro digitale e sulle garanzie per il contante"
+      },
+      "published": "2026-12-10",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/"
+    },
+    {
+      "key": "R06",
+      "publisher": "ANSA",
+      "title": {
+        "it": "Accordo tra Parlamento europeo e Consiglio sull’euro digitale"
+      },
+      "published": "2026-12-10",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/10/accordo-tra-parlamento-europeo-e-consiglio-ue-ok-alleuro-digitale_a61d48a6-dad8-4628-8576-e5ad9ca8bbda.html"
+    },
+    {
+      "key": "R07",
+      "publisher": "Consiglio europeo",
+      "title": {
+        "it": "Dichiarazione del presidente Costa sul MATCH Act"
+      },
+      "published": "2026-12-21",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/"
+    },
+    {
+      "key": "R08",
+      "publisher": "Governo dei Paesi Bassi",
+      "title": {
+        "it": "Dichiarazione sul passaggio del MATCH Act al Congresso statunitense"
+      },
+      "published": "2026-12-21",
+      "url": "https://www.government.nl/documents/2026/12/21/statement-by-the-netherlands-on-the-passage-of-the-match-act"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-361",
+      "item": "OEM-20261226-361",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-014. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "La Commissione designa Amazon e Microsoft come gatekeeper per AWS e Azure"
+      },
+      "description": {
+        "it": "La Commissione europea ha designato Amazon per AWS e Microsoft per Azure come gatekeeper nel settore dei servizi cloud ai sensi del Digital Markets Act. Ha indicato sei mesi per adeguare i due servizi agli obblighi applicabili."
+      },
+      "date": {
+        "start": "2026-12-08",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-08",
+      "themes": [
+        "platforms_technology",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, apertura e sezione sui prossimi passi. R02, resoconto da Bruxelles e reazioni delle imprese."
+      },
+      "publisher": "Commissione europea",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La designazione riguarda i servizi indicati e non accerta un abuso. Reuters riporta che Amazon intende impugnare la decisione e che Microsoft contesta la valutazione del ruolo di Google Cloud."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-362",
+      "item": "OEM-20261226-362",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "DEC26-EVT-016. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "DiversifyEU, la Commissione presenta misure per diversificare le forniture"
+      },
+      "description": {
+        "it": "La Commissione europea ha presentato il pacchetto DiversifyEU. Le proposte includono uno strumento per diversificare le forniture, misure di difesa commerciale e ReadyEU per rispondere a pressioni economiche."
+      },
+      "date": {
+        "start": "2026-12-09",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-09",
+      "themes": [
+        "industry_dependencies",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03, IP/26/2720, prima pagina e sezioni sugli strumenti. R04, corrispondenza del 9 nel bollettino del 10 dicembre."
+      },
+      "publisher": "Commissione europea",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2720/IP_26_2720_EN.pdf",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L’adozione del pacchetto da parte della Commissione non equivale all’approvazione legislativa di ogni proposta. Restano da misurare gli effetti sulle dipendenze."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-363",
+      "item": "OEM-20261226-363",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "DEC26-EVT-017. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Accordo politico sull’euro digitale e sul ruolo del contante"
+      },
+      "description": {
+        "it": "Il Consiglio dell’UE e il Parlamento europeo hanno raggiunto un accordo politico sull’euro digitale e sul rafforzamento del ruolo del contante. La decisione sui tempi della prima emissione spetta alla BCE."
+      },
+      "date": {
+        "start": "2026-12-10",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-10",
+      "themes": [
+        "finance_sanctions",
+        "platforms_technology"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R05, apertura e prossimi passi. R06, resoconto ANSA del 10 dicembre sull’accordo."
+      },
+      "publisher": "Consiglio dell’Unione europea",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Al momento dell’annuncio restavano la finalizzazione e l’approvazione formale dei testi. Una sperimentazione non equivale all’emissione."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-364",
+      "item": "OEM-20261226-364",
+      "sources": [
+        "R07",
+        "R08"
+      ],
+      "notes": [
+        "DEC26-EVT-050. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il presidente del Consiglio europeo contesta i controlli extraterritoriali del MATCH Act"
+      },
+      "description": {
+        "it": "Dopo il voto del Congresso statunitense sul MATCH Act, il presidente del Consiglio europeo ha criticato il ricorso a controlli extraterritoriali sulle esportazioni. Anche il governo olandese ha difeso la propria autonomia nel definire tali controlli."
+      },
+      "date": {
+        "start": "2026-12-21",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-21",
+      "themes": [
+        "geopolitics_diplomacy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Unione europea, Paesi Bassi e Stati Uniti"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R07, primi due paragrafi. R08, dichiarazione diplomatica olandese del 21 dicembre, paragrafi 1–3."
+      },
+      "publisher": "Consiglio europeo",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si datano le reazioni europee. Costa riconosce obiettivi comuni di sicurezza economica con gli USA. Non si presume la promulgazione né si quantificano effetti commerciali."
+      },
+      "related": []
+    }
+  ]
+}
