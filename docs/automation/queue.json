@@ -210,7 +210,7 @@
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "af27c2a6e161deb0add3c637a0177be54157d5d5",
+      "sha": "6890b8ab76fe4d0e5be867ce804eaa2bb154a643",
       "since": 1798385323,
       "status": "public_verified"
     },
@@ -328,6 +328,12 @@
       "severity": "ok",
       "since": 1798385214,
       "status": "superseded"
+    },
+    "deploy:6890b8ab76fe4d0e5be867ce804eaa2bb154a643": {
+      "run": 52131511011,
+      "severity": "ok",
+      "since": 1798386057,
+      "status": "deployed"
     },
     "deploy:6d6fb7cd07be2fcac0dce955a25c0195a6d1601a": {
       "severity": "ok",
@@ -450,10 +456,9 @@
       "status": "superseded"
     },
     "deploy:af27c2a6e161deb0add3c637a0177be54157d5d5": {
-      "run": 52130939215,
       "severity": "ok",
-      "since": 1798385783,
-      "status": "deployed"
+      "since": 1798386057,
+      "status": "superseded"
     },
     "deploy:b03540242c74eaefa88e2e75a6a6870cd49ae5bb": {
       "severity": "ok",
@@ -561,10 +566,9 @@
       "status": "superseded"
     },
     "ingest": {
-      "reason": "unexpected staging path or edit",
-      "severity": "failed",
-      "since": 1798385854,
-      "status": "failed"
+      "severity": "pending",
+      "since": 1798386057,
+      "status": "staging"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -772,10 +776,9 @@
       "status": "closed"
     },
     "pr:180": {
-      "head": "f22c0e21db96cb1abf3e93be8c68d7a7fb4b85d2",
-      "severity": "pending",
-      "since": 1798365352,
-      "status": "review_or_merge"
+      "severity": "ok",
+      "since": 1798386057,
+      "status": "closed"
     },
     "pr:181": {
       "severity": "ok",
@@ -783,7 +786,7 @@
       "status": "closed"
     },
     "pr:182": {
-      "head": "ea4e9462b474428dace31878a9777b5267303350",
+      "head": "76842ba2c7127f535447e1c0ee35187a0903c34b",
       "severity": "pending",
       "since": 1798366603,
       "status": "review_or_merge"
@@ -933,6 +936,11 @@
       "since": 1798385214,
       "status": "superseded"
     },
+    "proof:6890b8ab76fe4d0e5be867ce804eaa2bb154a643": {
+      "severity": "ok",
+      "since": 1798386057,
+      "status": "available"
+    },
     "proof:6d6fb7cd07be2fcac0dce955a25c0195a6d1601a": {
       "severity": "ok",
       "since": 1797787053,
@@ -1055,8 +1063,8 @@
     },
     "proof:af27c2a6e161deb0add3c637a0177be54157d5d5": {
       "severity": "ok",
-      "since": 1798385783,
-      "status": "available"
+      "since": 1798386057,
+      "status": "superseded"
     },
     "proof:b03540242c74eaefa88e2e75a6a6870cd49ae5bb": {
       "severity": "ok",
