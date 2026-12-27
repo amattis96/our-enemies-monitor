@@ -71,6 +71,23 @@ function main(): void {
         body: String(c.body ?? ""),
         createdAt: String(c.created_at),
       }));
+    const facts = {
+      number: pr.number,
+      headRef: pr.head.ref,
+      headSha: pr.head.sha,
+      headRepo: pr.head.repo?.full_name ?? "",
+      baseRef: pr.base.ref,
+      draft: pr.draft,
+      labels: pr.labels.map((l) => l.name),
+      mergeableState: pr.mergeable_state,
+      comments,
+    };
+    // Without a ready handoff no other fact can lead to a merge or an update:
+    // skip their API calls. The named SHAs stand in for the commits here.
+    const named = comments.flatMap((c) => c.body.match(/\b[0-9a-f]{40}\b/g) ?? []);
+    if (parseHandoff(comments, owner, named).verdict !== "ready") {
+      return { ...facts, commits: [], files: null, reviewedFiles: null, checks: {} };
+    }
     const commits = api<Array<Array<{ sha: string }>>>(
       `repos/${repo}/pulls/${number}/commits?per_page=100`,
       true,
@@ -98,21 +115,7 @@ function main(): void {
       reviewedFiles = list.length >= 100 ? null : toChanges(list);
     }
 
-    return {
-      number: pr.number,
-      headRef: pr.head.ref,
-      headSha: pr.head.sha,
-      headRepo: pr.head.repo?.full_name ?? "",
-      baseRef: pr.base.ref,
-      draft: pr.draft,
-      labels: pr.labels.map((l) => l.name),
-      mergeableState: pr.mergeable_state,
-      comments,
-      commits,
-      files,
-      reviewedFiles,
-      checks,
-    };
+    return { ...facts, commits, files, reviewedFiles, checks };
   });
 
   const result = plan(mainCi, pulls, { repo, owner, canUpdate });
