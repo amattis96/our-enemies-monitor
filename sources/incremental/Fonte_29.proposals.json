@@ -18,21 +18,21 @@
   "references": [
     {
       "key": "R01",
+      "publisher": "Governo estone",
+      "published": "2026-11-20",
       "title": {
-        "it": "Estonia closed land border crossing points with Russia"
+        "it": "Government to suspend crossings at the Estonia–Russia road border"
       },
-      "publisher": "Police and Border Guard Board (PPA), Estonia",
-      "url": "https://www.politsei.ee/en/news/estonia-closed-land-border-crossing-points-with-russia-13981",
-      "published": "2026-11-30"
+      "url": "https://valitsus.ee/en/news/government-suspend-crossings-estonia-russia-road-border"
     },
     {
       "key": "R02",
+      "publisher": "ERR News",
+      "published": "2026-12-01",
       "title": {
-        "it": "The road border crossings between Estonia and Russia will be closed from 1 December"
+        "it": "Estonia closes land border crossing points with Russia"
       },
-      "publisher": "Police and Border Guard Board (PPA), Estonia",
-      "url": "https://www.politsei.ee/en/news/the-road-border-crossings-between-estonia-and-russia-will-be-closed-from-1-december-13972",
-      "published": "2026-11-26"
+      "url": "https://news.err.ee/1610211952/estonia-closes-land-border-crossing-points-with-russia"
     },
     {
       "key": "R03",
@@ -69,6 +69,15 @@
       "publisher": "OSW Centre for Eastern Studies",
       "url": "https://www.osw.waw.pl/en/publikacja/34491/pdf",
       "published": "2026-12-02"
+    },
+    {
+      "key": "R07",
+      "publisher": "Aiandus, ripresa del comunicato PPA del 30 novembre",
+      "published": "2026-12-01",
+      "title": {
+        "it": "Eesti sulges maismaapiiripunktid Venemaaga"
+      },
+      "url": "https://aiandus.ee/loe.php?id=41137"
     }
   ],
   "operations": [
@@ -82,7 +91,8 @@
         "R03",
         "R04",
         "R05",
-        "R06"
+        "R06",
+        "R07"
       ],
       "notes": [
         "Follow-up of EXT-042, which stays frozen as the correct record of the announcement.",
@@ -95,14 +105,14 @@
         "it": "Estonia: chiusi i valichi stradali con la Russia"
       },
       "description": {
-        "it": "Il 30 novembre 2026 alle 19 la polizia di frontiera estone ha chiuso i valichi di Narva, Koidula, Luhamaa e Saatse. Dal 1 dicembre persone e veicoli non possono più attraversarvi il confine con la Russia. La misura è a tempo indeterminato e il governo la riesaminerà dopo sei mesi. Il trasporto ferroviario di merci a Narva non è compreso."
+        "it": "Il 30 novembre 2026 alle 19 locali la polizia di frontiera estone ha chiuso i varchi stradali nelle località di Narva, Koidula, Luhamaa e Saatse. Il 1º dicembre i varchi non hanno riaperto. La sospensione del transito di persone e veicoli disposta dal governo prevede un riesame dopo sei mesi. Il traffico ferroviario di merci via Narva è escluso dalla misura."
       },
       "date": {
         "start": "2026-11-30",
         "end": null,
         "precision": "day"
       },
-      "published": "2026-11-30",
+      "published": "2026-11-20",
       "themes": [
         "eu_nato_response",
         "geopolitics_diplomacy"
@@ -114,27 +124,27 @@
         "EE"
       ],
       "evidence_note": {
-        "it": "E1: comunicato della polizia di frontiera estone sulla chiusura eseguita, coerente con l'avviso della dogana. ERR, Al Jazeera e OSW riportano la stessa misura. Il testo giuridico dell'ordine governativo non è stato consultato."
+        "it": "R01 documenta la decisione governativa con decorrenza dal 1º dicembre. R03 conferma l’esclusione del trasporto merci su rotaia. R02 e R07 documentano l’esecuzione alle 19 del 30 novembre, R05 riscontra l’orario a Narva. R07 è una ripubblicazione del testo estone della polizia, non una conferma indipendente."
       },
-      "publisher": "Police and Border Guard Board (PPA), Estonia",
-      "url": "https://www.politsei.ee/en/news/estonia-closed-land-border-crossing-points-with-russia-13981",
+      "publisher": "Governo estone",
+      "url": "https://valitsus.ee/en/news/government-suspend-crossings-estonia-russia-road-border",
       "claims": {
         "perpetrator": null,
         "sponsor": null,
         "motive": {
           "text": {
-            "it": "Secondo la polizia di frontiera e la dogana estoni, la chiusura mira a ridurre i rischi per la sicurezza provenienti dalla Russia."
+            "it": "Il governo estone e la dogana indicano come motivo la riduzione dei rischi per la sicurezza provenienti dalla Russia."
           },
           "evidence_level": "E2",
           "sources": [
-            "R02",
+            "R01",
             "R03"
           ]
         },
         "impact": null
       },
       "contrary_evidence": {
-        "it": "Il comunicato parla di tutti i valichi terrestri, ma dogana, ERR e OSW indicano che il traffico ferroviario di merci a Narva prosegue. La dogana elenca tre valichi, la polizia quattro includendo Saatse. Secondo ERR il ministro degli Esteri ha detto che la chiusura non è legata all'ultimo tentativo di sabotaggio, mentre EXT-042 riporta l'annuncio come risposta a quel caso. Nessuna notizia di riapertura trovata al 25 dicembre; le fonti consultate arrivano al 2 dicembre."
+        "it": "Il governo elenca cinque punti in quattro località, distinguendo Narva-1 e Narva-2. La dogana ne elenca tre senza Saatse. Non si deducono cinque nuove chiusure fisiche. R06 indica sei mesi, ma R01 prevede un riesame, senza riapertura automatica. R04 riporta che il ministro degli Esteri esclude un nesso con l’ultimo tentativo di sabotaggio. R06 accosta i fatti e EXT-042 registra l’annuncio come risposta al tentativo. La successione temporale non prova il nesso causale."
       },
       "related": [
         "EXT-041",
