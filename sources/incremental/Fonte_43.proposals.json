@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S43",
+    "file": "sources/incremental/Fonte_43_Predator_Zaporizhzhia_2026-12-27.md",
+    "title": {
+      "it": "Fonte_43 | Appello Predator ad Atene e rapporto ONU sui civili a Zaporižžja | 2026-12-27"
+    },
+    "created_at": "2026-12-27",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "4e378770d012498d48840fae3c83abef281fee7f"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "ERT News",
+      "title": {
+        "it": "Richiesta della procura sulle eccezioni difensive"
+      },
+      "published": "2026-12-21",
+      "url": "https://www.ertnews.gr/eidiseis/ellada/diki-gia-tis-ypoklopes-tin-aporripsi-ton-enstaseon-ton-katigoroumenon-proteine-i-eisaggeleas/?noamp=mobile"
+    },
+    {
+      "key": "R02",
+      "publisher": "Proson",
+      "title": {
+        "it": "Rigetto delle eccezioni nel processo di appello"
+      },
+      "published": "2026-12-21",
+      "url": "https://www.proson.gr/politiki/96841_diki-ypoklopon-aporrifthikan-oi-enstaseis-ton-katigoroymenon-ston-areio-pago-stin"
+    },
+    {
+      "key": "R03",
+      "publisher": "Anadolu",
+      "title": {
+        "it": "Resoconto del rigetto delle eccezioni nel caso Predator"
+      },
+      "published": "2026-12-21",
+      "url": "https://www.aa.com.tr/en/europe/greek-court-rejects-defense-objections-in-predator-spyware-trial/4166077"
+    },
+    {
+      "key": "R04",
+      "publisher": "Missione ONU di monitoraggio dei diritti umani in Ucraina",
+      "title": {
+        "it": "Vittime civili nella città di Zaporižžja tra giugno e novembre"
+      },
+      "published": "2026-12-22",
+      "url": "https://ukraine.un.org/en/327891-intensifying-russian-attacks-drive-increase-civilian-casualties-zaporizhzhia-city"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-431",
+      "item": "OEM-20261227-431",
+      "sources": [
+        "R02",
+        "R01",
+        "R03"
+      ],
+      "notes": [
+        "DEC26-EVT-052. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E3",
+      "title": {
+        "it": "Caso Predator, il collegio d’appello respinge le eccezioni difensive"
+      },
+      "description": {
+        "it": "Il 21 dicembre, nel processo di secondo grado sull’uso dello spyware Predator, la procura ha chiesto di respingere le eccezioni della difesa sull’atto di citazione. Secondo la stampa greca, il collegio ha accolto la richiesta, consentendo di procedere all’esame dei testimoni."
+      },
+      "date": {
+        "start": "2026-12-21",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-21",
+      "themes": [
+        "surveillance_spyware",
+        "justice"
+      ],
+      "geography": {
+        "it": "Atene, Grecia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R02, primo paragrafo delle 13:39, riferisce la decisione. R01, aggiornato alle 10:33, documenta solo la richiesta. R03, aggiornato il 22, riprende Kathimerini. Consultati tutti e tre i testi."
+      },
+      "publisher": "Proson",
+      "url": "https://www.proson.gr/politiki/96841_diki-ypoklopon-aporrifthikan-oi-enstaseis-ton-katigoroymenon-ston-areio-pago-stin",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Non è stato consultato il provvedimento giudiziario. Il rigetto delle eccezioni non decide il merito dell’appello, non identifica i mandanti e non dimostra l’inizio delle deposizioni quel giorno."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-432",
+      "item": "OEM-20261227-432",
+      "sources": [
+        "R04"
+      ],
+      "notes": [
+        "DEC26-EVT-053. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "La missione ONU pubblica un bilancio semestrale delle vittime civili a Zaporižžja"
+      },
+      "description": {
+        "it": "Il 22 dicembre la missione ONU di monitoraggio dei diritti umani in Ucraina ha riferito di almeno 117 civili uccisi e 985 feriti nella città di Zaporižžja dal 1º giugno al 30 novembre 2026. La missione collega il peggioramento della sicurezza dei civili all’intensificarsi degli attacchi delle forze russe."
+      },
+      "date": {
+        "start": "2026-12-22",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-22",
+      "themes": [
+        "armed_conflict",
+        "society_health"
+      ],
+      "geography": {
+        "it": "Zaporižžja, Ucraina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R04, primi due paragrafi del comunicato letto nel testo. E1 riguarda la pubblicazione del bilancio. La valutazione sugli attacchi è attribuita alla missione ONU."
+      },
+      "publisher": "Missione ONU di monitoraggio dei diritti umani in Ucraina",
+      "url": "https://ukraine.un.org/en/327891-intensifying-russian-attacks-drive-increase-civilian-casualties-zaporizhzhia-city",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il conteggio riguarda la città, non l’intera regione. I dati di dicembre erano ancora in verifica e sono esclusi. Le vittime non sono attribuite a un singolo attacco del 22 dicembre."
+      },
+      "related": []
+    }
+  ]
+}
