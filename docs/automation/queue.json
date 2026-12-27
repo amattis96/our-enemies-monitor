@@ -55,7 +55,7 @@
       "status": "blocked_review"
     },
     "A:2026-12-27": {
-      "head": "2f90b9e88c510f737dce8502ad86715b3ef63fe3",
+      "head": "668afbc70f0bcca4a91f6da5402cb93441c7c76f",
       "pr": 196,
       "severity": "pending",
       "since": 1798402323,
@@ -685,9 +685,10 @@
       "status": "superseded"
     },
     "ingest": {
+      "base": "96d98891e51092b42eda9499b607809682c5720e",
       "severity": "pending",
-      "since": 1798409079,
-      "status": "staging"
+      "since": 1798409134,
+      "status": "pending"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -798,6 +799,19 @@
       "severity": "ok",
       "since": 1798409079,
       "status": "superseded"
+    },
+    "ingest:agent/ingest-fonte-36-96d98891e51092b42eda9499b607809682c5720e:open": {
+      "attempts": 1,
+      "next": 1798410934,
+      "severity": "pending",
+      "since": 1798409134,
+      "status": "reserved"
+    },
+    "ingest:agent/ingest-fonte-36-96d98891e51092b42eda9499b607809682c5720e:stage": {
+      "head": "3885544dbcc6b71a905c24244ae376b525449095",
+      "severity": "ok",
+      "since": 1798409134,
+      "status": "staged"
     },
     "pr:104": {
       "severity": "ok",
@@ -1018,7 +1032,7 @@
       "status": "closed"
     },
     "pr:196": {
-      "head": "2f90b9e88c510f737dce8502ad86715b3ef63fe3",
+      "head": "668afbc70f0bcca4a91f6da5402cb93441c7c76f",
       "severity": "pending",
       "since": 1798402241,
       "status": "review_or_merge"
@@ -2012,14 +2026,9 @@
       "status": "superseded"
     },
     "sync:196:96d98891e51092b42eda9499b607809682c5720e:2f90b9e88c510f737dce8502ad86715b3ef63fe3": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "2f90b9e88c510f737dce8502ad86715b3ef63fe3",
-      "next": 1798410879,
-      "pr": 196,
-      "severity": "pending",
-      "since": 1798409079,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798409134,
+      "status": "superseded"
     },
     "sync:196:aefa455cecbc2afd7273aeda725157e52955cda0:ead77ef230f80fa92400e8332f0d6aef88526a97": {
       "severity": "ok",
@@ -2115,11 +2124,11 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "staging"
+        "status": "pending"
       },
       {
         "hours": 0,
-        "item": "sync:196:96d98891e51092b42eda9499b607809682c5720e:2f90b9e88c510f737dce8502ad86715b3ef63fe3",
+        "item": "ingest:agent/ingest-fonte-36-96d98891e51092b42eda9499b607809682c5720e:open",
         "reason": "",
         "status": "reserved"
       }
