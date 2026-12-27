@@ -1,0 +1,21 @@
+{
+  "id": "S44",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_44 | Aggiornamento OSINT mirato | 2026-12-25"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_44_Aggiornamento_OSINT_2026-12-25.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S44] Incremental source (coverage 2026-12-17–2026-12-25, created 2026-12-25, baseline S43, commit 768b3d1aef37edf7256df7122f1a1ea5add7c31a), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 1 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "EXT-113",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-23",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Violazione dello spazio aereo finlandese del 23 dicembre 2026"
+  },
+  "description": {
+    "it": "Il 25 dicembre le autorità finlandesi hanno comunicato che l'oggetto intercettato il 23 dicembre era con elevata probabilità un missile da crociera russo."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Finlandia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato della Presidenza sulla riunione straordinaria del comitato di politica estera e sicurezza; riscontro giornalistico originale del Washington Post e corroborazione Reuters e AP."
+  },
+  "evidence_level": "E2",
+  "publisher": "Presidenza della Repubblica finlandese",
+  "url": "https://www.presidentti.fi/tp-utvassa-esilla-23-12-2026-tapahtunut-alueloukkaus/",
+  "sources": [
+    "S44",
+    "WEB-EXT-291",
+    "WEB-EXT-292"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S44 OEM-20261225-001] OEM-20261225-001 (S44). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-25; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Indagine in corso. Non è dimostrata l'intenzionalità contro la Finlandia; la provenienza e la natura dell'oggetto restano valutazioni preliminari. La stampa riporta le dichiarazioni istituzionali, non una perizia autonoma.",
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
