@@ -1,0 +1,46 @@
+{
+  "id": "EXT-108",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-17",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "OCHA riferisce sulla distribuzione degli aiuti dopo le inondazioni a Gaza"
+  },
+  "description": {
+    "it": "Nel rapporto del 17 dicembre OCHA riferisce che gli aiuti di emergenza hanno raggiunto circa 10.800 delle 45.400 famiglie colpite dalle inondazioni valutate dal 2 dicembre tramite il meccanismo congiunto di distribuzione."
+  },
+  "category": null,
+  "themes": [
+    "society_health",
+    "armed_conflict"
+  ],
+  "geography": {
+    "it": "Striscia di Gaza"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R03, punti salienti. Il titolo del rapporto riporta il 17 dicembre, la pagina indica il 18 dicembre come data di pubblicazione."
+  },
+  "evidence_level": "E1",
+  "publisher": "OCHA oPt",
+  "url": "https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026",
+  "sources": [
+    "S42",
+    "WEB-EXT-282"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S42 OEM-20261227-422] OEM-20261227-422 (S42). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-18; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il denominatore comprende soltanto i nuclei valutati dal meccanismo congiunto. Non misura tutte le famiglie colpite a Gaza né quelle assistite da altre reti.",
+      "Sidecar note: DEC26-EVT-041. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
