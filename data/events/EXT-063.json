@@ -1,0 +1,52 @@
+{
+  "id": "EXT-063",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-20",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Germania: due arresti per un incendio pianificato contro un'azienda di componenti per droni"
+  },
+  "description": {
+    "it": "Il 20 dicembre 2026 due cittadini lettoni sono stati arrestati vicino a un'azienda nel circondario di Breisgau-Hochschwarzwald. Il giorno dopo il tribunale di Stoccarda ha disposto la custodia cautelare per il forte sospetto di preparazione congiunta di un reato terroristico. Gli inquirenti ritengono che progettassero un incendio doloso."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "justice",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Breisgau-Hochschwarzwald, Baden-Württemberg, Germania"
+  },
+  "places": [
+    "DE"
+  ],
+  "evidence_note": {
+    "it": "E2: comunicato del ministero dell'Interno del Baden-Württemberg e comunicato congiunto di procura generale di Stoccarda e polizia criminale, letto in una riproduzione. I due sono indagati, non condannati."
+  },
+  "evidence_level": "E2",
+  "publisher": "Ministero dell'Interno del Baden-Württemberg",
+  "url": "https://www.baden-wuerttemberg.de/de/service/alle-meldungen/meldung/pid/vorbereitung-eines-brandanschlags-auf-ein-unternehmen",
+  "sources": [
+    "S30",
+    "WEB-EXT-186",
+    "WEB-EXT-187"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S30 OEM-20261225-302] OEM-20261225-302 (S30). Update type NEW_JUDICIAL; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-22; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Le autorità non hanno indicato un mandante: la pista di potenze straniere è in esame, non accertata. Il ministero dice che l'azienda produce parti per droni usati in Ucraina; il comunicato degli inquirenti dice solo che gli indagati o i mandanti ne erano convinti. La versione degli indagati non è riportata.",
+      "Context only, not a duplicate or causal link: EXT-041.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "Sidecar note: No Russian sponsor is claimed: the authorities have not established one."
+    ]
+  },
+  "provenance": []
+}
