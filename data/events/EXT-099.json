@@ -1,0 +1,47 @@
+{
+  "id": "EXT-099",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-03",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Oslo sceglie gli AW101 per le nuove fregate"
+  },
+  "description": {
+    "it": "La Norvegia ha annunciato la scelta degli elicotteri antisommergibile AW101 per le nuove fregate. Londra indica la variante AW101-600, da costruire a Yeovil per operare con le Type 26."
+  },
+  "category": null,
+  "themes": [
+    "industry_dependencies",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Norvegia e Regno Unito"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R03, sezione sulla cooperazione antisommergibile, conferma la scelta. R04 specifica modello e luogo di produzione."
+  },
+  "evidence_level": "E1",
+  "publisher": "Ministero della Difesa norvegese",
+  "url": "https://www.regjeringen.no/en/whats-new/norway-and-the-united-kingdom-expand-defence-cooperation/id3195735/",
+  "sources": [
+    "S40",
+    "WEB-EXT-266",
+    "WEB-EXT-267"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S40 OEM-20261227-402] OEM-20261227-402 (S40). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-03; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La scelta degli elicotteri è distinta dalla precedente commessa per le fregate. Non si attestano consegne.",
+      "Sidecar note: DEC26-EVT-007. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
