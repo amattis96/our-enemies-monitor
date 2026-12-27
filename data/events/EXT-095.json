@@ -1,0 +1,48 @@
+{
+  "id": "EXT-095",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-08",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Sanzioni statunitensi sui trasporti petroliferi, due navi indicate come beni bloccati"
+  },
+  "description": {
+    "it": "L’OFAC ha annunciato misure contro operatori marittimi che il Tesoro statunitense collega al trasporto di prodotti petroliferi o petrolchimici iraniani. Le navi Salute Legend e Hao Fan sono state identificate come beni bloccati."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "energy"
+  ],
+  "geography": {
+    "it": "Stati Uniti, Iran"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R03, sezione sulle due navi. R04, voci SALUTE LEGEND e HAO FAN. R05, sintesi delle designazioni. E1 per l’atto, motivazione attribuita al Tesoro statunitense."
+  },
+  "evidence_level": "E1",
+  "publisher": "Dipartimento del Tesoro degli Stati Uniti",
+  "url": "https://home.treasury.gov/news/press-releases/sb0706",
+  "sources": [
+    "S39",
+    "WEB-EXT-256",
+    "WEB-EXT-257",
+    "WEB-EXT-258"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S39 OEM-20261227-392] OEM-20261227-392 (S39). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-08; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: I riferimenti derivano dall’atto statunitense. Non equivalgono a un accertamento giudiziario né a un sequestro fisico. Nessuna equivalenza automatica con le sanzioni UE o con la flotta ombra russa.",
+      "Sidecar note: DEC26-EVT-015. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
