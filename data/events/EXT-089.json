@@ -1,0 +1,47 @@
+{
+  "id": "EXT-089",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-02",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Il Consiglio definisce la sua posizione sulla trasparenza del lobbying estero"
+  },
+  "description": {
+    "it": "Il Consiglio dell’UE ha concordato il mandato negoziale sulla proposta di direttiva che mira ad armonizzare gli obblighi di trasparenza per le attività di rappresentanza di interessi svolte per conto di governi di paesi terzi."
+  },
+  "category": null,
+  "themes": [
+    "elections_influence",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, apertura e obiettivi, aggiornamento del 4 dicembre con il testo del mandato. R02, corrispondenza del 2 nel bollettino del 3."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’Unione europea",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/02/transparency-of-interest-representation-council-agrees-position-to-harmonise-rules-on-foreign-lobbying-campaigns/",
+  "sources": [
+    "S38",
+    "WEB-EXT-244",
+    "WEB-EXT-245"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S38 OEM-20261227-381] OEM-20261227-381 (S38). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-02; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il mandato non equivale all’adozione definitiva della direttiva. La rappresentanza di interessi non dimostra interferenze illecite.",
+      "Sidecar note: DEC26-EVT-004. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

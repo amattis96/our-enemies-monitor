@@ -1,0 +1,47 @@
+{
+  "id": "EXT-090",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-02",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Il Consiglio NATO-Ucraina esamina le esigenze invernali di Kyiv"
+  },
+  "description": {
+    "it": "Durante la riunione del Consiglio NATO-Ucraina, il ministro degli Esteri ucraino ha illustrato le necessità urgenti del Paese. Il segretario generale della NATO ha richiamato la necessità di sostenere la preparazione invernale."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Bruxelles, Belgio"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R03, paragrafo sul Consiglio NATO-Ucraina. R04, resoconto da Bruxelles delle dichiarazioni del ministro ucraino."
+  },
+  "evidence_level": "E1",
+  "publisher": "NATO",
+  "url": "https://www.nato.int/en/news-and-events/articles/news/2026/12/02/nato-foreign-ministers-address-security-challenges-and-strong-support-for-ukraine",
+  "sources": [
+    "S38",
+    "WEB-EXT-246",
+    "WEB-EXT-247"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S38 OEM-20261227-382] OEM-20261227-382 (S38). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-02; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Le fonti documentano la consultazione e le posizioni espresse. Nessuna consegna di aiuti è desunta dagli annunci.",
+      "Sidecar note: DEC26-EVT-006. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

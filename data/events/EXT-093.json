@@ -1,0 +1,48 @@
+{
+  "id": "EXT-093",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-25",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "La Finlandia indaga su una possibile violazione dello spazio aereo presso Porvoo"
+  },
+  "description": {
+    "it": "Il ministero della Difesa finlandese ha segnalato una sospetta violazione dello spazio aereo da parte di un velivolo militare russo nella serata del 25 dicembre. La Guardia di frontiera finlandese è incaricata dell’indagine."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Golfo di Finlandia, al largo di Porvoo"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R09, comunicato in svedese delle 22:21, Borgå è il nome svedese di Porvoo. R10, ricostruzione del 26 dicembre."
+  },
+  "evidence_level": "E2",
+  "publisher": "Ministero della Difesa finlandese",
+  "url": "https://valtioneuvosto.fi/sv/-/236553176/misstankt-krankning-av-territoriet-i-finska-viken",
+  "sources": [
+    "S38",
+    "WEB-EXT-252",
+    "WEB-EXT-253"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S38 OEM-20261227-385] OEM-20261227-385 (S38). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-25; the date is that of the conduct.",
+      "Perpetrator claim (E2; WEB-EXT-252, WEB-EXT-253): Il ministero finlandese sospetta il coinvolgimento di un velivolo delle forze armate russe. L’accertamento è in corso.",
+      "Contrary evidence and uncertainty: La stampa riprende la segnalazione istituzionale. Non si affermano una violazione accertata, una durata o un intento ostile. Episodio distinto dal missile del 23 dicembre.",
+      "Sidecar note: DEC26-EVT-063. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
