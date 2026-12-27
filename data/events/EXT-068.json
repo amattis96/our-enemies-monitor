@@ -1,0 +1,54 @@
+{
+  "id": "EXT-068",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-12",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Serbia: esplosioni nella fabbrica di esplosivi Prva Iskra a Barič"
+  },
+  "description": {
+    "it": "Il 12 dicembre 2026 una serie di esplosioni ha distrutto la fabbrica statale di esplosivi Prva Iskra a Barič, vicino a Belgrado. Al 22 dicembre i morti accertati erano almeno 20 e i feriti più di 1.700. L'indagine è affidata alla procura per la criminalità organizzata."
+  },
+  "category": null,
+  "themes": [
+    "industry_dependencies",
+    "justice"
+  ],
+  "geography": {
+    "it": "Barič, Serbia"
+  },
+  "places": [
+    "RS"
+  ],
+  "evidence_note": {
+    "it": "E2: fatti e bilancio riportati da RTÉ, Al Jazeera ed Euronews, che citano le autorità serbe. Nessun comunicato originale serbo è stato consultato. La causa non è stata accertata."
+  },
+  "evidence_level": "E2",
+  "publisher": "Euronews",
+  "url": "https://www.euronews.com/2026/12/23/drones-launched-on-russias-orders-caused-serbia-explosives-factory-blast-report-says",
+  "sources": [
+    "S32",
+    "WEB-EXT-197",
+    "WEB-EXT-198",
+    "WEB-EXT-199",
+    "WEB-EXT-200"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S32 OEM-20261225-321] OEM-20261225-321 (S32). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-23; the date is that of the conduct.",
+      "Impact claim (E2; WEB-EXT-197, WEB-EXT-198): Le fonti riferiscono almeno 20 morti, più di 1.700 feriti e gravi danni alle abitazioni circostanti.",
+      "Contrary evidence and uncertainty: Le autorità serbe non hanno comunicato la causa e non hanno escluso il sabotaggio. Il New York Times, citando funzionari statunitensi e alleati anonimi, riferisce di droni e di un ruolo del GRU, con elementi definiti preliminari. Mosca nega. Eurojust precisa di sostenere la cooperazione giudiziaria e di non esaminare le prove. Il bilancio è passato da 16 a 20 morti.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "Sidecar note: The press attribution to the GRU rests on anonymous officials: it stays in contrary_evidence and is not a claim.",
+      "Sidecar note: The factory explosion must not be labelled as sabotage until the investigation establishes a cause."
+    ]
+  },
+  "provenance": []
+}
