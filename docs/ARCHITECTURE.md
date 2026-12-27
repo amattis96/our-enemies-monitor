@@ -658,7 +658,10 @@ touching disk:
 
 - matches by ID, normalized entity names/aliases, event URL and date overlap
   plus title similarity, relationship triple, hypothesis type, and source URL
-  (an existing source is reused, not duplicated). It deduplicates **only
+  (an existing source is reused, not duplicated). Two events of the same
+  sidecar that share a URL, such as one statement reporting an attack and a
+  truce, are one event only if their titles also agree (similarity of at least
+  0.35). It deduplicates **only
   against `data/`**; an event `url` quoted in an archived Markdown that has no
   sidecar and is not registered as a corpus document (today Fonte_10 and
   Fonte_11) is a `conflict`;
