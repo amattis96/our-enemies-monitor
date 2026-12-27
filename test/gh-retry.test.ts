@@ -35,13 +35,21 @@ const CALLS_GH =
   /\bgh (api|pr|run|workflow)\b|"gh"|ops\/(supervisor|precheck|steps|acquisition)\.py|cli\/auto-merge\.ts|check:(pr|article-review)/;
 
 /** Install the wrapper around a fake gh that fails `failures` times, then run one call. */
-function call(args: string[], stderr: string, failures: number, input = "", budget = "300") {
+function call(
+  args: string[],
+  stderr: string,
+  failures: number,
+  input = "",
+  budget = "300",
+  resetIn: number | null = null,
+) {
   const root = mkdtempSync(path.join(tmpdir(), "gh-retry-"));
   const bin = path.join(root, "bin");
   mkdirSync(bin);
   writeFileSync(
     path.join(bin, "gh"),
     `#!/usr/bin/env bash
+if [[ "$*" == "api rate_limit"* ]]; then echo x >> "$ROOT/quota"; echo "$RESET"; exit 0; fi
 echo x >> "$ROOT/calls"
 body=$(cat)
 if (($(wc -l < "$ROOT/calls") <= FAILURES)); then echo partial; echo "$MESSAGE" >&2; exit 1; fi
@@ -58,6 +66,8 @@ echo "ok:$body"
     FAILURES: String(failures),
     MESSAGE: stderr,
     GH_RETRY_DELAY: "0",
+    GH_RETRY_SECONDARY: "0",
+    RESET: resetIn === null ? "" : String(Math.floor(Date.now() / 1000) + resetIn),
     GH_RETRY_BUDGET: budget,
   };
   const setup = spawnSync("bash", ["-e", "-c", installers[0]?.run ?? "exit 9"], { env });
@@ -107,6 +117,30 @@ describe("gh retry wrapper", () => {
     const r = call(["api", "repos/o/r/git/ref/heads/x"], "gh: Not Found (HTTP 404)", 9);
     expect(r).toMatchObject({ status: 1, calls: 1 });
     expect(r.stderr).toContain("HTTP 404");
+  });
+
+  // Run 52103667181: the installation quota ran out while 21 PRs were merged.
+  const PRIMARY = "gh: API rate limit exceeded for installation. (HTTP 403)";
+  const SECONDARY = "gh: You have exceeded a secondary rate limit. (HTTP 403)";
+
+  it("waits for the quota reset, for reads and refused writes", () => {
+    const read = call(["api", "repos/o/r/commits/main"], PRIMARY, 1, "", "300", 1);
+    expect(read).toMatchObject({ status: 0, calls: 2 });
+    expect(read.stderr).toMatch(/retrying in [1-3]s/);
+    const write = call(["api", "-X", "POST", "repos/o/r/x", "--input", "-"], SECONDARY, 1, "body");
+    expect(write).toMatchObject({ status: 0, stdout: "ok:body\n", calls: 2 });
+  });
+
+  it("stops at once when the reset is beyond the budget", () => {
+    const r = call(["api", "repos/o/r/commits/main"], PRIMARY, 99, "", "300", 1800);
+    expect(r).toMatchObject({ status: 1, calls: 1 });
+    expect(r.stderr).toContain("The next scheduled run resumes");
+    expect(r.stderr).toContain("rate limit exceeded");
+  });
+
+  it("does not mistake an ordinary 403 for a rate limit", () => {
+    const r = call(["api", "repos/o/r/x"], "gh: Resource not accessible (HTTP 403)", 9);
+    expect(r).toMatchObject({ status: 1, calls: 1 });
   });
 
   it("still fails when the outage outlasts the budget", () => {
