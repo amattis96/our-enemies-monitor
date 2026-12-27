@@ -1,0 +1,46 @@
+{
+  "id": "EXT-101",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-17",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Elbit annuncia due commesse per la Bundeswehr"
+  },
+  "description": {
+    "it": "Elbit Systems ha annunciato due contratti per circa 4,49 miliardi di euro complessivi. Il primo riguarda missili terra-terra nel quadro di un accordo tra Israele e Germania. Il secondo, affidato da Diehl Defence, comprende anche una linea di produzione in Germania."
+  },
+  "category": null,
+  "themes": [
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Germania e Israele"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1 circoscritto all’annuncio. R07, primi paragrafi, e R08 riproducono la stessa dichiarazione del fornitore."
+  },
+  "evidence_level": "E1",
+  "publisher": "Elbit Systems",
+  "url": "https://www.elbitsystems.com/news/elbit-systems-awarded-contracts-totaling-approximately-5-billion-supply-surface-surface",
+  "sources": [
+    "S40",
+    "WEB-EXT-270",
+    "WEB-EXT-271"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S40 OEM-20261227-404] OEM-20261227-404 (S40). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-17; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il deposito alla SEC non costituisce conferma indipendente. Importo e perimetro sono quelli dichiarati da Elbit. Non si attestano pagamenti, consegne o avvio della linea.",
+      "Sidecar note: DEC26-EVT-037. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

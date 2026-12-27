@@ -1,0 +1,47 @@
+{
+  "id": "EXT-098",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-01",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Il Consiglio adotta la posizione negoziale sui servizi mobili satellitari"
+  },
+  "description": {
+    "it": "I ministri delle telecomunicazioni dell’UE hanno concordato una posizione sulle regole per i servizi mobili satellitari nella banda armonizzata dei 2 GHz. Il Consiglio indica tra gli usi la continuità delle comunicazioni in caso di interruzione delle reti terrestri."
+  },
+  "category": null,
+  "themes": [
+    "infrastructure_space",
+    "platforms_technology"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, prossimi passi, e R02, sezione sui servizi mobili satellitari, documentano la stessa seduta."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’UE",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/mobile-satellite-services-council-position-further-strengthens-eu-connectivity-and-security/",
+  "sources": [
+    "S40",
+    "WEB-EXT-264",
+    "WEB-EXT-265"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S40 OEM-20261227-401] OEM-20261227-401 (S40). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-01; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Resta il negoziato con il Parlamento. Non si tratta di un regolamento definitivo né di una licenza assegnata.",
+      "Sidecar note: DEC26-EVT-002. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
