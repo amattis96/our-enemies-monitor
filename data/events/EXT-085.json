@@ -1,0 +1,47 @@
+{
+  "id": "EXT-085",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-02",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "La Commissione propone una revisione delle regole sulla sicurezza energetica"
+  },
+  "description": {
+    "it": "Il 2 dicembre la Commissione europea ha presentato proposte sulla sicurezza degli approvvigionamenti di gas, elettricità e combustibili liquidi. Tra le misure figurano un quadro comune per gas ed elettricità e una revisione degli obblighi sulle scorte petrolifere."
+  },
+  "category": null,
+  "themes": [
+    "energy",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, IP/26/2596, prima pagina, sezioni sul quadro comune e sulle scorte. R02, apertura e parte sui combustibili liquidi."
+  },
+  "evidence_level": "E1",
+  "publisher": "Commissione europea",
+  "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2596/IP_26_2596_EN.pdf",
+  "sources": [
+    "S37",
+    "WEB-EXT-235",
+    "WEB-EXT-236"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S37 OEM-20261226-371] OEM-20261226-371 (S37). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-02; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Si registra la presentazione delle proposte. Non si presume che gli obblighi precedenti siano già stati sostituiti o che le nuove misure evitino interruzioni.",
+      "Sidecar note: DEC26-EVT-003. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
