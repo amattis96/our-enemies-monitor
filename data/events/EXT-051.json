@@ -1,7 +1,7 @@
 {
   "id": "EXT-051",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-20",
     "end": null,
@@ -43,7 +43,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S21 OEM-20261123-001] OEM-20261123-001 (S21). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-22; the date is that of the conduct.",
@@ -53,7 +53,8 @@
       "Sidecar note: Un unico episodio con tre punti di caduta; non creare tre eventi.",
       "Sidecar note: Le identificazioni del 20 novembre sono preliminari; Reuters riporta il 22 novembre una successiva classificazione della procura, da verificare sull'atto originale.",
       "Sidecar note: Non inferire intenzionalità dalla coincidenza con esercitazioni alleate; nessuna responsabilità individuale accertata.",
-      "Secondary discrepancy, 2026-12-27: WEB-EXT-097, 20 November communique, provisionally described the Mołodycz object as a probable drone. WEB-EXT-098, 21 November update, confirms proceedings at all three sites. The Lublin prosecutor's 22 November original, opening findings paragraph (https://www.gov.pl/web/po-lublin/aktualny-stan-czynnosci-procesowych-w-sprawie-ujawnienia-obiektow-latajacych-na-na-terenie-wojewodztwa-lubelskiego-i-podkarpackiego-22112026-r), confirms that investigators found Kh-101 debris at all three sites and that further expert testing was planned. WEB-EXT-100 reports this update. The technical identification is left out of the public-facing account because the supported event is the fall of three objects and the investigation. WEB-EXT-099 is the government's statement on origin and its political assessment. The documents establish neither a launch unit nor intent."
+      "Secondary discrepancy, 2026-12-27: WEB-EXT-097, 20 November communique, provisionally described the Mołodycz object as a probable drone. WEB-EXT-098, 21 November update, confirms proceedings at all three sites. The Lublin prosecutor's 22 November original, opening findings paragraph (https://www.gov.pl/web/po-lublin/aktualny-stan-czynnosci-procesowych-w-sprawie-ujawnienia-obiektow-latajacych-na-na-terenie-wojewodztwa-lubelskiego-i-podkarpackiego-22112026-r), confirms that investigators found Kh-101 debris at all three sites and that further expert testing was planned. WEB-EXT-100 reports this update. The technical identification is left out of the public-facing account because the supported event is the fall of three objects and the investigation. WEB-EXT-099 is the government's statement on origin and its political assessment. The documents establish neither a launch unit nor intent.",
+      "AI-Event: Task C; reviewed_head=18153dc9cbb819ab155000d002f8a5e054858023; date=2026-12-27; primary=WEB-EXT-097; crosscheck=WEB-EXT-098; risk=ordinary; basis=The BBN briefing and the Lublin prosecution office confirm the three falls on 20 November and investigative activity the following day; limits=The 22 November technical update superseded the provisional classifications. Russian origin remains institutional attribution. Intent and launch responsibility are unresolved"
     ],
     "translations": {
       "en": {
