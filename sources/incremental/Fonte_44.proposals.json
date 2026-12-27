@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S44",
+    "file": "sources/incremental/Fonte_44_Aggiornamento_OSINT_2026-12-25.md",
+    "title": {
+      "it": "Fonte_44 | Aggiornamento OSINT mirato | 2026-12-25"
+    },
+    "created_at": "2026-12-25",
+    "coverage": {
+      "start": "2026-12-17",
+      "end": "2026-12-25"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S43",
+    "repository_commit": "768b3d1aef37edf7256df7122f1a1ea5add7c31a"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "TP-UTVA:ssa esillä 23.12.2026 tapahtunut alueloukkaus"
+      },
+      "publisher": "Presidenza della Repubblica finlandese",
+      "url": "https://www.presidentti.fi/tp-utvassa-esilla-23-12-2026-tapahtunut-alueloukkaus/",
+      "published": "2026-12-25"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Finland says it downed a suspected Russian cruise missile carrying explosives"
+      },
+      "publisher": "The Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/25/finland-says-it-downed-suspected-russian-cruise-missile-carrying-explosives/",
+      "published": "2026-12-25"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261225-001",
+      "item": "OEM-20261225-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Violazione dello spazio aereo finlandese del 23 dicembre 2026"
+      },
+      "description": {
+        "it": "Il 25 dicembre le autorità finlandesi hanno comunicato che l'oggetto intercettato il 23 dicembre era con elevata probabilità un missile da crociera russo."
+      },
+      "date": {
+        "start": "2026-12-23",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-25",
+      "themes": [
+        "armed_conflict",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Finlandia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Comunicato della Presidenza sulla riunione straordinaria del comitato di politica estera e sicurezza; riscontro giornalistico originale del Washington Post e corroborazione Reuters e AP."
+      },
+      "publisher": "Presidenza della Repubblica finlandese",
+      "url": "https://www.presidentti.fi/tp-utvassa-esilla-23-12-2026-tapahtunut-alueloukkaus/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Indagine in corso. Non è dimostrata l'intenzionalità contro la Finlandia; la provenienza e la natura dell'oggetto restano valutazioni preliminari. La stampa riporta le dichiarazioni istituzionali, non una perizia autonoma."
+      },
+      "related": []
+    }
+  ]
+}
