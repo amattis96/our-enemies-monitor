@@ -210,7 +210,7 @@
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "1b158d0cd665987265c5a0b9f450b773cd40dcd4",
+      "sha": "19219d3c92509421ec8ef5ce35925f60ba09f9d1",
       "since": 1798385323,
       "status": "public_verified"
     },
@@ -244,11 +244,16 @@
       "since": 1797859343,
       "status": "superseded"
     },
-    "deploy:1b158d0cd665987265c5a0b9f450b773cd40dcd4": {
-      "run": 52132631572,
+    "deploy:19219d3c92509421ec8ef5ce35925f60ba09f9d1": {
+      "run": 52133155019,
       "severity": "ok",
-      "since": 1798386595,
+      "since": 1798386845,
       "status": "deployed"
+    },
+    "deploy:1b158d0cd665987265c5a0b9f450b773cd40dcd4": {
+      "severity": "ok",
+      "since": 1798386845,
+      "status": "superseded"
     },
     "deploy:217b3fa7ea2df0643cc58b55bab6e29e359d96a5": {
       "severity": "ok",
@@ -576,10 +581,9 @@
       "status": "superseded"
     },
     "ingest": {
-      "reason": "unexpected staging path or edit",
-      "severity": "failed",
-      "since": 1798386655,
-      "status": "failed"
+      "severity": "pending",
+      "since": 1798386845,
+      "status": "staging"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -807,10 +811,9 @@
       "status": "closed"
     },
     "pr:184": {
-      "head": "58e32d086fd8ccc5bfeb733f14d105e3bf2d72f0",
-      "severity": "pending",
-      "since": 1798366884,
-      "status": "review_or_merge"
+      "severity": "ok",
+      "since": 1798386845,
+      "status": "closed"
     },
     "pr:88": {
       "severity": "ok",
@@ -860,10 +863,15 @@
       "since": 1797859343,
       "status": "superseded"
     },
+    "proof:19219d3c92509421ec8ef5ce35925f60ba09f9d1": {
+      "severity": "ok",
+      "since": 1798386845,
+      "status": "available"
+    },
     "proof:1b158d0cd665987265c5a0b9f450b773cd40dcd4": {
       "severity": "ok",
-      "since": 1798386595,
-      "status": "available"
+      "since": 1798386845,
+      "status": "superseded"
     },
     "proof:217b3fa7ea2df0643cc58b55bab6e29e359d96a5": {
       "severity": "ok",
