@@ -1,0 +1,48 @@
+{
+  "id": "EXT-111",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-21",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Caso Predator, il collegio d’appello respinge le eccezioni difensive"
+  },
+  "description": {
+    "it": "Il 21 dicembre, nel processo di secondo grado sull’uso dello spyware Predator, la procura ha chiesto di respingere le eccezioni della difesa sull’atto di citazione. Secondo la stampa greca, il collegio ha accolto la richiesta, consentendo di procedere all’esame dei testimoni."
+  },
+  "category": null,
+  "themes": [
+    "surveillance_spyware",
+    "justice"
+  ],
+  "geography": {
+    "it": "Atene, Grecia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R02, primo paragrafo delle 13:39, riferisce la decisione. R01, aggiornato alle 10:33, documenta solo la richiesta. R03, aggiornato il 22, riprende Kathimerini. Consultati tutti e tre i testi."
+  },
+  "evidence_level": "E3",
+  "publisher": "Proson",
+  "url": "https://www.proson.gr/politiki/96841_diki-ypoklopon-aporrifthikan-oi-enstaseis-ton-katigoroymenon-ston-areio-pago-stin",
+  "sources": [
+    "S43",
+    "WEB-EXT-287",
+    "WEB-EXT-288",
+    "WEB-EXT-289"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S43 OEM-20261227-431] OEM-20261227-431 (S43). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-21; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Non è stato consultato il provvedimento giudiziario. Il rigetto delle eccezioni non decide il merito dell’appello, non identifica i mandanti e non dimostra l’inizio delle deposizioni quel giorno.",
+      "Sidecar note: DEC26-EVT-052. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
