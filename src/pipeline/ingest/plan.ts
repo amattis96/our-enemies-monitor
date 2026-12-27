@@ -483,7 +483,11 @@ export function planIngest(file: ProposalFile, context: IngestContext): IngestPl
               })
               .map((other) => other.ref);
 
-          const match = matchEvent(operation, records<Event>("events"));
+          const match = matchEvent(
+            operation,
+            records<Event>("events"),
+            (id) => touched.get(id) === "create",
+          );
           if (match?.kind === "conflict") {
             done("conflict", match.id, match.reason);
             outcome.unapplied = unappliedAll(match.id);
@@ -954,13 +958,25 @@ export function planIngest(file: ProposalFile, context: IngestContext): IngestPl
 
 type EventProposal = Extract<Operation, { op: "create_event" }>;
 
+/**
+ * One official statement can document several events. Two operations of the
+ * same sidecar with the same URL are therefore the same event only when their
+ * titles also agree; against the archive, the URL alone stays decisive.
+ */
 function matchEvent(
   proposal: EventProposal,
   events: Event[],
+  createdHere: (id: string) => boolean,
 ): { kind: "duplicate" | "conflict"; id: string; reason: string } | null {
   if (proposal.url) {
     const url = normalizeUrl(proposal.url);
-    const same = events.find((e) => e.url !== null && normalizeUrl(e.url) === url);
+    const same = events.find(
+      (e) =>
+        e.url !== null &&
+        normalizeUrl(e.url) === url &&
+        (!createdHere(e.id) ||
+          textSimilarity(e.title.it, proposal.title.it) >= POSSIBLE_DUPLICATE_THRESHOLD),
+    );
     if (same) return { kind: "duplicate", id: same.id, reason: `same URL as ${same.id}` };
   }
   let best: { id: string; score: number } | null = null;
