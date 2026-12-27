@@ -103,3 +103,9 @@ Task A may collect three candidates, but only the first new one was verified: at
 - One packet still opens one source PR. Each operation passes the same checks as before, and Task C decides on each.
 
 With five slots per day this allows one collection and up to three verifications, plus one correction. The limit of three candidates, the prompts and the schedules are unchanged. Rollback by reverting the PR.
+
+## December 2026 source recovery
+
+The advisory planner and comment writer also recognize the exact descriptive branches for S29–S43 listed in `ops/test_december_precheck.py`. Use the dated `research/fonte-NN-YYYY-MM-DD` convention for subsequent sources. No change to merge eligibility, retirement, ingest order or release checks. The active-item sample in the acquisition order remains capped at 16. Treat `dedup_incomplete` as a warning to compare the remaining open sources.
+
+The active Task C schedule keeps the article slots at 04:30 and 15:30 Europe/Rome. An unchanged technical block or two consecutive stalled pending checks on the same HEAD defer selection for 12 hours from the latest handoff. New relevant evidence, a resolving precheck, completion of awaited checks or a changed HEAD restores eligibility. A main-only advance does not reset this delay. After expiry use ordinary age priority. Leave deferred PRs open and avoid duplicate handoffs. This scheduling rule does not override the independent 48-hour retirement policy.
