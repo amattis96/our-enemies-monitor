@@ -597,9 +597,10 @@
       "status": "superseded"
     },
     "ingest": {
-      "severity": "pending",
-      "since": 1798392896,
-      "status": "staging"
+      "reason": "unexpected staging path or edit",
+      "severity": "failed",
+      "since": 1798392949,
+      "status": "failed"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
