@@ -1,0 +1,47 @@
+{
+  "id": "EXT-109",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-21",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "L’ONU segnala un rischio per la sicurezza durante il ritiro di UNIFIL"
+  },
+  "description": {
+    "it": "Il responsabile delle operazioni di pace delle Nazioni Unite ha avvertito che il ritiro graduale dei caschi blu dopo la scadenza del mandato di UNIFIL potrebbe lasciare un vuoto di sicurezza nel sud del Libano."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "armed_conflict"
+  ],
+  "geography": {
+    "it": "Libano meridionale"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R04, estratto indicizzato dell’ONU, e R05, primi due paragrafi del dispaccio Reuters letto nel testo, riferiscono la valutazione del 21 dicembre."
+  },
+  "evidence_level": "E2",
+  "publisher": "ONU, operazioni di pace",
+  "url": "https://peacekeeping.un.org/en/news/real-risk-of-security-vacuum-as-un-peacekeepers-prepare-to-leave-lebanon",
+  "sources": [
+    "S42",
+    "WEB-EXT-283",
+    "WEB-EXT-284"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S42 OEM-20261227-423] OEM-20261227-423 (S42). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-21; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: È una previsione condizionata. La scadenza del mandato non coincide con la partenza di tutto il personale.",
+      "Sidecar note: DEC26-EVT-051. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

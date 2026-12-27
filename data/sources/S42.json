@@ -1,0 +1,21 @@
+{
+  "id": "S42",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_42 | Inchiesta israeliana, aiuti a Gaza e sicurezza in Libano | 2026-12-27"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_42_Israele_Gaza_Libano_2026-12-27.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S42] Incremental source (coverage 2026-12-01–2026-12-26, created 2026-12-27, baseline S28, commit 4e378770d012498d48840fae3c83abef281fee7f), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 4 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
