@@ -33,7 +33,7 @@ Only isolated jobs without checkout may post packet statuses and perform timeout
 
 ## Review preparation
 
-Prepare OEM work reads trusted main, GitHub metadata and untrusted PR blobs as data. It never checks out a PR. Isolated writers have separate permissions. The bot updates one OEM precheck per eligible PR after CI or Evidence diff requests and completions, with hourly recovery. It records file inventory, observed schema and IDs, check links, extracted HTTPS references and possible matches by URL or same-day title similarity of at least 0.65. This is advisory. Verify live SHA and CI before handoff. No change to merge authority.
+Prepare OEM work reads trusted main, GitHub metadata and untrusted PR blobs as data. It never checks out a PR. Isolated writers have separate permissions. The bot updates one OEM precheck per eligible PR after CI or Evidence diff completions, with hourly recovery. It records file inventory, observed schema and IDs, check links, extracted HTTPS references and possible matches by URL or same-day title similarity of at least 0.65. This is advisory. Verify live SHA and CI before handoff. No change to merge authority.
 
 Use one Verdict: line and HEAD: line. Only explicit BLOCKED_EVIDENCE or BLOCKED_HUMAN permit retirement. Narrative mentions are ignored for structured comments. Legacy unambiguous comments remain supported. Never convert an old comment to a different decision in place. Append a fresh handoff instead.
 
@@ -125,3 +125,13 @@ The same shape applies when Delivery refreshes or retires an ingest PR. A refres
 An open `agent/ingest-correction-EXT-NNN` PR no longer counts as a competing import: corrections and imports proceed independently.
 
 No review, evidence, publication or merge rule changed. Rollback by reverting the PR.
+
+## GitHub API quota and pipeline status, 27 December 2026
+
+On 27 December 21 PRs were merged in a few hours. The workflows share one hourly quota per token, and [run 52103667181](https://github.com/amattis96/our-enemies-monitor/actions/runs/52103667181) failed with "API rate limit exceeded for installation" (HTTP 403), which the retry step did not recognize. That day Prepare OEM work ran more than 360 times and Auto-merge more than 210.
+
+- **Retry:** a rate limit is recognized by its message. The step reads the reset time (this request is free) and waits for it, or 60 seconds for a secondary limit. Any other 403 stays permanent. If the wait exceeds the budget of the job, it stops without further calls and the next scheduled run resumes from the stored state. Every wait has up to 25% of jitter. A write refused by a rate limit was never applied, so it is repeated too.
+- **Fewer calls:** Prepare OEM work no longer starts when a check is requested, only when it completes. Auto-merge reads commits, files and checks only for PRs with a ready handoff. Without the files a PR can never be merged.
+- **Status:** `ops/status.py` reports, from main and the queue, the last source archived and imported, the last candidate, the latest published event, the last article, the site revision, the exhaustive cutoff, the end of targeted searches and every open item with its age and reason. It is in the summary of each Delivery run and under `status` in `queue.json`. It is a report, never an input for a decision.
+
+No permission, merge condition, review or publication rule changed. Rollback by reverting the PR.

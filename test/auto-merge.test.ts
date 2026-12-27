@@ -99,6 +99,9 @@ describe("decision", () => {
     expect(decidePull(pull(), ctx).action).toBe("merge");
   });
   it("skips drafts, holds, waivers and foreign heads", () => {
+    // Files are skipped only for PRs without a ready handoff. Unread files never merge.
+    expect(decidePull(pull({ files: null }), ctx).action).toBe("skip");
+    expect(decidePull(pull({ files: null, comments: [] }), ctx).action).toBe("wait");
     expect(decidePull(pull({ draft: true }), ctx).action).toBe("skip");
     expect(decidePull(pull({ labels: ["automerge:hold"] }), ctx).action).toBe("skip");
     expect(decidePull(pull({ labels: ["evidence-waiver"] }), ctx).action).toBe("skip");

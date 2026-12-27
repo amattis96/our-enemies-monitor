@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 from candidate import check_files, inventory
 from proof import verify
+import status
 from quarantine import eligible, exclusions, expired, verdict
 
 REPO = "amattis96/our-enemies-monitor"
@@ -248,7 +249,9 @@ class Supervisor:
         self.plan("pending", sum(r["severity"] == "pending" for r in self.rows.values()))
         self.plan("overdue", sum(r["status"] == "overdue" for r in self.rows.values()))
         if queue != self.old:
-            Path(os.environ["RUNNER_TEMP"], "queue.json").write_text(json.dumps({"queue": queue}, sort_keys=True, indent=2))
+            report = status.snapshot(self.root, self.rows, self.now)
+            Path(os.environ["RUNNER_TEMP"], "queue.json").write_text(
+                json.dumps({"queue": queue, "status": report}, sort_keys=True, indent=2))
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             print("changed=" + ("yes" if queue != self.old else "no"), file=out)
             print("blob=" + (self.blob or ""), file=out)
@@ -583,7 +586,8 @@ class Supervisor:
             for key in self.errors:
                 print("-", key, self.rows[key]["status"], file=out)
             print("## Delivery audit\n\nMain", self.base, "\n\nFailed or awaiting recovery:", len(self.errors),
-                  "\n\n[Queue](https://github.com/" + REPO + "/blob/" + STATE + "/" + FILE + ")", file=out)
+                  "\n\n[Queue](https://github.com/" + REPO + "/blob/" + STATE + "/" + FILE + ")\n", file=out)
+            print(status.markdown(status.snapshot(self.root, self.rows, self.now)), file=out)
 
 
 
