@@ -1,0 +1,47 @@
+{
+  "id": "EXT-106",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-18",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Ucraina e Moldova aprono gli ultimi due gruppi di capitoli negoziali con l’UE"
+  },
+  "description": {
+    "it": "Nelle rispettive conferenze di adesione, l’UE ha aperto con Ucraina e Moldova i negoziati sui gruppi 4 e 5, dedicati ad agenda verde e connettività sostenibile, risorse, agricoltura e coesione. Per entrambi i paesi sono così aperti tutti i 33 capitoli negoziali."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea, Ucraina e Moldova"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R05 conferma l’apertura per entrambi i paesi. R06, sezione sull’allargamento, documenta soltanto l’attesa espressa il 16 dicembre."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’UE",
+  "url": "https://www.consilium.europa.eu/en/press/news/20261218-moldova-and-ukraine-accession-conferences/",
+  "sources": [
+    "S41",
+    "WEB-EXT-278",
+    "WEB-EXT-279"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S41 OEM-20261227-414] OEM-20261227-414 (S41). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-18; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: L’apertura dei capitoli non equivale alla loro chiusura e non fissa una data di adesione.",
+      "Sidecar note: DEC26-EVT-044. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

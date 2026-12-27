@@ -1,0 +1,46 @@
+{
+  "id": "EXT-104",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-15",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Il Consiglio istituisce l’iniziativa europea di sicurezza e difesa nel Sahel"
+  },
+  "description": {
+    "it": "Il Consiglio dell’UE ha istituito EUSDI Sahel per sostenere le istituzioni di sicurezza e difesa di Mauritania e Ciad. Tra gli obiettivi figurano il contrasto ai gruppi armati terroristici e ai traffici illeciti."
+  },
+  "category": null,
+  "themes": [
+    "eu_nato_response",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Mauritania e Ciad"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R02, apertura e passaggio sulla pianificazione operativa, distingue istituzione e avvio."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’UE",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/sahel-council-establishes-a-new-eu-security-and-defence-initiative-in-mauritania-and-chad-to-support-their-security-needs/",
+  "sources": [
+    "S41",
+    "WEB-EXT-275"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S41 OEM-20261227-412] OEM-20261227-412 (S41). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-15; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Per l’avvio occorre una successiva decisione del Consiglio una volta completata la pianificazione. Non si presume alcun dispiegamento.",
+      "Sidecar note: DEC26-EVT-033. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

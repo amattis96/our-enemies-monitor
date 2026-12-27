@@ -1,0 +1,45 @@
+{
+  "id": "EXT-103",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-13",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Riunione ministeriale tra UE e Consiglio di cooperazione del Golfo"
+  },
+  "description": {
+    "it": "Alla trentesima riunione congiunta, i ministri dell’UE e del Consiglio di cooperazione del Golfo hanno discusso di sicurezza in Medio Oriente e nel Golfo, della situazione in Ucraina e della libertà di navigazione."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Bruxelles, Belgio"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, resoconto della riunione, conferma sede, data e temi discussi. Sostituisce la pagina audiovisiva DEC26-SRC-028 del dossier."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’UE",
+  "url": "https://www.consilium.europa.eu/en/meetings/international-ministerial-meetings/2026/12/13/",
+  "sources": [
+    "S41",
+    "WEB-EXT-274"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S41 OEM-20261227-411] OEM-20261227-411 (S41). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-13; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il resoconto documenta il confronto. Non attesta impegni operativi comuni o una posizione condivisa sull’Ucraina.",
+      "Sidecar note: DEC26-EVT-024. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
