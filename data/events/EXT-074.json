@@ -1,0 +1,48 @@
+{
+  "id": "EXT-074",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-23",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Kyiv annuncia tre finestre di tregua di 48 ore"
+  },
+  "description": {
+    "it": "Il 23 dicembre la presidenza ucraina ha indicato tre periodi di tregua di 48 ore durante le festività, con inizio previsto della prima pausa alle 23 di Kyiv. Il 24 dicembre sette leader europei hanno accolto gli annunci."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "armed_conflict"
+  ],
+  "geography": {
+    "it": "Ucraina"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, passaggio sui tre periodi di 48 ore. R02, primo capoverso. R03 documenta la prima pausa prevista."
+  },
+  "evidence_level": "E1",
+  "publisher": "Presidenza ucraina",
+  "url": "https://www.president.gov.ua/en/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945",
+  "sources": [
+    "S34",
+    "WEB-EXT-212",
+    "WEB-EXT-213",
+    "WEB-EXT-214"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S34 OEM-20261226-342] OEM-20261226-342 (S34). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-23; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La dichiarazione europea descrive la prima finestra come 24–26 dicembre. Si riporta l’orario di Kyiv come previsione attribuita, senza uniformare i calendari né affermare che le tregue siano state rispettate.",
+      "Sidecar note: DEC26-EVT-060. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

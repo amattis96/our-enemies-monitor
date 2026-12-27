@@ -1,0 +1,48 @@
+{
+  "id": "EXT-076",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-26",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Kyiv riferisce nuovi attacchi dopo la prima tregua natalizia"
+  },
+  "description": {
+    "it": "Il 26 dicembre la presidenza ucraina ha attribuito alla Russia nuovi attacchi contro una centrale e infrastrutture idriche a Kyiv. Secondo Associated Press, il sindaco ha segnalato l’attacco circa un’ora dopo la fine prevista della prima pausa."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "energy"
+  ],
+  "geography": {
+    "it": "Kyiv, Ucraina"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R06, discorso del 26 dicembre alle 16:35, passaggio sulla centrale. R07, cronologia della segnalazione del sindaco e versione del ministero della Difesa russo."
+  },
+  "evidence_level": "E2",
+  "publisher": "Presidenza ucraina",
+  "url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985",
+  "sources": [
+    "S34",
+    "WEB-EXT-217",
+    "WEB-EXT-218"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S34 OEM-20261226-344] OEM-20261226-344 (S34). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-26; the date is that of the conduct.",
+      "Perpetrator claim (E2; WEB-EXT-217, WEB-EXT-218): La presidenza ucraina attribuisce gli attacchi alla Russia. AP riporta anche la rivendicazione russa limitata alla centrale.",
+      "Contrary evidence and uncertainty: Si data la comunicazione ucraina. L’orario della segnalazione non determina quello di ogni impatto. Secondo AP, Mosca afferma di aver colpito una centrale al servizio dei militari. Non si presume una violazione della tregua né si dà per verificata la provenienza dei missili.",
+      "Sidecar note: DEC26-EVT-064. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
