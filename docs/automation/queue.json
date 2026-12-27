@@ -55,7 +55,7 @@
       "status": "blocked_review"
     },
     "A:2026-12-27": {
-      "head": "668afbc70f0bcca4a91f6da5402cb93441c7c76f",
+      "head": "f7a2a037cb1e50c0265391f8dee662dfedd03fcb",
       "pr": 196,
       "severity": "pending",
       "since": 1798402323,
@@ -106,142 +106,10 @@
       "status": "superseded"
     },
     "deploy": {
-      "events": {
-        "EXT-001": "withheld",
-        "EXT-002": "withheld",
-        "EXT-003": "withheld",
-        "EXT-004": "withheld",
-        "EXT-005": "withheld",
-        "EXT-006": "withheld",
-        "EXT-007": "withheld",
-        "EXT-008": "withheld",
-        "EXT-009": "withheld",
-        "EXT-010": "withheld",
-        "EXT-011": "withheld",
-        "EXT-012": "withheld",
-        "EXT-013": "withheld",
-        "EXT-014": "withheld",
-        "EXT-015": "withheld",
-        "EXT-016": "withheld",
-        "EXT-017": "withheld",
-        "EXT-018": "withheld",
-        "EXT-019": "withheld",
-        "EXT-020": "withheld",
-        "EXT-021": "withheld",
-        "EXT-022": "withheld",
-        "EXT-023": "withheld",
-        "EXT-024": "withheld",
-        "EXT-025": "withheld",
-        "EXT-026": "withheld",
-        "EXT-027": "withheld",
-        "EXT-028": "withheld",
-        "EXT-029": "withheld",
-        "EXT-030": "withheld",
-        "EXT-031": "withheld",
-        "EXT-032": "withheld",
-        "EXT-033": "withheld",
-        "EXT-034": "withheld",
-        "EXT-035": "withheld",
-        "EXT-036": "integrated",
-        "EXT-037": "integrated",
-        "EXT-038": "withheld",
-        "EXT-039": "withheld",
-        "EXT-040": "withheld",
-        "EXT-041": "withheld",
-        "EXT-042": "integrated",
-        "EXT-043": "withheld",
-        "EXT-044": "integrated",
-        "EXT-045": "integrated",
-        "EXT-046": "withheld",
-        "EXT-047": "withheld",
-        "EXT-048": "integrated",
-        "EXT-049": "integrated",
-        "EXT-050": "withheld",
-        "EXT-051": "integrated",
-        "EXT-052": "integrated",
-        "EXT-053": "integrated",
-        "EXT-054": "integrated",
-        "EXT-055": "withheld",
-        "EXT-056": "integrated",
-        "EXT-057": "integrated",
-        "EXT-058": "withheld",
-        "EXT-059": "withheld",
-        "EXT-060": "withheld",
-        "EXT-061": "withheld",
-        "EXT-062": "withheld",
-        "EXT-063": "withheld",
-        "EXT-064": "withheld",
-        "EXT-065": "withheld",
-        "EXT-066": "withheld",
-        "EXT-067": "withheld",
-        "EXT-068": "withheld",
-        "EXT-069": "withheld",
-        "EXT-070": "withheld",
-        "EXT-071": "withheld",
-        "EXT-072": "withheld",
-        "EXT-073": "withheld",
-        "EXT-074": "withheld",
-        "EXT-075": "withheld",
-        "EXT-076": "withheld",
-        "EXT-077": "withheld",
-        "EXT-078": "withheld",
-        "EXT-079": "withheld",
-        "EXT-080": "withheld"
-      },
-      "first_mismatch": false,
-      "paths": {
-        "articles/ART-0001/": "verified",
-        "articles/ART-0002/": "verified",
-        "articles/ART-0003/": "verified",
-        "articles/ART-0004/": "verified",
-        "articles/ART-0005/": "verified",
-        "articles/ART-0006/": "verified",
-        "articles/ART-0007/": "verified",
-        "articles/ART-0008/": "verified",
-        "articles/ART-0009/": "verified",
-        "articles/ART-0010/": "verified",
-        "articles/ART-0011/": "verified",
-        "articles/ART-0012/": "verified",
-        "articles/ART-0014/": "verified",
-        "articles/ART-0015/": "verified",
-        "data/v1/articles.json": "verified",
-        "data/v1/events.csv": "verified",
-        "data/v1/index.json": "verified",
-        "data/v1/manifest.json": "verified",
-        "data/v1/records/EXT-036.json": "verified",
-        "data/v1/records/EXT-037.json": "verified",
-        "data/v1/records/EXT-042.json": "verified",
-        "data/v1/records/EXT-044.json": "verified",
-        "data/v1/records/EXT-045.json": "verified",
-        "data/v1/records/EXT-048.json": "verified",
-        "data/v1/records/EXT-049.json": "verified",
-        "data/v1/records/EXT-051.json": "verified",
-        "data/v1/records/EXT-052.json": "verified",
-        "data/v1/records/EXT-053.json": "verified",
-        "data/v1/records/EXT-054.json": "verified",
-        "data/v1/records/EXT-056.json": "verified",
-        "data/v1/records/EXT-057.json": "verified",
-        "data/v1/withheld.json": "verified",
-        "en/articles/ART-0001/": "verified",
-        "en/articles/ART-0002/": "verified",
-        "en/articles/ART-0003/": "verified",
-        "en/articles/ART-0004/": "verified",
-        "en/articles/ART-0005/": "verified",
-        "en/articles/ART-0006/": "verified",
-        "en/articles/ART-0007/": "verified",
-        "en/articles/ART-0008/": "verified",
-        "en/articles/ART-0009/": "verified",
-        "en/articles/ART-0010/": "verified",
-        "en/articles/ART-0011/": "verified",
-        "en/articles/ART-0012/": "verified",
-        "en/articles/ART-0014/": "verified",
-        "en/articles/ART-0015/": "verified",
-        "timeline/": "verified"
-      },
-      "severity": "ok",
-      "sha": "96d98891e51092b42eda9499b607809682c5720e",
-      "since": 1798405601,
-      "status": "public_verified"
+      "run": 52179200040,
+      "severity": "pending",
+      "since": 1798409498,
+      "status": "waiting"
     },
     "deploy:019e2d5d12a7025ae3b09bd6d6a84a91996e52d9": {
       "severity": "ok",
@@ -691,9 +559,10 @@
       "status": "superseded"
     },
     "ingest": {
+      "base": "123ae1db8d40b23c0d82a635f46bfe28626eedb0",
       "severity": "pending",
-      "since": 1798409440,
-      "status": "staging"
+      "since": 1798409498,
+      "status": "pending"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -814,6 +683,19 @@
       "severity": "ok",
       "since": 1798409440,
       "status": "superseded"
+    },
+    "ingest:agent/ingest-fonte-37-123ae1db8d40b23c0d82a635f46bfe28626eedb0:open": {
+      "attempts": 1,
+      "next": 1798411298,
+      "severity": "pending",
+      "since": 1798409498,
+      "status": "reserved"
+    },
+    "ingest:agent/ingest-fonte-37-123ae1db8d40b23c0d82a635f46bfe28626eedb0:stage": {
+      "head": "464dacb446c64206ea94aa6343f43f8fdf40a6ab",
+      "severity": "ok",
+      "since": 1798409498,
+      "status": "staged"
     },
     "pr:104": {
       "severity": "ok",
@@ -1034,7 +916,7 @@
       "status": "closed"
     },
     "pr:196": {
-      "head": "668afbc70f0bcca4a91f6da5402cb93441c7c76f",
+      "head": "f7a2a037cb1e50c0265391f8dee662dfedd03fcb",
       "severity": "pending",
       "since": 1798402241,
       "status": "review_or_merge"
@@ -2008,14 +1890,9 @@
       "status": "superseded"
     },
     "sync:196:123ae1db8d40b23c0d82a635f46bfe28626eedb0:668afbc70f0bcca4a91f6da5402cb93441c7c76f": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "668afbc70f0bcca4a91f6da5402cb93441c7c76f",
-      "next": 1798411240,
-      "pr": 196,
-      "severity": "pending",
-      "since": 1798409440,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798409498,
+      "status": "superseded"
     },
     "sync:196:18d5f14975ad0af3e8d265aa36c6c04aed1411c6:03053398bd0f3e2786c88c096e647353ced84efd": {
       "severity": "ok",
@@ -2121,34 +1998,34 @@
         "status": "blocked_review"
       },
       {
+        "hours": 2,
+        "item": "pr:196",
+        "reason": "",
+        "status": "review_or_merge"
+      },
+      {
         "hours": 1,
         "item": "A:2026-12-27",
         "reason": "",
         "status": "pr_open"
       },
       {
-        "hours": 1,
-        "item": "pr:196",
-        "reason": "",
-        "status": "review_or_merge"
-      },
-      {
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "staging"
+        "status": "pending"
       },
       {
         "hours": 0,
-        "item": "sync:196:123ae1db8d40b23c0d82a635f46bfe28626eedb0:668afbc70f0bcca4a91f6da5402cb93441c7c76f",
+        "item": "ingest:agent/ingest-fonte-37-123ae1db8d40b23c0d82a635f46bfe28626eedb0:open",
         "reason": "",
         "status": "reserved"
       },
       {
         "hours": 0,
-        "item": "deploy:123ae1db8d40b23c0d82a635f46bfe28626eedb0",
+        "item": "deploy",
         "reason": "",
-        "status": "reserved"
+        "status": "waiting"
       }
     ],
     "candidates_waiting": 37,
@@ -2165,7 +2042,7 @@
     "published_events": 13,
     "site": {
       "commit": null,
-      "status": null
+      "status": "waiting"
     },
     "sources_waiting": [
       "S37",
