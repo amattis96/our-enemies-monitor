@@ -1,0 +1,47 @@
+{
+  "id": "EXT-059",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-17",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: adozione del 22º pacchetto di sanzioni e proroga triennale"
+  },
+  "description": {
+    "it": "Il Consiglio UE ha annunciato l'adozione del 22º pacchetto e la proroga delle sanzioni economiche fino a fine dicembre 2029."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea; Russia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato ufficiale del Consiglio del 17 dicembre; riscontro Reuters indicizzato sulla stessa decisione."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell'Unione europea",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+  "sources": [
+    "S27",
+    "WEB-EXT-168",
+    "WEB-EXT-169"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S27 OEM-20261221-001] OEM-20261221-001 (S27). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-17; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Reuters non accessibile in apertura diretta; disponibile il riepilogo indicizzato, che segnala una clausola di revisione a 12 mesi. Non verificati integralmente gli atti giuridici né gli effetti applicativi. Nessuna conclusione sull'efficacia delle misure.",
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
