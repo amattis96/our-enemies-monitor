@@ -1,0 +1,48 @@
+{
+  "id": "EXT-087",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-11",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Il Consiglio dell’UE annuncia l’adozione del regolamento sui medicinali critici"
+  },
+  "description": {
+    "it": "In un comunicato dell’11 dicembre il Consiglio dell’UE ha annunciato l’adozione del regolamento sui medicinali critici. Le misure puntano a diversificare le forniture, facilitare gli acquisti comuni e rafforzare la capacità produttiva europea."
+  },
+  "category": null,
+  "themes": [
+    "society_health",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R05, data, obiettivi e prossimi passi. R06, corrispondenza dell’11 nel bollettino del 12. R07, data e apertura della nota della Commissione."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’Unione europea",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/critical-medicines-act-council-adopts-new-rules-to-tackle-shortages/",
+  "sources": [
+    "S37",
+    "WEB-EXT-239",
+    "WEB-EXT-240",
+    "WEB-EXT-241"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S37 OEM-20261226-373] OEM-20261226-373 (S37). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-11; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La data della scheda riguarda il comunicato del Consiglio. Agence Europe colloca l’adozione l’11 dicembre, mentre la nota della Commissione datata 10 la presenta già come avvenuta. Non si fissa il giorno esatto del voto né si afferma l’entrata in vigore.",
+      "Sidecar note: DEC26-EVT-021. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
