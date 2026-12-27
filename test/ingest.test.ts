@@ -445,6 +445,51 @@ describe("reconciliation edge cases", () => {
     expect(plan.writes.map((w) => w.id)).toEqual(["S11"]);
   });
 
+  it("keeps two events of one sidecar that share a statement URL (Fonte_34)", () => {
+    const url = "https://example.org/statement";
+    const reference = {
+      key: "R90",
+      title: { it: "Dichiarazione" },
+      publisher: "Presidenza",
+      url,
+      published: "2026-12-23",
+    };
+    const make = (ref: string, title: string) =>
+      event(ref, {
+        url,
+        sources: ["R90"],
+        title: { it: title },
+        date: { start: "2026-12-23", end: null, precision: "day" },
+      });
+    const attacks = make(
+      "OEM-A-341",
+      "Ucraina, attacchi alle infrastrutture prima della tregua natalizia",
+    );
+    const truce = make("OEM-A-342", "Kyiv annuncia tre finestre di tregua di 48 ore");
+    const input = sidecar([attacks, truce], [reference]);
+    const plan = planIngest(input, context());
+    expect(plan.operations.map((o) => o.classification)).toEqual(["new", "new"]);
+    expect(new Set(plan.operations.map((o) => o.id)).size).toBe(2);
+
+    // The same title is still one event, and a rerun plans nothing.
+    const repeated = planIngest(
+      sidecar([attacks, { ...truce, title: attacks.title }], [reference]),
+      context(),
+    );
+    expect(repeated.operations[1]?.classification).not.toBe("new");
+    const again = planIngest(input, context({ dataset: afterPlan(plan) }));
+    expect(again.writes).toHaveLength(0);
+
+    // Against an event already archived the URL alone decides, as before.
+    const other = sidecar([truce], [reference]);
+    other.source = { ...other.source, code: "S12", file: "sources/incremental/Fonte_12_test.md" };
+    const later = planIngest(
+      other,
+      context({ dataset: afterPlan(planIngest(sidecar([attacks], [reference]), context())) }),
+    );
+    expect(later.operations[0]?.classification).not.toBe("new");
+  });
+
   it("flags conflicts instead of overwriting", () => {
     const ext031 = dataset.events.find((e) => e.id === "EXT-031");
     const plan = planIngest(
