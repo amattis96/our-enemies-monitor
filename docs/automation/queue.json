@@ -576,9 +576,10 @@
       "status": "superseded"
     },
     "ingest": {
-      "severity": "pending",
-      "since": 1798386595,
-      "status": "staging"
+      "reason": "unexpected staging path or edit",
+      "severity": "failed",
+      "since": 1798386655,
+      "status": "failed"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -806,7 +807,7 @@
       "status": "closed"
     },
     "pr:184": {
-      "head": "1bb9be28b90605cef252683dfa10fcfc40c2064f",
+      "head": "58e32d086fd8ccc5bfeb733f14d105e3bf2d72f0",
       "severity": "pending",
       "since": 1798366884,
       "status": "review_or_merge"
