@@ -1,0 +1,48 @@
+{
+  "id": "EXT-096",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-14",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Londra conferma al Parlamento la prosecuzione del fermo della Smyrtos"
+  },
+  "description": {
+    "it": "Il 14 dicembre il governo britannico ha comunicato alla Camera dei Comuni che manterrà il fermo della petroliera Smyrtos. Secondo il governo, il fermo è iniziato il 14 giugno e la nave trasportava petrolio russo."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "energy"
+  ],
+  "geography": {
+    "it": "Regno Unito"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R06, dichiarazione parlamentare del 14 dicembre. R07, ripubblicazione governativa del 15. R08, resoconto del 16 dicembre."
+  },
+  "evidence_level": "E1",
+  "publisher": "Camera dei Comuni del Regno Unito",
+  "url": "https://hansard.parliament.uk/Commons/2026-12-14/debates/2612143000013/SmyrtosShadowFleetVesselDetention",
+  "sources": [
+    "S39",
+    "WEB-EXT-259",
+    "WEB-EXT-260",
+    "WEB-EXT-261"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S39 OEM-20261227-393] OEM-20261227-393 (S39). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-14; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: È la prosecuzione di un fermo, non una seconda intercettazione o una confisca. Le prime due fonti riportano lo stesso atto. Le stime governative sulle perdite economiche non sono incluse.",
+      "Sidecar note: DEC26-EVT-032. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

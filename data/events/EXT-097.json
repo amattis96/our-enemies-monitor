@@ -1,0 +1,47 @@
+{
+  "id": "EXT-097",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-18",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "La Commissione europea riferisce sull’assistenza di protezione civile a Barič"
+  },
+  "description": {
+    "it": "Il 18 dicembre la presidente della Commissione europea ha confermato che la Serbia aveva attivato il meccanismo di protezione civile dell’UE. Ha riferito della presenza di oltre 80 esperti da Italia, Romania e Slovenia per verifiche ambientali e valutazioni dei rischi per la salute."
+  },
+  "category": null,
+  "themes": [
+    "society_health",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Barič, Serbia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R09, dichiarazione dopo la visita al campo. R10, primo paragrafo della scheda operativa, con arrivo delle prime squadre il 16 dicembre."
+  },
+  "evidence_level": "E1",
+  "publisher": "Commissione europea",
+  "url": "https://enlargement.ec.europa.eu/news/statement-president-von-der-leyen-serbian-acting-president-aleksandar-cupic-2026-12-18_en?prefLang=da",
+  "sources": [
+    "S39",
+    "WEB-EXT-262",
+    "WEB-EXT-263"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S39 OEM-20261227-394] OEM-20261227-394 (S39). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-18; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Si data la comunicazione del 18, non la richiesta iniziale. Le due fonti UE descrivono lo stesso intervento. La presenza delle squadre non dimostra né sabotaggio né responsabilità esterne.",
+      "Sidecar note: DEC26-EVT-046. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
