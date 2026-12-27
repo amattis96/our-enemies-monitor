@@ -1,0 +1,47 @@
+{
+  "id": "EXT-105",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-16",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE e India confermano la firma dell’accordo di libero scambio"
+  },
+  "description": {
+    "it": "A Bruxelles i vertici dell’UE e il primo ministro indiano hanno dato conto della firma dell’accordo di libero scambio. I negoziati si erano conclusi a Nuova Delhi il 27 gennaio 2026."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Bruxelles, Belgio"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R03 e R04, primi due paragrafi, pubblicano lo stesso testo congiunto. La data della scheda è quella dell’incontro."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’UE",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/pdf/",
+  "sources": [
+    "S41",
+    "WEB-EXT-276",
+    "WEB-EXT-277"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S41 OEM-20261227-413] OEM-20261227-413 (S41). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-16; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La firma è distinta dalla conclusione del negoziato. Dal comunicato non si deducono entrata in vigore o riduzioni tariffarie già applicate.",
+      "Sidecar note: DEC26-EVT-035. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
