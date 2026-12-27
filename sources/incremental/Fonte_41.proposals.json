@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S41",
+    "file": "sources/incremental/Fonte_41_UE_Golfo_Sahel_India_Allargamento_2026-12-27.md",
+    "title": {
+      "it": "Fonte_41 | Rapporti con il Golfo, Sahel, India e allargamento dell’UE | 2026-12-27"
+    },
+    "created_at": "2026-12-27",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "4e378770d012498d48840fae3c83abef281fee7f"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Consiglio dell’UE",
+      "title": {
+        "it": "Trentesima riunione ministeriale UE-CCG"
+      },
+      "published": "2026-12-13",
+      "url": "https://www.consilium.europa.eu/en/meetings/international-ministerial-meetings/2026/12/13/"
+    },
+    {
+      "key": "R02",
+      "publisher": "Consiglio dell’UE",
+      "title": {
+        "it": "Istituzione di EUSDI Sahel in Mauritania e Ciad"
+      },
+      "published": "2026-12-15",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/sahel-council-establishes-a-new-eu-security-and-defence-initiative-in-mauritania-and-chad-to-support-their-security-needs/"
+    },
+    {
+      "key": "R03",
+      "publisher": "Consiglio dell’UE",
+      "title": {
+        "it": "Comunicato congiunto dell’incontro UE-India"
+      },
+      "published": "2026-12-16",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/pdf/"
+    },
+    {
+      "key": "R04",
+      "publisher": "Ufficio del primo ministro indiano",
+      "title": {
+        "it": "Comunicato congiunto dell’incontro India-UE"
+      },
+      "published": "2026-12-16",
+      "url": "https://www.pmindia.gov.in/en/news_updates/joint-press-release-following-the-india-eu-leaders-meeting/"
+    },
+    {
+      "key": "R05",
+      "publisher": "Consiglio dell’UE",
+      "title": {
+        "it": "Conferenze di adesione con Ucraina e Moldova"
+      },
+      "published": "2026-12-18",
+      "url": "https://www.consilium.europa.eu/en/press/news/20261218-moldova-and-ukraine-accession-conferences/"
+    },
+    {
+      "key": "R06",
+      "publisher": "Consiglio europeo",
+      "title": {
+        "it": "Conclusioni del 16 dicembre sull’allargamento"
+      },
+      "published": "2026-12-16",
+      "url": "https://www.consilium.europa.eu/media/2hwpksso/st-20-2026-init_en.pdf"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-411",
+      "item": "OEM-20261227-411",
+      "sources": [
+        "R01"
+      ],
+      "notes": [
+        "DEC26-EVT-024. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Riunione ministeriale tra UE e Consiglio di cooperazione del Golfo"
+      },
+      "description": {
+        "it": "Alla trentesima riunione congiunta, i ministri dell’UE e del Consiglio di cooperazione del Golfo hanno discusso di sicurezza in Medio Oriente e nel Golfo, della situazione in Ucraina e della libertà di navigazione."
+      },
+      "date": {
+        "start": "2026-12-13",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-13",
+      "themes": [
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Bruxelles, Belgio"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, resoconto della riunione, conferma sede, data e temi discussi. Sostituisce la pagina audiovisiva DEC26-SRC-028 del dossier."
+      },
+      "publisher": "Consiglio dell’UE",
+      "url": "https://www.consilium.europa.eu/en/meetings/international-ministerial-meetings/2026/12/13/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il resoconto documenta il confronto. Non attesta impegni operativi comuni o una posizione condivisa sull’Ucraina."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-412",
+      "item": "OEM-20261227-412",
+      "sources": [
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-033. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il Consiglio istituisce l’iniziativa europea di sicurezza e difesa nel Sahel"
+      },
+      "description": {
+        "it": "Il Consiglio dell’UE ha istituito EUSDI Sahel per sostenere le istituzioni di sicurezza e difesa di Mauritania e Ciad. Tra gli obiettivi figurano il contrasto ai gruppi armati terroristici e ai traffici illeciti."
+      },
+      "date": {
+        "start": "2026-12-15",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-15",
+      "themes": [
+        "eu_nato_response",
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Mauritania e Ciad"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R02, apertura e passaggio sulla pianificazione operativa, distingue istituzione e avvio."
+      },
+      "publisher": "Consiglio dell’UE",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/sahel-council-establishes-a-new-eu-security-and-defence-initiative-in-mauritania-and-chad-to-support-their-security-needs/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Per l’avvio occorre una successiva decisione del Consiglio una volta completata la pianificazione. Non si presume alcun dispiegamento."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-413",
+      "item": "OEM-20261227-413",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "DEC26-EVT-035. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "UE e India confermano la firma dell’accordo di libero scambio"
+      },
+      "description": {
+        "it": "A Bruxelles i vertici dell’UE e il primo ministro indiano hanno dato conto della firma dell’accordo di libero scambio. I negoziati si erano conclusi a Nuova Delhi il 27 gennaio 2026."
+      },
+      "date": {
+        "start": "2026-12-16",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-16",
+      "themes": [
+        "geopolitics_diplomacy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Bruxelles, Belgio"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03 e R04, primi due paragrafi, pubblicano lo stesso testo congiunto. La data della scheda è quella dell’incontro."
+      },
+      "publisher": "Consiglio dell’UE",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/pdf/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La firma è distinta dalla conclusione del negoziato. Dal comunicato non si deducono entrata in vigore o riduzioni tariffarie già applicate."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-414",
+      "item": "OEM-20261227-414",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "DEC26-EVT-044. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Ucraina e Moldova aprono gli ultimi due gruppi di capitoli negoziali con l’UE"
+      },
+      "description": {
+        "it": "Nelle rispettive conferenze di adesione, l’UE ha aperto con Ucraina e Moldova i negoziati sui gruppi 4 e 5, dedicati ad agenda verde e connettività sostenibile, risorse, agricoltura e coesione. Per entrambi i paesi sono così aperti tutti i 33 capitoli negoziali."
+      },
+      "date": {
+        "start": "2026-12-18",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-18",
+      "themes": [
+        "geopolitics_diplomacy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Unione europea, Ucraina e Moldova"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R05 conferma l’apertura per entrambi i paesi. R06, sezione sull’allargamento, documenta soltanto l’attesa espressa il 16 dicembre."
+      },
+      "publisher": "Consiglio dell’UE",
+      "url": "https://www.consilium.europa.eu/en/press/news/20261218-moldova-and-ukraine-accession-conferences/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L’apertura dei capitoli non equivale alla loro chiusura e non fissa una data di adesione."
+      },
+      "related": []
+    }
+  ]
+}
