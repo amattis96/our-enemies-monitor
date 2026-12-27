@@ -1,0 +1,50 @@
+{
+  "id": "EXT-067",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-14",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: otto persone e tre entità sanzionate per manipolazione delle informazioni russa"
+  },
+  "description": {
+    "it": "Il 14 dicembre 2026 il Consiglio dell'UE ha aggiunto otto persone e tre entità all'elenco delle misure restrittive contro le attività destabilizzanti della Russia. Le entità sono l'istituto EISI, il media Readovka e lo studio di videogiochi Cats Who Play. Le misure prevedono il congelamento dei beni e, per le persone, il divieto di viaggio nell'UE."
+  },
+  "category": null,
+  "themes": [
+    "information_manipulation",
+    "finance_sanctions",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "E1 per l'adozione, con la decisione (PESC) 2026/2774. Le motivazioni sui singoli designati sono valutazioni istituzionali E2, non verdetti penali."
+  },
+  "evidence_level": "E1",
+  "publisher": "EUR-Lex",
+  "url": "https://eur-lex.europa.eu/eli/dec/2026/2774/oj",
+  "sources": [
+    "S31",
+    "WEB-EXT-195",
+    "WEB-EXT-196"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S31 OEM-20261225-313] OEM-20261225-313 (S31). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-14; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Non sono state esaminate le repliche dei designati né eventuali ricorsi. Il comunicato pubblicato dalla delegazione UE in Ucraina porta la data del 16 dicembre; l'atto è del 14 dicembre.",
+      "Context only, not a duplicate or causal link: EXT-044, EXT-058.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "Sidecar note: The eight persons are counted, not named: person records need their own primary source and status."
+    ]
+  },
+  "provenance": []
+}

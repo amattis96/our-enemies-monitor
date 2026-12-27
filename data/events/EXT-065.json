@@ -1,0 +1,52 @@
+{
+  "id": "EXT-065",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-03",
+    "end": "2026-12-04",
+    "precision": "day"
+  },
+  "title": {
+    "it": "Mosca convoca gli ambasciatori britannico e francese per una trascrizione che Londra e Parigi definiscono falsa"
+  },
+  "description": {
+    "it": "Il 3 dicembre 2026 il ministero degli Esteri russo ha convocato gli ambasciatori di Regno Unito e Francia per una presunta trascrizione di una telefonata tra i due leader sulla guerra in Ucraina. Gli incontri si sono svolti il 4 dicembre. Lo stesso giorno i due governi hanno negato con una dichiarazione congiunta che la telefonata sia avvenuta."
+  },
+  "category": null,
+  "themes": [
+    "information_manipulation",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Mosca, Londra e Parigi"
+  },
+  "places": [
+    "RU",
+    "GB",
+    "FR"
+  ],
+  "evidence_note": {
+    "it": "E2: dichiarazione congiunta dei due governi e comunicato del ministero degli Esteri russo, riportati da Associated Press e CBS News. I testi ufficiali originali non sono stati consultati."
+  },
+  "evidence_level": "E2",
+  "publisher": "Associated Press, via PBS News",
+  "url": "https://www.pbs.org/newshour/world/russia-complains-to-uk-and-france-over-alleged-macron-burnham-transcript-branded-as-a-fake",
+  "sources": [
+    "S31",
+    "WEB-EXT-191",
+    "WEB-EXT-192"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S31 OEM-20261225-311] OEM-20261225-311 (S31). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-04; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il Cremlino dice di non avere dubbi sull'autenticità del testo, senza portare prove. Nessuna fonte consultata accerta chi abbia scritto la trascrizione: la sua diffusione da parte di media statali russi non dimostra che l'autore sia un organo russo.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "Sidecar note: The author of the text is not established: perpetrator and sponsor stay null."
+    ]
+  },
+  "provenance": []
+}
