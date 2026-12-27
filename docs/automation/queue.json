@@ -96,10 +96,9 @@
       "status": "saved"
     },
     "base:160": {
-      "reason": "draft or changed ref #160",
-      "severity": "failed",
-      "since": 1798384947,
-      "status": "failed"
+      "severity": "ok",
+      "since": 1798384995,
+      "status": "superseded"
     },
     "deploy": {
       "events": {
@@ -676,7 +675,7 @@
       "status": "closed"
     },
     "pr:160": {
-      "head": "aeea3bfd1dbb5a454087dc65437fd2d75e0462d6",
+      "head": "218a5c8af1a6664394bb20030a1ce44df2fd5c9d",
       "severity": "pending",
       "since": 1798220801,
       "status": "review_or_merge"
