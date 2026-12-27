@@ -1,0 +1,53 @@
+{
+  "id": "EXT-069",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-16",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Danimarca: l'intelligence militare segnala piani russi per uccidere dirigenti dell'industria della difesa"
+  },
+  "description": {
+    "it": "Il 16 dicembre 2026 il servizio di intelligence militare danese FE ha pubblicato la valutazione annuale delle minacce esterne. Il documento prevede che la Russia intensifichi la guerra ibrida nel 2027 e afferma che pianifica l'uccisione di dirigenti dell'industria europea della difesa."
+  },
+  "category": null,
+  "themes": [
+    "intelligence",
+    "industry_dependencies",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Danimarca ed Europa"
+  },
+  "places": [
+    "DK"
+  ],
+  "evidence_note": {
+    "it": "E2: valutazione istituzionale letta nel documento originale. È un giudizio di intelligence e in parte una previsione, non la prova di singoli fatti."
+  },
+  "evidence_level": "E2",
+  "publisher": "Forsvarets Efterretningstjeneste (FE), Danimarca",
+  "url": "https://www.fe-ddis.dk/globalassets/fe/dokumenter/2026/-fe-trusselsbilledet-26_dk-.pdf",
+  "sources": [
+    "S32",
+    "WEB-EXT-201",
+    "WEB-EXT-202"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S32 OEM-20261225-322] OEM-20261225-322 (S32). Update type NEW_EVIDENCE; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-16; the date is that of the conduct.",
+      "Motive claim (E2; WEB-EXT-201): Secondo il FE i piani di uccisione mirano a scoraggiare i Paesi europei dal sostenere l'Ucraina.",
+      "Contrary evidence and uncertainty: Il documento non pubblica le prove a sostegno e non elenca i piani, salvo un caso tedesco già noto. In passato il Cremlino ha definito falsa un'accusa simile. La redazione è chiusa al 3 dicembre: i fatti successivi non sono considerati.",
+      "Context only, not a duplicate or causal link: EXT-050.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "Sidecar note: The perpetrator claim stays null: the document describes plans, not an attributed act in this record."
+    ]
+  },
+  "provenance": []
+}
