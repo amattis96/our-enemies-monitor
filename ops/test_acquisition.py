@@ -88,10 +88,10 @@ class Acquisition(unittest.TestCase):
     @patch("acquisition.pages")
     @patch("acquisition.read")
     def test_wait_rejection_and_renumbering(self, read, pages, api, ref):
-        prior = dict(number=97, state="open", head={"repo": {"full_name": a.REPO},
-                     "ref": "research/fonte-26-2026-12-19"}, merged_at=None)
+        prior = dict(number=97, state="open", labels=[], base=dict(ref="main"), head={"repo": {"full_name": a.REPO},
+                     "ref": "research/fonte-26-2026-12-19", "sha": "f"*40}, merged_at=None)
         pages.side_effect = lambda path: ([{"filename": a.ROOT + "Fonte_26.proposals.json"}]
-                                            if path.endswith("files") else [prior])
+                                            if path.endswith("files") else [] if path.startswith("issues/") else [prior])
         latest = 25
         api.side_effect = lambda path: ([{"name": f"Fonte_{latest}.proposals.json"}]
                                         if path.startswith("contents") else {"behind_by": 0})
@@ -106,6 +106,41 @@ class Acquisition(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "captured"):
                     a.deliver(self.day, self.sha, self.main)
                 self.assertIn(a.ROOT + f"Fonte_{latest+1}.proposals.json", check.call_args.args[1])
+
+    def test_blocked_source_keeps_its_number_and_frees_the_queue(self):
+        tip = "e"*40
+        def pr(n, number):
+            return dict(number=number, state="open", labels=[], base=dict(ref="main"), merged_at=None,
+                        head=dict(ref=f"research/fonte-{n}-2026-12-26", sha=tip, repo=dict(full_name=a.REPO)))
+        def verdict(value):
+            return dict(id=1, user=dict(login="amattis96"), created_at="2026-12-27T16:03:51Z",
+                        body=f"OEM Task C | Review & Fix\nHEAD: {tip}\nVerdict: {value}")
+        prs, notes = [pr(45, 187)], {187: []}
+        def pages(path):
+            n = int(path.split("/")[1])
+            if path.startswith("issues/"):
+                return notes[n]
+            return [dict(filename=a.ROOT + f"Fonte_{next(p for p in prs if p['number'] == n)['head']['ref'][15:17]}.proposals.json")]
+        with patch("acquisition.pages", side_effect=pages):
+            self.assertEqual(a.free_number(prs, 44), (45, prs[0]))
+            for value in ("BLOCKED_TECHNICAL", "READY_FOR_D", "PENDING_CHECKS"):
+                notes[187] = [verdict(value)]
+                self.assertEqual(a.free_number(prs, 44), (45, prs[0]))
+            for value in ("BLOCKED_EVIDENCE", "BLOCKED_HUMAN"):
+                notes[187] = [verdict(value)]
+                self.assertEqual(a.free_number(prs, 44), (46, None))
+            # One review at a time: the next open source still reserves the queue.
+            prs.append(pr(46, 195))
+            notes[195] = []
+            self.assertEqual(a.free_number(prs, 44), (46, prs[1]))
+            self.assertEqual(a.free_number(prs, 46), (47, None))
+        self.packet.update(number=46)
+        self.packet["delivery"]["baseline"] = "S44"
+        source = json.loads(a.render(self.packet, self.day)[a.ROOT + "Fonte_46.proposals.json"])["source"]
+        self.assertEqual((source["code"], source["baseline_source"]), ("S46", "S44"))
+        self.packet.update(number=44)
+        with self.assertRaisesRegex(ValueError, "source range"):
+            a.render(self.packet, self.day)
 
 
     def test_overlap_uses_previous_targeted_window(self):

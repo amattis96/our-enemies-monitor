@@ -317,6 +317,23 @@ class Outcome(unittest.TestCase):
         job.classify()
         self.assertEqual(job.rows["B1:2026-12-21"]["severity"], "ok")
 
+    def test_blocked_source_does_not_hold_the_next_packet(self):
+        import supervisor as s
+        day = s.NOW.astimezone(s.ROME).date()
+        older = (day - s.dt.timedelta(days=1)).isoformat()
+        ref = "research/fonte-45-" + older
+        self.job.refs["automation/acquisition-" + day.isoformat()] = "c"*40
+        self.job.prs = [dict(state="open", draft=False, number=187, head=dict(ref=ref, sha="b"*40))]
+        order = dict(day=day.isoformat(), base="d"*40, state="complete", delivery={"x": 1},
+                     window=dict(start=older, end=day.isoformat()))
+        for blocked, status in ({}, "waiting_for_source"), ({187: dict(reason="BLOCKED_EVIDENCE")}, "pending"):
+            self.job.rows, self.job.blocked = {}, blocked
+            with patch("supervisor.read", return_value=(json.dumps(order).encode(), "")), \
+                    patch("supervisor.packet_status", return_value=(0, "")), \
+                    patch("supervisor.api", return_value=dict(ahead_by=1)):
+                self.job.acquisition()
+            self.assertEqual(self.job.rows["A:" + day.isoformat()]["status"], status)
+
     def test_rejected_receipt(self):
         import supervisor as s
         day = s.NOW.astimezone(s.ROME).date().isoformat()

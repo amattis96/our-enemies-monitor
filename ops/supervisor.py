@@ -472,7 +472,8 @@ class Supervisor:
                 if state != "complete":
                     self.record(row, state, packet=sha, progress=order["state"])
                     continue
-            blocker = next((p for p in self.prs if re.fullmatch(r"research/fonte-\d{2,3}-\d{4}-\d\d-\d\d", p["head"]["ref"])), None)
+            # A PR blocked on evidence keeps its number, the writer takes the next one.
+            blocker = next((p for p in self.prs if p["number"] not in getattr(self, "blocked", {}) and re.fullmatch(r"research/fonte-\d{2,3}-\d{4}-\d\d-\d\d", p["head"]["ref"])), None)
             if blocker:
                 self.record(row, "waiting_for_source", pr=blocker["number"], packet=sha)
             elif slot < day:
