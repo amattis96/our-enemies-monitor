@@ -14,7 +14,7 @@ import orders
 from acquisition import baseline_dates
 from supervisor import api, pages, read, receipt, REPO, ROME
 
-ALLOWED = r"(?:research/fonte-\d{2,3}-\d{4}-\d\d-\d\d|research/article-ART-\d{4}|agent/ingest-fonte-\d{2,3}-[a-f0-9]{40}|agent/runs-[ABCEF]-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])|agent/publish-(?:ART-\d{4}|EXT-\d{3}))"
+ALLOWED = r"(?:research/fonte-(29-chiusura-valichi-estonia|30-recupero-arresti-indagini|31-recupero-sanzioni-disinformazione|32-recupero-esplosioni-droni-minaccia|33-miami|(3[4-9]|4[0-3])-dec26-recovery)|research/fonte-\d{2,3}-\d{4}-\d\d-\d\d|research/article-ART-\d{4}|agent/ingest-fonte-\d{2,3}-[a-f0-9]{40}|agent/runs-[ABCEF]-[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])|agent/publish-(?:ART-\d{4}|EXT-\d{3}))"
 URL = re.compile(r'https://[^\s<>"\x60)\]]+')
 
 

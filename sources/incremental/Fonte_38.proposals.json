@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S38",
+    "file": "sources/incremental/Fonte_38_Sicurezza_europea_OSCE_Porvoo_2026-12-27.md",
+    "title": {
+      "it": "Fonte_38 | Sicurezza europea, trasparenza e allerte aeree | 2026-12-27"
+    },
+    "created_at": "2026-12-27",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "4e378770d012498d48840fae3c83abef281fee7f"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Consiglio dell’Unione europea",
+      "title": {
+        "it": "Mandato sulla trasparenza della rappresentanza di interessi per conto di paesi terzi"
+      },
+      "published": "2026-12-02",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/02/transparency-of-interest-representation-council-agrees-position-to-harmonise-rules-on-foreign-lobbying-campaigns/"
+    },
+    {
+      "key": "R02",
+      "publisher": "Agence Europe",
+      "title": {
+        "it": "La posizione del Consiglio sulla rappresentanza di interessi"
+      },
+      "published": "2026-12-03",
+      "url": "https://agenceurope.eu/en/bulletin/article/13995/22/eu-council-adopts-position-on-transparency-of-interest-representation-activities-carried-out-on-behalf-of-third-countries"
+    },
+    {
+      "key": "R03",
+      "publisher": "NATO",
+      "title": {
+        "it": "Riunione dei ministri degli Esteri e sostegno all’Ucraina"
+      },
+      "published": "2026-12-02",
+      "url": "https://www.nato.int/en/news-and-events/articles/news/2026/12/02/nato-foreign-ministers-address-security-challenges-and-strong-support-for-ukraine"
+    },
+    {
+      "key": "R04",
+      "publisher": "European Pravda",
+      "title": {
+        "it": "Bilancio ucraino della riunione del Consiglio NATO-Ucraina"
+      },
+      "published": "2026-12-02",
+      "url": "https://www.eurointegration.com.ua/eng/news/2026/12/2/7251256/"
+    },
+    {
+      "key": "R05",
+      "publisher": "OSCE",
+      "title": {
+        "it": "Conclusione del Consiglio ministeriale di Lugano"
+      },
+      "published": "2026-12-04",
+      "url": "https://resources.osce.org/chairpersonship/670179"
+    },
+    {
+      "key": "R06",
+      "publisher": "Dipartimento federale degli affari esteri svizzero",
+      "title": {
+        "it": "Bilancio della presidenza svizzera a Lugano"
+      },
+      "published": "2026-12-04",
+      "url": "https://www.eda.admin.ch/en/newnsb/sgpfZSJft6f4"
+    },
+    {
+      "key": "R07",
+      "publisher": "Ministero della Difesa nazionale della Romania",
+      "title": {
+        "it": "Comunicazione n. 403 del 6 dicembre"
+      },
+      "published": "2026-12-06",
+      "url": "https://www.mapn.ro/cpresa/19512_Informa%C8%9Bie-de-pres%C4%83"
+    },
+    {
+      "key": "R08",
+      "publisher": "Radio România",
+      "title": {
+        "it": "Allerta nel distretto di Tulcea dopo una segnalazione radar"
+      },
+      "published": "2026-12-06",
+      "url": "https://www.radioromania.ro/stiri-locale/tinta-aeriana-detectata-la-aproximativ-30-de-kilometri-de-localitatea-sulina-id246532.html"
+    },
+    {
+      "key": "R09",
+      "publisher": "Ministero della Difesa finlandese",
+      "title": {
+        "it": "Sospetta violazione territoriale nel golfo di Finlandia"
+      },
+      "published": "2026-12-25",
+      "url": "https://valtioneuvosto.fi/sv/-/236553176/misstankt-krankning-av-territoriet-i-finska-viken"
+    },
+    {
+      "key": "R10",
+      "publisher": "The Kyiv Independent",
+      "title": {
+        "it": "Indagine finlandese sulla possibile violazione aerea presso Porvoo"
+      },
+      "published": "2026-12-26",
+      "url": "https://kyivindependent.com/finland-investigates-suspected-russian-airspace-violation-on-christmas-evening-minister-says/"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-381",
+      "item": "OEM-20261227-381",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-004. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il Consiglio definisce la sua posizione sulla trasparenza del lobbying estero"
+      },
+      "description": {
+        "it": "Il Consiglio dell’UE ha concordato il mandato negoziale sulla proposta di direttiva che mira ad armonizzare gli obblighi di trasparenza per le attività di rappresentanza di interessi svolte per conto di governi di paesi terzi."
+      },
+      "date": {
+        "start": "2026-12-02",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-02",
+      "themes": [
+        "elections_influence",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, apertura e obiettivi, aggiornamento del 4 dicembre con il testo del mandato. R02, corrispondenza del 2 nel bollettino del 3."
+      },
+      "publisher": "Consiglio dell’Unione europea",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/02/transparency-of-interest-representation-council-agrees-position-to-harmonise-rules-on-foreign-lobbying-campaigns/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il mandato non equivale all’adozione definitiva della direttiva. La rappresentanza di interessi non dimostra interferenze illecite."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-382",
+      "item": "OEM-20261227-382",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "DEC26-EVT-006. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il Consiglio NATO-Ucraina esamina le esigenze invernali di Kyiv"
+      },
+      "description": {
+        "it": "Durante la riunione del Consiglio NATO-Ucraina, il ministro degli Esteri ucraino ha illustrato le necessità urgenti del Paese. Il segretario generale della NATO ha richiamato la necessità di sostenere la preparazione invernale."
+      },
+      "date": {
+        "start": "2026-12-02",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-02",
+      "themes": [
+        "geopolitics_diplomacy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Bruxelles, Belgio"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03, paragrafo sul Consiglio NATO-Ucraina. R04, resoconto da Bruxelles delle dichiarazioni del ministro ucraino."
+      },
+      "publisher": "NATO",
+      "url": "https://www.nato.int/en/news-and-events/articles/news/2026/12/02/nato-foreign-ministers-address-security-challenges-and-strong-support-for-ukraine",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Le fonti documentano la consultazione e le posizioni espresse. Nessuna consegna di aiuti è desunta dagli annunci."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-383",
+      "item": "OEM-20261227-383",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "DEC26-EVT-011. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "OSCE, chiusura del Consiglio ministeriale senza accordo sulle future presidenze"
+      },
+      "description": {
+        "it": "Alla chiusura della riunione di Lugano la presidenza svizzera ha richiamato i progressi sul bilancio dell’OSCE. Al 4 dicembre mancava ancora il consenso sulla successione delle presidenze."
+      },
+      "date": {
+        "start": "2026-12-04",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-04",
+      "themes": [
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Lugano, Svizzera"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R05, passaggio sui bilanci 2026 e 2027. R06, sezione sulle presidenze future."
+      },
+      "publisher": "OSCE",
+      "url": "https://resources.osce.org/chairpersonship/670179",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Entrambe le fonti riportano il bilancio della presidenza svizzera. La situazione è riferita alla chiusura di Lugano. Il successivo progetto di successione del 26 dicembre è oggetto di una raccolta separata."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-384",
+      "item": "OEM-20261227-384",
+      "sources": [
+        "R07",
+        "R08"
+      ],
+      "notes": [
+        "DEC26-EVT-013. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Tulcea, allerta alla popolazione dopo una possibile traccia radar"
+      },
+      "description": {
+        "it": "Il ministero della Difesa rumeno ha riferito una possibile traccia aerea presso Sulina. Dopo la scomparsa del segnale, le autorità hanno revocato l’allerta alla popolazione nella parte orientale del distretto di Tulcea."
+      },
+      "date": {
+        "start": "2026-12-06",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-06",
+      "themes": [
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Sulina, Romania"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R07, comunicato n. 403, apertura e chiusura. R08, ripresa del comunicato nazionale."
+      },
+      "publisher": "Ministero della Difesa nazionale della Romania",
+      "url": "https://www.mapn.ro/cpresa/19512_Informa%C8%9Bie-de-pres%C4%83",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si registra l’allerta. Non risultano dimostrati tipo di oggetto, origine, sconfinamento o attacco. EXT-043 è un riferimento geografico distinto, senza nesso causale."
+      },
+      "related": [
+        "EXT-043"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-385",
+      "item": "OEM-20261227-385",
+      "sources": [
+        "R09",
+        "R10"
+      ],
+      "notes": [
+        "DEC26-EVT-063. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "La Finlandia indaga su una possibile violazione dello spazio aereo presso Porvoo"
+      },
+      "description": {
+        "it": "Il ministero della Difesa finlandese ha segnalato una sospetta violazione dello spazio aereo da parte di un velivolo militare russo nella serata del 25 dicembre. La Guardia di frontiera finlandese è incaricata dell’indagine."
+      },
+      "date": {
+        "start": "2026-12-25",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-25",
+      "themes": [
+        "geopolitics_diplomacy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Golfo di Finlandia, al largo di Porvoo"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R09, comunicato in svedese delle 22:21, Borgå è il nome svedese di Porvoo. R10, ricostruzione del 26 dicembre."
+      },
+      "publisher": "Ministero della Difesa finlandese",
+      "url": "https://valtioneuvosto.fi/sv/-/236553176/misstankt-krankning-av-territoriet-i-finska-viken",
+      "claims": {
+        "perpetrator": {
+          "text": {
+            "it": "Il ministero finlandese sospetta il coinvolgimento di un velivolo delle forze armate russe. L’accertamento è in corso."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R09",
+            "R10"
+          ]
+        },
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La stampa riprende la segnalazione istituzionale. Non si affermano una violazione accertata, una durata o un intento ostile. Episodio distinto dal missile del 23 dicembre."
+      },
+      "related": []
+    }
+  ]
+}
