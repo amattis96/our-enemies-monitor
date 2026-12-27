@@ -263,6 +263,13 @@
       "since": 1798409079,
       "status": "superseded"
     },
+    "deploy:123ae1db8d40b23c0d82a635f46bfe28626eedb0": {
+      "attempts": 1,
+      "next": 1798411240,
+      "severity": "pending",
+      "since": 1798409440,
+      "status": "reserved"
+    },
     "deploy:15b24a45163a2d94b40655f4176cfb9d8c401ec5": {
       "severity": "ok",
       "since": 1797787053,
@@ -484,10 +491,9 @@
       "status": "superseded"
     },
     "deploy:96d98891e51092b42eda9499b607809682c5720e": {
-      "run": 52178167072,
       "severity": "ok",
-      "since": 1798409079,
-      "status": "deployed"
+      "since": 1798409440,
+      "status": "superseded"
     },
     "deploy:97cb5a1e235b998c8be2f2c86e472340167f7371": {
       "severity": "ok",
@@ -685,10 +691,9 @@
       "status": "superseded"
     },
     "ingest": {
-      "base": "96d98891e51092b42eda9499b607809682c5720e",
       "severity": "pending",
-      "since": 1798409134,
-      "status": "pending"
+      "since": 1798409440,
+      "status": "staging"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -801,17 +806,14 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-36-96d98891e51092b42eda9499b607809682c5720e:open": {
-      "attempts": 1,
-      "next": 1798410934,
-      "severity": "pending",
-      "since": 1798409134,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798409440,
+      "status": "superseded"
     },
     "ingest:agent/ingest-fonte-36-96d98891e51092b42eda9499b607809682c5720e:stage": {
-      "head": "3885544dbcc6b71a905c24244ae376b525449095",
       "severity": "ok",
-      "since": 1798409134,
-      "status": "staged"
+      "since": 1798409440,
+      "status": "superseded"
     },
     "pr:104": {
       "severity": "ok",
@@ -1297,8 +1299,8 @@
     },
     "proof:96d98891e51092b42eda9499b607809682c5720e": {
       "severity": "ok",
-      "since": 1798409079,
-      "status": "available"
+      "since": 1798409440,
+      "status": "superseded"
     },
     "proof:97cb5a1e235b998c8be2f2c86e472340167f7371": {
       "severity": "ok",
@@ -2005,6 +2007,16 @@
       "since": 1798408809,
       "status": "superseded"
     },
+    "sync:196:123ae1db8d40b23c0d82a635f46bfe28626eedb0:668afbc70f0bcca4a91f6da5402cb93441c7c76f": {
+      "attempts": 1,
+      "behind": 1,
+      "head": "668afbc70f0bcca4a91f6da5402cb93441c7c76f",
+      "next": 1798411240,
+      "pr": 196,
+      "severity": "pending",
+      "since": 1798409440,
+      "status": "reserved"
+    },
     "sync:196:18d5f14975ad0af3e8d265aa36c6c04aed1411c6:03053398bd0f3e2786c88c096e647353ced84efd": {
       "severity": "ok",
       "since": 1798406756,
@@ -2079,7 +2091,7 @@
   "status": {
     "blocks": [
       {
-        "hours": 90,
+        "hours": 91,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
@@ -2124,33 +2136,38 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "pending"
+        "status": "staging"
       },
       {
         "hours": 0,
-        "item": "ingest:agent/ingest-fonte-36-96d98891e51092b42eda9499b607809682c5720e:open",
+        "item": "sync:196:123ae1db8d40b23c0d82a635f46bfe28626eedb0:668afbc70f0bcca4a91f6da5402cb93441c7c76f",
+        "reason": "",
+        "status": "reserved"
+      },
+      {
+        "hours": 0,
+        "item": "deploy:123ae1db8d40b23c0d82a635f46bfe28626eedb0",
         "reason": "",
         "status": "reserved"
       }
     ],
-    "candidates_waiting": 33,
+    "candidates_waiting": 37,
     "drafts_waiting": [
       "ART-0013"
     ],
     "exhaustive_cutoff": "2026-12-03",
-    "last_candidate": "EXT-080 (2026-12-22)",
+    "last_candidate": "EXT-084 (2026-12-21)",
     "last_published_article": "ART-0015",
     "last_published_event": "EXT-057 (2026-12-03)",
     "last_source_archived": "S44",
-    "last_source_imported": "S35",
+    "last_source_imported": "S36",
     "protected_candidates": 30,
     "published_events": 13,
     "site": {
-      "commit": "96d98891e51092b42eda9499b607809682c5720e",
-      "status": "public_verified"
+      "commit": null,
+      "status": null
     },
     "sources_waiting": [
-      "S36",
       "S37",
       "S38",
       "S39",
