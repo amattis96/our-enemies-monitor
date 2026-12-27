@@ -126,6 +126,18 @@ An open `agent/ingest-correction-EXT-NNN` PR no longer counts as a competing imp
 
 No review, evidence, publication or merge rule changed. Rollback by reverting the PR.
 
+## Duplicates and blocked sources in Task A, 27 December 2026
+
+PR #187 proposed the three ships struck off Sulina on 18 December, already archived in S32 as OEM-20261225-323. On GitHub, deduplication compared URLs and titles only: the URLs differed and the titles matched for 0.53 against a threshold of 0.65. The worker had no list of archived records and wrote so in its packet ("contesto del corpus assente"). Task C found the duplicate, and the PR then held number 45 and every following packet for at least 48 hours.
+
+- **Context:** the collect request lists the titles already covered in the window (`archived`, 2400 bytes at most, with the number left out). They come from `data/events`, every archived sidecar and the open source PRs, whether imported or not.
+- **Comparison:** `near` in `ops/precheck.py` scores title and description on shared words, weighting rare ones, for records within three days. The threshold is 0.20. On the archive of 27 December it flags 17 of 261 distinct records, all about the same or a connected episode, and scores the Sulina case 0.30.
+- **Decision:** the verify request shows the close records. The worker names each one in `dedup` or `related` and says what is new, or returns `{"duplicate_of": "<ID>", "reason": "..."}`. An unnamed close record is sent back as feedback. A withdrawn candidate is dropped, and if none is left the collection reopens. A hit asks for a comparison and never rejects by itself: Task C still decides whether a proposal is a new event, an update, an attribution, a correction or a duplicate.
+- **Stable outputs:** these hints stay out of the output path, so a new import cannot orphan a contribution already written.
+- **Blocked source:** a source PR with a current BLOCKED_EVIDENCE or BLOCKED_HUMAN verdict keeps its number and its 48-hour clock, and the next packet takes the following number. `baseline_source` remains the latest archived source. Any other open source PR still reserves the queue. A retired PR can leave a gap in the numbering, which the archive accepts.
+
+No evidence, review, retirement or merge rule changed. Rollback by reverting the PR.
+
 ## GitHub API quota and pipeline status, 27 December 2026
 
 On 27 December 21 PRs were merged in a few hours. The workflows share one hourly quota per token, and [run 52103667181](https://github.com/amattis96/our-enemies-monitor/actions/runs/52103667181) failed with "API rate limit exceeded for installation" (HTTP 403), which the retry step did not recognize. That day Prepare OEM work ran more than 360 times and Auto-merge more than 210.

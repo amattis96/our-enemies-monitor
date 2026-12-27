@@ -82,7 +82,7 @@ class Steps(unittest.TestCase):
         op = dict(title="New regulation", date=day, type="NEW_POLICY", level="E1", related=[],
                   fact="Test", themes=["cyber"], geography="EU", basis="Order", limits="Scope",
                   dedup="Distinct", references=refs)
-        def run(kind, step, key, payload, validate, limit, replay_only=False):
+        def run(kind, step, key, payload, validate, limit, replay_only=False, hints=None):
             self.assertEqual(step, "verify")
             self.assertNotIn("recent", payload)
             return validate(op)
@@ -224,6 +224,81 @@ class Steps(unittest.TestCase):
         self.assertEqual(self.several("2026-12-25", ["bad", "ok", "ok"]), [(steps, first)])
         self.assertEqual(self.several("2026-12-25", ["ok", "ok", "ok"]),
                          [(packet, [first, second, third]), (steps, "idle")])
+
+    SULINA = dict(id="OEM-20261225-323", date="2026-12-18", urls=[],
+                  title="Mar Nero: tre navi mercantili colpite da droni presso Sulina, morto un comandante",
+                  text="Il 18 dicembre 2026 alcuni droni hanno colpito tre navi mercantili al largo di Sulina, in Romania.")
+    REPEATED = dict(title="Tre mercantili colpiti presso Sulina: attribuzione istituzionale rumena", date="2026-12-18",
+                    primary="https://english.mapn.ro/cpresa/6929", crosscheck="https://www.internazionale.it/x")
+
+    def test_real_duplicate_of_26_december_is_found(self):
+        """PR #187 repeated a proposal of Fonte_32 with other words and other URLs."""
+        old, new = self.SULINA, self.REPEATED
+        self.assertEqual(s.matches(s.entry(new), [old]), [])
+        archive = [old] + [dict(id=f"EXT-{n}", date="2026-12-18", title=t, text=t, urls=[]) for n, t in enumerate(
+            ["UE: nuove sanzioni", "Attacco informatico in Francia", "Accordo tra UE e India"], 100)]
+        self.assertEqual([h["ids"] for h in s.near(dict(id=None, **{k: new[k] for k in ("date", "title")}), archive)],
+                         [["OEM-20261225-323"]])
+        op = dict(title=new["title"], date=new["date"], fact=old["text"], dedup="Contesto assente.", related=[])
+        with self.assertRaisesRegex(ValueError, "in dedup confronta OEM-20261225-323 o usa duplicate_of"):
+            s.compared(op, archive)
+        s.compared(dict(op, dedup="Seguito di OEM-20261225-323, nuovo atto del 21 dicembre."), archive)
+        with self.assertRaises(ValueError):
+            s.compared(dict(op, dedup="OEM-20261225-3231"), archive)
+        s.compared(dict(op, date="2026-12-25"), archive)
+
+    def test_withdrawn_candidate_reopens_the_collection(self):
+        day, key = "2026-12-26", "A-2026-12-26"
+        order = dict(day=day, base="c"*40, state="ready", baseline="S27", cutoff="2026-12-03",
+                     window=dict(start="2026-12-17", end=day), themes=["cyber"], progress=[])
+        for answer, step, feedback in (
+                (dict(duplicate_of="OEM-20261225-323", reason="Stesso episodio."), "collect", True),
+                (dict(duplicate_of="OEM-INVENTED", reason="x"), "verify", True), (None, "verify", False)):
+            collect, writes = [], []
+            def read(path, sha):
+                if path == s.orders.path(day):
+                    return s.encode(order).encode(), "f"
+                if path.endswith("A.in.json"):
+                    return None, None
+                if path == collect[0]:
+                    return s.encode(dict(candidates=[self.REPEATED])).encode(), "f"
+                return (s.encode(answer).encode(), "f") if answer else (None, None)
+            real = s.output
+            def output(name, k, job):
+                path = real(name, k, job)
+                if name == "collect":
+                    collect.append(path)
+                return path
+            with patch("steps.TODAY", day), patch("steps.MAIN", "a"*40), patch("steps.ac.ref", return_value="b"*40), \
+                    patch("steps.output", side_effect=output), patch("steps.read", side_effect=read), \
+                    patch("steps.api", return_value=dict(behind_by=0)), \
+                    patch("steps.ac.archive_baseline", return_value=(27, "2026-12-21", "2026-12-03")), \
+                    patch("steps.catalogue", return_value=[self.SULINA]), \
+                    patch("steps.put", side_effect=lambda *x: writes.append(json.loads(next(iter(x[2].values()))))):
+                s.process_day(day)
+            self.assertEqual((writes[-1]["step"], writes[-1]["key"], "feedback" in writes[-1]), (step, key, feedback))
+            if step == "collect":
+                self.assertIn("Cambia candidato", writes[-1]["feedback"])
+                self.assertEqual(writes[-1]["archived"], ["12-18 " + self.SULINA["title"][:80]])
+            else:
+                self.assertEqual(writes[-1]["near"][0]["id"], "OEM-20261225-323")
+                self.assertIn("alternative", writes[-1])
+
+    def test_hints_do_not_change_the_output_path(self):
+        jobs = []
+        with patch("steps.ac.ref", return_value=None), patch(
+                "steps.put", side_effect=lambda *x: jobs.append(json.loads(next(iter(x[2].values()))))):
+            for hints in (None, dict(near=[dict(id="EXT-061")])):
+                s.request("A", "verify", "A-x", dict(candidate={}), None, 2048, hints=hints)
+        self.assertEqual(jobs[0]["output"], jobs[1]["output"])
+        self.assertIn("near", jobs[1])
+
+    def test_recent_titles_fit_the_budget(self):
+        corpus = [dict(id=str(n), date="2026-12-20", title=f"{n} " + "è"*120, urls=[]) for n in range(80)]
+        hints = s.recent(corpus, dict(start="2026-12-17", end="2026-12-26"))
+        self.assertLessEqual(len(s.encode(hints["archived"]).encode()), 2500)
+        self.assertEqual(len(hints["archived"]) + hints["archived_omitted"], 80)
+        self.assertEqual(s.recent(corpus, dict(start="2026-12-21", end="2026-12-26")), {})
 
     def test_past_day_closes_with_the_verified_candidates(self):
         packet = a.PREFIX + "2026-12-25"
