@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S37",
+    "file": "sources/incremental/Fonte_37_UE_Energia_Farmaci_Dukovany_2026-12-26.md",
+    "title": {
+      "it": "Fonte_37 | Energia, medicinali critici e nucleare ceco | 2026-12-26"
+    },
+    "created_at": "2026-12-26",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "161d7f692104b22922b42fd8288a6667b925f7a8"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Commissione europea",
+      "title": {
+        "it": "Proposte per la sicurezza degli approvvigionamenti energetici europei"
+      },
+      "published": "2026-12-02",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2596/IP_26_2596_EN.pdf"
+    },
+    {
+      "key": "R02",
+      "publisher": "CEENERGYNEWS",
+      "title": {
+        "it": "La proposta europea sulle scorte di gas e la sicurezza delle forniture"
+      },
+      "published": "2026-12-02",
+      "url": "https://ceenergynews.com/oil-gas/eu-mandatory-gas-storage-targets/"
+    },
+    {
+      "key": "R03",
+      "publisher": "Consiglio dell’Unione europea",
+      "title": {
+        "it": "Approvazione delle modifiche alle regole sulle importazioni per il metano"
+      },
+      "published": "2026-12-10",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/methane-regulation-council-greenlights-updated-import-rules-to-safeguard-security-of-supply/"
+    },
+    {
+      "key": "R04",
+      "publisher": "Agence Europe",
+      "title": {
+        "it": "Rinvio di due anni di alcuni obblighi sul metano"
+      },
+      "published": "2026-12-11",
+      "url": "https://agenceurope.eu/en/bulletin/article/14001/8/eu-council-adopts-agreement-with-parliament-to-postpone-methane-regulation-by-two-years"
+    },
+    {
+      "key": "R05",
+      "publisher": "Consiglio dell’Unione europea",
+      "title": {
+        "it": "Annuncio dell’adozione del regolamento sui medicinali critici"
+      },
+      "published": "2026-12-11",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/critical-medicines-act-council-adopts-new-rules-to-tackle-shortages/"
+    },
+    {
+      "key": "R06",
+      "publisher": "Agence Europe",
+      "title": {
+        "it": "Il Consiglio adotta nuove regole sulle carenze di medicinali"
+      },
+      "published": "2026-12-12",
+      "url": "https://agenceurope.eu/en/bulletin/article/14002/32/eu-council-adopts-new-rules-to-tackle-shortages-of-essential-medicines"
+    },
+    {
+      "key": "R07",
+      "publisher": "Commissione europea, DG SANTE",
+      "title": {
+        "it": "La Commissione accoglie l’adozione del Critical Medicines Act"
+      },
+      "published": "2026-12-10",
+      "url": "https://ec.europa.eu/newsroom/sante/items/971032/en"
+    },
+    {
+      "key": "R08",
+      "publisher": "Commissione europea",
+      "title": {
+        "it": "Autorizzati aiuti cechi per due nuove unità nucleari a Dukovany"
+      },
+      "published": "2026-12-22",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2891/IP_26_2891_EN.pdf"
+    },
+    {
+      "key": "R09",
+      "publisher": "World Nuclear News",
+      "title": {
+        "it": "Decisione della Commissione sugli aiuti per il progetto di Dukovany"
+      },
+      "published": "2026-12-22",
+      "url": "https://www.world-nuclear-news.org/articles/czech-measures-meet-eu-state-aid-rules-commission-concludes"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-371",
+      "item": "OEM-20261226-371",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-003. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "La Commissione propone una revisione delle regole sulla sicurezza energetica"
+      },
+      "description": {
+        "it": "Il 2 dicembre la Commissione europea ha presentato proposte sulla sicurezza degli approvvigionamenti di gas, elettricità e combustibili liquidi. Tra le misure figurano un quadro comune per gas ed elettricità e una revisione degli obblighi sulle scorte petrolifere."
+      },
+      "date": {
+        "start": "2026-12-02",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-02",
+      "themes": [
+        "energy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, IP/26/2596, prima pagina, sezioni sul quadro comune e sulle scorte. R02, apertura e parte sui combustibili liquidi."
+      },
+      "publisher": "Commissione europea",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2596/IP_26_2596_EN.pdf",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si registra la presentazione delle proposte. Non si presume che gli obblighi precedenti siano già stati sostituiti o che le nuove misure evitino interruzioni."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-372",
+      "item": "OEM-20261226-372",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "DEC26-EVT-019. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Metano, approvato il rinvio di obblighi specifici per gli importatori"
+      },
+      "description": {
+        "it": "Il Consiglio dell’UE ha dato il via libera definitivo a modifiche che rinviano di due anni l’applicazione di alcuni obblighi sulle emissioni di metano per le importazioni di petrolio greggio, gas naturale e carbone."
+      },
+      "date": {
+        "start": "2026-12-10",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-10",
+      "themes": [
+        "energy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03, apertura del comunicato del Consiglio. R04, corrispondenza del 10 dicembre nel bollettino dell’11."
+      },
+      "publisher": "Consiglio dell’Unione europea",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/methane-regulation-council-greenlights-updated-import-rules-to-safeguard-security-of-supply/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si registra l’approvazione finale, distinta dall’accordo negoziale di novembre. Il rinvio non riguarda l’intero regolamento e non prova un effetto sui flussi di importazione."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-373",
+      "item": "OEM-20261226-373",
+      "sources": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "notes": [
+        "DEC26-EVT-021. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il Consiglio dell’UE annuncia l’adozione del regolamento sui medicinali critici"
+      },
+      "description": {
+        "it": "In un comunicato dell’11 dicembre il Consiglio dell’UE ha annunciato l’adozione del regolamento sui medicinali critici. Le misure puntano a diversificare le forniture, facilitare gli acquisti comuni e rafforzare la capacità produttiva europea."
+      },
+      "date": {
+        "start": "2026-12-11",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-11",
+      "themes": [
+        "society_health",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R05, data, obiettivi e prossimi passi. R06, corrispondenza dell’11 nel bollettino del 12. R07, data e apertura della nota della Commissione."
+      },
+      "publisher": "Consiglio dell’Unione europea",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/critical-medicines-act-council-adopts-new-rules-to-tackle-shortages/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La data della scheda riguarda il comunicato del Consiglio. Agence Europe colloca l’adozione l’11 dicembre, mentre la nota della Commissione datata 10 la presenta già come avvenuta. Non si fissa il giorno esatto del voto né si afferma l’entrata in vigore."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-374",
+      "item": "OEM-20261226-374",
+      "sources": [
+        "R08",
+        "R09"
+      ],
+      "notes": [
+        "DEC26-EVT-056. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E1",
+      "title": {
+        "it": "La Commissione autorizza aiuti cechi per due nuove unità nucleari a Dukovany"
+      },
+      "description": {
+        "it": "La Commissione europea ha autorizzato, in base alle norme sugli aiuti di Stato, il sostegno ceco alla costruzione e all’esercizio di due nuove unità nucleari a Dukovany. Il progetto prevede due reattori da 976 MW ciascuno."
+      },
+      "date": {
+        "start": "2026-12-22",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-22",
+      "themes": [
+        "energy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Dukovany, Cechia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R08, IP/26/2891, prima pagina, descrizione della misura ceca. R09, apertura e ricostruzione dell’iter."
+      },
+      "publisher": "Commissione europea",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2891/IP_26_2891_EN.pdf",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il piano amplia e sostituisce una misura precedente per una singola unità. L’autorizzazione agli aiuti non attesta il completamento degli impianti né capacità già disponibile."
+      },
+      "related": []
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S30",
+    "file": "sources/incremental/Fonte_30_Aggiornamento_OSINT_Recupero_Arresti_indagini_2026-12-25.md",
+    "title": {
+      "it": "Fonte_30 | Recupero 4-21 dicembre 2026, arresti e indagini | 2026-12-25"
+    },
+    "created_at": "2026-12-25",
+    "coverage": {
+      "start": "2026-12-04",
+      "end": "2026-12-21"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S27",
+    "repository_commit": "5c25af7851487ed9da3171c4e34d7b478612b4df"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "VDD seeks criminal prosecution against two persons for espionage on behalf of Russia's GRU"
+      },
+      "publisher": "State Security Service (VDD), Latvia",
+      "url": "https://vdd.gov.lv/en/news/press-releases/vdd-seeks-criminal-prosecution-against-two-persons-for-espionage-on-behalf-of-russias-gru",
+      "published": "2026-12-09"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Vorbereitung eines Brandanschlags auf ein Unternehmen"
+      },
+      "publisher": "Ministero dell'Interno del Baden-Württemberg",
+      "url": "https://www.baden-wuerttemberg.de/de/service/alle-meldungen/meldung/pid/vorbereitung-eines-brandanschlags-auf-ein-unternehmen",
+      "published": "2026-12-22"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Stuttgart: Zwei Männer wegen Anschlagsvorbereitung in Untersuchungshaft"
+      },
+      "publisher": "Newsflash24, dal comunicato di procura generale di Stoccarda e LKA",
+      "url": "https://newsflash24.de/blaulicht/baden-wuerttemberg/stuttgart-zwei-maenner-wegen-anschlagsvorbereitung-in-untersuchungshaft",
+      "published": "2026-12-22"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "Zasadzka ABW udaremniła zamach w Gdańsku. Zwerbowani przez GRU Polacy aresztowani"
+      },
+      "publisher": "PAP, via Bankier.pl",
+      "url": "https://www.bankier.pl/wiadomosc/zasadzka-abw-udaremnila-zamach-w-gdansku-zwerbowani-przez-gru-polacy-aresztowani-9242966.html",
+      "published": "2026-12-21"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "Planowali podpalenie w Gdańsku na zlecenie GRU. Akcja służb. Zarzuty i areszt dla podejrzanych"
+      },
+      "publisher": "TVN24",
+      "url": "https://tvn24.pl/polska/planowali-podpalenie-na-zlecenie-rosji-akcja-abw-w-gdansku-st9398279",
+      "published": "2026-12-21"
+    },
+    {
+      "key": "R06",
+      "title": {
+        "it": "Poland detains four suspected of Russia-linked arson plots"
+      },
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/poland-detains-four-suspected-of-russia-linked-arson-plots",
+      "published": "2026-12-22"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261225-301",
+      "item": "OEM-20261225-301",
+      "sources": [
+        "R01"
+      ],
+      "notes": [
+        "Recovery search, 4-21 December 2026. No cutoff advancement.",
+        "The release does not name the suspects and neither does this record.",
+        "The date is the day VDD closed its investigation; the release is dated 9 December."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Lettonia: il servizio di sicurezza chiede l'incriminazione di due persone per spionaggio a favore del GRU"
+      },
+      "description": {
+        "it": "Il servizio di sicurezza lettone VDD ha chiuso il 4 dicembre 2026 l'indagine su due cittadini lettoni, arrestati il 27 giugno 2026, e ha chiesto alla procura di perseguirli per spionaggio. Il VDD li accusa di avere raccolto informazioni sulla difesa lettone, sulle attività delle forze NATO e sul sostegno all'Ucraina. I due sono in custodia."
+      },
+      "date": {
+        "start": "2026-12-04",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-09",
+      "themes": [
+        "intelligence",
+        "justice"
+      ],
+      "geography": {
+        "it": "Lettonia"
+      },
+      "places": [
+        "LV"
+      ],
+      "evidence_note": {
+        "it": "E2: comunicato del VDD sulla propria indagine. È una richiesta alla procura, non un rinvio a giudizio né una condanna."
+      },
+      "publisher": "State Security Service (VDD), Latvia",
+      "url": "https://vdd.gov.lv/en/news/press-releases/vdd-seeks-criminal-prosecution-against-two-persons-for-espionage-on-behalf-of-russias-gru",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "Secondo il VDD i due avrebbero agito per conto del servizio militare russo GRU."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R01"
+          ]
+        },
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il comunicato non riporta la versione dei due indagati. L'esito della richiesta alla procura non è noto. Non è stato trovato un riscontro indipendente dalle informazioni del VDD."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261225-302",
+      "item": "OEM-20261225-302",
+      "sources": [
+        "R02",
+        "R03"
+      ],
+      "notes": [
+        "Recovery search, 4-21 December 2026. No cutoff advancement.",
+        "No Russian sponsor is claimed: the authorities have not established one."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Germania: due arresti per un incendio pianificato contro un'azienda di componenti per droni"
+      },
+      "description": {
+        "it": "Il 20 dicembre 2026 due cittadini lettoni sono stati arrestati vicino a un'azienda nel circondario di Breisgau-Hochschwarzwald. Il giorno dopo il tribunale di Stoccarda ha disposto la custodia cautelare per il forte sospetto di preparazione congiunta di un reato terroristico. Gli inquirenti ritengono che progettassero un incendio doloso."
+      },
+      "date": {
+        "start": "2026-12-20",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-22",
+      "themes": [
+        "hybrid_sabotage",
+        "justice",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Breisgau-Hochschwarzwald, Baden-Württemberg, Germania"
+      },
+      "places": [
+        "DE"
+      ],
+      "evidence_note": {
+        "it": "E2: comunicato del ministero dell'Interno del Baden-Württemberg e comunicato congiunto di procura generale di Stoccarda e polizia criminale, letto in una riproduzione. I due sono indagati, non condannati."
+      },
+      "publisher": "Ministero dell'Interno del Baden-Württemberg",
+      "url": "https://www.baden-wuerttemberg.de/de/service/alle-meldungen/meldung/pid/vorbereitung-eines-brandanschlags-auf-ein-unternehmen",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Le autorità non hanno indicato un mandante: la pista di potenze straniere è in esame, non accertata. Il ministero dice che l'azienda produce parti per droni usati in Ucraina; il comunicato degli inquirenti dice solo che gli indagati o i mandanti ne erano convinti. La versione degli indagati non è riportata."
+      },
+      "related": [
+        "EXT-041"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261225-303",
+      "item": "OEM-20261225-303",
+      "sources": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "Recovery search, 4-21 December 2026. No cutoff advancement.",
+        "Suspects are not named, although the press publishes first names and initials.",
+        "The date is the day of the arrests; the announcement is dated 21 December."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Polonia: quattro arresti per un incendio pianificato a Danzica e uno compiuto a Riga"
+      },
+      "description": {
+        "it": "Il 21 dicembre 2026 le autorità polacche hanno reso noto l'arresto, avvenuto il 19 novembre, di quattro cittadini polacchi. La procura contesta loro, a vario titolo, l'incendio del 19 luglio a Riga di una struttura di un'organizzazione che aiuta gli ucraini e la preparazione di un incendio in un magazzino di Danzica con pneumatici destinati all'esercito ucraino. I quattro sono in custodia cautelare per tre mesi."
+      },
+      "date": {
+        "start": "2026-11-19",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-21",
+      "themes": [
+        "hybrid_sabotage",
+        "justice"
+      ],
+      "geography": {
+        "it": "Danzica, Polonia, e Riga, Lettonia"
+      },
+      "places": [
+        "PL",
+        "LV"
+      ],
+      "evidence_note": {
+        "it": "E2: dichiarazioni del ministro coordinatore dei servizi e della procura nazionale polacca, riportate da PAP, TVN24 e Al Jazeera. Il comunicato originale dell'ABW non è stato consultato. Sono accuse, non condanne."
+      },
+      "publisher": "PAP, via Bankier.pl",
+      "url": "https://www.bankier.pl/wiadomosc/zasadzka-abw-udaremnila-zamach-w-gdansku-zwerbowani-przez-gru-polacy-aresztowani-9242966.html",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "Secondo l'ABW e il VDD gli incarichi arrivavano dal GRU russo tramite un intermediario italiano, fermato in Lettonia il 10 novembre."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R04",
+            "R06"
+          ]
+        },
+        "motive": {
+          "text": {
+            "it": "Secondo la procura polacca gli indagati agivano per denaro."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R04"
+          ]
+        },
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Le fonti non riportano la versione degli indagati. Il collegamento con il GRU poggia sulle indagini dell'ABW e del servizio lettone VDD e non è stato valutato da un tribunale. L'incendio di Danzica non è avvenuto."
+      },
+      "related": []
+    }
+  ]
+}
