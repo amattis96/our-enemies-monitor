@@ -54,7 +54,7 @@ jobs:
           mkdir -p "$dir"
           printf '#!/usr/bin/env bash\nreal=%q\ndir=%q\n' "$real" "$dir" > "$dir/gh"
           cat >> "$dir/gh" <<'SH'
-          # Reads retry on 429, 5xx, timeouts and network errors. Writes retry only on 503.
+          # Reads retry on 429, 5xx, timeouts and network errors. Writes retry only on 503 and on a rate limit.
           set -uo pipefail
           method="" fields=no input=no prev=""
           for arg in "$@"; do
@@ -83,12 +83,26 @@ jobs:
             code=0
             timeout 90 "$real" "$@" < "$tmp/in" > "$tmp/out" 2> "$tmp/err" || code=$?
             if [[ $code == 124 ]]; then echo "gh: request timeout" >> "$tmp/err"; fi
-            if [[ $code == 0 ]] || ! grep -Eiq "$transient" "$tmp/err"; then break; fi
+            if [[ $code == 0 ]]; then break; fi
+            wait=$delay
+            if grep -Eiq 'rate limit' "$tmp/err"; then
+              # GitHub refused the call before running it, so a write can be repeated too. Reading the quota is free.
+              reset=$("$real" api rate_limit --jq '.resources.core | select(.remaining == 0) | .reset' 2>/dev/null < /dev/null || true)
+              if [[ "$reset" =~ ^[0-9]+$ ]]; then wait=$((reset - $(date +%s) + 1)); else wait=${GH_RETRY_SECONDARY:-60}; fi
+              if ((wait < 0)); then wait=0; fi
+            elif ! grep -Eiq "$transient" "$tmp/err"; then
+              break
+            fi
+            # Jitter keeps parallel jobs from retrying together.
+            wait=$((wait + RANDOM % (wait / 4 + 1)))
             # One budget per job, so a long outage still fails instead of hanging.
             used=$(cat "$dir/used" 2>/dev/null || echo 0)
-            if ((used + SECONDS + delay > ${GH_RETRY_BUDGET:-300})); then break; fi
-            echo "gh: transient $method error, retrying in ${delay}s: $(tail -n 1 "$tmp/err" | cut -c1-160)" >&2
-            sleep "$delay"
+            if ((used + SECONDS + wait > ${GH_RETRY_BUDGET:-300})); then
+              echo "gh: retry budget exhausted, next wait ${wait}s. The next scheduled run resumes." >&2
+              break
+            fi
+            echo "gh: transient $method error, retrying in ${wait}s: $(tail -n 1 "$tmp/err" | cut -c1-160)" >&2
+            sleep "$wait"
             retried=yes
             delay=$((delay * 2 > 60 ? 60 : delay * 2))
           done
