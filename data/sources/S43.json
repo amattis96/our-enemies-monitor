@@ -1,0 +1,21 @@
+{
+  "id": "S43",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_43 | Appello Predator ad Atene e rapporto ONU sui civili a Zaporižžja | 2026-12-27"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_43_Predator_Zaporizhzhia_2026-12-27.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S43] Incremental source (coverage 2026-12-01–2026-12-26, created 2026-12-27, baseline S28, commit 4e378770d012498d48840fae3c83abef281fee7f), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 2 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
