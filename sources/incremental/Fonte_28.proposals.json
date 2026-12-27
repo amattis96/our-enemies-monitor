@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S28",
+    "file": "sources/incremental/Fonte_28_Aggiornamento_OSINT_2026-12-22.md",
+    "title": {
+      "it": "Fonte_28 | Aggiornamento OSINT mirato | 2026-12-22"
+    },
+    "created_at": "2026-12-22",
+    "coverage": {
+      "start": "2026-12-17",
+      "end": "2026-12-22"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S27",
+    "repository_commit": "d02c8b63e329793a4276736146cc31c8ceed3b78"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Tentative de sabotaj coordonate de Federația Rusă pe teritoriul României"
+      },
+      "publisher": "Serviciul Român de Informații",
+      "url": "https://www.sri.ro/articole/comunicat-de-presa-17-12-2026.html",
+      "published": "2026-12-17"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Romania says it foiled Russian sabotage plots targeting its defense and energy sectors"
+      },
+      "publisher": "Associated Press (ABC News)",
+      "url": "https://abcnews.com/International/wireStory/romania-foiled-russian-sabotage-plots-targeting-defense-energy-139017453",
+      "published": "2026-12-17"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261222-001",
+      "item": "OEM-20261222-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Romania: annuncio di nuovi tentativi di sabotaggio sventati"
+      },
+      "description": {
+        "it": "Il 17 dicembre le autorità rumene hanno annunciato nuovi tentativi di sabotaggio prevenuti contro obiettivi militari, industriali ed energetici, attribuendone il coordinamento a soggetti operanti dalla Russia."
+      },
+      "date": {
+        "start": "2026-12-17",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-17",
+      "themes": [
+        "hybrid_sabotage",
+        "intelligence",
+        "energy"
+      ],
+      "geography": {
+        "it": "Romania"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Comunicato congiunto SRI e riscontro AP del 17 dicembre."
+      },
+      "publisher": "Serviciul Român de Informații",
+      "url": "https://www.sri.ro/articole/comunicat-de-presa-17-12-2026.html",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "AP conferma la dichiarazione, non autonomamente le responsabilità. Indagini in corso. Secondo AP, Mosca ha negato il proprio coinvolgimento nell’incendio di Brașov e ha più volte respinto le accuse di sabotaggio in Europa; nessuna replica specifica individuata."
+      },
+      "related": []
+    }
+  ]
+}
