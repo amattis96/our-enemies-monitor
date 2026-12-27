@@ -12,8 +12,8 @@
     "en": "Ukraine: official protest over Starshield restrictions and request for clarification from SpaceX and the United States"
   },
   "description": {
-    "it": "Il 12 novembre la Presidenza ucraina ha pubblicato un resoconto dell'incontro Zelenskyy-Rutte che segnala interruzioni di Starshield sulla linea del fronte e nei territori occupati. Il 13 e 14 novembre Zelenskyy ha reiterato pubblicamente la richiesta di ripristino e chiarimenti, affermando che il limite a 161 km/h persiste da cinque giorni. La dichiarazione è verificata come comunicazione istituzionale, non come misurazione tecnica indipendente.",
-    "en": "On 12 November the Ukrainian Presidency published an account of the Zelenskyy-Rutte meeting reporting Starshield disruptions on the front line and in the occupied territories. On 13 and 14 November Zelenskyy publicly repeated the request for restoration and clarification, stating that the 161 km/h limit had persisted for five days. The statement is verified as an institutional communication, not as an independent technical measurement."
+    "it": "Il 12 novembre la Presidenza ucraina ha pubblicato un resoconto dell'incontro Zelenskyy-Rutte che segnala interruzioni di Starshield sulla linea del fronte e nei territori occupati. Il 13 e il 14 novembre la Presidenza ucraina ha ribadito pubblicamente la richiesta di ripristino del servizio e ha chiesto chiarimenti agli interlocutori statunitensi e a SpaceX.",
+    "en": "On 12 November the Ukrainian Presidency published an account of the Zelenskyy-Rutte meeting reporting Starshield disruptions along the front line and in the occupied territories. On 13 and 14 November the Ukrainian Presidency publicly reiterated its call to restore service and sought clarification from US counterparts and SpaceX."
   },
   "category": null,
   "themes": [
@@ -29,8 +29,8 @@
     "UA"
   ],
   "evidence_note": {
-    "it": "E1 comunicazioni ufficiali ucraine; E3 Reuters sulle contestazioni e sulla risposta di SpaceX. Le prestazioni effettive non sono state verificate indipendentemente.",
-    "en": "E1 official Ukrainian communications; E3 Reuters on the disputes and on SpaceX's response. Actual performance has not been independently verified."
+    "it": "E1 per la comunicazione istituzionale ucraina. Reuters documenta le dichiarazioni e riporta che SpaceX ha negato di aver introdotto nuove restrizioni o modificato le operazioni satellitari. I parametri tecnici e gli effetti operativi descritti da Kyiv restano privi di verifica indipendente.",
+    "en": "E1 for the Ukrainian institutional communication. Reuters documents the statements and reports that SpaceX denied introducing new restrictions or changing satellite operations. The technical parameters and operational effects described by Kyiv remain independently unverified."
   },
   "evidence_level": "E1",
   "publisher": "Presidenza dell'Ucraina",
@@ -49,13 +49,14 @@
       "New evidence published 2026-11-14; the date is that of the conduct.",
       "Impact claim (E2; WEB-EXT-061, WEB-EXT-062): Secondo Zelenskyy, i limiti ostacolano i droni intercettori contro Shahed a reazione; il nesso operativo è una valutazione della parte ucraina e non una perizia indipendente.",
       "Contrary evidence and uncertainty: SpaceX nega di aver introdotto nuove restrizioni o modifiche operative. Non è documentato chi abbia disposto eventuali limiti, né una motivazione politica. L'episodio era già emerso il 12 novembre: questa voce riguarda l'escalation istituzionale e la risposta del 14, non un secondo guasto autonomo.",
-      "Sidecar note: Il dato operativo sulle restrizioni è una dichiarazione delle autorità ucraine, non una misura indipendente dei terminali. Non inferire sabotaggio, mandante o finalità politica."
+      "Sidecar note: Il dato operativo sulle restrizioni è una dichiarazione delle autorità ucraine, non una misura indipendente dei terminali. Non inferire sabotaggio, mandante o finalità politica.",
+      "Secondary discrepancy, 2026-12-27: WEB-EXT-061, 12 November meeting account, records the Ukrainian Presidency's report of disruptions. WEB-EXT-063, 13 November evening address, confirms the continued complaint and request through US channels. WEB-EXT-062, 14 November remarks, reports contact with SpaceX, the specific 161 km/h and five-day figures for occupied areas, and SpaceX's denial. The 13 November account does not establish that precise threshold or duration. The wording retains the institutional protest and omits the technical figures, which are neither independently measured nor needed to establish the communications. The denial and the unresolved technical and operational issues are explicit."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "37dd300f9f51ec0a",
-        "target_hash": "64bb77e5b4d48efb"
+        "source_hash": "cb8b280997f7db5e",
+        "target_hash": "1cee9ec4327da3f6"
       }
     }
   },
