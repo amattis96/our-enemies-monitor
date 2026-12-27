@@ -1,0 +1,47 @@
+{
+  "id": "EXT-092",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-06",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Tulcea, allerta alla popolazione dopo una possibile traccia radar"
+  },
+  "description": {
+    "it": "Il ministero della Difesa rumeno ha riferito una possibile traccia aerea presso Sulina. Dopo la scomparsa del segnale, le autorità hanno revocato l’allerta alla popolazione nella parte orientale del distretto di Tulcea."
+  },
+  "category": null,
+  "themes": [
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Sulina, Romania"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R07, comunicato n. 403, apertura e chiusura. R08, ripresa del comunicato nazionale."
+  },
+  "evidence_level": "E1",
+  "publisher": "Ministero della Difesa nazionale della Romania",
+  "url": "https://www.mapn.ro/cpresa/19512_Informa%C8%9Bie-de-pres%C4%83",
+  "sources": [
+    "S38",
+    "WEB-EXT-250",
+    "WEB-EXT-251"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S38 OEM-20261227-384] OEM-20261227-384 (S38). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-06; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Si registra l’allerta. Non risultano dimostrati tipo di oggetto, origine, sconfinamento o attacco. EXT-043 è un riferimento geografico distinto, senza nesso causale.",
+      "Context only, not a duplicate or causal link: EXT-043.",
+      "Sidecar note: DEC26-EVT-013. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

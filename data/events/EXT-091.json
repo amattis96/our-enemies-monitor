@@ -1,0 +1,46 @@
+{
+  "id": "EXT-091",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-04",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "OSCE, chiusura del Consiglio ministeriale senza accordo sulle future presidenze"
+  },
+  "description": {
+    "it": "Alla chiusura della riunione di Lugano la presidenza svizzera ha richiamato i progressi sul bilancio dell’OSCE. Al 4 dicembre mancava ancora il consenso sulla successione delle presidenze."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Lugano, Svizzera"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R05, passaggio sui bilanci 2026 e 2027. R06, sezione sulle presidenze future."
+  },
+  "evidence_level": "E1",
+  "publisher": "OSCE",
+  "url": "https://resources.osce.org/chairpersonship/670179",
+  "sources": [
+    "S38",
+    "WEB-EXT-248",
+    "WEB-EXT-249"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S38 OEM-20261227-383] OEM-20261227-383 (S38). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-04; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Entrambe le fonti riportano il bilancio della presidenza svizzera. La situazione è riferita alla chiusura di Lugano. Il successivo progetto di successione del 26 dicembre è oggetto di una raccolta separata.",
+      "Sidecar note: DEC26-EVT-011. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
