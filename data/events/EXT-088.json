@@ -1,0 +1,47 @@
+{
+  "id": "EXT-088",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-22",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "La Commissione autorizza aiuti cechi per due nuove unità nucleari a Dukovany"
+  },
+  "description": {
+    "it": "La Commissione europea ha autorizzato, in base alle norme sugli aiuti di Stato, il sostegno ceco alla costruzione e all’esercizio di due nuove unità nucleari a Dukovany. Il progetto prevede due reattori da 976 MW ciascuno."
+  },
+  "category": null,
+  "themes": [
+    "energy",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Dukovany, Cechia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R08, IP/26/2891, prima pagina, descrizione della misura ceca. R09, apertura e ricostruzione dell’iter."
+  },
+  "evidence_level": "E1",
+  "publisher": "Commissione europea",
+  "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2891/IP_26_2891_EN.pdf",
+  "sources": [
+    "S37",
+    "WEB-EXT-242",
+    "WEB-EXT-243"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S37 OEM-20261226-374] OEM-20261226-374 (S37). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-22; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il piano amplia e sostituisce una misura precedente per una singola unità. L’autorizzazione agli aiuti non attesta il completamento degli impianti né capacità già disponibile.",
+      "Sidecar note: DEC26-EVT-056. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
