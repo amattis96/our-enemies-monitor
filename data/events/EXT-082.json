@@ -1,0 +1,47 @@
+{
+  "id": "EXT-082",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-09",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "DiversifyEU, la Commissione presenta misure per diversificare le forniture"
+  },
+  "description": {
+    "it": "La Commissione europea ha presentato il pacchetto DiversifyEU. Le proposte includono uno strumento per diversificare le forniture, misure di difesa commerciale e ReadyEU per rispondere a pressioni economiche."
+  },
+  "category": null,
+  "themes": [
+    "industry_dependencies",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R03, IP/26/2720, prima pagina e sezioni sugli strumenti. R04, corrispondenza del 9 nel bollettino del 10 dicembre."
+  },
+  "evidence_level": "E1",
+  "publisher": "Commissione europea",
+  "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2720/IP_26_2720_EN.pdf",
+  "sources": [
+    "S36",
+    "WEB-EXT-229",
+    "WEB-EXT-230"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S36 OEM-20261226-362] OEM-20261226-362 (S36). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-09; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: L’adozione del pacchetto da parte della Commissione non equivale all’approvazione legislativa di ogni proposta. Restano da misurare gli effetti sulle dipendenze.",
+      "Sidecar note: DEC26-EVT-016. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
