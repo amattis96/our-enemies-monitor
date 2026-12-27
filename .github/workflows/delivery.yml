@@ -2,7 +2,7 @@ name: Delivery supervisor
 on:
   push:
     branches: [main]
-    paths: ["ops/supervisor.py", ".github/workflows/delivery.yml"]
+    paths: ["ops/supervisor.py", "ops/candidate.py", ".github/workflows/delivery.yml"]
   workflow_run:
     workflows: ["CI", "Stage deterministic OSINT ingest"]
     types: [completed]
@@ -235,7 +235,7 @@ jobs:
           }
           prior=$(lookup)
           if [[ "$prior" == "[]" ]]; then
-            others=$(gh api --paginate "$repo/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.head.ref|startswith("agent/ingest-")) | .number')
+            others=$(gh api --paginate "$repo/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.head.ref|startswith("agent/ingest-fonte-")) | .number')
             test -z "$others"
             # An ambiguous POST is resolved by reading the same head, never by a blind second POST.
             gh api -X POST "$repo/pulls" -f head="$BRANCH" -f base=main \
@@ -378,9 +378,17 @@ jobs:
 
 
           def sync_allowed(ref, files):
+              paths = {f["filename"] for f in files}
+              src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
+              if src:
+                  # An ingest may append to existing sources and candidates (ops/candidate.py).
+                  own = f"data/sources/S{src[1]}.json"
+                  return any(f["filename"] == own and f["status"] == "added" for f in files) and all(
+                      f["status"] == "added" and re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", f["filename"])
+                      or f["status"] == "modified" and re.fullmatch(r"data/(sources|events)/[\w-]+\.json", f["filename"])
+                      for f in files)
               if not files or any(f["status"] != "added" for f in files):
                   return False
-              paths = {f["filename"] for f in files}
               art = re.fullmatch(r"research/article-(ART-\d{4})", ref)
               if art:
                   return paths == {f"content/articles/{art[1]}.{lang}.md" for lang in ("it", "en")}
@@ -388,9 +396,7 @@ jobs:
               if source:
                   stem = "sources/incremental/Fonte_" + source[1]
                   return paths == {stem + ".proposals.json", stem + "_Aggiornamento_OSINT_" + source[2] + ".md"}
-              src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
-              return bool(src and f"data/sources/S{src[1]}.json" in paths and
-                          all(re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", p) for p in paths))
+              return False
 
 
           def retire(number, tip):

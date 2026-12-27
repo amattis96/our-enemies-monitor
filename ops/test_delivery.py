@@ -133,6 +133,17 @@ class Delivery(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.job.ingest()
 
+    def test_correction_does_not_block_ingest(self):
+        self.put("sources/incremental/Fonte_25.proposals.json", {"source": {"code": "S25", "file": "x"}})
+        self.job.prs = [{"number": 90, "head": {"ref": "agent/ingest-correction-EXT-051", "sha": "b" * 40}}]
+        self.job.plan = unittest.mock.Mock()
+        with patch("supervisor.pages", return_value=[]), patch("supervisor.api", return_value={"workflow_runs": []}):
+            self.job.ingest()
+        self.job.plan.assert_called_once_with("stage", "yes")
+        for name in ("stage-ingest", "delivery"):
+            text = (Path(__file__).resolve().parents[1] / f".github/workflows/{name}.yml").read_text()
+            self.assertNotIn('startswith("agent/ingest-")', text)
+
     @patch("supervisor.api")
     def test_wrong_parent(self, api):
         api.return_value = {"commit": {"message": "fake"}, "parents": [{"sha": "old"}]}
@@ -232,7 +243,8 @@ class Delivery(unittest.TestCase):
         message = ("Staging-Base: " + base + "\nStaging-Run: https://github.com/"
                    "amattis96/our-enemies-monitor/actions/runs/49967839089/attempts/1")
         facts = [{"parents": [{"sha": base}], "commit": {"message": message},
-                  "files": [{"status": "added", "filename": "data/events/EXT-057.json"}]},
+                  "files": [{"status": "added", "filename": "data/events/EXT-057.json"},
+                            {"status": "added", "filename": "data/sources/S25.json"}]},
                  {"path": ".github/workflows/stage-ingest.yml", "head_branch": "main",
                   "conclusion": "success", "event": "workflow_run"},
                  {"jobs": [{"name": n, "conclusion": "success"} for n in ("prepare", "publish")]}]
@@ -361,7 +373,8 @@ class Outcome(unittest.TestCase):
                 if "issues/" in path:
                     return json.dumps(comments)
                 if "files?" in path:
-                    return json.dumps([{"filename": "data/sources/S28.json", "status": "added"}])
+                    return json.dumps([{"filename": "data/sources/S28.json", "status": "added"},
+                                       {"filename": "data/sources/WEB-EXT-172.json", "status": "modified"}])
                 return json.dumps(pr if "pulls/" in path else {"sha": "d"*40})
             with patch.dict(os.environ, GITHUB_SHA="d"*40, GITHUB_REF="refs/heads/main",
                             GITHUB_REPOSITORY=s.REPO, RETIRE_PR="125", RETIRE_HEAD=tip), \
