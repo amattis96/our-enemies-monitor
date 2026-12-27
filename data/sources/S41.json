@@ -1,0 +1,21 @@
+{
+  "id": "S41",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_41 | Rapporti con il Golfo, Sahel, India e allargamento dell’UE | 2026-12-27"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_41_UE_Golfo_Sahel_India_Allargamento_2026-12-27.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S41] Incremental source (coverage 2026-12-01–2026-12-26, created 2026-12-27, baseline S28, commit 4e378770d012498d48840fae3c83abef281fee7f), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 4 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
