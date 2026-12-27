@@ -46,16 +46,20 @@
       "status": "merged"
     },
     "A:2026-12-26": {
-      "packet": "4e69cc3fd66fa1c6a6a8c8578e236e67cca830a0",
-      "severity": "failed",
-      "since": 1798327997,
-      "status": "awaiting_PR"
+      "comment": 8124518445,
+      "head": "47d3f0ebb6f1515bfe7f3261668f9c15abd94c78",
+      "pr": 187,
+      "reason": "BLOCKED_EVIDENCE",
+      "severity": "pending",
+      "since": 1798387431,
+      "status": "blocked_review"
     },
     "A:2026-12-27": {
       "packet": "d783540c5072eb179996d4e721a5e508f9de707d",
+      "pr": 187,
       "severity": "pending",
-      "since": 1798384947,
-      "status": "pending"
+      "since": 1798390450,
+      "status": "waiting_for_source"
     },
     "ART-0011": {
       "evidence": "77d1dc120e97795b11d91734e5386b9568f9d524",
@@ -821,6 +825,26 @@
       "severity": "ok",
       "since": 1798386845,
       "status": "closed"
+    },
+    "pr:187": {
+      "comment": 8124518445,
+      "head": "47d3f0ebb6f1515bfe7f3261668f9c15abd94c78",
+      "reason": "BLOCKED_EVIDENCE",
+      "severity": "pending",
+      "since": 1798387431,
+      "status": "blocked_review"
+    },
+    "pr:189": {
+      "head": "49cb2e19649edbf87b464ecc18bfcb088a0967e8",
+      "severity": "pending",
+      "since": 1798389456,
+      "status": "review_or_merge"
+    },
+    "pr:190": {
+      "head": "282e8659857f3ec20d5a75b244b8a006ac46885e",
+      "severity": "pending",
+      "since": 1798389458,
+      "status": "review_or_merge"
     },
     "pr:88": {
       "severity": "ok",
