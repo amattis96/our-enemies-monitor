@@ -62,3 +62,5 @@ On #95, a later bot precheck named the refreshed HEAD. The CLI previously select
 ## Transient API errors
 
 Both jobs use the bounded gh retry described in [DELIVERY.md](DELIVERY.md#transient-github-errors-22-december-2026). After the retry budget an API failure still exits 1: no action is ever assumed.
+
+Commits, changed files and checks are read only for PRs whose latest handoff is ready, to save [API quota](DELIVERY.md#github-api-quota-and-pipeline-status-27-december-2026). The merge conditions above are unchanged, and a PR whose files were not read is never merged.

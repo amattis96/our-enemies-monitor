@@ -41,8 +41,8 @@ export type PullFacts = {
   comments: Comment[];
   /** SHAs of the commits on the PR branch. */
   commits: string[];
-  /** Changed files of the current HEAD against main (three-dot). */
-  files: FileChange[];
+  /** Changed files of the current HEAD against main (three-dot). Null: not read, never mergeable. */
+  files: FileChange[] | null;
   /** Changed files of the C-reviewed HEAD, when it differs from the current one. */
   reviewedFiles: FileChange[] | null;
   checks: Partial<Record<(typeof REQUIRED_CHECKS)[number], RunState>>;
@@ -164,12 +164,13 @@ export function decidePull(pull: PullFacts, ctx: Context): Decision {
   if (pull.draft) return result("skip", "draft");
   const label = pull.labels.find((l) => (BLOCKING_LABELS as readonly string[]).includes(l));
   if (label) return result("skip", `label ${label}`);
-  const violation = pathViolation(pull.headRef, pull.files);
+  const violation = pull.files && pathViolation(pull.headRef, pull.files);
   if (violation) return result("skip", violation);
 
   const handoff = parseHandoff(pull.comments, ctx.owner, pull.commits);
   if (handoff.verdict === "none") return result("wait", "no Task C handoff yet");
   if (handoff.verdict === "not_ready") return result("skip", handoff.reason);
+  if (!pull.files) return result("skip", "changed files not read");
   if (handoff.reviewedHead !== pull.headSha) {
     if (!pull.reviewedFiles || !sameInventory(pull.files, pull.reviewedFiles)) {
       return result("skip", "content changed after the C-reviewed HEAD: new C review needed");
