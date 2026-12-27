@@ -723,3 +723,7 @@ rewrite orders, compute translation hashes or create PRs from ChatGPT.
 Use only the prepared input and designated output. GitHub owns reconciliation,
 validation, branch creation and PR delivery. Existing evidence and publication
 requirements remain in force. Schedules are unchanged.
+
+### Edits of existing records in an ingest, 27 December 2026
+
+An ingest PR may modify an existing record only as the importer does: append its source code to `cited_in` of a reference it cites, or append sources and notes to a pending candidate. `ops/candidate.py` rebuilds the expected bytes and refuses anything else. See the [delivery contract](docs/automation/DELIVERY.md#edits-of-existing-records-27-december-2026). Review and release rules are unchanged.

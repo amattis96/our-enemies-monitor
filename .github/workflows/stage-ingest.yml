@@ -167,7 +167,7 @@ jobs:
           BRANCH: ${{ steps.pending.outputs.branch }}
         run: |
           if gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName \
-            --jq '.[] | select(.headRefName | startswith("agent/ingest-")) | .headRefName' | grep -q .; then
+            --jq '.[] | select(.headRefName | startswith("agent/ingest-fonte-")) | .headRefName' | grep -q .; then
             echo "proceed=false" >> "$GITHUB_OUTPUT"
             echo "An ingest PR is already open; deferring the next sidecar." >> "$GITHUB_STEP_SUMMARY"
           elif git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
@@ -306,7 +306,7 @@ jobs:
           fi
           git -C "$RUNNER_TEMP/oem-publish.git" diff --check "$BASE" "$HEAD"
           if gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName \
-            --jq '.[] | select(.headRefName | startswith("agent/ingest-")) | .headRefName' | grep -q .; then
+            --jq '.[] | select(.headRefName | startswith("agent/ingest-fonte-")) | .headRefName' | grep -q .; then
             echo "Open ingest PR exists, refusing competing branch." >&2
             exit 1
           fi

@@ -10,11 +10,11 @@ The `.github/workflows/stage-ingest.yml` workflow is the **execution bridge**, n
 
 1. After a successful `CI` workflow on a `main` push, it runs on the **current trusted main tip**, skipping stale triggering commits. It is also manually dispatchable.
 2. It chooses the first archived sidecar in source-number order for which the corresponding `data/sources/SNN.json` corpus document is absent or does not reference that source Markdown.
-3. If any `agent/ingest-*` PR is already open or the intended `agent/ingest-fonte-NN-<40-hex-main-sha>` branch already exists, it stops without creating duplicate work. The branch is keyed by the exact trusted main commit: old candidates cannot block a new staging run. Old refs are retained, never force-updated or automatically deleted.
+3. If any `agent/ingest-fonte-*` PR is already open or the intended `agent/ingest-fonte-NN-<40-hex-main-sha>` branch already exists, it stops without creating duplicate work. The branch is keyed by the exact trusted main commit: old candidates cannot block a new staging run. Old refs are retained, never force-updated or automatically deleted.
 4. It runs `pnpm ingest <sidecar> --json` (dry run) and **stops** on any unresolved `conflict`, `rejected`, fatal issue or validation error. Except for the quarantine rule below, no `--skip-pending`, manual sidecar edit, force import or automatic correction is allowed.
 5. For an eligible plan it runs the deterministic write, `pnpm format:data`, `pnpm check`, and strict `pnpm data:diff`. It checks that only `data/` changed and that the branch still descends from the latest `main`.
 6. It prepares a verified Git bundle in a read-only job, transfers it as a short-lived workflow artifact, and uses an isolated write-only job that executes no repository code to push `agent/ingest-fonte-NN-<40-hex-main-sha>` with `contents:write` permission. **It does not open a PR**, because GitHub Actions triggered by its own `GITHUB_TOKEN` would not start the normal PR workflows. It does not merge or publish.
-7. Delivery verifies the staging receipt, current main and branch before creating or finding the PR with its isolated writer.
+7. Delivery verifies the staging receipt, current main, branch and [every edit of an existing record](DELIVERY.md#edits-of-existing-records-27-december-2026) before creating or finding the PR with its isolated writer.
 8. Task C performs the same independent substantive review as for other `agent/ingest-*` PRs. Task D can merge after a corresponding current-head handoff and both required checks, with no administrator bypass. New canonical records remain `needs_review` and **are excluded from the public timeline and graph until separately authorized**.
 
 ## Regression test fix, 20 November 2026

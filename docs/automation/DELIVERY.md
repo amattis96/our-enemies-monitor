@@ -3,7 +3,7 @@
 [Operational queue](https://github.com/amattis96/our-enemies-monitor/blob/automation/oem-state/docs/automation/queue.json) after activation. Git ref and file creation use the repository token. Writes use the previous blob SHA, serialized by the delivery workflow. Every state change remains in the branch history. Never merge this branch. Queue entries are hints, not permission to write or publish. Missing API data fails the scan. The scheduled scan runs at minutes 09 and 39 UTC on main and reports failures for broken obligations.
 
 - A missing work order is an infrastructure incident from 03:00 Rome time. Ready or partial work has until local midnight. A day without completed research becomes a gap. Missing PRs on completed positive orders remain actionable. Archive activity is a separate observation. Negative research needs a dated receipt with window, sources and dedup, pending review.
-- Delivery checks the earliest pending sidecar. A missing branch triggers staging. A PR requires an exact staging manifest, parent, successful attempt and candidate-only additions. The isolated writer rechecks current main, ref and PR races. Only the existing AUTOMERGE_TOKEN can open the PR through this path. If unavailable, report the writer incident. No approval or merge. A lost response is reconciled by head. A closed PR is never reopened.
+- Delivery checks the earliest pending sidecar. A missing branch triggers staging. A PR requires an exact staging manifest, parent, successful attempt, candidate additions and only the [edits described below](#edits-of-existing-records-27-december-2026). The isolated writer rechecks current main, ref and PR races. Only the existing AUTOMERGE_TOKEN can open the PR through this path. If unavailable, report the writer incident. No approval or merge. A lost response is reconciled by head. A closed PR is never reopened.
 - B checks persistent packets and reports missing branches, language files or PRs. C reviews the specific HEAD. At 72 hours unresolved pending work becomes stuck. No fixture PR counts as delivery.
 - Only the failed deployment job on current main is retried in place, at most three times. Failed checks are never bypassed. Staging and PR actions reserve attempts with delays of 30, 60 and 120 minutes, with a maximum of three reservations per key. A process killed after a reservation cannot cause an immediate duplicate. A successful repair is confirmed by the next scan.
 - Proof compares live bytes with a main CI artifact, including each language route, the timeline, exports, registry and public EXT packages. A missing or expired artifact fails closed. Missing main CI or proof requests a fresh CI dispatch with bounded retries. A withheld candidate is reported separately. A digest mismatch is retried by observation only, never by remerging. Stored outcomes are operational, not human verification.
@@ -109,3 +109,19 @@ With five slots per day this allows one collection and up to three verifications
 The advisory planner and comment writer also recognize the exact descriptive branches for S29–S43 listed in `ops/test_december_precheck.py`. Use the dated `research/fonte-NN-YYYY-MM-DD` convention for subsequent sources. No change to merge eligibility, retirement, ingest order or release checks. The active-item sample in the acquisition order remains capped at 16. Treat `dedup_incomplete` as a warning to compare the remaining open sources.
 
 The active Task C schedule keeps the article slots at 04:30 and 15:30 Europe/Rome. An unchanged technical block or two consecutive stalled pending checks on the same HEAD defer selection for 12 hours from the latest handoff. New relevant evidence, a resolving precheck, completion of awaited checks or a changed HEAD restores eligibility. A main-only advance does not reset this delay. After expiry use ordinary age priority. Leave deferred PRs open and avoid duplicate handoffs. This scheduling rule does not override the independent 48-hour retirement policy.
+
+## Edits of existing records, 27 December 2026
+
+The import of S29 was staged at every new main and refused every time with "unexpected staging path or edit". One of its references was already archived as WEB-EXT-172, so the importer added S29 to `cited_in` of that record, as designed. Delivery accepted new files only, and S30 onwards waited behind S29.
+
+`ops/candidate.py` now rebuilds the expected bytes of each edited record from main and the archived sidecar, and refuses any difference:
+
+- **Source:** the source code is appended once to `cited_in`. The URL of the record must be that of a reference cited by an operation of the sidecar.
+- **Pending event:** the importer enriches a duplicate that is still `needs_review` and `pending_integration`. New sources and notes are appended, the first note carries the ingest marker of an operation of that sidecar, and each added source is cited by it.
+- Every other field, collection, order change, removal or rename is refused. Published, reviewed and baseline events are never edited.
+
+The same shape applies when Delivery refreshes or retires an ingest PR. A refresh also requires the edited record to be unchanged on main. Before, a refresh or a retirement of such a PR would have failed too.
+
+An open `agent/ingest-correction-EXT-NNN` PR no longer counts as a competing import: corrections and imports proceed independently.
+
+No review, evidence, publication or merge rule changed. Rollback by reverting the PR.

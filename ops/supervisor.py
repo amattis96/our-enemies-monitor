@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
+from candidate import check_files, inventory
 from proof import verify
 from quarantine import eligible, exclusions, expired, verdict
 
@@ -116,12 +117,8 @@ def staged(branch, base, head):
     files = candidate["files"]
     if not files or len(files) >= 300:
         raise ValueError("empty or truncated staging diff")
-    for f in files:
-        if f["status"] != "added" or not re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", f["filename"]):
-            raise ValueError("unexpected staging path or edit")
-        value = json.loads(read(f["filename"], head)[0])
-        if value["review"]["status"] != "needs_review" or value["provenance"] != []:
-            raise ValueError("invalid candidate")
+    check_files("S" + re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", branch)[1],
+                files, base, head, read)
     return run
 
 
@@ -134,6 +131,9 @@ def sync_allowed(ref, files):
     if event:
         return (int(event[1][4:]) > 34 and len(files) == 1 and files[0]["status"] == "modified"
                 and files[0]["filename"] == f"data/events/{event[1]}.json")
+    src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
+    if src:
+        return bool(files) and inventory("S" + src[1], files)
     if not files or any(f["status"] != "added" for f in files):
         return False
     paths = {f["filename"] for f in files}
@@ -144,9 +144,7 @@ def sync_allowed(ref, files):
     if source:
         stem = "sources/incremental/Fonte_" + source[1]
         return paths == {stem + ".proposals.json", stem + "_Aggiornamento_OSINT_" + source[2] + ".md"}
-    src = re.fullmatch(r"agent/ingest-fonte-(\d{2,3})-[a-f0-9]{40}", ref)
-    return bool(src and f"data/sources/S{src[1]}.json" in paths and
-                all(re.fullmatch(r"data/[a-z_]+/[\w-]+\.json", p) for p in paths))
+    return False
 
 
 def source_pair(files):
@@ -312,6 +310,11 @@ class Supervisor:
                     raise ValueError(f"event changed on main #{n}")
                 # Auto-merge alone refreshes reviewed events after a valid handoff.
                 return "behind"
+            for path in (f["filename"] for f in files if f["status"] == "modified"):
+                # An ingest may append to an existing record. Refresh only while main still has that record.
+                original = read(path, diff["merge_base_commit"]["sha"])[1]
+                if not original or original != read(path, self.base)[1]:
+                    raise ValueError(f"record changed on main #{n}")
             state = self.old.get(key, {}).copy()
             status = reserve(state, self.now)
             self.rows[key].update(state)
@@ -331,7 +334,7 @@ class Supervisor:
             self.record("ingest", "empty")
             return
         branch = f"agent/ingest-fonte-{code[1:]}-{self.base}"
-        opened = [p for p in self.prs if p["head"]["ref"].startswith("agent/ingest-")]
+        opened = [p for p in self.prs if p["head"]["ref"].startswith("agent/ingest-fonte-")]
         if opened:
             if len(opened) != 1 or not opened[0]["head"]["ref"].startswith(f"agent/ingest-fonte-{code[1:]}-"):
                 raise ValueError("competing ingest")
