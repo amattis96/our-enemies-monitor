@@ -1,0 +1,51 @@
+{
+  "id": "EXT-062",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-04",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Lettonia: il servizio di sicurezza chiede l'incriminazione di due persone per spionaggio a favore del GRU"
+  },
+  "description": {
+    "it": "Il servizio di sicurezza lettone VDD ha chiuso il 4 dicembre 2026 l'indagine su due cittadini lettoni, arrestati il 27 giugno 2026, e ha chiesto alla procura di perseguirli per spionaggio. Il VDD li accusa di avere raccolto informazioni sulla difesa lettone, sulle attività delle forze NATO e sul sostegno all'Ucraina. I due sono in custodia."
+  },
+  "category": null,
+  "themes": [
+    "intelligence",
+    "justice"
+  ],
+  "geography": {
+    "it": "Lettonia"
+  },
+  "places": [
+    "LV"
+  ],
+  "evidence_note": {
+    "it": "E2: comunicato del VDD sulla propria indagine. È una richiesta alla procura, non un rinvio a giudizio né una condanna."
+  },
+  "evidence_level": "E2",
+  "publisher": "State Security Service (VDD), Latvia",
+  "url": "https://vdd.gov.lv/en/news/press-releases/vdd-seeks-criminal-prosecution-against-two-persons-for-espionage-on-behalf-of-russias-gru",
+  "sources": [
+    "S30",
+    "WEB-EXT-185"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S30 OEM-20261225-301] OEM-20261225-301 (S30). Update type NEW_JUDICIAL; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-09; the date is that of the conduct.",
+      "Sponsor claim (E2; WEB-EXT-185): Secondo il VDD i due avrebbero agito per conto del servizio militare russo GRU.",
+      "Contrary evidence and uncertainty: Il comunicato non riporta la versione dei due indagati. L'esito della richiesta alla procura non è noto. Non è stato trovato un riscontro indipendente dalle informazioni del VDD.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "Sidecar note: The release does not name the suspects and neither does this record.",
+      "Sidecar note: The date is the day VDD closed its investigation; the release is dated 9 December."
+    ]
+  },
+  "provenance": []
+}

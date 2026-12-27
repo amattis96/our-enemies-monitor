@@ -1,0 +1,55 @@
+{
+  "id": "EXT-064",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-19",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Polonia: quattro arresti per un incendio pianificato a Danzica e uno compiuto a Riga"
+  },
+  "description": {
+    "it": "Il 21 dicembre 2026 le autorità polacche hanno reso noto l'arresto, avvenuto il 19 novembre, di quattro cittadini polacchi. La procura contesta loro, a vario titolo, l'incendio del 19 luglio a Riga di una struttura di un'organizzazione che aiuta gli ucraini e la preparazione di un incendio in un magazzino di Danzica con pneumatici destinati all'esercito ucraino. I quattro sono in custodia cautelare per tre mesi."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "justice"
+  ],
+  "geography": {
+    "it": "Danzica, Polonia, e Riga, Lettonia"
+  },
+  "places": [
+    "PL",
+    "LV"
+  ],
+  "evidence_note": {
+    "it": "E2: dichiarazioni del ministro coordinatore dei servizi e della procura nazionale polacca, riportate da PAP, TVN24 e Al Jazeera. Il comunicato originale dell'ABW non è stato consultato. Sono accuse, non condanne."
+  },
+  "evidence_level": "E2",
+  "publisher": "PAP, via Bankier.pl",
+  "url": "https://www.bankier.pl/wiadomosc/zasadzka-abw-udaremnila-zamach-w-gdansku-zwerbowani-przez-gru-polacy-aresztowani-9242966.html",
+  "sources": [
+    "S30",
+    "WEB-EXT-188",
+    "WEB-EXT-189",
+    "WEB-EXT-190"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S30 OEM-20261225-303] OEM-20261225-303 (S30). Update type NEW_JUDICIAL; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-21; the date is that of the conduct.",
+      "Sponsor claim (E2; WEB-EXT-188, WEB-EXT-190): Secondo l'ABW e il VDD gli incarichi arrivavano dal GRU russo tramite un intermediario italiano, fermato in Lettonia il 10 novembre.",
+      "Motive claim (E2; WEB-EXT-188): Secondo la procura polacca gli indagati agivano per denaro.",
+      "Contrary evidence and uncertainty: Le fonti non riportano la versione degli indagati. Il collegamento con il GRU poggia sulle indagini dell'ABW e del servizio lettone VDD e non è stato valutato da un tribunale. L'incendio di Danzica non è avvenuto.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "Sidecar note: Suspects are not named, although the press publishes first names and initials.",
+      "Sidecar note: The date is the day of the arrests; the announcement is dated 21 December."
+    ]
+  },
+  "provenance": []
+}
