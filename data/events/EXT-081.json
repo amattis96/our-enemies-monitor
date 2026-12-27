@@ -1,0 +1,47 @@
+{
+  "id": "EXT-081",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-08",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "La Commissione designa Amazon e Microsoft come gatekeeper per AWS e Azure"
+  },
+  "description": {
+    "it": "La Commissione europea ha designato Amazon per AWS e Microsoft per Azure come gatekeeper nel settore dei servizi cloud ai sensi del Digital Markets Act. Ha indicato sei mesi per adeguare i due servizi agli obblighi applicabili."
+  },
+  "category": null,
+  "themes": [
+    "platforms_technology",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, apertura e sezione sui prossimi passi. R02, resoconto da Bruxelles e reazioni delle imprese."
+  },
+  "evidence_level": "E1",
+  "publisher": "Commissione europea",
+  "url": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+  "sources": [
+    "S36",
+    "WEB-EXT-227",
+    "WEB-EXT-228"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S36 OEM-20261226-361] OEM-20261226-361 (S36). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-08; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La designazione riguarda i servizi indicati e non accerta un abuso. Reuters riporta che Amazon intende impugnare la decisione e che Microsoft contesta la valutazione del ruolo di Google Cloud.",
+      "Sidecar note: DEC26-EVT-014. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
