@@ -1,0 +1,47 @@
+{
+  "id": "EXT-102",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-17",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "La Commissione sanziona TikTok per 1,91 miliardi di euro"
+  },
+  "description": {
+    "it": "La Commissione europea ha inflitto a TikTok una sanzione di 1,91 miliardi di euro ai sensi del Digital Services Act. Secondo la Commissione, la piattaforma ha trascurato i rischi legati alle funzionalità che incoraggiano un uso compulsivo, soprattutto per minori e adulti vulnerabili."
+  },
+  "category": null,
+  "themes": [
+    "platforms_technology",
+    "society_health"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R09, IP/26/2854, pagina 1, documenta importo e motivazione. R10 riporta la posizione della società."
+  },
+  "evidence_level": "E1",
+  "publisher": "Commissione europea",
+  "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
+  "sources": [
+    "S40",
+    "WEB-EXT-272",
+    "WEB-EXT-273"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S40 OEM-20261227-405] OEM-20261227-405 (S40). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-17; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: TikTok contesta la decisione e annuncia ricorso ai giudici dell’UE. Non si presume che lo abbia già depositato o che la decisione sia definitiva.",
+      "Sidecar note: DEC26-EVT-042. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
