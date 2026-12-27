@@ -1,7 +1,7 @@
 {
   "id": "EXT-037",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-12",
     "end": "2026-11-14",
@@ -43,14 +43,15 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S13 OEM-20261115-001] OEM-20261115-001 (S13). Update type STRATEGIC_UPDATE; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-14; the date is that of the conduct.",
       "Impact claim (E2; WEB-EXT-061, WEB-EXT-062): Secondo Zelenskyy, i limiti ostacolano i droni intercettori contro Shahed a reazione; il nesso operativo è una valutazione della parte ucraina e non una perizia indipendente.",
       "Contrary evidence and uncertainty: SpaceX nega di aver introdotto nuove restrizioni o modifiche operative. Non è documentato chi abbia disposto eventuali limiti, né una motivazione politica. L'episodio era già emerso il 12 novembre: questa voce riguarda l'escalation istituzionale e la risposta del 14, non un secondo guasto autonomo.",
       "Sidecar note: Il dato operativo sulle restrizioni è una dichiarazione delle autorità ucraine, non una misura indipendente dei terminali. Non inferire sabotaggio, mandante o finalità politica.",
-      "Secondary discrepancy, 2026-12-27: WEB-EXT-061, 12 November meeting account, records the Ukrainian Presidency's report of disruptions. WEB-EXT-063, 13 November evening address, confirms the continued complaint and request through US channels. WEB-EXT-062, 14 November remarks, reports contact with SpaceX, the specific 161 km/h and five-day figures for occupied areas, and SpaceX's denial. The 13 November account does not establish that precise threshold or duration. The wording retains the institutional protest and omits the technical figures, which are neither independently measured nor needed to establish the communications. The denial and the unresolved technical and operational issues are explicit."
+      "Secondary discrepancy, 2026-12-27: WEB-EXT-061, 12 November meeting account, records the Ukrainian Presidency's report of disruptions. WEB-EXT-063, 13 November evening address, confirms the continued complaint and request through US channels. WEB-EXT-062, 14 November remarks, reports contact with SpaceX, the specific 161 km/h and five-day figures for occupied areas, and SpaceX's denial. The 13 November account does not establish that precise threshold or duration. The wording retains the institutional protest and omits the technical figures, which are neither independently measured nor needed to establish the communications. The denial and the unresolved technical and operational issues are explicit.",
+      "AI-Event: Task C; reviewed_head=18153dc9cbb819ab155000d002f8a5e054858023; date=2026-12-27; primary=WEB-EXT-061; crosscheck=WEB-EXT-062; risk=ordinary; basis=The Ukrainian Presidency documents the 12 November public account, and Reuters confirms the 13 and 14 November requests for restoration and contacts with US counterparts and SpaceX; limits=E1 applies to the institutional communications. SpaceX denied changes. Technical measurements, operational impact, motive and responsibility are unresolved"
     ],
     "translations": {
       "en": {
