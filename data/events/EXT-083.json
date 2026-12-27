@@ -1,0 +1,47 @@
+{
+  "id": "EXT-083",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-10",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Accordo politico sull’euro digitale e sul ruolo del contante"
+  },
+  "description": {
+    "it": "Il Consiglio dell’UE e il Parlamento europeo hanno raggiunto un accordo politico sull’euro digitale e sul rafforzamento del ruolo del contante. La decisione sui tempi della prima emissione spetta alla BCE."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "platforms_technology"
+  ],
+  "geography": {
+    "it": "Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R05, apertura e prossimi passi. R06, resoconto ANSA del 10 dicembre sull’accordo."
+  },
+  "evidence_level": "E1",
+  "publisher": "Consiglio dell’Unione europea",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+  "sources": [
+    "S36",
+    "WEB-EXT-231",
+    "WEB-EXT-232"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S36 OEM-20261226-363] OEM-20261226-363 (S36). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-10; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Al momento dell’annuncio restavano la finalizzazione e l’approvazione formale dei testi. Una sperimentazione non equivale all’emissione.",
+      "Sidecar note: DEC26-EVT-017. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
