@@ -1,0 +1,49 @@
+{
+  "id": "EXT-073",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-23",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Ucraina, attacchi alle infrastrutture prima della tregua natalizia"
+  },
+  "description": {
+    "it": "Il 23 dicembre la presidenza ucraina ha riferito di attacchi russi contro impianti energetici e ponti. Il giorno successivo i presidenti del Consiglio europeo e della Commissione e i leader di cinque governi europei hanno indicato tra gli obiettivi anche le infrastrutture idriche."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "energy"
+  ],
+  "geography": {
+    "it": "Ucraina"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R01, passaggio sui missili e sui ponti. R02, secondo capoverso. R03, apertura e posizione di Mosca."
+  },
+  "evidence_level": "E2",
+  "publisher": "Presidenza ucraina",
+  "url": "https://www.president.gov.ua/en/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945",
+  "sources": [
+    "S34",
+    "WEB-EXT-212",
+    "WEB-EXT-213",
+    "WEB-EXT-214"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S34 OEM-20261226-341] OEM-20261226-341 (S34). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-23; the date is that of the conduct.",
+      "Perpetrator claim (E2; WEB-EXT-212, WEB-EXT-213): La presidenza ucraina e i firmatari europei attribuiscono gli attacchi alla Russia.",
+      "Contrary evidence and uncertainty: Secondo AP, Mosca ha indicato obiettivi militari. Le dichiarazioni non provano autonomamente la destinazione di ciascun sito o l’intenzione di colpire civili. Esclusi bilanci provvisori.",
+      "Sidecar note: DEC26-EVT-059. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
