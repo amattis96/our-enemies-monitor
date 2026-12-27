@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S33",
+    "file": "sources/incremental/Fonte_33_Miami_G20_UE_Cina_2026-12-26.md",
+    "title": {
+      "it": "Fonte_33 | Miami, incontro UE-Cina e dichiarazione di Doral | 2026-12-26"
+    },
+    "created_at": "2026-12-26",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "161d7f692104b22922b42fd8288a6667b925f7a8"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Resoconto congiunto dei presidenti della Commissione e del Consiglio europeo dopo l’incontro con Xi Jinping"
+      },
+      "publisher": "Commissione europea",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/read_26_2818/READ_26_2818_EN.pdf",
+      "published": "2026-12-14"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Incontro di Xi Jinping con i presidenti del Consiglio europeo e della Commissione europea"
+      },
+      "publisher": "Ministero degli Esteri cinese",
+      "url": "https://www.mfa.gov.cn/wjdt_674879/gjldrhd_674881/202612/t20261214_12079019.shtml",
+      "published": "2026-12-14"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Vertice del G20 a Miami e approvazione della dichiarazione di Doral"
+      },
+      "publisher": "Consiglio europeo",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/g20-summit-doral-declaration-miami-united-states-14-15-december-2026/",
+      "published": "2026-12-15"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "Dichiarazione di Doral"
+      },
+      "publisher": "G20",
+      "url": "https://www.consilium.europa.eu/media/n2rp40no/doral-declaration.pdf",
+      "published": "2026-12-15"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "Il G20 adotta la dichiarazione di Doral senza il sostegno del Brasile e senza menzionare l’Ucraina"
+      },
+      "publisher": "El País",
+      "url": "https://english.elpais.com/international/2026-12-16/g20-adopts-doral-declaration-without-brazils-backing-or-any-mention-of-ukraine.html",
+      "published": "2026-12-16"
+    },
+    {
+      "key": "R06",
+      "title": {
+        "it": "Bilancio della presidenza statunitense sul vertice del G20 a Miami"
+      },
+      "publisher": "Casa Bianca",
+      "url": "https://www.whitehouse.gov/releases/2026/12/blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/",
+      "published": "2026-12-15"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-331",
+      "item": "OEM-20261226-331",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-025. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Miami, colloquio tra UE e Cina a margine del G20"
+      },
+      "description": {
+        "it": "Il 13 dicembre a Miami i presidenti della Commissione europea e del Consiglio europeo hanno incontrato il presidente cinese. Nel resoconto europeo, i due presidenti hanno chiesto risultati concreti sull’accesso ai mercati e sull’affidabilità delle catene di approvvigionamento."
+      },
+      "date": {
+        "start": "2026-12-13",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-14",
+      "themes": [
+        "geopolitics_diplomacy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Miami, Stati Uniti"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, READ/26/2818, p. 1, e R02, apertura del comunicato, confermano l’incontro e la data locale. Entrambi i resoconti sono del 14 dicembre."
+      },
+      "publisher": "Commissione europea",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/read_26_2818/READ_26_2818_EN.pdf",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La richiesta è europea. Il resoconto cinese sottolinea il partenariato e le divergenze sul de-risking. Non si deduce un accordo vincolante o una modifica delle forniture."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-332",
+      "item": "OEM-20261226-332",
+      "sources": [
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "DEC26-EVT-031. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "G20 di Miami, approvazione della dichiarazione di Doral"
+      },
+      "description": {
+        "it": "Il 15 dicembre il Consiglio europeo ha comunicato l’approvazione della dichiarazione di Doral al vertice del G20 di Miami. Il testo tratta crescita, energia, innovazione e commercio. Tra gli aderenti figurano l’Unione europea e la Russia. La dichiarazione non menziona l’Ucraina."
+      },
+      "date": {
+        "start": "2026-12-15",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-15",
+      "themes": [
+        "geopolitics_diplomacy",
+        "energy"
+      ],
+      "geography": {
+        "it": "Miami, Stati Uniti"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03, annuncio del 15 dicembre. R04, testo completo e adesioni a pagina 8. R05, riscontro giornalistico del 16 dicembre."
+      },
+      "publisher": "Consiglio europeo",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/g20-summit-doral-declaration-miami-united-states-14-15-december-2026/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il vertice si è tenuto il 14 e 15 dicembre. Si data l’annuncio. Non si presume unanimità. Il riferimento alle tregue in Ucraina nel bilancio statunitense R06 non figura nel testo collettivo. L’omissione non prova né esclude discussioni o intese separate."
+      },
+      "related": []
+    }
+  ]
+}
