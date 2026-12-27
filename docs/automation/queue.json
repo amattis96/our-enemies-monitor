@@ -106,7 +106,7 @@
       "status": "superseded"
     },
     "deploy": {
-      "run": 52163793242,
+      "run": 52163822533,
       "severity": "pending",
       "since": 1798401740,
       "status": "waiting"
@@ -537,12 +537,18 @@
       "since": 1798301482,
       "status": "superseded"
     },
-    "ingest:agent/ingest-fonte-29-c8a0f9315a657964a27e6a7386797bb089cecced:stage": {
+    "ingest:agent/ingest-fonte-29-c8a0f9315a657964a27e6a7386797bb089cecced:open": {
       "attempts": 1,
-      "next": 1798403540,
+      "next": 1798403675,
       "severity": "pending",
-      "since": 1798401740,
+      "since": 1798401875,
       "status": "reserved"
+    },
+    "ingest:agent/ingest-fonte-29-c8a0f9315a657964a27e6a7386797bb089cecced:stage": {
+      "head": "0668a1529c1d4b19855a352090642727df34004c",
+      "severity": "ok",
+      "since": 1798401875,
+      "status": "staged"
     },
     "pr:104": {
       "severity": "ok",
