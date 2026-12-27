@@ -1,0 +1,46 @@
+{
+  "id": "EXT-112",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-22",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "La missione ONU pubblica un bilancio semestrale delle vittime civili a Zaporižžja"
+  },
+  "description": {
+    "it": "Il 22 dicembre la missione ONU di monitoraggio dei diritti umani in Ucraina ha riferito di almeno 117 civili uccisi e 985 feriti nella città di Zaporižžja dal 1º giugno al 30 novembre 2026. La missione collega il peggioramento della sicurezza dei civili all’intensificarsi degli attacchi delle forze russe."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "society_health"
+  ],
+  "geography": {
+    "it": "Zaporižžja, Ucraina"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "R04, primi due paragrafi del comunicato letto nel testo. E1 riguarda la pubblicazione del bilancio. La valutazione sugli attacchi è attribuita alla missione ONU."
+  },
+  "evidence_level": "E1",
+  "publisher": "Missione ONU di monitoraggio dei diritti umani in Ucraina",
+  "url": "https://ukraine.un.org/en/327891-intensifying-russian-attacks-drive-increase-civilian-casualties-zaporizhzhia-city",
+  "sources": [
+    "S43",
+    "WEB-EXT-290"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S43 OEM-20261227-432] OEM-20261227-432 (S43). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-22; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il conteggio riguarda la città, non l’intera regione. I dati di dicembre erano ancora in verifica e sono esclusi. Le vittime non sono attribuite a un singolo attacco del 22 dicembre.",
+      "Sidecar note: DEC26-EVT-053. Targeted recovery only. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
