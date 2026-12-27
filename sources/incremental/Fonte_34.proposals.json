@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S34",
+    "file": "sources/incremental/Fonte_34_Ucraina_Tregue_Kyiv_2026-12-26.md",
+    "title": {
+      "it": "Fonte_34 | Ucraina, attacchi, tregue annunciate e riscaldamento a Kyiv | 2026-12-26"
+    },
+    "created_at": "2026-12-26",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "161d7f692104b22922b42fd8288a6667b925f7a8"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Presidenza ucraina",
+      "title": {
+        "it": "Discorso sulla prima tregua natalizia e sugli attacchi del 23 dicembre"
+      },
+      "published": "2026-12-23",
+      "url": "https://www.president.gov.ua/en/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945"
+    },
+    {
+      "key": "R02",
+      "publisher": "Consiglio europeo",
+      "title": {
+        "it": "Dichiarazione dei presidenti del Consiglio europeo e della Commissione e dei leader di cinque governi europei"
+      },
+      "published": "2026-12-24",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/"
+    },
+    {
+      "key": "R03",
+      "publisher": "Associated Press via ITV News",
+      "title": {
+        "it": "Attacchi in Ucraina alla vigilia della tregua natalizia"
+      },
+      "published": "2026-12-23",
+      "url": "https://www.itv.com/news/2026-12-23/death-toll-in-hourslong-russian-barrage-on-ukraine-reaches-16"
+    },
+    {
+      "key": "R04",
+      "publisher": "Amministrazione distrettuale di Dnipro, Kyiv",
+      "title": {
+        "it": "Punti di riscaldamento nei quartieri di Kyiv senza fornitura di calore"
+      },
+      "published": "2026-12-25",
+      "url": "https://dnipr.kyivcity.gov.ua/news/u-kyievi-rozghortaiut-punkty-obihrivu-v-raionakh-de-pislia-vorozhoi-ataky-vidsutnie-teplopostachannia"
+    },
+    {
+      "key": "R05",
+      "publisher": "Hromadske",
+      "title": {
+        "it": "Circa 2.100 condomini di Kyiv senza riscaldamento a Natale"
+      },
+      "published": "2026-12-25",
+      "url": "https://hromadske.ua/en/kyyiv/276532-some-2100-kyiv-apartment-buildings-remain-without-heating-over-christmas"
+    },
+    {
+      "key": "R06",
+      "publisher": "Presidenza ucraina",
+      "title": {
+        "it": "Discorso del 26 dicembre sugli attacchi a Kyiv e sulle prospettive di nuovi raid"
+      },
+      "published": "2026-12-26",
+      "url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985"
+    },
+    {
+      "key": "R07",
+      "publisher": "Associated Press via NY1",
+      "title": {
+        "it": "Nuovo attacco missilistico a Kyiv dopo la prima tregua"
+      },
+      "published": "2026-12-26",
+      "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/26/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1-and-wounding-13"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-341",
+      "item": "OEM-20261226-341",
+      "sources": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "notes": [
+        "DEC26-EVT-059. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Ucraina, attacchi alle infrastrutture prima della tregua natalizia"
+      },
+      "description": {
+        "it": "Il 23 dicembre la presidenza ucraina ha riferito di attacchi russi contro impianti energetici e ponti. Il giorno successivo i presidenti del Consiglio europeo e della Commissione e i leader di cinque governi europei hanno indicato tra gli obiettivi anche le infrastrutture idriche."
+      },
+      "date": {
+        "start": "2026-12-23",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-23",
+      "themes": [
+        "armed_conflict",
+        "energy"
+      ],
+      "geography": {
+        "it": "Ucraina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, passaggio sui missili e sui ponti. R02, secondo capoverso. R03, apertura e posizione di Mosca."
+      },
+      "publisher": "Presidenza ucraina",
+      "url": "https://www.president.gov.ua/en/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945",
+      "claims": {
+        "perpetrator": {
+          "text": {
+            "it": "La presidenza ucraina e i firmatari europei attribuiscono gli attacchi alla Russia."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R01",
+            "R02"
+          ]
+        },
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Secondo AP, Mosca ha indicato obiettivi militari. Le dichiarazioni non provano autonomamente la destinazione di ciascun sito o l’intenzione di colpire civili. Esclusi bilanci provvisori."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-342",
+      "item": "OEM-20261226-342",
+      "sources": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "notes": [
+        "DEC26-EVT-060. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Kyiv annuncia tre finestre di tregua di 48 ore"
+      },
+      "description": {
+        "it": "Il 23 dicembre la presidenza ucraina ha indicato tre periodi di tregua di 48 ore durante le festività, con inizio previsto della prima pausa alle 23 di Kyiv. Il 24 dicembre sette leader europei hanno accolto gli annunci."
+      },
+      "date": {
+        "start": "2026-12-23",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-23",
+      "themes": [
+        "geopolitics_diplomacy",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Ucraina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, passaggio sui tre periodi di 48 ore. R02, primo capoverso. R03 documenta la prima pausa prevista."
+      },
+      "publisher": "Presidenza ucraina",
+      "url": "https://www.president.gov.ua/en/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La dichiarazione europea descrive la prima finestra come 24–26 dicembre. Si riporta l’orario di Kyiv come previsione attribuita, senza uniformare i calendari né affermare che le tregue siano state rispettate."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-343",
+      "item": "OEM-20261226-343",
+      "sources": [
+        "R04",
+        "R05"
+      ],
+      "notes": [
+        "DEC26-EVT-062. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Kyiv, aggiornamento sui punti di riscaldamento per i residenti"
+      },
+      "description": {
+        "it": "Il 25 dicembre l’amministrazione distrettuale di Dnipro a Kyiv ha riferito dell’allestimento di punti di riscaldamento nei quartieri colpiti dalle interruzioni. Secondo il bollettino, in città circa 2.100 edifici residenziali plurifamiliari erano senza riscaldamento."
+      },
+      "date": {
+        "start": "2026-12-25",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-25",
+      "themes": [
+        "energy",
+        "society_health"
+      ],
+      "geography": {
+        "it": "Kyiv, Ucraina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R04, bollettino delle 10:55, primi due paragrafi. R05, apertura del resoconto del 25 dicembre."
+      },
+      "publisher": "Amministrazione distrettuale di Dnipro, Kyiv",
+      "url": "https://dnipr.kyivcity.gov.ua/news/u-kyievi-rozghortaiut-punkty-obihrivu-v-raionakh-de-pislia-vorozhoi-ataky-vidsutnie-teplopostachannia",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si data il bollettino, non l’inizio dei disservizi. Il dato riguarda edifici, non persone o famiglie. La stampa riprende dati locali e non costituisce un secondo censimento."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261226-344",
+      "item": "OEM-20261226-344",
+      "sources": [
+        "R06",
+        "R07"
+      ],
+      "notes": [
+        "DEC26-EVT-064. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Kyiv riferisce nuovi attacchi dopo la prima tregua natalizia"
+      },
+      "description": {
+        "it": "Il 26 dicembre la presidenza ucraina ha attribuito alla Russia nuovi attacchi contro una centrale e infrastrutture idriche a Kyiv. Secondo Associated Press, il sindaco ha segnalato l’attacco circa un’ora dopo la fine prevista della prima pausa."
+      },
+      "date": {
+        "start": "2026-12-26",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-26",
+      "themes": [
+        "armed_conflict",
+        "energy"
+      ],
+      "geography": {
+        "it": "Kyiv, Ucraina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R06, discorso del 26 dicembre alle 16:35, passaggio sulla centrale. R07, cronologia della segnalazione del sindaco e versione del ministero della Difesa russo."
+      },
+      "publisher": "Presidenza ucraina",
+      "url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985",
+      "claims": {
+        "perpetrator": {
+          "text": {
+            "it": "La presidenza ucraina attribuisce gli attacchi alla Russia. AP riporta anche la rivendicazione russa limitata alla centrale."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R06",
+            "R07"
+          ]
+        },
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si data la comunicazione ucraina. L’orario della segnalazione non determina quello di ogni impatto. Secondo AP, Mosca afferma di aver colpito una centrale al servizio dei militari. Non si presume una violazione della tregua né si dà per verificata la provenienza dei missili."
+      },
+      "related": []
+    }
+  ]
+}
