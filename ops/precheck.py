@@ -35,11 +35,12 @@ def facts(obj):
     if "operations" in obj:
         refs = {r["key"]: r.get("url") for r in obj.get("references", [])}
         return [dict(id=o.get("item"), date=(o.get("date") or {}).get("start"),
-                     title=(o.get("title") or {}).get("it"),
+                     title=(o.get("title") or {}).get("it"), text=(o.get("description") or {}).get("it"),
                      urls=[refs[r] for r in o.get("sources", []) if refs.get(r)])
                 for o in obj["operations"] if o.get("op") == "create_event"]
     if "id" in obj and "date" in obj:
         return [dict(id=obj["id"], date=obj["date"].get("start"), title=obj["title"].get("it"),
+                     text=(obj.get("description") or {}).get("it"),
                      urls=[obj["url"]] if obj.get("url") else [])]
     return []
 
@@ -60,6 +61,45 @@ def matches(item, corpus):
 def words(text):
     plain = unicodedata.normalize("NFKD", text.casefold())
     return Counter(re.findall(r"[^\W_]{3,}", "".join(c for c in plain if not unicodedata.combining(c))))
+
+
+NEAR_DAYS, NEAR_SCORE = 3, .2
+
+
+def near(item, corpus):
+    """Records within three days that share distinctive words with the item, closest first.
+
+    Titles of the same episode can differ completely, so the whole text counts and rare
+    words weigh more. A hit asks for a comparison, it is not a verdict. An imported event
+    and its proposal have the same title and are returned as one row.
+    """
+    def day(value):
+        try:
+            return dt.date.fromisoformat(value)
+        except (TypeError, ValueError):
+            return None
+
+    when = day(item["date"])
+    rows = [(old, words((old["title"] or "") + " " + (old.get("text") or ""))) for old in corpus]
+    seen = Counter(w for _, bag in rows for w in bag)
+    weight = {w: math.log(1 + len(rows) / n) for w, n in seen.items()}
+
+    def size(bag):
+        # A word unknown to the archive is distinctive too.
+        return math.sqrt(sum((n * weight.get(w, math.log(1 + len(rows)))) ** 2 for w, n in bag.items())) or 1
+
+    mine = words(item["title"] + " " + (item.get("text") or ""))
+    hits = {}
+    for old, bag in rows:
+        other = day(old["date"])
+        if not when or not other or abs((other - when).days) > NEAR_DAYS or not old["id"] or old["id"] == item["id"]:
+            continue
+        score = sum(n * bag[w] * weight[w] ** 2 for w, n in mine.items() if w in bag) / size(mine) / size(bag)
+        if score >= NEAR_SCORE:
+            row = hits.setdefault(old["title"], dict(ids=[], date=old["date"], title=old["title"], score=0))
+            row["ids"].append(old["id"])
+            row["score"] = max(row["score"], round(score, 2))
+    return sorted(hits.values(), key=lambda x: -x["score"])[:3]
 
 
 def statements(obj):

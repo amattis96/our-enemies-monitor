@@ -7,6 +7,7 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
+from quarantine import verdict
 from supervisor import REPO, ROME, api, pages, read, packet_status
 
 PREFIX = "automation/acquisition-"
@@ -41,8 +42,9 @@ def single(p, day):
     require(d["version"] == 1 and p["day"] == iso(day), "packet day/version")
     require(re.fullmatch("[a-f0-9]{40}", p["base"]), "base")
     require(re.fullmatch(r"S[0-9]{2,3}", d["baseline"]), "baseline")
-    num = int(d["baseline"][1:]) + 1
-    require(10 <= num <= 999, "source range")
+    # The number skips those held by blocked PRs, the baseline is always an archived source.
+    num = p.get("number", int(d["baseline"][1:]) + 1)
+    require(max(10, int(d["baseline"][1:]) + 1) <= num <= 999, "source range")
     stem = ROOT + f"Fonte_{num}"
     path = stem + "_Aggiornamento_OSINT_" + day + ".md"
     title = f"Fonte_{num} | Aggiornamento OSINT mirato | {day}"
@@ -193,6 +195,28 @@ def archive_baseline(sha):
     return (number, *baseline_dates(source, number))
 
 
+def free_number(prs, latest):
+    """First number after the archive that no open PR holds, and the PR to wait for, if any.
+
+    A PR blocked by Task C on its current HEAD keeps its number and stays open for
+    correction or retirement, but no longer stops the following packets.
+    """
+    held = {}
+    for x in prs:
+        if x["state"] == "open" and x["head"]["ref"].startswith("research/"):
+            for f in pages(f"pulls/{x['number']}/files"):
+                match = re.match(ROOT + r"Fonte_(\d+)[_.]", f["filename"])
+                if match:
+                    held.setdefault(int(match[1]), x)
+    number = latest + 1
+    while number in held:
+        x = held[number]
+        if not verdict(x, list(pages(f"issues/{x['number']}/comments"))):
+            return number, x
+        number += 1
+    return number, None
+
+
 def failure_status(count, error):
     attempt = min(3, count + 1)
     label = "INVALID" if attempt == 3 else "RETRY"
@@ -226,13 +250,12 @@ def deliver(day, packet_sha, main):
     require(api("compare/" + p["base"] + "..." + main + "?per_page=1")["behind_by"] == 0,
             "packet base outside main")
     latest, p["previous_end"], p["cutoff"] = archive_baseline(main)
-    number = latest + 1
-    branch = f"research/fonte-{number}-{day}"
+    number, holder = (None, None) if p.get("negative") else free_number(prs, latest)
     try:
         if modern and p.get("negative"):
             require_overlap(p["previous_end"], p["window"]["start"], "missing negative overlap")
             return "NEGATIVE_DOCUMENTED pending review"
-        p["delivery"]["baseline"] = f"S{number-1}"
+        p["number"], p["delivery"]["baseline"] = number, f"S{latest}"
         files = render(p, day)
     except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
         reason = str(exc) if isinstance(exc, (ValueError, KeyError)) else "invalid field type"
@@ -241,11 +264,9 @@ def deliver(day, packet_sha, main):
         for related in operation["related"]:
             if read(f"data/events/{related}.json", main)[0] is None:
                 raise InvalidPacket("unknown related event " + related)
-    for x in prs:
-        if x["state"] == "open" and x["head"]["ref"].startswith("research/"):
-            if any(f["filename"].startswith(ROOT + "Fonte_" + str(number) + sep)
-                   for f in pages(f"pulls/{x['number']}/files") for sep in ("_", ".")):
-                return "WAIT #" + str(x["number"])
+    if holder:
+        return "WAIT #" + str(holder["number"])
+    branch = f"research/fonte-{number}-{day}"
     tip = ref(branch)
     if not tip:
         root = api("git/commits/" + main)["tree"]["sha"]
