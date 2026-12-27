@@ -1,0 +1,53 @@
+{
+  "id": "EXT-066",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-14",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Regno Unito: sanzioni al Centro 16 dell'FSB per un attacco informatico al settore energetico"
+  },
+  "description": {
+    "it": "Il 14 dicembre 2026 il governo britannico ha inserito il Centro 16 dell'FSB russo nel proprio regime di sanzioni informatiche. Nello stesso annuncio, coordinato con la Polonia, gli ha attribuito un attacco informatico di giugno contro il settore energetico britannico."
+  },
+  "category": null,
+  "themes": [
+    "cyber",
+    "finance_sanctions",
+    "energy"
+  ],
+  "geography": {
+    "it": "Regno Unito"
+  },
+  "places": [
+    "GB"
+  ],
+  "evidence_note": {
+    "it": "E1 per la designazione, annunciata dal governo che l'ha adottata. E2 per l'attribuzione dell'attacco, basata su una valutazione dell'intelligence britannica non pubblicata."
+  },
+  "evidence_level": "E1",
+  "publisher": "Prime Minister's Office, 10 Downing Street",
+  "url": "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+  "sources": [
+    "S31",
+    "WEB-EXT-193",
+    "WEB-EXT-194"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S31 OEM-20261225-312] OEM-20261225-312 (S31). Update type NEW_ATTRIBUTION; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-14; the date is that of the conduct.",
+      "Perpetrator claim (E2; WEB-EXT-193): Secondo il governo britannico il Centro 16 dell'FSB è quasi certamente responsabile dell'attacco di giugno 2026 al settore energetico.",
+      "Impact claim (E2; WEB-EXT-193, WEB-EXT-194): Secondo il governo britannico l'attacco ha avuto un effetto limitato e non ha messo a rischio la fornitura di energia.",
+      "Contrary evidence and uncertainty: Il governo non ha indicato l'obiettivo né la durata dell'attacco. The Record nota che la motivazione della designazione non cita l'attacco al settore energetico. L'ambasciata russa a Londra definisce le accuse infondate. Una sanzione amministrativa non è una sentenza.",
+      "Context only, not a duplicate or causal link: EXT-056.",
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
