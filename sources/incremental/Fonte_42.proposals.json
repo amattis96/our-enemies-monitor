@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S42",
+    "file": "sources/incremental/Fonte_42_Israele_Gaza_Libano_2026-12-27.md",
+    "title": {
+      "it": "Fonte_42 | Inchiesta israeliana, aiuti a Gaza e sicurezza in Libano | 2026-12-27"
+    },
+    "created_at": "2026-12-27",
+    "coverage": {
+      "start": "2026-12-01",
+      "end": "2026-12-26"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S28",
+    "repository_commit": "4e378770d012498d48840fae3c83abef281fee7f"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "publisher": "Ministero degli Esteri israeliano",
+      "title": {
+        "it": "Approvata la commissione statale sul 7 ottobre"
+      },
+      "published": "2026-12-14",
+      "url": "https://www.gov.il/en/pages/government-approves-establishment-of-a-state-commission-of-inquiry-into-the-october-7-massacre-14-dec-2026"
+    },
+    {
+      "key": "R02",
+      "publisher": "The Times of Israel",
+      "title": {
+        "it": "Voto del governo sulla commissione d’inchiesta"
+      },
+      "published": "2026-12-14",
+      "url": "https://www.timesofisrael.com/liveblog_entry/in-landmark-move-eisenkot-cabinet-unanimously-approves-establishment-of-oct-7-state-inquiry/"
+    },
+    {
+      "key": "R03",
+      "publisher": "OCHA oPt",
+      "title": {
+        "it": "Rapporto umanitario del 17 dicembre"
+      },
+      "published": "2026-12-18",
+      "url": "https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026"
+    },
+    {
+      "key": "R04",
+      "publisher": "ONU, operazioni di pace",
+      "title": {
+        "it": "Rischi della transizione dopo il mandato di UNIFIL"
+      },
+      "published": "2026-12-21",
+      "url": "https://peacekeeping.un.org/en/news/real-risk-of-security-vacuum-as-un-peacekeepers-prepare-to-leave-lebanon"
+    },
+    {
+      "key": "R05",
+      "publisher": "Reuters via Investing.com",
+      "title": {
+        "it": "Intervento del responsabile delle operazioni di pace sul Libano"
+      },
+      "published": "2026-12-21",
+      "url": "https://www.investing.com/news/world-news/un-official-says-lebanon-needs-international-support-as-unifil-mandate-set-to-end-5098774"
+    },
+    {
+      "key": "R06",
+      "publisher": "Naharnet",
+      "title": {
+        "it": "Rivendicazione israeliana di attacchi nella Bekaa orientale"
+      },
+      "published": "2026-12-23",
+      "url": "https://cdn.naharnet.com/stories/en/324627-israel-says-launched-new-strikes-on-hezbollah-s-weapons-site-in-east-bekaa"
+    },
+    {
+      "key": "R07",
+      "publisher": "L’Orient Today",
+      "title": {
+        "it": "Raid nella Bekaa e nel Libano meridionale"
+      },
+      "published": "2026-12-23",
+      "url": "https://today.lorientlejour.com/article/1558700/israel-strikes-several-areas-in-south-lebanon-2-strikes-target-shaara-in-bekaa.html"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-421",
+      "item": "OEM-20261227-421",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "DEC26-EVT-030. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Il governo israeliano approva una commissione statale d’inchiesta sul 7 ottobre"
+      },
+      "description": {
+        "it": "Il 14 dicembre il governo israeliano ha approvato all’unanimità l’istituzione di una commissione statale d’inchiesta sugli attacchi del 7 ottobre 2023."
+      },
+      "date": {
+        "start": "2026-12-14",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-14",
+      "themes": [
+        "justice",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Israele"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R01, estratto indicizzato del comunicato del 14 dicembre, e R02, cronaca delle 11:37 consultata nel testo, concordano sul voto."
+      },
+      "publisher": "Ministero degli Esteri israeliano",
+      "url": "https://www.gov.il/en/pages/government-approves-establishment-of-a-state-commission-of-inquiry-into-the-october-7-massacre-14-dec-2026",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La decisione riguarda l’istituzione della commissione. Non documenta l’avvio delle audizioni o conclusioni sulle responsabilità."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-422",
+      "item": "OEM-20261227-422",
+      "sources": [
+        "R03"
+      ],
+      "notes": [
+        "DEC26-EVT-041. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "OCHA riferisce sulla distribuzione degli aiuti dopo le inondazioni a Gaza"
+      },
+      "description": {
+        "it": "Nel rapporto del 17 dicembre OCHA riferisce che gli aiuti di emergenza hanno raggiunto circa 10.800 delle 45.400 famiglie colpite dalle inondazioni valutate dal 2 dicembre tramite il meccanismo congiunto di distribuzione."
+      },
+      "date": {
+        "start": "2026-12-17",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-18",
+      "themes": [
+        "society_health",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Striscia di Gaza"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R03, punti salienti. Il titolo del rapporto riporta il 17 dicembre, la pagina indica il 18 dicembre come data di pubblicazione."
+      },
+      "publisher": "OCHA oPt",
+      "url": "https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il denominatore comprende soltanto i nuclei valutati dal meccanismo congiunto. Non misura tutte le famiglie colpite a Gaza né quelle assistite da altre reti."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-423",
+      "item": "OEM-20261227-423",
+      "sources": [
+        "R04",
+        "R05"
+      ],
+      "notes": [
+        "DEC26-EVT-051. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "L’ONU segnala un rischio per la sicurezza durante il ritiro di UNIFIL"
+      },
+      "description": {
+        "it": "Il responsabile delle operazioni di pace delle Nazioni Unite ha avvertito che il ritiro graduale dei caschi blu dopo la scadenza del mandato di UNIFIL potrebbe lasciare un vuoto di sicurezza nel sud del Libano."
+      },
+      "date": {
+        "start": "2026-12-21",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-21",
+      "themes": [
+        "geopolitics_diplomacy",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Libano meridionale"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R04, estratto indicizzato dell’ONU, e R05, primi due paragrafi del dispaccio Reuters letto nel testo, riferiscono la valutazione del 21 dicembre."
+      },
+      "publisher": "ONU, operazioni di pace",
+      "url": "https://peacekeeping.un.org/en/news/real-risk-of-security-vacuum-as-un-peacekeepers-prepare-to-leave-lebanon",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "È una previsione condizionata. La scadenza del mandato non coincide con la partenza di tutto il personale."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-424",
+      "item": "OEM-20261227-424",
+      "sources": [
+        "R06",
+        "R07"
+      ],
+      "notes": [
+        "DEC26-EVT-061. Targeted recovery only. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Israele rivendica un attacco nella Bekaa orientale"
+      },
+      "description": {
+        "it": "Secondo Naharnet, l’aviazione israeliana ha dichiarato di aver colpito un sito che identifica come deposito di armi di Hezbollah. Il corrispondente di L’Orient Today riferisce di due raid sulle alture di Shaara."
+      },
+      "date": {
+        "start": "2026-12-23",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-23",
+      "themes": [
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Bekaa orientale, Libano"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "R06 riporta la versione dell’aviazione. R07, aggiornamento delle 17:04, distingue il riscontro locale dei raid dalla dichiarazione militare israeliana. Entrambi i testi sono stati consultati."
+      },
+      "publisher": "Naharnet",
+      "url": "https://cdn.naharnet.com/stories/en/324627-israel-says-launched-new-strikes-on-hezbollah-s-weapons-site-in-east-bekaa",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "R07 riferisce anche di infrastrutture vicine a un sito di produzione a Janta. Non è accertato che le descrizioni riguardino lo stesso obiettivo. Nessuna verifica indipendente della funzione del sito o della sua appartenenza."
+      },
+      "related": []
+    }
+  ]
+}
