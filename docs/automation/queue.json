@@ -183,7 +183,7 @@
         "EXT-056": "integrated",
         "EXT-057": "integrated",
         "EXT-058": "withheld",
-        "EXT-059": "withheld",
+        "EXT-059": "integrated",
         "EXT-060": "withheld",
         "EXT-061": "withheld",
         "EXT-062": "withheld",
@@ -274,6 +274,7 @@
         "data/v1/records/EXT-054.json": "verified",
         "data/v1/records/EXT-056.json": "verified",
         "data/v1/records/EXT-057.json": "verified",
+        "data/v1/records/EXT-059.json": "verified",
         "data/v1/withheld.json": "verified",
         "en/articles/ART-0001/": "verified",
         "en/articles/ART-0002/": "verified",
@@ -293,7 +294,7 @@
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "9835e880c46abd6bf666eb824917fa17b5bd5a1d",
+      "sha": "fbd3a2b554e521b134fe6c7dfea3c353491cb615",
       "since": 1798409753,
       "status": "public_verified"
     },
@@ -593,10 +594,9 @@
       "status": "superseded"
     },
     "deploy:9835e880c46abd6bf666eb824917fa17b5bd5a1d": {
-      "run": 52217874202,
       "severity": "ok",
-      "since": 1798429030,
-      "status": "deployed"
+      "since": 1798443414,
+      "status": "superseded"
     },
     "deploy:9ac695e873d08c2db6e4ba8bded08095502a6fad": {
       "severity": "ok",
@@ -787,6 +787,12 @@
       "severity": "ok",
       "since": 1798386595,
       "status": "superseded"
+    },
+    "deploy:fbd3a2b554e521b134fe6c7dfea3c353491cb615": {
+      "run": 52248976072,
+      "severity": "ok",
+      "since": 1798443414,
+      "status": "deployed"
     },
     "deploy:fd6a94c6eca1fc30647d285133deb22c96c3ad2d": {
       "severity": "ok",
@@ -1241,6 +1247,12 @@
       "since": 1798425454,
       "status": "closed"
     },
+    "pr:216": {
+      "head": "f8f3349aed6e494c49fb073cc49de2de3485fec3",
+      "severity": "pending",
+      "since": 1798436122,
+      "status": "review_or_merge"
+    },
     "pr:88": {
       "severity": "ok",
       "status": "closed"
@@ -1551,8 +1563,8 @@
     },
     "proof:9835e880c46abd6bf666eb824917fa17b5bd5a1d": {
       "severity": "ok",
-      "since": 1798429030,
-      "status": "available"
+      "since": 1798443414,
+      "status": "superseded"
     },
     "proof:9ac695e873d08c2db6e4ba8bded08095502a6fad": {
       "severity": "ok",
@@ -1743,6 +1755,11 @@
       "severity": "ok",
       "since": 1798386595,
       "status": "superseded"
+    },
+    "proof:fbd3a2b554e521b134fe6c7dfea3c353491cb615": {
+      "severity": "ok",
+      "since": 1798443414,
+      "status": "available"
     },
     "proof:fd6a94c6eca1fc30647d285133deb22c96c3ad2d": {
       "severity": "ok",
@@ -2383,54 +2400,60 @@
   "status": {
     "blocks": [
       {
-        "hours": 96,
+        "hours": 100,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 72,
+        "hours": 76,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 11,
+        "hours": 15,
         "item": "A:2026-12-26",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 11,
+        "hours": 15,
         "item": "pr:187",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 4,
+        "hours": 8,
         "item": "A:2026-12-28",
         "reason": "",
         "status": "ready"
       },
       {
-        "hours": 0,
+        "hours": 4,
         "item": "ART-0016",
         "reason": "",
         "status": "B2_missing_branch"
+      },
+      {
+        "hours": 2,
+        "item": "pr:216",
+        "reason": "",
+        "status": "review_or_merge"
       }
     ],
-    "candidates_waiting": 67,
+    "candidates_waiting": 66,
     "drafts_waiting": [],
     "exhaustive_cutoff": "2026-12-03",
     "last_candidate": "EXT-114 (2026-12-26)",
     "last_published_article": "ART-0015",
-    "last_published_event": "EXT-057 (2026-12-03)",
+    "last_published_event": "EXT-059 (2026-12-17)",
     "last_source_archived": "S46",
     "last_source_imported": "S46",
     "protected_candidates": 30,
-    "published_events": 13,
+    "published_events": 14,
     "site": {
-      "commit": "9835e880c46abd6bf666eb824917fa17b5bd5a1d",
+      "commit": "fbd3a2b554e521b134fe6c7dfea3c353491cb615",
       "status": "public_verified"
     },
     "sources_waiting": [],
