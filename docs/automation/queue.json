@@ -82,9 +82,9 @@
     },
     "ART-0013": {
       "evidence": "1d0ef28c55ae2291deb04f844f905214a6250b03",
-      "severity": "pending",
-      "since": 1798203011,
-      "status": "C_release_required"
+      "severity": "ok",
+      "since": 1798429030,
+      "status": "merged"
     },
     "ART-0014": {
       "evidence": "375517b1fd4b8ea97b7a7d4522b4b336aa8ed8e4",
@@ -111,6 +111,11 @@
     "B1:2026-12-25": {
       "severity": "ok",
       "since": 1798177018,
+      "status": "saved"
+    },
+    "B1:2026-12-28": {
+      "severity": "ok",
+      "since": 1798429030,
       "status": "saved"
     },
     "base:160": {
@@ -249,6 +254,7 @@
         "articles/ART-0010/": "verified",
         "articles/ART-0011/": "verified",
         "articles/ART-0012/": "verified",
+        "articles/ART-0013/": "verified",
         "articles/ART-0014/": "verified",
         "articles/ART-0015/": "verified",
         "data/v1/articles.json": "verified",
@@ -281,12 +287,13 @@
         "en/articles/ART-0010/": "verified",
         "en/articles/ART-0011/": "verified",
         "en/articles/ART-0012/": "verified",
+        "en/articles/ART-0013/": "verified",
         "en/articles/ART-0014/": "verified",
         "en/articles/ART-0015/": "verified",
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "700c9846156ccfe1290df500c9493035feec8592",
+      "sha": "9835e880c46abd6bf666eb824917fa17b5bd5a1d",
       "since": 1798409753,
       "status": "public_verified"
     },
@@ -501,10 +508,9 @@
       "status": "superseded"
     },
     "deploy:700c9846156ccfe1290df500c9493035feec8592": {
-      "run": 52210589321,
       "severity": "ok",
-      "since": 1798425454,
-      "status": "deployed"
+      "since": 1798429030,
+      "status": "superseded"
     },
     "deploy:71b47c432c707f98e8c754d27058a1f6547745cc": {
       "severity": "ok",
@@ -585,6 +591,12 @@
       "severity": "ok",
       "since": 1797859629,
       "status": "superseded"
+    },
+    "deploy:9835e880c46abd6bf666eb824917fa17b5bd5a1d": {
+      "run": 52217874202,
+      "severity": "ok",
+      "since": 1798429030,
+      "status": "deployed"
     },
     "deploy:9ac695e873d08c2db6e4ba8bded08095502a6fad": {
       "severity": "ok",
@@ -1454,8 +1466,8 @@
     },
     "proof:700c9846156ccfe1290df500c9493035feec8592": {
       "severity": "ok",
-      "since": 1798425454,
-      "status": "available"
+      "since": 1798429030,
+      "status": "superseded"
     },
     "proof:71b47c432c707f98e8c754d27058a1f6547745cc": {
       "severity": "ok",
@@ -1536,6 +1548,11 @@
       "severity": "ok",
       "since": 1797859629,
       "status": "superseded"
+    },
+    "proof:9835e880c46abd6bf666eb824917fa17b5bd5a1d": {
+      "severity": "ok",
+      "since": 1798429030,
+      "status": "available"
     },
     "proof:9ac695e873d08c2db6e4ba8bded08095502a6fad": {
       "severity": "ok",
@@ -2366,37 +2383,31 @@
   "status": {
     "blocks": [
       {
-        "hours": 95,
+        "hours": 96,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 71,
+        "hours": 72,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 61,
-        "item": "ART-0013",
-        "reason": "",
-        "status": "C_release_required"
-      },
-      {
-        "hours": 10,
+        "hours": 11,
         "item": "A:2026-12-26",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 10,
+        "hours": 11,
         "item": "pr:187",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 3,
+        "hours": 4,
         "item": "A:2026-12-28",
         "reason": "",
         "status": "ready"
@@ -2409,9 +2420,7 @@
       }
     ],
     "candidates_waiting": 67,
-    "drafts_waiting": [
-      "ART-0013"
-    ],
+    "drafts_waiting": [],
     "exhaustive_cutoff": "2026-12-03",
     "last_candidate": "EXT-114 (2026-12-26)",
     "last_published_article": "ART-0015",
@@ -2421,7 +2430,7 @@
     "protected_candidates": 30,
     "published_events": 13,
     "site": {
-      "commit": "700c9846156ccfe1290df500c9493035feec8592",
+      "commit": "9835e880c46abd6bf666eb824917fa17b5bd5a1d",
       "status": "public_verified"
     },
     "sources_waiting": [],
