@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S47",
+    "file": "sources/incremental/Fonte_47_Aggiornamento_OSINT_2026-12-28.md",
+    "title": {
+      "it": "Fonte_47 | Aggiornamento OSINT mirato | 2026-12-28"
+    },
+    "created_at": "2026-12-28",
+    "coverage": {
+      "start": "2026-12-22",
+      "end": "2026-12-28"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S46",
+    "repository_commit": "0c7436452bd01d44eb4577971b04fa1efd6eeb41"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Inform!"
+      },
+      "publisher": "Ministero della Difesa della Repubblica di Moldavia",
+      "url": "https://www.army.md/index.php/en/press-releases/inform-47",
+      "published": "2026-12-27"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Moldova reports 3 drone incursions, with 1 crashing near Ukrainian border"
+      },
+      "publisher": "Anadolu Agency",
+      "url": "https://www.aa.com.tr/en/europe/moldova-reports-3-drone-incursions-with-1-crashing-near-ukrainian-border/4172701",
+      "published": "2026-12-27"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261228-001",
+      "item": "OEM-20261228-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Moldavia: volo non autorizzato di un drone e restrizione temporanea dello spazio aereo settentrionale"
+      },
+      "description": {
+        "it": "Il Centro operazioni aeree dell'esercito moldavo ha riferito un'incursione non autorizzata nella mattina del 27 dicembre e una conseguente restrizione precauzionale dello spazio aereo settentrionale, revocata dopo l'uscita del drone."
+      },
+      "date": {
+        "start": "2026-12-27",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-27",
+      "themes": [
+        "armed_conflict",
+        "migration_borders"
+      ],
+      "geography": {
+        "it": "Repubblica di Moldavia, area settentrionale"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Comunicato istituzionale aggiornato il 27 dicembre; riscontro editoriale Anadolu tramite Moldova1. TV8 conferma la restrizione di 15 minuti. Nessuna smentita individuata."
+      },
+      "publisher": "Ministero della Difesa della Repubblica di Moldavia",
+      "url": "https://www.army.md/index.php/en/press-releases/inform-47",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il riscontro giornalistico riprende dichiarazioni istituzionali; mancano dati radar indipendenti e attribuzione certa del drone. Non si identifica questo episodio con lo schianto segnalato separatamente."
+      },
+      "related": []
+    }
+  ]
+}
