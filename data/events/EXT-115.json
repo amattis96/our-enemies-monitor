@@ -1,0 +1,47 @@
+{
+  "id": "EXT-115",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-27",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Moldavia: volo non autorizzato di un drone e restrizione temporanea dello spazio aereo settentrionale"
+  },
+  "description": {
+    "it": "Il Centro operazioni aeree dell'esercito moldavo ha riferito un'incursione non autorizzata nella mattina del 27 dicembre e una conseguente restrizione precauzionale dello spazio aereo settentrionale, revocata dopo l'uscita del drone."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "migration_borders"
+  ],
+  "geography": {
+    "it": "Repubblica di Moldavia, area settentrionale"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato istituzionale aggiornato il 27 dicembre; riscontro editoriale Anadolu tramite Moldova1. TV8 conferma la restrizione di 15 minuti. Nessuna smentita individuata."
+  },
+  "evidence_level": "E2",
+  "publisher": "Ministero della Difesa della Repubblica di Moldavia",
+  "url": "https://www.army.md/index.php/en/press-releases/inform-47",
+  "sources": [
+    "S47",
+    "WEB-EXT-295",
+    "WEB-EXT-296"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S47 OEM-20261228-001] OEM-20261228-001 (S47). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-27; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il riscontro giornalistico riprende dichiarazioni istituzionali; mancano dati radar indipendenti e attribuzione certa del drone. Non si identifica questo episodio con lo schianto segnalato separatamente.",
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
