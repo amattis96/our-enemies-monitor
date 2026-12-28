@@ -1,0 +1,46 @@
+{
+  "id": "EXT-114",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-26",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "OSCE: accordo del Consiglio permanente sul progetto di presidenze 2027–2030"
+  },
+  "description": {
+    "it": "A Vienna il Consiglio permanente dell'OSCE ha approvato il progetto di successione delle presidenze: Norvegia (2027), Azerbaigian (2028), Austria (2029), Armenia (2030), avviando la procedura del silenzio."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Vienna, Austria; area OSCE"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Il DFAE documenta l'approvazione del progetto; AP conferma tramite fonti diplomatiche. Reuters e il ministero degli Esteri armeno corroborano. Il fatto distinto è il consenso del 26 dicembre, successivo alle proposte di novembre e allo stallo di Lugano."
+  },
+  "evidence_level": "E1",
+  "publisher": "DFAE",
+  "url": "https://www.eda.admin.ch/it/presidenza-svizzera-osce-2026",
+  "sources": [
+    "S46",
+    "WEB-EXT-293",
+    "WEB-EXT-294"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S46 OEM-20261227-001] OEM-20261227-001 (S46). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-26; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Non equivale a nomina definitiva: eventuali obiezioni entro il 31 dicembre impediscono l'adozione ministeriale. Nessuna missione in Ucraina è autorizzata da questo atto. Testo integrale della risoluzione non acquisito; finestra originale non esplicitata nell'ordine verify. Data AP riferita all'edizione indicizzata del 27 dicembre.",
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
