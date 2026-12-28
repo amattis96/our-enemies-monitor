@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S46",
+    "file": "sources/incremental/Fonte_46_Aggiornamento_OSINT_2026-12-27.md",
+    "title": {
+      "it": "Fonte_46 | Aggiornamento OSINT mirato | 2026-12-27"
+    },
+    "created_at": "2026-12-27",
+    "coverage": {
+      "start": "2026-12-19",
+      "end": "2026-12-27"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S44",
+    "repository_commit": "161d7f692104b22922b42fd8288a6667b925f7a8"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Presidenza svizzera dell’OSCE nel 2026"
+      },
+      "publisher": "DFAE",
+      "url": "https://www.eda.admin.ch/it/presidenza-svizzera-osce-2026",
+      "published": "2026-12-26"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "European security body breaks leadership stalemate that could hamper monitoring in Ukraine"
+      },
+      "publisher": "Associated Press",
+      "url": "https://apnews.com/article/75d385b707df81de4d461bf59956687d",
+      "published": "2026-12-27"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261227-001",
+      "item": "OEM-20261227-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "OSCE: accordo del Consiglio permanente sul progetto di presidenze 2027–2030"
+      },
+      "description": {
+        "it": "A Vienna il Consiglio permanente dell'OSCE ha approvato il progetto di successione delle presidenze: Norvegia (2027), Azerbaigian (2028), Austria (2029), Armenia (2030), avviando la procedura del silenzio."
+      },
+      "date": {
+        "start": "2026-12-26",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-26",
+      "themes": [
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Vienna, Austria; area OSCE"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Il DFAE documenta l'approvazione del progetto; AP conferma tramite fonti diplomatiche. Reuters e il ministero degli Esteri armeno corroborano. Il fatto distinto è il consenso del 26 dicembre, successivo alle proposte di novembre e allo stallo di Lugano."
+      },
+      "publisher": "DFAE",
+      "url": "https://www.eda.admin.ch/it/presidenza-svizzera-osce-2026",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Non equivale a nomina definitiva: eventuali obiezioni entro il 31 dicembre impediscono l'adozione ministeriale. Nessuna missione in Ucraina è autorizzata da questo atto. Testo integrale della risoluzione non acquisito; finestra originale non esplicitata nell'ordine verify. Data AP riferita all'edizione indicizzata del 27 dicembre."
+      },
+      "related": []
+    }
+  ]
+}
