@@ -1,7 +1,7 @@
 {
   "id": "EXT-071",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-13",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S33 OEM-20261226-331] OEM-20261226-331 (S33). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-14; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La richiesta è europea. Il resoconto cinese sottolinea il partenariato e le divergenze sul de-risking. Non si deduce un accordo vincolante o una modifica delle forniture.",
-      "Sidecar note: DEC26-EVT-025. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-025. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=e0814ef050981fb5ad6dbcedd0af48ba2cd5f6af; date=2026-12-28; primary=WEB-EXT-206; crosscheck=WEB-EXT-207; risk=ordinary; basis=The EU and Chinese readouts confirm the local date and meeting, and the EU readout records the European market access and supply-chain requests; limits=The EU asks are attributed to its own readout. The Chinese account stresses partnership and diverges on de-risking. No binding agreement or supply change follows"
     ]
   },
   "provenance": []
