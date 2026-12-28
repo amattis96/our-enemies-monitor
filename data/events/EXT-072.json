@@ -1,7 +1,7 @@
 {
   "id": "EXT-072",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-15",
     "end": null,
@@ -37,12 +37,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S33 OEM-20261226-332] OEM-20261226-332 (S33). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-15; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il vertice si è tenuto il 14 e 15 dicembre. Si data l’annuncio. Non si presume unanimità. Il riferimento alle tregue in Ucraina nel bilancio statunitense R06 non figura nel testo collettivo. L’omissione non prova né esclude discussioni o intese separate.",
-      "Sidecar note: DEC26-EVT-031. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-031. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=e0814ef050981fb5ad6dbcedd0af48ba2cd5f6af; date=2026-12-28; primary=WEB-EXT-208; crosscheck=WEB-EXT-210; risk=ordinary; basis=The Council announcement and the full declaration establish endorsement, subject matter and listed participants, corroborated by El Pais reporting; limits=Endorsement was not unanimous. Ukraine is absent from the declaration, while the separate US briefing discusses holiday ceasefires. No inference about separate agreements"
     ]
   },
   "provenance": []
