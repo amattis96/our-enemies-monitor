@@ -775,10 +775,11 @@
       "status": "superseded"
     },
     "ingest": {
-      "base": "40f2a503985d69782affd3301649e1818781562c",
+      "head": "d4654fbeb538344956cf5b038db0f4adf5fd9860",
+      "pr": 213,
       "severity": "pending",
-      "since": 1798417969,
-      "status": "pending"
+      "since": 1798421744,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -981,11 +982,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-46-40f2a503985d69782affd3301649e1818781562c:open": {
-      "attempts": 1,
-      "next": 1798419769,
+      "pr": 213,
       "severity": "pending",
-      "since": 1798417969,
-      "status": "reserved"
+      "since": 1798421744,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-46-40f2a503985d69782affd3301649e1818781562c:stage": {
       "head": "d4654fbeb538344956cf5b038db0f4adf5fd9860",
@@ -1215,6 +1215,12 @@
       "severity": "ok",
       "since": 1798417905,
       "status": "closed"
+    },
+    "pr:213": {
+      "head": "d4654fbeb538344956cf5b038db0f4adf5fd9860",
+      "severity": "pending",
+      "since": 1798418033,
+      "status": "review_or_merge"
     },
     "pr:88": {
       "severity": "ok",
@@ -2348,52 +2354,58 @@
   "status": {
     "blocks": [
       {
-        "hours": 93,
+        "hours": 94,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 69,
+        "hours": 70,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 59,
+        "hours": 60,
         "item": "ART-0013",
         "reason": "",
         "status": "C_release_required"
       },
       {
-        "hours": 8,
+        "hours": 9,
         "item": "A:2026-12-26",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 8,
+        "hours": 9,
         "item": "pr:187",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 1,
+        "hours": 2,
         "item": "A:2026-12-28",
         "reason": "",
         "status": "ready"
       },
       {
+        "hours": 1,
+        "item": "pr:213",
+        "reason": "",
+        "status": "review_or_merge"
+      },
+      {
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "pending"
+        "status": "pr_open"
       },
       {
         "hours": 0,
         "item": "ingest:agent/ingest-fonte-46-40f2a503985d69782affd3301649e1818781562c:open",
         "reason": "",
-        "status": "reserved"
+        "status": "pr_open"
       }
     ],
     "candidates_waiting": 66,
