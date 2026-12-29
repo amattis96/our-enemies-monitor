@@ -1,7 +1,7 @@
 {
   "id": "EXT-074",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-23",
     "end": null,
@@ -36,13 +36,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S34 OEM-20261226-342] OEM-20261226-342 (S34). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-23; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La dichiarazione europea descrive la prima finestra come 24–26 dicembre. Si riporta l’orario di Kyiv come previsione attribuita, senza uniformare i calendari né affermare che le tregue siano state rispettate.",
       "Sidecar note: DEC26-EVT-060. Targeted recovery only. No cutoff advancement.",
-      "2026-12-29 C-EXT secondary discrepancy: WEB-EXT-212 (23 December address, paragraph on the three phases) gives 23:00 Kyiv, WEB-EXT-214 (AP via ITV, opening paragraphs) reports 23:01, and WEB-EXT-213 (24 December statement, first paragraph) describes a 24–26 December window. Removing the exact start from the description preserves the date and substance of the Ukrainian announcement and the European response. These sources do not establish implementation."
+      "2026-12-29 C-EXT secondary discrepancy: WEB-EXT-212 (23 December address, paragraph on the three phases) gives 23:00 Kyiv, WEB-EXT-214 (AP via ITV, opening paragraphs) reports 23:01, and WEB-EXT-213 (24 December statement, first paragraph) describes a 24–26 December window. Removing the exact start from the description preserves the date and substance of the Ukrainian announcement and the European response. These sources do not establish implementation.",
+      "AI-Event: Task C; reviewed_head=dad3ead4768c3dbeaa7b52c1ba23699e538546ce; date=2026-12-29; primary=WEB-EXT-212; crosscheck=WEB-EXT-214; risk=ordinary; basis=The Ukrainian presidency announced three 48-hour holiday pauses on 23 December and seven European leaders welcomed the holiday pauses the next day.; limits=The European statement names the US announcement. The initial start varies across accounts. This record establishes the announcements only, without determining implementation, compliance or responsibility for alleged violations."
     ]
   },
   "provenance": []
