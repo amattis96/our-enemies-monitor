@@ -4,6 +4,17 @@ Canonical for delivery tasks. Read back from ChatGPT Automations, Europe/Rome. A
 
 A supplies candidates and verification. GitHub delivers at minutes 07 and 37 UTC and after the supervisor. B reads one prepared research, Italian or English order per slot. C reviews source, ingest and editorial PRs. The former A1 slot now handles C-EXT independently. Keep one event per PR and a separate verification run. EXT-001 through EXT-034 remain excluded. C-P public checks run in the [supervisor](DELIVERY.md) at minutes 09 and 39 UTC via build proof and live HTTP. No additional ChatGPT slot or manual writer. Never infer publication from a merge.
 
+## Other activities
+
+This table and the calendar rules below are the only source of the cadences shown on the site (`/stato/`, `/metodo/motore/`), in `engine.manifest.json` and in the README. After a change run `pnpm check:engine-manifest --write` and `pnpm check:readme --write`. `pnpm check` fails when they differ. E and F states: [register of 10 December](../CHATGPT_SCHEDULED_TASKS.md).
+
+| Activity | Status | Rule | Note (it) | Note (en) |
+| --- | --- | --- | --- | --- |
+| `task_d_legacy_merge` | paused | | Sostituito dal workflow auto-merge.yml il 21 novembre 2026 | Replaced by the auto-merge.yml workflow on 21 November 2026 |
+| `auto_merge_workflow` | event_driven | | Dopo l'handoff verificato di Task C e la CI verde | After a verified Task C handoff and green CI |
+| `task_e_discovery` | paused | | Nessuna esecuzione pianificata | No scheduled run |
+| `task_f_ai_benchmark` | active | `FREQ=WEEKLY;BYDAY=SU;BYHOUR=7;BYMINUTE=0` | | |
+
 ## Our Enemies Monitor | C Review & Fix
 
 ~~~text
