@@ -2,6 +2,7 @@ import { z } from "zod";
 import { COLLECTION_NAMES, COLLECTIONS, type Dataset } from "../model/index.ts";
 import { consistentEvidence, type M5References } from "../pipeline/evidence-policy.ts";
 import { corpusOnlyE1 } from "../pipeline/genealogy.ts";
+import { relationshipReleaseCheck } from "../pipeline/relationship-release.ts";
 import { publicationReport } from "../site/publication.ts";
 
 export const GatewayChecksSchema = z
@@ -120,9 +121,6 @@ function checkExportLeaks(
   return leaks;
 }
 
-/** Entities and relationships have no AI release protocol yet: `ai_verified` is still private there. */
-const UNRELEASED: ReadonlySet<string> = new Set(["needs_review", "ai_verified"]);
-
 /**
  * Single authorized private -> public publication gateway.
  * Fails closed (`passed: false`, `public_dataset: null`) if any check fails.
@@ -155,12 +153,16 @@ export function validatePublicationGateway(
     }
   }
 
+  const released = visible.relationships.filter((r) => r.review.status === "ai_verified");
+  const releaseCheck = released.length > 0 ? relationshipReleaseCheck(dataset) : () => [];
   const visibilityEnforced =
     visible.events.every(
       (e) => e.review.status !== "needs_review" && e.timeline_status === "integrated",
     ) &&
-    visible.entities.every((e) => !UNRELEASED.has(e.review.status)) &&
-    visible.relationships.every((r) => !UNRELEASED.has(r.review.status)) &&
+    // Entities have no AI release protocol; a relationship must pass its own against the full dataset.
+    visible.entities.every((e) => !["needs_review", "ai_verified"].includes(e.review.status)) &&
+    visible.relationships.every((r) => r.review.status !== "needs_review") &&
+    released.every((r) => releaseCheck(r).length === 0) &&
     visible.hypotheses.every((h) => h.review.status !== "needs_review") &&
     visible.exposures.every((x) => x.review.status !== "needs_review");
 

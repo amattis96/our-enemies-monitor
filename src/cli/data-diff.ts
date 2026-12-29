@@ -9,6 +9,9 @@ import { releaseFlags } from "../pipeline/event-release.ts";
 import { type DataFile, readDataFiles } from "../pipeline/load.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
 import { checkPolicy, controlPlaneFlags } from "../pipeline/policy.ts";
+import { relationshipReleaseFlags } from "../pipeline/relationship-release.ts";
+import { validateDataFiles } from "../pipeline/validate.ts";
+import { publicationReport } from "../site/publication.ts";
 
 // Evidence diff of a branch against its merge base with a Git ref.
 //
@@ -80,14 +83,20 @@ function run(): { markdown: string; failed: boolean } {
       return null;
     }
   };
+  const atAncestor = (sha: string, file: string) => {
+    if (git(REPO_ROOT, "merge-base", sha, anchor).trim() !== sha) return null;
+    return showAt(REPO_ROOT, sha, file);
+  };
+  const withheld = (id: string) =>
+    publicationReport(validateDataFiles([...current.values()]).dataset).withheld.find(
+      (w) => w.id === id,
+    )?.reasons ?? [];
   const flags: Flag[] = [
     ...checkPolicy(branch, changes),
     ...controlPlaneFlags(changes),
     ...report.flags,
-    ...releaseFlags(branch, touched, before, after, (sha, file) => {
-      if (git(REPO_ROOT, "merge-base", sha, anchor).trim() !== sha) return null;
-      return showAt(REPO_ROOT, sha, file);
-    }),
+    ...releaseFlags(branch, touched, before, after, atAncestor),
+    ...relationshipReleaseFlags(branch, touched, before, after, atAncestor, withheld),
     ...diffArticles(
       articleFiles((file) => showAt(REPO_ROOT, anchor, file)),
       articleFiles(worktree),

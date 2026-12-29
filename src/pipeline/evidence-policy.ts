@@ -13,6 +13,17 @@ export function hasOriginalProvenance(record: { provenance: ProvenanceEntry[] })
   return record.provenance.some((entry) => isOriginalPath(entry.file));
 }
 
+/** The original row states the same name and kind the entity has today. */
+export function hasOriginalKind(entity: Pick<Entity, "kind" | "name" | "provenance">): boolean {
+  return entity.provenance.some(
+    (entry) =>
+      isOriginalPath(entry.file) &&
+      "row" in entry &&
+      entry.original.kind === entity.kind &&
+      entry.original.name === entity.name.it,
+  );
+}
+
 export function publicationEligible(record: {
   review: Review;
   provenance: ProvenanceEntry[];
