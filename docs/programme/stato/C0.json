@@ -1,14 +1,15 @@
 {
   "id": "C0",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 230,
   "head": "5e6992797fee1f77c95fe4d21a7035c2755f0980",
-  "updated_at": "2026-12-29T20:10:15.391Z",
+  "updated_at": "2026-12-29T20:11:01.901Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Independent Neon review of PR #230 at 5e6992797fee1f77c95fe4d21a7035c2755f0980: verified C0 contract, 1:1 PersonClaimSchema parity with person-guard.patch, 0 missing schema descriptions, fresh schemas/, erasable Node 26 TS, green CI (check + evidence-diff), zero data/ changes and identical public counts (167/202/432/22/180/14). Justified minimal touches in boundary.ts, gateway.ts (withholding ai_verified entities/relationships) and migration.ts (type widening). Passed 27 new tests plus adversarial checks across AI-status withholding (Exposure rejection, raw-Dataset STIX, classifyRecord), non-forcing predicate rules, receipt/date/slug edge cases, and SupplierShares 100±0.5 bounds and translation hashing.",
     "patch_id": "022d8dc613cb31892b9c1f7573e853e1bb31426b"
-  }
+  },
+  "merge": "27605386499a702771d86599cf28dd11bc13c4b0"
 }
