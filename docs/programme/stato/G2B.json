@@ -1,8 +1,14 @@
 {
   "id": "G2B",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "gemini",
   "pr": null,
   "artifact": "/Users/antoniomattis/oem-riservato/G2B",
-  "updated_at": "2026-12-29T20:30:45.626Z"
+  "updated_at": "2026-12-29T20:33:06.465Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "changes_requested",
+    "note": "Elenco, ruoli, stati e trattenute condivisi: 32 fonti riaperte, passaggi confrontati alla lettera. Quattro correzioni brevi, descritte nell'archivio riservato (REVISIONE-claude-1.md): uno sviluppo recente mancante, un fatto senza fonte, due voci da aggiornare con atti trovati nel frattempo, un URL generico da sostituire con il PDF.",
+    "patch_id": null
+  }
 }
