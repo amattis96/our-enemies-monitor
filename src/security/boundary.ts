@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { CollectionName } from "../model/index.ts";
 
 /**
  * Material classes (D1/D12, owner decision 26 November 2026).
@@ -158,8 +159,11 @@ export function classifyPath(filePath: string): DataClass {
 /**
  * Classify a canonical record by its review status. `needs_review` is pending
  * OSINT, not confidential; publication is still decided by the gateway.
+ * `ai_verified` releases events only: without that collection the record is
+ * pending, as every entity and relationship with this status.
  */
-export function classifyRecord(review: { status: string }): DataClass {
+export function classifyRecord(review: { status: string }, collection?: CollectionName): DataClass {
+  if (review.status === "ai_verified" && collection !== "events") return "investigative_pending";
   return review.status === "needs_review" ? "investigative_pending" : "public_publishable";
 }
 
