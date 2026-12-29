@@ -8,6 +8,10 @@ live task configuration before relying on a historical snapshot.
 
 ## Scheduler state
 
+> The times of A, B and C below are those of 10 December. The current ones,
+> and C-EXT, are in [TASKS.md](automation/TASKS.md), the only source used by the
+> site and the README.
+
 | Task | Name | Schedule (Europe/Rome) | Automation ID |
 | --- | --- | --- | --- |
 | A | Our Enemies Monitor OSINT & Ingest | Daily 00:30 | `Automation_d84b474727c0819199f8a2ccede9168c` |

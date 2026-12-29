@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ run: vi.fn(), stat: vi.fn() }));
 vi.mock("node:child_process", () => ({ execFileSync: mocks.run }));
@@ -10,8 +10,15 @@ import { dataHistory } from "../src/site/history.ts";
 const missing = () => {
   throw Object.assign(new Error("missing"), { code: "ENOENT" });
 };
+// Git hooks and worktree tooling export GIT_* variables; an ambient one must not change these cases.
+const ambientGitKeys = () => Object.keys(process.env).filter((key) => key.startsWith("GIT_"));
+
 describe("Git history failures", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
   beforeEach(() => {
+    for (const key of ambientGitKeys()) vi.stubEnv(key, undefined);
     mocks.run.mockReset();
     mocks.stat.mockReset();
     mocks.stat.mockImplementation(missing);
@@ -49,18 +56,15 @@ describe("Git history failures", () => {
     expect(() => dataHistory()).toThrow("context probe failed");
   });
   it("fails when explicit GIT_DIR is set even without local metadata", () => {
+    expect(ambientGitKeys()).toEqual([]);
     vi.stubEnv("GIT_DIR", "/missing/repository");
-    try {
-      mocks.run.mockImplementation(() => {
-        throw Object.assign(new Error(), {
-          status: 128,
-          stderr: "fatal: not a git repository (or any of the parent directories): .git",
-        });
+    mocks.run.mockImplementation(() => {
+      throw Object.assign(new Error(), {
+        status: 128,
+        stderr: "fatal: not a git repository (or any of the parent directories): .git",
       });
-      expect(() => dataHistory()).toThrow("context probe failed");
-    } finally {
-      vi.unstubAllEnvs();
-    }
+    });
+    expect(() => dataHistory()).toThrow("context probe failed");
   });
   it("fails when metadata exists only in an ancestor", () => {
     mocks.stat.mockImplementation((file: string) => {
