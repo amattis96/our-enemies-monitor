@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "engine_version": "0.1.0",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-29",
   "methods": [
     {
       "id": "m5_evidentiary_gate",
@@ -121,49 +121,56 @@
     {
       "task_id": "task_a_osint_ingest",
       "role": "acquisition_and_ingest",
-      "schedule": "Daily 00:30",
+      "schedule": "Every day at 00:30, 01:30, 09:30, 13:30 and 16:30",
       "timezone": "Europe/Rome",
       "status": "active"
     },
     {
       "task_id": "task_b_editorial",
       "role": "editorial_drafting",
-      "schedule": "Mon/Wed/Fri 02:00",
+      "schedule": "Every day at 02:00, 03:00, 09:00 and 10:00",
       "timezone": "Europe/Rome",
       "status": "active"
     },
     {
       "task_id": "task_c_review_fix",
       "role": "review_and_verification",
-      "schedule": "Daily 03:30 and 04:30",
+      "schedule": "Every day at 01:30, 03:30, 04:30, 14:30, 15:30, 16:30 and 20:30",
+      "timezone": "Europe/Rome",
+      "status": "active"
+    },
+    {
+      "task_id": "task_c_ext_events",
+      "role": "event_release",
+      "schedule": "Every day at 06:30, 08:30, 17:30 and 18:30",
       "timezone": "Europe/Rome",
       "status": "active"
     },
     {
       "task_id": "task_d_legacy_merge",
       "role": "merge_retired",
-      "schedule": "Paused 2026-11-21 (replaced by auto-merge.yml)",
+      "schedule": "Replaced by the auto-merge.yml workflow on 21 November 2026",
       "timezone": "Europe/Rome",
       "status": "paused"
     },
     {
       "task_id": "auto_merge_workflow",
       "role": "automated_integration",
-      "schedule": "On verified C handoff + green CI",
-      "timezone": "UTC",
+      "schedule": "After a verified Task C handoff and green CI",
+      "timezone": "Europe/Rome",
       "status": "event_driven"
     },
     {
       "task_id": "task_e_discovery",
       "role": "discovery",
-      "schedule": "Daily 06:00",
+      "schedule": "No scheduled run",
       "timezone": "Europe/Rome",
-      "status": "active"
+      "status": "paused"
     },
     {
       "task_id": "task_f_ai_benchmark",
       "role": "benchmark",
-      "schedule": "Sunday 07:00",
+      "schedule": "Every Sunday at 07:00",
       "timezone": "Europe/Rome",
       "status": "active"
     }
@@ -202,6 +209,18 @@
       "responsibilities": {
         "it": "Verifica fonti, duplicati, caveat e coerenza probatoria; può assegnare solo ai_verified agli articoli idonei con nota strutturata, mai reviewed.",
         "en": "Verifies sources, duplicates, caveats, and evidentiary consistency; may assign only ai_verified to eligible articles with a structured note, never reviewed."
+      },
+      "can_set_human_reviewed": false
+    },
+    {
+      "id": "task_c_ext_events",
+      "label": {
+        "it": "Task C-EXT — Verifica degli eventi incrementali",
+        "en": "Task C-EXT — Incremental event verification"
+      },
+      "responsibilities": {
+        "it": "Propone la pubblicazione di singoli eventi E1 o E2 ordinari come ai_verified e li riverifica in un'esecuzione distinta; mai reviewed.",
+        "en": "Proposes the release of single ordinary E1 or E2 events as ai_verified and verifies them again in a separate run; never reviewed."
       },
       "can_set_human_reviewed": false
     },
@@ -280,6 +299,15 @@
       "purpose": {
         "it": "Verifica indipendente di fonti, schemi e caveat.",
         "en": "Independent verification of sources, schemas, and caveats."
+      }
+    },
+    {
+      "role": "task_c_ext_events",
+      "provider": "openai-chatgpt",
+      "model": "scheduled-automation",
+      "purpose": {
+        "it": "Verifica degli eventi incrementali in due esecuzioni distinte.",
+        "en": "Verification of incremental events in two separate runs."
       }
     },
     {
