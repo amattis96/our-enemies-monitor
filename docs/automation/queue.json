@@ -68,6 +68,13 @@
       "since": 1798464789,
       "status": "merged"
     },
+    "A:2026-12-29": {
+      "packet": "2e3dd5f0548a060fdb55f52ae69524f6da0a7e23",
+      "progress": "ready",
+      "severity": "pending",
+      "since": 1798512838,
+      "status": "ready"
+    },
     "ART-0011": {
       "evidence": "77d1dc120e97795b11d91734e5386b9568f9d524",
       "severity": "ok",
@@ -2496,40 +2503,46 @@
   "status": {
     "blocks": [
       {
-        "hours": 110,
+        "hours": 119,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 86,
+        "hours": 96,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 25,
+        "hours": 34,
         "item": "A:2026-12-26",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 25,
+        "hours": 34,
         "item": "pr:187",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 8,
+        "hours": 18,
         "item": "pr:217",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 4,
+        "hours": 13,
         "item": "ART-0016",
         "reason": "",
         "status": "pr_open"
+      },
+      {
+        "hours": 0,
+        "item": "A:2026-12-29",
+        "reason": "",
+        "status": "ready"
       }
     ],
     "candidates_waiting": 64,
