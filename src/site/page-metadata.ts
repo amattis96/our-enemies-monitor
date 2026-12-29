@@ -12,7 +12,9 @@ import { EVIDENCE_SHORT } from "./visual.ts";
 
 export const TITLE_MAX = 65;
 export const DESCRIPTION_MAX = 160;
-const SITE_NAME = "Our Enemies Monitor";
+export const SITE_NAME = "Our Enemies Monitor";
+/** Site name on person profiles, so that a title never puts a name next to "enemies". */
+export const SITE_NAME_SHORT = "OEM";
 
 /** Shorten at a word boundary, marking the cut with an ellipsis. */
 export function clampText(text: string, max: number): string {
@@ -25,10 +27,32 @@ export function clampText(text: string, max: number): string {
 }
 
 /** `<title>`: the site name is kept when it fits, the record's own name always comes first. */
-export function documentTitle(title: string): string {
+export function documentTitle(title: string, siteName: string = SITE_NAME): string {
   if (title === SITE_NAME) return title;
-  const full = `${title} · ${SITE_NAME}`;
+  const full = `${title} · ${siteName}`;
   return full.length <= TITLE_MAX ? full : clampText(title, TITLE_MAX);
+}
+
+/**
+ * Person profiles stay public but out of search engines (owner decision): the
+ * page carries `noindex` and is left out of the sitemap. `pnpm check:seo`
+ * verifies the result on the built site.
+ */
+export function isSearchExcluded(entity: Pick<Entity, "kind">): boolean {
+  return entity.kind === "person";
+}
+
+/** Whether a page path inside the site (language prefix allowed) is an excluded profile. */
+export function searchExcludedPages(
+  entities: readonly Pick<Entity, "id" | "kind">[],
+): (sitePath: string) => boolean {
+  const ids = new Set(entities.filter(isSearchExcluded).map((entity) => entity.id));
+  return (sitePath) => {
+    const segments = sitePath.split("/").filter(Boolean);
+    if (segments[0] === "en") segments.shift();
+    const [section, id] = segments;
+    return segments.length === 2 && section === "entities" && id !== undefined && ids.has(id);
+  };
 }
 
 export function eventDescription(event: Event, lang: Language): string {

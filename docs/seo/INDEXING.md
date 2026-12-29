@@ -19,13 +19,24 @@ node src/cli/check-seo.ts [--dist web/dist] [--published-urls <file.json>]
 5. **`invalid_jsonld`**: Malformed JSON-LD, missing `@context` (`https://schema.org`) or `@type`, missing `name`/`headline`, or misleading structured data (such as `ClaimReview`/`FactCheck` on a hypothesis page).
 6. **`broken_essential_link`**: Broken internal `<link>` or essential `<a>` link in `web/dist`.
 7. **`removed_url_without_redirect`**: A previously published URL removed from `web/dist` without a redirect or documented exception.
+8. **Person profiles** (section 1b): `person_page_indexable` (no `noindex`), `person_page_site_name` (full project name in `<title>`, `og:title`, `og:site_name` or JSON-LD), `noindex_in_sitemap` (a person profile or a `noindex` page listed in a sitemap) and `unexpected_noindex` (`noindex` on any other page).
 
 ### Non-Blocking Warnings (exit code 0)
 
-- **`title_length`**: `<title>` outside 15–65 characters.
+- **`title_length`**: `<title>` outside 15–65 characters (no minimum on person profiles).
 - **`description_length`**: `<meta name="description">` outside 50–160 characters.
 - **`lead_summary_too_long`**: `.lede` summary exceeding 40 words.
 - **`missing_og_image`**: Missing `<meta property="og:image">`.
+
+## 1b. Person Profiles Stay Out of Search Engines
+
+Owner decision: the profile of an entity with `kind: person` stays public, but out of search engines until it passes editorial control.
+
+- `isSearchExcluded` in `src/site/page-metadata.ts` is the only rule. The entity page passes it to the `noindex` prop of `Base.astro` (off by default), which emits `<meta name="robots" content="noindex">`. The sitemap filter in `web/astro.config.ts` uses the same rule.
+- `robots.txt` does not block these pages: a crawler must read a page to see `noindex`.
+- The title is the name followed by `OEM`, also in `og:title`; `og:site_name` is `OEM`.
+- The site search (Pagefind) ignores the robots directive and still finds the profiles.
+- Limit: a meta tag covers only its own HTML page. Other pages that name a person, the Markdown copies (`/entities/<ID>.md`), the `data/v1/` exports and the `/og/<ID>.svg` cards stay reachable by crawlers, and static hosting cannot send `X-Robots-Tag`.
 
 ## 2. Content-Based `lastmod`
 
@@ -58,7 +69,7 @@ Event, entity, hypothesis and source pages embed these objects through the `json
 
 ## 6b. Titles, descriptions and preview image (`src/site/page-metadata.ts`)
 
-- `documentTitle` keeps `<title>` within 65 characters: the site name is dropped before the record's own name is shortened.
+- `documentTitle` keeps `<title>` within 65 characters: the site name is dropped before the record's own name is shortened. Person profiles use `OEM` as site name (section 1b).
 - `eventDescription`, `entityDescription`, `hypothesisDescription` and `sourceDescription` build unique descriptions from public fields, at most 160 characters. The evidence level, or the open-hypothesis caveat, comes first so that shortening can never remove it.
 - Every page declares `web/public/og-default.png` (1200×630) as `og:image`. The per-record cards in `/og/<ID>.svg` stay available, but the main social platforms do not render SVG previews.
 

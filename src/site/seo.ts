@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import type { Language } from "../model/index.ts";
+import { SITE_NAME } from "./page-metadata.ts";
 import type { Withheld } from "./publication.ts";
 import { leakedIds, leakedInCsv, leakedInSitemap, withheldIdSet } from "./surface.ts";
 
@@ -16,6 +17,10 @@ export type SeoIssueCode =
   | "invalid_jsonld"
   | "broken_essential_link"
   | "removed_url_without_redirect"
+  | "person_page_indexable"
+  | "person_page_site_name"
+  | "unexpected_noindex"
+  | "noindex_in_sitemap"
   | "title_length"
   | "description_length"
   | "lead_summary_too_long"
@@ -98,6 +103,18 @@ function extractAttr(tag: string, name: string): string | null {
   const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i"));
   return match?.[1] !== undefined ? decodeHtmlEntities(match[1]) : null;
 }
+
+/** Content of the first `<meta>` tag with this `name` or `property`, whatever the attribute order. */
+function metaContent(html: string, name: string): string | null {
+  for (const [tag] of html.matchAll(/<meta\s[^>]*>/gi)) {
+    const key = extractAttr(tag, "name") ?? extractAttr(tag, "property");
+    if (key?.toLowerCase() === name) return extractAttr(tag, "content");
+  }
+  return null;
+}
+
+const hasNoindex = (html: string) =>
+  /\b(?:noindex|none)\b/i.test(metaContent(html, "robots") ?? "");
 
 function normalizeSitePath(rawUrl: string, siteUrl: string, basePath: string): string {
   try {
@@ -236,6 +253,7 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
   // 1. Withheld IDs across machine-readable surface, sitemap, search index, and pages
   const dataDir = path.join(distDir, "data", "v1");
   let withheld = new Set<string>();
+  const personIds = new Set<string>();
   const withheldPath = path.join(dataDir, "withheld.json");
   const allPath = path.join(dataDir, "all.json");
   if (existsSync(withheldPath) && existsSync(allPath)) {
@@ -244,6 +262,9 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
       typeof withheldIdSet
     >[1];
     withheld = withheldIdSet(withheldList, dataset);
+    for (const entity of dataset.entities) {
+      if (entity.kind === "person") personIds.add(entity.id);
+    }
 
     for (const relName of ["articles.json", "changes.feed.json", "index.json"]) {
       const target = path.join(dataDir, relName);
@@ -354,6 +375,8 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
 
   // 2. Per-page checks
   const hreflangMap = new Map<string, Map<string, string>>();
+  /** Person profiles and any page with `noindex`: none of them belongs in the sitemap. */
+  const unlistedPages = new Set<string>();
 
   for (const [sitePath, { html }] of pageBySitePath) {
     const is404 = sitePath === "/404.html" || sitePath.endsWith("/404.html");
@@ -399,6 +422,10 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
       }
     }
 
+    const profileId = sitePath.match(/^\/(?:[a-z]{2}\/)?entities\/([^/]+)\/$/)?.[1];
+    let isPersonPage = profileId !== undefined && personIds.has(profileId);
+    let namesSiteInJsonLd = false;
+
     // JSON-LD validation + withheld check
     for (const match of html.matchAll(
       /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi,
@@ -416,6 +443,10 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
         });
         continue;
       }
+      if (profileId && (parsed as { "@type"?: unknown } | null)?.["@type"] === "Person") {
+        isPersonPage = true;
+      }
+      namesSiteInJsonLd ||= JSON.stringify(parsed).includes(SITE_NAME);
       const check = validateJsonLdObject(parsed, sitePath);
       if (!check.valid) {
         issues.push({
@@ -438,6 +469,43 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
     }
 
     if (is404 || isRedirectStub) continue;
+
+    // Person profiles are public but unlisted; every other page stays indexable.
+    const noindex = hasNoindex(html);
+    if (isPersonPage || noindex) unlistedPages.add(sitePath);
+    if (isPersonPage && !noindex) {
+      issues.push({
+        severity: "error",
+        code: "person_page_indexable",
+        location: sitePath,
+        message: 'Person profile is missing <meta name="robots" content="noindex">',
+      });
+    }
+    if (!isPersonPage && noindex) {
+      issues.push({
+        severity: "error",
+        code: "unexpected_noindex",
+        location: sitePath,
+        message: "Only person profiles may carry noindex",
+      });
+    }
+    if (isPersonPage) {
+      const title = decodeHtmlEntities(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+      const places = [
+        title.includes(SITE_NAME) && "<title>",
+        metaContent(html, "og:title")?.includes(SITE_NAME) && "og:title",
+        metaContent(html, "og:site_name")?.includes(SITE_NAME) && "og:site_name",
+        namesSiteInJsonLd && "JSON-LD",
+      ].filter(Boolean);
+      if (places.length > 0) {
+        issues.push({
+          severity: "error",
+          code: "person_page_site_name",
+          location: sitePath,
+          message: `Person profile uses the full project name in ${places.join(", ")}`,
+        });
+      }
+    }
 
     // Canonical check
     const canonicalTag = html.match(/<link\s+[^>]*rel="canonical"[^>]*>/i)?.[0] ?? null;
@@ -549,12 +617,14 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
     const titleText = decodeHtmlEntities(
       html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "",
     ).trim();
-    if (titleText.length < TITLE_MIN || titleText.length > TITLE_MAX) {
+    // A name followed by the short site name may be shorter than the minimum by design.
+    const titleMin = isPersonPage ? 1 : TITLE_MIN;
+    if (titleText.length < titleMin || titleText.length > TITLE_MAX) {
       issues.push({
         severity: "warning",
         code: "title_length",
         location: sitePath,
-        message: `Title length ${titleText.length} is outside recommended ${TITLE_MIN}-${TITLE_MAX} chars`,
+        message: `Title length ${titleText.length} is outside recommended ${titleMin}-${TITLE_MAX} chars`,
       });
     }
 
@@ -589,6 +659,22 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
         code: "missing_og_image",
         location: sitePath,
         message: 'Missing <meta property="og:image">',
+      });
+    }
+  }
+
+  for (const sitemapFile of collectFiles(
+    distDir,
+    (n) => n.startsWith("sitemap") && n.endsWith(".xml"),
+  )) {
+    for (const match of readFileSync(sitemapFile, "utf8").matchAll(/<loc>([^<]+)<\/loc>/gi)) {
+      const listed = normalizeSitePath(decodeHtmlEntities(match[1] ?? ""), siteUrl, basePath);
+      if (!unlistedPages.has(listed)) continue;
+      issues.push({
+        severity: "error",
+        code: "noindex_in_sitemap",
+        location: listed,
+        message: `${path.relative(distDir, sitemapFile)} lists a page kept out of search engines`,
       });
     }
   }
