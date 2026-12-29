@@ -1,8 +1,14 @@
 {
   "id": "P0",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 228,
   "head": "7603d849f1df9eaac39d996568454e8a5d79e84e",
-  "updated_at": "2026-12-29T19:47:48.066Z"
+  "updated_at": "2026-12-29T19:50:56.507Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verified PR #228 diff at 7603d849f1df9eaac39d996568454e8a5d79e84e before PR body: only AGENTS.md (+25/-0, lines 3-27) changed with zero deletions; accurately summarizes DELEGA.md (scope jobs.json on agent/prog-* and research/prog-r1, expiry Z1 or 2027-01-31, 7 suspended rules with E0/A2B gating, all 5 mandatory rules intact, scheduled tasks A/B/C/E/F + Delivery told not to touch or post verdicts on programme PRs); adversarial checks for control-plane widening, premature release/reviewed escalation, and research/prog-r1 auto-merge collision pass; CI check and evidence-diff green on exact HEAD.",
+    "patch_id": "1e73d3274031c946b8261ada1f99c1701131effd"
+  }
 }
