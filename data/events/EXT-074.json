@@ -11,7 +11,7 @@
     "it": "Kyiv annuncia tre finestre di tregua di 48 ore"
   },
   "description": {
-    "it": "Il 23 dicembre la presidenza ucraina ha indicato tre periodi di tregua di 48 ore durante le festività, con inizio previsto della prima pausa alle 23 di Kyiv. Il 24 dicembre sette leader europei hanno accolto gli annunci."
+    "it": "Il 23 dicembre la presidenza ucraina ha indicato tre periodi di tregua di 48 ore durante le festività. Il 24 dicembre sette leader europei hanno accolto gli annunci."
   },
   "category": null,
   "themes": [
@@ -23,7 +23,7 @@
   },
   "places": [],
   "evidence_note": {
-    "it": "R01, passaggio sui tre periodi di 48 ore. R02, primo capoverso. R03 documenta la prima pausa prevista."
+    "it": "R01, discorso del 23 dicembre: tre periodi di 48 ore, prima pausa prevista alle 23:00 di Kyiv. R02, dichiarazione del 24 dicembre, primo capoverso: prima finestra dal 24 al 26 dicembre. R03, apertura: 23:01 per la prima pausa di 48 ore. Gli orari e le finestre descrivono annunci, senza attestare l’inizio effettivo o il rispetto delle tregue."
   },
   "evidence_level": "E1",
   "publisher": "Presidenza ucraina",
@@ -41,7 +41,8 @@
       "[ingest S34 OEM-20261226-342] OEM-20261226-342 (S34). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-23; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La dichiarazione europea descrive la prima finestra come 24–26 dicembre. Si riporta l’orario di Kyiv come previsione attribuita, senza uniformare i calendari né affermare che le tregue siano state rispettate.",
-      "Sidecar note: DEC26-EVT-060. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-060. Targeted recovery only. No cutoff advancement.",
+      "2026-12-29 C-EXT secondary discrepancy: WEB-EXT-212 (23 December address, paragraph on the three phases) gives 23:00 Kyiv, WEB-EXT-214 (AP via ITV, opening paragraphs) reports 23:01, and WEB-EXT-213 (24 December statement, first paragraph) describes a 24–26 December window. Removing the exact start from the description preserves the date and substance of the Ukrainian announcement and the European response. These sources do not establish implementation."
     ]
   },
   "provenance": []
