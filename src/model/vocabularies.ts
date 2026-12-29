@@ -180,6 +180,13 @@ export const ORIGIN_TYPES = [
 export const REVIEW_STATUSES = ["imported_unreviewed", "needs_review", "reviewed"] as const;
 
 /**
+ * Statuses of the records that an AI verification may mark: events, entities
+ * and relationships. `ai_verified` is never a human approval and does not by
+ * itself publish a record: the publication gate decides per collection.
+ */
+export const AI_REVIEW_STATUSES = [...REVIEW_STATUSES, "ai_verified"] as const;
+
+/**
  * ADR-06 (B18, proposed): kinds of claim. A fact, an attribution, a denial
  * and a judgment are distinct claims, never merged into one sentence.
  */
@@ -201,6 +208,73 @@ export const PROCEDURAL_STATUSES = [
   "acquitted",
   "proceedings_closed",
 ] as const;
+
+/** Role of a natural person in one statement: it decides which rules apply. */
+export const PERSON_ROLES = [
+  "public_function",
+  "judicial_subject",
+  "designated",
+  "institutionally_attributed",
+  "documented_activity",
+  "victim_or_target",
+] as const;
+
+/**
+ * Legal status of a person in one statement. The values are not
+ * interchangeable and not ordered. Finer than `PROCEDURAL_STATUSES` (ADR-06
+ * claims): it separates final from non-final convictions and covers sanctions.
+ */
+export const LEGAL_STATUSES = [
+  "not_applicable",
+  "under_investigation",
+  "charged",
+  "convicted_not_final",
+  "convicted_final",
+  "acquitted",
+  "dismissed",
+  "time_barred",
+  "designation_active",
+  "designation_lifted",
+] as const;
+
+/** Where a link to a person comes from; only a source can make it publishable. */
+export const LINK_ORIGINS = ["source_stated", "graph_derived"] as const;
+
+export const PERSON_CLAIM_BASES = ["official_act", "independent_reporting", "press_only"] as const;
+
+export const IDENTITY_STATES = ["confirmed", "ambiguous"] as const;
+
+export const DENIAL_STATES = ["recorded", "none_found", "not_searched"] as const;
+
+export const OBJECTION_STATES = ["none", "received", "documented"] as const;
+
+/** Why a relationship has no `valid_from`. No reason at all means "not examined". */
+export const VALID_FROM_ABSENCE_REASONS = [
+  "not_stated_by_source",
+  "conflicting_sources",
+  "source_unavailable",
+  "dated_by_event",
+  "not_applicable",
+] as const;
+
+/** Why no canonical predicate was assigned after examining the relationship. */
+export const PREDICATE_UNMAPPED_REASONS = [
+  "no_faithful_predicate",
+  "ambiguous_original",
+  "ambiguous_direction",
+  "insufficient_source",
+] as const;
+
+/** Phases of one episode. A phase is a separate dated fact, never a confirmation of another. */
+export const EPISODE_PHASES = ["announcement", "implementation", "outcome", "correction"] as const;
+
+/** Technique frameworks of `docs/taxonomies/manifest.v1.json` (same IDs, tested). */
+export const TECHNIQUE_FRAMEWORKS = ["disarm", "mitre_attack", "internal_sabotage"] as const;
+
+export const TECHNIQUE_BASES = ["source_stated", "editorial"] as const;
+
+/** Units of the total behind the supplier shares of a dependency. */
+export const DENOMINATOR_UNITS = ["eur", "kg", "tonne", "terajoule", "count"] as const;
 
 export const KNOWN_ISSUE_CODES = ["misclassified_category", "date_reflects_publication"] as const;
 

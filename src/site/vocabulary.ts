@@ -1,9 +1,18 @@
 import {
+  CANONICAL_PREDICATE_TAXONOMY,
+  CANONICAL_PREDICATES,
+  type CanonicalPredicateId,
+} from "../claims/canonical-predicates.ts";
+import {
+  AI_REVIEW_STATUSES,
   CLAIM_ASPECTS,
   type CLAIM_KINDS,
   DATE_PRECISIONS,
+  type DENIAL_STATES,
+  type DENOMINATOR_UNITS,
   ENTITY_DOMAINS,
   ENTITY_KINDS,
+  type EPISODE_PHASES,
   type EVENT_RECORD_TYPES,
   EVIDENCE_LEVEL_LABELS,
   EVIDENCE_LEVELS,
@@ -13,23 +22,32 @@ import {
   type EXPOSURE_STATUSES,
   HYPOTHESIS_PRIORITIES,
   HYPOTHESIS_STATUSES,
+  type IDENTITY_STATES,
   type KNOWN_ISSUE_CODES,
   type Label,
+  type LEGAL_STATUSES,
+  type LINK_ORIGINS,
   type MEASURE_QUALIFIERS,
   type MEASURE_UNITS,
+  type OBJECTION_STATES,
   ORIGIN_TYPES,
+  type PERSON_CLAIM_BASES,
+  type PERSON_ROLES,
+  type PREDICATE_UNMAPPED_REASONS,
   PROCEDURAL_STATUSES,
   RELATION_CLASS_GROUP,
   RELATION_CLASSES,
   RELATION_GROUPS,
   RELATIONSHIP_EVIDENCE_STATUSES,
-  REVIEW_STATUSES,
   type RelationGroup,
   SOURCE_TYPES,
+  type TECHNIQUE_BASES,
+  type TECHNIQUE_FRAMEWORKS,
   THEME_LABELS,
   THEMES,
   type TIMELINE_STATUSES,
   TRANSLATION_STATUSES,
+  type VALID_FROM_ABSENCE_REASONS,
 } from "../model/index.ts";
 import {
   EXPOSURE_GROUP_KIND_DEFINITIONS,
@@ -148,8 +166,8 @@ const ORIGIN_DEFINITIONS = {
     en: "Investigation or reporting with its own information gathering, not traceable to another source in the repository.",
   },
   republication: {
-    it: "Copia, rilancio o riscrittura di un'altra fonte (derived_from): non aggiunge una radice indipendente.",
-    en: "Copy, relay or rewrite of another source (derived_from): it adds no independent root.",
+    it: "Copia, rilancio, traduzione o riscrittura di un'altra fonte (derived_from): non aggiunge una radice indipendente.",
+    en: "Copy, relay, translation or rewrite of another source (derived_from): it adds no independent root.",
   },
   synthesis: {
     it: "Rapporto o sintesi di terzi che rielabora fonti altrui.",
@@ -221,6 +239,419 @@ const PROCEDURAL_STATUS_LABELS = {
   proceedings_closed: { it: "Procedimento chiuso", en: "Proceedings closed" },
 } satisfies Record<(typeof PROCEDURAL_STATUSES)[number], Label>;
 
+/** Fields of one statement on a natural person (`relationships[].person_claims`). */
+const PERSON_ROLE_ENTRIES = {
+  public_function: {
+    label: { it: "Funzione pubblica", en: "Public function" },
+    definition: {
+      it: "La persona compare per la carica o la funzione che esercita: solo fatti legati a quella funzione.",
+      en: "The person appears because of the office or function held: only facts tied to that function.",
+    },
+    must_not_read_as: ["accusation"],
+  },
+  judicial_subject: {
+    label: { it: "Soggetto di un procedimento", en: "Subject of proceedings" },
+    definition: {
+      it: "Persona indagata, imputata, condannata o assolta: servono l'atto ufficiale e lo stato esatto.",
+      en: "Person investigated, charged, convicted or acquitted: the official act and the exact status are required.",
+    },
+  },
+  designated: {
+    label: { it: "Persona sanzionata", en: "Designated person" },
+    definition: {
+      it: "Persona oggetto di una sanzione o designazione, con atto, autorità, data ed eventuale revoca.",
+      en: "Person subject to a sanction or designation, with act, authority, date and any lifting.",
+    },
+    must_not_read_as: ["conviction"],
+  },
+  institutionally_attributed: {
+    label: { it: "Indicata da un'istituzione", en: "Named by an institution" },
+    definition: {
+      it: "Un governo o un servizio le attribuisce una condotta: è la posizione di chi la afferma.",
+      en: "A government or service attributes a conduct to the person: it is the position of whoever states it.",
+    },
+    must_not_read_as: ["conviction", "proven_fact"],
+  },
+  documented_activity: {
+    label: { it: "Attività documentata", en: "Documented activity" },
+    definition: {
+      it: "Attività descritta da un atto ufficiale o da due origini indipendenti.",
+      en: "Activity described by an official act or by two independent origins.",
+    },
+    must_not_read_as: ["accusation"],
+  },
+  victim_or_target: {
+    label: { it: "Bersaglio o parte lesa", en: "Target or injured party" },
+    definition: {
+      it: "Persona colpita o presa di mira: non le è attribuita alcuna responsabilità.",
+      en: "Person harmed or targeted: no responsibility is attributed to them.",
+    },
+    must_not_read_as: ["responsibility", "accusation"],
+  },
+} satisfies Record<(typeof PERSON_ROLES)[number], Entry>;
+
+const LEGAL_STATUS_ENTRIES = {
+  not_applicable: {
+    label: { it: "Nessuno stato giuridico", en: "No legal status" },
+    definition: {
+      it: "L'affermazione non riguarda un procedimento o una sanzione. Non significa che non ne esistano.",
+      en: "The statement does not concern proceedings or a sanction. It does not mean that none exist.",
+    },
+  },
+  under_investigation: {
+    label: { it: "Indagato", en: "Under investigation" },
+    definition: {
+      it: "Indagine aperta, senza accusa formale. La persona è presunta innocente.",
+      en: "Open investigation, without a formal charge. The person is presumed innocent.",
+    },
+    must_not_read_as: ["charge", "conviction"],
+  },
+  charged: {
+    label: { it: "Imputato, non condannato", en: "Charged, not convicted" },
+    definition: {
+      it: "Accusa formale o rinvio a giudizio. La persona è presunta innocente.",
+      en: "Formal charge or committal for trial. The person is presumed innocent.",
+    },
+    must_not_read_as: ["conviction"],
+  },
+  convicted_not_final: {
+    label: { it: "Condannato, decisione non definitiva", en: "Convicted, not final" },
+    definition: {
+      it: "Condanna impugnabile o impugnata. La persona resta presunta innocente fino alla decisione definitiva.",
+      en: "Conviction open to appeal or appealed. The person stays presumed innocent until the final decision.",
+    },
+    must_not_read_as: ["final_conviction"],
+  },
+  convicted_final: {
+    label: { it: "Condannato in via definitiva", en: "Convicted, final" },
+    definition: {
+      it: "Condanna non più impugnabile con mezzi ordinari, limitata ai fatti della decisione.",
+      en: "Conviction no longer open to ordinary appeal, limited to the facts of the decision.",
+    },
+  },
+  acquitted: {
+    label: { it: "Assolto", en: "Acquitted" },
+    definition: {
+      it: "Decisione di assoluzione: ha la stessa evidenza dell'accusa che chiude.",
+      en: "Decision of acquittal: it is as prominent as the charge it closes.",
+    },
+  },
+  dismissed: {
+    label: { it: "Archiviato", en: "Dismissed" },
+    definition: {
+      it: "Procedimento chiuso senza giudizio sulla responsabilità.",
+      en: "Proceedings closed without a judgment on responsibility.",
+    },
+    must_not_read_as: ["conviction"],
+  },
+  time_barred: {
+    label: { it: "Prescritto", en: "Time-barred" },
+    definition: {
+      it: "Procedimento estinto per il decorso del tempo, senza condanna definitiva.",
+      en: "Proceedings ended by lapse of time, without a final conviction.",
+    },
+    must_not_read_as: ["conviction", "acquittal"],
+  },
+  designation_active: {
+    label: { it: "Sanzione in vigore", en: "Designation in force" },
+    definition: {
+      it: "Misura amministrativa o politica in vigore alla data dell'ultimo controllo.",
+      en: "Administrative or political measure in force on the day of the last check.",
+    },
+    must_not_read_as: ["conviction"],
+  },
+  designation_lifted: {
+    label: { it: "Sanzione revocata", en: "Designation lifted" },
+    definition: {
+      it: "Misura revocata, annullata o scaduta.",
+      en: "Measure lifted, annulled or expired.",
+    },
+    must_not_read_as: ["conviction"],
+  },
+} satisfies Record<(typeof LEGAL_STATUSES)[number], Entry>;
+
+const LINK_ORIGIN_ENTRIES = {
+  source_stated: {
+    label: { it: "Affermato da una fonte", en: "Stated by a source" },
+    definition: {
+      it: "Una fonte citata afferma il legame.",
+      en: "A cited source states the link.",
+    },
+  },
+  graph_derived: {
+    label: { it: "Dedotto dal grafo", en: "Derived from the graph" },
+    definition: {
+      it: "Il legame emerge solo da percorsi, ricorrenze o vicinanza: è una pista, mai una relazione pubblica.",
+      en: "The link only emerges from paths, recurrences or proximity: a lead, never a public relationship.",
+    },
+    must_not_read_as: ["relationship", "established_fact"],
+  },
+} satisfies Record<(typeof LINK_ORIGINS)[number], Entry>;
+
+const PERSON_CLAIM_BASIS_ENTRIES = {
+  official_act: {
+    label: { it: "Atto ufficiale", en: "Official act" },
+    definition: {
+      it: "Atto o documento emesso dall'autorità competente.",
+      en: "Act or document issued by the competent authority.",
+    },
+  },
+  independent_reporting: {
+    label: { it: "Inchiesta o cronaca indipendente", en: "Independent reporting" },
+    definition: {
+      it: "Raccolta propria di informazioni; conta il numero di origini distinte, non di articoli.",
+      en: "Own information gathering; what counts is the number of distinct origins, not of articles.",
+    },
+  },
+  press_only: {
+    label: { it: "Solo stampa", en: "Press only" },
+    definition: {
+      it: "Notizia di stampa senza atto né origini indipendenti accertate: da sola non basta.",
+      en: "Press report without an act or established independent origins: not sufficient on its own.",
+    },
+    must_not_read_as: ["established_fact"],
+  },
+} satisfies Record<(typeof PERSON_CLAIM_BASES)[number], Entry>;
+
+const IDENTITY_STATE_ENTRIES = {
+  confirmed: {
+    label: { it: "Identità confermata", en: "Identity confirmed" },
+    definition: {
+      it: "Il nome e almeno un secondo elemento presente nella fonte coincidono.",
+      en: "The name and at least a second element given by the source match.",
+    },
+  },
+  ambiguous: {
+    label: { it: "Identità incerta", en: "Identity uncertain" },
+    definition: {
+      it: "Un'omonimia è possibile: l'affermazione non può essere pubblicata.",
+      en: "A namesake is possible: the statement cannot be published.",
+    },
+  },
+} satisfies Record<(typeof IDENTITY_STATES)[number], Entry>;
+
+const DENIAL_STATE_ENTRIES = {
+  recorded: {
+    label: { it: "Smentita registrata", en: "Denial recorded" },
+    definition: {
+      it: "Esiste una smentita o una replica, da mostrare accanto all'affermazione.",
+      en: "A denial or reply exists, to be shown next to the statement.",
+    },
+  },
+  none_found: {
+    label: { it: "Nessuna smentita trovata", en: "No denial found" },
+    definition: {
+      it: "Cercata e non trovata alla data dell'ultimo controllo.",
+      en: "Searched for and not found on the day of the last check.",
+    },
+    must_not_read_as: ["admission"],
+  },
+  not_searched: {
+    label: { it: "Smentita non cercata", en: "Denial not searched" },
+    definition: {
+      it: "Ricerca non ancora svolta: l'affermazione non può essere pubblicata.",
+      en: "Search not carried out yet: the statement cannot be published.",
+    },
+  },
+} satisfies Record<(typeof DENIAL_STATES)[number], Entry>;
+
+const OBJECTION_STATE_ENTRIES = {
+  none: {
+    label: { it: "Nessuna contestazione", en: "No objection" },
+    definition: {
+      it: "Nessuna contestazione ricevuta dal progetto.",
+      en: "No objection received by the project.",
+    },
+  },
+  received: {
+    label: { it: "Contestazione in esame", en: "Objection under review" },
+    definition: {
+      it: "Contestazione ricevuta senza documenti: è segnalata, non rimuove l'affermazione.",
+      en: "Objection received without documents: it is flagged and does not remove the statement.",
+    },
+  },
+  documented: {
+    label: { it: "Contestazione documentata", en: "Documented objection" },
+    definition: {
+      it: "Contestazione con un documento pertinente: l'affermazione è sospesa fino al riesame.",
+      en: "Objection with a relevant document: the statement is suspended until it is re-examined.",
+    },
+  },
+} satisfies Record<(typeof OBJECTION_STATES)[number], Entry>;
+
+const EPISODE_PHASE_ENTRIES = {
+  announcement: {
+    label: { it: "Annuncio", en: "Announcement" },
+    definition: {
+      it: "Decisione o intenzione dichiarata: non prova che sia stata attuata.",
+      en: "Decision or intention stated: it does not show that it was carried out.",
+    },
+    must_not_read_as: ["implementation"],
+  },
+  implementation: {
+    label: { it: "Attuazione", en: "Implementation" },
+    definition: {
+      it: "La misura o l'azione annunciata è entrata in vigore o è stata eseguita.",
+      en: "The announced measure or action took effect or was carried out.",
+    },
+  },
+  outcome: {
+    label: { it: "Esito", en: "Outcome" },
+    definition: {
+      it: "Risultato o conclusione documentata dell'episodio.",
+      en: "Documented result or conclusion of the episode.",
+    },
+  },
+  correction: {
+    label: { it: "Rettifica", en: "Correction" },
+    definition: {
+      it: "Correzione, smentita o revoca successiva di una fase precedente.",
+      en: "Later correction, denial or withdrawal of an earlier phase.",
+    },
+  },
+} satisfies Record<(typeof EPISODE_PHASES)[number], Entry>;
+
+const TECHNIQUE_FRAMEWORK_ENTRIES = {
+  disarm: {
+    label: { it: "DISARM", en: "DISARM" },
+    definition: {
+      it: "Tassonomia esterna delle tecniche di manipolazione dell'informazione.",
+      en: "External taxonomy of information manipulation techniques.",
+    },
+  },
+  mitre_attack: {
+    label: { it: "MITRE ATT&CK", en: "MITRE ATT&CK" },
+    definition: {
+      it: "Tassonomia esterna delle tecniche di intrusione informatica.",
+      en: "External taxonomy of cyber intrusion techniques.",
+    },
+  },
+  internal_sabotage: {
+    label: { it: "Tassonomia interna sul sabotaggio", en: "Internal sabotage taxonomy" },
+    definition: {
+      it: "Tassonomia del progetto per sabotaggio e infrastrutture: non è uno standard esterno.",
+      en: "Project taxonomy for sabotage and infrastructure: not an external standard.",
+    },
+  },
+} satisfies Record<(typeof TECHNIQUE_FRAMEWORKS)[number], Entry>;
+
+const TECHNIQUE_BASIS_ENTRIES = {
+  source_stated: {
+    label: { it: "Indicata da una fonte", en: "Named by a source" },
+    definition: {
+      it: "Una fonte citata indica la tecnica o il suo codice.",
+      en: "A cited source names the technique or its code.",
+    },
+  },
+  editorial: {
+    label: { it: "Classificazione del progetto", en: "Project classification" },
+    definition: {
+      it: "Il progetto ha classificato la condotta descritta dalle fonti.",
+      en: "The project classified the conduct described by the sources.",
+    },
+    must_not_read_as: ["source_statement", "attribution"],
+  },
+} satisfies Record<(typeof TECHNIQUE_BASES)[number], Entry>;
+
+const VALID_FROM_ABSENCE_ENTRIES = {
+  not_stated_by_source: {
+    label: { it: "Data non indicata dalla fonte", en: "Date not stated by the source" },
+    definition: {
+      it: "La fonte è stata riletta e non indica l'inizio. La data di pubblicazione non lo sostituisce.",
+      en: "The source was read again and does not state a start. The publication date does not replace it.",
+    },
+  },
+  conflicting_sources: {
+    label: { it: "Fonti discordanti", en: "Conflicting sources" },
+    definition: {
+      it: "Le fonti indicano inizi incompatibili.",
+      en: "The sources state incompatible starts.",
+    },
+  },
+  source_unavailable: {
+    label: { it: "Fonte non consultabile", en: "Source not available" },
+    definition: {
+      it: "La fonte non era consultabile al momento dell'esame.",
+      en: "The source could not be consulted when the record was examined.",
+    },
+  },
+  dated_by_event: {
+    label: { it: "Data nell'evento collegato", en: "Dated by the linked event" },
+    definition: {
+      it: "La relazione riguarda un evento datato: vale la data dell'evento.",
+      en: "The relationship concerns a dated event: the date of the event applies.",
+    },
+  },
+  not_applicable: {
+    label: { it: "Senza inizio definibile", en: "No definable start" },
+    definition: {
+      it: "L'affermazione non descrive uno stato con un inizio.",
+      en: "The statement does not describe a state with a start.",
+    },
+  },
+} satisfies Record<(typeof VALID_FROM_ABSENCE_REASONS)[number], Entry>;
+
+const PREDICATE_UNMAPPED_ENTRIES = {
+  no_faithful_predicate: {
+    label: { it: "Nessun predicato fedele", en: "No faithful predicate" },
+    definition: {
+      it: "La tassonomia non ha un predicato che dica quanto dice la fonte, né più né meno.",
+      en: "The taxonomy has no predicate that says what the source says, no more and no less.",
+    },
+  },
+  ambiguous_original: {
+    label: { it: "Predicato originale ambiguo", en: "Ambiguous original predicate" },
+    definition: {
+      it: "Il testo originale ammette più letture.",
+      en: "The original text allows more than one reading.",
+    },
+  },
+  ambiguous_direction: {
+    label: { it: "Direzione incerta", en: "Uncertain direction" },
+    definition: {
+      it: "Non è chiaro chi agisce e chi subisce, per esempio chi accusa e chi è accusato.",
+      en: "It is unclear who acts and who is acted upon, for example who accuses and who is accused.",
+    },
+  },
+  insufficient_source: {
+    label: { it: "Fonte insufficiente", en: "Insufficient source" },
+    definition: {
+      it: "La fonte disponibile non basta per scegliere.",
+      en: "The available source is not enough to choose.",
+    },
+  },
+} satisfies Record<(typeof PREDICATE_UNMAPPED_REASONS)[number], Entry>;
+
+const CANONICAL_PREDICATE_ENTRIES = {
+  PARTICIPATED_IN: {
+    label: { it: "Ha partecipato a", en: "Participated in" },
+    must_not_read_as: ["control", "coordination", "responsibility"],
+  },
+  CO_PRESENT_AT: {
+    label: { it: "Presente insieme a", en: "Co-present with" },
+    must_not_read_as: ["collaboration", "coordination"],
+  },
+  FUNDED: { label: { it: "Ha finanziato", en: "Funded" }, must_not_read_as: ["control"] },
+  CONTROLLED: { label: { it: "Ha controllato", en: "Controlled" } },
+  OWNED: { label: { it: "Ha posseduto", en: "Owned" } },
+  COLLABORATED_WITH: { label: { it: "Ha collaborato con", en: "Collaborated with" } },
+  ACCUSED_OF: {
+    label: { it: "Accusa", en: "Accusation" },
+    must_not_read_as: ["conviction", "proven_fact"],
+  },
+  COMMISSIONED: { label: { it: "Ha commissionato", en: "Commissioned" } },
+  POLITICALLY_SUPPORTED: {
+    label: { it: "Ha sostenuto politicamente", en: "Politically supported" },
+    must_not_read_as: ["coordination", "control"],
+  },
+  COORDINATED_WITH: { label: { it: "Si è coordinato con", en: "Coordinated with" } },
+  ATTRIBUTED_BY_AUTHORITY: {
+    label: { it: "Attribuzione di un'autorità", en: "Attribution by an authority" },
+    must_not_read_as: ["conviction", "proven_fact"],
+  },
+  SUPPLIED: { label: { it: "Ha fornito", en: "Supplied" } },
+} satisfies Record<CanonicalPredicateId, Entry>;
+
 const REVIEW_DEFINITIONS = {
   imported_unreviewed: {
     it: "Importato dalla baseline originale (sources/original/) e non ancora verificato riga per riga: pubblicato come materiale provvisorio, non come fatto verificato.",
@@ -234,7 +665,11 @@ const REVIEW_DEFINITIONS = {
     it: "Rivisto da una persona della redazione.",
     en: "Reviewed by a human editor.",
   },
-} satisfies Record<(typeof REVIEW_STATUSES)[number], Label>;
+  ai_verified: {
+    it: "Verificato da sistemi di IA, senza approvazione umana. Fra i record del grafo sono pubblicati solo gli eventi incrementali idonei; entità e relazioni con questo stato restano escluse dal portale e dagli export.",
+    en: "Verified by AI systems, without human approval. Among graph records only eligible incremental events are published; entities and relationships with this status stay excluded from the portal and the exports.",
+  },
+} satisfies Record<(typeof AI_REVIEW_STATUSES)[number], Label>;
 
 const WITHHELD_REASONS: Record<WithheldReason, Label> = {
   needs_review: { it: "Candidato da rivedere", en: "Candidate awaiting review" },
@@ -389,19 +824,35 @@ export function buildVocabulary() {
       }),
     ),
     entity_domains: pick(ENTITY_DOMAINS, (domain) => ({ label: ENTITY_DOMAIN_LABELS[domain] })),
-    review_statuses: pick([...REVIEW_STATUSES, "ai_verified"] as const, (status) => ({
+    review_statuses: pick(AI_REVIEW_STATUSES, (status) => ({
       label: REVIEW_STATUS_LABELS[status],
-      definition:
-        status === "ai_verified"
-          ? {
-              it: "Solo eventi incrementali verificati da IA, senza approvazione umana.",
-              en: "Incremental events only. AI verification without human approval.",
-            }
-          : REVIEW_DEFINITIONS[status],
+      definition: REVIEW_DEFINITIONS[status],
+      ...(status === "ai_verified" ? { must_not_read_as: ["human_approval"] } : {}),
     })),
     translation_statuses: pick(TRANSLATION_STATUSES, (status) => ({
       label: TRANSLATION_STATUS_LABELS[status],
     })),
+    person_roles: PERSON_ROLE_ENTRIES,
+    legal_statuses: LEGAL_STATUS_ENTRIES,
+    link_origins: LINK_ORIGIN_ENTRIES,
+    person_claim_bases: PERSON_CLAIM_BASIS_ENTRIES,
+    identity_states: IDENTITY_STATE_ENTRIES,
+    denial_states: DENIAL_STATE_ENTRIES,
+    objection_states: OBJECTION_STATE_ENTRIES,
+    episode_phases: EPISODE_PHASE_ENTRIES,
+    technique_frameworks: TECHNIQUE_FRAMEWORK_ENTRIES,
+    technique_bases: TECHNIQUE_BASIS_ENTRIES,
+    valid_from_absence_reasons: VALID_FROM_ABSENCE_ENTRIES,
+    canonical_predicate_note: {
+      it: "Lettura del predicato originale in una tassonomia comune: aiuta a cercare e non sostituisce il testo originale, che resta quello da leggere.",
+      en: "Reading of the original predicate in a common taxonomy: it helps searching and does not replace the original text, which remains the one to read.",
+    },
+    canonical_predicates: pick(CANONICAL_PREDICATES, (id) => ({
+      direction: CANONICAL_PREDICATE_TAXONOMY[id].direction,
+      group: CANONICAL_PREDICATE_TAXONOMY[id].relation_group,
+      ...CANONICAL_PREDICATE_ENTRIES[id],
+    })),
+    predicate_unmapped_reasons: PREDICATE_UNMAPPED_ENTRIES,
     timeline_statuses: {
       integrated: {
         label: { it: "Integrato nella cronologia", en: "Integrated in the timeline" },
@@ -478,6 +929,13 @@ export function buildVocabulary() {
       count: { label: { it: "conteggio", en: "count" } },
       year: { label: { it: "anno", en: "year" } },
     } satisfies Record<(typeof MEASURE_UNITS)[number], Entry>,
+    denominator_units: {
+      eur: { label: { it: "euro", en: "euro" } },
+      kg: { label: { it: "chilogrammi", en: "kilograms" } },
+      tonne: { label: { it: "tonnellate", en: "tonnes" } },
+      terajoule: { label: { it: "terajoule", en: "terajoules" } },
+      count: { label: { it: "conteggio", en: "count" } },
+    } satisfies Record<(typeof DENOMINATOR_UNITS)[number], Entry>,
     measure_qualifiers: {
       exact: { label: { it: "esatto", en: "exact" } },
       approx: { label: { it: "circa", en: "about" } },
