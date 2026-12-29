@@ -243,6 +243,26 @@
   ],
   "caveat_classifications": [
     {
+      "relationship": "G-0008",
+      "categories": ["reported_position", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "Attribuzione del Consiglio UE limitata alle attività indicate nell'atto.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0009",
+      "categories": ["reported_position", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "Attribuzione del Consiglio UE; non si estende a chi è stato intervistato o citato.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "relationship": "G-0011",
       "categories": ["transitivity_limit"],
       "interrupts_composition": true,
@@ -269,6 +289,36 @@
       "note": null,
       "state": "proposta",
       "proposed_by": "Claude Opus 5.5 (esecuzione non sorvegliata, 2026-11-15)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0025",
+      "categories": ["claim_negation"],
+      "interrupts_composition": true,
+      "note": "Relazione sospesa con RET-001: la fonte collegata non sostiene il ruolo.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0026",
+      "categories": ["not_established", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "Il gruppo non è legato in modo specifico al presidente; regia russa non dimostrata.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0027",
+      "categories": ["scope_precision"],
+      "interrupts_composition": false,
+      "note": "Ruolo passato; il limite riguarda la relazione stessa.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
       "reviewer": null,
       "reviewed_on": null
     },
@@ -319,6 +369,16 @@
       "note": "Stato giuridico della relazione stessa (nessuna condanna), non un limite di composizione.",
       "state": "proposta",
       "proposed_by": "Claude Opus 5.5 (esecuzione non sorvegliata, 2026-11-15)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0043",
+      "categories": ["denial", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "La condanna non si estende ad altre persone.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
       "reviewer": null,
       "reviewed_on": null
     },
@@ -413,12 +473,42 @@
       "reviewed_on": null
     },
     {
+      "relationship": "G-0071",
+      "categories": ["scope_precision"],
+      "interrupts_composition": false,
+      "note": "Incarico pubblico; il limite riguarda la relazione stessa.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "relationship": "G-0072",
       "categories": ["claim_negation"],
       "interrupts_composition": true,
       "note": null,
       "state": "proposta",
       "proposed_by": "Claude Opus 5.5 (esecuzione non sorvegliata, 2026-11-15)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0073",
+      "categories": ["transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "Il controllo societario non dimostra un controllo politico.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0074",
+      "categories": ["transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "Il controllo di voto non si estende ad altri investitori.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
       "reviewer": null,
       "reviewed_on": null
     },
@@ -453,12 +543,32 @@
       "reviewed_on": null
     },
     {
+      "relationship": "G-0086",
+      "categories": ["reported_position", "denial", "not_established"],
+      "interrupts_composition": true,
+      "note": "Origine del denaro non dimostrata.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "relationship": "G-0087",
       "categories": ["claim_negation"],
       "interrupts_composition": true,
       "note": null,
       "state": "proposta",
       "proposed_by": "Claude Opus 5.5 (esecuzione non sorvegliata, 2026-11-15)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0089",
+      "categories": ["reported_position", "denial", "transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "L'interesse patrimoniale non si estende ad altri veicoli o società.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
       "reviewer": null,
       "reviewed_on": null
     },
@@ -719,6 +829,16 @@
       "note": null,
       "state": "proposta",
       "proposed_by": "Claude Opus 5.5 (esecuzione non sorvegliata, 2026-11-15)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "relationship": "G-0446",
+      "categories": ["transitivity_limit"],
+      "interrupts_composition": true,
+      "note": "La condanna riguarda solo la persona, non i partiti né altre reti.",
+      "state": "proposta",
+      "proposed_by": "Claude Opus 5.6 (2026-12-29)",
       "reviewer": null,
       "reviewed_on": null
     },
