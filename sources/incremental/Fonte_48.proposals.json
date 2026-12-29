@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S48",
+    "file": "sources/incremental/Fonte_48_Aggiornamento_OSINT_2026-12-29.md",
+    "title": {
+      "it": "Fonte_48 | Aggiornamento OSINT mirato | 2026-12-29"
+    },
+    "created_at": "2026-12-29",
+    "coverage": {
+      "start": "2026-12-25",
+      "end": "2026-12-29"
+    },
+    "exhaustive_cutoff": "2026-12-03",
+    "baseline_source": "S47",
+    "repository_commit": "60f6c93d1135d514dec315a146c0485fb8a87211"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "President Stubb in telephone conversation with President Putin"
+      },
+      "publisher": "Office of the President of the Republic of Finland",
+      "url": "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+      "published": "2026-12-28"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Russian strikes on Ukraine kill 4 bring new blackouts ahead of planned ceasefire"
+      },
+      "publisher": "Associated Press / PTI / The Week",
+      "url": "https://www.theweek.in/wire-updates/international/2026/12/28/russian-strikes-on-ukraine-kill-4-bring-new-blackouts-ahead-of-planned-ceasefire0.html",
+      "published": "2026-12-29"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261229-001",
+      "item": "OEM-20261229-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Finlandia: colloquio presidenziale e riconoscimento russo della provenienza del missile"
+      },
+      "description": {
+        "it": "Il 28 dicembre i presidenti finlandese e russo hanno discusso telefonicamente della violazione dello spazio aereo finlandese del 23 dicembre. La presidenza finlandese ha riferito il riconoscimento russo della provenienza del missile e la richiesta finlandese di chiarimenti e cooperazione investigativa."
+      },
+      "date": {
+        "start": "2026-12-28",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-28",
+      "themes": [
+        "geopolitics_diplomacy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Finlandia, Russia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Comunicato presidenziale 78/2026 e resoconto AP ripubblicato da The Week, che riporta anche dichiarazioni russe successive al colloquio."
+      },
+      "publisher": "Office of the President of the Republic of Finland",
+      "url": "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il guasto tecnico e il carattere involontario sono dichiarazioni russe, non accertamenti indipendenti. Indagine ancora aperta; nessuna nuova misura UE o NATO documentata."
+      },
+      "related": []
+    }
+  ]
+}
