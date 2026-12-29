@@ -3,5 +3,40 @@
   "version": 1,
   "max_staleness_seconds": 86400,
   "uncontrollable_copies_declaration": "OEM guarantees containment and suspension only across OEM-controlled projections. Immutable releases, external archives, DOIs, downloaded copies, forks, third-party caches, and third-party citations remain outside OEM's direct control and cannot be recalled.",
-  "entries": []
+  "entries": [
+    {
+      "id": "RET-001",
+      "source_id": "DOJ-MANA",
+      "level": "sole_decisive_evidence_withdrawn",
+      "action": "precautionary_suspension",
+      "status": "contained",
+      "recorded_at": "2026-12-29",
+      "reason": "The only source linked to G-0025 (US v. Manafort, document 423) does not state that Gates organised the Hapsburg Group. The 8 June 2018 indictment alleges only assistance to Manafort. The court document itself is not withdrawn.",
+      "before": {
+        "G-0025": "published"
+      },
+      "after": {
+        "G-0025": "suspended"
+      },
+      "suspended_ids": ["G-0025"],
+      "flagged_ids": ["TL-0003"],
+      "public_notice": {
+        "it": "Abbiamo sospeso la relazione secondo cui Rick Gates organizzava l'Hapsburg Group. L'atto giudiziario collegato attribuisce l'ingaggio del gruppo a Paul Manafort; un atto d'accusa precedente parla solo di assistenza da parte di Gates. L'atto resta valido: era la nostra relazione a dire più della fonte. Riesaminiamo anche l'evento TL-0003.",
+        "en": "We have suspended the relationship stating that Rick Gates organised the Hapsburg Group. The linked court filing attributes the group's retention to Paul Manafort; an earlier indictment mentions only assistance by Gates. The filing remains valid: our relationship said more than the source. We are also re-examining event TL-0003."
+      },
+      "controlled_projections": [
+        "pages",
+        "translations",
+        "markdown",
+        "jsonld",
+        "exports",
+        "rss",
+        "mcp",
+        "indexes_caches"
+      ],
+      "external_withdrawals": [],
+      "uncontrollable_copies_notice": "OEM guarantees containment and suspension only across OEM-controlled projections. Immutable releases, external archives, DOIs, downloaded copies, forks, third-party caches, and third-party citations remain outside OEM's direct control and cannot be recalled.",
+      "historical_facts_mutated": false
+    }
+  ]
 }

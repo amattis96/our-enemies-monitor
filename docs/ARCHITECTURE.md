@@ -481,7 +481,12 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   `themes` (18 codes, at least one), original evidence note, original
   geography, editorial `places` (ISO country codes, possibly empty), source
   references, optional publisher, URL and evidence level (EXT records),
-  `known_issues`.
+  `known_issues`. Optional `episode` `{ id: EP-####, phase }` (`announcement`,
+  `implementation`, `outcome`, `correction`): the phases of one episode share
+  the ID and never list each other, so a public phase cannot name a withheld
+  one. Optional `techniques[]` `{ framework, framework_version, code, basis }`,
+  where `basis` separates a technique named by a source from a project
+  classification.
 - **Entity:** `kind` (`state`, `institution`, `person`, `organization`,
   `company`, `asset`), name, original domain, `country` (ISO code, set for
   states only).
@@ -489,7 +494,15 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   `relation_class` (controlled vocabulary of the 30 observed classes, each
   mapped to a display `relation group`), `evidence_level` E1–E4 (E5 is
   rejected by the schema), `evidence_status`, sources, linked events,
-  validity dates, primary URL, caveat.
+  validity dates, primary URL, caveat. Optional: `predicate_mapping`
+  `{ canonical_predicate, inverted, mapping_version, unmapped_reason }`, the
+  reading of the original predicate in the taxonomy of
+  `src/claims/canonical-predicates.ts` (non-forcing rules included), with a
+  reason when no predicate is faithful; `valid_from_absence`, why
+  `valid_from` is null; `person_claims[]`, one `PersonClaimSchema`
+  (`src/model/person-claim.ts`) per natural person, whose `id` is the subject
+  or object of the relationship. The schema only records these facts: it takes
+  no publication decision.
 - **Hypothesis:** subject, object, type, verification question, current
   limit, priority, evidence needed, sources, linked events, status.
 - **Source:** corpus document (with its file path) or external reference
@@ -502,7 +515,12 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   only when the repository itself establishes them. Today S00–S09 are
   `corpus_synthesis` and S06/S07/S08 declare `derived_from` from their own
   headers; external references carry no genealogy yet (see
-  `docs/audit/sources/pilot.v1.json`, state `proposta`).
+  `docs/audit/sources/pilot.v1.json`, state `proposta`). Optional
+  `genealogy_basis` is the locator or short passage that establishes those
+  fields. Optional `receipts[]` `{ url, acquired_on, sha256, size_bytes,
+  last_checked }` proves what was received from each URL without storing a
+  copy; optional `editorial_group` is the code of the group that owns the
+  publisher (absent means unknown, never independent).
 - **Exposure:** sector, original indicator, `measures[]` (label, value, unit
   `percent`/`eur_billion`/`count`/`year`, qualifier `exact`/`approx`/
   `more_than`/`less_than`/`nearly`, optional `out_of` and `period` only when
@@ -513,6 +531,17 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   or a before/after comparison (`before_after`, exactly two measures with the
   same unit, before then after); definitions in
   `vocabulary.json#/exposure_groups`. It adds no value, period or causal link.
+  Optional `supplier_shares[]`, one entry per period: `period`, `denominator`
+  `{ label, total, unit }`, `unknown_share` and `suppliers[]` `{ name, country,
+  economic_group, share }` in percent. Shares and unknown share must add up to
+  100 (±0.5 for rounding). Concentration indexes are computed from them, never
+  stored.
+
+The optional fields above are the C0 schema contract (29 December 2026): no
+record used them when they were added, and absence always means "not
+determined" or "not examined". Rules that compare two fields (for example a
+date and the reason of its absence) are enforced by the Zod model, not by the
+JSON Schema files. Their controlled values are defined in `vocabulary.json`.
 
 Every record also carries:
 
@@ -522,7 +551,12 @@ Every record also carries:
   normalization. Events have two entries (timeline row and graph node row).
   Records added later by editors may have an empty list;
 - `review`: `{ status, notes, translations? }` with status
-  `imported_unreviewed`, `needs_review` or `reviewed`. `translations.en` =
+  `imported_unreviewed`, `needs_review` or `reviewed`; events, entities and
+  relationships also accept `ai_verified` (AI verification, never human
+  approval). Only eligible incremental events are published with it: the gate
+  withholds every `ai_verified` entity and relationship on all surfaces
+  (`test/ai-verified-withheld.test.ts`) until their release protocol exists.
+  `translations.en` =
   `{ status: machine | reviewed, source_hash, target_hash }`, where the hashes
   fingerprint the Italian source and English target texts respectively.
 
@@ -566,10 +600,11 @@ corrections as separate collections are introduced when real data exists
 for them (claims and cases: hand-written pilot only, see "Case/Claim pilot"). The baseline has no claim-level data, and inventing
 that structure would be false precision. Until then each relationship is the
 claim, its sources are the evidence, and Git history plus `review.notes`
-record corrections. Canonical predicates (from 290 original predicates) and
-the event/attribution/impact status split (from free-text evidence notes)
-are **editorial classifications** not yet done; the original values remain
-the reference. Predicates are shown in the original Italian in both
+record corrections. Canonical predicates (from 290 original predicates) have
+a field, `predicate_mapping`, but no record is mapped yet; the
+event/attribution/impact status split (from free-text evidence notes) has
+none. Both are **editorial classifications** not yet done; the original values
+remain the reference. Predicates are shown in the original Italian in both
 languages, so a translation cannot change their meaning.
 
 **Themes (M2):** each of the 123 original categories is mapped explicitly to

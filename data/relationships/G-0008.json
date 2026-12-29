@@ -12,14 +12,24 @@
   "valid_from": null,
   "valid_to": null,
   "primary_url": "https://www.consilium.europa.eu/it/press/press-releases/2024/05/27/information-manipulation-in-russia-s-war-of-aggression-against-ukraine-eu-lists-two-individuals-and-one-entity/",
-  "caveat": null,
+  "caveat": {
+    "it": "Lo afferma il Consiglio dell'Unione europea nel regolamento di esecuzione (UE) 2024/1493 del 27 maggio 2024: attribuisce a Viktor Medvedchuk la direzione e il controllo delle attività di Artem Marchevskyi e di Voice of Europe. È una sanzione amministrativa, non una condanna penale, e non dimostra un controllo su Marchevskyi al di fuori di quelle attività. Entrambi risultano ancora nell'elenco UE, prorogato fino al 22 settembre 2029. Al 29 dicembre 2026 non abbiamo trovato smentite specifiche né sentenze di annullamento.",
+    "en": "This is stated by the Council of the European Union in Implementing Regulation (EU) 2024/1493 of 27 May 2024, which attributes to Viktor Medvedchuk the direction and control of the activities of Artem Marchevskyi and Voice of Europe. It is an administrative sanction, not a criminal conviction, and does not show control over Marchevskyi outside those activities. Both are still on the EU list, extended until 22 September 2029. As of 29 December 2026 we found no specific denial and no annulment ruling."
+  },
   "sources": [
     "S01",
     "S00"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "2dc3ce1b5b899a62",
+        "target_hash": "8dd98bd357a8fc28"
+      }
+    }
   },
   "provenance": [
     {

@@ -9,6 +9,7 @@ import {
 } from "../src/i18n/multilingual.ts";
 import { checkTranslationQualifiers, loadIateGlossary } from "../src/i18n/qualifier-check.ts";
 import type { Dataset } from "../src/model/index.ts";
+import { REVIEW_STATUS_LABELS } from "../src/site/format.ts";
 import { projectLaboratory } from "../src/site/laboratory.ts";
 import { buildReadModel } from "../src/site/read-model.ts";
 import {
@@ -495,5 +496,31 @@ describe("PK-37: Descriptive Situation Room", () => {
       expect(item.caveat.it.length).toBeGreaterThan(0);
     }
     expect(room.dossiers_calendar.map((d) => d.id)).toContain("TL-0004");
+  });
+
+  it("gives each review status one label, the same in every section (D01)", () => {
+    const dataset = makeTestDataset();
+    const base = dataset.events[0];
+    if (!base) throw new Error("fixture event missing");
+    const states = ["reviewed", "ai_verified", "imported_unreviewed"] as const;
+    const events = states.map((status, index) => ({
+      ...base,
+      id: `TL-900${index}`,
+      review: { status, notes: [] },
+    }));
+    const model = buildReadModel({ ...dataset, events });
+    const room = buildSituationRoom(model, projectLaboratory(model));
+
+    for (const [index, status] of states.entries()) {
+      const id = `TL-900${index}`;
+      const latest = room.latest_events.find((e) => e.id === id)?.caveat;
+      const graded = room.verified_events.find((e) => e.id === id)?.caveat;
+      expect(latest, status).toEqual(REVIEW_STATUS_LABELS[status]);
+      expect(graded, status).toEqual({
+        it: `E2 · ${REVIEW_STATUS_LABELS[status].it}`,
+        en: `E2 · ${REVIEW_STATUS_LABELS[status].en}`,
+      });
+    }
+    expect(room.latest_events.find((e) => e.id === "TL-9001")?.caveat.it).toBe("Verificato da IA");
   });
 });
