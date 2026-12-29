@@ -1,8 +1,10 @@
 import { z } from "zod";
 import {
   buildUnsuitabilityReport,
-  type ReadinessGateDecision,
+  ReadinessGateDecisionSchema,
   type UnsuitabilityReport,
+  UnsuitabilityReportSchema,
+  verifyReadinessGateDecision,
 } from "./readiness-gate.ts";
 
 export const NEGATIVE_CONTROL_CATEGORIES = [
@@ -64,10 +66,39 @@ export const IncidentCampaignInputSchema = z
       .positive()
       .describe("Simple reference baseline multiplier over ordinary rate for benchmarking."),
     posts: z.array(PlatformPostSchema).describe("Normalized posts collected across adapters."),
-    gate_decision: z
-      .custom<ReadinessGateDecision>()
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
       .optional()
-      .describe("Optional Data Readiness Gate decision for promoting beyond shadow."),
+      .describe("Dataset identifier required when gate_decision is supplied."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe("Dataset revision required when gate_decision is supplied."),
+    gate_decision: ReadinessGateDecisionSchema.optional().describe(
+      "Optional runtime-validated Data Readiness Gate decision bound to pk32_incident_campaign.",
+    ),
+  })
+  .superRefine((val, ctx) => {
+    if (val.gate_decision !== undefined) {
+      if (!val.dataset_id) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["dataset_id"],
+          message: "dataset_id is required when gate_decision is supplied.",
+        });
+      }
+      if (!val.dataset_revision) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["dataset_revision"],
+          message: "dataset_revision is required when gate_decision is supplied.",
+        });
+      }
+    }
   })
   .describe("Input for PK-32 incident-campaign coupling signal analysis.");
 
@@ -131,10 +162,9 @@ export const IncidentCampaignResultSchema = z
     benchmark_passed: z
       .boolean()
       .describe("True when unexplained signal outperforms negative controls and simple reference."),
-    unsuitability_report: z
-      .custom<UnsuitabilityReport>()
-      .nullable()
-      .describe("Formal unsuitability report if lifecycle closes as unsuitable."),
+    unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
+      "Formal unsuitability report if lifecycle closes as unsuitable.",
+    ),
   })
   .describe("PK-32 incident-campaign coupling output.");
 
@@ -188,6 +218,16 @@ export function analyzeIncidentCampaignSignals(
   rawInput: IncidentCampaignInput,
 ): IncidentCampaignResult {
   const input = IncidentCampaignInputSchema.parse(rawInput);
+  const gate =
+    input.gate_decision !== undefined
+      ? verifyReadinessGateDecision({
+          decision: input.gate_decision,
+          expected_method: "pk32_incident_campaign",
+          expected_dataset_id: input.dataset_id ?? "",
+          expected_dataset_revision: input.dataset_revision ?? "",
+        })
+      : undefined;
+
   const incidentMs = Date.parse(input.incident_at);
   if (Number.isNaN(incidentMs)) {
     throw new Error(`Invalid incident_at timestamp: ${input.incident_at}`);
@@ -288,15 +328,15 @@ export function analyzeIncidentCampaignSignals(
   let lifecycleMode: LifecycleMode = "shadow";
   let unsuitabilityReport: UnsuitabilityReport | null = null;
 
-  if (input.gate_decision) {
-    if (!input.gate_decision.activated) {
-      lifecycleMode = input.gate_decision.outcome === "unsuitable" ? "unsuitable" : "shadow";
+  if (gate) {
+    if (!gate.activated) {
+      lifecycleMode = gate.outcome === "unsuitable" ? "unsuitable" : "shadow";
       unsuitabilityReport =
-        input.gate_decision.unsuitability_report ??
+        gate.unsuitability_report ??
         buildUnsuitabilityReport({
           method: "pk32_incident_campaign",
-          elapsed_months: 0,
-          failed_criteria: input.gate_decision.failed_criteria,
+          elapsed_months: gate.elapsed_months,
+          failed_criteria: gate.failed_criteria,
           rationale: "Data Readiness Gate blocked promotion beyond shadow mode.",
         });
     } else if (benchmarkPassed) {
@@ -305,7 +345,7 @@ export function analyzeIncidentCampaignSignals(
       lifecycleMode = "unsuitable";
       unsuitabilityReport = buildUnsuitabilityReport({
         method: "pk32_incident_campaign",
-        elapsed_months: 0,
+        elapsed_months: gate.elapsed_months,
         failed_criteria: ["validability"],
         rationale:
           "Signal did not outperform negative controls and simple reference baseline; remains unsuitable for promotion.",
