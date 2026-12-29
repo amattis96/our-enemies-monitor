@@ -13,7 +13,12 @@ import "../styles/corners.css";
 import type { Language } from "../../../src/model/index.ts";
 import { ui } from "../../../src/site/i18n.ts";
 import { serializeJsonLd } from "../../../src/site/jsonld.ts";
-import { clampText, DESCRIPTION_MAX, documentTitle } from "../../../src/site/page-metadata.ts";
+import {
+  clampText,
+  DESCRIPTION_MAX,
+  documentTitle,
+  SITE_NAME,
+} from "../../../src/site/page-metadata.ts";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { alternatePath, assetHref } from "../lib/links.ts";
@@ -24,6 +29,10 @@ interface Props {
   description?: string;
   /** Index the page in the site search. */
   searchable?: boolean;
+  /** Keep the page out of search engines; it stays public and in the site search. */
+  noindex?: boolean;
+  /** Site name in the title and in `og:site_name`. */
+  siteName?: string;
   /** Whether the page exists in the other language (false for the 404 page). */
   translated?: boolean;
   /** Console views (timeline, board, atlas) use the wide page. */
@@ -39,6 +48,8 @@ const {
   lang,
   description,
   searchable = false,
+  noindex = false,
+  siteName = SITE_NAME,
   translated = true,
   wide = false,
   alternates = [],
@@ -46,7 +57,7 @@ const {
 } = Astro.props;
 const ldObjects = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean);
 const t = ui(lang);
-const fullTitle = documentTitle(title);
+const fullTitle = documentTitle(title, siteName);
 const current = Astro.url.pathname;
 const site = Astro.site?.origin ?? "";
 const pageDescription = clampText(description ?? t.siteTagline, DESCRIPTION_MAX);
@@ -65,13 +76,14 @@ const previewAlt =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Our Enemies Monitor" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:url" content={`${site}${current}`} />
     <meta property="og:image" content={previewImage} />
     <meta property="og:image:type" content="image/png" />
