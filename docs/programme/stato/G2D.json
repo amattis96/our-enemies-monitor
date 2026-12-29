@@ -1,8 +1,14 @@
 {
   "id": "G2D",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "gemini",
   "pr": 233,
   "head": "b0cc6ddaaa50908a568ecdaac5315c97c3d9e951",
-  "updated_at": "2026-12-29T20:05:09.858Z"
+  "updated_at": "2026-12-29T20:08:18.372Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "changes_requested",
+    "note": "Mappatura corretta: 383 file, 337 fonti con editore assegnate una sola volta, valori grezzi identici, CI verde. Da correggere: (1) ownership_source: per 68 delle 71 voci non istituzionali e' una home page nuda, non una pagina che documenti la proprieta'. Esempi letti: gedi.it non nomina Antenna Group; ceenergynews.com non nomina White Paper Consulting; techcrunch.com non nomina Regent; The Record cita mastercard.com in generale. Indicare la pagina precisa (chi siamo, note legali, bilancio, comunicato o notizia dell'acquisizione). Dove manca: owner_group nullo e tipo/nota coerenti, non 'verificato'. (2) ownership_date: spesso e' solo la data del controllo (2026-12-29). Separare la data della proprieta' dalla data di verifica (campo checked_at) e lasciare nulla la prima se ignota. (3) Riprese di comunicati e agenzie (aiandus, newsflash24, lrt-bns, cnn/KEYT e le altre segnalate solo in notes): serve un campo leggibile dalla macchina per fonte, es. reprise_of, altrimenti A5 le conta come indipendenti. (4) eodi: 'Progetto indipendente non profit' non e' un proprietario, owner_group va nullo; g20 cita la home del Consiglio UE, serve la pagina della dichiarazione o del forum. (5) README: il conteggio dei 'verificati' va rifatto dopo (1). Confermate da stampa: chiusura Skydance/WBD del 6 ottobre 2026 e GEDI ad Antenna del marzo 2026 (Exor esce: usare quelle notizie come fonte). Limite della mia verifica: alcune pagine hanno rifiutato la lettura automatica e non sono contate come errori.",
+    "patch_id": "78cb67579a22b2c9fdf6b3dd094869b412c075a7"
+  }
 }
