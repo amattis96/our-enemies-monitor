@@ -1,8 +1,9 @@
 import { z } from "zod";
 import {
   buildUnsuitabilityReport,
-  type ReadinessGateDecision,
-  type UnsuitabilityReport,
+  ReadinessGateDecisionSchema,
+  UnsuitabilityReportSchema,
+  verifyReadinessGateDecision,
 } from "./readiness-gate.ts";
 
 export const GEOLOCATION_PRECISIONS = [
@@ -51,9 +52,19 @@ export type SpatialCellObservation = z.infer<typeof SpatialCellObservationSchema
 
 export const KulldorffScanInputSchema = z
   .strictObject({
-    gate_decision: z
-      .custom<ReadinessGateDecision>()
-      .describe("Mandatory Data Readiness Gate decision."),
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset identifier that must match gate_decision.dataset_id."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset revision that must match gate_decision.dataset_revision."),
+    gate_decision: ReadinessGateDecisionSchema.describe(
+      "Mandatory runtime-validated Data Readiness Gate decision bound to pk35_kulldorff_scan.",
+    ),
     baseline_rate: z
       .number()
       .positive()
@@ -99,11 +110,10 @@ export const KulldorffScanResultSchema = z
     sensitivity_note: z
       .string()
       .min(1)
-      .describe("Sensitivity check note across spatial/temporal resolutions."),
-    unsuitability_report: z
-      .custom<UnsuitabilityReport>()
-      .nullable()
-      .describe("Unsuitability report when gate blocks execution."),
+      .describe("Factual note recording declared spatial resolutions and unperformed checks."),
+    unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
+      "Unsuitability report when gate blocks execution.",
+    ),
   })
   .describe("PK-35 internal Kulldorff scan output.");
 
@@ -116,13 +126,44 @@ export const PublicSpatialAggregateSchema = z
       .number()
       .int()
       .nonnegative()
-      .describe("Aggregated count meeting minimum disclosure threshold."),
+      .nullable()
+      .describe(
+        "Aggregated count when disclosed (0 indicates an observed zero); null when suppressed (never 0 for suppressed cells).",
+      ),
+    suppressed: z
+      .boolean()
+      .describe("True when a positive count below min_cell_count is suppressed from disclosure."),
     relative_risk_band: z
       .enum(["baseline", "elevated", "suppressed"])
       .describe("Coarse qualitative band without operational coordinates."),
     operational_details_stripped: z
       .literal(true)
       .describe("Guarantee that coordinates, facility IDs, and fine cells are stripped."),
+  })
+  .superRefine((row, ctx) => {
+    const isSuppressed = row.suppressed || row.relative_risk_band === "suppressed";
+    if (isSuppressed) {
+      if (!row.suppressed || row.relative_risk_band !== "suppressed") {
+        ctx.addIssue({
+          code: "custom",
+          path: ["suppressed"],
+          message: 'suppressed=true and relative_risk_band="suppressed" must match.',
+        });
+      }
+      if (row.aggregated_incidents !== null) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["aggregated_incidents"],
+          message: "A suppressed spatial value must be null and must never be coerced to 0.",
+        });
+      }
+    } else if (row.aggregated_incidents === null) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["aggregated_incidents"],
+        message: "Non-suppressed spatial aggregates must carry an integer count.",
+      });
+    }
   })
   .describe("Public-safe aggregated spatial summary for the public atlas.");
 
@@ -150,14 +191,20 @@ export function computeKulldorffPoissonLLR(c: number, mu: number, totalC: number
  */
 export function runKulldorffSpaceTimeScan(rawInput: KulldorffScanInput): KulldorffScanResult {
   const input = KulldorffScanInputSchema.parse(rawInput);
+  const gate = verifyReadinessGateDecision({
+    decision: input.gate_decision,
+    expected_method: "pk35_kulldorff_scan",
+    expected_dataset_id: input.dataset_id,
+    expected_dataset_revision: input.dataset_revision,
+  });
 
-  if (!input.gate_decision.activated) {
+  if (!gate.activated) {
     const report =
-      input.gate_decision.unsuitability_report ??
+      gate.unsuitability_report ??
       buildUnsuitabilityReport({
         method: "pk35_kulldorff_scan",
-        elapsed_months: 0,
-        failed_criteria: input.gate_decision.failed_criteria,
+        elapsed_months: gate.elapsed_months,
+        failed_criteria: gate.failed_criteria,
         rationale: "PK-35 spatial scan blocked by Data Readiness Gate.",
       });
 
@@ -193,33 +240,39 @@ export function runKulldorffSpaceTimeScan(rawInput: KulldorffScanInput): Kulldor
     .sort((a, b) => b.llr - a.llr);
 
   const topLlr = clusters[0]?.llr ?? 0;
+  const observedPrecisions = [...new Set(input.observations.map((o) => o.geolocation_precision))]
+    .sort()
+    .join(", ");
 
   return KulldorffScanResultSchema.parse({
     status: "executed",
     visibility: "internal_only",
     clusters,
     top_llr: topLlr,
-    sensitivity_note:
-      "Sensitivity verified across declared geolocation_precision levels; fine-grained cells remain internal_only.",
+    sensitivity_note: `Declared geolocation_precision levels observed: ${observedPrecisions}. Multi-resolution sensitivity comparison not executed; fine-grained cells remain internal_only.`,
     unsuitability_report: null,
   });
 }
 
 /**
  * Public-aggregation disclosure guard: aggregates internal spatial results to coarse
- * region_code, suppresses small cells (< min_cell_count), and strips all operational
- * details (facility_id, exact coordinates, fine cell_id).
+ * region_code, suppresses small non-zero cells (0 < count < min_cell_count) as null
+ * (never coercing suppressed counts to 0), keeps observed zeros distinct, and strips
+ * all operational details (facility_id, exact coordinates, fine cell_id).
  */
 export function guardPublicSpatialAggregation(params: {
   scan_result: KulldorffScanResult;
   min_cell_count: number;
 }): PublicSpatialAggregate[] {
-  if (params.scan_result.status !== "executed") {
+  const scanResult = KulldorffScanResultSchema.parse(params.scan_result);
+  const minCellCount = z.number().int().positive().parse(params.min_cell_count);
+
+  if (scanResult.status !== "executed") {
     return [];
   }
 
   const byRegion = new Map<string, { observed: number; expected: number }>();
-  for (const cluster of params.scan_result.clusters) {
+  for (const cluster of scanResult.clusters) {
     // Never expose exact_facility or grid_10km directly; aggregate strictly by region_code.
     const current = byRegion.get(cluster.region_code) ?? { observed: 0, expected: 0 };
     current.observed += cluster.observed_incidents;
@@ -231,13 +284,14 @@ export function guardPublicSpatialAggregation(params: {
   for (const [regionCode, totals] of [...byRegion.entries()].sort((a, b) =>
     a[0].localeCompare(b[0]),
   )) {
-    const suppressed = totals.observed < params.min_cell_count;
+    const suppressed = totals.observed > 0 && totals.observed < minCellCount;
     const rr = totals.expected > 0 ? totals.observed / totals.expected : 0;
 
     aggregates.push(
       PublicSpatialAggregateSchema.parse({
         region_code: regionCode,
-        aggregated_incidents: suppressed ? 0 : totals.observed,
+        aggregated_incidents: suppressed ? null : totals.observed,
+        suppressed,
         relative_risk_band: suppressed ? "suppressed" : rr >= 1.5 ? "elevated" : "baseline",
         operational_details_stripped: true,
       }),
