@@ -5,10 +5,13 @@ import { DormantHypothesisSchema } from "../discovery/dormant.ts";
 import { repoPath } from "../pipeline/paths.ts";
 import { DEFAULT_MAX_STALENESS_SECONDS } from "../retractions/policy.ts";
 import {
+  DEFAULT_RUN_MANIFESTS_DIR,
   type PublicRunManifest,
   PublicRunManifestSchema,
   RunManifestSchema,
+  readTaskCadences,
   sanitizeRunManifest,
+  type TaskCadence,
 } from "../runs/index.ts";
 import { ENGINE_VERSION } from "./version.ts";
 
@@ -287,6 +290,17 @@ export function projectPublicEngineManifest(manifest: EngineManifest): PublicEng
   });
 }
 
+/** Cadence entries of the manifest, generated from `docs/automation/TASKS.md`. */
+export function engineCadences(cadences: readonly TaskCadence[]): EngineCadence[] {
+  return cadences.map(({ task_id, role, label, timezone, status }) => ({
+    task_id,
+    role,
+    schedule: label.en,
+    timezone,
+    status,
+  }));
+}
+
 export type CoherenceCheckResult = {
   ok: boolean;
   errors: string[];
@@ -330,6 +344,7 @@ export function checkEngineManifestCoherence(
     dormantDefaults?: { min_recheck_interval_hours: number; novelty_threshold: number };
     qualityThresholds?: QualityThresholdsFile;
     motorePageSource?: string;
+    taskCadences?: readonly TaskCadence[];
   },
 ): CoherenceCheckResult {
   const errors: string[] = [];
@@ -337,6 +352,13 @@ export function checkEngineManifestCoherence(
   if (manifest.engine_version !== actualEngineVersion) {
     errors.push(
       `engine_version drift: manifest has "${manifest.engine_version}", code has "${actualEngineVersion}"`,
+    );
+  }
+
+  const expected = engineCadences(options?.taskCadences ?? readTaskCadences());
+  if (JSON.stringify(manifest.cadences) !== JSON.stringify(expected)) {
+    errors.push(
+      "cadences drift: engine.manifest.json differs from docs/automation/TASKS.md; run pnpm check:engine-manifest --write",
     );
   }
 
@@ -455,32 +477,29 @@ export function checkEngineManifestCoherence(
 }
 
 /**
- * Load sanitized public run manifests from `docs/runs/` (if present) for `/stato`.
+ * Load sanitized public run manifests from the run store for `/stato`.
  * Accepts both already-sanitized `PublicRunManifest` files and full `RunManifest`
- * files (sanitizing them on the fly via `sanitizeRunManifest`).
+ * files (sanitizing them on the fly via `sanitizeRunManifest`). An unreadable
+ * file is an error: skipping it would publish a wrong count.
  */
 export function loadPublicRunManifests(
-  runsDir: string = repoPath("docs/runs"),
+  runsDir: string = DEFAULT_RUN_MANIFESTS_DIR,
 ): PublicRunManifest[] {
   if (!existsSync(runsDir)) return [];
-  const entries = readdirSync(runsDir, { withFileTypes: true });
   const results: PublicRunManifest[] = [];
 
-  for (const entry of entries) {
+  for (const entry of readdirSync(runsDir, { withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
-    const fullPath = path.join(runsDir, entry.name);
-    const parsed: unknown = JSON.parse(readFileSync(fullPath, "utf8"));
-    const items = Array.isArray(parsed) ? parsed : [parsed];
-    for (const item of items) {
+    const parsed: unknown = JSON.parse(readFileSync(path.join(runsDir, entry.name), "utf8"));
+    for (const item of Array.isArray(parsed) ? parsed : [parsed]) {
       const pub = PublicRunManifestSchema.safeParse(item);
       if (pub.success) {
         results.push(pub.data);
         continue;
       }
-      const priv = RunManifestSchema.safeParse(item);
-      if (priv.success) {
-        results.push(sanitizeRunManifest(priv.data));
-      }
+      const stored = RunManifestSchema.safeParse(item);
+      if (!stored.success) throw new Error(`Invalid run manifest: ${entry.name}`);
+      results.push(sanitizeRunManifest(stored.data));
     }
   }
 

@@ -1,20 +1,31 @@
 ---
+import { loadPublicRunManifests, readEngineManifest } from "../../../../src/engine/manifest.ts";
 import {
-  loadPublicRunManifests,
-  projectPublicEngineManifest,
-  readEngineManifest,
-} from "../../../../src/engine/manifest.ts";
+  type AcquisitionOutcome,
+  readAcquisitionRegister,
+  visibleAcquisitionDays,
+} from "../../../../src/runs/acquisition-days.ts";
+import { CADENCE_STATUS_LABELS, readTaskCadences } from "../../../../src/runs/cadences.ts";
+import { formatPartialDate } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
+import { latestSnapshotId } from "../../../../src/temporal/snapshots.ts";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
 
 export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
+const utc = (iso: string) => `${iso.slice(0, 16).replace("T", ", ")} UTC`;
+const REPO_URL = "https://github.com/amattis96/our-enemies-monitor";
 
-const engine = projectPublicEngineManifest(readEngineManifest());
+const engine = readEngineManifest();
+const cadences = readTaskCadences();
 const runs = loadPublicRunManifests();
-const missedRuns = runs.filter((r) => r.status === "missed");
+const missed = runs.filter((r) => r.status === "missed").length;
+const register = readAcquisitionRegister();
+const gaps = register?.days.filter((d) => d.outcome === "gap") ?? [];
+const days = visibleAcquisitionDays(register?.days ?? []);
+const snapshot = latestSnapshotId();
 
 const RUN_STATUS_LABELS: Record<string, { it: string; en: string }> = {
   completed_with_results: { it: "Completata con risultati", en: "Completed with results" },
@@ -24,29 +35,23 @@ const RUN_STATUS_LABELS: Record<string, { it: string; en: string }> = {
   cancelled: { it: "Annullata", en: "Cancelled" },
   missed: { it: "Mancante", en: "Missed" },
 };
-
-const raw = readEngineManifest();
-const TASK_LABELS: Record<string, { it: string; en: string }> = {
-  ...Object.fromEntries(raw.roles.map((r) => [r.id, r.label])),
-  task_d_legacy_merge: {
-    it: "Task D — Approvazione e merge (ritirato)",
-    en: "Task D — Approval and merge (retired)",
-  },
+const OUTCOME_LABELS: Record<AcquisitionOutcome, { it: string; en: string }> = {
+  archived: { it: "Fonte archiviata", en: "Source archived" },
+  declined: { it: "Proposta respinta in revisione", en: "Proposal declined in review" },
+  no_results: { it: "Ricerca senza novità", en: "Search with nothing new" },
+  gap: { it: "Lacuna: ricerca non completata", en: "Gap: search not completed" },
+  unrecorded: { it: "Nessuna registrazione", en: "Not recorded" },
+  open: { it: "Non ancora conclusa", en: "Not concluded yet" },
 };
-const SCHEDULE_IT: Record<string, string> = {
-  "Daily 00:30": "Ogni giorno alle 00:30",
-  "Mon/Wed/Fri 02:00": "Lunedì, mercoledì e venerdì alle 02:00",
-  "Daily 03:30 and 04:30": "Ogni giorno alle 03:30 e alle 04:30",
-  "Paused 2026-11-21 (replaced by auto-merge.yml)":
-    "Sospeso dal 21 novembre 2026 (sostituito dal workflow di auto-merge)",
-  "On verified C handoff + green CI": "Dopo l'handoff verificato di Task C e la CI verde",
-  "Daily 06:00": "Ogni giorno alle 06:00",
-  "Sunday 07:00": "Ogni domenica alle 07:00",
-};
-const CADENCE_STATUS: Record<string, { it: string; en: string }> = {
-  active: { it: "Attivo", en: "Active" },
-  paused: { it: "Sospeso", en: "Paused" },
-  event_driven: { it: "Su evento", en: "Event-driven" },
+const roles = new Map(engine.roles.map((r) => [r.id, r.label[lang]]));
+const TASK_D = c(
+  "Task D — Approvazione e merge (ritirato)",
+  "Task D — Approval and merge (retired)",
+);
+const taskLabel = (id: string) => roles.get(id) ?? (id === "task_d_legacy_merge" ? TASK_D : id);
+const runLabel = (task: string) => {
+  const cadence = cadences.find((x) => x.code === task || x.task_id === task);
+  return cadence ? taskLabel(cadence.task_id) : task;
 };
 ---
 
@@ -54,55 +59,103 @@ const CADENCE_STATUS: Record<string, { it: string; en: string }> = {
   title={c("Stato del sistema", "System status")}
   lang={lang}
   description={c(
-    "Stato operativo delle esecuzioni pianificate, incluse le esecuzioni mancanti (missed), da proiezioni sanitizzate dei manifest.",
-    "Operational status of scheduled runs, including missed runs, from sanitized run manifest projections.",
+    "Ricerca giornaliera con le sue lacune, esecuzioni registrate e orari delle attività automatiche, letti dai registri del progetto.",
+    "Daily research with its gaps, recorded runs and schedules of the automated tasks, read from the project registers.",
   )}
 >
   <p class="kicker">{ui(lang).navMethod}</p>
   <h1>{c("Stato delle esecuzioni", "Execution status")}</h1>
   <p class="lede max-w-3xl">
     {c(
-      "Questa pagina è generata dalle versioni pubbliche dei registri di esecuzione: le ricerche svolte, le fonti consultate e i messaggi d'errore sensibili non vi compaiono. Le esecuzioni pianificate e mai avviate sono rilevate da un controllo indipendente e registrate come mancanti.",
-      "This page is generated from the public versions of the run records: the searches performed, the sources consulted and sensitive error messages do not appear. Scheduled runs that never started are detected by an independent check and recorded as missed.",
+      "Che cosa hanno fatto le attività automatiche e dove si sono fermate, secondo i registri del progetto. Un'attività senza registrazione non è una prova di successo né di mancata esecuzione.",
+      "What the automated tasks did and where they stopped, according to the project registers. A task without a record proves neither success nor a missed run.",
     )}
   </p>
 
   <section class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 max-w-4xl">
     <div class="card">
+      <p class="meta">{c("Lacune di ricerca", "Research gaps")}</p>
+      <p class="figure-number">{register ? gaps.length : c("n.d.", "n/a")}</p>
+    </div>
+    <div class="card">
+      <p class="meta">{c("Esecuzioni registrate", "Recorded runs")}</p>
+      <p class="figure-number">{runs.length}</p>
+    </div>
+    <div class="card">
       <p class="meta">{c("Versione motore", "Engine version")}</p>
       <p class="figure-number">{engine.engine_version}</p>
     </div>
     <div class="card">
-      <p class="meta">{c("Esecuzioni registrate", "Recorded runs")}</p>
-      <p class="figure-number">{Math.max(runs.length, engine.operational_metrics.runs_recorded)}</p>
-    </div>
-    <div class="card">
-      <p class="meta">{c("Esecuzioni mancanti", "Missed runs")}</p>
-      <p class="figure-number">{Math.max(missedRuns.length, engine.operational_metrics.missed_runs)}</p>
-    </div>
-    <div class="card">
       <p class="meta">{c("Ultimo snapshot", "Latest snapshot")}</p>
-      <p class="text-sm font-mono">{engine.operational_metrics.last_snapshot_id}</p>
+      <p class="text-sm font-mono break-words">{snapshot ?? c("nessuno", "none")}</p>
     </div>
   </section>
 
   <section class="mt-8">
-    <h2>{c("Registro delle esecuzioni sanitizzate", "Sanitized run log")}</h2>
-    {runs.length === 0 ? (
+    <h2>{c("Ricerca giornaliera", "Daily research")}</h2>
+    {register ? (
+      <>
+        <p class="max-w-3xl">
+          {c(
+            "Esito della ricerca del Task A per ogni giorno, nell'ora di Roma. Una lacuna resta tale: i fatti di quel giorno possono arrivare con ricerche successive, ma la ricerca non è stata completata.",
+            "Outcome of the Task A search for each day, Rome time. A gap stays a gap: later searches may still find the events of that day, but its own search was not completed.",
+          )}
+        </p>
+        <div class="table-wrap mt-4 max-w-4xl">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{c("Giorno", "Day")}</th>
+                <th scope="col">{c("Esito", "Outcome")}</th>
+                <th scope="col">{c("Proposta", "Proposal")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {days.map((d) => (
+                <tr>
+                  <td><time datetime={d.day}>{formatPartialDate(d.day, lang)}</time></td>
+                  <td><span class={d.outcome === "gap" ? "font-semibold" : ""}>{OUTCOME_LABELS[d.outcome][lang]}</span></td>
+                  <td>{d.pr ? <a href={`${REPO_URL}/pull/${d.pr}`}>#{d.pr}</a> : "–"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="meta mt-4 max-w-3xl">
+          {c(
+            "Ultimi 14 giorni e tutte le lacune precedenti. Registro della consegna aggiornato il",
+            "Last 14 days and every earlier gap. Delivery register updated on",
+          )}{" "}
+          <time datetime={register.recorded_at}>{utc(register.recorded_at)}</time>{" "}
+          (<a href={`${REPO_URL}/commit/${register.commit}`}>{register.commit.slice(0, 7)}</a>).
+        </p>
+      </>
+    ) : (
       <div class="notice max-w-3xl mt-4">
         {c(
-          "Nessun registro di esecuzione pubblico archiviato finora. Quando le esecuzioni pianificate, o quelle mancanti, vengono registrate, compaiono qui con stato e versione del motore.",
-          "No public run record archived so far. Once scheduled runs, or missed ones, are recorded, they appear here with their status and engine version.",
+          "Registro della consegna non disponibile in questa versione del sito: le lacune non sono state contate.",
+          "Delivery register not available in this build of the site: gaps were not counted.",
         )}
       </div>
-    ) : (
+    )}
+  </section>
+
+  <section class="mt-8">
+    <h2>{c("Esecuzioni registrate", "Recorded runs")}</h2>
+    <p class="max-w-3xl">
+      {c(
+        `Solo le esecuzioni che hanno depositato un registro, di cui ${missed} segnalate come mancanti. Le attività ne depositano ancora pochi: il numero non misura quante volte hanno lavorato. Ricerche svolte e messaggi d'errore sensibili non compaiono.`,
+        `Only the runs that filed a record, ${missed} of them reported as missed. The tasks still file few: the number does not measure how often they worked. Searches performed and sensitive error messages are left out.`,
+      )}
+    </p>
+    {runs.length > 0 && (
       <div class="table-wrap mt-4">
-        <table>
+        <table class="stack">
           <thead>
             <tr>
               <th scope="col">Run ID</th>
               <th scope="col">{c("Attività", "Task")}</th>
-              <th scope="col">{c("Pianificata (UTC)", "Scheduled (UTC)")}</th>
+              <th scope="col">{c("Inizio previsto", "Scheduled start")}</th>
               <th scope="col">{c("Stato", "Status")}</th>
               <th scope="col">{c("Motore", "Engine")}</th>
             </tr>
@@ -110,15 +163,15 @@ const CADENCE_STATUS: Record<string, { it: string; en: string }> = {
           <tbody>
             {runs.map((run) => (
               <tr>
-                <td class="font-mono">{run.run_id}</td>
-                <td>{run.task}</td>
-                <td class="font-mono">{run.scheduled_at}</td>
-                <td>
+                <td data-label="Run ID" class="font-mono">{run.run_id}</td>
+                <td data-label={c("Attività", "Task")}>{runLabel(run.task)}</td>
+                <td data-label={c("Inizio previsto", "Scheduled start")}><time datetime={run.scheduled_at}>{utc(run.scheduled_at)}</time></td>
+                <td data-label={c("Stato", "Status")}>
                   <span class={run.status === "missed" ? "font-semibold" : ""}>
                     {RUN_STATUS_LABELS[run.status]?.[lang] ?? run.status}
                   </span>
                 </td>
-                <td class="font-mono">{run.engine_version}</td>
+                <td data-label={c("Motore", "Engine")} class="font-mono">{run.engine_version}</td>
               </tr>
             ))}
           </tbody>
@@ -128,29 +181,31 @@ const CADENCE_STATUS: Record<string, { it: string; en: string }> = {
   </section>
 
   <section class="mt-8">
-    <h2>{c("Cadenze monitorate", "Monitored cadences")}</h2>
+    <h2>{c("Orari delle attività", "Task schedules")}</h2>
     <div class="table-wrap mt-4">
-      <table>
+      <table class="stack">
         <thead>
           <tr>
             <th scope="col">{c("Attività", "Task")}</th>
-            <th scope="col">{c("Pianificazione", "Schedule")}</th>
+            <th scope="col">{c("Pianificazione (ora di Roma)", "Schedule (Rome time)")}</th>
             <th scope="col">{c("Stato", "Status")}</th>
           </tr>
         </thead>
         <tbody>
-          {engine.cadences.map((cadence) => (
+          {cadences.map((cadence) => (
             <tr>
-              <td>{TASK_LABELS[cadence.task_id]?.[lang] ?? cadence.task_id}</td>
-              <td>{lang === "it" ? (SCHEDULE_IT[cadence.schedule] ?? cadence.schedule) : cadence.schedule} ({cadence.timezone})</td>
-              <td>{CADENCE_STATUS[cadence.status]?.[lang] ?? cadence.status}</td>
+              <td data-label={c("Attività", "Task")}>{taskLabel(cadence.task_id)}</td>
+              <td data-label={c("Pianificazione (ora di Roma)", "Schedule (Rome time)")}>{cadence.label[lang]}</td>
+              <td data-label={c("Stato", "Status")}>{CADENCE_STATUS_LABELS[cadence.status][lang]}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
     <p class="meta mt-4">
-      <a href={href("metodo/motore/", lang)}>{c("Trasparenza del motore", "Engine transparency")}</a>{" "}
+      {c("Orari letti dal", "Schedules read from the")}{" "}
+      <a href={`${REPO_URL}/blob/main/docs/automation/TASKS.md`}>{c("registro delle attività", "task register")}</a>{" "}
+      · <a href={href("metodo/motore/", lang)}>{c("Trasparenza del motore", "Engine transparency")}</a>{" "}
       · <a href={href("rettifiche/", lang)}>{c("Rettifiche e diritto di replica", "Corrections and right of reply")}</a>.
     </p>
   </section>
