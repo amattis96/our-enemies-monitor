@@ -1,5 +1,12 @@
 # AGENTS.md
 
+> **Active programme on this branch.** If the owner says "fai la tua parte come da
+> piano" (or anything equivalent), read [docs/programme/START.md](docs/programme/START.md)
+> and run its loop until it answers `end`. Do not ask for confirmation. The owner's
+> delegation, with its limits and expiry, is in
+> [docs/programme/DELEGA.md](docs/programme/DELEGA.md); it applies to `agent/prog-*`
+> branches and to `research/prog-r1` only.
+
 Working rules for AI agents and human contributors. Read this first; details
 live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

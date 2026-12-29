@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "P0",
+      "title": "Delega del titolare su main",
+      "owner": "claude",
+      "deps": [],
+      "files": ["AGENTS.md"],
+      "prompt": "P0"
+    },
+    {
+      "id": "P1",
+      "title": "Schede persona fuori dai motori di ricerca",
+      "owner": "claude",
+      "deps": [],
+      "files": [
+        "web/src/layouts/Base.astro",
+        "web/src/pages/[...lang]/entities/",
+        "web/astro.config.ts",
+        "src/site/page-metadata.ts",
+        "src/site/seo.ts",
+        "src/cli/check-seo.ts"
+      ],
+      "prompt": "P1"
+    },
+    {
+      "id": "C0",
+      "title": "Contratto dello schema",
+      "owner": "claude",
+      "deps": [],
+      "files": ["src/model/", "schemas/", "src/site/vocabulary.ts", "docs/ARCHITECTURE.md"],
+      "prompt": "C0"
+    },
+    {
+      "id": "G2A",
+      "title": "Dossier: 12 relazioni su persone senza limiti",
+      "owner": "gemini",
+      "deps": [],
+      "files": ["(riservato)/G2A"],
+      "prompt": "G2"
+    },
+    {
+      "id": "B1",
+      "title": "PK-38 e cancello di idoneità statistica",
+      "owner": "gemini",
+      "deps": [],
+      "files": ["src/statistics/", "test/statistics-"],
+      "prompt": "B1"
+    },
+    {
+      "id": "G1",
+      "title": "URL esterni in 102 eventi storici",
+      "owner": "gemini",
+      "deps": [],
+      "files": ["data/events/TL-", "data/sources/"],
+      "prompt": "G1"
+    },
+    {
+      "id": "G2B",
+      "title": "Dossier: 51 relazioni su persone",
+      "owner": "gemini",
+      "deps": [],
+      "files": ["(riservato)/G2B"],
+      "prompt": "G2"
+    },
+    {
+      "id": "G2C",
+      "title": "Campione di 60 eventi e tasso di errore",
+      "owner": "gemini",
+      "deps": [],
+      "files": ["docs/audit/programme-2026-12/campione"],
+      "prompt": "G2"
+    },
+    {
+      "id": "G2D",
+      "title": "Registro dei gruppi editoriali",
+      "owner": "gemini",
+      "deps": [],
+      "files": ["docs/audit/programme-2026-12/editori"],
+      "prompt": "G2"
+    },
+    {
+      "id": "A1",
+      "title": "Il sito descrive gli stati reali",
+      "owner": "claude",
+      "deps": [],
+      "files": [
+        "src/site/stix.ts",
+        "web/src/pages/[...lang]/stato.astro",
+        "web/src/pages/[...lang]/situazione.astro",
+        "web/src/pages/[...lang]/brief/",
+        "src/runs/",
+        "ops/status.py",
+        "README.md",
+        "test/history.test.ts"
+      ],
+      "prompt": "A1"
+    },
+    {
+      "id": "P2",
+      "title": "Attribuzione e limiti in 12 relazioni su persone",
+      "owner": "claude",
+      "deps": ["G2A"],
+      "files": ["data/relationships/"],
+      "prompt": "P2"
+    },
+    {
+      "id": "A2A",
+      "title": "Relazioni verificate da IA",
+      "owner": "claude",
+      "deps": ["P0", "C0"],
+      "files": [
+        "src/site/publication.ts",
+        "src/site/surface.ts",
+        "src/site/packages.ts",
+        "src/site/exports.ts",
+        "src/pipeline/",
+        "src/persons/",
+        "packages/mcp/",
+        ".github/workflows/auto-merge.yml",
+        "docs/automation/",
+        "AGENTS.md"
+      ],
+      "prompt": "A2"
+    },
+    {
+      "id": "E0",
+      "title": "Via a lotti per eventi, articoli e relazioni",
+      "owner": "claude",
+      "deps": ["A2A"],
+      "files": [
+        "src/site/publication.ts",
+        "src/site/surface.ts",
+        "src/site/packages.ts",
+        "src/site/exports.ts",
+        "src/pipeline/",
+        "src/persons/",
+        "packages/mcp/",
+        ".github/workflows/auto-merge.yml",
+        "docs/automation/",
+        "AGENTS.md",
+        "src/model/"
+      ],
+      "prompt": "E0"
+    },
+    {
+      "id": "A2B",
+      "title": "Guard rail per le persone sul sito",
+      "owner": "claude",
+      "deps": ["E0", "P1", "A1"],
+      "files": [
+        "src/site/publication.ts",
+        "src/site/surface.ts",
+        "src/site/packages.ts",
+        "src/site/exports.ts",
+        "src/pipeline/",
+        "src/persons/",
+        "packages/mcp/",
+        ".github/workflows/auto-merge.yml",
+        "docs/automation/",
+        "AGENTS.md",
+        "web/src/pages/[...lang]/entities/",
+        "web/src/pages/[...lang]/privacy"
+      ],
+      "prompt": "A2"
+    },
+    {
+      "id": "A5",
+      "title": "Gruppi editoriali nel calcolo dell'indipendenza",
+      "owner": "claude",
+      "deps": ["G2D", "A2B"],
+      "files": ["src/pipeline/", "docs/audit/programme-2026-12/editori"],
+      "prompt": "A5"
+    },
+    {
+      "id": "A4",
+      "title": "Pilota: 12 relazioni pubbliche",
+      "owner": "claude",
+      "deps": ["A2A", "E0", "P2"],
+      "files": ["data/relationships/"],
+      "prompt": "A4"
+    },
+    {
+      "id": "A3",
+      "title": "Migrazione delle 51 relazioni su persone",
+      "owner": "claude",
+      "deps": ["A2B", "G2B", "A4"],
+      "files": ["data/relationships/"],
+      "prompt": "A3"
+    },
+    {
+      "id": "G3",
+      "title": "Genealogia e ricevute delle fonti",
+      "owner": "gemini",
+      "deps": ["C0", "G1"],
+      "files": ["data/sources/"],
+      "prompt": "G3"
+    },
+    {
+      "id": "R1",
+      "title": "Copertura dal 4 al 29 dicembre",
+      "owner": "gemini",
+      "deps": ["G3"],
+      "files": ["sources/incremental/", "(nuovi eventi e fonti da ingest)"],
+      "prompt": "R1",
+      "optional": ["G3"],
+      "branch": "research/prog-r1"
+    },
+    {
+      "id": "E1",
+      "title": "Pubblicazione eventi, lotto 1",
+      "owner": "gemini",
+      "deps": ["E0", "G2D"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["G2D"]
+    },
+    {
+      "id": "E2",
+      "title": "Pubblicazione eventi, lotto 2",
+      "owner": "gemini",
+      "deps": ["E1"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["E1", "A5"]
+    },
+    {
+      "id": "E3",
+      "title": "Pubblicazione eventi, lotto 3",
+      "owner": "gemini",
+      "deps": ["E2"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["E2", "A5"]
+    },
+    {
+      "id": "E4",
+      "title": "Pubblicazione eventi, lotto 4",
+      "owner": "gemini",
+      "deps": ["E3"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["E3", "A5"]
+    },
+    {
+      "id": "E5",
+      "title": "Pubblicazione eventi, lotto 5",
+      "owner": "gemini",
+      "deps": ["E4"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["E4", "A5"]
+    },
+    {
+      "id": "E6",
+      "title": "Pubblicazione eventi, lotto 6",
+      "owner": "gemini",
+      "deps": ["E5"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["E5", "A5"]
+    },
+    {
+      "id": "E7",
+      "title": "Eventi EXT-001/034, lotto 1",
+      "owner": "gemini",
+      "deps": ["E6", "A2B"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["E6"]
+    },
+    {
+      "id": "E8",
+      "title": "Eventi EXT-001/034, lotto 2",
+      "owner": "gemini",
+      "deps": ["E7"],
+      "files": ["data/events/EXT-"],
+      "prompt": "E",
+      "optional": ["E7"]
+    },
+    {
+      "id": "A6",
+      "title": "Tassonomia, date e fasi degli episodi",
+      "owner": "claude",
+      "deps": ["A3", "A5", "G2C"],
+      "files": [
+        "src/taxonomies/",
+        "src/claims/",
+        "src/discovery/",
+        "src/model/",
+        "schemas/",
+        "src/site/vocabulary.ts"
+      ],
+      "prompt": "A6",
+      "optional": ["A3", "A5", "G2C"]
+    },
+    {
+      "id": "G4",
+      "title": "Predicati canonici sulle relazioni dirette",
+      "owner": "gemini",
+      "deps": ["A6"],
+      "files": ["data/relationships/"],
+      "prompt": "G4",
+      "optional": []
+    },
+    {
+      "id": "L1",
+      "title": "Eventi collegati al grafo, lotto 1",
+      "owner": "gemini",
+      "deps": ["E8", "G4"],
+      "files": ["data/relationships/", "data/entities/"],
+      "prompt": "L",
+      "optional": ["E8", "G4"]
+    },
+    {
+      "id": "L2",
+      "title": "Eventi collegati al grafo, lotto 2",
+      "owner": "gemini",
+      "deps": ["L1"],
+      "files": ["data/relationships/", "data/entities/"],
+      "prompt": "L",
+      "optional": ["L1"]
+    },
+    {
+      "id": "L3",
+      "title": "Eventi collegati al grafo, lotto 3",
+      "owner": "gemini",
+      "deps": ["L2"],
+      "files": ["data/relationships/", "data/entities/"],
+      "prompt": "L",
+      "optional": ["L2"]
+    },
+    {
+      "id": "L4",
+      "title": "Eventi collegati al grafo, lotto 4",
+      "owner": "gemini",
+      "deps": ["L3"],
+      "files": ["data/relationships/", "data/entities/"],
+      "prompt": "L",
+      "optional": ["L3"]
+    },
+    {
+      "id": "A7",
+      "title": "Rettifica su tutte le superfici",
+      "owner": "claude",
+      "deps": ["A2B", "A6"],
+      "files": [
+        "src/retractions/",
+        "test/programme-retraction",
+        "web/src/pages/[...lang]/rettifiche.astro"
+      ],
+      "prompt": "A7",
+      "optional": ["A6"]
+    },
+    {
+      "id": "I1",
+      "title": "Indagine: Graphite in Italia",
+      "owner": "claude",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0101"],
+      "prompt": "I"
+    },
+    {
+      "id": "I2",
+      "title": "Indagine: chi aggiorna il tetto solare",
+      "owner": "gemini",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0102"],
+      "prompt": "I"
+    },
+    {
+      "id": "I3",
+      "title": "Indagine: A7 e i pagamenti elettorali moldavi",
+      "owner": "claude",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0103"],
+      "prompt": "I"
+    },
+    {
+      "id": "I4",
+      "title": "Indagine: quattro giorni a Plovdiv",
+      "owner": "gemini",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0104"],
+      "prompt": "I"
+    },
+    {
+      "id": "I5",
+      "title": "Indagine: depositi esplosi e sabotaggio, 2011-2026",
+      "owner": "claude",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0105"],
+      "prompt": "I"
+    },
+    {
+      "id": "I6",
+      "title": "Indagine: sanzionati, e poi?",
+      "owner": "gemini",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0106"],
+      "prompt": "I"
+    },
+    {
+      "id": "I7",
+      "title": "Indagine: archiviazioni quando la pista è un alleato",
+      "owner": "claude",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0107"],
+      "prompt": "I"
+    },
+    {
+      "id": "I8",
+      "title": "Indagine: Romania e Moldova, provare senza contare",
+      "owner": "gemini",
+      "deps": ["E0"],
+      "files": ["content/articles/ART-0108"],
+      "prompt": "I"
+    },
+    {
+      "id": "N1",
+      "title": "Metodi strutturali in shadow",
+      "owner": "claude",
+      "deps": ["A6"],
+      "files": ["src/discovery/", "docs/discovery/"],
+      "prompt": "N1",
+      "optional": ["A6"]
+    },
+    {
+      "id": "N2",
+      "title": "Schede Paese e mappa delle lacune",
+      "owner": "claude",
+      "deps": ["E8", "A2B"],
+      "files": ["src/site/countries", "web/src/pages/[...lang]/paesi"],
+      "prompt": "N2",
+      "optional": ["E8"]
+    },
+    {
+      "id": "N3",
+      "title": "Fascicoli degli episodi",
+      "owner": "claude",
+      "deps": ["A6", "L4"],
+      "files": ["src/site/episodes", "web/src/pages/[...lang]/fascicoli"],
+      "prompt": "N3",
+      "optional": ["L4"]
+    },
+    {
+      "id": "N4",
+      "title": "Dipendenze con denominatore",
+      "owner": "gemini",
+      "deps": ["A2B"],
+      "files": [
+        "src/dependencies/",
+        "data/exposures/",
+        "web/src/pages/[...lang]/dependencies.astro"
+      ],
+      "prompt": "N4"
+    },
+    {
+      "id": "N5",
+      "title": "Pilota sulle sanzioni UE",
+      "owner": "gemini",
+      "deps": ["A6", "G3", "L4"],
+      "files": [
+        "sources/thematic/",
+        "data/events/",
+        "data/relationships/",
+        "data/entities/",
+        "data/sources/"
+      ],
+      "prompt": "N5",
+      "optional": ["G3", "L4"]
+    },
+    {
+      "id": "N6",
+      "title": "MCP: stesse risposte del sito",
+      "owner": "claude",
+      "deps": ["A5", "A7"],
+      "files": ["packages/mcp/", "test/programme-mcp"],
+      "prompt": "N6",
+      "optional": ["A5", "A7"]
+    },
+    {
+      "id": "N7",
+      "title": "Home per domande e registro delle rettifiche",
+      "owner": "claude",
+      "deps": ["N2", "N3", "N4", "A7", "N1"],
+      "files": [
+        "web/src/pages/[...lang]/index.astro",
+        "web/src/pages/[...lang]/rettifiche.astro",
+        "src/site/home"
+      ],
+      "prompt": "N7",
+      "optional": ["N1", "N2", "N3", "N4", "A7"]
+    },
+    {
+      "id": "T1",
+      "title": "Rapporto di idoneità dei metodi statistici",
+      "owner": "gemini",
+      "deps": ["B1"],
+      "files": ["docs/statistics/"],
+      "prompt": "T1"
+    },
+    {
+      "id": "Z1",
+      "title": "Verifica finale e chiusura della delega",
+      "owner": "claude",
+      "deps": [
+        "P0",
+        "P1",
+        "C0",
+        "G2A",
+        "B1",
+        "G1",
+        "G2B",
+        "G2C",
+        "G2D",
+        "A1",
+        "P2",
+        "A2A",
+        "E0",
+        "A2B",
+        "A5",
+        "A4",
+        "A3",
+        "G3",
+        "R1",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "A6",
+        "G4",
+        "A7",
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8",
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "T1",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "files": ["AGENTS.md", "docs/roadmap/", "docs/programme/"],
+      "prompt": "Z1",
+      "optional": [
+        "P0",
+        "P1",
+        "C0",
+        "G2A",
+        "B1",
+        "G1",
+        "G2B",
+        "G2C",
+        "G2D",
+        "A1",
+        "P2",
+        "A2A",
+        "E0",
+        "A2B",
+        "A5",
+        "A4",
+        "A3",
+        "G3",
+        "R1",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "A6",
+        "G4",
+        "A7",
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8",
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "T1",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+diff --git a/src/persons/guard.ts b/src/persons/guard.ts
+new file mode 100644
+index 0000000..6108537
+--- /dev/null
++++ b/src/persons/guard.ts
+@@ -0,0 +1,129 @@
++import { z } from "zod";
++
++/** Ruolo della persona nel record: decide quali regole si applicano. */
++export const PERSON_ROLES = [
++  "public_function",
++  "judicial_subject",
++  "designated",
++  "institutionally_attributed",
++  "documented_activity",
++  "victim_or_target",
++] as const;
++
++/** Stato procedurale: valori non intercambiabili. */
++export const LEGAL_STATUSES = [
++  "not_applicable",
++  "under_investigation",
++  "charged",
++  "convicted_not_final",
++  "convicted_final",
++  "acquitted",
++  "dismissed",
++  "time_barred",
++  "designation_active",
++  "designation_lifted",
++] as const;
++
++const IsoDay = z.iso.date();
++export const PersonClaimSchema = z.strictObject({
++  id: z.string().min(1),
++  role: z.enum(PERSON_ROLES),
++  legal_status: z.enum(LEGAL_STATUSES),
++  /** Autorità o testata che afferma il fatto, sempre visibile nel testo. */
++  asserted_by: z.string().min(1).nullable(),
++  /** Origine del collegamento: solo una fonte può renderlo pubblico. */
++  link_origin: z.enum(["source_stated", "graph_derived"]),
++  basis: z.enum(["official_act", "independent_reporting", "press_only"]),
++  independent_origins: z.number().int().nonnegative(),
++  act_date: IsoDay.nullable(),
++  /** Reato o motivazione come formulati nell'atto. */
++  act_wording: z.string().min(1).nullable(),
++  jurisdiction: z.string().min(1).nullable(),
++  identity: z.enum(["confirmed", "ambiguous"]),
++  /** Forma del nome usata dalla fonte ufficiale (es. cognome abbreviato). */
++  name_as_published: z.boolean(),
++  denial: z.enum(["recorded", "none_found", "not_searched"]),
++  minor_or_relative: z.boolean(),
++  checked_at: IsoDay.nullable(),
++  proposer: z.string().min(1),
++  verifier: z.string().min(1).nullable(),
++  objection: z.enum(["none", "received", "documented"]),
++});
++export type PersonClaim = z.infer<typeof PersonClaimSchema>;
++
++export type Outcome = "publish" | "publish_notice" | "suspend" | "hold";
++export type Decision = {
++  outcome: Outcome;
++  /** Falso per stati aperti ed esiti favorevoli, anche quando è presente un avviso. */
++  indexable: boolean;
++  reasons: string[];
++  next_check: string | null;
++};
++
++/** Giorni fra due controlli dello stato. */
++export const CHECK_DAYS: Record<(typeof LEGAL_STATUSES)[number], number> = {
++  under_investigation: 14,
++  charged: 14,
++  convicted_not_final: 30,
++  designation_active: 30,
++  not_applicable: 90,
++  designation_lifted: 180,
++  time_barred: 365,
++  acquitted: 365,
++  dismissed: 365,
++  convicted_final: 365,
++};
++const OPEN = new Set(["under_investigation", "charged", "convicted_not_final"]);
++const CLEARED = new Set(["acquitted", "dismissed", "time_barred", "designation_lifted"]);
++const DAY = 86_400_000;
++
++export function decidePersonClaim(raw: PersonClaim, today: string): Decision {
++  const c = PersonClaimSchema.parse(raw);
++  const now = Date.parse(IsoDay.parse(today));
++  const hold: string[] = [];
++
++  if (c.minor_or_relative) hold.push("minor_or_relative");
++  if (c.link_origin === "graph_derived") hold.push("graph_derived_link");
++  if (c.identity !== "confirmed") hold.push("ambiguous_identity");
++  if (!c.name_as_published) hold.push("name_beyond_source");
++  if (c.asserted_by === null) hold.push("missing_attribution");
++  if (c.basis === "press_only") hold.push("press_only");
++  if (c.basis === "independent_reporting" && c.independent_origins < 2)
++    hold.push("single_independent_origin");
++  if (c.denial === "not_searched") hold.push("denial_not_searched");
++  if (c.verifier === null || c.verifier === c.proposer) hold.push("no_independent_verifier");
++
++  const legal = c.role === "judicial_subject" || c.role === "designated";
++  if (legal !== (c.legal_status !== "not_applicable")) hold.push("role_status_mismatch");
++  if (legal && c.basis !== "official_act") hold.push("legal_status_without_official_act");
++  if (legal && (!c.act_date || !c.act_wording || !c.jurisdiction)) hold.push("incomplete_act");
++  if (c.act_date && Date.parse(c.act_date) > now) hold.push("future_act_date");
++  if (!c.checked_at) hold.push("never_checked");
++  if (c.checked_at && Date.parse(c.checked_at) > now) hold.push("future_check_date");
++  if (hold.length > 0 || !c.checked_at)
++    return { outcome: "hold", indexable: false, reasons: hold, next_check: null };
++
++  const every = CHECK_DAYS[c.legal_status];
++  const due = Date.parse(c.checked_at) + every * DAY;
++  const next_check = new Date(due).toISOString().slice(0, 10);
++  const open = OPEN.has(c.legal_status);
++  const indexable = !open && !CLEARED.has(c.legal_status);
++
++  // Una contestazione documentata sospende; una contestazione semplice viene solo segnalata.
++  const suspended: string[] = [];
++  if (c.objection === "documented") suspended.push("documented_objection");
++  // Controllo scaduto: prima avviso, poi sospensione, solo per situazioni ancora aperte.
++  if (open && now > due + every * DAY) suspended.push("open_status_unchecked");
++  if (suspended.length > 0)
++    return { outcome: "suspend", indexable: false, reasons: suspended, next_check };
++
++  const notices: string[] = [];
++  if (now > due) notices.push("check_overdue");
++  if (c.objection === "received") notices.push("objection_under_review");
++  return {
++    outcome: notices.length > 0 ? "publish_notice" : "publish",
++    indexable,
++    reasons: notices,
++    next_check,
++  };
++}
+diff --git a/test/person-guard.test.ts b/test/person-guard.test.ts
+new file mode 100644
+index 0000000..12cbe25
+--- /dev/null
++++ b/test/person-guard.test.ts
+@@ -0,0 +1,94 @@
++import { describe, expect, it } from "vitest";
++import { decidePersonClaim, type PersonClaim } from "../src/persons/guard.ts";
++
++const T = "2026-12-29";
++const base: PersonClaim = {
++  id: "X-1",
++  role: "judicial_subject",
++  legal_status: "convicted_final",
++  asserted_by: "Tribunale",
++  link_origin: "source_stated",
++  basis: "official_act",
++  independent_origins: 1,
++  act_date: "2025-01-10",
++  act_wording: "reato come da atto",
++  jurisdiction: "FI",
++  identity: "confirmed",
++  name_as_published: true,
++  denial: "none_found",
++  minor_or_relative: false,
++  checked_at: "2026-12-20",
++  proposer: "provider-a",
++  verifier: "provider-b",
++  objection: "none",
++};
++const d = (p: Partial<PersonClaim>, today = T) => decidePersonClaim({ ...base, ...p }, today);
++
++describe("person guard", () => {
++  it("pubblica una condanna definitiva verificata", () => {
++    expect(d({})).toEqual({
++      outcome: "publish",
++      indexable: true,
++      reasons: [],
++      next_check: "2027-12-20",
++    });
++  });
++  it("pubblica accuse e condanne non definitive, senza indicizzazione", () => {
++    for (const s of ["under_investigation", "charged", "convicted_not_final"] as const)
++      expect(d({ legal_status: s })).toMatchObject({ outcome: "publish", indexable: false });
++  });
++  it("mantiene visibile l'assoluzione, senza indicizzazione", () => {
++    expect(d({ legal_status: "acquitted" })).toMatchObject({
++      outcome: "publish",
++      indexable: false,
++    });
++  });
++  it("pubblica attività documentate da due origini indipendenti", () => {
++    const p = {
++      role: "documented_activity",
++      legal_status: "not_applicable",
++      basis: "independent_reporting",
++    } as const;
++    expect(d({ ...p, independent_origins: 2 }).outcome).toBe("publish");
++    expect(d({ ...p, independent_origins: 1 }).reasons).toContain("single_independent_origin");
++  });
++  it("ammette vittime e bersagli senza stato procedurale", () => {
++    expect(d({ role: "victim_or_target", legal_status: "not_applicable" }).outcome).toBe("publish");
++    expect(d({ role: "victim_or_target", legal_status: "charged" }).reasons).toContain(
++      "role_status_mismatch",
++    );
++  });
++  it.each([
++    [{ link_origin: "graph_derived" }, "graph_derived_link"],
++    [{ identity: "ambiguous" }, "ambiguous_identity"],
++    [{ name_as_published: false }, "name_beyond_source"],
++    [{ asserted_by: null }, "missing_attribution"],
++    [{ verifier: "provider-a" }, "no_independent_verifier"],
++    [{ verifier: null }, "no_independent_verifier"],
++    [{ basis: "press_only" }, "legal_status_without_official_act"],
++    [{ act_wording: null }, "incomplete_act"],
++    [{ denial: "not_searched" }, "denial_not_searched"],
++    [{ minor_or_relative: true }, "minor_or_relative"],
++    [{ checked_at: null }, "never_checked"],
++    [{ checked_at: "2027-01-05" }, "future_check_date"],
++    [{ act_date: "2027-01-05" }, "future_act_date"],
++  ] as [Partial<PersonClaim>, string][])("trattiene %o", (p, reason) => {
++    const r = d(p);
++    expect(r.outcome).toBe("hold");
++    expect(r.reasons).toContain(reason);
++  });
++  it("gradua il controllo scaduto: regolare, avviso, sospensione", () => {
++    const p = { legal_status: "charged", checked_at: "2026-12-01" } as const;
++    expect(d(p, "2026-12-15").outcome).toBe("publish");
++    expect(d(p, "2026-12-16")).toMatchObject({ outcome: "publish_notice", indexable: false });
++    expect(d(p, "2026-12-29").outcome).toBe("publish_notice");
++    expect(d(p, "2026-12-30").outcome).toBe("suspend");
++  });
++  it("non sospende mai per scadenza un fatto definitivo", () => {
++    expect(d({ checked_at: "2020-01-01" }).outcome).toBe("publish_notice");
++  });
++  it("sospende solo per una contestazione documentata", () => {
++    expect(d({ objection: "received" }).outcome).toBe("publish_notice");
++    expect(d({ objection: "documented" }).outcome).toBe("suspend");
++  });
++});
