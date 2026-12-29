@@ -37,6 +37,78 @@ export type StatisticalMethodId = (typeof STATISTICAL_METHODS)[number];
 export const GATE_OUTCOMES = ["activated", "blocked", "unsuitable"] as const;
 export type GateOutcome = (typeof GATE_OUTCOMES)[number];
 
+export const DEFAULT_READINESS_THRESHOLDS: Readonly<{
+  max_missing_period_ratio: number;
+  max_source_discontinuities: number;
+  min_usable_observations: number;
+  min_observed_cycles: number;
+  max_collection_criteria_changes: number;
+  min_test_observations: number;
+}> = Object.freeze({
+  max_missing_period_ratio: 0.1,
+  max_source_discontinuities: 1,
+  min_usable_observations: 30,
+  min_observed_cycles: 2,
+  max_collection_criteria_changes: 0,
+  min_test_observations: 12,
+});
+
+/**
+ * Return explicit violation messages for any threshold more permissive than `baseline`
+ * (defaults to `DEFAULT_READINESS_THRESHOLDS`).
+ */
+export function findPermissiveThresholdViolations(
+  thresholds: {
+    max_missing_period_ratio: number;
+    max_source_discontinuities: number;
+    min_usable_observations: number;
+    min_observed_cycles: number;
+    max_collection_criteria_changes: number;
+    min_test_observations: number;
+  },
+  baseline: {
+    max_missing_period_ratio: number;
+    max_source_discontinuities: number;
+    min_usable_observations: number;
+    min_observed_cycles: number;
+    max_collection_criteria_changes: number;
+    min_test_observations: number;
+  } = DEFAULT_READINESS_THRESHOLDS,
+): string[] {
+  const violations: string[] = [];
+  if (thresholds.max_missing_period_ratio > baseline.max_missing_period_ratio) {
+    violations.push(
+      `max_missing_period_ratio (${thresholds.max_missing_period_ratio}) is more permissive than strict maximum (${baseline.max_missing_period_ratio})`,
+    );
+  }
+  if (thresholds.max_source_discontinuities > baseline.max_source_discontinuities) {
+    violations.push(
+      `max_source_discontinuities (${thresholds.max_source_discontinuities}) is more permissive than strict maximum (${baseline.max_source_discontinuities})`,
+    );
+  }
+  if (thresholds.min_usable_observations < baseline.min_usable_observations) {
+    violations.push(
+      `min_usable_observations (${thresholds.min_usable_observations}) is more permissive than strict minimum (${baseline.min_usable_observations})`,
+    );
+  }
+  if (thresholds.min_observed_cycles < baseline.min_observed_cycles) {
+    violations.push(
+      `min_observed_cycles (${thresholds.min_observed_cycles}) is more permissive than strict minimum (${baseline.min_observed_cycles})`,
+    );
+  }
+  if (thresholds.max_collection_criteria_changes > baseline.max_collection_criteria_changes) {
+    violations.push(
+      `max_collection_criteria_changes (${thresholds.max_collection_criteria_changes}) is more permissive than strict maximum (${baseline.max_collection_criteria_changes})`,
+    );
+  }
+  if (thresholds.min_test_observations < baseline.min_test_observations) {
+    violations.push(
+      `min_test_observations (${thresholds.min_test_observations}) is more permissive than strict minimum (${baseline.min_test_observations})`,
+    );
+  }
+  return violations;
+}
+
 export const ReadinessThresholdsSchema = z
   .strictObject({
     max_missing_period_ratio: z
@@ -70,18 +142,56 @@ export const ReadinessThresholdsSchema = z
       .positive()
       .describe("Minimum observations required in an independent validation period."),
   })
+  .superRefine((t, ctx) => {
+    if (t.max_missing_period_ratio > DEFAULT_READINESS_THRESHOLDS.max_missing_period_ratio) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["max_missing_period_ratio"],
+        message: `max_missing_period_ratio (${t.max_missing_period_ratio}) cannot be more permissive than default maximum (${DEFAULT_READINESS_THRESHOLDS.max_missing_period_ratio}).`,
+      });
+    }
+    if (t.max_source_discontinuities > DEFAULT_READINESS_THRESHOLDS.max_source_discontinuities) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["max_source_discontinuities"],
+        message: `max_source_discontinuities (${t.max_source_discontinuities}) cannot be more permissive than default maximum (${DEFAULT_READINESS_THRESHOLDS.max_source_discontinuities}).`,
+      });
+    }
+    if (t.min_usable_observations < DEFAULT_READINESS_THRESHOLDS.min_usable_observations) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["min_usable_observations"],
+        message: `min_usable_observations (${t.min_usable_observations}) cannot be more permissive than default minimum (${DEFAULT_READINESS_THRESHOLDS.min_usable_observations}).`,
+      });
+    }
+    if (t.min_observed_cycles < DEFAULT_READINESS_THRESHOLDS.min_observed_cycles) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["min_observed_cycles"],
+        message: `min_observed_cycles (${t.min_observed_cycles}) cannot be more permissive than default minimum (${DEFAULT_READINESS_THRESHOLDS.min_observed_cycles}).`,
+      });
+    }
+    if (
+      t.max_collection_criteria_changes >
+      DEFAULT_READINESS_THRESHOLDS.max_collection_criteria_changes
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["max_collection_criteria_changes"],
+        message: `max_collection_criteria_changes (${t.max_collection_criteria_changes}) cannot be more permissive than default maximum (${DEFAULT_READINESS_THRESHOLDS.max_collection_criteria_changes}).`,
+      });
+    }
+    if (t.min_test_observations < DEFAULT_READINESS_THRESHOLDS.min_test_observations) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["min_test_observations"],
+        message: `min_test_observations (${t.min_test_observations}) cannot be more permissive than default minimum (${DEFAULT_READINESS_THRESHOLDS.min_test_observations}).`,
+      });
+    }
+  })
   .describe("Quantitative thresholds for the 6-criterion Data Readiness Gate.");
 
 export type ReadinessThresholds = z.infer<typeof ReadinessThresholdsSchema>;
-
-export const DEFAULT_READINESS_THRESHOLDS: ReadinessThresholds = {
-  max_missing_period_ratio: 0.1,
-  max_source_discontinuities: 1,
-  min_usable_observations: 30,
-  min_observed_cycles: 2,
-  max_collection_criteria_changes: 0,
-  min_test_observations: 12,
-};
 
 export const ReadinessGateInputSchema = z
   .strictObject({
@@ -222,6 +332,9 @@ export const ReadinessGateDecisionSchema = z
     elapsed_months_sufficient_alone: z
       .literal(false)
       .describe("Invariant guarantee that elapsed time alone never activates a method."),
+    thresholds: ReadinessThresholdsSchema.describe(
+      "Quantitative readiness thresholds enforced for this decision (never more permissive than defaults).",
+    ),
     criteria: z
       .array(CriterionCheckSchema)
       .length(READINESS_CRITERIA.length)
@@ -481,6 +594,7 @@ export function evaluateReadinessGate(
     activated: allPassed,
     administrative_minimum_met: administrativeMinimumMet,
     elapsed_months_sufficient_alone: false,
+    thresholds: t,
     criteria,
     failed_criteria: failedCriteria,
     unsuitability_report: unsuitabilityReport,
@@ -489,17 +603,33 @@ export function evaluateReadinessGate(
 
 /**
  * Runtime validation and binding check for a Data Readiness Gate decision.
- * Enforces schema integrity, the 12-month minimum, and exact method + dataset + revision binding.
+ * Enforces schema integrity, non-permissive thresholds, the 12-month minimum,
+ * and exact method + dataset + revision binding.
  */
 export function verifyReadinessGateDecision(params: {
   decision: unknown;
   expected_method: StatisticalMethodId;
   expected_dataset_id: string;
   expected_dataset_revision: string;
+  required_thresholds?: ReadinessThresholds;
 }): ReadinessGateDecision {
   const decision = ReadinessGateDecisionSchema.parse(params.decision);
   const expectedDatasetId = z.string().trim().min(1).parse(params.expected_dataset_id);
   const expectedDatasetRevision = z.string().trim().min(1).parse(params.expected_dataset_revision);
+  const requiredThresholds =
+    params.required_thresholds !== undefined
+      ? ReadinessThresholdsSchema.parse(params.required_thresholds)
+      : DEFAULT_READINESS_THRESHOLDS;
+
+  const thresholdViolations = findPermissiveThresholdViolations(
+    decision.thresholds,
+    requiredThresholds,
+  );
+  if (thresholdViolations.length > 0) {
+    throw new Error(
+      `Readiness gate thresholds are more permissive than required: ${thresholdViolations.join("; ")}.`,
+    );
+  }
 
   if (decision.method !== params.expected_method) {
     throw new Error(

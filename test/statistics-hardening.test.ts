@@ -4,6 +4,7 @@ import {
   analyzeIncidentCampaignSignals,
   backtestSequentialFalseAlarmRate,
   computeAalenJohansenAttributionTiming,
+  DEFAULT_READINESS_THRESHOLDS,
   estimateCaptureRecapture,
   evaluateHawkesProcess,
   evaluateReadinessGate,
@@ -18,6 +19,7 @@ import {
   runKulldorffSpaceTimeScan,
   runSequentialDetection,
   runZeroLeakageHistoricalCheck,
+  verifyReadinessGateDecision,
 } from "../src/statistics/index.ts";
 
 const DEFAULT_DATASET_ID = "pilot-gnss-baltic";
@@ -53,10 +55,10 @@ function makeBaseScenarioParams(): Parameters<typeof runEndToEndScenario>[0] {
     scenario_id: "SCEN-REG-01",
     stage_expectations: {
       acquisition: { expected: "ok", observed: "ok", record_ids: ["A"] },
-      discovery: { expected: "ok", observed: "ok", record_ids: ["D1"] },
-      verification: { expected: "ok", observed: "ok", record_ids: ["V1"] },
-      retraction: { expected: "ok", observed: "ok", record_ids: ["RET1"] },
-      publication: { expected: "ok", observed: "ok", record_ids: ["PUB1"] },
+      discovery: { expected: "ok", observed: "ok", record_ids: ["A"] },
+      verification: { expected: "ok", observed: "ok", record_ids: ["A"] },
+      retraction: { expected: "ok", observed: "ok", record_ids: [] },
+      publication: { expected: "ok", observed: "ok", record_ids: ["A"] },
     },
     interrupt_after_stage: "verification",
     as_of: "2026-03-01T00:00:00Z",
@@ -303,6 +305,121 @@ describe("B1 regression (D05): PK-38 rejects each negative case separately", () 
         evaluated_ids: ["DUP"],
       }),
     ).toThrow(/duplicate corpus record/i);
+  });
+
+  it("rejects unknown (GHOST), future, and retracted stage record_ids against corpus and as_of", () => {
+    const base = makeBaseScenarioParams();
+
+    // (1a) GHOST in all stages must fail closure
+    const ghostAllStages = runEndToEndScenario({
+      ...base,
+      stage_expectations: {
+        acquisition: { expected: "ok", observed: "ok", record_ids: ["GHOST"] },
+        discovery: { expected: "ok", observed: "ok", record_ids: ["GHOST"] },
+        verification: { expected: "ok", observed: "ok", record_ids: ["GHOST"] },
+        retraction: { expected: "ok", observed: "ok", record_ids: ["GHOST"] },
+        publication: { expected: "ok", observed: "ok", record_ids: ["GHOST"] },
+      },
+    });
+    expect(ghostAllStages.package_closable).toBe(false);
+    expect(ghostAllStages.stage_record_check.consistent).toBe(false);
+    expect(ghostAllStages.stage_record_check.unknown_stage_ids).toEqual(["GHOST"]);
+
+    // (1b) GHOST only in publication must fail closure
+    const ghostPublication = runEndToEndScenario({
+      ...base,
+      stage_expectations: {
+        ...base.stage_expectations,
+        publication: { expected: "ok", observed: "ok", record_ids: ["GHOST"] },
+      },
+    });
+    expect(ghostPublication.package_closable).toBe(false);
+    expect(ghostPublication.stage_record_check.consistent).toBe(false);
+    expect(ghostPublication.stage_record_check.unknown_stage_ids).toEqual(["GHOST"]);
+
+    // (1c) Future record in a stage (including publication) must fail closure
+    const corpusWithFuture = [...base.corpus, { id: "FUT-1", observed_at: "2026-04-01T00:00:00Z" }];
+    const futureInPublication = runEndToEndScenario({
+      ...base,
+      corpus: corpusWithFuture,
+      stage_expectations: {
+        ...base.stage_expectations,
+        publication: { expected: "ok", observed: "ok", record_ids: ["FUT-1"] },
+      },
+    });
+    expect(futureInPublication.package_closable).toBe(false);
+    expect(futureInPublication.stage_record_check.consistent).toBe(false);
+    expect(futureInPublication.stage_record_check.future_stage_ids).toEqual(["FUT-1"]);
+
+    const futureInDiscovery = runEndToEndScenario({
+      ...base,
+      corpus: corpusWithFuture,
+      stage_expectations: {
+        ...base.stage_expectations,
+        discovery: { expected: "ok", observed: "ok", record_ids: ["FUT-1"] },
+      },
+    });
+    expect(futureInDiscovery.package_closable).toBe(false);
+    expect(futureInDiscovery.stage_record_check.consistent).toBe(false);
+    expect(futureInDiscovery.stage_record_check.future_stage_ids).toEqual(["FUT-1"]);
+
+    // (1d) Record retracted before as_of in publication must fail closure,
+    // while appearing in retraction stage (and not publication/evaluated_ids) remains valid
+    const corpusWithRetracted = [
+      ...base.corpus,
+      {
+        id: "R-RET",
+        observed_at: "2026-01-20T00:00:00Z",
+        retracted_at: "2026-02-15T00:00:00Z",
+      },
+    ];
+    const retractedPublished = runEndToEndScenario({
+      ...base,
+      corpus: corpusWithRetracted,
+      stage_expectations: {
+        ...base.stage_expectations,
+        retraction: { expected: "ok", observed: "ok", record_ids: ["R-RET"] },
+        publication: { expected: "ok", observed: "ok", record_ids: ["R-RET"] },
+      },
+    });
+    expect(retractedPublished.package_closable).toBe(false);
+    expect(retractedPublished.stage_record_check.consistent).toBe(false);
+    expect(retractedPublished.stage_record_check.retracted_published_ids).toEqual(["R-RET"]);
+
+    const retractedNotPublished = runEndToEndScenario({
+      ...base,
+      corpus: corpusWithRetracted,
+      stage_expectations: {
+        acquisition: { expected: "ok", observed: "ok", record_ids: ["A", "R-RET"] },
+        discovery: { expected: "ok", observed: "ok", record_ids: ["A"] },
+        verification: { expected: "ok", observed: "ok", record_ids: ["A"] },
+        retraction: { expected: "ok", observed: "ok", record_ids: ["R-RET"] },
+        publication: { expected: "ok", observed: "ok", record_ids: ["A"] },
+      },
+    });
+    expect(retractedNotPublished.stage_record_check.consistent).toBe(true);
+    expect(retractedNotPublished.package_closable).toBe(true);
+  });
+
+  it("flags duplicate IDs in evaluated_ids instead of deduplicating silently", () => {
+    const base = makeBaseScenarioParams();
+
+    const directCheck = runZeroLeakageHistoricalCheck({
+      as_of: base.as_of,
+      corpus: base.corpus,
+      evaluated_ids: ["A", "A"],
+    });
+    expect(directCheck.leakage_free).toBe(false);
+    expect(directCheck.duplicate_evaluated_ids).toEqual(["A"]);
+    expect(directCheck.errors.some((e) => /duplicate/i.test(e) && e.includes("A"))).toBe(true);
+
+    const report = runEndToEndScenario({
+      ...base,
+      evaluated_ids: ["A", "A"],
+    });
+    expect(report.zero_leakage.leakage_free).toBe(false);
+    expect(report.zero_leakage.duplicate_evaluated_ids).toEqual(["A"]);
+    expect(report.package_closable).toBe(false);
   });
 });
 
@@ -597,6 +714,125 @@ describe("B1 regression (D06): Data Readiness Gate hardening", () => {
         ],
       }),
     ).toThrow(/dataset_revision mismatch/i);
+  });
+
+  it("rejects custom thresholds more permissive than defaults and records/verifies thresholds on decisions", () => {
+    const lowVolumeInput = {
+      method: "pk34_cusum_ewma" as const,
+      dataset_id: DEFAULT_DATASET_ID,
+      dataset_revision: DEFAULT_DATASET_REVISION,
+      elapsed_months: 14,
+      missing_period_ratio: 0.02,
+      source_discontinuities: 0,
+      denominator_present: true,
+      denominator_coherent: true,
+      usable_observations: 1,
+      observed_cycles: 0,
+      collection_criteria_changes: 0,
+      independent_test_period_available: true,
+      independent_test_observations: 18,
+    };
+
+    // Permissive custom thresholds (1 observation, 0 cycles) MUST NOT activate
+    expect(() =>
+      evaluateReadinessGate(lowVolumeInput, {
+        ...DEFAULT_READINESS_THRESHOLDS,
+        min_usable_observations: 1,
+        min_observed_cycles: 0,
+      }),
+    ).toThrow();
+
+    // Every single relaxed threshold dimension must also be rejected
+    expect(() =>
+      evaluateReadinessGate(lowVolumeInput, {
+        ...DEFAULT_READINESS_THRESHOLDS,
+        max_missing_period_ratio: 0.5,
+      }),
+    ).toThrow();
+    expect(() =>
+      evaluateReadinessGate(lowVolumeInput, {
+        ...DEFAULT_READINESS_THRESHOLDS,
+        max_source_discontinuities: 2,
+      }),
+    ).toThrow();
+    expect(() =>
+      evaluateReadinessGate(lowVolumeInput, {
+        ...DEFAULT_READINESS_THRESHOLDS,
+        max_collection_criteria_changes: 1,
+      }),
+    ).toThrow();
+    expect(() =>
+      evaluateReadinessGate(lowVolumeInput, {
+        ...DEFAULT_READINESS_THRESHOLDS,
+        min_test_observations: 1,
+      }),
+    ).toThrow();
+
+    // Stricter custom thresholds are allowed, recorded on the decision, and verified
+    const stricterThresholds = {
+      ...DEFAULT_READINESS_THRESHOLDS,
+      min_usable_observations: 50,
+      min_observed_cycles: 3,
+    };
+    const strictDecision = evaluateReadinessGate(
+      {
+        ...lowVolumeInput,
+        usable_observations: 60,
+        observed_cycles: 3,
+      },
+      stricterThresholds,
+    );
+    expect(strictDecision.activated).toBe(true);
+    expect(strictDecision.thresholds).toEqual(stricterThresholds);
+
+    const verified = verifyReadinessGateDecision({
+      decision: strictDecision,
+      expected_method: "pk34_cusum_ewma",
+      expected_dataset_id: DEFAULT_DATASET_ID,
+      expected_dataset_revision: DEFAULT_DATASET_REVISION,
+    });
+    expect(verified.thresholds).toEqual(stricterThresholds);
+
+    // Forged decision with permissive thresholds or missing thresholds is rejected by verifyReadinessGateDecision
+    expect(() =>
+      verifyReadinessGateDecision({
+        decision: {
+          ...strictDecision,
+          thresholds: {
+            ...DEFAULT_READINESS_THRESHOLDS,
+            min_usable_observations: 1,
+            min_observed_cycles: 0,
+          },
+        },
+        expected_method: "pk34_cusum_ewma",
+        expected_dataset_id: DEFAULT_DATASET_ID,
+        expected_dataset_revision: DEFAULT_DATASET_REVISION,
+      }),
+    ).toThrow();
+
+    const decisionWithoutThresholds = { ...strictDecision } as Record<string, unknown>;
+    delete decisionWithoutThresholds.thresholds;
+    expect(() =>
+      verifyReadinessGateDecision({
+        decision: decisionWithoutThresholds,
+        expected_method: "pk34_cusum_ewma",
+        expected_dataset_id: DEFAULT_DATASET_ID,
+        expected_dataset_revision: DEFAULT_DATASET_REVISION,
+      }),
+    ).toThrow();
+
+    // verifyReadinessGateDecision rejects a default-threshold decision when caller requires stricter thresholds
+    const defaultDecision = makePassingGate("pk34_cusum_ewma");
+    expect(defaultDecision.thresholds).toEqual(DEFAULT_READINESS_THRESHOLDS);
+    expect(() =>
+      verifyReadinessGateDecision({
+        decision: defaultDecision,
+        expected_method: "pk34_cusum_ewma",
+        expected_dataset_id: DEFAULT_DATASET_ID,
+        expected_dataset_revision: DEFAULT_DATASET_REVISION,
+        required_thresholds: stricterThresholds,
+      }),
+    ).toThrow(/more permissive than required/i);
   });
 });
 

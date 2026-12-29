@@ -148,18 +148,51 @@ export const ZeroLeakageCheckResultSchema = z
     unknown_ids: z
       .array(z.string().min(1))
       .describe("Evaluated IDs not present in the historical corpus (must be empty)."),
+    duplicate_evaluated_ids: z
+      .array(z.string().min(1))
+      .describe("Duplicate record IDs present in evaluated_ids (must be empty)."),
     errors: z
       .array(z.string().min(1))
-      .describe("Explicit rejection diagnostics for unknown, future, or retracted evaluated IDs."),
+      .describe(
+        "Explicit rejection diagnostics for unknown, future, retracted, or duplicate evaluated IDs.",
+      ),
     leakage_free: z
       .boolean()
       .describe(
-        "True iff evaluated_ids contains only admissible records (no future, unknown, or retracted IDs).",
+        "True iff evaluated_ids contains only unique admissible records (no future, unknown, retracted, or duplicate IDs).",
       ),
   })
   .describe("Zero-leakage historical check result.");
 
 export type ZeroLeakageCheckResult = z.infer<typeof ZeroLeakageCheckResultSchema>;
+
+export const StageRecordConsistencyResultSchema = z
+  .strictObject({
+    unknown_stage_ids: z
+      .array(z.string().min(1))
+      .describe("Stage record IDs not present in the historical corpus (must be empty)."),
+    future_stage_ids: z
+      .array(z.string().min(1))
+      .describe("Stage record IDs observed after as_of (must be empty)."),
+    retracted_published_ids: z
+      .array(z.string().min(1))
+      .describe(
+        "Record IDs retracted at or before as_of improperly present in publication (must be empty).",
+      ),
+    errors: z
+      .array(z.string().min(1))
+      .describe(
+        "Explicit diagnostics for unknown, future, or retracted published stage record IDs.",
+      ),
+    consistent: z
+      .boolean()
+      .describe(
+        "True iff all stage record IDs are known and non-future as of as_of, and publication contains no retracted record IDs.",
+      ),
+  })
+  .describe("Cross-check of scenario stage record_ids against the historical corpus and as_of.");
+
+export type StageRecordConsistencyResult = z.infer<typeof StageRecordConsistencyResultSchema>;
 
 export const InterruptionRecoveryResultSchema = z
   .strictObject({
@@ -197,6 +230,9 @@ export const ScenarioRunReportSchema = z
       "Cycle interruption and recovery verification.",
     ),
     zero_leakage: ZeroLeakageCheckResultSchema.describe("Historical zero-leakage verification."),
+    stage_record_check: StageRecordConsistencyResultSchema.describe(
+      "Stage record_ids validation against corpus and as_of cutoff.",
+    ),
     anomaly_register: z
       .array(AnomalyEntrySchema)
       .describe("Anomalies and corrective actions recorded during the run."),
@@ -211,27 +247,23 @@ export const ScenarioRunReportSchema = z
     package_closable: z
       .boolean()
       .describe(
-        "True when all stages match, recovery is idempotent, zero-leakage passes, and no severe anomaly remains open.",
+        "True when all stages match, recovery is idempotent, zero-leakage and stage record checks pass, and no severe anomaly remains open.",
       ),
   })
   .describe("Complete PK-38 scenario and advanced backtest report.");
 
 export type ScenarioRunReport = z.infer<typeof ScenarioRunReportSchema>;
 
-/**
- * Verify zero-leakage at a historical `as_of` cutoff against the admissible record set:
- * - Invalid dates throw an explicit error instead of being misclassified as future.
- * - Only records with `observed_at <= as_of` and not retracted as of `as_of` are admissible.
- * - Records retracted at or before `as_of` remain consultable (`consultable_retracted_ids`),
- *   but cannot be used as evidence in `evaluated_ids`.
- * - Unknown IDs not present in `corpus` produce an explicit error and fail the check.
- */
-export function runZeroLeakageHistoricalCheck(params: {
-  as_of: string;
-  corpus: HistoricalRecord[];
-  evaluated_ids: string[];
-}): ZeroLeakageCheckResult {
-  const cutoffMs = parseStrictIsoTimestamp(params.as_of, "as_of");
+interface HistoricalCorpusIndex {
+  corpusIds: Set<string>;
+  visibleIds: Set<string>;
+  admissibleIds: Set<string>;
+  consultableRetractedIds: Set<string>;
+  futureIds: Set<string>;
+}
+
+function indexHistoricalCorpus(asOf: string, corpus: HistoricalRecord[]): HistoricalCorpusIndex {
+  const cutoffMs = parseStrictIsoTimestamp(asOf, "as_of");
 
   const corpusIds = new Set<string>();
   const visibleIds = new Set<string>();
@@ -239,7 +271,7 @@ export function runZeroLeakageHistoricalCheck(params: {
   const consultableRetractedIds = new Set<string>();
   const futureIds = new Set<string>();
 
-  for (const rawRec of params.corpus) {
+  for (const rawRec of corpus) {
     const rec = HistoricalRecordSchema.parse(rawRec);
     if (corpusIds.has(rec.id)) {
       throw new Error(`Duplicate corpus record ID: "${rec.id}"`);
@@ -272,12 +304,38 @@ export function runZeroLeakageHistoricalCheck(params: {
     }
   }
 
+  return { corpusIds, visibleIds, admissibleIds, consultableRetractedIds, futureIds };
+}
+
+/**
+ * Verify zero-leakage at a historical `as_of` cutoff against the admissible record set:
+ * - Invalid dates throw an explicit error instead of being misclassified as future.
+ * - Only records with `observed_at <= as_of` and not retracted as of `as_of` are admissible.
+ * - Records retracted at or before `as_of` remain consultable (`consultable_retracted_ids`),
+ *   but cannot be used as evidence in `evaluated_ids`.
+ * - Unknown or duplicate IDs in `evaluated_ids` produce explicit errors and fail the check.
+ */
+export function runZeroLeakageHistoricalCheck(params: {
+  as_of: string;
+  corpus: HistoricalRecord[];
+  evaluated_ids: string[];
+}): ZeroLeakageCheckResult {
+  const { corpusIds, visibleIds, admissibleIds, consultableRetractedIds, futureIds } =
+    indexHistoricalCorpus(params.as_of, params.corpus);
+
+  const seenEvaluatedIds = new Set<string>();
+  const duplicateEvaluatedSet = new Set<string>();
   const leakedFutureSet = new Set<string>();
   const retractedEvaluatedSet = new Set<string>();
   const unknownSet = new Set<string>();
 
   for (const rawId of params.evaluated_ids) {
     const id = z.string().min(1).parse(rawId);
+    if (seenEvaluatedIds.has(id)) {
+      duplicateEvaluatedSet.add(id);
+    } else {
+      seenEvaluatedIds.add(id);
+    }
     if (admissibleIds.has(id)) {
       continue;
     }
@@ -293,6 +351,7 @@ export function runZeroLeakageHistoricalCheck(params: {
   const leakedFutureIds = [...leakedFutureSet];
   const retractedEvaluatedIds = [...retractedEvaluatedSet];
   const unknownIds = [...unknownSet];
+  const duplicateEvaluatedIds = [...duplicateEvaluatedSet];
 
   const errors: string[] = [];
   if (unknownIds.length > 0) {
@@ -310,6 +369,9 @@ export function runZeroLeakageHistoricalCheck(params: {
       `Retracted record ID(s) as of ${params.as_of} are consultable only and cannot be used as evidence: ${retractedEvaluatedIds.join(", ")}`,
     );
   }
+  if (duplicateEvaluatedIds.length > 0) {
+    errors.push(`Duplicate record ID(s) in evaluated_ids: ${duplicateEvaluatedIds.join(", ")}`);
+  }
 
   return ZeroLeakageCheckResultSchema.parse({
     as_of: params.as_of,
@@ -320,6 +382,7 @@ export function runZeroLeakageHistoricalCheck(params: {
     leaked_future_ids: leakedFutureIds,
     retracted_evaluated_ids: retractedEvaluatedIds,
     unknown_ids: unknownIds,
+    duplicate_evaluated_ids: duplicateEvaluatedIds,
     errors,
     leakage_free: errors.length === 0,
   });
@@ -424,6 +487,41 @@ export function runEndToEndScenario(params: {
     evaluated_ids: params.evaluated_ids,
   });
 
+  const corpusIndex = indexHistoricalCorpus(params.as_of, params.corpus);
+  const unknownStageSet = new Set<string>();
+  const futureStageSet = new Set<string>();
+  const retractedPublishedSet = new Set<string>();
+  const stageRecordErrors: string[] = [];
+
+  for (const step of steps) {
+    for (const id of step.record_ids) {
+      if (!corpusIndex.corpusIds.has(id)) {
+        unknownStageSet.add(id);
+        stageRecordErrors.push(
+          `Stage "${step.stage}" references unknown record ID not present in corpus: "${id}"`,
+        );
+      } else if (corpusIndex.futureIds.has(id)) {
+        futureStageSet.add(id);
+        stageRecordErrors.push(
+          `Stage "${step.stage}" references future record ID observed after as_of (${params.as_of}): "${id}"`,
+        );
+      } else if (step.stage === "publication" && corpusIndex.consultableRetractedIds.has(id)) {
+        retractedPublishedSet.add(id);
+        stageRecordErrors.push(
+          `Stage "publication" includes record ID retracted as of ${params.as_of}: "${id}"`,
+        );
+      }
+    }
+  }
+
+  const stageRecordCheck = StageRecordConsistencyResultSchema.parse({
+    unknown_stage_ids: [...unknownStageSet],
+    future_stage_ids: [...futureStageSet],
+    retracted_published_ids: [...retractedPublishedSet],
+    errors: stageRecordErrors,
+    consistent: stageRecordErrors.length === 0,
+  });
+
   const allMatched = steps.every((s) => s.matched);
   const anomalies = (params.anomalies ?? []).map((a) => AnomalyEntrySchema.parse(a));
   const excludedMethods = (params.excluded_methods ?? []).map((r) =>
@@ -438,6 +536,7 @@ export function runEndToEndScenario(params: {
     allMatched &&
     interruptionRecovery.idempotent_recovery &&
     zeroLeakage.leakage_free &&
+    stageRecordCheck.consistent &&
     openSevereAnomalyIds.length === 0;
 
   return ScenarioRunReportSchema.parse({
@@ -446,6 +545,7 @@ export function runEndToEndScenario(params: {
     all_stages_matched: allMatched,
     interruption_recovery: interruptionRecovery,
     zero_leakage: zeroLeakage,
+    stage_record_check: stageRecordCheck,
     anomaly_register: anomalies,
     open_severe_anomaly_ids: openSevereAnomalyIds,
     excluded_methods: excludedMethods,
