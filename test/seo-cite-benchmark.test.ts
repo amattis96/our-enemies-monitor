@@ -42,6 +42,7 @@ function validPageHtml(options: {
   includeXDefault?: boolean;
   extraBody?: string;
   extraHead?: string;
+  siteName?: string;
 }): string {
   const site = "https://amattis96.github.io";
   const base = "/our-enemies-monitor";
@@ -70,6 +71,7 @@ function validPageHtml(options: {
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta property="og:title" content="${title}" />
+    <meta property="og:site_name" content="${options.siteName ?? "Our Enemies Monitor"}" />
     ${ogImageTag}
     <link rel="canonical" href="${canonical}" />
     ${hreflangTags}
@@ -316,6 +318,112 @@ describe("PK-20: check-seo & SEO helpers", () => {
     expect(codes.has("invalid_jsonld")).toBe(true);
     expect(codes.has("broken_essential_link")).toBe(true);
     expect(codes.has("removed_url_without_redirect")).toBe(true);
+  });
+
+  describe("person profiles", () => {
+    const NOINDEX = `<meta name="robots" content="noindex" />`;
+    const personLd = (extra: Record<string, unknown> = {}) =>
+      JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Test Person",
+        ...extra,
+      });
+    const good = {
+      title: "T. P. · OEM",
+      siteName: "OEM",
+      extraHead: NOINDEX,
+      jsonLd: personLd(),
+      ogImage: "https://amattis96.github.io/our-enemies-monitor/og-default.png",
+    };
+
+    /** A valid person profile in both languages; `it` overrides the Italian page. */
+    function personDist(it: Partial<Parameters<typeof validPageHtml>[0]> = {}): string {
+      const dist = makeTempDist();
+      setupBaselineDist(dist);
+      const dataset = JSON.parse(readFileSync(path.join(dist, "data/v1/all.json"), "utf8"));
+      dataset.entities = [
+        { id: "P-1", kind: "person" },
+        { id: "ORG", kind: "organization" },
+      ];
+      writeDistFile(dist, "data/v1/all.json", JSON.stringify(dataset));
+      const pages = { "/entities/P-1/": it, "/en/entities/P-1/": {} };
+      for (const [sitePath, override] of Object.entries(pages)) {
+        writeDistFile(
+          dist,
+          `${sitePath.slice(1)}index.html`,
+          validPageHtml({ ...good, ...override, sitePath }),
+        );
+      }
+      return dist;
+    }
+    const audit = (dist: string) => {
+      const report = auditSeoDist({ distDir: dist });
+      return {
+        errors: report.errors.map((e) => `${e.code} ${e.location}`),
+        warnings: report.warnings
+          .filter((w) => w.location.includes("/entities/"))
+          .map((w) => w.code),
+      };
+    };
+
+    it("accepts unlisted profiles with a short title", () => {
+      expect(audit(personDist())).toEqual({ errors: [], warnings: [] });
+    });
+
+    it("requires noindex in each language, whatever the source of the person kind", () => {
+      const expected = ["person_page_indexable /entities/P-1/"];
+      expect(audit(personDist({ extraHead: "" })).errors).toEqual(expected);
+      // Known from the dataset only, then from the JSON-LD only.
+      expect(audit(personDist({ extraHead: "", jsonLd: "" })).errors).toEqual(expected);
+      const dist = personDist({ extraHead: "" });
+      rmSync(path.join(dist, "data/v1/all.json"));
+      expect(audit(dist).errors).toEqual(expected);
+      expect(
+        audit(personDist({ extraHead: `<meta name="robots" content="index, follow" />` })).errors,
+      ).toEqual(expected);
+      // The other way round, an equivalent directive is accepted.
+      expect(
+        audit(personDist({ extraHead: `<meta content="NOINDEX, follow" name="robots">` })).errors,
+      ).toEqual([]);
+    });
+
+    it("rejects the full project name in title, Open Graph and structured data", () => {
+      const expected = ["person_page_site_name /entities/P-1/"];
+      for (const override of [
+        { title: "Test Person · Our Enemies Monitor" },
+        { siteName: "Our Enemies Monitor" },
+        { jsonLd: personLd({ isPartOf: { "@type": "WebSite", name: "Our Enemies Monitor" } }) },
+      ]) {
+        expect(audit(personDist(override)).errors).toEqual(expected);
+      }
+    });
+
+    it("keeps unlisted pages out of the sitemap and noindex off every other page", () => {
+      const dist = personDist();
+      const loc = (sitePath: string) =>
+        `<url><loc>https://amattis96.github.io/our-enemies-monitor${sitePath}</loc></url>`;
+      writeDistFile(
+        dist,
+        "sitemap-0.xml",
+        `<urlset>${loc("/")}${loc("/en/entities/P-1/")}</urlset>`,
+      );
+      for (const sitePath of ["/entities/ORG/", "/en/entities/ORG/"]) {
+        writeDistFile(
+          dist,
+          `${sitePath.slice(1)}index.html`,
+          validPageHtml({
+            sitePath,
+            ogImage: good.ogImage,
+            ...(sitePath.startsWith("/en/") ? {} : { extraHead: NOINDEX }),
+          }),
+        );
+      }
+      expect(audit(dist).errors.sort()).toEqual([
+        "noindex_in_sitemap /en/entities/P-1/",
+        "unexpected_noindex /entities/ORG/",
+      ]);
+    });
   });
 
   it("computes content-based lastmod without wall-clock time", () => {
