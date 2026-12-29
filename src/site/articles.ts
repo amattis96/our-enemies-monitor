@@ -9,7 +9,7 @@ import {
 } from "../model/index.ts";
 import { type ArticleFile, readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts";
 import type { Issue } from "../pipeline/validate.ts";
-import { formatPredicate } from "./format.ts";
+import { formatPredicate, REVIEW_STATUS_LABELS } from "./format.ts";
 import { pick, textOf } from "./i18n.ts";
 import { publishedDataset } from "./publication.ts";
 import type { ReadModel } from "./read-model.ts";
@@ -152,7 +152,7 @@ export function linkedRecords(article: Article, model: ReadModel, lang: Language
         {
           collection: "relationships" as const,
           id,
-          label: `${model.nodeLabel(relation.subject, lang)} — ${formatPredicate(relation.predicate)} — ${model.nodeLabel(relation.object, lang)}`,
+          label: `${model.nodeLabel(relation.subject, lang)} — ${formatPredicate(relation.predicate)} — ${model.nodeLabel(relation.object, lang)}${relation.review.status === "ai_verified" ? ` · ${REVIEW_STATUS_LABELS.ai_verified[lang]}` : ""}`,
           path: `entities/${model.nodeKind(relation.subject) === "event" ? relation.object : relation.subject}/`,
         },
       ];

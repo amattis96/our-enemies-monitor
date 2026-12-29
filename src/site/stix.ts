@@ -13,6 +13,7 @@ import {
 } from "../model/index.ts";
 import { DEFAULT_REGISTER_PATH, suspendedRecordIds } from "../retractions/register.ts";
 import { exportCommit } from "./exports.ts";
+import { withAiNotice } from "./format.ts";
 import {
   type LaboratoryProjection,
   type PublicOpenQuestion,
@@ -72,6 +73,7 @@ export type StixRelationship = {
   x_oem_id: string;
   x_oem_relation_class: string;
   x_oem_evidence_level: Relationship["evidence_level"];
+  x_oem_review_status: Relationship["review"]["status"];
   x_oem_caveat: string | null;
 };
 
@@ -258,6 +260,7 @@ export function buildCyberStixBundle(
       x_oem_id: rel.id,
       x_oem_relation_class: rel.relation_class,
       x_oem_evidence_level: rel.evidence_level,
+      x_oem_review_status: rel.review.status,
       x_oem_caveat: rel.caveat ? (rel.caveat.en ?? rel.caveat.it) : null,
     });
   }
@@ -608,10 +611,13 @@ export function buildSituationRoom(
       date: r.valid_from ?? "N/D",
       hrefPath: `entities/${r.subject}/`,
       evidenceLevel: r.evidence_level,
-      caveat: r.caveat ?? {
-        it: `${r.evidence_level} · Relazione pubblica documentata`,
-        en: `${r.evidence_level} · Documented public relationship`,
-      },
+      caveat: withAiNotice(
+        r,
+        r.caveat ?? {
+          it: `${r.evidence_level} · Relazione pubblica documentata`,
+          en: `${r.evidence_level} · Documented public relationship`,
+        },
+      ),
     }));
 
   const europeanCountermeasures: SituationRoomCountermeasureSummary[] = publicEvents
