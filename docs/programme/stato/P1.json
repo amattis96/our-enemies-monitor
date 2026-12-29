@@ -1,14 +1,15 @@
 {
   "id": "P1",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 231,
   "head": "5e1d787377a29575f556351e944868bdd37707ee",
-  "updated_at": "2026-12-29T20:10:49.695Z",
+  "updated_at": "2026-12-29T20:17:53.339Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verified PR #231 on exact HEAD 5e1d787377a29575f556351e944868bdd37707ee: scope limited to P1 allowed files/tests/docs; CI check & evidence-diff green; independent build + check:seo (0 errors) + check:links (0 problems) + vitest (25/25) pass. Confirmed all 40 public person pages (20 IT + 20 EN) emit noindex, use OEM in title/og:title/og:site_name with clean JSON-LD, are absent from sitemap-0.xml, and stay indexed in Pagefind (40/40); all 364 non-person entity pages stay indexable and in sitemap; robots.txt allows /entities/. Adversarial checks confirmed EN missing-noindex and og:title full-name detection plus BASE_PATH='/' exclusion; non-blocking notes on sitemap trailing-slash normalization, multi-robots-tag parsing, and og:image:alt (deferred to A2B). PR body lists other indexable surfaces without names.",
     "patch_id": "4872929793be890d6416bb7c8dedb0ed808c54e5"
-  }
+  },
+  "merge": "1272a43f1206169a93348221686f6e68cd70a5a0"
 }
