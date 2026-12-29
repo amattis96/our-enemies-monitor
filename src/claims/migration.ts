@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Relationship } from "../model/schemas.ts";
-import type { REVIEW_STATUSES } from "../model/vocabularies.ts";
+import type { AI_REVIEW_STATUSES } from "../model/vocabularies.ts";
 
 /**
  * PK-06D: Progressive migration across three orthogonal dimensions:
@@ -54,7 +54,7 @@ export const MigrationState = z.strictObject({
 });
 export type MigrationState = z.infer<typeof MigrationState>;
 
-export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+export type ReviewStatus = (typeof AI_REVIEW_STATUSES)[number];
 
 /**
  * Maps existing M5 editorial states to PK-06D `evidentiary_verification` without

@@ -203,9 +203,10 @@
           "enum": [
             "imported_unreviewed",
             "needs_review",
-            "reviewed"
+            "reviewed",
+            "ai_verified"
           ],
-          "description": "Editorial review status of the record. imported_unreviewed is provisional, not verified. Definitions: vocabulary.json#/review_statuses."
+          "description": "Editorial review status of the entity. ai_verified is an AI verification, not human approval, and does not publish the record by itself. Definitions: vocabulary.json#/review_statuses."
         },
         "notes": {
           "type": "array",
@@ -258,7 +259,7 @@
         "notes"
       ],
       "additionalProperties": false,
-      "description": "Editorial review state of the record."
+      "description": "Editorial review state of the entity."
     },
     "provenance": {
       "type": "array",
