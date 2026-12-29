@@ -308,7 +308,7 @@
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "140100ae1cc460eefa6747565fae9e80748e3198",
+      "sha": "dad3ead4768c3dbeaa7b52c1ba23699e538546ce",
       "since": 1798409753,
       "status": "public_verified"
     },
@@ -343,10 +343,9 @@
       "status": "superseded"
     },
     "deploy:140100ae1cc460eefa6747565fae9e80748e3198": {
-      "run": 52474059721,
       "severity": "ok",
-      "since": 1798529870,
-      "status": "deployed"
+      "since": 1798551365,
+      "status": "superseded"
     },
     "deploy:15b24a45163a2d94b40655f4176cfb9d8c401ec5": {
       "severity": "ok",
@@ -782,6 +781,12 @@
       "severity": "ok",
       "since": 1798385512,
       "status": "superseded"
+    },
+    "deploy:dad3ead4768c3dbeaa7b52c1ba23699e538546ce": {
+      "run": 52531644401,
+      "severity": "ok",
+      "since": 1798551365,
+      "status": "deployed"
     },
     "deploy:dc404e9799904dacabcb19ff27f2c664e0322946": {
       "severity": "ok",
@@ -1318,10 +1323,9 @@
       "status": "closed"
     },
     "pr:222": {
-      "head": "31550a47d7973a137ec8eaed4961c5524620b6aa",
-      "severity": "pending",
-      "since": 1798522701,
-      "status": "review_or_merge"
+      "severity": "ok",
+      "since": 1798551365,
+      "status": "closed"
     },
     "pr:88": {
       "severity": "ok",
@@ -1368,8 +1372,8 @@
     },
     "proof:140100ae1cc460eefa6747565fae9e80748e3198": {
       "severity": "ok",
-      "since": 1798529870,
-      "status": "available"
+      "since": 1798551365,
+      "status": "superseded"
     },
     "proof:15b24a45163a2d94b40655f4176cfb9d8c401ec5": {
       "severity": "ok",
@@ -1805,6 +1809,11 @@
       "severity": "ok",
       "since": 1798385512,
       "status": "superseded"
+    },
+    "proof:dad3ead4768c3dbeaa7b52c1ba23699e538546ce": {
+      "severity": "ok",
+      "since": 1798551365,
+      "status": "available"
     },
     "proof:dc404e9799904dacabcb19ff27f2c664e0322946": {
       "severity": "ok",
@@ -2486,6 +2495,16 @@
       "since": 1798464859,
       "status": "superseded"
     },
+    "sync:217:dad3ead4768c3dbeaa7b52c1ba23699e538546ce:17a4caed1ee84791117777fcb44b03f7d170bcde": {
+      "attempts": 1,
+      "behind": 1,
+      "head": "17a4caed1ee84791117777fcb44b03f7d170bcde",
+      "next": 1798553165,
+      "pr": 217,
+      "severity": "pending",
+      "since": 1798551365,
+      "status": "reserved"
+    },
     "sync:217:e0814ef050981fb5ad6dbcedd0af48ba2cd5f6af:d4de43f3a0fba5c2cf87093bdc31a4c7fd49da7f": {
       "severity": "ok",
       "since": 1798472319,
@@ -2525,52 +2544,52 @@
   "status": {
     "blocks": [
       {
-        "hours": 124,
+        "hours": 130,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 100,
+        "hours": 106,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 39,
+        "hours": 45,
         "item": "A:2026-12-26",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 39,
+        "hours": 45,
         "item": "pr:187",
         "reason": "BLOCKED_EVIDENCE",
         "status": "blocked_review"
       },
       {
-        "hours": 22,
+        "hours": 28,
         "item": "pr:217",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 18,
+        "hours": 24,
         "item": "ART-0016",
         "reason": "",
         "status": "pr_open"
       },
       {
-        "hours": 4,
+        "hours": 10,
         "item": "A:2026-12-29",
         "reason": "",
         "status": "ready"
       },
       {
-        "hours": 2,
-        "item": "pr:222",
+        "hours": 0,
+        "item": "sync:217:dad3ead4768c3dbeaa7b52c1ba23699e538546ce:17a4caed1ee84791117777fcb44b03f7d170bcde",
         "reason": "",
-        "status": "review_or_merge"
+        "status": "reserved"
       }
     ],
     "candidates_waiting": 63,
@@ -2584,7 +2603,7 @@
     "protected_candidates": 30,
     "published_events": 18,
     "site": {
-      "commit": "140100ae1cc460eefa6747565fae9e80748e3198",
+      "commit": "dad3ead4768c3dbeaa7b52c1ba23699e538546ce",
       "status": "public_verified"
     },
     "sources_waiting": [],
