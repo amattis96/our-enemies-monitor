@@ -44,9 +44,21 @@ report and records that persistence was not available.
 
 ## Public summary
 
-`/stato` shows a compact summary of each stored manifest (status, timing,
-provider/model, versions, cost, non-sensitive errors) via
-`loadPublicRunManifests` (`src/engine/manifest.ts`).
+`/stato/` reads three registers and no number written by hand:
+
+- **Recorded runs:** every manifest in `docs/runs/manifests/`, through
+  `loadPublicRunManifests` (`src/engine/manifest.ts`): status, timing, versions.
+  An unreadable manifest fails the build, so the count is never lower than the
+  archive.
+- **Daily research and its gaps:** the `A:YYYY-MM-DD` rows of the register that
+  the Delivery supervisor keeps in `docs/automation/queue.json` on the branch
+  `automation/oem-state` (`src/runs/acquisition-days.ts`). CI fetches every
+  branch, so the page shows the register as it was at build time, with its
+  commit. Only the day, a known outcome and the PR number are read. Without the
+  branch (for example in a shallow clone) the page says that gaps were not
+  counted. A gap is a day whose search was not completed. It is not a missed
+  run: the task may have started and spent the slot on earlier work.
+- **Schedules:** `docs/automation/TASKS.md`, through `src/runs/cadences.ts`.
 
 ## Independent Missed-Run Detection
 
@@ -56,8 +68,15 @@ recorded `RunManifest` entries and emits `status: "missed"` manifests once the
 slot's grace window has elapsed. A started run is never `missed`.
 
 ```bash
-node src/cli/check-missed-runs.ts --dry-run
+pnpm check:missed-runs                 # last 7 days
+pnpm check:missed-runs --days 1 --now 2026-12-29T18:00:00Z
 ```
+
+By default the slots come from `docs/automation/TASKS.md` and the manifests from
+`docs/runs/manifests/`, where `pnpm runs:record` stores them. The output also
+lists the acquisition gaps. The command writes nothing: as long as few tasks
+file a manifest, a slot without one is an unrecorded run, not proof that the
+task never started. Record it as missed only after checking the task history.
 
 ## Cycle Prevention
 

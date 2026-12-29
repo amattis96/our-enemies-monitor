@@ -13,6 +13,7 @@ import {
 } from "../model/index.ts";
 import { DEFAULT_REGISTER_PATH, suspendedRecordIds } from "../retractions/register.ts";
 import { exportCommit } from "./exports.ts";
+import { REVIEW_STATUS_LABELS } from "./format.ts";
 import {
   type LaboratoryProjection,
   type PublicOpenQuestion,
@@ -537,6 +538,9 @@ export function buildSituationRoom(
     .filter((e) => e.record_type === "event" && e.review.status !== "needs_review")
     .sort((a, b) => b.date.start.localeCompare(a.date.start) || b.id.localeCompare(a.id));
 
+  // The site-wide label, so no section can describe the same status differently.
+  const reviewLabel = (e: Event) => REVIEW_STATUS_LABELS[e.review.status];
+
   const verifiedEvents: SituationRoomItem[] = publicEvents
     .filter(
       (e) => e.evidence_level === "E1" || e.evidence_level === "E2" || e.evidence_level === "E3",
@@ -548,32 +552,19 @@ export function buildSituationRoom(
       date: e.date.start,
       hrefPath: `events/${e.id}/`,
       evidenceLevel: e.evidence_level,
-      caveat:
-        e.review.status === "imported_unreviewed"
-          ? {
-              it: `${e.evidence_level ?? "N/D"} · Record importato non ancora rivisto`,
-              en: `${e.evidence_level ?? "N/A"} · Imported unreviewed record`,
-            }
-          : {
-              it: `${e.evidence_level ?? "N/D"} · Scheda evento rivista`,
-              en: `${e.evidence_level ?? "N/A"} · Reviewed event record`,
-            },
+      caveat: {
+        it: `${e.evidence_level ?? "N/D"} · ${reviewLabel(e).it}`,
+        en: `${e.evidence_level ?? "N/A"} · ${reviewLabel(e).en}`,
+      },
     }));
 
-  const reviewCaveat = (e: Event): LocalizedText =>
-    e.review.status === "reviewed"
-      ? { it: "Scheda rivista da un editore", en: "Editor-reviewed record" }
-      : {
-          it: "Record importato, non ancora rivisto: visibile in via provvisoria",
-          en: "Imported record, not yet reviewed: provisionally visible",
-        };
   const latestEvents: SituationRoomItem[] = publicEvents.slice(0, limit).map((e) => ({
     id: e.id,
     title: e.title,
     date: e.date.start,
     hrefPath: `events/${e.id}/`,
     evidenceLevel: e.evidence_level,
-    caveat: reviewCaveat(e),
+    caveat: reviewLabel(e),
   }));
 
   const dossiersCalendar: SituationRoomItem[] = publicEvents
