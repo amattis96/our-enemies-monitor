@@ -137,6 +137,196 @@
       },
       "description": "Quantified values; values from different universes are not comparable."
     },
+    "supplier_shares": {
+      "description": "Shares per supplier with period, denominator and unknown share, one entry per period. Absent when the source gives no shares.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "string",
+                "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+                "description": "Start date: YYYY, YYYY-MM or YYYY-MM-DD (no invented precision)."
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "End date with the same format, or null when unknown or none."
+              },
+              "precision": {
+                "type": "string",
+                "enum": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "description": "Precision of the start date (year, month or day). Definitions: vocabulary.json#/date_precisions."
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "precision"
+            ],
+            "additionalProperties": false,
+            "description": "Reference period of the shares, as stated by the source."
+          },
+          "denominator": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "object",
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Canonical Italian text. On divergence the Italian text prevails."
+                  },
+                  "en": {
+                    "description": "English translation; its status is in review.translations.en.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "it"
+                ],
+                "additionalProperties": false,
+                "description": "What 100% stands for: flow, product, importing area and whether by value or quantity."
+              },
+              "total": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Total the shares refer to, as given by the source; null when not given."
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "eur",
+                      "kg",
+                      "tonne",
+                      "terajoule",
+                      "count"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Unit of the total; null exactly when the total is null. Definitions: vocabulary.json#/denominator_units."
+              }
+            },
+            "required": [
+              "label",
+              "total",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "description": "Denominator of the shares."
+          },
+          "unknown_share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentage of the denominator with no identified supplier (0-100); 0 only when the source covers the whole."
+          },
+          "suppliers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "it": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Canonical Italian text. On divergence the Italian text prevails."
+                    },
+                    "en": {
+                      "description": "English translation; its status is in review.translations.en.",
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "it"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Supplier as identified by the source."
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO 3166-1 alpha-2 code of the supplying country; null when the source does not give it."
+                },
+                "economic_group": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Economic group the supplier belongs to, to add up shares of one group; null when not determined."
+                },
+                "share": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "Percentage of the denominator (0-100)."
+                }
+              },
+              "required": [
+                "name",
+                "country",
+                "economic_group",
+                "share"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Shares per supplier. A concentration is not a hostile intention."
+          }
+        },
+        "required": [
+          "period",
+          "denominator",
+          "unknown_share",
+          "suppliers"
+        ],
+        "additionalProperties": false
+      }
+    },
     "scope": {
       "type": "object",
       "properties": {

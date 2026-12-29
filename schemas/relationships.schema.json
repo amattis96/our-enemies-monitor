@@ -40,6 +40,70 @@
       ],
       "description": "Entity or event ID the subject is related to."
     },
+    "predicate_mapping": {
+      "description": "Reading of the predicate in the canonical taxonomy, separate from the original text. Absent when not examined.",
+      "type": "object",
+      "properties": {
+        "canonical_predicate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "PARTICIPATED_IN",
+                "CO_PRESENT_AT",
+                "FUNDED",
+                "CONTROLLED",
+                "OWNED",
+                "COLLABORATED_WITH",
+                "ACCUSED_OF",
+                "COMMISSIONED",
+                "POLITICALLY_SUPPORTED",
+                "COORDINATED_WITH",
+                "ATTRIBUTED_BY_AUTHORITY",
+                "SUPPLIED"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Canonical predicate faithful to the source, or null when none is. Definitions: vocabulary.json#/canonical_predicates."
+        },
+        "inverted": {
+          "type": "boolean",
+          "description": "True when the canonical statement reads from object to subject (an original passive such as SANCTIONED_BY); subject and object of the record never change."
+        },
+        "mapping_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Version of the canonical taxonomy used for the mapping."
+        },
+        "unmapped_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "no_faithful_predicate",
+                "ambiguous_original",
+                "ambiguous_direction",
+                "insufficient_source"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why no canonical predicate applies; null exactly when one is set. Definitions: vocabulary.json#/predicate_unmapped_reasons."
+        }
+      },
+      "required": [
+        "canonical_predicate",
+        "inverted",
+        "mapping_version",
+        "unmapped_reason"
+      ],
+      "additionalProperties": false
+    },
     "relation_class": {
       "type": "string",
       "enum": [
@@ -116,6 +180,17 @@
       ],
       "description": "Start of validity when stated by a source; null when unknown."
     },
+    "valid_from_absence": {
+      "description": "Why valid_from is null, once examined; never present together with a date. Absent when not examined. Definitions: vocabulary.json#/valid_from_absence_reasons.",
+      "type": "string",
+      "enum": [
+        "not_stated_by_source",
+        "conflicting_sources",
+        "source_unavailable",
+        "dated_by_event",
+        "not_applicable"
+      ]
+    },
     "valid_to": {
       "anyOf": [
         {
@@ -167,6 +242,206 @@
       ],
       "description": "Limits of the statement; a caveat that negates an inference must be kept with the relationship."
     },
+    "person_claims": {
+      "description": "Status of the statement for each natural person it touches, one entry per person. Absent when not yet recorded.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ID of the person entity the statement concerns."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "public_function",
+              "judicial_subject",
+              "designated",
+              "institutionally_attributed",
+              "documented_activity",
+              "victim_or_target"
+            ],
+            "description": "Role of the person in this statement; it may differ in another one. Definitions: vocabulary.json#/person_roles."
+          },
+          "legal_status": {
+            "type": "string",
+            "enum": [
+              "not_applicable",
+              "under_investigation",
+              "charged",
+              "convicted_not_final",
+              "convicted_final",
+              "acquitted",
+              "dismissed",
+              "time_barred",
+              "designation_active",
+              "designation_lifted"
+            ],
+            "description": "Exact status in the act, never a stronger or weaker one. Definitions: vocabulary.json#/legal_statuses."
+          },
+          "asserted_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Authority or publisher that states the fact, named in the text; null when unknown."
+          },
+          "link_origin": {
+            "type": "string",
+            "enum": [
+              "source_stated",
+              "graph_derived"
+            ],
+            "description": "Whether a source states the link or it was derived from the graph. Definitions: vocabulary.json#/link_origins."
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "official_act",
+              "independent_reporting",
+              "press_only"
+            ],
+            "description": "Kind of document behind it. Definitions: vocabulary.json#/person_claim_bases."
+          },
+          "independent_origins": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Number of distinct origins, not of articles: a relayed statement counts once."
+          },
+          "act_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Date of the act (YYYY-MM-DD); null when unknown."
+          },
+          "act_wording": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Offence or grounds as worded in the act; null when not acquired."
+          },
+          "jurisdiction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Jurisdiction of the act; null when unknown."
+          },
+          "identity": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "ambiguous"
+            ],
+            "description": "Whether the person is identified without a possible namesake. Definitions: vocabulary.json#/identity_states."
+          },
+          "name_as_published": {
+            "type": "boolean",
+            "description": "True when the name goes no further than the official source, which may shorten it."
+          },
+          "denial": {
+            "type": "string",
+            "enum": [
+              "recorded",
+              "none_found",
+              "not_searched"
+            ],
+            "description": "Whether a denial or reply was searched and found. Definitions: vocabulary.json#/denial_states."
+          },
+          "minor_or_relative": {
+            "type": "boolean",
+            "description": "True when the person is a minor or appears only as a relative of someone."
+          },
+          "checked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Day the status was last checked with the authority (YYYY-MM-DD); null when never."
+          },
+          "proposer": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Provider that proposed the statement."
+          },
+          "verifier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Provider that verified it, different from the proposer; null when not verified."
+          },
+          "objection": {
+            "type": "string",
+            "enum": [
+              "none",
+              "received",
+              "documented"
+            ],
+            "description": "Whether the person contests the statement. Definitions: vocabulary.json#/objection_states."
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "legal_status",
+          "asserted_by",
+          "link_origin",
+          "basis",
+          "independent_origins",
+          "act_date",
+          "act_wording",
+          "jurisdiction",
+          "identity",
+          "name_as_published",
+          "denial",
+          "minor_or_relative",
+          "checked_at",
+          "proposer",
+          "verifier",
+          "objection"
+        ],
+        "additionalProperties": false
+      }
+    },
     "sources": {
       "type": "array",
       "items": {
@@ -183,9 +458,10 @@
           "enum": [
             "imported_unreviewed",
             "needs_review",
-            "reviewed"
+            "reviewed",
+            "ai_verified"
           ],
-          "description": "Editorial review status of the record. imported_unreviewed is provisional, not verified. Definitions: vocabulary.json#/review_statuses."
+          "description": "Editorial review status of the relationship. ai_verified is an AI verification, not human approval, and does not publish the record by itself. Definitions: vocabulary.json#/review_statuses."
         },
         "notes": {
           "type": "array",
@@ -238,7 +514,7 @@
         "notes"
       ],
       "additionalProperties": false,
-      "description": "Editorial review state of the record."
+      "description": "Editorial review state of the relationship."
     },
     "provenance": {
       "type": "array",
