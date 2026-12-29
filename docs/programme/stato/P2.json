@@ -1,14 +1,15 @@
 {
   "id": "P2",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 234,
   "head": "6a9271c95f16e34bc675e5f263865a4f0315decf",
-  "updated_at": "2026-12-29T20:34:16.068Z",
+  "updated_at": "2026-12-29T20:36:21.062Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verified PR #234 diff, G2A dossier, reopened Doc. 419 para 1 and 2018-06-08 indictment para 30, and green CI (check + evidence-diff) on 6a9271c95f16e34bc675e5f263865a4f0315decf. All 12 person relationships have accurate IT/EN machine caveats without PII or tampering with provenance/predicate/evidence_level/review.status; G-0025 properly suspended via RET-001; G-0027 links existing WEB-EXT-127 (Doc. 419 para 1); inference registry entries are proposta; caveat rendering verified in site and exports. Non-blocking omissions: base EU regime numbers in G-0008/G-0009 and 2026-09-03 confiscation order in G-0446.",
     "patch_id": "7e30c9efaeaf1c07db664c86f7ad2116ef28c691"
-  }
+  },
+  "merge": "f90cabcc8cb9a9af678f1ff20186992efff48949"
 }
