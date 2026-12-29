@@ -1,8 +1,9 @@
 import { z } from "zod";
 import {
   buildUnsuitabilityReport,
-  type ReadinessGateDecision,
-  type UnsuitabilityReport,
+  ReadinessGateDecisionSchema,
+  UnsuitabilityReportSchema,
+  verifyReadinessGateDecision,
 } from "./readiness-gate.ts";
 
 export const BASELINE_MODEL_TYPES = ["poisson", "negative_binomial"] as const;
@@ -34,6 +35,16 @@ export type SequentialObservation = z.infer<typeof SequentialObservationSchema>;
 export const SequentialDetectionInputSchema = z
   .strictObject({
     domain: z.string().min(1).describe("Monitored domain identifier."),
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset identifier that must match gate_decision.dataset_id."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset revision that must match gate_decision.dataset_revision."),
     model_type: z
       .enum(BASELINE_MODEL_TYPES)
       .describe("Expected-frequency distribution: poisson or negative_binomial."),
@@ -59,9 +70,9 @@ export const SequentialDetectionInputSchema = z
       .describe(
         "Explicit repeated-testing / overlapping-window control. Naive Benjamini-Hochberg is forbidden.",
       ),
-    gate_decision: z
-      .custom<ReadinessGateDecision>()
-      .describe("Mandatory Data Readiness Gate decision."),
+    gate_decision: ReadinessGateDecisionSchema.describe(
+      "Mandatory runtime-validated Data Readiness Gate decision bound to pk34_cusum_ewma.",
+    ),
     observations: z
       .array(SequentialObservationSchema)
       .min(1)
@@ -115,14 +126,59 @@ export const SequentialDetectionResultSchema = z
     queue_items: z
       .array(SequentialQueueItemSchema)
       .describe("Internal queue items generated when ARL-calibrated thresholds are exceeded."),
-    unsuitability_report: z
-      .custom<UnsuitabilityReport>()
-      .nullable()
-      .describe("Unsuitability report when gate blocks execution."),
+    unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
+      "Unsuitability report when gate blocks execution.",
+    ),
   })
   .describe("PK-34 sequential detection output.");
 
 export type SequentialDetectionResult = z.infer<typeof SequentialDetectionResultSchema>;
+
+export const SequentialFalseAlarmBacktestResultSchema = z
+  .strictObject({
+    status: z
+      .enum(["evaluated", "non_evaluable"])
+      .describe("Whether false-alarm verification could be evaluated against control periods."),
+    evaluable: z
+      .boolean()
+      .describe("True iff result was executed and at least one control period matched."),
+    evaluated_periods: z
+      .number()
+      .int()
+      .nonnegative()
+      .describe("Number of distinct matched in-control periods."),
+    false_alarms: z
+      .number()
+      .int()
+      .nonnegative()
+      .describe("Number of false-alarm queue items raised in matched in-control periods."),
+    empirical_false_alarm_rate: z
+      .number()
+      .nonnegative()
+      .nullable()
+      .describe("Empirical false-alarm rate, or null when non-evaluable."),
+    declared_false_alarm_rate: z
+      .number()
+      .gt(0)
+      .lt(1)
+      .describe("Declared per-step false-alarm rate (1 / target_arl0)."),
+    within_tolerance: z
+      .boolean()
+      .nullable()
+      .describe(
+        "Whether empirical false-alarm rate is within tolerance, or null when non-evaluable.",
+      ),
+    reason: z
+      .string()
+      .min(1)
+      .nullable()
+      .describe("Explanation when status is non_evaluable, otherwise null."),
+  })
+  .describe("Out-of-sample false-alarm backtest result for PK-34.");
+
+export type SequentialFalseAlarmBacktestResult = z.infer<
+  typeof SequentialFalseAlarmBacktestResultSchema
+>;
 
 /**
  * Compute expected mean and variance for Poisson or Negative Binomial baseline
@@ -147,20 +203,26 @@ export function computeExpectedFrequency(params: {
 
 /**
  * Run gate-conditioned PK-34 expected-frequency baseline and ARL-calibrated CUSUM & EWMA.
- * Refuses to execute if Data Readiness Gate is not activated.
+ * Refuses to execute if Data Readiness Gate is invalid, mismatched, or not activated.
  */
 export function runSequentialDetection(
   rawInput: SequentialDetectionInput,
 ): SequentialDetectionResult {
   const input = SequentialDetectionInputSchema.parse(rawInput);
+  const gate = verifyReadinessGateDecision({
+    decision: input.gate_decision,
+    expected_method: "pk34_cusum_ewma",
+    expected_dataset_id: input.dataset_id,
+    expected_dataset_revision: input.dataset_revision,
+  });
 
-  if (!input.gate_decision.activated) {
+  if (!gate.activated) {
     const report =
-      input.gate_decision.unsuitability_report ??
+      gate.unsuitability_report ??
       buildUnsuitabilityReport({
         method: "pk34_cusum_ewma",
-        elapsed_months: 0,
-        failed_criteria: input.gate_decision.failed_criteria,
+        elapsed_months: gate.elapsed_months,
+        failed_criteria: gate.failed_criteria,
         rationale: "PK-34 sequential detection blocked by Data Readiness Gate.",
       });
 
@@ -256,26 +318,61 @@ export function runSequentialDetection(
 /**
  * Out-of-sample / no-leakage backtest for PK-34 verifying empirical false-alarm rate
  * on in-control periods against declared 1 / target_arl0.
+ * Returns `non_evaluable` whenever execution did not occur or no control periods match.
  */
 export function backtestSequentialFalseAlarmRate(params: {
   result: SequentialDetectionResult;
   in_control_periods: string[];
-}): {
-  evaluated_periods: number;
-  false_alarms: number;
-  empirical_false_alarm_rate: number;
-  declared_false_alarm_rate: number;
-  within_tolerance: boolean;
-} {
-  const inControlSet = new Set(params.in_control_periods);
-  const falseAlarms = params.result.queue_items.filter((q) => inControlSet.has(q.period)).length;
-  const evaluated = params.in_control_periods.length;
-  const empiricalRate = evaluated > 0 ? falseAlarms / evaluated : 0;
-  return {
+}): SequentialFalseAlarmBacktestResult {
+  const result = SequentialDetectionResultSchema.parse(params.result);
+
+  if (result.status !== "executed" || result.expected_series.length === 0) {
+    return SequentialFalseAlarmBacktestResultSchema.parse({
+      status: "non_evaluable",
+      evaluable: false,
+      evaluated_periods: 0,
+      false_alarms: 0,
+      empirical_false_alarm_rate: null,
+      declared_false_alarm_rate: result.declared_false_alarm_rate,
+      within_tolerance: null,
+      reason: "Sequential detection was not executed; false-alarm rate is non-evaluable.",
+    });
+  }
+
+  const observedPeriods = new Set(result.expected_series.map((p) => p.period));
+  const matchedInControlSet = new Set<string>();
+  for (const period of params.in_control_periods) {
+    if (observedPeriods.has(period)) {
+      matchedInControlSet.add(period);
+    }
+  }
+
+  const evaluated = matchedInControlSet.size;
+  if (evaluated === 0) {
+    return SequentialFalseAlarmBacktestResultSchema.parse({
+      status: "non_evaluable",
+      evaluable: false,
+      evaluated_periods: 0,
+      false_alarms: 0,
+      empirical_false_alarm_rate: null,
+      declared_false_alarm_rate: result.declared_false_alarm_rate,
+      within_tolerance: null,
+      reason:
+        "No matching in-control periods available in executed series; false-alarm verification is non-evaluable.",
+    });
+  }
+
+  const falseAlarms = result.queue_items.filter((q) => matchedInControlSet.has(q.period)).length;
+  const empiricalRate = falseAlarms / evaluated;
+
+  return SequentialFalseAlarmBacktestResultSchema.parse({
+    status: "evaluated",
+    evaluable: true,
     evaluated_periods: evaluated,
     false_alarms: falseAlarms,
     empirical_false_alarm_rate: Number(empiricalRate.toFixed(6)),
-    declared_false_alarm_rate: params.result.declared_false_alarm_rate,
-    within_tolerance: empiricalRate <= Math.max(params.result.declared_false_alarm_rate * 2, 0.05),
-  };
+    declared_false_alarm_rate: result.declared_false_alarm_rate,
+    within_tolerance: empiricalRate <= result.declared_false_alarm_rate * 2,
+    reason: null,
+  });
 }
