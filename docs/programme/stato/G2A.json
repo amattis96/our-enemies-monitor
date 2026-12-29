@@ -1,8 +1,14 @@
 {
   "id": "G2A",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "gemini",
   "pr": null,
   "artifact": "/Users/antoniomattis/oem-riservato/G2A",
-  "updated_at": "2026-12-29T19:48:30.697Z"
+  "updated_at": "2026-12-29T19:52:59.929Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "changes_requested",
+    "note": "Fonti riaperte: 8 relazioni su 12 confermate, comprese le due sospensioni proposte. Da correggere: G-0008 e G-0009 citano la proroga di un altro regime sanzionatorio (Dec. 2026/2258 modifica la 2024/2643, non la 2014/145) e lo stato attuale va provato con l'atto del 23 settembre 2026; G-0089 afferma un ricorso con denial_rebuttal.urls vuoto e contiene un dato da togliere in search_basis; G-0446 cita una confisca senza fonte; G-0026 estende al gruppo cio che i par. 2 e 4 attribuiscono alla campagna generale. Dettagli in ~/oem-riservato/G2A/REVISIONE-claude-1.md",
+    "patch_id": null
+  }
 }
