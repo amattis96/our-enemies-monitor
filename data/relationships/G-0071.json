@@ -12,7 +12,10 @@
   "valid_from": null,
   "valid_to": null,
   "primary_url": "https://www.whitehouse.gov/administration/",
-  "caveat": null,
+  "caveat": {
+    "it": "Incarico pubblico documentato dalla Casa Bianca, iniziato il 20 gennaio 2025: non indica alcuna condotta illecita o coordinamento con altri.",
+    "en": "Public office documented by the White House, begun on 20 January 2025: it does not indicate any wrongdoing or coordination with others."
+  },
   "sources": [
     "S05"
   ],
@@ -20,7 +23,14 @@
     "status": "imported_unreviewed",
     "notes": [
       "M5 2026-11-12 primary-source check: US White House documents office holder, not a covert act or illicit affiliation."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "602f198750c5005b",
+        "target_hash": "d7d517118bd436cf"
+      }
+    }
   },
   "provenance": [
     {

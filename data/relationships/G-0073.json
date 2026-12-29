@@ -12,7 +12,10 @@
   "valid_from": null,
   "valid_to": null,
   "primary_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
-  "caveat": null,
+  "caveat": {
+    "it": "Controllo indiretto documentato dai depositi di SpaceX presso la SEC (prospetto dell'11 giugno 2026 e relazione trimestrale firmata il 22 ottobre 2026): Musk controlla SpaceX, che dal 2 febbraio 2026 possiede xAI, che dal 28 marzo 2025 possiede X Holdings. Non è una proprietà diretta rimasta invariata dal 2022 e non dimostra un controllo politico né condotte illecite.",
+    "en": "Indirect control documented in SpaceX's SEC filings (prospectus of 11 June 2026 and quarterly report signed on 22 October 2026): Musk controls SpaceX, which has owned xAI since 2 February 2026, which has owned X Holdings since 28 March 2025. This is not direct ownership unchanged since 2022, and it does not show political control or unlawful conduct."
+  },
   "sources": [
     "S01",
     "S04"
@@ -22,7 +25,14 @@
     "notes": [
       "M5 2026-11-12 primary-source check: 2026 SEC issuer financial disclosure traces X Holdings via xAI to SpaceX group. Interpret control as corporate/voting structure, not unchanged direct ownership since 2022; exact indirect chain needs its own graph nodes.",
       "M5 correction: historical corporate acquisition TL-0031 is the relevant event, not Musk's 2025 AfD endorsement TL-0081."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "db66930d57fc7570",
+        "target_hash": "3610d9f1bec5270f"
+      }
+    }
   },
   "provenance": [
     {

@@ -186,6 +186,8 @@ export function computeCoverageAdjustedSeries(
 export function pilotDatasetToGateInput(params: {
   dataset: ObservationalPilotDataset;
   method: StatisticalMethodId;
+  dataset_id?: string;
+  dataset_revision: string;
   elapsed_months: number;
   expected_periods: number;
   observed_cycles: number;
@@ -206,6 +208,8 @@ export function pilotDatasetToGateInput(params: {
 
   return {
     method: params.method,
+    dataset_id: params.dataset_id ?? params.dataset.domain,
+    dataset_revision: params.dataset_revision,
     elapsed_months: params.elapsed_months,
     missing_period_ratio: Number(missingRatio.toFixed(4)),
     source_discontinuities: nonComparableCount,

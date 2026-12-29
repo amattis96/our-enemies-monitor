@@ -178,7 +178,7 @@ describe("counter-inference audit (FABLE A E4)", () => {
   it("annotates the paths of H06, H15 and H07 (3/3)", () => {
     const interrupted = (id: string) =>
       annotationsFor(audit, id).find((a) => a.origin.id === id)?.interrupted_at;
-    expect(interrupted("H06")).toEqual(["G-0087"]);
+    expect(interrupted("H06")).toEqual(["G-0087", "G-0086"]);
     expect(interrupted("H07")).toEqual(["G-0078", "G-0072"]);
     expect(interrupted("H15")).toEqual(["G-0429", "G-0427"]);
   });

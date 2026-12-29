@@ -12,7 +12,10 @@
   "valid_from": null,
   "valid_to": null,
   "primary_url": "https://www.justice.gov/archives/sco/file/1094156",
-  "caveat": null,
+  "caveat": {
+    "it": "Lo afferma Paul Manafort nei fatti ammessi davanti alla corte federale di Washington il 14 settembre 2018 (causa 1:17-cr-00201, documento 423). L'atto dice che l'Hapsburg Group faceva lobbying per l'Ucraina e per le politiche del suo governo; nomina il presidente Yanukovych come committente della campagna più ampia di Manafort, non del gruppo in modo specifico. Yanukovych non era imputato in quel procedimento e l'atto non dimostra una regia russa. Al 29 dicembre 2026 non abbiamo trovato smentite specifiche.",
+    "en": "This is stated by Paul Manafort in the facts he admitted before the federal court in Washington on 14 September 2018 (case 1:17-cr-00201, document 423). The filing says the Hapsburg Group lobbied for Ukraine and for its government's policies; it names President Yanukovych as a principal of Manafort's wider campaign, not of the group specifically. Yanukovych was not a defendant in that case and the filing does not show Russian direction. As of 29 December 2026 we found no specific denial."
+  },
   "sources": [
     "S01"
   ],
@@ -20,7 +23,14 @@
     "status": "imported_unreviewed",
     "notes": [
       "M5 2026-11-12 primary-source check: Court-filed admission describes lobbying for Yanukovych's Ukrainian government. This does not establish a Russian-state order."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "c3de343b39304604",
+        "target_hash": "636a7a95039242e1"
+      }
+    }
   },
   "provenance": [
     {
