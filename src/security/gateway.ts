@@ -120,6 +120,9 @@ function checkExportLeaks(
   return leaks;
 }
 
+/** Entities and relationships have no AI release protocol yet: `ai_verified` is still private there. */
+const UNRELEASED: ReadonlySet<string> = new Set(["needs_review", "ai_verified"]);
+
 /**
  * Single authorized private -> public publication gateway.
  * Fails closed (`passed: false`, `public_dataset: null`) if any check fails.
@@ -156,14 +159,14 @@ export function validatePublicationGateway(
     visible.events.every(
       (e) => e.review.status !== "needs_review" && e.timeline_status === "integrated",
     ) &&
-    visible.entities.every((e) => e.review.status !== "needs_review") &&
-    visible.relationships.every((r) => r.review.status !== "needs_review") &&
+    visible.entities.every((e) => !UNRELEASED.has(e.review.status)) &&
+    visible.relationships.every((r) => !UNRELEASED.has(r.review.status)) &&
     visible.hypotheses.every((h) => h.review.status !== "needs_review") &&
     visible.exposures.every((x) => x.review.status !== "needs_review");
 
   if (!visibilityEnforced) {
     errors.push(
-      "Non-publishable record (needs_review or non-integrated) survived publication filter.",
+      "Non-publishable record (needs_review, unreleased ai_verified or non-integrated) survived publication filter.",
     );
   }
 
