@@ -131,6 +131,7 @@ jobs:
           echo "$dir" >> "$GITHUB_PATH"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # queue entries and exits per day in ops/status.py
           persist-credentials: false
       - name: Allow Pages propagation after deployment
         if: github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/ci.yml' && github.event.workflow_run.conclusion == 'success'
