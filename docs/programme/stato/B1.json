@@ -1,8 +1,14 @@
 {
   "id": "B1",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "gemini",
   "pr": 229,
   "head": "8dc947f15a330ca0e601a91be83b3490d4a2815b",
-  "updated_at": "2026-12-29T19:53:40.849Z"
+  "updated_at": "2026-12-29T19:55:24.339Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "changes_requested",
+    "note": "I casi indicati in PK-38 e nel cancello passano (22 test, typecheck, CI verde); decisione Hawkes su CUSUM, mesi NaN e data 2026-02-30 respinti; valore soppresso null. Con 9 prove aggiuntive la regola D05/D06 resta pero aggirabile: (1) src/statistics/scenarios.ts, runEndToEndScenario: record_ids delle fasi non sono confrontati con corpus e as_of. Con GHOST in tutte le fasi, oppure un record ritirato prima di as_of nella fase publication, package_closable resta true. Almeno gli ID pubblicati devono essere noti, non futuri e non ritirati. (2) stesso file, runZeroLeakageHistoricalCheck: evaluated_ids [A, A] e deduplicato in silenzio e package_closable resta true; segnalare il duplicato. (3) src/statistics/readiness-gate.ts, evaluateReadinessGate: soglie personalizzate piu permissive (1 osservazione, 0 cicli) danno activated true e la decisione non registra le soglie. Vietare soglie piu lasche dei default oppure registrarle e verificarle in verifyReadinessGateDecision. Un test per ciascun punto.",
+    "patch_id": "e03d3cee9d73665526c652fd99751718ad09b96d"
+  }
 }
