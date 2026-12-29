@@ -1,14 +1,15 @@
 {
   "id": "A1",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 232,
   "head": "56874bb509f7bb0f880f0650a7f7647e48c9f6a7",
-  "updated_at": "2026-12-29T20:13:21.710Z",
+  "updated_at": "2026-12-29T20:26:45.405Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Independent Neon review of PR #232 at 56874bb509f7bb0f880f0650a7f7647e48c9f6a7: CI check and evidence-diff green; 28 files within A1 scope and directly linked tests/CLIs/docs (zero data/ edits, control-plane touches disclosed). Verified on exact HEAD: D08 history test passes with polluted GIT_DIR/GIT_WORK_TREE/GIT_INDEX_FILE (5/5); D01-D04 vitest suites (25/25), check:readme (0 errors), check:engine-manifest (ok), and ops/test_status.py (6/6) pass; ops/status.py sums to 262 events (147 baseline, 20 published, 57 publishable, 4 ineligible, 30 protected, 4 historical, 0 unclassified) and counts daily flow even across --no-ff merge commits while returning None on shallow clones. Built IT/EN HTML confirms /stato/ shows 23/24 Dec gaps from origin/automation/oem-state, run C-20261220T122245Z, snap-2026-11-25-init, Task E paused and TASKS.md schedules; /situazione/ uses uniform Verificato da IA / AI-verified (not human-reviewed) with 0 leaked needs_review IDs. Non-blocking notes: DST spring-forward 2027-03-28 yields duplicate Task B slot_id in src/runs/cadences.ts, and a future reviewed baseline TL-* event would fall under published in ops/status.py.",
     "patch_id": "dc48255438b004c79bb541b6ff29eb59435d2c1e"
-  }
+  },
+  "merge": "b0c28736a2e274c7a8a8a0e88b91388caf4c58f0"
 }
