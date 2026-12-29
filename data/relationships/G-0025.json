@@ -12,15 +12,26 @@
   "valid_from": null,
   "valid_to": null,
   "primary_url": "https://www.justice.gov/archives/sco/file/1094156",
-  "caveat": null,
+  "caveat": {
+    "it": "Relazione sospesa: la fonte collegata non la sostiene. I fatti ammessi da Paul Manafort il 14 settembre 2018 (causa 1:17-cr-00201, documento 423) attribuiscono a Manafort l'ingaggio dell'Hapsburg Group e nei paragrafi dedicati non citano Gates. L'atto d'accusa dell'8 giugno 2018 contro Manafort dice che lo fece con l'assistenza di Gates, ma è un'accusa e non parla di un ruolo di organizzatore. Nessuno dei due atti dimostra un mandato russo.",
+    "en": "Suspended relationship: the linked source does not support it. The facts admitted by Paul Manafort on 14 September 2018 (case 1:17-cr-00201, document 423) attribute the retention of the Hapsburg Group to Manafort and do not mention Gates in the paragraphs about it. The indictment of 8 June 2018 against Manafort says he did so with Gates's assistance, but that is an allegation and does not describe an organiser's role. Neither filing shows a Russian mandate."
+  },
   "sources": [
     "S01"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "M5 2026-11-12 primary-source check: Plea statement identifies Gates' participation; source is Manafort's admitted factual statement, not a separate Gates verdict on this specific edge."
-    ]
+      "M5 2026-11-12 primary-source check: Plea statement identifies Gates' participation; source is Manafort's admitted factual statement, not a separate Gates verdict on this specific edge.",
+      "2026-12-29 (AI-assisted): suspended through RET-001. The M5 note above is not supported: document 423 mentions Gates in paragraph 1 and for Companies A and B, not in the Hapsburg Group paragraphs 9-13. The superseding indictment of 8 June 2018, paragraph 30 (https://www.justice.gov/archives/sco/page/file/1070326/dl), alleges only assistance."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "65e40da2ff0bef7b",
+        "target_hash": "d0314ab742083b66"
+      }
+    }
   },
   "provenance": [
     {

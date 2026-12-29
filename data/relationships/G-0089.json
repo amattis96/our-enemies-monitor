@@ -13,7 +13,10 @@
   "valid_from": null,
   "valid_to": null,
   "primary_url": "https://home.treasury.gov/news/press-releases/jy0841",
-  "caveat": null,
+  "caveat": {
+    "it": "Lo afferma l'OFAC, l'ufficio sanzioni del Tesoro statunitense, nella notifica di blocco del 30 giugno 2022: Suleiman Kerimov ha un interesse patrimoniale in Heritage Trust. È una decisione amministrativa, non una condanna, e non dimostra la proprietà di altri veicoli o società come HAL9001 o SpaceX. La decisione è contestata in un ricorso federale presentato nel luglio 2025, ancora aperto al 29 dicembre 2026.",
+    "en": "This is stated by OFAC, the US Treasury's sanctions office, in its blocking notification of 30 June 2022: Suleiman Kerimov holds a property interest in Heritage Trust. It is an administrative decision, not a conviction, and does not show ownership of other vehicles or companies such as HAL9001 or SpaceX. The decision is contested in a federal lawsuit filed in July 2025, still open as of 29 December 2026."
+  },
   "sources": [
     "S01"
   ],
@@ -21,7 +24,14 @@
     "status": "imported_unreviewed",
     "notes": [
       "M5 2026-11-12 primary-source check: OFAC June 2022 determination of Kerimov's property interest in Heritage Trust, not an ownership claim over unrelated structures."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "c46111381fd6f162",
+        "target_hash": "1e0d4ce0fa9401fe"
+      }
+    }
   },
   "provenance": [
     {
