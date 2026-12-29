@@ -1,7 +1,7 @@
 {
   "id": "EXT-075",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-25",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S34 OEM-20261226-343] OEM-20261226-343 (S34). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-25; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Si data il bollettino, non l’inizio dei disservizi. Il dato riguarda edifici, non persone o famiglie. La stampa riprende dati locali e non costituisce un secondo censimento.",
-      "Sidecar note: DEC26-EVT-062. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-062. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=60f6c93d1135d514dec315a146c0485fb8a87211; date=2026-12-29; primary=WEB-EXT-215; crosscheck=WEB-EXT-216; risk=ordinary; basis=The district bulletin records the warming-point rollout and about 2,100 apartment buildings without heat, corroborated by Hromadske reporting on the earlier city update; limits=The event dates the district bulletin. The building count is an attributed city snapshot and has no independent census."
     ]
   },
   "provenance": []
