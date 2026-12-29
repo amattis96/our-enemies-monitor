@@ -1,8 +1,9 @@
 import { z } from "zod";
 import {
   buildUnsuitabilityReport,
-  type ReadinessGateDecision,
-  type UnsuitabilityReport,
+  ReadinessGateDecisionSchema,
+  UnsuitabilityReportSchema,
+  verifyReadinessGateDecision,
 } from "./readiness-gate.ts";
 
 // ---------------------------------------------------------------------------
@@ -30,11 +31,23 @@ export type CohortSubject = z.infer<typeof CohortSubjectSchema>;
 
 export const AalenJohansenInputSchema = z
   .strictObject({
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset identifier that must match gate_decision.dataset_id."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset revision that must match gate_decision.dataset_revision."),
     cohort_definition: z
       .string()
       .min(1)
       .describe("Explicit cohort inclusion criteria and time-zero definition."),
-    gate_decision: z.custom<ReadinessGateDecision>().describe("Data Readiness Gate decision."),
+    gate_decision: ReadinessGateDecisionSchema.describe(
+      "Runtime-validated Data Readiness Gate decision bound to pk36_aalen_johansen.",
+    ),
     subjects: z.array(CohortSubjectSchema).min(1).describe("Cohort observations."),
   })
   .describe("Input for PK-36 Aalen-Johansen competing-risks estimator.");
@@ -69,10 +82,9 @@ export const AalenJohansenResultSchema = z
         }),
       )
       .describe("Aalen-Johansen cumulative incidence trajectory."),
-    unsuitability_report: z
-      .custom<UnsuitabilityReport>()
-      .nullable()
-      .describe("Unsuitability report when gate blocks execution."),
+    unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
+      "Unsuitability report when gate blocks execution.",
+    ),
   })
   .describe("PK-36 Aalen-Johansen competing-risks output.");
 
@@ -87,8 +99,14 @@ export function computeAalenJohansenAttributionTiming(
   rawInput: AalenJohansenInput,
 ): AalenJohansenResult {
   const input = AalenJohansenInputSchema.parse(rawInput);
+  const gate = verifyReadinessGateDecision({
+    decision: input.gate_decision,
+    expected_method: "pk36_aalen_johansen",
+    expected_dataset_id: input.dataset_id,
+    expected_dataset_revision: input.dataset_revision,
+  });
 
-  if (!input.gate_decision.activated) {
+  if (!gate.activated) {
     return AalenJohansenResultSchema.parse({
       status: "blocked",
       estimator: "aalen_johansen_competing_risks",
@@ -96,11 +114,11 @@ export function computeAalenJohansenAttributionTiming(
       cohort_definition: input.cohort_definition,
       cumulative_incidence: [],
       unsuitability_report:
-        input.gate_decision.unsuitability_report ??
+        gate.unsuitability_report ??
         buildUnsuitabilityReport({
           method: "pk36_aalen_johansen",
-          elapsed_months: 0,
-          failed_criteria: input.gate_decision.failed_criteria,
+          elapsed_months: gate.elapsed_months,
+          failed_criteria: gate.failed_criteria,
           rationale: "Aalen-Johansen competing-risks blocked by Data Readiness Gate.",
         }),
     });
@@ -154,9 +172,21 @@ export function computeAalenJohansenAttributionTiming(
 
 export const CaptureRecaptureInputSchema = z
   .strictObject({
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset identifier that must match gate_decision.dataset_id."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset revision that must match gate_decision.dataset_revision."),
     phenomenon: z.string().min(1).describe("Bounded phenomenon scope."),
     territory: z.string().min(1).describe("Bounded territory scope."),
-    gate_decision: z.custom<ReadinessGateDecision>().describe("Data Readiness Gate decision."),
+    gate_decision: ReadinessGateDecisionSchema.describe(
+      "Runtime-validated Data Readiness Gate decision bound to pk36_capture_recapture.",
+    ),
     list_a_count: z.number().int().nonnegative().describe("Count observed in source list A."),
     list_b_count: z.number().int().nonnegative().describe("Count observed in source list B."),
     overlap_count: z.number().int().nonnegative().describe("Count observed in both lists."),
@@ -185,10 +215,9 @@ export const CaptureRecaptureResultSchema = z
         "Explicit caveat: genealogical independence of sources does not guarantee statistical independence of detection probabilities.",
       ),
     caveat: z.string().min(1).describe("Documented methodological caveat."),
-    unsuitability_report: z
-      .custom<UnsuitabilityReport>()
-      .nullable()
-      .describe("Unsuitability report when gate blocks execution."),
+    unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
+      "Unsuitability report when gate blocks execution.",
+    ),
   })
   .describe("PK-36 capture-recapture output.");
 
@@ -200,8 +229,14 @@ export type CaptureRecaptureResult = z.infer<typeof CaptureRecaptureResultSchema
  */
 export function estimateCaptureRecapture(rawInput: CaptureRecaptureInput): CaptureRecaptureResult {
   const input = CaptureRecaptureInputSchema.parse(rawInput);
+  const gate = verifyReadinessGateDecision({
+    decision: input.gate_decision,
+    expected_method: "pk36_capture_recapture",
+    expected_dataset_id: input.dataset_id,
+    expected_dataset_revision: input.dataset_revision,
+  });
 
-  if (!input.gate_decision.activated) {
+  if (!gate.activated) {
     return CaptureRecaptureResultSchema.parse({
       status: "blocked",
       phenomenon: input.phenomenon,
@@ -212,11 +247,11 @@ export function estimateCaptureRecapture(rawInput: CaptureRecaptureInput): Captu
       caveat:
         "Genealogical independence of sources does not guarantee statistical independence of detection probabilities; execution blocked by gate.",
       unsuitability_report:
-        input.gate_decision.unsuitability_report ??
+        gate.unsuitability_report ??
         buildUnsuitabilityReport({
           method: "pk36_capture_recapture",
-          elapsed_months: 0,
-          failed_criteria: input.gate_decision.failed_criteria,
+          elapsed_months: gate.elapsed_months,
+          failed_criteria: gate.failed_criteria,
           rationale: "Capture-recapture blocked by Data Readiness Gate.",
         }),
     });
@@ -263,7 +298,19 @@ export type CoOccurrenceEdgeInput = z.infer<typeof CoOccurrenceEdgeInputSchema>;
 
 export const CoOccurrenceInputSchema = z
   .strictObject({
-    gate_decision: z.custom<ReadinessGateDecision>().describe("Data Readiness Gate decision."),
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset identifier that must match gate_decision.dataset_id."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset revision that must match gate_decision.dataset_revision."),
+    gate_decision: ReadinessGateDecisionSchema.describe(
+      "Runtime-validated Data Readiness Gate decision bound to pk36_cooccurrence_null.",
+    ),
     total_cases: z.number().int().positive().describe("Total number of cases in the corpus."),
     edges: z.array(CoOccurrenceEdgeInputSchema).min(1).describe("Co-occurrence pairs."),
   })
@@ -300,10 +347,9 @@ export const CoOccurrenceResultSchema = z
         }),
       )
       .describe("Scored entity pairs."),
-    unsuitability_report: z
-      .custom<UnsuitabilityReport>()
-      .nullable()
-      .describe("Unsuitability report when gate blocks execution."),
+    unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
+      "Unsuitability report when gate blocks execution.",
+    ),
   })
   .describe("PK-36 co-occurrence null-model output.");
 
@@ -315,8 +361,14 @@ export type CoOccurrenceResult = z.infer<typeof CoOccurrenceResultSchema>;
  */
 export function analyzeCoOccurrenceWithNullModel(rawInput: CoOccurrenceInput): CoOccurrenceResult {
   const input = CoOccurrenceInputSchema.parse(rawInput);
+  const gate = verifyReadinessGateDecision({
+    decision: input.gate_decision,
+    expected_method: "pk36_cooccurrence_null",
+    expected_dataset_id: input.dataset_id,
+    expected_dataset_revision: input.dataset_revision,
+  });
 
-  if (!input.gate_decision.activated) {
+  if (!gate.activated) {
     return CoOccurrenceResultSchema.parse({
       status: "blocked",
       community_check_method: "leiden",
@@ -324,11 +376,11 @@ export function analyzeCoOccurrenceWithNullModel(rawInput: CoOccurrenceInput): C
       public_export_forbidden: true,
       scored_pairs: [],
       unsuitability_report:
-        input.gate_decision.unsuitability_report ??
+        gate.unsuitability_report ??
         buildUnsuitabilityReport({
           method: "pk36_cooccurrence_null",
-          elapsed_months: 0,
-          failed_criteria: input.gate_decision.failed_criteria,
+          elapsed_months: gate.elapsed_months,
+          failed_criteria: gate.failed_criteria,
           rationale: "Co-occurrence null-model analysis blocked by Data Readiness Gate.",
         }),
     });
@@ -365,7 +417,19 @@ export function analyzeCoOccurrenceWithNullModel(rawInput: CoOccurrenceInput): C
 
 export const HawkesInputSchema = z
   .strictObject({
-    gate_decision: z.custom<ReadinessGateDecision>().describe("Data Readiness Gate decision."),
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset identifier that must match gate_decision.dataset_id."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset revision that must match gate_decision.dataset_revision."),
+    gate_decision: ReadinessGateDecisionSchema.describe(
+      "Runtime-validated Data Readiness Gate decision bound to pk36_hawkes_process.",
+    ),
     event_times_days: z
       .array(z.number().nonnegative())
       .min(2)
@@ -398,10 +462,9 @@ export const HawkesResultSchema = z
       .boolean()
       .describe("True only if Hawkes AIC is strictly lower than both simpler baselines."),
     branching_ratio: z.number().nonnegative().nullable().describe("Estimated alpha / beta."),
-    unsuitability_report: z
-      .custom<UnsuitabilityReport>()
-      .nullable()
-      .describe("Unsuitability report when gate blocks execution or model is unstable."),
+    unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
+      "Unsuitability report when gate blocks execution or model is unstable.",
+    ),
   })
   .describe("PK-36 Hawkes process comparison output.");
 
@@ -413,8 +476,14 @@ export type HawkesResult = z.infer<typeof HawkesResultSchema>;
  */
 export function evaluateHawkesProcess(rawInput: HawkesInput): HawkesResult {
   const input = HawkesInputSchema.parse(rawInput);
+  const gate = verifyReadinessGateDecision({
+    decision: input.gate_decision,
+    expected_method: "pk36_hawkes_process",
+    expected_dataset_id: input.dataset_id,
+    expected_dataset_revision: input.dataset_revision,
+  });
 
-  if (!input.gate_decision.activated) {
+  if (!gate.activated) {
     return HawkesResultSchema.parse({
       status: "blocked",
       causal_proof: false,
@@ -424,11 +493,11 @@ export function evaluateHawkesProcess(rawInput: HawkesInput): HawkesResult {
       outperforms_simpler_baselines: false,
       branching_ratio: null,
       unsuitability_report:
-        input.gate_decision.unsuitability_report ??
+        gate.unsuitability_report ??
         buildUnsuitabilityReport({
           method: "pk36_hawkes_process",
-          elapsed_months: 0,
-          failed_criteria: input.gate_decision.failed_criteria,
+          elapsed_months: gate.elapsed_months,
+          failed_criteria: gate.failed_criteria,
           rationale: "Hawkes process evaluation blocked by Data Readiness Gate.",
         }),
     });

@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+export const MIN_ADMINISTRATIVE_MONTHS = 12;
+
+/**
+ * Single source of truth for the 12-month administrative minimum.
+ * Elapsed time is necessary for activation, but NEVER sufficient on its own.
+ */
+export function isAdministrativeMinimumMet(elapsedMonths: number): boolean {
+  return Number.isFinite(elapsedMonths) && elapsedMonths >= MIN_ADMINISTRATIVE_MONTHS;
+}
+
 export const READINESS_CRITERIA = [
   "completeness",
   "denominator",
@@ -26,6 +36,78 @@ export type StatisticalMethodId = (typeof STATISTICAL_METHODS)[number];
 
 export const GATE_OUTCOMES = ["activated", "blocked", "unsuitable"] as const;
 export type GateOutcome = (typeof GATE_OUTCOMES)[number];
+
+export const DEFAULT_READINESS_THRESHOLDS: Readonly<{
+  max_missing_period_ratio: number;
+  max_source_discontinuities: number;
+  min_usable_observations: number;
+  min_observed_cycles: number;
+  max_collection_criteria_changes: number;
+  min_test_observations: number;
+}> = Object.freeze({
+  max_missing_period_ratio: 0.1,
+  max_source_discontinuities: 1,
+  min_usable_observations: 30,
+  min_observed_cycles: 2,
+  max_collection_criteria_changes: 0,
+  min_test_observations: 12,
+});
+
+/**
+ * Return explicit violation messages for any threshold more permissive than `baseline`
+ * (defaults to `DEFAULT_READINESS_THRESHOLDS`).
+ */
+export function findPermissiveThresholdViolations(
+  thresholds: {
+    max_missing_period_ratio: number;
+    max_source_discontinuities: number;
+    min_usable_observations: number;
+    min_observed_cycles: number;
+    max_collection_criteria_changes: number;
+    min_test_observations: number;
+  },
+  baseline: {
+    max_missing_period_ratio: number;
+    max_source_discontinuities: number;
+    min_usable_observations: number;
+    min_observed_cycles: number;
+    max_collection_criteria_changes: number;
+    min_test_observations: number;
+  } = DEFAULT_READINESS_THRESHOLDS,
+): string[] {
+  const violations: string[] = [];
+  if (thresholds.max_missing_period_ratio > baseline.max_missing_period_ratio) {
+    violations.push(
+      `max_missing_period_ratio (${thresholds.max_missing_period_ratio}) is more permissive than strict maximum (${baseline.max_missing_period_ratio})`,
+    );
+  }
+  if (thresholds.max_source_discontinuities > baseline.max_source_discontinuities) {
+    violations.push(
+      `max_source_discontinuities (${thresholds.max_source_discontinuities}) is more permissive than strict maximum (${baseline.max_source_discontinuities})`,
+    );
+  }
+  if (thresholds.min_usable_observations < baseline.min_usable_observations) {
+    violations.push(
+      `min_usable_observations (${thresholds.min_usable_observations}) is more permissive than strict minimum (${baseline.min_usable_observations})`,
+    );
+  }
+  if (thresholds.min_observed_cycles < baseline.min_observed_cycles) {
+    violations.push(
+      `min_observed_cycles (${thresholds.min_observed_cycles}) is more permissive than strict minimum (${baseline.min_observed_cycles})`,
+    );
+  }
+  if (thresholds.max_collection_criteria_changes > baseline.max_collection_criteria_changes) {
+    violations.push(
+      `max_collection_criteria_changes (${thresholds.max_collection_criteria_changes}) is more permissive than strict maximum (${baseline.max_collection_criteria_changes})`,
+    );
+  }
+  if (thresholds.min_test_observations < baseline.min_test_observations) {
+    violations.push(
+      `min_test_observations (${thresholds.min_test_observations}) is more permissive than strict minimum (${baseline.min_test_observations})`,
+    );
+  }
+  return violations;
+}
 
 export const ReadinessThresholdsSchema = z
   .strictObject({
@@ -60,27 +142,75 @@ export const ReadinessThresholdsSchema = z
       .positive()
       .describe("Minimum observations required in an independent validation period."),
   })
+  .superRefine((t, ctx) => {
+    if (t.max_missing_period_ratio > DEFAULT_READINESS_THRESHOLDS.max_missing_period_ratio) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["max_missing_period_ratio"],
+        message: `max_missing_period_ratio (${t.max_missing_period_ratio}) cannot be more permissive than default maximum (${DEFAULT_READINESS_THRESHOLDS.max_missing_period_ratio}).`,
+      });
+    }
+    if (t.max_source_discontinuities > DEFAULT_READINESS_THRESHOLDS.max_source_discontinuities) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["max_source_discontinuities"],
+        message: `max_source_discontinuities (${t.max_source_discontinuities}) cannot be more permissive than default maximum (${DEFAULT_READINESS_THRESHOLDS.max_source_discontinuities}).`,
+      });
+    }
+    if (t.min_usable_observations < DEFAULT_READINESS_THRESHOLDS.min_usable_observations) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["min_usable_observations"],
+        message: `min_usable_observations (${t.min_usable_observations}) cannot be more permissive than default minimum (${DEFAULT_READINESS_THRESHOLDS.min_usable_observations}).`,
+      });
+    }
+    if (t.min_observed_cycles < DEFAULT_READINESS_THRESHOLDS.min_observed_cycles) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["min_observed_cycles"],
+        message: `min_observed_cycles (${t.min_observed_cycles}) cannot be more permissive than default minimum (${DEFAULT_READINESS_THRESHOLDS.min_observed_cycles}).`,
+      });
+    }
+    if (
+      t.max_collection_criteria_changes >
+      DEFAULT_READINESS_THRESHOLDS.max_collection_criteria_changes
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["max_collection_criteria_changes"],
+        message: `max_collection_criteria_changes (${t.max_collection_criteria_changes}) cannot be more permissive than default maximum (${DEFAULT_READINESS_THRESHOLDS.max_collection_criteria_changes}).`,
+      });
+    }
+    if (t.min_test_observations < DEFAULT_READINESS_THRESHOLDS.min_test_observations) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["min_test_observations"],
+        message: `min_test_observations (${t.min_test_observations}) cannot be more permissive than default minimum (${DEFAULT_READINESS_THRESHOLDS.min_test_observations}).`,
+      });
+    }
+  })
   .describe("Quantitative thresholds for the 6-criterion Data Readiness Gate.");
 
 export type ReadinessThresholds = z.infer<typeof ReadinessThresholdsSchema>;
 
-export const DEFAULT_READINESS_THRESHOLDS: ReadinessThresholds = {
-  max_missing_period_ratio: 0.1,
-  max_source_discontinuities: 1,
-  min_usable_observations: 30,
-  min_observed_cycles: 2,
-  max_collection_criteria_changes: 0,
-  min_test_observations: 12,
-};
-
 export const ReadinessGateInputSchema = z
   .strictObject({
     method: z.enum(STATISTICAL_METHODS).describe("Target statistical method identifier."),
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Identifier of the dataset evaluated by this gate decision."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Revision or version identifier of the dataset evaluated by this gate decision."),
     elapsed_months: z
       .number()
       .nonnegative()
       .describe(
-        "Elapsed administrative months of collection. Tracked for governance only; NEVER activates a method alone.",
+        "Elapsed administrative months of collection. Necessary (>= 12) for activation, NEVER sufficient alone.",
       ),
     missing_period_ratio: z
       .number()
@@ -174,24 +304,167 @@ export type UnsuitabilityReport = z.infer<typeof UnsuitabilityReportSchema>;
 export const ReadinessGateDecisionSchema = z
   .strictObject({
     method: z.enum(STATISTICAL_METHODS).describe("Evaluated statistical method."),
+    dataset_id: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset identifier bound to this gate decision."),
+    dataset_revision: z
+      .string()
+      .trim()
+      .min(1)
+      .describe("Dataset revision bound to this gate decision."),
+    elapsed_months: z
+      .number()
+      .nonnegative()
+      .describe("Elapsed collection months evaluated by the gate."),
     outcome: z.enum(GATE_OUTCOMES).describe("Gate outcome: activated, blocked, or unsuitable."),
-    activated: z.boolean().describe("True only when all 6 statistical criteria pass."),
+    activated: z
+      .boolean()
+      .describe(
+        "True only when the 12-month administrative minimum and all 6 statistical criteria pass.",
+      ),
     administrative_minimum_met: z
       .boolean()
-      .describe("Whether elapsed_months >= 12 (administrative only, never sufficient)."),
+      .describe(
+        "Whether elapsed_months >= 12 (enforced by isAdministrativeMinimumMet; necessary but never sufficient alone).",
+      ),
     elapsed_months_sufficient_alone: z
       .literal(false)
       .describe("Invariant guarantee that elapsed time alone never activates a method."),
+    thresholds: ReadinessThresholdsSchema.describe(
+      "Quantitative readiness thresholds enforced for this decision (never more permissive than defaults).",
+    ),
     criteria: z
       .array(CriterionCheckSchema)
-      .length(6)
+      .length(READINESS_CRITERIA.length)
       .describe("Results for all 6 readiness criteria."),
     failed_criteria: z.array(z.enum(READINESS_CRITERIA)).describe("List of criteria that failed."),
     unsuitability_report: UnsuitabilityReportSchema.nullable().describe(
       "Formal unsuitability report when outcome is unsuitable, otherwise null.",
     ),
   })
-  .describe("Complete Data Readiness Gate decision for a statistical method.");
+  .superRefine((decision, ctx) => {
+    const seen = new Set<ReadinessCriterion>();
+    for (const check of decision.criteria) {
+      if (seen.has(check.criterion)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["criteria"],
+          message: `Duplicate readiness criterion: ${check.criterion}`,
+        });
+      }
+      seen.add(check.criterion);
+    }
+    for (const required of READINESS_CRITERIA) {
+      if (!seen.has(required)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["criteria"],
+          message: `Missing required readiness criterion: ${required}`,
+        });
+      }
+    }
+
+    const derivedFailed = decision.criteria.filter((c) => !c.passed).map((c) => c.criterion);
+    const failedSet = new Set(decision.failed_criteria);
+    if (
+      failedSet.size !== decision.failed_criteria.length ||
+      derivedFailed.length !== failedSet.size ||
+      derivedFailed.some((c) => !failedSet.has(c))
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["failed_criteria"],
+        message: "failed_criteria must match the exact set of failed entries in criteria.",
+      });
+    }
+
+    const adminMinMet = isAdministrativeMinimumMet(decision.elapsed_months);
+    if (decision.administrative_minimum_met !== adminMinMet) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["administrative_minimum_met"],
+        message: `administrative_minimum_met must equal isAdministrativeMinimumMet(${decision.elapsed_months}) (${String(adminMinMet)}).`,
+      });
+    }
+
+    if (decision.outcome === "activated") {
+      if (!decision.activated) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["activated"],
+          message: 'activated must be true when outcome is "activated".',
+        });
+      }
+      if (!adminMinMet) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["elapsed_months"],
+          message: `Method cannot be activated with elapsed_months=${decision.elapsed_months} (< ${MIN_ADMINISTRATIVE_MONTHS}).`,
+        });
+      }
+      if (derivedFailed.length > 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["failed_criteria"],
+          message: "Method cannot be activated when any statistical criterion failed.",
+        });
+      }
+      if (decision.unsuitability_report !== null) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["unsuitability_report"],
+          message: 'unsuitability_report must be null when outcome is "activated".',
+        });
+      }
+    } else if (decision.outcome === "blocked") {
+      if (decision.activated) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["activated"],
+          message: 'activated must be false when outcome is "blocked".',
+        });
+      }
+      if (decision.unsuitability_report !== null) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["unsuitability_report"],
+          message: 'unsuitability_report must be null when outcome is "blocked".',
+        });
+      }
+      if (derivedFailed.length === 0 && adminMinMet) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["outcome"],
+          message:
+            'outcome "blocked" requires at least one failed criterion or elapsed_months < 12.',
+        });
+      }
+    } else if (decision.outcome === "unsuitable") {
+      if (decision.activated) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["activated"],
+          message: 'activated must be false when outcome is "unsuitable".',
+        });
+      }
+      if (decision.unsuitability_report === null) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["unsuitability_report"],
+          message: 'unsuitability_report is required when outcome is "unsuitable".',
+        });
+      } else if (decision.unsuitability_report.method !== decision.method) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["unsuitability_report", "method"],
+          message: `unsuitability_report.method (${decision.unsuitability_report.method}) must match decision.method (${decision.method}).`,
+        });
+      }
+    }
+  })
+  .describe("Complete Data Readiness Gate decision bound to method, dataset, and revision.");
 
 export type ReadinessGateDecision = z.infer<typeof ReadinessGateDecisionSchema>;
 
@@ -219,7 +492,8 @@ export function buildUnsuitabilityReport(params: {
 
 /**
  * Evaluate the 6-criterion Data Readiness Gate for a statistical method.
- * Elapsed time (even >= 12 months) NEVER activates a method on its own.
+ * Requires BOTH the 12-month administrative minimum (`isAdministrativeMinimumMet`)
+ * AND all 6 statistical criteria. Elapsed time alone NEVER activates a method.
  */
 export function evaluateReadinessGate(
   rawInput: ReadinessGateInput,
@@ -286,7 +560,11 @@ export function evaluateReadinessGate(
   ];
 
   const failedCriteria = criteria.filter((c) => !c.passed).map((c) => c.criterion);
-  const allPassed = failedCriteria.length === 0 && input.permanent_data_limitation !== true;
+  const administrativeMinimumMet = isAdministrativeMinimumMet(input.elapsed_months);
+  const allPassed =
+    administrativeMinimumMet &&
+    failedCriteria.length === 0 &&
+    input.permanent_data_limitation !== true;
 
   let outcome: GateOutcome = "activated";
   let unsuitabilityReport: UnsuitabilityReport | null = null;
@@ -309,12 +587,70 @@ export function evaluateReadinessGate(
 
   return ReadinessGateDecisionSchema.parse({
     method: input.method,
+    dataset_id: input.dataset_id,
+    dataset_revision: input.dataset_revision,
+    elapsed_months: input.elapsed_months,
     outcome,
     activated: allPassed,
-    administrative_minimum_met: input.elapsed_months >= 12,
+    administrative_minimum_met: administrativeMinimumMet,
     elapsed_months_sufficient_alone: false,
+    thresholds: t,
     criteria,
     failed_criteria: failedCriteria,
     unsuitability_report: unsuitabilityReport,
   });
+}
+
+/**
+ * Runtime validation and binding check for a Data Readiness Gate decision.
+ * Enforces schema integrity, non-permissive thresholds, the 12-month minimum,
+ * and exact method + dataset + revision binding.
+ */
+export function verifyReadinessGateDecision(params: {
+  decision: unknown;
+  expected_method: StatisticalMethodId;
+  expected_dataset_id: string;
+  expected_dataset_revision: string;
+  required_thresholds?: ReadinessThresholds;
+}): ReadinessGateDecision {
+  const decision = ReadinessGateDecisionSchema.parse(params.decision);
+  const expectedDatasetId = z.string().trim().min(1).parse(params.expected_dataset_id);
+  const expectedDatasetRevision = z.string().trim().min(1).parse(params.expected_dataset_revision);
+  const requiredThresholds =
+    params.required_thresholds !== undefined
+      ? ReadinessThresholdsSchema.parse(params.required_thresholds)
+      : DEFAULT_READINESS_THRESHOLDS;
+
+  const thresholdViolations = findPermissiveThresholdViolations(
+    decision.thresholds,
+    requiredThresholds,
+  );
+  if (thresholdViolations.length > 0) {
+    throw new Error(
+      `Readiness gate thresholds are more permissive than required: ${thresholdViolations.join("; ")}.`,
+    );
+  }
+
+  if (decision.method !== params.expected_method) {
+    throw new Error(
+      `Readiness gate method mismatch: expected "${params.expected_method}", received "${decision.method}".`,
+    );
+  }
+  if (decision.dataset_id !== expectedDatasetId) {
+    throw new Error(
+      `Readiness gate dataset_id mismatch: expected "${expectedDatasetId}", received "${decision.dataset_id}".`,
+    );
+  }
+  if (decision.dataset_revision !== expectedDatasetRevision) {
+    throw new Error(
+      `Readiness gate dataset_revision mismatch: expected "${expectedDatasetRevision}", received "${decision.dataset_revision}".`,
+    );
+  }
+  if (decision.activated && !isAdministrativeMinimumMet(decision.elapsed_months)) {
+    throw new Error(
+      `Readiness gate decision cannot be activated with elapsed_months=${decision.elapsed_months} (< ${MIN_ADMINISTRATIVE_MONTHS}).`,
+    );
+  }
+
+  return decision;
 }
