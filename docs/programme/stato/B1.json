@@ -1,14 +1,15 @@
 {
   "id": "B1",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 229,
   "head": "cad51831c6f8ca601369bba876ead5155f1409b0",
-  "updated_at": "2026-12-29T20:16:27.792Z",
+  "updated_at": "2026-12-29T20:33:40.593Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "I tre punti del primo giro sono chiusi: ID delle fasi confrontati con corpus e as_of, duplicati in evaluated_ids segnalati, soglie piu permissive respinte e registrate nella decisione. 27 test passati, compresi 2 miei con soglie NaN, Infinity e 0.1000001, soglia piu severa ammessa, default congelati, ID futuro, ritirato, ignoto e doppio. Typecheck e CI verdi.",
     "patch_id": "84cac5a67ec533f8d82d8125f94f0e3e4f5c3d88"
-  }
+  },
+  "merge": "fdcd4c311eff5c765232e946b2e14ec3983ea460"
 }
