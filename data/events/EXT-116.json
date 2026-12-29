@@ -1,0 +1,47 @@
+{
+  "id": "EXT-116",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-28",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Finlandia: colloquio presidenziale e riconoscimento russo della provenienza del missile"
+  },
+  "description": {
+    "it": "Il 28 dicembre i presidenti finlandese e russo hanno discusso telefonicamente della violazione dello spazio aereo finlandese del 23 dicembre. La presidenza finlandese ha riferito il riconoscimento russo della provenienza del missile e la richiesta finlandese di chiarimenti e cooperazione investigativa."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Finlandia, Russia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato presidenziale 78/2026 e resoconto AP ripubblicato da The Week, che riporta anche dichiarazioni russe successive al colloquio."
+  },
+  "evidence_level": "E2",
+  "publisher": "Office of the President of the Republic of Finland",
+  "url": "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+  "sources": [
+    "S48",
+    "WEB-EXT-297",
+    "WEB-EXT-298"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S48 OEM-20261229-001] OEM-20261229-001 (S48). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-28; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il guasto tecnico e il carattere involontario sono dichiarazioni russe, non accertamenti indipendenti. Indagine ancora aperta; nessuna nuova misura UE o NATO documentata.",
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
