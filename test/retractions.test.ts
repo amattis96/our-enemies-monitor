@@ -415,7 +415,7 @@ describe("PK-07 tiered response policy, containment, external tracker, and stale
     expect(register.registry).toBe("retractions");
     expect(register.version).toBe(1);
     expect(validateRetractionRegister(register)).toEqual([]);
-    expect(suspendedRecordIds(register).size).toBe(0);
+    expect([...suspendedRecordIds(register)]).toEqual(["G-0025"]);
   });
 
   it("withholds suspended records in publicationReport across controlled projections", () => {
