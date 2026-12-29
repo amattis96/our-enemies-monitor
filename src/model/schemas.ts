@@ -1,8 +1,13 @@
 import { z } from "zod";
+import { CANONICAL_PREDICATES, detectNonForcingViolation } from "../claims/canonical-predicates.ts";
+import { type PersonClaim, PersonClaimSchema } from "./person-claim.ts";
 import {
+  AI_REVIEW_STATUSES,
   DATE_PRECISIONS,
+  DENOMINATOR_UNITS,
   ENTITY_DOMAINS,
   ENTITY_KINDS,
+  EPISODE_PHASES,
   EVENT_RECORD_TYPES,
   EVIDENCE_LEVELS,
   EXPOSURE_GROUPS,
@@ -13,14 +18,18 @@ import {
   MEASURE_QUALIFIERS,
   MEASURE_UNITS,
   ORIGIN_TYPES,
+  PREDICATE_UNMAPPED_REASONS,
   RELATION_CLASSES,
   RELATIONSHIP_EVIDENCE_LEVELS,
   RELATIONSHIP_EVIDENCE_STATUSES,
   REVIEW_STATUSES,
   SOURCE_TYPES,
+  TECHNIQUE_BASES,
+  TECHNIQUE_FRAMEWORKS,
   THEMES,
   TIMELINE_STATUSES,
   TRANSLATION_STATUSES,
+  VALID_FROM_ABSENCE_REASONS,
 } from "./vocabularies.ts";
 
 // ---------------------------------------------------------------------------
@@ -33,6 +42,8 @@ export const HYPOTHESIS_ID = /^H(?:\d{2}|[1-9]\d{2})$/;
 export const CORPUS_SOURCE_ID = /^S(?:\d{2}|[1-9]\d{2})$/;
 export const SOURCE_ID = /^(S(?:\d{2}|[1-9]\d{2})|F\d{2}|P\d{2}|WEB|WEB-EXT-\d{3})$/;
 export const EXPOSURE_ID = /^X-\d{3}$/;
+/** Episode shared by the events that are its phases; not a record of its own. */
+export const EPISODE_ID = /^EP-\d{4}$/;
 /** ISO 3166-1 alpha-2 country code. */
 export const COUNTRY_CODE = /^[A-Z]{2}$/;
 
@@ -177,11 +188,227 @@ const sourceRefs = z
     "Codes of cited sources (see sources.json). Corpus synthesis documents are not independent confirmations.",
   );
 const review = Review.describe("Editorial review state of the record.");
+/**
+ * Review of the graph records an AI verification may mark. Until the release
+ * protocol of these collections exists, the publication gate withholds every
+ * entity and relationship with this status.
+ */
+const aiReview = (record: "entity" | "relationship") =>
+  Review.extend({
+    status: z
+      .enum(AI_REVIEW_STATUSES)
+      .describe(
+        `Editorial review status of the ${record}. ai_verified is an AI verification, not human approval, and does not publish the record by itself. Definitions: vocabulary.json#/review_statuses.`,
+      ),
+  }).describe(`Editorial review state of the ${record}.`);
 const provenance = z
   .array(ProvenanceEntry)
   .describe(
     "Original corpus file and row or line each imported record derives from; empty for records created later.",
   );
+
+// ---------------------------------------------------------------------------
+// Optional blocks of the records. Absent always means "not determined": no
+// reader may take the absence as a value.
+
+/**
+ * Membership in an episode. Phases share an ID and never list each other, so
+ * a page finds the other phases among the records it may show and a public
+ * record cannot reveal a withheld one.
+ */
+export const EpisodePhase = z.strictObject({
+  id: z
+    .string()
+    .regex(EPISODE_ID)
+    .describe("Episode ID (EP-####), shared by every event that is a phase of the episode."),
+  phase: z
+    .enum(EPISODE_PHASES)
+    .describe(
+      "Phase this event records: announcement, implementation, outcome or correction. Definitions: vocabulary.json#/episode_phases.",
+    ),
+});
+
+export const EventTechnique = z.strictObject({
+  framework: z
+    .enum(TECHNIQUE_FRAMEWORKS)
+    .describe("Taxonomy the code belongs to. Definitions: vocabulary.json#/technique_frameworks."),
+  framework_version: z
+    .string()
+    .min(1)
+    .describe("Version of the taxonomy the code was read from; codes change between versions."),
+  code: z
+    .string()
+    .min(1)
+    .describe("Code of the technique as written in that taxonomy (for example T0049)."),
+  basis: z
+    .enum(TECHNIQUE_BASES)
+    .describe(
+      "Whether a cited source names the technique or the project classified it. Definitions: vocabulary.json#/technique_bases.",
+    ),
+});
+
+/** Reading of a relationship in the canonical taxonomy; `predicate` stays the original text. */
+export const PredicateMapping = z
+  .strictObject({
+    canonical_predicate: z
+      .enum(CANONICAL_PREDICATES)
+      .nullable()
+      .describe(
+        "Canonical predicate faithful to the source, or null when none is. Definitions: vocabulary.json#/canonical_predicates.",
+      ),
+    inverted: z
+      .boolean()
+      .describe(
+        "True when the canonical statement reads from object to subject (an original passive such as SANCTIONED_BY); subject and object of the record never change.",
+      ),
+    mapping_version: z
+      .string()
+      .min(1)
+      .describe("Version of the canonical taxonomy used for the mapping."),
+    unmapped_reason: z
+      .enum(PREDICATE_UNMAPPED_REASONS)
+      .nullable()
+      .describe(
+        "Why no canonical predicate applies; null exactly when one is set. Definitions: vocabulary.json#/predicate_unmapped_reasons.",
+      ),
+  })
+  .refine((m) => (m.canonical_predicate === null) === (m.unmapped_reason !== null), {
+    message: "set either canonical_predicate or unmapped_reason",
+    path: ["unmapped_reason"],
+  })
+  .refine((m) => m.canonical_predicate !== null || !m.inverted, {
+    message: "an unmapped predicate has no direction to invert",
+    path: ["inverted"],
+  });
+
+const Sha256 = z.string().regex(/^[0-9a-f]{64}$/);
+
+/** Proof of what was received from one URL. It stores no copy of the document. */
+export const SourceReceipt = z
+  .strictObject({
+    url: Url.describe("URL the content was received from; one of the URLs of the source."),
+    acquired_on: z.iso.date().describe("Day the content was received (YYYY-MM-DD)."),
+    sha256: Sha256.describe(
+      "SHA-256 of the bytes received. An error page or a block page is not a receipt.",
+    ),
+    size_bytes: z.int().positive().describe("Size in bytes of the content received."),
+    last_checked: z.iso
+      .date()
+      .nullable()
+      .describe(
+        "Day of the latest check that still found the document at the URL; null when never checked again. An unreachable page is not a retraction.",
+      ),
+  })
+  .refine((r) => r.last_checked === null || r.last_checked >= r.acquired_on, {
+    message: "last_checked is before acquired_on",
+    path: ["last_checked"],
+  });
+
+const percentage = z.number().min(0).max(100);
+/** Published shares are rounded: their sum may miss 100 by this much. */
+const SHARE_TOLERANCE = 0.5;
+
+/** Supplier shares of one period, with what they are a share of. */
+export const SupplierShares = z
+  .strictObject({
+    period: DateRange.describe("Reference period of the shares, as stated by the source."),
+    denominator: z
+      .strictObject({
+        label: LocalizedText.describe(
+          "What 100% stands for: flow, product, importing area and whether by value or quantity.",
+        ),
+        total: z
+          .number()
+          .positive()
+          .nullable()
+          .describe("Total the shares refer to, as given by the source; null when not given."),
+        unit: z
+          .enum(DENOMINATOR_UNITS)
+          .nullable()
+          .describe(
+            "Unit of the total; null exactly when the total is null. Definitions: vocabulary.json#/denominator_units.",
+          ),
+      })
+      .refine((d) => (d.total === null) === (d.unit === null), {
+        message: "total and unit must be both set or both null",
+        path: ["unit"],
+      })
+      .describe("Denominator of the shares."),
+    unknown_share: percentage.describe(
+      "Percentage of the denominator with no identified supplier (0-100); 0 only when the source covers the whole.",
+    ),
+    suppliers: z
+      .array(
+        z.strictObject({
+          name: LocalizedText.describe("Supplier as identified by the source."),
+          country: CountryCode.nullable().describe(
+            "ISO 3166-1 alpha-2 code of the supplying country; null when the source does not give it.",
+          ),
+          economic_group: z
+            .string()
+            .min(1)
+            .nullable()
+            .describe(
+              "Economic group the supplier belongs to, to add up shares of one group; null when not determined.",
+            ),
+          share: percentage.describe("Percentage of the denominator (0-100)."),
+        }),
+      )
+      .min(1)
+      .describe("Shares per supplier. A concentration is not a hostile intention."),
+  })
+  .refine(
+    (s) =>
+      Math.abs(s.suppliers.reduce((sum, x) => sum + x.share, s.unknown_share) - 100) <=
+      SHARE_TOLERANCE,
+    { message: "shares and unknown_share must add up to 100", path: ["unknown_share"] },
+  )
+  .refine((s) => new Set(s.suppliers.map((x) => x.name.it)).size === s.suppliers.length, {
+    message: "the same supplier appears twice",
+    path: ["suppliers"],
+  });
+
+type Issues = { addIssue: (issue: { code: "custom"; path: string[]; message: string }) => void };
+
+/** Rules between the optional fields of a relationship. */
+function checkRelationship(
+  record: {
+    subject: string;
+    predicate: string;
+    object: string;
+    predicate_mapping?: z.infer<typeof PredicateMapping> | undefined;
+    valid_from: string | null;
+    valid_from_absence?: string | undefined;
+    person_claims?: PersonClaim[] | undefined;
+  },
+  context: Issues,
+): void {
+  const issue = (path: string[], message: string) =>
+    context.addIssue({ code: "custom", path, message });
+  if (record.valid_from !== null && record.valid_from_absence !== undefined)
+    issue(["valid_from_absence"], "valid_from is set: remove the reason of its absence");
+  const canonical = record.predicate_mapping?.canonical_predicate;
+  const violation = canonical ? detectNonForcingViolation(record.predicate, canonical) : null;
+  if (violation) issue(["predicate_mapping", "canonical_predicate"], violation.reason);
+  const persons = (record.person_claims ?? []).map((claim) => claim.id);
+  if (persons.some((id) => id !== record.subject && id !== record.object))
+    issue(["person_claims"], "a person claim must concern the subject or the object");
+  if (new Set(persons).size !== persons.length)
+    issue(["person_claims"], "one person claim per person");
+}
+
+/** A receipt belongs to one URL of its source. */
+function checkReceipts(
+  source: { urls: string[]; receipts?: { url: string }[] | undefined },
+  context: Issues,
+): void {
+  const received = (source.receipts ?? []).map((receipt) => receipt.url);
+  const issue = (message: string) =>
+    context.addIssue({ code: "custom", path: ["receipts"], message });
+  if (received.some((url) => !source.urls.includes(url)))
+    issue("a receipt must name one of the URLs of the source");
+  if (new Set(received).size !== received.length) issue("one receipt per URL");
+}
 
 // ---------------------------------------------------------------------------
 // Records
@@ -245,11 +472,21 @@ export const Event = z.strictObject({
     .nullable()
     .describe("Publisher of the reference document, as given by the corpus; null when absent."),
   url: Url.nullable().describe("URL of the reference document; null when absent."),
+  episode: EpisodePhase.optional().describe(
+    "Episode this event is a phase of. Two phases are not two independent confirmations. Absent when not determined.",
+  ),
+  techniques: z
+    .array(EventTechnique)
+    .min(1)
+    .optional()
+    .describe(
+      "Techniques of the conduct, by taxonomy and code. A technique is not an attribution. Absent when not classified.",
+    ),
   sources: sourceRefs,
   known_issues: z.array(KnownIssue).describe("Issues the corpus itself reports about this record."),
   review: Review.extend({
     status: z
-      .enum([...REVIEW_STATUSES, "ai_verified"])
+      .enum(AI_REVIEW_STATUSES)
       .describe(
         "AI verification is limited to eligible incremental events. It is not human approval.",
       ),
@@ -337,53 +574,71 @@ export const Entity = z.strictObject({
     )
     .optional()
     .describe("Temporal aliases, historical names, and transliterations; absent when none."),
-  review,
+  review: aiReview("entity"),
   provenance,
 });
 
-export const Relationship = z.strictObject({
-  id: RelationshipId.describe("Stable record ID (G-####); never renumbered or reused."),
-  subject: NodeId.describe("Entity or event ID the statement is about."),
-  /** Original predicate, to be read literally. */
-  predicate: z
-    .string()
-    .regex(/^[A-Z][A-Z0-9_]*$/)
-    .describe(
-      "Original predicate, to be read literally (Italian or English as in the corpus); never translated.",
+export const Relationship = z
+  .strictObject({
+    id: RelationshipId.describe("Stable record ID (G-####); never renumbered or reused."),
+    subject: NodeId.describe("Entity or event ID the statement is about."),
+    /** Original predicate, to be read literally. */
+    predicate: z
+      .string()
+      .regex(/^[A-Z][A-Z0-9_]*$/)
+      .describe(
+        "Original predicate, to be read literally (Italian or English as in the corpus); never translated.",
+      ),
+    object: NodeId.describe("Entity or event ID the subject is related to."),
+    predicate_mapping: PredicateMapping.optional().describe(
+      "Reading of the predicate in the canonical taxonomy, separate from the original text. Absent when not examined.",
     ),
-  object: NodeId.describe("Entity or event ID the subject is related to."),
-  relation_class: z
-    .enum(RELATION_CLASSES)
-    .describe(
-      "Original class from Fonte_07. Participation is presence or role, not control, financing or coordination. Definitions: vocabulary.json#/relation_classes.",
+    relation_class: z
+      .enum(RELATION_CLASSES)
+      .describe(
+        "Original class from Fonte_07. Participation is presence or role, not control, financing or coordination. Definitions: vocabulary.json#/relation_classes.",
+      ),
+    evidence_level: z
+      .enum(RELATIONSHIP_EVIDENCE_LEVELS)
+      .describe(
+        "Evidence level (E1-E4) of this statement. Kinds of basis, not a ranking: E2 is not stronger or weaker than E3; E2 is an attribution, not a conviction. Definitions: vocabulary.json#/evidence_levels.",
+      ),
+    evidence_status: z
+      .enum(RELATIONSHIP_EVIDENCE_STATUSES)
+      .describe(
+        "Original Fonte_07 evidence code; it pairs one-to-one with evidence_level and is not an independent assessment. Definitions: vocabulary.json#/evidence_statuses.",
+      ),
+    events: z.array(EventId).describe("Events this relationship was recorded in."),
+    valid_from: PartialDate.nullable().describe(
+      "Start of validity when stated by a source; null when unknown.",
     ),
-  evidence_level: z
-    .enum(RELATIONSHIP_EVIDENCE_LEVELS)
-    .describe(
-      "Evidence level (E1-E4) of this statement. Kinds of basis, not a ranking: E2 is not stronger or weaker than E3; E2 is an attribution, not a conviction. Definitions: vocabulary.json#/evidence_levels.",
+    valid_from_absence: z
+      .enum(VALID_FROM_ABSENCE_REASONS)
+      .optional()
+      .describe(
+        "Why valid_from is null, once examined; never present together with a date. Absent when not examined. Definitions: vocabulary.json#/valid_from_absence_reasons.",
+      ),
+    valid_to: PartialDate.nullable().describe(
+      "End of validity when stated by a source; null when unknown or ongoing.",
     ),
-  evidence_status: z
-    .enum(RELATIONSHIP_EVIDENCE_STATUSES)
-    .describe(
-      "Original Fonte_07 evidence code; it pairs one-to-one with evidence_level and is not an independent assessment. Definitions: vocabulary.json#/evidence_statuses.",
+    primary_url: Url.nullable().describe(
+      "URL of the primary document supporting the statement; null when not linked.",
     ),
-  events: z.array(EventId).describe("Events this relationship was recorded in."),
-  valid_from: PartialDate.nullable().describe(
-    "Start of validity when stated by a source; null when unknown.",
-  ),
-  valid_to: PartialDate.nullable().describe(
-    "End of validity when stated by a source; null when unknown or ongoing.",
-  ),
-  primary_url: Url.nullable().describe(
-    "URL of the primary document supporting the statement; null when not linked.",
-  ),
-  caveat: LocalizedText.nullable().describe(
-    "Limits of the statement; a caveat that negates an inference must be kept with the relationship.",
-  ),
-  sources: sourceRefs,
-  review,
-  provenance,
-});
+    caveat: LocalizedText.nullable().describe(
+      "Limits of the statement; a caveat that negates an inference must be kept with the relationship.",
+    ),
+    person_claims: z
+      .array(PersonClaimSchema)
+      .min(1)
+      .optional()
+      .describe(
+        "Status of the statement for each natural person it touches, one entry per person. Absent when not yet recorded.",
+      ),
+    sources: sourceRefs,
+    review: aiReview("relationship"),
+    provenance,
+  })
+  .superRefine(checkRelationship);
 
 export const Hypothesis = z.strictObject({
   id: HypothesisId.describe("Stable record ID (H##); never renumbered or reused."),
@@ -411,42 +666,63 @@ export const Hypothesis = z.strictObject({
   provenance,
 });
 
-export const Source = z.strictObject({
-  id: SourceId.describe("Source code (S##, F##, P##, WEB, WEB-EXT-###)."),
-  type: z
-    .enum(SOURCE_TYPES)
-    .describe("Kind of source. Definitions: vocabulary.json#/source_types."),
-  title: LocalizedText.describe("Title of the source."),
-  publisher: z.string().min(1).nullable().describe("Publisher of the source; null when unknown."),
-  /** Repository files of a corpus document. */
-  files: z
-    .array(z.string().startsWith("sources/"))
-    .describe("Repository files of a corpus document."),
-  urls: z.array(Url).describe("Public URLs of the source; empty when none is known."),
-  /** Corpus documents that cite this reference. */
-  cited_in: sourceRefs.describe("Corpus documents that cite this reference."),
-  /** ADR-05 genealogy (B17). Absent means not determined, never primary. */
-  origin_type: z
-    .enum(ORIGIN_TYPES)
-    .optional()
-    .describe(
-      "Role of the source in the chain of evidence; absent when not determined (never read absence as primary). Definitions: vocabulary.json#/origin_types.",
-    ),
-  derived_from: z
-    .array(SourceId)
-    .optional()
-    .describe(
-      "Sources this one copies, republishes, rewrites or consolidates; it adds no independent root. Absent when not determined.",
-    ),
-  relies_on: z
-    .array(SourceId)
-    .optional()
-    .describe(
-      "Sources this one reports on (for example the official statement a wire quotes); their roots replace its own. Absent when not determined.",
-    ),
-  review,
-  provenance,
-});
+export const Source = z
+  .strictObject({
+    id: SourceId.describe("Source code (S##, F##, P##, WEB, WEB-EXT-###)."),
+    type: z
+      .enum(SOURCE_TYPES)
+      .describe("Kind of source. Definitions: vocabulary.json#/source_types."),
+    title: LocalizedText.describe("Title of the source."),
+    publisher: z.string().min(1).nullable().describe("Publisher of the source; null when unknown."),
+    /** Repository files of a corpus document. */
+    files: z
+      .array(z.string().startsWith("sources/"))
+      .describe("Repository files of a corpus document."),
+    urls: z.array(Url).describe("Public URLs of the source; empty when none is known."),
+    receipts: z
+      .array(SourceReceipt)
+      .min(1)
+      .optional()
+      .describe("Receipts of the content acquired, one per URL. Absent when nothing was acquired."),
+    editorial_group: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+      .optional()
+      .describe(
+        "Code of the publishing group that owns the publisher (lower-case words joined by hyphens). Two publishers of one group count once. Absent when unknown, which is never proof of independence.",
+      ),
+    /** Corpus documents that cite this reference. */
+    cited_in: sourceRefs.describe("Corpus documents that cite this reference."),
+    /** ADR-05 genealogy (B17). Absent means not determined, never primary. */
+    origin_type: z
+      .enum(ORIGIN_TYPES)
+      .optional()
+      .describe(
+        "Role of the source in the chain of evidence; absent when not determined (never read absence as primary). Definitions: vocabulary.json#/origin_types.",
+      ),
+    derived_from: z
+      .array(SourceId)
+      .optional()
+      .describe(
+        "Sources this one copies, republishes, translates, rewrites or consolidates; it adds no independent root. Absent when not determined.",
+      ),
+    relies_on: z
+      .array(SourceId)
+      .optional()
+      .describe(
+        "Sources this one reports on (for example the official statement a wire quotes); their roots replace its own. Absent when not determined.",
+      ),
+    genealogy_basis: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Where the document itself establishes origin_type, derived_from or relies_on: a locator or a short passage in the original language. Absent when not recorded.",
+      ),
+    review,
+    provenance,
+  })
+  .superRefine(checkReceipts);
 
 export const Measure = z.strictObject({
   label: LocalizedText.describe("What the value is."),
@@ -481,6 +757,14 @@ export const Exposure = z.strictObject({
     .array(Measure)
     .min(1)
     .describe("Quantified values; values from different universes are not comparable."),
+  /** Shares behind a concentration index, one entry per period; the index itself is computed, not stored. */
+  supplier_shares: z
+    .array(SupplierShares)
+    .min(1)
+    .optional()
+    .describe(
+      "Shares per supplier with period, denominator and unknown share, one entry per period. Absent when the source gives no shares.",
+    ),
   /** What the value measures: denominator, universe, data series. */
   scope: LocalizedText.describe("What the value measures: denominator, universe, data series."),
   consequence: LocalizedText.describe("Consequence stated by the source."),
@@ -522,6 +806,11 @@ export type Hypothesis = z.infer<typeof Hypothesis>;
 export type Source = z.infer<typeof Source>;
 export type Exposure = z.infer<typeof Exposure>;
 export type Measure = z.infer<typeof Measure>;
+export type EpisodePhase = z.infer<typeof EpisodePhase>;
+export type EventTechnique = z.infer<typeof EventTechnique>;
+export type PredicateMapping = z.infer<typeof PredicateMapping>;
+export type SourceReceipt = z.infer<typeof SourceReceipt>;
+export type SupplierShares = z.infer<typeof SupplierShares>;
 
 /** Collections in `data/<name>/<id>.json`. */
 export const COLLECTIONS = {

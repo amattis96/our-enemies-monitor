@@ -67,6 +67,64 @@
       },
       "description": "Public URLs of the source; empty when none is known."
     },
+    "receipts": {
+      "description": "Receipts of the content acquired, one per URL. Absent when nothing was acquired.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL the content was received from; one of the URLs of the source."
+          },
+          "acquired_on": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "Day the content was received (YYYY-MM-DD)."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the bytes received. An error page or a block page is not a receipt."
+          },
+          "size_bytes": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Size in bytes of the content received."
+          },
+          "last_checked": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Day of the latest check that still found the document at the URL; null when never checked again. An unreachable page is not a retraction."
+          }
+        },
+        "required": [
+          "url",
+          "acquired_on",
+          "sha256",
+          "size_bytes",
+          "last_checked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "editorial_group": {
+      "description": "Code of the publishing group that owns the publisher (lower-case words joined by hyphens). Two publishers of one group count once. Absent when unknown, which is never proof of independence.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
     "cited_in": {
       "type": "array",
       "items": {
@@ -89,7 +147,7 @@
       ]
     },
     "derived_from": {
-      "description": "Sources this one copies, republishes, rewrites or consolidates; it adds no independent root. Absent when not determined.",
+      "description": "Sources this one copies, republishes, translates, rewrites or consolidates; it adds no independent root. Absent when not determined.",
       "type": "array",
       "items": {
         "type": "string",
@@ -103,6 +161,11 @@
         "type": "string",
         "pattern": "^(S(?:\\d{2}|[1-9]\\d{2})|F\\d{2}|P\\d{2}|WEB|WEB-EXT-\\d{3})$"
       }
+    },
+    "genealogy_basis": {
+      "description": "Where the document itself establishes origin_type, derived_from or relies_on: a locator or a short passage in the original language. Absent when not recorded.",
+      "type": "string",
+      "minLength": 1
     },
     "review": {
       "type": "object",

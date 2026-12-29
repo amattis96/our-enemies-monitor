@@ -267,6 +267,76 @@
       ],
       "description": "URL of the reference document; null when absent."
     },
+    "episode": {
+      "description": "Episode this event is a phase of. Two phases are not two independent confirmations. Absent when not determined.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^EP-\\d{4}$",
+          "description": "Episode ID (EP-####), shared by every event that is a phase of the episode."
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "announcement",
+            "implementation",
+            "outcome",
+            "correction"
+          ],
+          "description": "Phase this event records: announcement, implementation, outcome or correction. Definitions: vocabulary.json#/episode_phases."
+        }
+      },
+      "required": [
+        "id",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "techniques": {
+      "description": "Techniques of the conduct, by taxonomy and code. A technique is not an attribution. Absent when not classified.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "framework": {
+            "type": "string",
+            "enum": [
+              "disarm",
+              "mitre_attack",
+              "internal_sabotage"
+            ],
+            "description": "Taxonomy the code belongs to. Definitions: vocabulary.json#/technique_frameworks."
+          },
+          "framework_version": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Version of the taxonomy the code was read from; codes change between versions."
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Code of the technique as written in that taxonomy (for example T0049)."
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "source_stated",
+              "editorial"
+            ],
+            "description": "Whether a cited source names the technique or the project classified it. Definitions: vocabulary.json#/technique_bases."
+          }
+        },
+        "required": [
+          "framework",
+          "framework_version",
+          "code",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
     "sources": {
       "type": "array",
       "items": {
