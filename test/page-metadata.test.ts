@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { ENTITY_KINDS } from "../src/model/index.ts";
 import { REPO_ROOT } from "../src/pipeline/paths.ts";
 import { breadcrumbJsonLd, hypothesisJsonLd } from "../src/site/jsonld.ts";
 import {
@@ -8,6 +9,9 @@ import {
   DESCRIPTION_MAX,
   documentTitle,
   hypothesisDescription,
+  isSearchExcluded,
+  SITE_NAME_SHORT,
+  searchExcludedPages,
   TITLE_MAX,
 } from "../src/site/page-metadata.ts";
 
@@ -28,6 +32,31 @@ describe("page metadata", () => {
     const long = documentTitle("Titolo molto lungo ".repeat(10));
     expect(long.length).toBeLessThanOrEqual(TITLE_MAX);
     expect(long.startsWith("Titolo molto lungo")).toBe(true);
+  });
+
+  it("follows a person's name with the short site name only", () => {
+    expect(documentTitle("Nome Cognome", SITE_NAME_SHORT)).toBe("Nome Cognome · OEM");
+    expect(documentTitle("n".repeat(80), SITE_NAME_SHORT).length).toBeLessThanOrEqual(TITLE_MAX);
+  });
+
+  it("excludes person profiles, and nothing else, from search engines", () => {
+    const entities = ENTITY_KINDS.map((kind) => ({ id: `X-${kind}`, kind }));
+    expect(entities.filter(isSearchExcluded).map((e) => e.kind)).toEqual(["person"]);
+
+    const excluded = searchExcludedPages(entities);
+    expect(excluded("/entities/X-person/")).toBe(true);
+    expect(excluded("/en/entities/X-person/")).toBe(true);
+    for (const page of [
+      "/",
+      "/entities/",
+      "/en/entities/",
+      "/entities/X-state/",
+      "/en/entities/X-company/",
+      "/events/X-person/",
+      "/trace/X-person/",
+    ]) {
+      expect(excluded(page)).toBe(false);
+    }
   });
 
   it("never lets shortening remove the open-hypothesis caveat", () => {
@@ -63,6 +92,17 @@ describe("shared layout regressions", () => {
     const css = read("web/src/styles/shell.css");
     const rule = css.match(/\.search-trigger-label \{([^}]*)\}/)?.[1] ?? "";
     expect(rule).not.toContain("display: none");
+  });
+
+  it("keeps person profiles out of search engines but in the site search", () => {
+    const base = read("web/src/layouts/Base.astro");
+    expect(base).toContain("noindex = false,");
+    expect(base).toContain('{noindex && <meta name="robots" content="noindex" />}');
+    const profile = read("web/src/pages/[...lang]/entities/[id].astro");
+    expect(profile).toMatch(/<Base [^\n]*noindex=\{unlisted\}[^\n]* searchable>/);
+    expect(read("web/astro.config.ts")).toContain("filter(page)");
+    // A blocked crawler could never read the noindex.
+    expect(read("web/public/robots.txt")).not.toMatch(/Disallow:\s*\S*entities/i);
   });
 
   it("gives every page a raster preview image", () => {
