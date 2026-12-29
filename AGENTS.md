@@ -1,5 +1,30 @@
 # AGENTS.md
 
+## Active programme (owner decision, 29 December 2026)
+
+A two-provider work programme (Claude and Gemini, Codex as optional reviewer) is
+running. Its plan, state and the owner's full delegation live in
+[`docs/programme/` on `agent/programme-2026-12`](https://github.com/amattis96/our-enemies-monitor/tree/agent/programme-2026-12/docs/programme).
+`DELEGA.md` there is authoritative; this section only summarises it.
+
+- **Scope:** the jobs in `jobs.json`, on `agent/prog-*` branches and
+  `research/prog-r1` only. It expires when job Z1 closes, and on
+  31 January 2027 at the latest. Every other branch follows the rules below.
+- **Suspended for these jobs:** merging only through `auto-merge.yml` (the
+  authoring agent merges after approval by a different provider); waiting for
+  the maintainer on control-plane PRs; Task C as the only proposer or verifier
+  of a release, one event per release PR and the exclusion of EXT-001/034 (each
+  only once the job that replaces the rule is merged); the feature freeze until
+  M8/M9, for the features listed in the plan. Leads and disputes about persons
+  stay out of this repository.
+- **Still in force:** green `check` and `evidence-diff` on the exact HEAD; no
+  administrator bypass, `evidence-waiver` or force push to `main`; no change to
+  GitHub settings, secrets, protections or tokens; AI verification never sets
+  `reviewed` or `human_approved: true`; `sources/original/` and archived sources
+  stay immutable.
+- **Scheduled tasks (A, B, C, E, F and Delivery):** do not modify, close, merge
+  or post verdicts on programme PRs. Continue normally with all others.
+
 Working rules for AI agents and human contributors. Read this first; details
 live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
