@@ -46,13 +46,11 @@
       "status": "merged"
     },
     "A:2026-12-26": {
-      "comment": 8124518445,
       "head": "47d3f0ebb6f1515bfe7f3261668f9c15abd94c78",
       "pr": 187,
-      "reason": "BLOCKED_EVIDENCE",
-      "severity": "pending",
-      "since": 1798387431,
-      "status": "blocked_review"
+      "severity": "ok",
+      "since": 1798566014,
+      "status": "rejected"
     },
     "A:2026-12-27": {
       "head": "e96a6a8b0afdcc703be230b8b774a4176c4e3f2a",
@@ -69,11 +67,11 @@
       "status": "merged"
     },
     "A:2026-12-29": {
-      "packet": "2e3dd5f0548a060fdb55f52ae69524f6da0a7e23",
-      "progress": "ready",
+      "head": "5fad577a1c10e9432018a36111de3099d8f78292",
+      "pr": 226,
       "severity": "pending",
-      "since": 1798512838,
-      "status": "ready"
+      "since": 1798566014,
+      "status": "pr_open"
     },
     "ART-0011": {
       "evidence": "77d1dc120e97795b11d91734e5386b9568f9d524",
@@ -101,7 +99,7 @@
     },
     "ART-0016": {
       "evidence": "5d1c351724acb251cf84bd48ed848b7ccd49d492",
-      "head": "d943e79d8f1cdb06c49f3ac4d910bde2ea980895",
+      "head": "16d5b659d91e57f0f0067494aaaf775cb4302d25",
       "pr": 217,
       "severity": "pending",
       "since": 1798464789,
@@ -212,7 +210,7 @@
         "EXT-076": "withheld",
         "EXT-077": "withheld",
         "EXT-078": "withheld",
-        "EXT-079": "withheld",
+        "EXT-079": "integrated",
         "EXT-080": "withheld",
         "EXT-081": "withheld",
         "EXT-082": "withheld",
@@ -290,6 +288,7 @@
         "data/v1/records/EXT-072.json": "verified",
         "data/v1/records/EXT-074.json": "verified",
         "data/v1/records/EXT-075.json": "verified",
+        "data/v1/records/EXT-079.json": "verified",
         "data/v1/withheld.json": "verified",
         "en/articles/ART-0001/": "verified",
         "en/articles/ART-0002/": "verified",
@@ -309,7 +308,7 @@
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "aa15f080a069cade80675876e46e0d1d92a0613b",
+      "sha": "be15c2cf76831a09cb9aec3dce0afbfa29a2d401",
       "since": 1798409753,
       "status": "public_verified"
     },
@@ -674,10 +673,9 @@
       "status": "superseded"
     },
     "deploy:aa15f080a069cade80675876e46e0d1d92a0613b": {
-      "run": 52575895037,
       "severity": "ok",
-      "since": 1798565751,
-      "status": "deployed"
+      "since": 1798566014,
+      "status": "superseded"
     },
     "deploy:ab4231a7606a06741a5a1b50993f3533491d77f1": {
       "severity": "ok",
@@ -728,6 +726,12 @@
       "severity": "ok",
       "since": 1798410797,
       "status": "superseded"
+    },
+    "deploy:be15c2cf76831a09cb9aec3dce0afbfa29a2d401": {
+      "run": 52576754756,
+      "severity": "ok",
+      "since": 1798566014,
+      "status": "deployed"
     },
     "deploy:c0b6c81c6f0e8cb3d495a201931845d17712114c": {
       "severity": "ok",
@@ -1280,12 +1284,9 @@
       "status": "closed"
     },
     "pr:187": {
-      "comment": 8124518445,
-      "head": "47d3f0ebb6f1515bfe7f3261668f9c15abd94c78",
-      "reason": "BLOCKED_EVIDENCE",
-      "severity": "pending",
-      "since": 1798387431,
-      "status": "blocked_review"
+      "severity": "ok",
+      "since": 1798566014,
+      "status": "closed"
     },
     "pr:189": {
       "severity": "ok",
@@ -1318,7 +1319,7 @@
       "status": "closed"
     },
     "pr:217": {
-      "head": "d943e79d8f1cdb06c49f3ac4d910bde2ea980895",
+      "head": "16d5b659d91e57f0f0067494aaaf775cb4302d25",
       "severity": "pending",
       "since": 1798447786,
       "status": "review_or_merge"
@@ -1334,9 +1335,14 @@
       "status": "closed"
     },
     "pr:225": {
-      "head": "10332c65fdc78043f151a959962cb4fdfa43496b",
+      "severity": "ok",
+      "since": 1798566014,
+      "status": "closed"
+    },
+    "pr:226": {
+      "head": "5fad577a1c10e9432018a36111de3099d8f78292",
       "severity": "pending",
-      "since": 1798562235,
+      "since": 1798565934,
       "status": "review_or_merge"
     },
     "pr:88": {
@@ -1714,8 +1720,8 @@
     },
     "proof:aa15f080a069cade80675876e46e0d1d92a0613b": {
       "severity": "ok",
-      "since": 1798565751,
-      "status": "available"
+      "since": 1798566014,
+      "status": "superseded"
     },
     "proof:ab4231a7606a06741a5a1b50993f3533491d77f1": {
       "severity": "ok",
@@ -1766,6 +1772,11 @@
       "severity": "ok",
       "since": 1798410797,
       "status": "superseded"
+    },
+    "proof:be15c2cf76831a09cb9aec3dce0afbfa29a2d401": {
+      "severity": "ok",
+      "since": 1798566014,
+      "status": "available"
     },
     "proof:c0b6c81c6f0e8cb3d495a201931845d17712114c": {
       "severity": "ok",
@@ -2503,19 +2514,24 @@
       "status": "superseded"
     },
     "sync:217:aa15f080a069cade80675876e46e0d1d92a0613b:d943e79d8f1cdb06c49f3ac4d910bde2ea980895": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "d943e79d8f1cdb06c49f3ac4d910bde2ea980895",
-      "next": 1798567551,
-      "pr": 217,
-      "severity": "pending",
-      "since": 1798565751,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798566014,
+      "status": "superseded"
     },
     "sync:217:ae8d4d62420db02350a521a3a7a125258ed288f8:c383ef3cd21c501025f16a05750be450c5a808b8": {
       "severity": "ok",
       "since": 1798479091,
       "status": "superseded"
+    },
+    "sync:217:be15c2cf76831a09cb9aec3dce0afbfa29a2d401:16d5b659d91e57f0f0067494aaaf775cb4302d25": {
+      "attempts": 1,
+      "behind": 1,
+      "head": "16d5b659d91e57f0f0067494aaaf775cb4302d25",
+      "next": 1798567814,
+      "pr": 217,
+      "severity": "pending",
+      "since": 1798566014,
+      "status": "reserved"
     },
     "sync:217:c31bf60c4ef2a8b16d0f061a5324576d6a5b1b18:04f9413ac0c4c442891714194359ecba7463e2bb": {
       "severity": "ok",
@@ -2533,12 +2549,9 @@
       "status": "superseded"
     },
     "sync:225:aa15f080a069cade80675876e46e0d1d92a0613b:10332c65fdc78043f151a959962cb4fdfa43496b": {
-      "behind": 1,
-      "head": "10332c65fdc78043f151a959962cb4fdfa43496b",
-      "pr": 225,
-      "severity": "pending",
-      "since": 1798565751,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798566014,
+      "status": "superseded"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
@@ -2586,18 +2599,6 @@
         "status": "gap"
       },
       {
-        "hours": 49,
-        "item": "A:2026-12-26",
-        "reason": "BLOCKED_EVIDENCE",
-        "status": "blocked_review"
-      },
-      {
-        "hours": 49,
-        "item": "pr:187",
-        "reason": "BLOCKED_EVIDENCE",
-        "status": "blocked_review"
-      },
-      {
         "hours": 32,
         "item": "pr:217",
         "reason": "",
@@ -2610,31 +2611,25 @@
         "status": "pr_open"
       },
       {
-        "hours": 14,
+        "hours": 0,
         "item": "A:2026-12-29",
         "reason": "",
-        "status": "ready"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:225:aa15f080a069cade80675876e46e0d1d92a0613b:10332c65fdc78043f151a959962cb4fdfa43496b",
-        "reason": "",
-        "status": "behind"
-      },
-      {
-        "hours": 0,
-        "item": "pr:225",
+        "item": "pr:226",
         "reason": "",
         "status": "review_or_merge"
       },
       {
         "hours": 0,
-        "item": "sync:217:aa15f080a069cade80675876e46e0d1d92a0613b:d943e79d8f1cdb06c49f3ac4d910bde2ea980895",
+        "item": "sync:217:be15c2cf76831a09cb9aec3dce0afbfa29a2d401:16d5b659d91e57f0f0067494aaaf775cb4302d25",
         "reason": "",
         "status": "reserved"
       }
     ],
-    "candidates_waiting": 62,
+    "candidates_waiting": 61,
     "drafts_waiting": [],
     "exhaustive_cutoff": "2026-12-03",
     "last_candidate": "EXT-115 (2026-12-27)",
@@ -2643,9 +2638,9 @@
     "last_source_archived": "S47",
     "last_source_imported": "S47",
     "protected_candidates": 30,
-    "published_events": 19,
+    "published_events": 20,
     "site": {
-      "commit": "aa15f080a069cade80675876e46e0d1d92a0613b",
+      "commit": "be15c2cf76831a09cb9aec3dce0afbfa29a2d401",
       "status": "public_verified"
     },
     "sources_waiting": [],
