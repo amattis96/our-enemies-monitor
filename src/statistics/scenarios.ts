@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { UnsuitabilityReport } from "./readiness-gate.ts";
+import { type UnsuitabilityReport, UnsuitabilityReportSchema } from "./readiness-gate.ts";
 
 export const SCENARIO_STAGES = [
   "acquisition",
@@ -10,6 +10,67 @@ export const SCENARIO_STAGES = [
 ] as const;
 
 export type ScenarioStage = (typeof SCENARIO_STAGES)[number];
+
+export const ANOMALY_SEVERITIES = ["low", "medium", "high", "critical"] as const;
+export type AnomalySeverity = (typeof ANOMALY_SEVERITIES)[number];
+
+export const BLOCKING_ANOMALY_SEVERITIES = ["high", "critical"] as const;
+
+export function isBlockingAnomalySeverity(severity: AnomalySeverity): boolean {
+  return severity === "high" || severity === "critical";
+}
+
+const ISO_TIMESTAMP_PATTERN =
+  /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2}))?$/;
+
+/**
+ * Strictly parse an ISO-8601 date or UTC/offset timestamp, rejecting malformed strings
+ * and impossible calendar dates (e.g. 2026-02-30) with an explicit error.
+ */
+export function parseStrictIsoTimestamp(value: string, context: string): number {
+  const match = ISO_TIMESTAMP_PATTERN.exec(value);
+  if (!match) {
+    throw new Error(`Invalid ${context} timestamp: "${value}"`);
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = match[4] !== undefined ? Number(match[4]) : 0;
+  const minute = match[5] !== undefined ? Number(match[5]) : 0;
+  const second = match[6] !== undefined ? Number(match[6]) : 0;
+  const offset = match[8];
+
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    throw new Error(`Invalid ${context} calendar date: "${value}"`);
+  }
+  if (hour > 23 || minute > 59 || second > 59) {
+    throw new Error(`Invalid ${context} time component: "${value}"`);
+  }
+  if (offset && offset !== "Z") {
+    const offHours = Number(offset.slice(1, 3));
+    const offMinutes = Number(offset.slice(4, 6));
+    if (offHours > 23 || offMinutes > 59) {
+      throw new Error(`Invalid ${context} timezone offset: "${value}"`);
+    }
+  }
+
+  // Verify calendar date did not roll over (e.g. Feb 30 -> Mar 2).
+  const checkDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    checkDate.getUTCFullYear() !== year ||
+    checkDate.getUTCMonth() !== month - 1 ||
+    checkDate.getUTCDate() !== day
+  ) {
+    throw new Error(`Invalid ${context} calendar date: "${value}"`);
+  }
+
+  const parsedMs = Date.parse(value);
+  if (!Number.isFinite(parsedMs)) {
+    throw new Error(`Invalid ${context} timestamp: "${value}"`);
+  }
+  return parsedMs;
+}
 
 export const ScenarioStageStepSchema = z
   .strictObject({
@@ -27,6 +88,12 @@ export const AnomalyEntrySchema = z
   .strictObject({
     anomaly_id: z.string().min(1).describe("Unique anomaly identifier."),
     stage: z.enum(SCENARIO_STAGES).describe("Stage where the anomaly was observed."),
+    severity: z
+      .enum(ANOMALY_SEVERITIES)
+      .optional()
+      .describe(
+        "Anomaly severity (low, medium, high, critical). Defaults to high (blocking) when omitted.",
+      ),
     description: z.string().min(1).describe("Description of the anomaly."),
     corrective_action: z.string().min(1).describe("Corrective action taken or scheduled."),
     resolved: z.boolean().describe("Whether the corrective action resolved the anomaly."),
@@ -61,11 +128,34 @@ export const ZeroLeakageCheckResultSchema = z
       .number()
       .int()
       .nonnegative()
-      .describe("Records visible at or before as_of."),
+      .describe("Records consultable at or before as_of (including retracted records)."),
+    admissible_records_count: z
+      .number()
+      .int()
+      .nonnegative()
+      .describe("Records observed at or before as_of and not retracted as of as_of."),
+    consultable_retracted_ids: z
+      .array(z.string().min(1))
+      .describe(
+        "IDs retracted at or before as_of (consultable for audit, not usable as evidence).",
+      ),
     leaked_future_ids: z
       .array(z.string().min(1))
       .describe("IDs that leaked from after as_of (must be empty)."),
-    leakage_free: z.boolean().describe("True iff leaked_future_ids is empty."),
+    retracted_evaluated_ids: z
+      .array(z.string().min(1))
+      .describe("Retracted IDs improperly included in evaluated_ids (must be empty)."),
+    unknown_ids: z
+      .array(z.string().min(1))
+      .describe("Evaluated IDs not present in the historical corpus (must be empty)."),
+    errors: z
+      .array(z.string().min(1))
+      .describe("Explicit rejection diagnostics for unknown, future, or retracted evaluated IDs."),
+    leakage_free: z
+      .boolean()
+      .describe(
+        "True iff evaluated_ids contains only admissible records (no future, unknown, or retracted IDs).",
+      ),
   })
   .describe("Zero-leakage historical check result.");
 
@@ -84,7 +174,7 @@ export const InterruptionRecoveryResultSchema = z
       .number()
       .int()
       .nonnegative()
-      .describe("Count of duplicate records emitted on recovery (must be 0)."),
+      .describe("Count of duplicate records emitted across all stages (must be 0)."),
     idempotent_recovery: z
       .boolean()
       .describe("True when all 5 stages completed with zero duplicates."),
@@ -110,82 +200,148 @@ export const ScenarioRunReportSchema = z
     anomaly_register: z
       .array(AnomalyEntrySchema)
       .describe("Anomalies and corrective actions recorded during the run."),
+    open_severe_anomaly_ids: z
+      .array(z.string().min(1))
+      .describe(
+        "IDs of unresolved severe (high/critical or unspecified) anomalies blocking closure.",
+      ),
     excluded_methods: z
-      .array(z.custom<UnsuitabilityReport>())
+      .array(UnsuitabilityReportSchema)
       .describe("M13 methods formally closed as unsuitable (package can still close)."),
     package_closable: z
       .boolean()
-      .describe("True when end-to-end scenario, recovery, and zero-leakage checks pass."),
+      .describe(
+        "True when all stages match, recovery is idempotent, zero-leakage passes, and no severe anomaly remains open.",
+      ),
   })
   .describe("Complete PK-38 scenario and advanced backtest report.");
 
 export type ScenarioRunReport = z.infer<typeof ScenarioRunReportSchema>;
 
 /**
- * Verify zero-leakage at a historical `as_of` cutoff: only records with
- * `observed_at <= as_of` may enter the evaluation set, and no future records
- * may appear in `evaluated_ids`.
+ * Verify zero-leakage at a historical `as_of` cutoff against the admissible record set:
+ * - Invalid dates throw an explicit error instead of being misclassified as future.
+ * - Only records with `observed_at <= as_of` and not retracted as of `as_of` are admissible.
+ * - Records retracted at or before `as_of` remain consultable (`consultable_retracted_ids`),
+ *   but cannot be used as evidence in `evaluated_ids`.
+ * - Unknown IDs not present in `corpus` produce an explicit error and fail the check.
  */
 export function runZeroLeakageHistoricalCheck(params: {
   as_of: string;
   corpus: HistoricalRecord[];
   evaluated_ids: string[];
 }): ZeroLeakageCheckResult {
-  const cutoffMs = Date.parse(params.as_of);
-  if (Number.isNaN(cutoffMs)) {
-    throw new Error(`Invalid as_of timestamp: ${params.as_of}`);
-  }
+  const cutoffMs = parseStrictIsoTimestamp(params.as_of, "as_of");
 
+  const corpusIds = new Set<string>();
   const visibleIds = new Set<string>();
+  const admissibleIds = new Set<string>();
+  const consultableRetractedIds = new Set<string>();
   const futureIds = new Set<string>();
 
-  for (const rec of params.corpus) {
-    const obsMs = Date.parse(rec.observed_at);
+  for (const rawRec of params.corpus) {
+    const rec = HistoricalRecordSchema.parse(rawRec);
+    if (corpusIds.has(rec.id)) {
+      throw new Error(`Duplicate corpus record ID: "${rec.id}"`);
+    }
+    corpusIds.add(rec.id);
+
+    const obsMs = parseStrictIsoTimestamp(rec.observed_at, `observed_at for record "${rec.id}"`);
+    let retractedMs: number | null = null;
+    if (rec.retracted_at !== undefined && rec.retracted_at !== null) {
+      retractedMs = parseStrictIsoTimestamp(
+        rec.retracted_at,
+        `retracted_at for record "${rec.id}"`,
+      );
+      if (retractedMs < obsMs) {
+        throw new Error(
+          `Invalid timeline for record "${rec.id}": retracted_at (${rec.retracted_at}) precedes observed_at (${rec.observed_at}).`,
+        );
+      }
+    }
+
     if (obsMs <= cutoffMs) {
       visibleIds.add(rec.id);
+      if (retractedMs !== null && retractedMs <= cutoffMs) {
+        consultableRetractedIds.add(rec.id);
+      } else {
+        admissibleIds.add(rec.id);
+      }
     } else {
       futureIds.add(rec.id);
     }
   }
 
-  const leakedFutureIds = params.evaluated_ids.filter((id) => futureIds.has(id));
+  const leakedFutureSet = new Set<string>();
+  const retractedEvaluatedSet = new Set<string>();
+  const unknownSet = new Set<string>();
+
+  for (const rawId of params.evaluated_ids) {
+    const id = z.string().min(1).parse(rawId);
+    if (admissibleIds.has(id)) {
+      continue;
+    }
+    if (!corpusIds.has(id)) {
+      unknownSet.add(id);
+    } else if (futureIds.has(id)) {
+      leakedFutureSet.add(id);
+    } else if (consultableRetractedIds.has(id)) {
+      retractedEvaluatedSet.add(id);
+    }
+  }
+
+  const leakedFutureIds = [...leakedFutureSet];
+  const retractedEvaluatedIds = [...retractedEvaluatedSet];
+  const unknownIds = [...unknownSet];
+
+  const errors: string[] = [];
+  if (unknownIds.length > 0) {
+    errors.push(
+      `Unknown record ID(s) in evaluated_ids not present in corpus: ${unknownIds.join(", ")}`,
+    );
+  }
+  if (leakedFutureIds.length > 0) {
+    errors.push(
+      `Future record ID(s) observed after as_of (${params.as_of}): ${leakedFutureIds.join(", ")}`,
+    );
+  }
+  if (retractedEvaluatedIds.length > 0) {
+    errors.push(
+      `Retracted record ID(s) as of ${params.as_of} are consultable only and cannot be used as evidence: ${retractedEvaluatedIds.join(", ")}`,
+    );
+  }
 
   return ZeroLeakageCheckResultSchema.parse({
     as_of: params.as_of,
     total_corpus_records: params.corpus.length,
     visible_records_count: visibleIds.size,
+    admissible_records_count: admissibleIds.size,
+    consultable_retracted_ids: [...consultableRetractedIds],
     leaked_future_ids: leakedFutureIds,
-    leakage_free: leakedFutureIds.length === 0,
+    retracted_evaluated_ids: retractedEvaluatedIds,
+    unknown_ids: unknownIds,
+    errors,
+    leakage_free: errors.length === 0,
   });
 }
 
 /**
  * Simulate a cycle interruption after `interrupt_after_stage`, checkpoint state,
- * resume, and verify idempotent completion of all 5 stages with zero duplicates.
+ * resume, and verify idempotent completion of all 5 stages with duplicate
+ * detection enforced in EVERY stage (both before and after the checkpoint).
  */
 export function runInterruptionRecoveryTest(params: {
   interrupt_after_stage: ScenarioStage;
   stage_records: Record<ScenarioStage, string[]>;
 }): InterruptionRecoveryResult {
-  const checkpointIdx = SCENARIO_STAGES.indexOf(params.interrupt_after_stage);
+  const interruptAfter = z.enum(SCENARIO_STAGES).parse(params.interrupt_after_stage);
+  const checkpointIdx = SCENARIO_STAGES.indexOf(interruptAfter);
   const emitted = new Set<string>();
   let duplicates = 0;
 
-  // Phase 1: run up to interrupt_after_stage
-  for (let i = 0; i <= checkpointIdx; i += 1) {
-    const stage = SCENARIO_STAGES[i];
-    if (!stage) continue;
-    for (const id of params.stage_records[stage]) {
-      emitted.add(`${stage}:${id}`);
-    }
-  }
-
-  // Phase 2: resume from checkpointIdx + 1 (skipping already checkpointed stages)
-  const completedStages: ScenarioStage[] = [...SCENARIO_STAGES.slice(0, checkpointIdx + 1)];
-  for (let i = checkpointIdx + 1; i < SCENARIO_STAGES.length; i += 1) {
-    const stage = SCENARIO_STAGES[i];
-    if (!stage) continue;
-    for (const id of params.stage_records[stage]) {
+  const recordStageEmissions = (stage: ScenarioStage) => {
+    const records = z.array(z.string().min(1)).parse(params.stage_records[stage]);
+    for (const id of records) {
       const key = `${stage}:${id}`;
       if (emitted.has(key)) {
         duplicates += 1;
@@ -193,11 +349,26 @@ export function runInterruptionRecoveryTest(params: {
         emitted.add(key);
       }
     }
+  };
+
+  // Phase 1: run up to interrupt_after_stage, counting duplicates in every stage
+  for (let i = 0; i <= checkpointIdx; i += 1) {
+    const stage = SCENARIO_STAGES[i];
+    if (!stage) continue;
+    recordStageEmissions(stage);
+  }
+
+  // Phase 2: resume from checkpointIdx + 1, counting duplicates in every remaining stage
+  const completedStages: ScenarioStage[] = [...SCENARIO_STAGES.slice(0, checkpointIdx + 1)];
+  for (let i = checkpointIdx + 1; i < SCENARIO_STAGES.length; i += 1) {
+    const stage = SCENARIO_STAGES[i];
+    if (!stage) continue;
+    recordStageEmissions(stage);
     completedStages.push(stage);
   }
 
   return InterruptionRecoveryResultSchema.parse({
-    interrupted_after_stage: params.interrupt_after_stage,
+    interrupted_after_stage: interruptAfter,
     resumed_from_checkpoint: true,
     completed_stages: completedStages,
     duplicate_records_emitted: duplicates,
@@ -225,13 +396,13 @@ export function runEndToEndScenario(params: {
 }): ScenarioRunReport {
   const steps: ScenarioStageStep[] = SCENARIO_STAGES.map((stage) => {
     const spec = params.stage_expectations[stage];
-    return {
+    return ScenarioStageStepSchema.parse({
       stage,
       expected_outcome: spec.expected,
       observed_outcome: spec.observed,
       matched: spec.expected === spec.observed,
       record_ids: spec.record_ids,
-    };
+    });
   });
 
   const stageRecords: Record<ScenarioStage, string[]> = {
@@ -254,11 +425,20 @@ export function runEndToEndScenario(params: {
   });
 
   const allMatched = steps.every((s) => s.matched);
-  const anomalies = params.anomalies ?? [];
-  const excludedMethods = params.excluded_methods ?? [];
+  const anomalies = (params.anomalies ?? []).map((a) => AnomalyEntrySchema.parse(a));
+  const excludedMethods = (params.excluded_methods ?? []).map((r) =>
+    UnsuitabilityReportSchema.parse(r),
+  );
+
+  const openSevereAnomalyIds = anomalies
+    .filter((a) => !a.resolved && isBlockingAnomalySeverity(a.severity ?? "high"))
+    .map((a) => a.anomaly_id);
 
   const packageClosable =
-    allMatched && interruptionRecovery.idempotent_recovery && zeroLeakage.leakage_free;
+    allMatched &&
+    interruptionRecovery.idempotent_recovery &&
+    zeroLeakage.leakage_free &&
+    openSevereAnomalyIds.length === 0;
 
   return ScenarioRunReportSchema.parse({
     scenario_id: params.scenario_id,
@@ -267,6 +447,7 @@ export function runEndToEndScenario(params: {
     interruption_recovery: interruptionRecovery,
     zero_leakage: zeroLeakage,
     anomaly_register: anomalies,
+    open_severe_anomaly_ids: openSevereAnomalyIds,
     excluded_methods: excludedMethods,
     package_closable: packageClosable,
   });

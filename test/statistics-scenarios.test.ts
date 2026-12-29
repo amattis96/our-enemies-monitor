@@ -22,9 +22,14 @@ import {
   runZeroLeakageHistoricalCheck,
 } from "../src/statistics/index.ts";
 
+const TEST_DATASET_ID = "pilot-observational-test";
+const TEST_DATASET_REVISION = "rev-2026-12-29";
+
 function makePassingGate(method: ReadinessGateDecision["method"]): ReadinessGateDecision {
   return evaluateReadinessGate({
     method,
+    dataset_id: TEST_DATASET_ID,
+    dataset_revision: TEST_DATASET_REVISION,
     elapsed_months: 14,
     missing_period_ratio: 0.02,
     source_discontinuities: 0,
@@ -42,6 +47,8 @@ describe("Data Readiness Gate (M13)", () => {
   it("blocks activation when elapsed_months >= 12 but statistical criteria fail", () => {
     const decision = evaluateReadinessGate({
       method: "pk34_cusum_ewma",
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       elapsed_months: 24,
       missing_period_ratio: 0.35,
       source_discontinuities: 3,
@@ -76,6 +83,8 @@ describe("Data Readiness Gate (M13)", () => {
 
     const unsuitable = evaluateReadinessGate({
       method: "pk36_hawkes_process",
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       elapsed_months: 18,
       missing_period_ratio: 0.05,
       source_discontinuities: 0,
@@ -177,6 +186,8 @@ describe("PK-32: Incident-campaign coupling", () => {
       coordination_gap_minutes: 5,
       ordinary_baseline_rate_per_hour: 2,
       simple_reference_threshold: 2,
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       gate_decision: gate,
       posts: [
         {
@@ -252,6 +263,7 @@ describe("PK-33: Observational pilot dataset", () => {
     const gateInput = pilotDatasetToGateInput({
       dataset,
       method: "pk34_poisson_nb_baseline",
+      dataset_revision: TEST_DATASET_REVISION,
       elapsed_months: 12,
       expected_periods: 2,
       observed_cycles: 1,
@@ -266,6 +278,8 @@ describe("PK-34: Sequential detection", () => {
   it("blocks execution when gate fails and emits internal-only queue items when gate passes", () => {
     const blockedGate = evaluateReadinessGate({
       method: "pk34_cusum_ewma",
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       elapsed_months: 15,
       missing_period_ratio: 0.25,
       source_discontinuities: 0,
@@ -280,6 +294,8 @@ describe("PK-34: Sequential detection", () => {
 
     const blockedRes = runSequentialDetection({
       domain: "gnss_interference_air",
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       model_type: "negative_binomial",
       baseline_rate_per_unit: 0.001,
       dispersion: 0.2,
@@ -304,6 +320,8 @@ describe("PK-34: Sequential detection", () => {
     const passingGate = makePassingGate("pk34_cusum_ewma");
     const activeRes = runSequentialDetection({
       domain: "gnss_interference_air",
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       model_type: "negative_binomial",
       baseline_rate_per_unit: 0.001,
       dispersion: 0.1,
@@ -355,6 +373,8 @@ describe("PK-34: Sequential detection", () => {
     expect(() =>
       runSequentialDetection({
         domain: "gnss_interference_air",
+        dataset_id: TEST_DATASET_ID,
+        dataset_revision: TEST_DATASET_REVISION,
         model_type: "poisson",
         baseline_rate_per_unit: 0.001,
         dispersion: 0,
@@ -382,6 +402,8 @@ describe("PK-35: Spatial analysis & disclosure guard", () => {
   it("runs gated Kulldorff scan and strips operational details from public atlas", () => {
     const gate = makePassingGate("pk35_kulldorff_scan");
     const scan = runKulldorffSpaceTimeScan({
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       gate_decision: gate,
       baseline_rate: 0.001,
       min_cell_count_for_public: 5,
@@ -424,8 +446,9 @@ describe("PK-35: Spatial analysis & disclosure guard", () => {
     expect(balN?.aggregated_incidents).toBe(12);
     expect(balN?.relative_risk_band).toBe("elevated");
     expect(balN?.operational_details_stripped).toBe(true);
-    // Small cell < 5 is suppressed
-    expect(balS?.aggregated_incidents).toBe(0);
+    // Small cell < 5 is suppressed as null (never 0)
+    expect(balS?.aggregated_incidents).toBeNull();
+    expect(balS?.suppressed).toBe(true);
     expect(balS?.relative_risk_band).toBe("suppressed");
     expect(JSON.stringify(publicAtlas)).not.toContain("SUBSEA-NODE-99");
     expect(JSON.stringify(publicAtlas)).not.toContain("59.4");
@@ -435,6 +458,8 @@ describe("PK-35: Spatial analysis & disclosure guard", () => {
 describe("PK-36: Experimental methods & unsuitability reports", () => {
   it("enforces method caveats and gate conditioning across all 4 experimental methods", () => {
     const aj = computeAalenJohansenAttributionTiming({
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       cohort_definition: "Verified European subsea incidents 2024-2025",
       gate_decision: makePassingGate("pk36_aalen_johansen"),
       subjects: [
@@ -449,6 +474,8 @@ describe("PK-36: Experimental methods & unsuitability reports", () => {
     expect(aj.cumulative_incidence.length).toBe(2);
 
     const cr = estimateCaptureRecapture({
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       phenomenon: "GNSS spoofing events",
       territory: "Eastern Baltic",
       gate_decision: makePassingGate("pk36_capture_recapture"),
@@ -462,6 +489,8 @@ describe("PK-36: Experimental methods & unsuitability reports", () => {
     expect(cr.chapman_estimate).toBeGreaterThan(30);
 
     const cooc = analyzeCoOccurrenceWithNullModel({
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       gate_decision: makePassingGate("pk36_cooccurrence_null"),
       total_cases: 100,
       edges: [
@@ -481,6 +510,8 @@ describe("PK-36: Experimental methods & unsuitability reports", () => {
     expect(cooc.scored_pairs[0]?.significant_beyond_hub_degree).toBe(true);
 
     const hawkes = evaluateHawkesProcess({
+      dataset_id: TEST_DATASET_ID,
+      dataset_revision: TEST_DATASET_REVISION,
       gate_decision: makePassingGate("pk36_hawkes_process"),
       event_times_days: [1, 1.5, 2.2, 8, 8.3, 15],
       homogeneous_poisson_aic: 50,
