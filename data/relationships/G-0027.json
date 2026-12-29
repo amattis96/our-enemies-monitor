@@ -12,15 +12,27 @@
   "valid_from": null,
   "valid_to": null,
   "primary_url": "https://www.justice.gov/archives/sco/file/1094156",
-  "caveat": null,
+  "caveat": {
+    "it": "Ruolo politico passato, indicato dall'atto d'accusa del procuratore speciale statunitense contro Paul Manafort del 14 settembre 2018 (documento 419, paragrafo 1): non descrive di per sé un illecito né un incarico attuale.",
+    "en": "Past political role, stated in the US Special Counsel's charging document against Paul Manafort of 14 September 2018 (document 419, paragraph 1): it does not in itself describe wrongdoing or a current position."
+  },
   "sources": [
-    "S01"
+    "S01",
+    "WEB-EXT-127"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "M5 2026-11-12 primary-source check: Court-filed factual background identifies Yanukovych as leader of Party of Regions."
-    ]
+      "M5 2026-11-12 primary-source check: Court-filed factual background identifies Yanukovych as leader of Party of Regions.",
+      "2026-12-29 (AI-assisted): the M5 note above is not supported by document 423, which remains the audited primary_url. Party leadership is stated in document 419, paragraph 1, of the same case (WEB-EXT-127), now cited."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "b52ea91b2a0b03db",
+        "target_hash": "b950255235bcf063"
+      }
+    }
   },
   "provenance": [
     {
