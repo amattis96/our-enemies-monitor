@@ -12,7 +12,19 @@ The project is being designed as a **multilingual, continuously maintained knowl
 
 ## Status
 
-**Phase: M1–M7 implemented; M8–M13 investigative engine code delivered, mostly awaiting acceptance** (only PK-00, 03, 04, 05, 15A and 21 are completed; the rest waits on blocking packages, owner decisions and live acceptance runs, tracked in `docs/roadmap/progress/`). Since 26 November 2026 the project uses a **single public repository**: not-yet-qualified OSINT, the discovery queue and run manifests live here, and only what passes the publication gateway and the M5 gate appears on the site and in the exports. Four ChatGPT tasks A/B/C/D handle daily OSINT, investigations, review and controlled merge. Both human-reviewed and separately labelled AI-verified articles are published on the site; incremental and thematic documentary sources are preserved under `sources/` and listed on the homepage and source archive. **Source acquisition does not imply ingestion into canonical `data/`**: the public timeline and graphs remain at their last reviewed canonical baseline until proposals are imported and approved. GitHub Actions validates and deploys on main. Deterministic ingest staging may generate a candidate data-only branch, but a separate PR, Task C/D review and an appropriate public review status are still required before any canonical record appears on the site.
+**Phase: M1–M7 implemented; M8–M13 investigative engine code delivered, mostly awaiting acceptance** (only PK-00, 03, 04, 05, 15A and 21 are completed; the rest waits on blocking packages, owner decisions and live acceptance runs, tracked in `docs/roadmap/progress/`). Since 26 November 2026 the project uses a **single public repository**: not-yet-qualified OSINT, the discovery queue and run manifests live here, and only what passes the publication gateway and the M5 gate appears on the site and in the exports. Scheduled ChatGPT tasks handle daily OSINT, investigations and review. A GitHub workflow performs the controlled merge. Both human-reviewed and separately labelled AI-verified articles are published on the site; incremental and thematic documentary sources are preserved under `sources/` and listed on the homepage and source archive. **Source acquisition does not imply ingestion into canonical `data/`**: a new event reaches the public timeline only after import and a separate verification. GitHub Actions validates and deploys on main. Deterministic ingest staging may generate a candidate data-only branch, but a separate PR, Task C/D review and an appropriate public review status are still required before any canonical record appears on the site.
+
+<!-- generated:tasks -->
+| Active scheduled task | Schedule (Europe/Rome) |
+| --- | --- |
+| Task A — OSINT acquisition and ingest | Every day at 00:30, 01:30, 09:30, 13:30 and 16:30 |
+| Task B — Editorial drafting | Every day at 02:00, 03:00, 09:00 and 10:00 |
+| Task C — Critical review and verification | Every day at 01:30, 03:30, 04:30, 14:30, 15:30, 16:30 and 20:30 |
+| Task C-EXT — Incremental event verification | Every day at 06:30, 08:30, 17:30 and 18:30 |
+| Task F — External AI benchmark | Every Sunday at 07:00 |
+<!-- /generated:tasks -->
+
+This table is generated from the [task register](docs/automation/TASKS.md). The [status page](https://amattis96.github.io/our-enemies-monitor/en/stato/) also shows research gaps and recorded runs.
 
 **Live site:** https://amattis96.github.io/our-enemies-monitor/ (Italian) · https://amattis96.github.io/our-enemies-monitor/en/ (English, machine-translated, not yet reviewed).
 
@@ -27,7 +39,26 @@ The initial research corpus has a cutoff of **21 October 2026** and covers **200
 | Open investigative hypotheses | 22 |
 | Additional externally verified records pending timeline integration | 4 |
 
-**Update of 11 November 2026 (Fonte_09):** a first incremental source adds 30 candidate events and 50 web references (22 October–11 November 2026), 10 new hypotheses (H23–H32), 18 entities and 14 sourced relationships. They are pending timeline integration and editorial review, are not part of the baseline counts above, and the 30 items are not 30 independent attacks. Current totals in `data/`: 183 events (147 timeline, 36 pending), 220 entities, 458 relationships (291 event participation, 167 direct), 32 hypotheses, 113 sources, 14 exposures.
+**Update of 11 November 2026 (Fonte_09):** a first incremental source adds 30 candidate events and 50 web references (22 October–11 November 2026), 10 new hypotheses (H23–H32), 18 entities and 14 sourced relationships. They are pending timeline integration and editorial review, are not part of the baseline counts above, and the 30 items are not 30 independent attacks.
+
+<!-- generated:counts revision=b84976e71bd9784897f307cb88413d5b22f9d064 -->
+Records in `data/` at revision [`b84976e`](https://github.com/amattis96/our-enemies-monitor/commit/b84976e71bd9784897f307cb88413d5b22f9d064) (29 December 2026), including those withheld from the site:
+
+| Collection | Records |
+| --- | ---: |
+| Events | 262 |
+| Events in the timeline | 167 |
+| Events waiting for integration | 95 |
+| Entities | 220 |
+| Relationships | 479 |
+| Relationships of event participation | 291 |
+| Direct relationships between entities | 188 |
+| Hypotheses | 32 |
+| Sources | 383 |
+| Exposures | 14 |
+<!-- /generated:counts -->
+
+`pnpm check:readme` verifies these counts against that revision. Later imports change `data/`, not this table, until `pnpm check:readme --write` refreshes it.
 
 The graph includes contextual and event-participation edges. **Not every edge represents financing, operational control or attribution.** These counts describe the structure of the current research corpus and must not be used as a quantitative measure of hostility.
 
@@ -133,6 +164,7 @@ No database, graph database, map tile server or paid service is needed to build 
 pnpm install
 pnpm check        # lint, typecheck, tests, data validation, schema freshness, contrast
 pnpm validate     # validate data/ only
+pnpm check:readme # verify the generated counts and task table of this file (--write refreshes them)
 pnpm validate:sidecars  # check the archived M6 proposals sidecars and the ingest queue
 pnpm validate:articles  # validate content/articles/ and show the publication gate
 pnpm build        # build the static site into web/dist (with search index)
@@ -304,7 +336,7 @@ own work. Article validation also reports possible missing case links as
 editorial warnings, without inferring relationships. See the
 [article instructions](content/articles/README.md).
 
-The [15 November task register](docs/CHATGPT_SCHEDULED_TASKS.md) records four active automations and their schedules. Their [full, verified prompt snapshot](docs/automation/CHATGPT_TASK_PROMPTS.md) and [run log contract](docs/automation/TASK_RUN_LOG.md) document the operational workflow; a central log issue is not yet configured. Repository documents do not themselves update ChatGPT automations.
+The [task register](docs/automation/TASKS.md) records the active automations, their schedules and prompts. The [register of 10 December](docs/CHATGPT_SCHEDULED_TASKS.md) and its [prompt snapshot](docs/automation/CHATGPT_TASK_PROMPTS.md) are historical. The register and the [run log contract](docs/automation/TASK_RUN_LOG.md) document the operational workflow; a central log issue is not yet configured. Repository documents do not themselves update ChatGPT automations.
 
 New M6 proposals use schema version 1.1; existing 1.0 sidecars remain readable. Corpus source (S) and hypothesis (H) IDs support two digits or 100–999 without leading-zero aliases. See the [M6 contract](docs/M6_CHATGPT_OSINT_WORKFLOW.md) for compatibility and ingest rules. A source archive without a Git checkout builds with a history warning; Git failures in a checkout fail the build.
 
