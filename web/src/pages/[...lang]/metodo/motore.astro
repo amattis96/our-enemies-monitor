@@ -3,6 +3,7 @@ import {
   projectPublicEngineManifest,
   readEngineManifest,
 } from "../../../../../src/engine/manifest.ts";
+import { CADENCE_STATUS_LABELS, readTaskCadences } from "../../../../../src/runs/cadences.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
 import Base from "../../../layouts/Base.astro";
 import { href } from "../../../lib/links.ts";
@@ -12,6 +13,7 @@ const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 
 const manifest = projectPublicEngineManifest(readEngineManifest());
+const cadences = readTaskCadences();
 
 const STATUS_LABELS: Record<string, { it: string; en: string }> = {
   active: { it: "Attivo", en: "Active" },
@@ -167,12 +169,12 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
           </tr>
         </thead>
         <tbody>
-          {manifest.cadences.map((cadence) => (
+          {cadences.map((cadence) => (
             <tr>
               <td class="font-mono">{cadence.task_id}</td>
               <td>{cadence.role}</td>
-              <td>{cadence.schedule} ({cadence.timezone})</td>
-              <td>{cadence.status}</td>
+              <td>{cadence.label[lang]}{cadence.rule ? ` (${cadence.timezone})` : ""}</td>
+              <td>{CADENCE_STATUS_LABELS[cadence.status][lang]}</td>
             </tr>
           ))}
         </tbody>

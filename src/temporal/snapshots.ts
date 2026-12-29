@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { repoPath } from "../pipeline/paths.ts";
@@ -158,6 +158,14 @@ export function eventsDirOf(snapshotsDir = DEFAULT_SNAPSHOTS_DIR): string {
 
 export function indexPathOf(snapshotsDir = DEFAULT_SNAPSHOTS_DIR): string {
   return path.join(snapshotsDir, "index.json");
+}
+
+/** Latest snapshot of the registry, or null when none is recorded. */
+export function latestSnapshotId(snapshotsDir = DEFAULT_SNAPSHOTS_DIR): string | null {
+  const file = indexPathOf(snapshotsDir);
+  if (!existsSync(file)) return null;
+  const index = SnapshotIndexSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  return index.latest_published_snapshot_id ?? index.latest_accepted_snapshot_id;
 }
 
 export function defaultIdempotencyKey(
