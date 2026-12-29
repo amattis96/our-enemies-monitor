@@ -1,8 +1,14 @@
 {
   "id": "G2D",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 233,
   "head": "4e4bfd22acdb3adc689dfe0b583d9d17039aa884",
-  "updated_at": "2026-12-29T20:32:24.822Z"
+  "updated_at": "2026-12-29T20:34:24.494Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Rilievi del primo giro risolti. Copertura ricalcolata: 337 fonti con editore, ognuna in una sola voce; riprese tutte marcate. Aperte le 70 fonti di proprieta: 55 confermano il gruppo in automatico, 5 rifiutano la lettura automatica (403), le altre lette a mano. Non bloccante: per Elbit il collegamento e la pagina generica EDGAR, meglio il modulo 20-F; per CEENERGYNEWS, Radio Romania ed ERT il testo della pagina non era leggibile in automatico.",
+    "patch_id": "b922ebfadc165fffaf7a5f6cdb4c4e607ec2965a"
+  }
 }
