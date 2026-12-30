@@ -1,10 +1,8 @@
 {
   "id": "A5",
-  "status": "claimed",
+  "status": "in_review",
   "agent": "claude",
-  "pr": 261,
-  "head": "e0800615ba832a91876e97f4d01c5d6a18236f77",
-  "updated_at": "2026-12-30T19:22:59.319Z",
-  "merge": "ca2b0cec98b1a171fa10313a394a22769c434116",
-  "note": "Riaperto solo per la PR 270: due file di test che bloccavano E7 ed E8."
+  "pr": 270,
+  "head": "a8471a8767755a71b44bc01767b1c7ddab4bca6c",
+  "updated_at": "2026-12-30T19:23:45.922Z"
 }
