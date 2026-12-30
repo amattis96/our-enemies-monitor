@@ -1,7 +1,7 @@
 {
   "id": "EXT-085",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-02",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S37 OEM-20261226-371] OEM-20261226-371 (S37). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-02; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Si registra la presentazione delle proposte. Non si presume che gli obblighi precedenti siano già stati sostituiti o che le nuove misure evitino interruzioni.",
-      "Sidecar note: DEC26-EVT-003. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-003. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=4f7427128a3492f8c979bff3be276eadbfc6050b; date=2026-12-30; primary=WEB-EXT-235; crosscheck=WEB-EXT-236; risk=ordinary; basis=The European Commission press release IP/26/2596 of 2026-12-02 (WEB-EXT-235), read directly as PDF (HTTP 200), confirms proposals for a common gas and electricity supply-security regulation and updated liquid-fuel stockholding obligations; CEENERGYNEWS of 2026-12-02 (WEB-EXT-236), read directly (HTTP 200), independently corroborates the proposals, joint national risk assessments and replacement of storage targets with supply obligations.; limits=Proposals are submitted to the European Parliament and Council under the ordinary legislative procedure. This does not confirm prior obligations are already replaced or that new measures prevent supply disruptions. No natural-person claim is made."
     ]
   },
   "provenance": []
