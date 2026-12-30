@@ -90,8 +90,7 @@ const ready = (job, all) =>
   job.deps.every(
     (dep) =>
       finished(all.get(dep)) ||
-      (job.id !== "Z1" &&
-        (job.optional?.includes(dep) || all.get(dep)?.agent === job.owner)),
+      (job.id !== "Z1" && (job.optional?.includes(dep) || all.get(dep)?.agent === job.owner)),
   );
 /** Un incarico dipendente da uno bloccato parte solo se può farne a meno. */
 const stuck = (job, all) =>
