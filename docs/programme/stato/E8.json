@@ -1,14 +1,15 @@
 {
   "id": "E8",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 269,
   "head": "df352be7f86744fdf4e02f026e2891d18104c80d",
-  "updated_at": "2026-12-30T19:26:26.761Z",
+  "updated_at": "2026-12-30T19:31:45.418Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "Verifica su VOL registrata da Gemini dopo riapertura delle due fonti. H01 e ART-0001 tornano pubblici. Dopo l'unione restano, in una nuova PR: H06, poi le entita idonee.",
     "patch_id": "eec9ddbaaacf73dfab85e115958ba1dbaeb8b691"
-  }
+  },
+  "merge": "398ff01065f2d3a7343718d9d1f0b5a6b05c7e5e"
 }
