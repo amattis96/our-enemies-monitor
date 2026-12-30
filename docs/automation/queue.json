@@ -114,7 +114,7 @@
     },
     "ART-0017": {
       "evidence": "b5e4543d91bd3f15e58316d9be4ab4158e5a87b2",
-      "head": "8503a118b5f5b664406e1654f39931a8d549319d",
+      "head": "dbb7426703036e33d203038a755fd439bd456391",
       "pr": 239,
       "severity": "pending",
       "since": 1798632936,
@@ -1468,7 +1468,7 @@
       "status": "closed"
     },
     "pr:239": {
-      "head": "8503a118b5f5b664406e1654f39931a8d549319d",
+      "head": "dbb7426703036e33d203038a755fd439bd456391",
       "severity": "pending",
       "since": 1798632684,
       "status": "review_or_merge"
@@ -2722,12 +2722,14 @@
       "status": "superseded"
     },
     "sync:217:2ec823448f4ef12f57707d678e97ef72cedd7980:7a66d8b7cf06762e20f298f5becc716f3cd7af6d": {
+      "attempts": 1,
       "behind": 1,
       "head": "7a66d8b7cf06762e20f298f5becc716f3cd7af6d",
+      "next": 1798643056,
       "pr": 217,
       "severity": "pending",
       "since": 1798641190,
-      "status": "behind"
+      "status": "reserved"
     },
     "sync:217:5b09a5652388e5294d55da23426aea571072165e:96c2d1e77761f3ef71943538e6f5d8f6dcaf74ea": {
       "severity": "ok",
@@ -2865,14 +2867,9 @@
       "status": "superseded"
     },
     "sync:239:2ec823448f4ef12f57707d678e97ef72cedd7980:8503a118b5f5b664406e1654f39931a8d549319d": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "8503a118b5f5b664406e1654f39931a8d549319d",
-      "next": 1798642990,
-      "pr": 239,
-      "severity": "pending",
-      "since": 1798641190,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798641256,
+      "status": "superseded"
     },
     "sync:239:76e0dfe261af2c309abcf79f6574585c599224c6:d3ac456c45d08c519cb4b12f8f7d5e43f4e36ee3": {
       "severity": "ok",
@@ -2966,15 +2963,9 @@
       },
       {
         "hours": 0,
-        "item": "sync:239:2ec823448f4ef12f57707d678e97ef72cedd7980:8503a118b5f5b664406e1654f39931a8d549319d",
-        "reason": "",
-        "status": "reserved"
-      },
-      {
-        "hours": 0,
         "item": "sync:217:2ec823448f4ef12f57707d678e97ef72cedd7980:7a66d8b7cf06762e20f298f5becc716f3cd7af6d",
         "reason": "",
-        "status": "behind"
+        "status": "reserved"
       }
     ],
     "candidates_waiting": 94,
