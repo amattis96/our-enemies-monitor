@@ -1,8 +1,14 @@
 {
   "id": "I4",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "gemini",
   "pr": 252,
   "head": "7a80deda84270d36e0f08e5b3ac0b4774493dea9",
-  "updated_at": "2026-12-30T17:09:48.440Z"
+  "updated_at": "2026-12-30T17:09:58.470Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "changes_requested",
+    "note": "Fonti riaperte, impianto confermato. Aggiungere che anche la Commissione prese le distanze (R5); chiarire le tre versioni bulgare; correggere 20 km; riportare gli analisti contrari allo spoofing; togliere dettagli non nelle fonti; E4 nel sommario; hash errato nella PR. Registro corretto con approvazione del titolare. Dettagli nel commento della PR 252.",
+    "patch_id": "751581cb8e7bf2e63155068f03e28fac4e6e60c6"
+  }
 }
