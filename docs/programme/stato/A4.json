@@ -1,14 +1,15 @@
 {
   "id": "A4",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 265,
   "head": "b16ea7c4321c7dc8747d84f565a68c8f33d89447",
-  "updated_at": "2026-12-30T19:18:15.801Z",
+  "updated_at": "2026-12-30T19:19:17.717Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verificato dopo riallineamento a main (b16ea7c4): CI/check e evidence-diff verdi; 10 relazioni pilota (G-0466, 0467, 0471, 0472, 0474, 0475, 0476, 0477, 0478, 0479) conformi a E0 e corsia A.",
     "patch_id": "adbf9c206a55792f1bd80f0af8217d3119347e33"
-  }
+  },
+  "merge": "675c2f4afed4590909c668eb575c4a0273d086bf"
 }
