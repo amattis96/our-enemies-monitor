@@ -1,7 +1,7 @@
 {
   "id": "EXT-091",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-04",
     "end": null,
@@ -34,12 +34,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S38 OEM-20261227-383] OEM-20261227-383 (S38). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-04; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Entrambe le fonti riportano il bilancio della presidenza svizzera. La situazione è riferita alla chiusura di Lugano. Il successivo progetto di successione del 26 dicembre è oggetto di una raccolta separata.",
-      "Sidecar note: DEC26-EVT-011. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-011. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-091; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-248; crosscheck=WEB-EXT-249; risk=ordinary; basis=Reopened OSCE Ministerial Council closing release (WEB-EXT-248) and Swiss FDFA review (WEB-EXT-249), both HTTP 200, confirming 4 Dec 2026 Lugano closure without chair consensus; limits=Snapshot as of 4 Dec 2026, subsequent 26 Dec 2026 Permanent Council draft agreement on 2027-2030 chairs is tracked separately in EXT-114"
     ]
   },
   "provenance": []
