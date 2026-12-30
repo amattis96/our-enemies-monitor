@@ -1,16 +1,20 @@
 ---
 import type { Language, Relationship } from "../../../src/model/index.ts";
-import { REVIEW_STATUS_LABELS } from "../../../src/site/format.ts";
+import { REVIEW_STATUS_LABELS, releaseActors } from "../../../src/site/format.ts";
 import { REVIEW_ICON, REVIEW_TONE } from "../../../src/site/visual.ts";
 import StatusLabel from "./StatusLabel.astro";
 
 // Notice of a relationship released by AI verification alone; nothing for the
-// other statuses. Use it wherever a relationship is shown.
+// other statuses. Use it wherever a relationship is shown. With `record`, it
+// also names the two providers.
 interface Props {
   status: Relationship["review"]["status"];
   lang: Language;
+  record?: Pick<Relationship, "id" | "review">;
 }
-const { status, lang } = Astro.props;
+const { status, lang, record } = Astro.props;
+const actors = record && releaseActors(record);
 ---
 
 {status === "ai_verified" && <StatusLabel icon={REVIEW_ICON[status]} tone={REVIEW_TONE[status]}>{REVIEW_STATUS_LABELS[status][lang]}</StatusLabel>}
+{actors && <span class="meta">{actors[lang]}</span>}

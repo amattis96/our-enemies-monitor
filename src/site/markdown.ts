@@ -7,7 +7,7 @@ import type {
   Review,
   Source,
 } from "../model/index.ts";
-import { REVIEW_STATUS_LABELS } from "./format.ts";
+import { REVIEW_STATUS_LABELS, releaseActors } from "./format.ts";
 import type { ReadModel } from "./read-model.ts";
 
 export type MarkdownCollection = "events" | "entities" | "hypotheses" | "sources" | "exposures";
@@ -45,7 +45,7 @@ function bilingualBlock(label: string, text: LocalizedText | null | undefined): 
   return lines;
 }
 
-function reviewCaveat(review: Review): string {
+function reviewCaveat({ id, review }: { id: string; review: Review }): string {
   if (review.status === "imported_unreviewed") {
     return "Provisional imported record (`imported_unreviewed`): not yet independently verified.";
   }
@@ -53,7 +53,8 @@ function reviewCaveat(review: Review): string {
     return "Human-reviewed record (`reviewed`).";
   }
   if (review.status === "ai_verified") {
-    return `${REVIEW_STATUS_LABELS.ai_verified.en} (\`ai_verified\`).`;
+    const actors = releaseActors({ id, review });
+    return `${REVIEW_STATUS_LABELS.ai_verified.en} (\`ai_verified\`).${actors ? ` ${actors.en}` : ""}`;
   }
   return `Review status: \`${review.status}\`.`;
 }
@@ -76,7 +77,7 @@ function sourcesSection(sourceIds: readonly string[], model: ReadModel): string[
 }
 
 export function eventMarkdown(event: Event, model: ReadModel): string {
-  const caveats = [reviewCaveat(event.review)];
+  const caveats = [reviewCaveat(event)];
   if (event.record_type === "dataset_metadata") {
     caveats.push("Dataset metadata entry (`dataset_metadata`), not a geopolitical event.");
   }
@@ -136,7 +137,7 @@ export function eventMarkdown(event: Event, model: ReadModel): string {
 export function entityMarkdown(entity: Entity, model: ReadModel): string {
   const rels = model.relationshipsOf(entity.id);
   const restrictedCount = rels.filter((r) => model.isRestricted(r)).length;
-  const caveats = [reviewCaveat(entity.review)];
+  const caveats = [reviewCaveat(entity)];
   if (restrictedCount > 0) {
     caveats.push(
       `${restrictedCount} restricted relationship(s) involving a named person without a registered primary source omit predicate and caveat.`,
@@ -175,7 +176,7 @@ export function entityMarkdown(entity: Entity, model: ReadModel): string {
   if (unrestricted.length > 0) {
     lines.push("## Unrestricted Relationships", "");
     for (const r of unrestricted) {
-      const reviewSuffix = r.review.status === "ai_verified" ? ` — ${reviewCaveat(r.review)}` : "";
+      const reviewSuffix = r.review.status === "ai_verified" ? ` — ${reviewCaveat(r)}` : "";
       const caveatSuffix = r.caveat ? ` — Caveat: ${r.caveat.it}` : "";
       lines.push(
         `- \`${r.id}\`: \`${r.subject}\` ${r.predicate} \`${r.object}\` (${r.evidence_level}/${r.evidence_status})${reviewSuffix}${caveatSuffix}`,
@@ -212,7 +213,7 @@ export function hypothesisMarkdown(hypothesis: Hypothesis, model: ReadModel): st
     "## Essential Caveat",
     "",
     `- Open verification question (\`E5\`), not an established fact.`,
-    `- ${reviewCaveat(hypothesis.review)}`,
+    `- ${reviewCaveat(hypothesis)}`,
     `- Current limit: ${hypothesis.current_limit.it}`,
     "",
     "## Metadata",
@@ -236,7 +237,7 @@ export function hypothesisMarkdown(hypothesis: Hypothesis, model: ReadModel): st
 export function sourceMarkdown(source: Source, model: ReadModel): string {
   const publicCitedIn = source.cited_in.filter((id) => model.source(id) !== undefined);
   const caveats = [
-    reviewCaveat(source.review),
+    reviewCaveat(source),
     "Cited third-party materials keep their own rights; appearing in the database does not imply endorsement.",
   ];
   if (!source.origin_type) {
@@ -294,7 +295,7 @@ export function exposureMarkdown(exposure: Exposure, model: ReadModel): string {
     "",
     "## Essential Caveat",
     "",
-    `- ${reviewCaveat(exposure.review)}`,
+    `- ${reviewCaveat(exposure)}`,
     `- Status: \`${exposure.status}\` (observed value vs planned target).`,
     `- Scope: ${exposure.scope.it} (values from different universes are not comparable).`,
     "",
