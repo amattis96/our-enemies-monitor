@@ -27,10 +27,11 @@
     "WEB-EXT-440"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
-      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated."
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated.",
+      "AI-Release: lane=A; record=G-0472; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=2ec823448f4ef12f57707d678e97ef72cedd7980; date=2026-12-30; primary=WEB-EXT-091; crosscheck=WEB-EXT-440; risk=ordinary; basis=The Commission briefing record describes the campaign and the applications taken offline, and CIO with dpa reports the same facts; limits=No perpetrator is named and the investigation was open on 19 November 2026"
     ],
     "translations": {
       "en": {

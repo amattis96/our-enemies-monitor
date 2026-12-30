@@ -28,10 +28,11 @@
     "WEB-EXT-442"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
-      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated."
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated.",
+      "AI-Release: lane=A; record=G-0475; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=2ec823448f4ef12f57707d678e97ef72cedd7980; date=2026-12-30; primary=WEB-EXT-101; crosscheck=WEB-EXT-441; risk=ordinary; basis=The Commission president statement proposes new vessel listings and a tanker measure, and Interfax-Ukraine reports the same elements; limits=Concerns the proposal only. The adopted package listed 74 vessels and removed 11"
     ],
     "translations": {
       "en": {
