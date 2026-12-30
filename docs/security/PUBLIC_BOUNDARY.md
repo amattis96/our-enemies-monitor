@@ -22,8 +22,8 @@ Three questions stay separate, each with its own field:
 
 | Class | Meaning | Examples |
 | :--- | :--- | :--- |
-| `public_publishable` | Canonical material eligible for public projections, still filtered record by record by the gateway. | `reviewed` and `imported_unreviewed` records, published articles. |
-| `investigative_pending` | OSINT not yet qualified. | `sources/incremental/`, `sources/thematic/`, `needs_review` candidates, hypotheses, leads, `docs/discovery/` queue and negative verifications. |
+| `public_publishable` | Canonical material eligible for public projections, still filtered record by record by the gateway. | `reviewed` and `imported_unreviewed` records, `ai_verified` events and relationships, published articles. |
+| `investigative_pending` | OSINT not yet qualified. | `sources/incremental/`, `sources/thematic/`, `needs_review` candidates, `ai_verified` entities, hypotheses, leads, `docs/discovery/` queue and negative verifications. |
 | `editorial_draft` | Article drafts and translations. | `content/articles/*` with `needs_review`. |
 | `operational` | Run manifests, metrics, reports, logs (minimized). | `docs/runs/manifests/`, `docs/quality/`, CI logs. |
 | `private_investigative` | **Future, optional**: confidential human investigations. | None. Disabled: no confidential store exists. |

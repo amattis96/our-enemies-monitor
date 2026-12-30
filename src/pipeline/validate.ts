@@ -22,6 +22,11 @@ import { exposureGroupIssues } from "./exposure-groups.ts";
 import { corpusOnlyE1, genealogyIssues } from "./genealogy.ts";
 import type { DataFile } from "./load.ts";
 import { repoPath } from "./paths.ts";
+import {
+  CONTEXT_PROBLEMS,
+  RELEASE_PROBLEMS,
+  relationshipReleaseCheck,
+} from "./relationship-release.ts";
 import { serializeRecord } from "./serialize.ts";
 import { SourceReader } from "./sources.ts";
 import { translationProblem } from "./translations.ts";
@@ -98,6 +103,19 @@ export function validateDataFiles(
   for (const event of dataset.events)
     if (event.review.status === "ai_verified" && !aiEventEligible(event, dataset.sources))
       error(pathOf(event.id), "Invalid AI event release");
+  for (const entity of dataset.entities)
+    if (entity.review.status === "ai_verified")
+      error(pathOf(entity.id), "an entity cannot be ai_verified: no release protocol exists");
+  const released = dataset.relationships.filter((r) => r.review.status === "ai_verified");
+  if (released.length > 0) {
+    const check = relationshipReleaseCheck(dataset);
+    for (const r of released)
+      for (const problem of check(r))
+        (CONTEXT_PROBLEMS.has(problem) ? warning : error)(
+          pathOf(r.id),
+          `AI relationship release withheld: ${RELEASE_PROBLEMS[problem]}`,
+        );
+  }
   const checkRefs = (owner: string, label: string, refs: string[], valid: Set<string>) => {
     for (const ref of refs) {
       if (!valid.has(ref)) error(pathOf(owner), `${label} "${ref}" does not exist`);

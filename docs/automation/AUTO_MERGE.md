@@ -23,7 +23,9 @@ Implemented and tested in `src/pipeline/auto-merge.ts`:
 1. Base `main`, head branch in this repository, not draft.
 2. Branch and paths: `research/*` (add under `sources/incremental/`,
    `sources/thematic/`; add or edit `content/articles/`), `agent/ingest-*`
-   (add or edit `data/`), `agent/publish-ART-*` (edit `content/articles/`).
+   (add or edit `data/`), `agent/publish-ART-*` (edit `content/articles/`),
+   `agent/publish-EXT-NNN` and `agent/publish-G-NNNN` (exactly one modified file, the
+   event or [relationship](RELATIONSHIP_RELEASE.md) in the branch name).
    Anything else, including the control plane, is never auto-merged.
 3. No `evidence-waiver` or `automerge:hold` label.
 4. The **latest** comment starting `OEM Task C | Review & Fix` written by the

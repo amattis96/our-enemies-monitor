@@ -146,6 +146,7 @@ export type GraphEdge = {
   predicate: string;
   group: RelationGroup;
   evidence_level: Relationship["evidence_level"];
+  review_status: Relationship["review"]["status"];
   caveat: LocalizedText | null;
 };
 export type Graph = { nodes: GraphNode[]; edges: GraphEdge[] };
@@ -164,6 +165,7 @@ export function evidenceGraph(model: ReadModel): Graph {
       predicate: r.predicate,
       group: relationGroup(r),
       evidence_level: r.evidence_level,
+      review_status: r.review.status,
       caveat: r.caveat,
     }));
   return { nodes: nodesOf(model, edges), edges };

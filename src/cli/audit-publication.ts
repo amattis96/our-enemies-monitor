@@ -1,4 +1,5 @@
 import { readM5References } from "../editorial/m5.ts";
+import { AI_REVIEW_STATUSES } from "../model/index.ts";
 import { personReference } from "../pipeline/evidence-policy.ts";
 import { readDataFiles } from "../pipeline/load.ts";
 import { summarize, validateDataFiles } from "../pipeline/validate.ts";
@@ -49,7 +50,7 @@ if (errors.length > 0) {
     }));
   const countsByReview = (collection: keyof typeof dataset) =>
     Object.fromEntries(
-      ["imported_unreviewed", "needs_review", "reviewed"].map((status) => [
+      AI_REVIEW_STATUSES.map((status) => [
         status,
         dataset[collection].filter((record) => record.review.status === status).length,
       ]),
