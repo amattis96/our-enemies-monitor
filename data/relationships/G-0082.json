@@ -3,6 +3,12 @@
   "subject": "STARLINK",
   "predicate": "FORNISCE_CONNETTIVITA",
   "object": "UA",
+  "predicate_mapping": {
+    "canonical_predicate": "SUPPLIED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "dependency",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -11,6 +17,7 @@
     "TL-0097"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": null,

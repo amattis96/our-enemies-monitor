@@ -3,6 +3,12 @@
   "subject": "NATO",
   "predicate": "HA_ESAMINATO_ESIGENZE_INVERNALI_CON",
   "object": "UA",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "security",
   "evidence_level": "E1",
   "evidence_status": "documented",

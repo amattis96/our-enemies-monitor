@@ -3,11 +3,18 @@
   "subject": "CN",
   "predicate": "APPARATO_PCC",
   "object": "UFWD",
+  "predicate_mapping": {
+    "canonical_predicate": "CONTROLLED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "operational",
   "evidence_level": "E1",
   "evidence_status": "documented",
   "events": [],
   "valid_from": null,
+  "valid_from_absence": "not_stated_by_source",
   "valid_to": null,
   "primary_url": null,
   "caveat": null,
