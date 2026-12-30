@@ -4,6 +4,7 @@ import {
   ArticleFrontMatterIt,
   FIXTURE_ARTICLE_ID,
   hasAiVerificationNote,
+  releaseNote,
 } from "../model/index.ts";
 import { type ArticleFile, splitFrontMatter } from "./articles.ts";
 import type { Flag } from "./diff.ts";
@@ -15,7 +16,7 @@ import type { Flag } from "./diff.ts";
  * a further exact-HEAD D review. Pure: callers pass before and after files.
  */
 
-type Side = {
+export type ArticleSide = {
   it: { text: string; front: ArticleFrontMatterIt; body: string } | null;
   en: { text: string; front: ArticleFrontMatterEn; body: string } | null;
   broken: string[];
@@ -29,8 +30,9 @@ export type ArticleDiffOptions = {
 
 const LINK_KINDS = ["events", "entities", "relationships", "hypotheses"] as const;
 
-function sideOf(files: ArticleFile[], id: string, historical = false): Side {
-  const side: Side = { it: null, en: null, broken: [], files: new Map() };
+/** Parsed languages of one article. `historical` tolerates translations without a target hash. */
+export function articleSide(files: ArticleFile[], id: string, historical = false): ArticleSide {
+  const side: ArticleSide = { it: null, en: null, broken: [], files: new Map() };
   for (const file of files) {
     const name = file.path.split("/").pop() ?? "";
     const match = /^(.+)\.(it|en)\.md$/.exec(name);
@@ -83,8 +85,8 @@ export function diffArticles(
   const idsOf = (files: ArticleFile[]) => files.flatMap((f) => articleIdOf(f.path) ?? []);
 
   for (const id of [...new Set([...idsOf(before), ...idsOf(after)])].sort()) {
-    const was = sideOf(before, id, true);
-    const is = sideOf(after, id);
+    const was = articleSide(before, id, true);
+    const is = articleSide(after, id);
     for (const path of is.broken)
       err(path, "front matter cannot be parsed or fails its schema", false);
 
@@ -109,8 +111,12 @@ export function diffArticles(
           `new article with review.status "${status}" (expected "needs_review" or "ai_verified")`,
         );
       }
-      if (status === "ai_verified" && !hasAiVerificationNote(front.review.notes)) {
-        err(id, "ai_verified without structured Task C provenance", false);
+      if (
+        status === "ai_verified" &&
+        !hasAiVerificationNote(front.review.notes) &&
+        !releaseNote(front)
+      ) {
+        err(id, "ai_verified without structured Task C provenance or two-provider note", false);
       }
       if (front.fixture && status === "ai_verified") {
         err(id, "fixtures cannot be ai_verified", false);
@@ -203,8 +209,8 @@ export function requiredArticleApprovals(before: ArticleFile[], after: ArticleFi
   const translation: string[] = [];
   const ids = [...new Set([...before, ...after].flatMap((f) => articleIdOf(f.path) ?? []))].sort();
   for (const id of ids) {
-    const was = sideOf(before, id, true);
-    const current = sideOf(after, id);
+    const was = articleSide(before, id, true);
+    const current = articleSide(after, id);
     if (current.broken.length || was.broken.length) throw new Error(`Cannot assess article ${id}`);
     const changed = ["it", "en"].some((lang) => was.files.get(lang) !== current.files.get(lang));
     if (!changed) continue;

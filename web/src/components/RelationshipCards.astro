@@ -44,7 +44,7 @@ const t = ui(lang);
             {!restricted && r.object !== about && <>{" "}<Icon name="ui-arrow-right" />{" "}<NodeLink id={r.object} lang={lang} /></>}
           </p>
           <EvidenceStamp level={r.evidence_level} lang={lang} />
-          <AiNotice status={r.review.status} lang={lang} />
+          <AiNotice status={r.review.status} lang={lang} record={r} />
           {restricted ? (
             <StatusLabel icon="st-restricted">{t.restricted}</StatusLabel>
           ) : (

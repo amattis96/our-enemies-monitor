@@ -16,7 +16,9 @@ The full contract (fields, body rules, source hash, publication gate) is in
 Publication distinguishes three article statuses:
 
 - `needs_review`: a withheld draft, even after GitHub merge.
-- `ai_verified`: **AI-only editorial verification** by Task C with a
+- `ai_verified`: **AI-only editorial verification**, by Task C or by two
+  different AI providers on a programme branch
+  ([batch route](../../docs/automation/BATCH_RELEASE.md)). The Task C route has a
   structured `AI-Verification` note, independently rechecked by Task D
   before merge and published with a prominent AI-only disclaimer.
 - `reviewed`: independent **human** editorial authorization.
@@ -27,6 +29,9 @@ status to `ai_verified` on the existing PR, or produce an
 draft, only review status and notes may change. D performs the final
 current-HEAD merge checks. The note must have this exact structure:
 `AI-Verification: Task C; reviewed_head=<40-hex>; date=YYYY-MM-DD; basis=<20+ chars>`.
+On `agent/prog-i1` to `agent/prog-i8` the note is `AI-Release`: it names both
+providers and two independent references as `R<n>`, and the text must equal the
+examined commit.
 A note can be spoofed and does not replace the independent C/D steps.
 AI-produced English translations retain `translation.status: machine`
 and a separate warning until a human reviews them.
