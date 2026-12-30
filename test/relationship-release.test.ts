@@ -16,6 +16,7 @@ import { pathViolation } from "../src/pipeline/auto-merge.ts";
 import { relaxFlags } from "../src/pipeline/diff.ts";
 import { GROUP_PROBLEMS } from "../src/pipeline/event-release.ts";
 import { readDataFiles } from "../src/pipeline/load.ts";
+import { recordReleaseCheck } from "../src/pipeline/record-release.ts";
 import {
   relationshipReleaseCheck,
   relationshipReleaseFlags,
@@ -695,8 +696,9 @@ describe("in the real corpus", () => {
     expect(errors({ ...real, review: candidate.review })).toHaveLength(0);
   });
 
-  it("publishes nothing with the data of today", () => {
-    expect(canonical.entities.filter((e) => e.review.status === "ai_verified")).toEqual([]);
+  it("publishes only what passes its own protocol", () => {
+    for (const e of canonical.entities.filter((x) => x.review.status === "ai_verified"))
+      expect(recordReleaseCheck(canonical)(e), e.id).toEqual([]);
     for (const r of canonical.relationships.filter((x) => x.review.status === "ai_verified"))
       expect(relationshipReleaseCheck(canonical)(r), r.id).toEqual([]);
   });
