@@ -1,4 +1,9 @@
 import { readCasePilot, validateCasePilot } from "../editorial/cases.ts";
+import {
+  EPISODE_REGISTRY_PATH,
+  readEpisodeRegistry,
+  validateEpisodeRegistry,
+} from "../editorial/episodes.ts";
 import { readInferenceRegistry, validateInferenceRegistry } from "../editorial/inferences.ts";
 import { readDataFiles } from "../pipeline/load.ts";
 import { type Issue, summarize, validateDataFiles } from "../pipeline/validate.ts";
@@ -26,6 +31,17 @@ function casePilotIssues(): Issue[] {
   }
 }
 issues.push(...casePilotIssues());
+
+/** A6: the episode registry links published events without editing them. */
+function episodeIssues(): Issue[] {
+  try {
+    return validateEpisodeRegistry(readEpisodeRegistry(), dataset);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return [{ severity: "error", file: EPISODE_REGISTRY_PATH, message }];
+  }
+}
+issues.push(...episodeIssues());
 
 const errors = issues.filter((i) => i.severity === "error");
 const warnings = issues.filter((i) => i.severity === "warning");

@@ -377,6 +377,7 @@ function checkRelationship(
     predicate: string;
     object: string;
     predicate_mapping?: z.infer<typeof PredicateMapping> | undefined;
+    events: string[];
     valid_from: string | null;
     valid_from_absence?: string | undefined;
     person_claims?: PersonClaim[] | undefined;
@@ -387,6 +388,11 @@ function checkRelationship(
     context.addIssue({ code: "custom", path, message });
   if (record.valid_from !== null && record.valid_from_absence !== undefined)
     issue(["valid_from_absence"], "valid_from is set: remove the reason of its absence");
+  if (
+    record.valid_from_absence === "dated_by_event" &&
+    ![record.subject, record.object, ...record.events].some((id) => EVENT_ID.test(id))
+  )
+    issue(["valid_from_absence"], "dated_by_event needs a linked event");
   const canonical = record.predicate_mapping?.canonical_predicate;
   const violation = canonical ? detectNonForcingViolation(record.predicate, canonical) : null;
   if (violation) issue(["predicate_mapping", "canonical_predicate"], violation.reason);

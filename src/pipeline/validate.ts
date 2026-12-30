@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
+import { recordedMappingProblems } from "../claims/canonical-predicates.ts";
 import { readM5References } from "../editorial/m5.ts";
 import {
   COLLECTION_NAMES,
@@ -10,6 +11,7 @@ import {
   RELATION_CLASS_GROUP,
   type Review,
 } from "../model/index.ts";
+import { loadTaxonomyManifest, techniqueProblems } from "../taxonomies/index.ts";
 import { aiEventEligible } from "./event-release.ts";
 import {
   consistentEvidence,
@@ -221,6 +223,19 @@ export function validateDataFiles(
           "a link deduced from the graph is a lead: it stays out of this repository",
         );
     }
+  }
+
+  // 6b. Optional readings: canonical predicate between admissible endpoints, known technique codes
+  const kindOf = (id: string) => (eventIds.has(id) ? ("event" as const) : kinds.get(id));
+  for (const relationship of dataset.relationships)
+    for (const problem of recordedMappingProblems(relationship, kindOf))
+      error(pathOf(relationship.id), `predicate_mapping: ${problem}`);
+  const coded = dataset.events.filter((e) => e.techniques);
+  if (coded.length > 0) {
+    const manifest = loadTaxonomyManifest();
+    for (const event of coded)
+      for (const problem of techniqueProblems(manifest, event.techniques ?? []))
+        error(pathOf(event.id), `techniques: ${problem}`);
   }
 
   // 7. Provenance still matches the original files

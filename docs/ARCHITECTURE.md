@@ -417,6 +417,15 @@ Limits: only pairs of the audit have a page (there is no arbitrary
 actor-to-actor search); a pair appears when a hypothesis or a public forbidden
 inference names it. Traces are not exported as JSON.
 
+## Episodes (A6)
+
+`docs/audit/episodes/registry.v1.json` (`src/editorial/episodes.ts`) groups the
+phases of one fact without editing the events, which stay frozen once released.
+An episode needs at least two phases and a record that already declares the link
+(`declared_by`, literal text, checked). Texts carry no record ID and no person;
+entries are `proposta` until a person reviews them. `pnpm validate` checks IDs,
+order, cited sources, the 40-word summary and any `episode` field of an event.
+
 ## Investigative views (B19)
 
 FABLE C §§5.3–5.4, 8.3, built only on data and vocabularies that already exist.
@@ -494,7 +503,8 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   the ID and never list each other, so a public phase cannot name a withheld
   one. Optional `techniques[]` `{ framework, framework_version, code, basis }`,
   where `basis` separates a technique named by a source from a project
-  classification.
+  classification; `pnpm validate` accepts only active codes of
+  `docs/taxonomies/manifest.v1.json` ([rules](taxonomies/CODING.md)).
 - **Entity:** `kind` (`state`, `institution`, `person`, `organization`,
   `company`, `asset`), name, original domain, `country` (ISO code, set for
   states only).
@@ -506,8 +516,11 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   `{ canonical_predicate, inverted, mapping_version, unmapped_reason }`, the
   reading of the original predicate in the taxonomy of
   `src/claims/canonical-predicates.ts` (non-forcing rules included), with a
-  reason when no predicate is faithful; `valid_from_absence`, why
-  `valid_from` is null; `person_claims[]`, one `PersonClaimSchema`
+  reason when no predicate is faithful (taxonomy 1.1.0 keeps accusation,
+  formal charge, attribution and conviction apart and adds target, topic,
+  issuer, place and sanction; endpoint kinds are validated in the canonical
+  direction); `valid_from_absence`, why `valid_from` is null (coverage in
+  `/copertura/`, rules in [CODING.md](taxonomies/CODING.md)); `person_claims[]`, one `PersonClaimSchema`
   (`src/model/person-claim.ts`) per natural person, whose `id` is the subject
   or object of the relationship. The schema only records these facts: the
   [person guard](automation/PERSON_GUARD.md) takes the publication decision.
