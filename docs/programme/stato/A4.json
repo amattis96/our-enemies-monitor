@@ -1,8 +1,14 @@
 {
   "id": "A4",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "claude",
   "pr": 265,
   "head": "944fb8b8bb4fd47b8e86311ebb56be6323daeb1c",
-  "updated_at": "2026-12-30T18:06:20.184Z"
+  "updated_at": "2026-12-30T18:13:30.062Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "changes_requested",
+    "note": "CI/check fallisce su test/relationship-release.test.ts:573 (get_entity riceve G-0471 invece di G-9001) e :629 (EU RU array vuoto). Serve aggiornare il test (o attendere il fix su main) prima di approvare.",
+    "patch_id": "adbf9c206a55792f1bd80f0af8217d3119347e33"
+  }
 }
