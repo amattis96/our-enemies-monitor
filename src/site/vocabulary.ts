@@ -290,7 +290,7 @@ const PERSON_ROLE_ENTRIES = {
   },
 } satisfies Record<(typeof PERSON_ROLES)[number], Entry>;
 
-const LEGAL_STATUS_ENTRIES = {
+export const LEGAL_STATUS_ENTRIES = {
   not_applicable: {
     label: { it: "Nessuno stato giuridico", en: "No legal status" },
     definition: {
@@ -704,6 +704,18 @@ const WITHHELD_REASONS: Record<WithheldReason, Label> = {
     it: "Relazione su una persona con fonte primaria non registrata",
     en: "Person relationship with an unregistered primary source",
   },
+  person_check_incomplete: {
+    it: "Affermazione su una persona senza tutti i requisiti di controllo",
+    en: "Statement on a person without all the check requirements",
+  },
+  person_check_suspended: {
+    it: "Affermazione su una persona sospesa in attesa di un nuovo controllo",
+    en: "Statement on a person suspended pending a new check",
+  },
+  names_withheld_person: {
+    it: "Il testo nomina una persona non pubblicata",
+    en: "The text names a person who is not published",
+  },
   legacy_hypothesis_changed: {
     it: "Ipotesi storica modificata e non rivista",
     en: "Legacy hypothesis changed and not reviewed",
@@ -737,8 +749,8 @@ export const READING_RULES: { id: string; rule: Label }[] = [
   {
     id: "R3",
     rule: {
-      it: "Un record assente dalle esportazioni può essere trattenuto e non inesistente: withheld.json elenca ID, collezione e motivi.",
-      en: "A record absent from the exports may be withheld rather than nonexistent: withheld.json lists IDs, collections and reasons.",
+      it: "Un record assente dalle esportazioni può essere trattenuto e non inesistente: withheld.json elenca ID, collezione e motivi. Le persone trattenute sono solo contate, in index.json.",
+      en: "A record absent from the exports may be withheld rather than nonexistent: withheld.json lists IDs, collections and reasons. Withheld persons are only counted, in index.json.",
     },
   },
   {

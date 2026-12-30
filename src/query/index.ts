@@ -22,7 +22,7 @@ import {
   type StalenessCheckResult,
 } from "../retractions/policy.ts";
 import { canonicalCounts } from "../site/counts.ts";
-import { exportCommit } from "../site/exports.ts";
+import { exportCommit, neutralHistory } from "../site/exports.ts";
 import { REVIEW_STATUS_LABELS, releaseActors } from "../site/format.ts";
 import { EVIDENCE_PLAIN_LABELS, GLOSSARY } from "../site/glossary.ts";
 import { type DataCommit, dataHistory } from "../site/history.ts";
@@ -33,6 +33,12 @@ import {
   counterInferenceAudit,
   INTERRUPT_RULE,
 } from "../site/inferences.ts";
+import {
+  eventPersonTexts,
+  PERSON_NOTICE,
+  personTexts,
+  profileChecks,
+} from "../site/person-notices.ts";
 import { type PublicationReport, publicationReport } from "../site/publication.ts";
 import { buildReadModel, loadReadModel, type ReadModel } from "../site/read-model.ts";
 import { DEFAULT_SNAPSHOTS_DIR, indexPathOf, SnapshotIndexSchema } from "../temporal/snapshots.ts";
@@ -124,6 +130,7 @@ export class QueryEngine {
   readonly snapshot: SnapshotInfo;
   readonly maxStalenessSeconds: number;
   private readonly publicIds: Set<string>;
+  private readonly relationships: ReadonlyMap<string, Relationship>;
   private readonly aiVerifiedRelationships: ReadonlyMap<string, string>;
   private readonly pathGrammar: PathGrammar | undefined;
   private readonly casePilot: CasePilot | undefined;
@@ -141,7 +148,9 @@ export class QueryEngine {
       this.report = publicationReport(canonical, undefined, options.suspendedIds);
     }
 
-    this.model = options.model ?? buildReadModel(this.report.dataset);
+    this.model =
+      options.model ?? buildReadModel(this.report.dataset, undefined, this.report.evaluated_on);
+    this.relationships = new Map(this.model.dataset.relationships.map((r) => [r.id, r]));
     this.publicIds = collectPublicRecordIds(this.report.dataset);
     this.aiVerifiedRelationships = new Map(
       this.model.dataset.relationships
@@ -218,6 +227,7 @@ export class QueryEngine {
         const text = this.aiVerifiedRelationships.get(id);
         return text ? [{ code: "ai_verified", text, record_id: id }] : [];
       }),
+      ...[...new Set(canonicalIds)].flatMap((id) => this.personCaveats(id)),
       ...extraCaveats,
     ];
     if (staleness.stale && staleness.warning) {
@@ -232,6 +242,26 @@ export class QueryEngine {
       caveats,
       ...(pagination ? { pagination } : {}),
     };
+  }
+
+  /** Status of the persons in a relationship, or the notice of a person's profile. */
+  private personCaveats(id: string): QueryCaveat[] {
+    const relationship = this.relationships.get(id);
+    const texts = relationship
+      ? personTexts(relationship, this.model)
+      : this.model.event(id)
+        ? eventPersonTexts(id, this.model)
+        : this.model.entity(id)?.kind === "person"
+          ? [
+              PERSON_NOTICE.card,
+              ...(profileChecks(this.model, id).victim ? [PERSON_NOTICE.victim] : []),
+            ]
+          : [];
+    return texts.map((text) => ({
+      code: "person_status",
+      text: `${text.it} / ${text.en}`,
+      record_id: id,
+    }));
   }
 
   searchRecords(params: SearchRecordsParams = {}) {
@@ -572,7 +602,7 @@ export class QueryEngine {
 
   getChanges(offset?: number, limit?: number) {
     const { offset: off, limit: lim } = validatePagination(offset, limit);
-    const commits = this.historyOverride ?? dataHistory();
+    const commits = neutralHistory(this.historyOverride ?? dataHistory(), this.report);
     // Filter every commit's touched records to ONLY public record IDs.
     const publicCommits = commits
       .map((c) => ({

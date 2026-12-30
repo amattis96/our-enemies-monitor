@@ -58,7 +58,11 @@ its evidence level, and never imply more than the source establishes.
    an event is not control, financing or coordination.
 7. **Named persons:** any relationship about a `person` entity needs a
    specific primary source, the exact legal/procedural status and date. Do
-   not add personal data without public relevance.
+   not add personal data without public relevance. The
+   [person guard](docs/automation/PERSON_GUARD.md) decides what is public from
+   `person_claims`: never record a check that was not made. **Leads and
+   objections on persons, with their documents, stay out of this public
+   repository**, its PRs and issues. Only the outcome enters.
 8. **Do not run the baseline importer with `--force`** unless explicitly asked:
    it would discard editorial changes in `data/`.
 9. **Do not weaken validation, schemas, CI or review rules** to make a change

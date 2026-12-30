@@ -27,7 +27,7 @@ export function getPublication(): PublicationReport {
 
 /** The read model, loaded and validated once per build. */
 export function getModel(): ReadModel {
-  model ??= buildReadModel(getPublication().dataset);
+  model ??= buildReadModel(getPublication().dataset, undefined, getPublication().evaluated_on);
   return model;
 }
 
