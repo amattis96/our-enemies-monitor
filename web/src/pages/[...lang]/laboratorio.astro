@@ -1,4 +1,5 @@
 ---
+import { structuralCounts } from "../../../../src/discovery/generators/structural.ts";
 import { EVIDENCE_LEVELS, THEME_LABELS } from "../../../../src/model/index.ts";
 import { PRIORITY_LABELS } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, textOf } from "../../../../src/site/i18n.ts";
@@ -17,6 +18,64 @@ const c = (it: string, en: string) => choose(lang, it, en);
 
 const model = getModel();
 const lab = projectLaboratory(model);
+// Totals only: the questions themselves, with their records, stay out of the site.
+const found = structuralCounts({ dataset: model.dataset });
+const methods = [
+  {
+    title: c("Ponti e snodi", "Bridges and joints"),
+    text: c(
+      "Cerca le relazioni dirette che da sole tengono insieme due parti del grafo, e le schede senza le quali una parte si divide. Se una di queste è sbagliata, l'errore pesa di più: vanno ricontrollate per prime.",
+      "Finds the direct relationships that alone hold two parts of the graph together, and the records without which a part splits. An error there weighs more, so they are checked first.",
+    ),
+    limit: c(
+      "Un ponte può dipendere solo da relazioni non ancora raccolte. Non misura l'importanza di nessuno.",
+      "A bridge may only depend on relationships not yet collected. It measures nobody's importance.",
+    ),
+    figures: [
+      [found.bridges, c("ponti", "bridges")],
+      [found.articulation_points, c("snodi", "joints")],
+    ],
+  },
+  {
+    title: c("Ricorrenze", "Recurrences"),
+    text: c(
+      "Raggruppa almeno 3 eventi registrati con lo stesso soggetto specifico e lo stesso tema. Stati e istituzioni sono esclusi perché compaiono quasi ovunque.",
+      "Groups at least 3 events recorded with the same specific subject and the same theme. States and institutions are left out because they appear almost everywhere.",
+    ),
+    limit: c(
+      "Il soggetto può essere un bersaglio o una fonte, non un autore. La tecnica usata non è ancora registrata negli eventi.",
+      "The subject may be a target or a source, not an author. The technique used is not yet recorded in the events.",
+    ),
+    figures: [[found.recurrences, c("gruppi di eventi", "groups of events")]],
+  },
+  {
+    title: c("Eventi con soggetti in comune", "Events with subjects in common"),
+    text: c(
+      "Confronta gli eventi a due a due. Un soggetto presente in molti eventi conta poco, uno raro conta di più (peso Adamic-Adar).",
+      "Compares events two by two. A subject present in many events counts little, a rare one counts more (Adamic-Adar weight).",
+    ),
+    limit: c(
+      "Essere presenti negli stessi eventi non prova un coordinamento.",
+      "Being present in the same events does not prove coordination.",
+    ),
+    figures: [[found.event_pairs, c("coppie di eventi", "pairs of events")]],
+  },
+  {
+    title: c("Coda di verifica", "Verification queue"),
+    text: c(
+      "Sceglie quali eventi verificare: ogni scelta aggiunge temi, paesi, fonti o anni non ancora coperti. Un posto su 4 va all'evento che aspetta da più tempo.",
+      "Chooses which events to verify: each choice adds themes, countries, sources or years not yet covered. One place in 4 goes to the event that has waited longest.",
+    ),
+    limit: c(
+      "Il posto in coda non dice nulla sulla gravità dell'evento.",
+      "The place in the queue says nothing about the gravity of the event.",
+    ),
+    figures: [
+      [found.queue.by_coverage, c("scelti per copertura", "chosen for coverage")],
+      [found.queue.by_arrival, c("in ordine di arrivo", "in order of arrival")],
+    ],
+  },
+] as const;
 const sampleEvent = model.events[0];
 const sampleWhyWeKnow = sampleEvent ? buildWhyWeKnow(sampleEvent.id, model) : null;
 ---
@@ -66,6 +125,9 @@ const sampleWhyWeKnow = sampleEvent ? buildWhyWeKnow(sampleEvent.id, model) : nu
       </button>
       <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-coverage" id="tab-coverage">
         {c("Copertura", "Coverage")}
+      </button>
+      <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-methods" id="tab-methods">
+        {c("Metodi", "Methods")}
       </button>
     </div>
 
@@ -248,6 +310,33 @@ const sampleWhyWeKnow = sampleEvent ? buildWhyWeKnow(sampleEvent.id, model) : nu
       <p class="meta mt-4">
         <a href={href("copertura/", lang)}>{c("Apri la vista dedicata alla copertura", "Open dedicated coverage view")}</a>.
       </p>
+    </section>
+
+    <section id="panel-methods" class="lab-panel" role="tabpanel" aria-labelledby="tab-methods" hidden>
+      <h2>{c("Metodi in prova", "Methods on trial")}</h2>
+      <p class="max-w-3xl">
+        {c(
+          `Quattro metodi leggono ${found.relationships_read} relazioni dirette e ${found.events_read} eventi pubblici e propongono domande a chi verifica. Non creano relazioni e non traggono conclusioni. Le persone fisiche sono escluse dai risultati. Qui ci sono solo i totali.`,
+          `Four methods read ${found.relationships_read} direct relationships and ${found.events_read} public events and suggest questions to whoever verifies. They create no relationship and draw no conclusion. Natural persons are left out of the results. Only the totals are shown here.`,
+        )}
+      </p>
+      <div class="lab-cards">
+        {methods.map((method) => (
+          <article class="lab-card">
+            <h3 class="mt-0 mb-0">{method.title}</h3>
+            <p class="mb-0">{method.text}</p>
+            <p class="meta mb-0">
+              <strong>{c("Limite", "Limit")}:</strong>{" "}
+              {method.limit}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              {method.figures.map(([value, unit]) => (
+                <span class="lab-pill">{value} {unit}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
 
     {sampleEvent && sampleWhyWeKnow && (

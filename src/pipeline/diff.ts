@@ -142,8 +142,8 @@ export function diffData(
       strictError(id, "provenance changed: it must always match sources/original/", false);
     }
     const previousReview = previous.review as { status?: string } | undefined;
-    if (previousReview?.status === "reviewed") {
-      strictError(id, "modifies a record already marked as reviewed");
+    if (previousReview?.status === "reviewed" && review?.status !== "needs_review") {
+      strictError(id, "modifies a reviewed record: it must return to needs_review first");
     }
     if (review?.status === "reviewed" && previousReview?.status !== "reviewed") {
       strictError(id, 'sets review.status to "reviewed": only a human reviewer may do this');
@@ -152,8 +152,8 @@ export function diffData(
       strictError(id, 'marks a translation as "reviewed": only a human reviewer may do this');
     }
     if (collection === "hypotheses" && previous.status !== record.status) {
-      if (record.status === "promoted") {
-        strictError(id, "hypothesis promoted: requires a primary source and human approval");
+      if (record.status === "promoted" && review?.status !== "ai_verified") {
+        strictError(id, "hypothesis promoted: requires a release verified by two providers");
       } else {
         attention(id, `hypothesis status ${String(previous.status)} → ${String(record.status)}`);
       }

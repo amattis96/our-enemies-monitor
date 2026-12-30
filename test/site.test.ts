@@ -61,9 +61,9 @@ describe("read model", () => {
       expect(edge).toHaveProperty("caveat");
       expect(edge.caveat).toEqual(records.get(edge.id)?.caveat);
     }
-    expect(graph.edges.find((edge) => edge.id === "G-0087")?.caveat).toEqual({
-      it: "Non dimostra denaro Kerimov verso SpaceX",
-      en: "Does not demonstrate Kerimov money going to SpaceX",
+    expect(graph.edges.find((edge) => edge.id === "G-0090")?.caveat).toEqual({
+      it: "Settlement OFAC; nessuna continuità con HAL9001",
+      en: "OFAC settlement; no continuity with HAL9001",
     });
     expect(graph.edges.some((edge) => edge.caveat === null)).toBe(true);
     for (const id of ["G-0419", "G-0420", "G-0421", "G-0079", "G-0080", "G-0110", "G-0406"]) {

@@ -178,7 +178,7 @@ by type and recent searches.
 | `Kicker` | Mono 11 px uppercase, `--ink-3`; signal red only for the article section kicker |
 | `SectionHeader` | Kicker + serif H2 + optional "see all" link with `ui-arrow-right` |
 | `ArticleCard` (Press) | Cover, serif title, summary, date and review status; the whole card opens the article. Variant `featured`: display title, wide cover |
-| `Cover` | Abstract drawing chosen from the article ID (five motifs, four grounds). Decorative: hidden from assistive technology, no evidence colours, glyphs or places, nothing that reads as data |
+| `Cover` | Abstract drawing made at build time by `src/site/cover.ts`: the Italian title picks one of 19 subjects (first matching word, then the summary, then `threads`), the article ID varies the composition and one of six muted grounds. Style: engravings, charts and technical drawings (fine dense lines, sharp edges, depth, one source of light), never pictorial or playful. Decorative: hidden from assistive technology, no words, places, flags, people or evidence glyphs, nothing that reads as data, blame or damage. New subject = one drawing and one line of words |
 | `.rows` | Grouped list in one panel: optional code, text, arrow; the whole row is the target (menu, start page, latest events, sources) |
 | `.card-link`, `.card-cta` | The single link of a clickable card, stretched over it; other links in the card stay reachable above it |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |

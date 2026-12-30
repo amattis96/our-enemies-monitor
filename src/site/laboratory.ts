@@ -19,6 +19,7 @@ import {
   type Relationship,
   THEMES,
   type Theme,
+  VALID_FROM_ABSENCE_REASONS,
 } from "../model/index.ts";
 
 export type HypothesisPriority = Hypothesis["priority"];
@@ -138,7 +139,36 @@ export type LaboratoryCoverage = {
   by_theme: ThemeCoverageRow[];
   qualified_assertions_total: number;
   records_with_why_we_know: number;
+  relationship_starts: StartDateCoverage;
 };
+
+/**
+ * Coverage of `valid_from`. The date is the start the source states for the link;
+ * a publication date never replaces it. Without a date the record says why, and
+ * with neither it has not been examined yet.
+ */
+export type StartDateCoverage = {
+  dated: number;
+  explained: Record<(typeof VALID_FROM_ABSENCE_REASONS)[number], number>;
+  not_examined: number;
+};
+
+export function startDateCoverage(
+  relationships: readonly Pick<Relationship, "valid_from" | "valid_from_absence">[],
+): StartDateCoverage {
+  const explained = Object.fromEntries(
+    VALID_FROM_ABSENCE_REASONS.map((reason) => [
+      reason,
+      relationships.filter((r) => r.valid_from === null && r.valid_from_absence === reason).length,
+    ]),
+  ) as StartDateCoverage["explained"];
+  return {
+    dated: relationships.filter((r) => r.valid_from !== null).length,
+    explained,
+    not_examined: relationships.filter((r) => r.valid_from === null && !r.valid_from_absence)
+      .length,
+  };
+}
 
 export type LaboratoryProjection = {
   open_questions: PublicOpenQuestion[];
@@ -532,6 +562,7 @@ export function projectLaboratory(
       by_theme: byTheme,
       qualified_assertions_total: assertions.length,
       records_with_why_we_know: coveredRecordIds.size,
+      relationship_starts: startDateCoverage(model.dataset.relationships),
     },
     filtered_counts: {
       internal_queue_excluded: internalQueueExcluded,

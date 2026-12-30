@@ -1,5 +1,10 @@
 ---
-import { readRetractionRegister } from "../../../../src/retractions/register.ts";
+import {
+  type CorrectionKind,
+  readRetractionRegister,
+} from "../../../../src/retractions/register.ts";
+import { formatPartialDate } from "../../../../src/site/format.ts";
+import { CORRECTION_KIND_LABELS } from "../../../../src/site/home-questions.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
@@ -9,9 +14,13 @@ const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 
 const register = readRetractionRegister();
-const activeNotices = register.entries.filter(
-  (entry) => entry.status !== "resolved" || entry.public_notice !== null,
-);
+const activeNotices = register.entries.filter((entry) => entry.public_notice !== null);
+
+const formatDay = (day: string) =>
+  new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${day.slice(0, 10)}T00:00:00Z`));
 
 const GITHUB_ISSUE_URL =
   "https://github.com/amattis96/our-enemies-monitor/issues/new?labels=correction,evidence&title=Rettifica+%2F+Evidence%3A+&body=Record+ID%3A+%0APrimary+source+URL%3A+%0AWhat+is+known+vs+inferred%3A+%0A";
@@ -44,20 +53,28 @@ const GITHUB_ISSUE_URL =
         )}
       </div>
     ) : (
-      <div class="grid gap-4 mt-4 max-w-4xl">
-        {activeNotices.map((entry) => (
-          <article class="card">
-            <p class="meta font-mono">
-              {entry.id} · {entry.source_id} · {entry.level} · {entry.status} · {entry.recorded_at}
-            </p>
-            {entry.public_notice ? (
-              <p>{entry.public_notice[lang]}</p>
-            ) : (
-              <p>{entry.reason}</p>
-            )}
-          </article>
-        ))}
-      </div>
+      <>
+        <p class="max-w-3xl">
+          {c(
+            "Tre motivi diversi portano a cambiare una scheda: un nostro errore, un fatto nuovo avvenuto fuori da qui, oppure una regola più severa. Ogni avviso dice quale dei tre.",
+            "A record can change for three different reasons: a mistake of ours, something new that happened elsewhere, or a stricter rule. Each notice says which one.",
+          )}
+        </p>
+        <div class="grid gap-4 mt-4 max-w-4xl">
+          {activeNotices.map((entry) => (
+            <article class="card" id={entry.id}>
+              <h3>{CORRECTION_KIND_LABELS[entry.kind][lang]}</h3>
+              {entry.public_notice && <p class="mt-2">{entry.public_notice[lang] ?? entry.public_notice.it}</p>}
+              <p class="meta mt-3">
+                {c("Aperta il", "Opened on")} {formatPartialDate(entry.recorded_at.slice(0, 10), lang)} ·{" "}
+                {entry.resolved_at
+                  ? `${c("chiusa il", "closed on")} ${formatPartialDate(entry.resolved_at.slice(0, 10), lang)}`
+                  : c("ancora aperta", "still open")}
+              </p>
+            </article>
+          ))}
+        </div>
+      </>
     )}
     <p class="meta mt-4 max-w-3xl">
       <strong>{c("Copie non controllabili", "Uncontrollable copies")}:</strong>{" "}

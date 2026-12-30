@@ -16,6 +16,28 @@
     "it": "Ruolo politico passato, indicato dall'atto d'accusa del procuratore speciale statunitense contro Paul Manafort del 14 settembre 2018 (documento 419, paragrafo 1): non descrive di per sé un illecito né un incarico attuale.",
     "en": "Past political role, stated in the US Special Counsel's charging document against Paul Manafort of 14 September 2018 (document 419, paragraph 1): it does not in itself describe wrongdoing or a current position."
   },
+  "person_claims": [
+    {
+      "id": "YANUKOVYCH",
+      "role": "public_function",
+      "legal_status": "not_applicable",
+      "asserted_by": "U.S. District Court for the District of Columbia (U.S. v. Manafort, Case 1:17-cr-00201-ABJ, Doc. 419)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2018-09-14",
+      "act_wording": "Superseding Criminal Information (Doc. 419, 14 settembre 2018, ¶1): Party of Regions indicato come partito politico ucraino il cui leader Viktor Yanukovych è stato presidente dal 2010 al 2014",
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "WEB-EXT-127"

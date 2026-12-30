@@ -190,10 +190,9 @@ const sourceRefs = z
 const review = Review.describe("Editorial review state of the record.");
 /**
  * Review of the graph records an AI verification may mark. The publication
- * gate admits a relationship with this status only under its release protocol
- * and withholds every entity, which has none.
+ * gate admits a record with this status only under its release protocol.
  */
-const aiReview = (record: "entity" | "relationship") =>
+const aiReview = (record: "entity" | "relationship" | "hypothesis") =>
   Review.extend({
     status: z
       .enum(AI_REVIEW_STATUSES)
@@ -377,6 +376,7 @@ function checkRelationship(
     predicate: string;
     object: string;
     predicate_mapping?: z.infer<typeof PredicateMapping> | undefined;
+    events: string[];
     valid_from: string | null;
     valid_from_absence?: string | undefined;
     person_claims?: PersonClaim[] | undefined;
@@ -387,6 +387,11 @@ function checkRelationship(
     context.addIssue({ code: "custom", path, message });
   if (record.valid_from !== null && record.valid_from_absence !== undefined)
     issue(["valid_from_absence"], "valid_from is set: remove the reason of its absence");
+  if (
+    record.valid_from_absence === "dated_by_event" &&
+    ![record.subject, record.object, ...record.events].some((id) => EVENT_ID.test(id))
+  )
+    issue(["valid_from_absence"], "dated_by_event needs a linked event");
   const canonical = record.predicate_mapping?.canonical_predicate;
   const violation = canonical ? detectNonForcingViolation(record.predicate, canonical) : null;
   if (violation) issue(["predicate_mapping", "canonical_predicate"], violation.reason);
@@ -662,7 +667,7 @@ export const Hypothesis = z.strictObject({
     .enum(HYPOTHESIS_STATUSES)
     .describe("Status of the question. Definitions: vocabulary.json#/hypothesis_statuses."),
   sources: sourceRefs,
-  review,
+  review: aiReview("hypothesis"),
   provenance,
 });
 

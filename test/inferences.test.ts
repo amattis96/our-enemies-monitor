@@ -175,10 +175,10 @@ describe("forbidden-inference registry (B15)", () => {
 });
 
 describe("counter-inference audit (FABLE A E4)", () => {
-  it("annotates the paths of H06, H15 and H07 (3/3)", () => {
+  it("annotates the paths of the public hypotheses H15 and H07", () => {
     const interrupted = (id: string) =>
       annotationsFor(audit, id).find((a) => a.origin.id === id)?.interrupted_at;
-    expect(interrupted("H06")).toEqual(["G-0087", "G-0086"]);
+    expect(interrupted("H06")).toBeUndefined();
     expect(interrupted("H07")).toEqual(["G-0078", "G-0072"]);
     expect(interrupted("H15")).toEqual(["G-0429", "G-0427"]);
   });
@@ -192,8 +192,9 @@ describe("counter-inference audit (FABLE A E4)", () => {
       fixtureEntry("FI-905", { pairs: [["US", "X"]], hypotheses: ["H07"] }),
     ]);
     const a = counterInferenceAudit(r, model);
-    expect(a.forbidden_inferences.map((e) => e.id)).toEqual(["FI-902", "FI-904", "FI-905"]);
-    expect(a.forbidden_inferences_not_public).toBe(2);
+    expect(a.forbidden_inferences.map((e) => e.id)).toEqual(["FI-902", "FI-905"]);
+    // FI-904 is reviewed but its only hypothesis is withheld.
+    expect(a.forbidden_inferences_not_public).toBe(3);
     // The forbidden pair X–US merges into H07's own pair instead of a second row.
     const h07 = a.flagged_paths.filter((p) => p.hypotheses.includes("H07"));
     expect(h07).toHaveLength(1);

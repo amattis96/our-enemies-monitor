@@ -1,0 +1,122 @@
+---
+import {
+  COUNTRY_TEXT,
+  COVERAGE_LABELS,
+  COVERAGE_STATES,
+  countryIndexJsonLd,
+  sortedCountries,
+} from "../../../../../src/site/countries.ts";
+import { countryName } from "../../../../../src/site/format.ts";
+import { choose, languageFromParam, languagePaths } from "../../../../../src/site/i18n.ts";
+import Icon from "../../../components/Icon.astro";
+import LimitsNote from "../../../components/LimitsNote.astro";
+import Base from "../../../layouts/Base.astro";
+import { assetHref, href } from "../../../lib/links.ts";
+import { getCountries } from "../../../lib/model.ts";
+
+export const getStaticPaths = () => languagePaths();
+const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
+const pages = sortedCountries(getCountries(), lang);
+const empty = pages.filter((p) => p.events.length === 0);
+const used = new Set(pages.map((p) => p.coverage));
+const absolute = (path: string) => new URL(href(path, lang), Astro.site ?? "http://localhost").href;
+const jsonLd = countryIndexJsonLd(
+  pages.map((p) => ({ name: countryName(p.code, lang), url: absolute(`paesi/${p.code}/`) })),
+  absolute("paesi/"),
+  lang,
+);
+---
+
+<Base
+  title={c("I 27 Stati UE, Paese per Paese", "The 27 EU member states")}
+  lang={lang}
+  description={c("Eventi, dipendenze, risposte istituzionali e copertura della ricerca per ciascuno dei 27 Stati UE. Nessuna classifica.", "Events, dependencies, institutional responses and research coverage for each of the 27 EU member states. No ranking.")}
+  jsonLd={jsonLd}
+  alternates={[{ href: assetHref("paesi/index.md"), type: "text/markdown", title: "Markdown" }]}
+  searchable
+>
+  <p class="kicker">{c("Stati UE", "EU member states")}</p>
+  <h1>{c("Paese per Paese", "Country by country")}</h1>
+  <p class="lede">{COUNTRY_TEXT.indexLead[lang]}</p>
+  <p class="meta prose-measure">{COUNTRY_TEXT.noComparison[lang]}</p>
+
+  <section class="mt-6" aria-labelledby="countries-title">
+    <h2 id="countries-title" class="section-title">{c("Paesi", "Countries")}</h2>
+    <ul class="country-grid">
+      {pages.map((p) => (
+        <li class="card">
+          <h3><a class="card-link" href={href(`paesi/${p.code}/`, lang)}>{countryName(p.code, lang)}</a></h3>
+          <p class="meta">{COVERAGE_LABELS[p.coverage].label[lang]}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="country-section" aria-labelledby="states-title">
+    <h2 id="states-title" class="section-title">{c("Come leggere la copertura", "How to read coverage")}</h2>
+    <ul class="grid gap-4 md:grid-cols-2">
+      {COVERAGE_STATES.map((s) => (
+        <li class="card">
+          <h3>{COVERAGE_LABELS[s].label[lang]}</h3>
+          <p>{COVERAGE_LABELS[s].meaning[lang]}</p>
+          {!used.has(s) && <p class="meta">{c("Oggi non assegnato a nessun Paese.", "Assigned to no country today.")}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {empty.length > 0 && (
+    <section class="country-section" aria-labelledby="empty-title">
+      <h2 id="empty-title" class="section-title">{c("Paesi senza eventi localizzati", "Countries without located events")}</h2>
+      <p class="prose-measure">{c("Nei dati pubblici nessun evento nomina questi Paesi. Non significa assenza del fenomeno.", "In the public data no event names these countries. It does not mean the phenomenon is absent.")}</p>
+      <ul class="country-chips">
+        {empty.map((p) => <li><a class="chip" href={href(`paesi/${p.code}/`, lang)}>{countryName(p.code, lang)}</a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="country-section" aria-labelledby="searches-title">
+    <h2 id="searches-title" class="section-title">{c("Ricerche già svolte", "Searches already carried out")}</h2>
+    <p class="prose-measure">
+      {pages.every((p) => p.searches.length === 0)
+        ? COUNTRY_TEXT.indexSearches[lang]
+        : c("Le ricerche dedicate sono riportate nella scheda di ciascun Paese.", "Dedicated searches are listed on each country's page.")}
+    </p>
+    <p class="country-actions">
+      <a class="btn btn-soft" href={href("copertura/", lang)}>{c("Copertura del dataset", "Dataset coverage")} <Icon name="ui-arrow-right" /></a>
+      <a class="btn btn-soft" href={href("atlas/", lang)}>{c("Apri l'atlante", "Open the atlas")} <Icon name="ui-arrow-right" /></a>
+    </p>
+  </section>
+
+  <LimitsNote lang={lang} illustration="location-not-responsibility">
+    <p>{COUNTRY_TEXT.events[lang]} {COUNTRY_TEXT.projection[lang]}</p>
+  </LimitsNote>
+</Base>
+
+<style>
+  .country-section {
+    margin-top: var(--space-section);
+  }
+  .country-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr));
+    gap: var(--space-3);
+  }
+  .card h3 {
+    margin: 0 0 var(--space-1);
+  }
+  .card p {
+    margin: 0;
+  }
+  .card p + p {
+    margin-top: var(--space-2);
+  }
+  .country-chips,
+  .country-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+</style>

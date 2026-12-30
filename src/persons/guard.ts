@@ -58,7 +58,12 @@ export function decidePersonClaim(raw: PersonClaim, today: string): Decision {
   if (!c.name_as_published) hold.push("name_beyond_source");
   if (c.asserted_by === null) hold.push("missing_attribution");
   if (c.basis === "press_only") hold.push("press_only");
-  if (c.basis === "independent_reporting" && c.independent_origins < 2)
+  // Two origins protect from an unproven conduct. A victim is blamed for nothing.
+  if (
+    c.basis === "independent_reporting" &&
+    c.independent_origins < 2 &&
+    c.role !== "victim_or_target"
+  )
     hold.push("single_independent_origin");
   if (c.denial === "not_searched") hold.push("denial_not_searched");
   const proposer = providerOf(c.proposer);

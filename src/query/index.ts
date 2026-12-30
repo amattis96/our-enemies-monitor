@@ -1,9 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { loadPathGrammar, type PathGrammar } from "../discovery/generators/open-triads.ts";
 import type { DiscoveryQueue } from "../discovery/queue/schema.ts";
-import { projectPublicQueue } from "../discovery/queue/state-machine.ts";
 import { type CasePilot, readCasePilot } from "../editorial/cases.ts";
-import { readInferenceRegistry } from "../editorial/inferences.ts";
+import { isNegativeCaveat, NEGATION, readInferenceRegistry } from "../editorial/inferences.ts";
 import { readEngineManifest } from "../engine/manifest.ts";
 import {
   COLLECTION_NAMES,
@@ -12,6 +11,7 @@ import {
   type Entity,
   type Event,
   type Language,
+  type LocalizedText,
   type Relationship,
   type Source,
 } from "../model/index.ts";
@@ -33,14 +33,17 @@ import {
   counterInferenceAudit,
   INTERRUPT_RULE,
 } from "../site/inferences.ts";
+import { projectLaboratory } from "../site/laboratory.ts";
 import {
   eventPersonTexts,
   PERSON_NOTICE,
+  personNotices,
   personTexts,
   profileChecks,
 } from "../site/person-notices.ts";
 import { type PublicationReport, publicationReport } from "../site/publication.ts";
 import { buildReadModel, loadReadModel, type ReadModel } from "../site/read-model.ts";
+import { parseAsofDate } from "../temporal/asof.ts";
 import { DEFAULT_SNAPSHOTS_DIR, indexPathOf, SnapshotIndexSchema } from "../temporal/snapshots.ts";
 import {
   filterPublicRelationships,
@@ -62,6 +65,13 @@ import type {
   SnapshotInfo,
   SourceSummary,
 } from "./types.ts";
+import {
+  COUNTEREVIDENCE_KINDS,
+  type CompareDatesParams,
+  type CounterevidenceItem,
+  type DateChange,
+  QueryComplexityError,
+} from "./types.ts";
 
 export * from "./filters.ts";
 export * from "./paths.ts";
@@ -69,7 +79,7 @@ export * from "./types.ts";
 
 const STANDARD_CORPUS_CAVEAT: QueryCaveat = {
   code: "public_projection_only",
-  text: "Results come exclusively from the public OEM projection; withheld, unreviewed, suspended, and restricted person records are excluded.",
+  text: "Results come exclusively from the public OEM projection; withheld, suspended and restricted person records are excluded. Records imported from the baseline are public before review: read the status in verification.",
 };
 
 function toSourceSummary(s: Source): SourceSummary {
@@ -87,40 +97,52 @@ function stripInternalFields<T extends Record<string, unknown>>(record: T): Omit
   return rest;
 }
 
+/**
+ * The engine reads the working copy, so the revision of an answer is its
+ * commit, as in `index.json`. The snapshot registry is quoted only when it
+ * describes that commit: an older snapshot is not the data being served.
+ */
 function loadDefaultSnapshotInfo(): SnapshotInfo {
+  const { commit, commit_date } = exportCommit();
+  const blank = { snapshot_id: null, status: null, dataset_hash: null };
+  const base = { ...blank, generated_at: commit_date, commit };
   const indexPath = indexPathOf(DEFAULT_SNAPSHOTS_DIR);
-  const commit = exportCommit();
-  if (existsSync(indexPath)) {
-    try {
-      const parsed = SnapshotIndexSchema.parse(JSON.parse(readFileSync(indexPath, "utf8")));
-      const latestId = parsed.latest_published_snapshot_id ?? parsed.latest_accepted_snapshot_id;
-      const summary = parsed.snapshots.find((s) => s.snapshot_id === latestId) ?? null;
-      return {
-        snapshot_id: latestId,
-        status: summary?.status ?? null,
-        generated_at: parsed.generated_at,
-        commit: summary?.commit ?? commit.commit,
-        dataset_hash: summary?.dataset_hash ?? null,
-      };
-    } catch {
-      // Fall back to commit metadata if snapshot index is unreadable.
-    }
+  if (commit === null || !existsSync(indexPath)) return base;
+  try {
+    const { snapshots } = SnapshotIndexSchema.parse(JSON.parse(readFileSync(indexPath, "utf8")));
+    const own = snapshots.find((s) => s.commit === commit);
+    return own
+      ? {
+          ...base,
+          snapshot_id: own.snapshot_id,
+          status: own.status,
+          dataset_hash: own.dataset_hash,
+        }
+      : base;
+  } catch {
+    return base;
   }
-  return {
-    snapshot_id: null,
-    status: null,
-    generated_at: commit.commit_date,
-    commit: commit.commit,
-    dataset_hash: null,
-  };
 }
 
-function collectPublicRecordIds(dataset: Dataset): Set<string> {
-  const ids = new Set<string>();
+function endOfDay(day: string): string {
+  const parsed = parseAsofDate(day);
+  if (parsed.precision !== "day")
+    throw new QueryComplexityError("INVALID_DATE", "Dates must be full days (YYYY-MM-DD).");
+  return parsed.comparisonEndIso;
+}
+
+const VERIFICATION_NOTE: LocalizedText = {
+  it: "Lo stato dice quale controllo editoriale ha avuto il record, non che l'affermazione sia vera. Il livello E1-E5 è un'altra cosa.",
+  en: "The status says which editorial check the record had, not that the statement is true. The E1-E5 level is a separate matter.",
+};
+
+/** Editorial status of every public record; its keys are the public IDs. */
+function collectPublicStatuses(dataset: Dataset): Map<string, string> {
+  const statuses = new Map<string, string>();
   for (const collection of COLLECTION_NAMES) {
-    for (const r of dataset[collection]) ids.add(r.id);
+    for (const r of dataset[collection]) statuses.set(r.id, r.review.status);
   }
-  return ids;
+  return statuses;
 }
 
 export class QueryEngine {
@@ -129,9 +151,9 @@ export class QueryEngine {
   readonly audit: CounterInferenceAudit;
   readonly snapshot: SnapshotInfo;
   readonly maxStalenessSeconds: number;
-  private readonly publicIds: Set<string>;
+  private readonly publicIds: ReadonlyMap<string, string>;
   private readonly relationships: ReadonlyMap<string, Relationship>;
-  private readonly aiVerifiedRelationships: ReadonlyMap<string, string>;
+  private readonly aiVerified: ReadonlyMap<string, string>;
   private readonly pathGrammar: PathGrammar | undefined;
   private readonly casePilot: CasePilot | undefined;
   private readonly discoveryQueue: DiscoveryQueue | undefined;
@@ -151,9 +173,9 @@ export class QueryEngine {
     this.model =
       options.model ?? buildReadModel(this.report.dataset, undefined, this.report.evaluated_on);
     this.relationships = new Map(this.model.dataset.relationships.map((r) => [r.id, r]));
-    this.publicIds = collectPublicRecordIds(this.report.dataset);
-    this.aiVerifiedRelationships = new Map(
-      this.model.dataset.relationships
+    this.publicIds = collectPublicStatuses(this.report.dataset);
+    this.aiVerified = new Map(
+      [...this.model.dataset.events, ...this.model.dataset.relationships]
         .filter((r) => r.review.status === "ai_verified")
         .map((r) => {
           const [label, actors] = [REVIEW_STATUS_LABELS.ai_verified, releaseActors(r)];
@@ -221,10 +243,14 @@ export class QueryEngine {
     pagination?: QueryEnvelope<T>["pagination"],
   ): QueryEnvelope<T> {
     const staleness = this.checkStaleness();
+    const statuses = [...new Set(canonicalIds)].flatMap((id) => {
+      const status = this.publicIds.get(id);
+      return status ? [[id, status] as const] : [];
+    });
     const caveats: QueryCaveat[] = [
       STANDARD_CORPUS_CAVEAT,
       ...[...new Set(canonicalIds)].flatMap((id) => {
-        const text = this.aiVerifiedRelationships.get(id);
+        const text = this.aiVerified.get(id);
         return text ? [{ code: "ai_verified", text, record_id: id }] : [];
       }),
       ...[...new Set(canonicalIds)].flatMap((id) => this.personCaveats(id)),
@@ -237,11 +263,37 @@ export class QueryEngine {
       data,
       canonical_ids: [...new Set(canonicalIds)],
       snapshot: this.snapshot,
+      evaluated_on: this.report.evaluated_on,
+      verification: {
+        note: VERIFICATION_NOTE,
+        labels: Object.fromEntries(
+          [...new Set(statuses.map(([, status]) => status))].map((status) => [
+            status,
+            REVIEW_STATUS_LABELS[status as keyof typeof REVIEW_STATUS_LABELS],
+          ]),
+        ),
+        records: Object.fromEntries(statuses),
+      },
       staleness,
       sources: this.resolveSources(sourceIds),
       caveats,
       ...(pagination ? { pagination } : {}),
     };
+  }
+
+  /** Answer for an ID that is not public. It never says whether the record exists. */
+  notFound() {
+    return this.envelope(
+      { found: false as const },
+      [],
+      [],
+      [
+        {
+          code: "not_public",
+          text: "No public record with this ID. The answer is the same for an ID that does not exist and for one that is not published.",
+        },
+      ],
+    );
   }
 
   /** Status of the persons in a relationship, or the notice of a person's profile. */
@@ -350,14 +402,17 @@ export class QueryEngine {
   getCase(id: string) {
     if (!this.casePilot) return null;
     const foundCase = this.casePilot.cases.find((c) => c.id === id);
-    if (!foundCase) return null;
+    // The site publishes no case: one still to be reviewed, and what it says of a person, is not public.
+    const cleared = (record: { review: { status: string } }) =>
+      record.review.status !== "needs_review";
+    if (!foundCase || !cleared(foundCase)) return null;
     // Enforce public boundary: all case events and sources must be in the public dataset.
     const publicEvents = foundCase.events.filter((eid) => this.publicIds.has(eid));
     const publicSources = foundCase.sources.filter((sid) => this.publicIds.has(sid));
     if (publicEvents.length === 0 || publicSources.length === 0) return null;
 
     const claims = this.casePilot.claims
-      .filter((cl) => cl.case === foundCase.id)
+      .filter((cl) => cl.case === foundCase.id && cleared(cl))
       .filter((cl) => cl.sources.every((sid) => this.publicIds.has(sid)))
       .filter((cl) => cl.transcribed_from.every((tf) => this.publicIds.has(tf.record)))
       .filter((cl) =>
@@ -587,7 +642,14 @@ export class QueryEngine {
         text: `B15 forbidden inference pair (${result.b15_forbidden_for_pair.join(", ")}).`,
       });
     }
-    return this.envelope(result, [params.from, params.to, ...relIds], sourceIds, caveats);
+    if (result.not_public.length > 0) {
+      caveats.push({
+        code: "not_public",
+        text: `No public record for: ${result.not_public.join(", ")}. An ID that does not exist and one that is not published get the same answer.`,
+      });
+    }
+    const endpoints = [params.from, params.to].filter((id) => this.publicIds.has(id));
+    return this.envelope(result, [...endpoints, ...relIds], sourceIds, caveats);
   }
 
   getTimeline(params: GetTimelineParams = {}) {
@@ -602,17 +664,224 @@ export class QueryEngine {
 
   getChanges(offset?: number, limit?: number) {
     const { offset: off, limit: lim } = validatePagination(offset, limit);
-    const commits = neutralHistory(this.historyOverride ?? dataHistory(), this.report);
-    // Filter every commit's touched records to ONLY public record IDs.
-    const publicCommits = commits
-      .map((c) => ({
-        ...c,
-        records: c.records.filter((r) => this.publicIds.has(r.id)),
-      }))
-      .filter((c) => c.records.length > 0);
+    const publicCommits = this.history();
     const { items, pagination } = paginate(publicCommits, off, lim);
     const ids = items.flatMap((c) => c.records.map((r) => r.id));
-    return this.envelope(items, ids, [], [], pagination);
+    const sourceIds = ids.flatMap((id) => this.sourcesOf(id));
+    return this.envelope(items, ids, sourceIds, [], pagination);
+  }
+
+  /**
+   * What the public records themselves say against a statement, or to limit
+   * it. An empty answer means that nothing is recorded, not that the statement
+   * is uncontested.
+   */
+  getCounterevidence(id: string, offset?: number, limit?: number) {
+    const { offset: off, limit: lim } = validatePagination(offset, limit);
+    const event = this.model.event(id);
+    const entity = this.model.entity(id);
+    const hypothesis = this.model.hypothesis(id);
+    const own = this.relationships.get(id);
+    if (!event && !entity && !hypothesis && !own) return null;
+
+    const nodes = hypothesis ? [hypothesis.subject, hypothesis.object] : [id];
+    const relationships = (
+      own
+        ? [own]
+        : hypothesis
+          ? this.model
+              .relationshipsOf(hypothesis.subject)
+              .filter((r) => [r.subject, r.object].includes(hypothesis.object))
+          : [...this.model.relationshipsOf(id), ...this.model.relationshipsCiting(id)]
+    ).filter((r) => !this.model.isRestricted(r));
+    const plain = {
+      categories: [],
+      interrupts_composition: false,
+      classification_state: null,
+    } satisfies Partial<CounterevidenceItem>;
+    const items: CounterevidenceItem[] = [];
+
+    for (const r of new Set(relationships)) {
+      for (const notice of personNotices(r, this.model).filter((n) => n.kind === "denial"))
+        items.push({
+          kind: "denial_on_record",
+          record_id: r.id,
+          text: { it: notice.it, en: notice.en },
+          ...plain,
+          sources: r.sources,
+        });
+      // A caveat may also support a statement: only one read as a limit, or that denies, counts.
+      const reading = this.audit.caveat_classifications.find((c) => c.relationship === r.id);
+      if (!r.caveat || !(reading || isNegativeCaveat(r))) continue;
+      items.push({
+        kind: reading?.categories.includes("denial") ? "denial_on_record" : "limiting_caveat",
+        record_id: r.id,
+        text: r.caveat,
+        categories: [...(reading?.categories ?? [])],
+        interrupts_composition: reading?.interrupts_composition ?? false,
+        classification_state: reading?.state ?? null,
+        sources: r.sources,
+      });
+    }
+    for (const f of this.audit.forbidden_inferences) {
+      const applies = hypothesis
+        ? f.hypotheses.includes(id)
+        : f.pairs.some((pair) =>
+            own
+              ? pair.includes(own.subject) && pair.includes(own.object)
+              : pair.some((node) => nodes.includes(node)),
+          );
+      if (applies)
+        items.push({
+          kind: "forbidden_inference",
+          record_id: f.id,
+          text: f.statement,
+          ...plain,
+          classification_state: f.state,
+          sources: f.declared_by.source ? [f.declared_by.source] : [],
+        });
+    }
+    if (event) {
+      for (const issue of event.known_issues)
+        items.push({
+          kind: "known_issue",
+          record_id: id,
+          text: issue.note,
+          ...plain,
+          sources: issue.reported_in,
+        });
+      if (event.evidence_note && NEGATION.test(event.evidence_note.it))
+        items.push({
+          kind: "evidence_note",
+          record_id: id,
+          text: event.evidence_note,
+          ...plain,
+          sources: event.sources,
+        });
+    }
+    if (hypothesis)
+      items.push({
+        kind: "open_limit",
+        record_id: id,
+        text: hypothesis.current_limit,
+        ...plain,
+        sources: hypothesis.sources,
+      });
+
+    const rank = (item: CounterevidenceItem) =>
+      COUNTEREVIDENCE_KINDS.indexOf(item.kind) * 2 + (item.interrupts_composition ? 0 : 1);
+    items.sort((a, b) => rank(a) - rank(b) || a.record_id.localeCompare(b.record_id));
+    const page = paginate(items, off, lim);
+    return this.envelope(
+      page.items,
+      [id, ...page.items.map((i) => i.record_id).filter((rid) => this.publicIds.has(rid))],
+      page.items.flatMap((i) => i.sources),
+      [
+        {
+          code: "recorded_only",
+          text: "Only what the public records state against a statement or to limit it; the other caveats are in get_evidence. An empty list means that no counterevidence is recorded, not that none exists. A denial is a position, not contrary evidence.",
+        },
+      ],
+      page.pagination,
+    );
+  }
+
+  /**
+   * Difference between two days, end day included. `archive` compares the
+   * canonical files in Git; `event_dates` lists the events that began in the
+   * interval. The two must not be mixed: recording is not happening.
+   */
+  compareDates(params: CompareDatesParams) {
+    const { offset: off, limit: lim } = validatePagination(params.offset, params.limit);
+    const basis = params.basis ?? "archive";
+    const [from, to] = [endOfDay(params.from), endOfDay(params.to)];
+    if (from >= to)
+      throw new QueryComplexityError("INVALID_INTERVAL", "from must be earlier than to.");
+    const wanted = new Set<string>(params.collections ?? COLLECTION_NAMES);
+    let changes: DateChange[] = [];
+    const caveats: QueryCaveat[] = [];
+
+    if (basis === "event_dates") {
+      changes = wanted.has("events")
+        ? this.model.events
+            .filter((e) => e.record_type === "event")
+            .filter((e) => {
+              const earliest = `${e.date.start}-01-01`.slice(0, 10);
+              return parseAsofDate(e.date.start).comparisonEndIso > from && earliest <= params.to;
+            })
+            .map((e) => ({
+              id: e.id,
+              collection: "events" as const,
+              change: "occurred" as const,
+              date: e.date.start,
+              commits: [],
+            }))
+        : [];
+      caveats.push({
+        code: "event_start_dates",
+        text: "Events by recorded start date. An event known only by month or year is included when that period can fall in the interval. Relationships carry no dates in the data, so they are not compared.",
+      });
+    } else {
+      const found = new Map<string, DateChange>();
+      const oldestFirst = [...this.history()].reverse();
+      for (const commit of oldestFirst) {
+        // Same shape on both sides: commit dates carry no milliseconds.
+        const at = new Date(commit.date).toISOString();
+        if (at <= from || at > to) continue;
+        for (const touch of commit.records) {
+          const key = `${touch.collection}/${touch.id}`;
+          if (!wanted.has(touch.collection) || touch.status === "removed") continue;
+          const previous = found.get(key);
+          found.set(key, {
+            id: touch.id,
+            collection: touch.collection,
+            change: previous?.change === "added" ? "added" : touch.status,
+            date: commit.date,
+            commits: [...(previous?.commits ?? []), commit.sha],
+          });
+        }
+      }
+      changes = [...found.values()].sort(
+        (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
+      );
+      caveats.push({
+        code: "archive_not_publication",
+        text: "Dates are those of the Git archive: when a record was written or edited, not when it was published or when the fact happened. Only records public today are listed, so a record withdrawn since then is not mentioned.",
+      });
+    }
+
+    const page = paginate(changes, off, lim);
+    const count = (change: DateChange["change"]) =>
+      changes.filter((c) => c.change === change).length;
+    return this.envelope(
+      {
+        from: params.from,
+        to: params.to,
+        basis,
+        totals:
+          basis === "archive"
+            ? { added: count("added"), modified: count("modified") }
+            : { occurred: count("occurred") },
+        changes: page.items,
+      },
+      page.items.map((c) => c.id),
+      page.items.flatMap((c) => this.sourcesOf(c.id)),
+      caveats,
+      page.pagination,
+    );
+  }
+
+  /** Commits with their public records only, newest first, as on the changes page. */
+  private history(): DataCommit[] {
+    return neutralHistory(this.historyOverride ?? dataHistory(), this.report)
+      .map((c) => ({ ...c, records: c.records.filter((r) => this.publicIds.has(r.id)) }))
+      .filter((c) => c.records.length > 0);
+  }
+
+  private sourcesOf(id: string): string[] {
+    const record =
+      this.model.event(id) ?? this.relationships.get(id) ?? this.model.hypothesis(id) ?? null;
+    return record?.sources ?? (this.model.source(id) ? [id] : []);
   }
 
   getMethodology() {
@@ -638,43 +907,24 @@ export class QueryEngine {
 
   getOpenQuestions(offset?: number, limit?: number) {
     const { offset: off, limit: lim } = validatePagination(offset, limit);
-    const persons = new Set(
-      this.report.dataset.entities.filter((e) => e.kind === "person").map((e) => e.id),
+    // The Laboratory decides what is a public question and in which order.
+    const queueItems = (this.discoveryQueue?.items ?? []).filter((item) =>
+      [...item.refs, ...item.evidences, ...item.outcome_refs].every((ref) =>
+        this.publicIds.has(ref),
+      ),
     );
-
-    const hypothesisQuestions = this.report.dataset.hypotheses
-      .filter((h) => !persons.has(h.subject) && !persons.has(h.object))
-      .map((h) => ({
-        id: h.id,
-        origin: "hypothesis" as const,
-        subject: h.subject,
-        object: h.object,
-        question: h.question,
-        current_limit: h.current_limit,
-        evidence_needed: h.evidence_needed,
-        priority: h.priority,
-        status: h.status,
-        sources: h.sources,
-      }));
-
-    const queueQuestions = this.discoveryQueue
-      ? projectPublicQueue(this.discoveryQueue)
-          .items.filter((item) => item.outcome_refs.every((ref) => !persons.has(ref)))
-          .map((item) => ({
-            id: item.id,
-            origin: "discovery_queue" as const,
-            subject: item.outcome_refs[0] ?? null,
-            object: item.outcome_refs[1] ?? null,
-            question: { it: item.question, en: item.question },
-            current_limit: null,
-            evidence_needed: null,
-            priority: "medium" as const,
-            status: item.status,
-            sources: [] as string[],
-          }))
-      : [];
-
-    const combined = [...hypothesisQuestions, ...queueQuestions];
+    const combined = projectLaboratory(this.model, { queueItems }).open_questions.map((q) => ({
+      id: q.id,
+      origin: q.source,
+      subject: q.subject_id,
+      object: q.object_id,
+      question: q.question,
+      current_limit: q.current_limit,
+      evidence_needed: q.evidence_needed,
+      priority: q.priority,
+      status: q.status,
+      sources: this.model.hypothesis(q.id)?.sources ?? [],
+    }));
     const { items, pagination } = paginate(combined, off, lim);
     const sourceIds = items.flatMap((q) => q.sources);
     return this.envelope(

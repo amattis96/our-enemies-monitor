@@ -4,8 +4,8 @@ import { REVIEW_STATUS_LABELS, releaseActors } from "../../../src/site/format.ts
 import { REVIEW_ICON, REVIEW_TONE } from "../../../src/site/visual.ts";
 import StatusLabel from "./StatusLabel.astro";
 
-// Notice of a relationship released by AI verification alone; nothing for the
-// other statuses. Use it wherever a relationship is shown. With `record`, it
+// Notice of a graph record released by AI verification alone; nothing for the
+// other statuses. Use it wherever such a record is shown. With `record`, it
 // also names the two providers.
 interface Props {
   status: Relationship["review"]["status"];

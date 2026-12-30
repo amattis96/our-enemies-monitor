@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diffArticles } from "../src/pipeline/article-diff.ts";
+import { diffArticles, requiredArticleApprovals } from "../src/pipeline/article-diff.ts";
 import type { ArticleFile } from "../src/pipeline/articles.ts";
 
 const ID = "ART-0042";
@@ -129,7 +129,13 @@ describe("article diff", () => {
           files({ status: "reviewed", body: "## Altro\n\nNuovo." }),
         ),
       ),
-    ).toContainEqual(expect.stringContaining("already marked as reviewed"));
+    ).toContainEqual(expect.stringContaining("must return to needs_review"));
+    // Withdrawn to a draft, the text can be corrected without a person.
+    const withdrawn = files({ body: "## Altro\n\nNuovo." });
+    expect(errs(run(files({ status: "reviewed" }), withdrawn)).join()).not.toContain("reviewed");
+    expect(requiredArticleApprovals(files({ status: "reviewed" }), withdrawn).publication).toEqual(
+      [],
+    );
   });
 
   it("rejects fixture mismatches", () => {
