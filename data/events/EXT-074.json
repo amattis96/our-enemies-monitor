@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Kyiv annuncia tre finestre di tregua di 48 ore"
+    "it": "Kyiv annuncia tre finestre di tregua di 48 ore",
+    "en": "Kyiv announces three 48-hour truce windows"
   },
   "description": {
-    "it": "Il 23 dicembre la presidenza ucraina ha indicato tre periodi di tregua di 48 ore durante le festività. Il 24 dicembre sette leader europei hanno accolto gli annunci."
+    "it": "Il 23 dicembre la presidenza ucraina ha indicato tre periodi di tregua di 48 ore durante le festività. Il 24 dicembre sette leader europei hanno accolto gli annunci.",
+    "en": "On 23 December the Ukrainian presidency indicated three 48-hour truce periods during the holidays. On 24 December seven European leaders welcomed the announcements."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "armed_conflict"
   ],
   "geography": {
-    "it": "Ucraina"
+    "it": "Ucraina",
+    "en": "Ukraine"
   },
   "places": [],
   "evidence_note": {
-    "it": "R01, discorso del 23 dicembre: tre periodi di 48 ore, prima pausa prevista alle 23:00 di Kyiv. R02, dichiarazione del 24 dicembre, primo capoverso: prima finestra dal 24 al 26 dicembre. R03, apertura: 23:01 per la prima pausa di 48 ore. Gli orari e le finestre descrivono annunci, senza attestare l’inizio effettivo o il rispetto delle tregue."
+    "it": "R01, discorso del 23 dicembre: tre periodi di 48 ore, prima pausa prevista alle 23:00 di Kyiv. R02, dichiarazione del 24 dicembre, primo capoverso: prima finestra dal 24 al 26 dicembre. R03, apertura: 23:01 per la prima pausa di 48 ore. Gli orari e le finestre descrivono annunci, senza attestare l’inizio effettivo o il rispetto delle tregue.",
+    "en": "R01, speech of 23 December: three 48-hour periods, first pause planned for 23:00 Kyiv time. R02, statement of 24 December, first paragraph: first window from 24 to 26 December. R03, opening: 23:01 for the first 48-hour pause. The times and windows describe announcements, without attesting that the truces actually began or were observed."
   },
   "evidence_level": "E1",
   "publisher": "Presidenza ucraina",
@@ -44,7 +48,14 @@
       "Sidecar note: DEC26-EVT-060. Targeted recovery only. No cutoff advancement.",
       "2026-12-29 C-EXT secondary discrepancy: WEB-EXT-212 (23 December address, paragraph on the three phases) gives 23:00 Kyiv, WEB-EXT-214 (AP via ITV, opening paragraphs) reports 23:01, and WEB-EXT-213 (24 December statement, first paragraph) describes a 24–26 December window. Removing the exact start from the description preserves the date and substance of the Ukrainian announcement and the European response. These sources do not establish implementation.",
       "AI-Event: Task C; reviewed_head=dad3ead4768c3dbeaa7b52c1ba23699e538546ce; date=2026-12-29; primary=WEB-EXT-212; crosscheck=WEB-EXT-214; risk=ordinary; basis=The Ukrainian presidency announced three 48-hour holiday pauses on 23 December and seven European leaders welcomed the holiday pauses the next day.; limits=The European statement names the US announcement. The initial start varies across accounts. This record establishes the announcements only, without determining implementation, compliance or responsibility for alleged violations."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "1a6e805e8b02f210",
+        "target_hash": "49e5f6545a7ba6e9"
+      }
+    }
   },
   "provenance": []
 }

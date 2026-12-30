@@ -8,21 +8,25 @@
     "precision": "day"
   },
   "title": {
-    "it": "OSCE: accordo del Consiglio permanente sul progetto di presidenze 2027–2030"
+    "it": "OSCE: accordo del Consiglio permanente sul progetto di presidenze 2027–2030",
+    "en": "OSCE: Permanent Council agreement on the draft 2027–2030 chairpersonships"
   },
   "description": {
-    "it": "A Vienna il Consiglio permanente dell'OSCE ha approvato il progetto di successione delle presidenze: Norvegia (2027), Azerbaigian (2028), Austria (2029), Armenia (2030), avviando la procedura del silenzio."
+    "it": "A Vienna il Consiglio permanente dell'OSCE ha approvato il progetto di successione delle presidenze: Norvegia (2027), Azerbaigian (2028), Austria (2029), Armenia (2030), avviando la procedura del silenzio.",
+    "en": "In Vienna the OSCE Permanent Council approved the draft succession of chairpersonships: Norway (2027), Azerbaijan (2028), Austria (2029), Armenia (2030), starting the silence procedure."
   },
   "category": null,
   "themes": [
     "geopolitics_diplomacy"
   ],
   "geography": {
-    "it": "Vienna, Austria; area OSCE"
+    "it": "Vienna, Austria; area OSCE",
+    "en": "Vienna, Austria; OSCE area"
   },
   "places": [],
   "evidence_note": {
-    "it": "Il DFAE documenta l'approvazione del progetto; AP conferma tramite fonti diplomatiche. Reuters e il ministero degli Esteri armeno corroborano. Il fatto distinto è il consenso del 26 dicembre, successivo alle proposte di novembre e allo stallo di Lugano."
+    "it": "Il DFAE documenta l'approvazione del progetto; AP conferma tramite fonti diplomatiche. Reuters e il ministero degli Esteri armeno corroborano. Il fatto distinto è il consenso del 26 dicembre, successivo alle proposte di novembre e allo stallo di Lugano.",
+    "en": "The FDFA documents the approval of the draft; AP confirms it through diplomatic sources. Reuters and the Armenian Ministry of Foreign Affairs corroborate. The distinct fact is the consensus of 26 December, which follows the November proposals and the Lugano deadlock."
   },
   "evidence_level": "E1",
   "publisher": "DFAE",
@@ -41,7 +45,14 @@
       "Contrary evidence and uncertainty: Non equivale a nomina definitiva: eventuali obiezioni entro il 31 dicembre impediscono l'adozione ministeriale. Nessuna missione in Ucraina è autorizzata da questo atto. Testo integrale della risoluzione non acquisito; finestra originale non esplicitata nell'ordine verify. Data AP riferita all'edizione indicizzata del 27 dicembre.",
       "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
       "AI-Release: record=EXT-114; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-293; crosscheck=WEB-EXT-294; risk=ordinary; basis=Reopened Swiss FDFA OSCE chair page (WEB-EXT-293) and Associated Press report (WEB-EXT-294), both HTTP 200, confirming 26 Dec 2026 Permanent Council draft agreement on 2027-2030 chairs; limits=Silence procedure launched for formal adoption by participating States without guaranteed final consent until deadline expires"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "47e8174e8fa118ab",
+        "target_hash": "68bb80914c9fd42f"
+      }
+    }
   },
   "provenance": []
 }

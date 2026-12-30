@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Londra conferma al Parlamento la prosecuzione del fermo della Smyrtos"
+    "it": "Londra conferma al Parlamento la prosecuzione del fermo della Smyrtos",
+    "en": "London confirms to Parliament that the Smyrtos remains detained"
   },
   "description": {
-    "it": "Il 14 dicembre il governo britannico ha comunicato alla Camera dei Comuni che manterrà il fermo della petroliera Smyrtos. Secondo il governo, il fermo è iniziato il 14 giugno e la nave trasportava petrolio russo."
+    "it": "Il 14 dicembre il governo britannico ha comunicato alla Camera dei Comuni che manterrà il fermo della petroliera Smyrtos. Secondo il governo, il fermo è iniziato il 14 giugno e la nave trasportava petrolio russo.",
+    "en": "On 14 December the British government informed the House of Commons that it will maintain the detention of the tanker Smyrtos. According to the government, the detention began on 14 June and the ship was carrying Russian oil."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "energy"
   ],
   "geography": {
-    "it": "Regno Unito"
+    "it": "Regno Unito",
+    "en": "United Kingdom"
   },
   "places": [],
   "evidence_note": {
-    "it": "R06, dichiarazione parlamentare del 14 dicembre. R07, ripubblicazione governativa del 15. R08, resoconto del 16 dicembre."
+    "it": "R06, dichiarazione parlamentare del 14 dicembre. R07, ripubblicazione governativa del 15. R08, resoconto del 16 dicembre.",
+    "en": "R06, parliamentary statement of 14 December. R07, government republication of the 15th. R08, report of 16 December."
   },
   "evidence_level": "E1",
   "publisher": "Camera dei Comuni del Regno Unito",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: È la prosecuzione di un fermo, non una seconda intercettazione o una confisca. Le prime due fonti riportano lo stesso atto. Le stime governative sulle perdite economiche non sono incluse.",
       "Sidecar note: DEC26-EVT-032. Targeted recovery only. No cutoff advancement.",
       "AI-Release: record=EXT-096; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-259; crosscheck=WEB-EXT-261; risk=ordinary; basis=Reopened UK Parliament Hansard statement (WEB-EXT-259), DfT release (WEB-EXT-260) and PortNews report (WEB-EXT-261), all HTTP 200, confirming continued detention of tanker Smyrtos; limits=Administrative maritime detention confirmed to Parliament without published judicial adjudication on cargo ownership or final forfeiture"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "e13deadf934f8880",
+        "target_hash": "23d67ae826467bc2"
+      }
+    }
   },
   "provenance": []
 }

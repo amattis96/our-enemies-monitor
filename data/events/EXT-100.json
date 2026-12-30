@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Londra affida ad Anduril UK lo sviluppo dei droni del progetto NYX"
+    "it": "Londra affida ad Anduril UK lo sviluppo dei droni del progetto NYX",
+    "en": "London entrusts Anduril UK with developing the Project NYX drones"
   },
   "description": {
-    "it": "Il governo britannico ha annunciato un contratto da 27 milioni di sterline con Anduril UK per sviluppare velivoli autonomi destinati ad affiancare gli elicotteri Apache dell’esercito."
+    "it": "Il governo britannico ha annunciato un contratto da 27 milioni di sterline con Anduril UK per sviluppare velivoli autonomi destinati ad affiancare gli elicotteri Apache dell’esercito.",
+    "en": "The British government has announced a £27 million contract with Anduril UK to develop autonomous aircraft intended to operate alongside the army's Apache helicopters."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "platforms_technology"
   ],
   "geography": {
-    "it": "Regno Unito"
+    "it": "Regno Unito",
+    "en": "United Kingdom"
   },
   "places": [],
   "evidence_note": {
-    "it": "R05 indica partner e importo in apertura. R06 riferisce lo stesso annuncio governativo."
+    "it": "R05 indica partner e importo in apertura. R06 riferisce lo stesso annuncio governativo.",
+    "en": "R05 states partner and amount in the opening. R06 reports the same government announcement."
   },
   "evidence_level": "E1",
   "publisher": "Governo britannico",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Il contratto riguarda lo sviluppo. Non documenta l’entrata in servizio dei velivoli.",
       "Sidecar note: DEC26-EVT-020. Targeted recovery only. No cutoff advancement.",
       "AI-Release: record=EXT-100; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-268; crosscheck=WEB-EXT-269; risk=ordinary; basis=Reopened UK Government press release (WEB-EXT-268) and Reuters report via Euronext (WEB-EXT-269), both HTTP 200, confirming GBP 27M Project NYX drone contract with Anduril UK; limits=Procurement award announcement without published technical performance benchmarks or final operational deployment date"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "b4204cafcd179680",
+        "target_hash": "2d42082c4d73eb47"
+      }
+    }
   },
   "provenance": []
 }

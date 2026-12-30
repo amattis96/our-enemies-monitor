@@ -19,7 +19,8 @@
   "valid_to": null,
   "primary_url": "https://www.gov.uk/government/news/ministerial-conference-on-combatting-the-shadow-fleet-and-the-circumvention-of-sanctions",
   "caveat": {
-    "it": "Conferenza ministeriale di Parigi co-presieduta da Francia e Regno Unito sul contrasto alla flotta ombra e all’elusione delle sanzioni."
+    "it": "Conferenza ministeriale di Parigi co-presieduta da Francia e Regno Unito sul contrasto alla flotta ombra e all’elusione delle sanzioni.",
+    "en": "Paris ministerial conference co-chaired by France and the United Kingdom on countering the shadow fleet and the circumvention of sanctions."
   },
   "sources": [
     "WEB-EXT-254",
@@ -30,7 +31,14 @@
     "notes": [
       "[programme L2] 2026-12-30: candidate relationship linking EXT-094 to existing public entities; source-stated only, Lane A.",
       "AI-Release: lane=A; record=G-0496; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-254; crosscheck=WEB-EXT-255; risk=ordinary; basis=The British government and the EU diplomatic service both say that France and the United Kingdom chaired the conference; limits=It proves the conference, not the effect of its commitments"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "d18e1ec8aae3c20c",
+        "target_hash": "465add618e9fdb7b"
+      }
+    }
   },
   "provenance": []
 }
