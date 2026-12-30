@@ -10,9 +10,8 @@ import { localizedTexts, translationProblem } from "./translations.ts";
 const marker =
   /^AI-Event: Task C; reviewed_head=([a-f0-9]{40}); date=(\d{4}-\d{2}-\d{2}); primary=(WEB-EXT-\d{3}); crosscheck=(WEB-EXT-\d{3}); risk=ordinary; basis=(.{30,}); limits=(.{20,})$/;
 
-/** Last Fonte_09 event. EXT-001 to EXT-034 stay closed until the person guard (A2B) opens them, to batches only. */
+/** Last Fonte_09 event. EXT-001 to EXT-034 are open to batches only, since the person guard (docs/automation/PERSON_GUARD.md). */
 const LAST_PROTECTED_EVENT = 34;
-const PROTECTED_EVENTS_OPEN: boolean = false;
 
 type EventReceipt = { head: string; primary: string; other: string };
 
@@ -46,7 +45,7 @@ export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
     !receipt ||
     e.review.status !== "ai_verified" ||
     !/^EXT-\d{3}$/.test(e.id) ||
-    (Number(e.id.slice(4)) <= LAST_PROTECTED_EVENT && !(batch && PROTECTED_EVENTS_OPEN)) ||
+    (Number(e.id.slice(4)) <= LAST_PROTECTED_EVENT && !batch) ||
     e.timeline_status !== "integrated" ||
     e.record_type !== "event" ||
     e.provenance.length ||

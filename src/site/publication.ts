@@ -3,9 +3,20 @@ import { readM5References } from "../editorial/m5.ts";
 import {
   COLLECTION_NAMES,
   type Dataset,
+  type Entity,
   HYPOTHESIS_PRIORITY_FROM_BASELINE,
   type Hypothesis,
+  type LocalizedText,
 } from "../model/index.ts";
+import {
+  checkPersons,
+  hiddenPersons,
+  isBlocked,
+  isGraphDerived,
+  mentionsAny,
+  namesAny,
+  publicationDay,
+} from "../persons/gate.ts";
 import { BASELINE_FILES } from "../pipeline/baseline/files.ts";
 import { aiEventEligible } from "../pipeline/event-release.ts";
 import {
@@ -32,6 +43,9 @@ export type WithheldReason =
   | "invalid_source"
   | "person_primary_missing"
   | "person_primary_unregistered"
+  | "person_check_incomplete"
+  | "person_check_suspended"
+  | "names_withheld_person"
   | "legacy_hypothesis_changed"
   | "uncited_source_metadata"
   | "retraction_suspended";
@@ -53,6 +67,15 @@ export type PublicationReport = {
    * not the content that was exported.
    */
   transformed: string[];
+  /** Persons of the canonical data that are not public, for leak checks. Never exported. */
+  hidden_persons: Entity[];
+  /** Day the person guard was evaluated on. */
+  evaluated_on: string;
+};
+
+const OMITTED_TITLE: LocalizedText = {
+  it: "Titolo omesso: nomina una persona non pubblicata",
+  en: "Title omitted: it names a person who is not published",
 };
 
 function originalHypothesis(h: Hypothesis) {
@@ -86,11 +109,47 @@ function originalHypothesis(h: Hypothesis) {
   };
 }
 
-/** Derive the public dataset and a minimal accounting of every withheld record. */
+/**
+ * Derive the public dataset and a minimal accounting of every withheld record.
+ *
+ * A person left without any public statement by the person guard is withheld
+ * too, with the events that tell the same statement. That can withdraw other
+ * relationships, so the projection repeats until no further person is hidden.
+ */
 export function publicationReport(
-  dataset: Dataset,
+  canonical: Dataset,
   references: M5References = readM5References(),
   suspendedIds: ReadonlySet<string> = defaultSuspendedRecordIds(),
+  today: string = publicationDay(),
+): PublicationReport {
+  const kinds = new Map(canonical.entities.map((e) => [e.id, e.kind]));
+  const isPerson = (id: string) => kinds.get(id) === "person";
+  const blocked = canonical.relationships.filter((r) =>
+    isBlocked(checkPersons(r, isPerson, today)),
+  );
+  // A link deduced from the graph is a lead: it is neither published nor counted.
+  const dataset = {
+    ...canonical,
+    relationships: canonical.relationships.filter((r) => !isGraphDerived(r)),
+  };
+  const candidates = new Set(blocked.flatMap((r) => [r.subject, r.object].filter(isPerson)));
+  let hidden: ReadonlySet<string> = new Set();
+  while (true) {
+    const report = project(dataset, references, suspendedIds, today, blocked, hidden);
+    const shown = new Set(report.dataset.relationships.flatMap((r) => [r.subject, r.object]));
+    const next = new Set([...hidden, ...[...candidates].filter((id) => !shown.has(id))]);
+    if (next.size === hidden.size) return report;
+    hidden = next;
+  }
+}
+
+function project(
+  dataset: Dataset,
+  references: M5References,
+  suspendedIds: ReadonlySet<string>,
+  today: string,
+  blocked: Dataset["relationships"],
+  hidden: ReadonlySet<string>,
 ): PublicationReport {
   const reasons = new Map<string, WithheldReason[]>();
   const add = (id: string, reason: WithheldReason) => {
@@ -141,27 +200,71 @@ export function publicationReport(
     }
     return true;
   };
+  const persons = new Map(
+    dataset.entities.filter((e) => e.kind === "person").map((e) => [e.id, e]),
+  );
+  const isPerson = (id: string) => persons.has(id);
+  const suspends = (r: Dataset["relationships"][number]) =>
+    checkPersons(r, isPerson, today)?.outcome === "suspend";
+  const personReason = (r: Dataset["relationships"][number]) =>
+    suspends(r) ? "person_check_suspended" : "person_check_incomplete";
+  const unpublished = [...persons.values()].filter(
+    (p) => hidden.has(p.id) || !publicationEligible(p),
+  );
+  const namesUnpublished = namesAny(unpublished);
+  /** Event → persons whose blocked statement it would still tell. */
+  const tied = new Map<string, Entity[]>();
+  for (const r of blocked) {
+    const people = [r.subject, r.object].flatMap((id) => {
+      const person = persons.get(id);
+      return person && (hidden.has(id) || suspends(r)) ? [person] : [];
+    });
+    for (const id of [r.subject, r.object, ...r.events])
+      tied.set(id, [...(tied.get(id) ?? []), ...people]);
+  }
+  const textOf = (texts: (LocalizedText | null | undefined)[]) =>
+    texts.map((t) => `${t?.it ?? ""}\n${t?.en ?? ""}`).join("\n");
+  /** A record that names a person who is not public would tell what is withheld. */
+  const silent = (id: string, text: string) => {
+    if (!namesUnpublished(text) && !mentionsAny(tied.get(id) ?? [])(text)) return true;
+    add(id, "names_withheld_person");
+    return false;
+  };
   const events = dataset.events.filter((e) => {
     const a = aiEventEligible(e, dataset.sources) || eligible(e);
     const b = sourcesValid(e);
     const s = !isSuspended(e.id);
     if (e.timeline_status !== "integrated") add(e.id, "pending_integration");
-    return a && b && s && e.timeline_status === "integrated";
+    const n = silent(
+      e.id,
+      textOf([
+        e.title,
+        e.description,
+        e.category,
+        e.geography,
+        e.evidence_note,
+        ...e.known_issues.map((k) => k.note),
+      ]),
+    );
+    return a && b && s && n && e.timeline_status === "integrated";
   });
   const entities = dataset.entities.filter((e) => {
     const a = eligible(e);
     const s = !isSuspended(e.id);
-    return a && s;
+    if (hidden.has(e.id))
+      for (const r of blocked)
+        if (r.subject === e.id || r.object === e.id) add(e.id, personReason(r));
+    return a && s && !hidden.has(e.id);
   });
   const eventIds = new Set(events.map((e) => e.id));
   const allEventIds = new Set(dataset.events.map((e) => e.id));
   const nodeIds = new Set([...eventIds, ...entities.map((e) => e.id)]);
-  const persons = new Set(dataset.entities.filter((e) => e.kind === "person").map((e) => e.id));
   const endpoints = (r: { id: string; subject: string; object: string }) => {
     const ok = nodeIds.has(r.subject) && nodeIds.has(r.object);
     if (!ok) add(r.id, "withheld_endpoint");
     return ok;
   };
+  const blockedIds = new Set(blocked.map((r) => r.id));
   const relationships = dataset.relationships.filter((r) => {
     const a = relationshipEligible(r),
       b = sourcesValid(r),
@@ -170,19 +273,23 @@ export function publicationReport(
       s = !isSuspended(r.id);
     if (!d) add(r.id, "withheld_event");
     const ref =
-      persons.has(r.subject) || persons.has(r.object)
+      isPerson(r.subject) || isPerson(r.object)
         ? personReference(r, dataset.sources, references)
         : "direct";
     if (ref === "missing") add(r.id, "person_primary_missing");
     if (ref === "unregistered") add(r.id, "person_primary_unregistered");
-    return a && b && c && d && s && ref !== "missing" && ref !== "unregistered";
+    const p = !blockedIds.has(r.id);
+    if (!p) add(r.id, personReason(r));
+    const n = silent(r.id, textOf([r.caveat]));
+    return a && b && c && d && s && p && n && ref !== "missing" && ref !== "unregistered";
   });
   const projections: PublicationReport["projections"] = [];
   const hypotheses = dataset.hypotheses.flatMap((h) => {
     const a = eligible(h),
       b = sourcesValid(h),
       c = endpoints(h),
-      s = !isSuspended(h.id);
+      s = !isSuspended(h.id),
+      n = silent(h.id, textOf([h.question, h.current_limit, h.evidence_needed]));
     const original = h.review.status === "imported_unreviewed" ? originalHypothesis(h) : undefined;
     if (h.review.status === "imported_unreviewed" && !original?.same)
       add(h.id, "legacy_hypothesis_changed");
@@ -199,6 +306,7 @@ export function publicationReport(
       !b ||
       !c ||
       !s ||
+      !n ||
       !validEvents ||
       (h.review.status === "imported_unreviewed" && !original?.same)
     )
@@ -232,10 +340,13 @@ export function publicationReport(
     return false;
   });
   const sourceIds = new Set(selected.map((s) => s.id));
-  const sources = selected.map((s) => ({
-    ...s,
-    cited_in: s.cited_in.filter((id) => sourceIds.has(id)),
-  }));
+  const sources = selected.map((s) => {
+    const cited_in = s.cited_in.filter((id) => sourceIds.has(id));
+    // A source stays citable by its ID when its title names a person who is not public.
+    return namesUnpublished(textOf([s.title]))
+      ? { ...s, title: OMITTED_TITLE, cited_in }
+      : { ...s, cited_in };
+  });
   const visible: Dataset = { events, entities, relationships, hypotheses, sources, exposures };
   const withheld: Withheld[] = COLLECTION_NAMES.flatMap((collection) => {
     const ids = new Set(visible[collection].map((r) => r.id));
@@ -258,6 +369,8 @@ export function publicationReport(
   }).sort();
   return {
     kind: "publication_report",
+    hidden_persons: hiddenPersons(dataset, visible),
+    evaluated_on: today,
     dataset: visible,
     withheld,
     counts,
@@ -265,10 +378,21 @@ export function publicationReport(
     transformed,
   };
 }
+
+/**
+ * The registry that may be published. A person's ID is made from the name, so
+ * withheld persons are only counted, never listed.
+ */
+export function publicRegistry(report: PublicationReport): Withheld[] {
+  const persons = new Set(report.hidden_persons.map((p) => p.id));
+  return report.withheld.filter((w) => !persons.has(w.id));
+}
+
 export function publishedDataset(
   dataset: Dataset,
   references?: M5References,
   suspendedIds?: ReadonlySet<string>,
+  today?: string,
 ): Dataset {
-  return publicationReport(dataset, references, suspendedIds).dataset;
+  return publicationReport(dataset, references, suspendedIds, today).dataset;
 }

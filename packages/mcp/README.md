@@ -7,6 +7,7 @@ Read-only Model Context Protocol (MCP) server over the Our Enemies Monitor publi
 - **Public projection only**: All queries run through `publicationReport` + `buildReadModel` + `suspendedRecordIds()` (PK-07). Withheld, unreviewed, suspended, and restricted person records are never exposed, nor are PK-05 private `acquired`/`verified` modes.
 - **Zero duplicated query logic**: Every MCP tool validates inputs with Zod and delegates directly to `QueryEngine` in `src/query/index.ts`.
 - **Staleness awareness (PK-07)**: Every response includes `snapshot`, `staleness`, `canonical_ids`, `sources`, and `caveats`. When the local snapshot exceeds `DEFAULT_MAX_STALENESS_SECONDS` (24 hours), `staleness.stale` is `true` and a staleness warning is attached.
+- **Persons**: a statement on a natural person adds a `person_status` caveat with the same notice as the site. Its checks expire by day, and the server evaluates them again when the day changes.
 - **Editorial status**: every relationship carries `review_status`. One published after AI verification alone also adds an `ai_verified` caveat with the same label as the site.
 - **Complexity limits**: Pagination limits (`limit <= 100`, `offset <= 10000`), query length limits (`<= 200`), and graph path limits (`max_steps <= 6`, `max_paths <= 10`, `max_visited_nodes <= 500`) are enforced.
 

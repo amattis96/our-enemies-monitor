@@ -3,7 +3,9 @@ import { AI_REVIEW_STATUSES } from "../model/index.ts";
 import { personReference } from "../pipeline/evidence-policy.ts";
 import { readDataFiles } from "../pipeline/load.ts";
 import { summarize, validateDataFiles } from "../pipeline/validate.ts";
+import { personCheckQueue } from "../site/person-notices.ts";
 import { publicationReport } from "../site/publication.ts";
+import { buildReadModel } from "../site/read-model.ts";
 
 const { issues, dataset } = validateDataFiles(readDataFiles());
 const errors = issues.filter((issue) => issue.severity === "error");
@@ -63,6 +65,10 @@ if (errors.length > 0) {
         published: summarize(visible),
         withheld_counts: report.counts,
         withheld: report.withheld,
+        person_checks: personCheckQueue(
+          buildReadModel(visible, undefined, report.evaluated_on),
+          report.evaluated_on,
+        ),
         hypothesis_projections: report.projections,
         review_states: Object.fromEntries(
           (Object.keys(dataset) as (keyof typeof dataset)[]).map((name) => [

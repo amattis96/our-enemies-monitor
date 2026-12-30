@@ -194,6 +194,20 @@ export function validateDataFiles(
     }
   }
 
+  // 6. A statement on a person concerns a person, and a source states it
+  const kinds = new Map(dataset.entities.map((e) => [e.id, e.kind]));
+  for (const relationship of dataset.relationships) {
+    for (const claim of relationship.person_claims ?? []) {
+      if (kinds.get(claim.id) !== "person")
+        error(pathOf(relationship.id), `person_claims: "${claim.id}" is not a person entity`);
+      if (claim.link_origin === "graph_derived")
+        error(
+          pathOf(relationship.id),
+          "a link deduced from the graph is a lead: it stays out of this repository",
+        );
+    }
+  }
+
   // 7. Provenance still matches the original files
   const all = COLLECTION_NAMES.flatMap(
     (c): { id: string; provenance: ProvenanceEntry[]; review: Review }[] => dataset[c],

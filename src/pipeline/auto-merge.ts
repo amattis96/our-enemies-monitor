@@ -214,7 +214,7 @@ export function decidePull(pull: PullFacts, ctx: Context): Decision {
 export type Plan = { main: RunState; decisions: Decision[]; next: Decision | null };
 
 /** One action per run: a merge first, else a branch update, oldest PR first. */
-export function plan(main: RunState, pulls: PullFacts[], ctx: Context): Plan {
+export function plan(main: RunState, pulls: PullFacts[], ctx: Context, rebuildDue = false): Plan {
   const ordered = [...pulls].sort((a, b) => a.number - b.number);
   if (main !== "success") {
     const reason = `main CI is ${main}: no merge until it succeeds`;
@@ -234,7 +234,14 @@ export function plan(main: RunState, pulls: PullFacts[], ctx: Context): Plan {
   const next =
     decisions.find((d) => d.action === "merge") ??
     decisions.find((d) => d.action === "update") ??
-    null;
+    (rebuildDue
+      ? {
+          pr: 0,
+          action: "dispatch-ci" as const,
+          reason: "daily rebuild: the status checks of persons expire by day",
+          headSha: "",
+        }
+      : null);
   return { main, decisions, next };
 }
 
@@ -248,6 +255,17 @@ export function mainState(runs: Run[]): RunState {
   if (relevant.some((r) => r.conclusion === "success")) return "success";
   if (relevant.some((r) => r.status !== "completed")) return "pending";
   return relevant.length ? "failure" : "missing";
+}
+
+const REBUILD_HOURS = 20;
+
+/**
+ * True when the newest CI run of the current main started too long ago. Without
+ * a new build an expired status of a person would stay published until the next merge.
+ */
+export function rebuildDue(runs: Run[], now: number): boolean {
+  const newest = Math.max(...runs.map((r) => Date.parse(r.created_at)));
+  return Number.isFinite(newest) && now - newest > REBUILD_HOURS * 3_600_000;
 }
 
 export type CheckRun = {
