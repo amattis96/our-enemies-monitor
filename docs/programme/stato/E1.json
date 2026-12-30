@@ -1,15 +1,14 @@
 {
   "id": "E1",
-  "status": "changes_requested",
+  "status": "approved",
   "agent": "gemini",
   "pr": 243,
-  "head": "c3400397d7c4401e6c755d6ef219a058a973e5a0",
-  "updated_at": "2026-12-30T17:30:39.325Z",
+  "head": "2227d9d5308d6b7848b69029ad455212322333f1",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "EXT-066, 069 e 070: testo identico al record esaminato, fonti riaperte nella revisione precedente, note corrette. EXT-060 e 068 tolti come richiesto. Unire dopo A2B (PR 245), che aggiunge i Paesi mancanti alla mappa. Aggiornare il testo della PR, che elenca ancora cinque eventi.",
     "patch_id": "11a13e8fd2aeddd0171d3eb99f3ca1928e6059a7"
   },
-  "note": "controllo check: failure, https://github.com/amattis96/our-enemies-monitor/actions/runs/52802706145/job/163444046397"
+  "updated_at": "2026-12-30T17:36:17.585Z"
 }
