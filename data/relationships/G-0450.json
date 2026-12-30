@@ -3,6 +3,12 @@
   "subject": "BBT",
   "predicate": "DICHIARA_INCIDENTE",
   "object": "EXT-010",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "context",
   "evidence_level": "E1",
   "evidence_status": "documented",

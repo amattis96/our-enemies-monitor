@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   CANONICAL_PREDICATES,
   type CanonicalPredicateId,
+  canonicalDirection,
   classifyRelationship,
   isEligibleForAutomaticInference,
   type MappedRelationship,
@@ -231,7 +232,7 @@ export function buildEligibleMappedRelationships(
     const mapped = classifyRelationship(r);
     if (!isEligibleForAutomaticInference(mapped.mapping)) continue;
     result.push({
-      relationship: r,
+      relationship: canonicalDirection(r),
       mapping: mapped.mapping,
       relation_group: mapped.relation_group,
     });

@@ -3,6 +3,12 @@
   "subject": "VOL",
   "predicate": "PAGA_E_IMPARTISCE_ISTRUZIONI",
   "object": "GILL",
+  "predicate_mapping": {
+    "canonical_predicate": "FUNDED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "financial",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -11,14 +17,58 @@
     "TL-0092"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
-  "primary_url": "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes",
+  "primary_url": "https://www.judiciary.uk/wp-content/uploads/2025/11/R-v-Nathan-Gill.pdf",
   "caveat": {
-    "it": "~£40.000, attività 2018-19, condanna 2025",
-    "en": "~£40,000, activity 2018-19, conviction 2025"
+    "it": "Le motivazioni della sentenza contro Nathan Gill (21 novembre 2025) indicano Voloshyn come l'architetto delle tangenti e descrivono istruzioni e pagamenti fra il 2018 e il 2019; la procura quantifica circa 40.000 sterline. Secondo procura e polizia britanniche Voloshyn è accusato di associazione finalizzata alla corruzione e si trova fuori dalla loro giurisdizione: al 30 dicembre 2026 non risultano un processo né una condanna, e la sentenza riguarda solo Gill.",
+    "en": "The sentencing remarks on Nathan Gill (21 November 2025) name Voloshyn as the architect of the bribes and describe instructions and payments between 2018 and 2019; prosecutors put the total at about £40,000. According to British prosecutors and police, Voloshyn is accused of conspiracy to commit bribery and is outside their jurisdiction: as of 30 December 2026 no trial or conviction is recorded, and the sentence concerns Gill only."
   },
+  "person_claims": [
+    {
+      "id": "VOL",
+      "role": "judicial_subject",
+      "legal_status": "charged",
+      "asserted_by": "Crown Prosecution Service e Counter Terrorism Policing; motivazioni della sentenza R v Nathan Gill (Central Criminal Court, 21 novembre 2025)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "Associazione finalizzata alla corruzione (conspiracy to commit bribery), come comunicato da Counter Terrorism Policing il 21 novembre 2025. Non processato e non condannato",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "anthropic/claude-opus-5-6",
+      "verifier": "google/gemini-4-neon-medium",
+      "objection": "none"
+    },
+    {
+      "id": "GILL",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Central Criminal Court (Old Bailey — R v Nathan Gill, 21 novembre 2025)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "Otto capi di corruzione, Bribery Act 2010, sezione 2 (R v Nathan Gill, sentencing remarks, 21 novembre 2025)",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
-    "S01"
+    "S01",
+    "WEB-EXT-312"
   ],
   "review": {
     "status": "imported_unreviewed",
@@ -26,8 +76,8 @@
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "8ec95e56b8f98dca",
-        "target_hash": "f33b3fc59d0fa6a0"
+        "source_hash": "d3914d6831af30ed",
+        "target_hash": "6281d4b202843aa2"
       }
     }
   },

@@ -8,6 +8,7 @@ import type {
   Source,
 } from "../model/index.ts";
 import { REVIEW_STATUS_LABELS, releaseActors } from "./format.ts";
+import { eventPersonTexts, PERSON_NOTICE, personTexts, profileChecks } from "./person-notices.ts";
 import type { ReadModel } from "./read-model.ts";
 
 export type MarkdownCollection = "events" | "entities" | "hypotheses" | "sources" | "exposures";
@@ -87,6 +88,9 @@ export function eventMarkdown(event: Event, model: ReadModel): string {
   if (event.evidence_note) {
     caveats.push(`Evidence note: ${event.evidence_note.it}`);
   }
+  for (const text of eventPersonTexts(event.id, model)) {
+    caveats.push(`Person: ${text.it} / ${text.en}`);
+  }
   for (const issue of event.known_issues) {
     caveats.push(`Known issue (${issue.code}): ${issue.note.it}`);
   }
@@ -138,6 +142,14 @@ export function entityMarkdown(entity: Entity, model: ReadModel): string {
   const rels = model.relationshipsOf(entity.id);
   const restrictedCount = rels.filter((r) => model.isRestricted(r)).length;
   const caveats = [reviewCaveat(entity)];
+  if (entity.kind === "person") {
+    const checks = profileChecks(model, entity.id);
+    caveats.push(`${PERSON_NOTICE.card.it} / ${PERSON_NOTICE.card.en}`);
+    if (checks.victim) caveats.push(`${PERSON_NOTICE.victim.it} / ${PERSON_NOTICE.victim.en}`);
+    if (checks.pending > 0)
+      caveats.push(`${PERSON_NOTICE.pending.it} / ${PERSON_NOTICE.pending.en}`);
+    if (checks.checked_at) caveats.push(`Last check: ${checks.checked_at}`);
+  }
   if (restrictedCount > 0) {
     caveats.push(
       `${restrictedCount} restricted relationship(s) involving a named person without a registered primary source omit predicate and caveat.`,
@@ -178,8 +190,11 @@ export function entityMarkdown(entity: Entity, model: ReadModel): string {
     for (const r of unrestricted) {
       const reviewSuffix = r.review.status === "ai_verified" ? ` — ${reviewCaveat(r)}` : "";
       const caveatSuffix = r.caveat ? ` — Caveat: ${r.caveat.it}` : "";
+      const personSuffix = personTexts(r, model)
+        .map((text) => ` — Person: ${text.it} / ${text.en}`)
+        .join("");
       lines.push(
-        `- \`${r.id}\`: \`${r.subject}\` ${r.predicate} \`${r.object}\` (${r.evidence_level}/${r.evidence_status})${reviewSuffix}${caveatSuffix}`,
+        `- \`${r.id}\`: \`${r.subject}\` ${r.predicate} \`${r.object}\` (${r.evidence_level}/${r.evidence_status})${reviewSuffix}${caveatSuffix}${personSuffix}`,
       );
     }
     lines.push("");

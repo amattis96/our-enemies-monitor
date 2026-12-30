@@ -147,6 +147,8 @@ export const CONTROL_PLANE: readonly string[] = [
   "src/pipeline/event-release.ts",
   "src/pipeline/relationship-release.ts",
   "src/pipeline/source-independence.ts",
+  "src/pipeline/editorial-groups.ts",
+  "docs/audit/programme-2026-12/editori/publishers.v1.json",
   "src/model/release-note.ts",
   "src/persons/",
   "src/pipeline/article-",

@@ -1,5 +1,6 @@
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
+import { publicationDay } from "../../../src/persons/gate.ts";
 import { createQueryEngine, type QueryEngine } from "../../../src/query/index.ts";
 import { callMcpTool, listMcpTools } from "./tools.ts";
 
@@ -17,7 +18,9 @@ export type JsonRpcResponse = {
   error?: { code: number; message: string; data?: unknown };
 };
 
-export const MCP_PROTOCOL_VERSION = "2024-11-05";
+/** Newest first. The server answers with the version the client asks for, when it knows it. */
+export const MCP_PROTOCOL_VERSIONS = ["2025-06-18", "2024-11-05"] as const;
+export const MCP_PROTOCOL_VERSION = MCP_PROTOCOL_VERSIONS[0];
 export const MCP_SERVER_INFO = {
   name: "our-enemies-monitor-mcp",
   version: "0.1.0",
@@ -49,7 +52,9 @@ export function handleJsonRpcMessage(
         jsonrpc: "2.0",
         id,
         result: {
-          protocolVersion: MCP_PROTOCOL_VERSION,
+          protocolVersion:
+            MCP_PROTOCOL_VERSIONS.find((v) => v === req.params?.protocolVersion) ??
+            MCP_PROTOCOL_VERSION,
           capabilities: { tools: {} },
           serverInfo: MCP_SERVER_INFO,
         },
@@ -77,7 +82,21 @@ export function handleJsonRpcMessage(
   }
 }
 
-export function startStdioServer(engine: QueryEngine = createQueryEngine()): void {
+/** Statuses of persons expire by day: a long-lived server must evaluate them again. */
+export function dailyEngine(engine?: QueryEngine): () => QueryEngine {
+  let day = publicationDay();
+  let current = engine ?? createQueryEngine();
+  return () => {
+    if (!engine && publicationDay() !== day) {
+      day = publicationDay();
+      current = createQueryEngine();
+    }
+    return current;
+  };
+}
+
+export function startStdioServer(engine?: QueryEngine): void {
+  const current = dailyEngine(engine);
   const rl = createInterface({ input: process.stdin, crlfDelay: Number.POSITIVE_INFINITY });
 
   rl.on("line", (line) => {
@@ -96,7 +115,7 @@ export function startStdioServer(engine: QueryEngine = createQueryEngine()): voi
       return;
     }
 
-    const response = handleJsonRpcMessage(engine, parsed);
+    const response = handleJsonRpcMessage(current(), parsed);
     if (response !== null) {
       process.stdout.write(`${JSON.stringify(response)}\n`);
     }

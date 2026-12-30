@@ -10,7 +10,25 @@
     "https://investigatorypowerstribunal.org.uk/judgement/lee-and-wilkes-v-security-service/",
     "https://www.judiciary.uk/wp-content/uploads/2024/12/Lee-Wilkes-Investigatory-Powers-Tribunal-judgment-17-December-2024.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://investigatorypowerstribunal.org.uk/judgement/lee-and-wilkes-v-security-service/",
+      "acquired_on": "2026-12-30",
+      "sha256": "1563e00cb462bf3576902385fc602f83cff4788013f214cb8bcc1f2eb368dbd5",
+      "size_bytes": 308851,
+      "last_checked": "2026-12-30"
+    },
+    {
+      "url": "https://www.judiciary.uk/wp-content/uploads/2024/12/Lee-Wilkes-Investigatory-Powers-Tribunal-judgment-17-December-2024.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "6fab862c038a71282e5759b62417318eca9cee6df504bbcd7edd50e224b9fb38",
+      "size_bytes": 37769067,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official judicial/statutory/sanctions record reopened on investigatorypowerstribunal.org.uk ('Lee and Wilkes v Security Service - The Investigatory Powers Tribunal').",
   "review": {
     "status": "needs_review",
     "notes": [

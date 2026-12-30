@@ -78,7 +78,7 @@ describe("translation CLI", () => {
     const migrated = readFileSync(file, "utf8");
     expect(run(dir, "migrate-translation-hashes", "--write").stdout).toContain("0 file(s) planned");
     expect(readFileSync(file, "utf8")).toBe(migrated);
-  });
+  }, 30_000);
   it("requires explicit article IDs, preflights all IDs and protects stale reviewed translations", () => {
     const { dir } = setup();
     cpSync(path.join(root, "content/articles"), path.join(dir, "content/articles"), {

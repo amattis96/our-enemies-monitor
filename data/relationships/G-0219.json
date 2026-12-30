@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "MED",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "Bezpečnostní informační služba (BIS) e Governo della Repubblica Ceca",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2024-03-28",
+      "act_wording": "Comunicato BIS del 28 marzo 2024: iscrizione di Viktor Medvedchuk, Artem Marchevskyi e Voice of Europe s.r.o. nella lista nazionale ceca delle sanzioni per una rete di influenza finanziata dalla Russia (seguita dalla designazione UE Reg. 2024/1493 prorogata al 22 settembre 2029)",
+      "jurisdiction": "CZ",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S00",

@@ -1,0 +1,35 @@
+{
+  "id": "G-0497",
+  "subject": "GB",
+  "predicate": "HA_PROLUNGATO_FERMO_PETROLIERA_SMYRTOS_DI",
+  "object": "SHADOW",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-096"
+  ],
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "primary_url": "https://hansard.parliament.uk/Commons/2026-12-14/debates/2612143000013/SmyrtosShadowFleetVesselDetention",
+  "caveat": {
+    "it": "Comunicazione del governo britannico alla Camera dei Comuni sulla prosecuzione del fermo della petroliera Smyrtos, avviato il 14 giugno."
+  },
+  "sources": [
+    "WEB-EXT-259",
+    "WEB-EXT-261"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-096 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

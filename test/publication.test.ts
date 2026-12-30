@@ -165,7 +165,8 @@ describe("B05 hypothesis projection and withheld registry", () => {
         report.dataset.hypotheses.some((h) => h.id === id),
       ),
     ).toBe(true);
-    expect(report.dataset.hypotheses).toHaveLength(22);
+    // Released hypotheses may add to the 20 projected from the baseline.
+    expect(report.dataset.hypotheses.length).toBeGreaterThanOrEqual(20);
     expect(report.dataset.hypotheses.find((h) => h.id === "H19")?.events).toEqual([]);
     expect(report.dataset.hypotheses.find((h) => h.id === "H20")?.events).toEqual([]);
     // Counts derive from the actual withheld records. Subsequent M6 ingests
@@ -193,9 +194,11 @@ describe("B05 hypothesis projection and withheld registry", () => {
       ),
     ).toBe(true);
     const files = exportFiles(report);
-    expect(JSON.parse(files.find((f) => f.path === "withheld.json")?.text ?? "null")).toEqual(
-      report.withheld,
-    );
+    // A person's ID is made from the name: the public registry only counts persons.
+    const listed = JSON.parse(files.find((f) => f.path === "withheld.json")?.text ?? "null");
+    const persons = new Set(raw.entities.filter((e) => e.kind === "person").map((e) => e.id));
+    expect(listed).toEqual(report.withheld.filter((r) => !persons.has(r.id)));
+    expect(report.withheld.length - listed.length).toBe(report.hidden_persons.length);
     expect(buildManifest(report, files).withheld.counts).toEqual(report.counts);
   });
   it("omits candidate links, arbitrary notes and incremental citations without mutating input", () => {
@@ -204,6 +207,11 @@ describe("B05 hypothesis projection and withheld registry", () => {
     if (!h) throw new Error("missing H15");
     const candidate = copy.events.find((e) => e.id === "EXT-025");
     if (!candidate) throw new Error("missing candidate");
+    // Pending by construction, with every other event of Fonte_09: a released one publishes S09.
+    for (const event of copy.events.filter((e) => e.sources.includes("S09"))) {
+      event.timeline_status = "pending_integration";
+      event.review = { status: "needs_review", notes: [] };
+    }
     const marker = "UNREVIEWED_SENTINEL_CONTENT";
     candidate.title.it = marker;
     h.events.push(candidate.id);

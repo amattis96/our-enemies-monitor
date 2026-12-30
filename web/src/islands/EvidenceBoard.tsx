@@ -22,6 +22,7 @@ import { CSV_TYPE, downloadText, JSON_TYPE } from "../lib/download.ts";
 import { AiNotice } from "./AiNotice.tsx";
 import { BoardCaveat } from "./BoardCaveat.tsx";
 import { ExportMenu } from "./ExportMenu.tsx";
+import { PersonNotices } from "./PersonNotices.tsx";
 import { SelectMenu } from "./SelectMenu.tsx";
 
 const LABELS = {
@@ -176,6 +177,7 @@ type Edge = {
   priority?: string;
   review_status?: GraphEdge["review_status"];
   caveat?: LocalizedText | null;
+  persons?: LocalizedText[];
 };
 type Detail = "pin" | "compact" | "full";
 
@@ -870,6 +872,8 @@ export default function EvidenceBoard(props: Props) {
     : [];
   const animate = !reduced.current && visible.nodes.length <= 150;
   const absolute = (path: string) => new URL(path, window.location.href).href;
+  const personStatus = (e: Edge) =>
+    e.persons?.map((text) => localized(text, lang)).join(" ") ?? null;
   const exportColumns: CsvColumn<Edge>[] = [
     { name: "id", value: (e) => e.id },
     { name: "subject", value: (e) => e.source },
@@ -883,6 +887,7 @@ export default function EvidenceBoard(props: Props) {
     { name: "evidence_level", value: (e) => e.level },
     ...(hypotheses ? [] : [{ name: "review_status", value: (e: Edge) => e.review_status ?? null }]),
     { name: "caveat", value: (e) => (e.caveat ? localized(e.caveat, lang) : null) },
+    ...(hypotheses ? [] : [{ name: "person_status", value: (e: Edge) => personStatus(e) }]),
     { name: "subject_url", value: (e) => absolute(pageOf(e.source)) },
     { name: "object_url", value: (e) => absolute(pageOf(e.target)) },
   ];
@@ -943,6 +948,7 @@ export default function EvidenceBoard(props: Props) {
                     evidence_level: e.level,
                     ...(hypotheses ? {} : { review_status: e.review_status }),
                     caveat: e.caveat ? localized(e.caveat, lang) : null,
+                    ...(e.persons ? { person_status: personStatus(e) } : {}),
                   })),
                 },
                 null,
@@ -1239,7 +1245,7 @@ export default function EvidenceBoard(props: Props) {
                         data-group={edge.group}
                         data-level={edge.level}
                       >
-                        <title>{`${nameOf(edge.source)} → ${edge.label} → ${nameOf(edge.target)} (${edge.id}, ${edge.level})${edge.review_status === "ai_verified" ? ` · ${REVIEW_STATUS_LABELS.ai_verified[lang]}` : ""}${edge.caveat ? ` · ${lang === "it" ? "Avvertenza" : "Caveat"}: ${pick(edge.caveat, lang).value}` : ""}`}</title>
+                        <title>{`${nameOf(edge.source)} → ${edge.label} → ${nameOf(edge.target)} (${edge.id}, ${edge.level})${edge.review_status === "ai_verified" ? ` · ${REVIEW_STATUS_LABELS.ai_verified[lang]}` : ""}${edge.caveat ? ` · ${lang === "it" ? "Avvertenza" : "Caveat"}: ${pick(edge.caveat, lang).value}` : ""}${(edge.persons ?? []).map((text) => ` · ${pick(text, lang).value}`).join("")}`}</title>
                         <path
                           d={d}
                           stroke="var(--thread-casing)"
@@ -1480,6 +1486,7 @@ export default function EvidenceBoard(props: Props) {
                 {selectedEdges[0]?.caveat && (
                   <BoardCaveat caveat={selectedEdges[0].caveat} lang={lang} />
                 )}
+                <PersonNotices persons={selectedEdges[0]?.persons} lang={lang} />
                 <div className="flex flex-wrap gap-2 mt-2">
                   <a className="btn" href={pageOf(selectedNode.id)}>
                     {t.open}
@@ -1576,6 +1583,7 @@ export default function EvidenceBoard(props: Props) {
                             </p>
                             <AiNotice status={e.review_status} lang={lang} sprite={sprite} />
                             <BoardCaveat caveat={e.caveat} lang={lang} />
+                            <PersonNotices persons={e.persons} lang={lang} />
                           </div>
                         </li>
                       );
@@ -1620,6 +1628,7 @@ export default function EvidenceBoard(props: Props) {
                       <span lang="it">{e.label}</span>
                       <AiNotice status={e.review_status} lang={lang} sprite={sprite} />
                       <BoardCaveat caveat={e.caveat} lang={lang} />
+                      <PersonNotices persons={e.persons} lang={lang} />
                     </td>
                     <td data-label={t.object}>
                       <a href={pageOf(e.target)}>{nameOf(e.target)}</a>

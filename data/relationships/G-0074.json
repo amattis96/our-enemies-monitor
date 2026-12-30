@@ -3,17 +3,46 @@
   "subject": "MUSK",
   "predicate": "CONTROLLA",
   "object": "SPACEX",
+  "predicate_mapping": {
+    "canonical_predicate": "CONTROLLED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "ownership",
   "evidence_level": "E1",
   "evidence_status": "documented",
   "events": [],
   "valid_from": null,
+  "valid_from_absence": "not_stated_by_source",
   "valid_to": null,
   "primary_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
   "caveat": {
     "it": "Controllo di voto documentato dal prospetto di SpaceX depositato presso la SEC l'11 giugno 2026, circa l'82,4% dei diritti di voto: non dimostra un controllo sugli altri investitori o su singole operazioni, né condotte illecite.",
     "en": "Voting control documented in SpaceX's prospectus filed with the SEC on 11 June 2026, about 82.4% of voting rights: it does not show control over other investors or individual operations, or unlawful conduct."
   },
+  "person_claims": [
+    {
+      "id": "MUSK",
+      "role": "public_function",
+      "legal_status": "not_applicable",
+      "asserted_by": "Space Exploration Technologies Corp. (prospetto SEC Form 424(b)(4), 11 giugno 2026)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2026-06-11",
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "S04"
@@ -21,7 +50,8 @@
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "M5 2026-11-12 primary-source check: 2026 SpaceX SEC prospectus describes Musk's majority voting control. Do not infer control of unrelated investors or individual operations."
+      "M5 2026-11-12 primary-source check: 2026 SpaceX SEC prospectus describes Musk's majority voting control. Do not infer control of unrelated investors or individual operations.",
+      "[programme A3] 2026-12-30: the SEC filing was opened by the proposer; the verifier, whose client the SEC refuses, checked the statement against independent press reports."
     ],
     "translations": {
       "en": {

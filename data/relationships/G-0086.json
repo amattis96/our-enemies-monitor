@@ -3,6 +3,12 @@
   "subject": "SOB",
   "predicate": "FIRMA_DOCUMENTI_SOCIETARI",
   "object": "HAL9001",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "ownership",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,12 +16,35 @@
     "TL-0116"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.propublica.org/article/spacex-elon-musk-ipo-foreign-investors-china",
   "caveat": {
     "it": "Lo riferisce ProPublica il 18 giugno 2026, sulla base di documenti societari del Delaware: per ora è un'unica origine giornalistica. L'inchiesta precisa che Sobachevskiy non è accusato di illeciti e che non ha risposto alle domande; un portavoce di Tomales Bay Capital ha negato ogni coinvolgimento dell'oligarca sanzionato nell'investimento. La firma non dimostra l'origine del denaro né un passaggio di fondi da Suleiman Kerimov a SpaceX.",
     "en": "Reported by ProPublica on 18 June 2026 from Delaware company documents: for now this is a single journalistic origin. The investigation specifies that Sobachevskiy is not accused of wrongdoing and that he did not answer its questions; a Tomales Bay Capital spokesperson denied any involvement of the sanctioned oligarch in the investment. The signature does not show where the money came from or any transfer of funds from Suleiman Kerimov to SpaceX."
   },
+  "person_claims": [
+    {
+      "id": "SOB",
+      "role": "documented_activity",
+      "legal_status": "not_applicable",
+      "asserted_by": "ProPublica (Justin Elliott e Joshua Kaplan, 18 giugno 2026)",
+      "link_origin": "source_stated",
+      "basis": "independent_reporting",
+      "independent_origins": 0,
+      "act_date": "2026-06-18",
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

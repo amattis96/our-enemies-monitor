@@ -1,6 +1,6 @@
 /**
  * The note that records who proposed and who verified an AI release, the same
- * for events, relationships and articles. Protocol: docs/automation/BATCH_RELEASE.md.
+ * for every type of record. Protocol: docs/automation/BATCH_RELEASE.md.
  * It proves the form only: a reviewer reads the sources, no code can.
  */
 
@@ -16,7 +16,7 @@ const PROVIDERS: Readonly<Record<string, { label: string; model: RegExp }>> = {
 };
 
 const MARKER =
-  /^AI-Release: (?:lane=([AB]); )?record=(EXT-\d{3}|G-\d{4}|ART-\d{4}); proposer=([a-z]+)\/([^;/\s]+); verifier=([a-z]+)\/([^;/\s]+); reviewed_head=([a-f0-9]{40}); date=(\d{4}-\d{2}-\d{2}); primary=([A-Z0-9-]+); crosscheck=([A-Z0-9-]+); (?:authority=([^;\n]{2,}); )?risk=ordinary; basis=([^;\n]+); limits=([^;\n]+)$/;
+  /^AI-Release: (?:lane=([AB]); )?record=(EXT-\d{3}|G-\d{4}|ART-\d{4}|[A-Z][A-Z0-9_]*); proposer=([a-z]+)\/([^;/\s]+); verifier=([a-z]+)\/([^;/\s]+); reviewed_head=([a-f0-9]{40}); date=(\d{4}-\d{2}-\d{2}); primary=([A-Z0-9-]+); crosscheck=([A-Z0-9-]+); (?:authority=([^;\n]{2,}); )?risk=ordinary; basis=([^;\n]+); limits=([^;\n]+)$/;
 /** Any attempt at an AI note, so that a second or malformed one is never ignored. */
 const ATTEMPT = /AI[\s_-]*(?:Release|Relationship|Event|Verification)\s*:/i;
 
@@ -35,6 +35,13 @@ export type ReleaseNote = {
   /** Authority that attributes the fact: relationships at E2 only. */
   authority: string | null;
 };
+
+/** Provider code of `provider` or `provider/model`; null when it is not on the list. */
+export function providerOf(actor: string): string | null {
+  const [provider = "", ...model] = actor.split("/");
+  if (!Object.hasOwn(PROVIDERS, provider)) return null;
+  return model.length === 0 || PROVIDERS[provider]?.model.test(model.join("/")) ? provider : null;
+}
 
 function actor(provider: string, model: string): ReleaseActor | null {
   const known = Object.hasOwn(PROVIDERS, provider) ? PROVIDERS[provider] : undefined;

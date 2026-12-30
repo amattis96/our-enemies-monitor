@@ -3,6 +3,12 @@
   "subject": "GATES",
   "predicate": "ORGANIZZA",
   "object": "HAPSBURG",
+  "predicate_mapping": {
+    "canonical_predicate": "CONTROLLED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "influence",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -10,12 +16,35 @@
     "TL-0003"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.justice.gov/archives/sco/file/1094156",
   "caveat": {
     "it": "Relazione sospesa: la fonte collegata non la sostiene. I fatti ammessi da Paul Manafort il 14 settembre 2018 (causa 1:17-cr-00201, documento 423) attribuiscono a Manafort l'ingaggio dell'Hapsburg Group e nei paragrafi dedicati non citano Gates. L'atto d'accusa dell'8 giugno 2018 contro Manafort dice che lo fece con l'assistenza di Gates, ma è un'accusa e non parla di un ruolo di organizzatore. Nessuno dei due atti dimostra un mandato russo.",
     "en": "Suspended relationship: the linked source does not support it. The facts admitted by Paul Manafort on 14 September 2018 (case 1:17-cr-00201, document 423) attribute the retention of the Hapsburg Group to Manafort and do not mention Gates in the paragraphs about it. The indictment of 8 June 2018 against Manafort says he did so with Gates's assistance, but that is an allegation and does not describe an organiser's role. Neither filing shows a Russian mandate."
   },
+  "person_claims": [
+    {
+      "id": "GATES",
+      "role": "documented_activity",
+      "legal_status": "not_applicable",
+      "asserted_by": "U.S. District Court for the District of Columbia (U.S. v. Manafort, Case 1:17-cr-00201-ABJ, Doc. 423)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": null,
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": null,
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

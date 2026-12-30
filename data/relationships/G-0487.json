@@ -1,0 +1,35 @@
+{
+  "id": "G-0487",
+  "subject": "GB",
+  "predicate": "HA_SANZIONATO_CENTRO_16_FSB_DI",
+  "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "SANCTIONED_BY",
+    "inverted": true,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-066"
+  ],
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "primary_url": "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+  "caveat": {
+    "it": "Designazione britannica del Centro 16 dell’FSB nel regime sanzionatorio cyber; l’atto sanzionatorio è E1, mentre l’attribuzione dell’attacco energetico di giugno è governativa."
+  },
+  "sources": [
+    "WEB-EXT-193",
+    "WEB-EXT-194"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-066 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

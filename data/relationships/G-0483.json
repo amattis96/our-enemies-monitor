@@ -1,0 +1,35 @@
+{
+  "id": "G-0483",
+  "subject": "UA",
+  "predicate": "HA_CHIESTO_CHIARIMENTI_SU_STARSHIELD_A",
+  "object": "SPACEX",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "technology",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-037"
+  ],
+  "valid_from": "2026-11-12",
+  "valid_to": null,
+  "primary_url": "https://www.president.gov.ua/en/news/situaciya-z-pereboyami-v-roboti-starshield-i-neobhidnist-pos-107301",
+  "caveat": {
+    "it": "Richiesta pubblica di chiarimenti e ripristino del servizio Starshield rivolta dalla Presidenza ucraina a SpaceX; cause tecniche e contrattuali ancora da accertare."
+  },
+  "sources": [
+    "WEB-EXT-061",
+    "WEB-EXT-062"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-037 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

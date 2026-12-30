@@ -3,17 +3,46 @@
   "subject": "MAJID",
   "predicate": "LEADERSHIP",
   "object": "FOXTROT",
+  "predicate_mapping": {
+    "canonical_predicate": "CONTROLLED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "operational",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
   "valid_from": null,
+  "valid_from_absence": "not_stated_by_source",
   "valid_to": null,
   "primary_url": "https://home.treasury.gov/news/press-releases/sb0047",
   "caveat": {
     "it": "OFAC parla di leader criminale e di cooperazione con MOIS",
     "en": "OFAC refers to a criminal leader and cooperation with the MOIS"
   },
+  "person_claims": [
+    {
+      "id": "MAJID",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "U.S. Department of the Treasury — Office of Foreign Assets Control (OFAC)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-03-12",
+      "act_wording": "OFAC Press Release sb0047 (12 marzo 2025): designazione di Rawa Majid ai sensi dell'E.O. 13581 (come emendato) quale leader latitante dell'organizzazione criminale transnazionale Foxtrot Network",
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "WEB-EXT-002"
   ],

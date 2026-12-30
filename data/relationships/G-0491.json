@@ -1,0 +1,35 @@
+{
+  "id": "G-0491",
+  "subject": "EC",
+  "predicate": "HA_PRESENTATO_PACCHETTO_DIVERSIFYEU_A",
+  "object": "EU",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-082"
+  ],
+  "valid_from": "2026-12-09",
+  "valid_to": null,
+  "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2720/IP_26_2720_EN.pdf",
+  "caveat": {
+    "it": "Proposta legislativa e politica presentata dalla Commissione europea (DiversifyEU e ReadyEU); l’adozione richiede il negoziato tra Consiglio UE e Parlamento europeo."
+  },
+  "sources": [
+    "WEB-EXT-229",
+    "WEB-EXT-230"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-082 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

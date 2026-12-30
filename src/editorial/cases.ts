@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { validatePredicateMapping } from "../claims/index.ts";
+import { MAPPING_VERSION, validatePredicateMapping } from "../claims/index.ts";
 import {
   type CasePilotFile as CasePilot,
   CasePilotFile,
@@ -394,7 +394,7 @@ export function validateQualifiedCasesAndAssertions(
     const mappingErrors = validatePredicateMapping({
       original_predicate: assertion.original_predicate,
       canonical_predicate: assertion.canonical_predicate,
-      mapping_version: "1.0.0",
+      mapping_version: MAPPING_VERSION,
       classification_status: assertion.classification_status,
       direction: null,
       allowed_subjects: [],

@@ -8,7 +8,7 @@ import type { ArticleFile } from "../src/pipeline/articles.ts";
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
 import { BATCH_LIMITS, batchFlags, releaseBatch } from "../src/pipeline/batch-release.ts";
 import { relaxFlags } from "../src/pipeline/diff.ts";
-import { aiEventEligible, releaseFlags } from "../src/pipeline/event-release.ts";
+import { aiEventEligible, GROUP_PROBLEMS, releaseFlags } from "../src/pipeline/event-release.ts";
 import { relationshipReleaseFlags } from "../src/pipeline/relationship-release.ts";
 import { releaseActors } from "../src/site/format.ts";
 
@@ -44,7 +44,13 @@ describe("batch as a whole", () => {
   const relationPaths = (ids: string[]) => ids.map((id) => `data/relationships/${id}.json`);
 
   it("accepts each type up to its limit and refuses one more", () => {
-    expect(BATCH_LIMITS).toEqual({ events: 10, relationships: 25, articles: 1 });
+    expect(BATCH_LIMITS).toEqual({
+      events: 10,
+      relationships: 25,
+      articles: 1,
+      entities: 25,
+      hypotheses: 10,
+    });
     expect(check("agent/prog-e1", eventPaths(events(10)), events(10))).toEqual([]);
     expect(messages(check("agent/prog-e1", eventPaths(events(11)), events(11)))).toContain(
       "at most 10",
@@ -71,6 +77,9 @@ describe("batch as a whole", () => {
     expect(accepts("agent/prog-e1", "EXT-034")).toBe(false);
     expect(accepts("agent/prog-e7", "EXT-034")).toBe(true);
     expect(accepts("agent/prog-e7", "EXT-035")).toBe(false);
+    for (const id of ["EXT-034", "H06", "G7"]) expect(accepts("agent/prog-e8", id)).toBe(true);
+    for (const id of ["EXT-035", "G-0466"]) expect(accepts("agent/prog-e8", id)).toBe(false);
+    expect(accepts("agent/prog-e7", "G7")).toBe(false);
     expect(accepts("agent/prog-e1", "TL-0001")).toBe(false);
     expect(accepts("agent/prog-a4", "G-0466")).toBe(true);
     expect(accepts("agent/prog-a4", "G-0470")).toBe(false);
@@ -115,8 +124,12 @@ const archive = source("S90", "OEM", "https://oem.example/", {
   urls: [],
   cited_in: [],
 });
-const primary = source("WEB-EXT-901", "Example Institution", URL_);
-const other = source("WEB-EXT-902", "Example Gazette", "https://gazette.example/news");
+const primary = source("WEB-EXT-901", "Example Institution", URL_, {
+  editorial_group: "example-institution",
+});
+const other = source("WEB-EXT-902", "Example Gazette", "https://gazette.example/news", {
+  editorial_group: "example-gazette",
+});
 const sources = [archive, primary, other];
 
 const pending = (id: string, extra: object = {}) =>
@@ -170,6 +183,7 @@ describe("events", () => {
       examined = before,
       persons = noPersons,
       withheld = (_id: string): string[] => [],
+      cited = sources,
     } = {},
   ) =>
     releaseFlags(
@@ -177,6 +191,7 @@ describe("events", () => {
       after.map((e) => `data/events/${e.id}.json`),
       before.map(eventFile),
       after.map(eventFile),
+      cited,
       (sha, path) => {
         const found = examined.find((e) => path === `data/events/${e.id}.json`);
         return sha === HEAD && found ? JSON.stringify(found) : null;
@@ -188,6 +203,18 @@ describe("events", () => {
   it("releases several events in one PR", () => {
     expect(check([a, b], [release(a), release(b)])).toEqual([]);
     expect(aiEventEligible(release(a), sources)).toBe(true);
+  });
+  it("counts one group once and does not count an unknown group", () => {
+    const { editorial_group: _, ...unregistered } = other;
+    const unknown = [archive, primary, unregistered as Source];
+    const same = [archive, primary, { ...other, editorial_group: "example-institution" }];
+    const messages = (cited: Source[]) =>
+      check([a], [release(a)], { cited }).map((f) => [f.severity, f.message]);
+    expect(messages(unknown)).toEqual([["error", GROUP_PROBLEMS.unknown]]);
+    expect(messages(same)).toEqual([["error", GROUP_PROBLEMS.same]]);
+    // An event already public stays public when a group is unknown.
+    expect(aiEventEligible(release(a), unknown)).toBe(true);
+    expect(aiEventEligible(release(a), same)).toBe(false);
   });
   it("reports every wrong record, and no waiver lowers it", () => {
     const flags = check([a, b], [{ ...release(a), evidence_level: "E2" }, release(b)]);
@@ -286,8 +313,8 @@ describe("events", () => {
     ])
       expect(eligible({}, [archive, primary, second])).toBe(false);
   });
-  it("keeps EXT-001 to EXT-034 closed until the person guard", () => {
-    expect(aiEventEligible(release(pending("EXT-020")), sources)).toBe(false);
+  it("opens EXT-001 to EXT-034 to batch notes only", () => {
+    expect(aiEventEligible(release(pending("EXT-020")), sources)).toBe(true);
   });
   it("names both providers on the site, and none for a Task C note", () => {
     expect(releaseActors(release(a))).toEqual({
@@ -332,6 +359,7 @@ describe("relationships", () => {
       rs.map((r) => `data/relationships/${r.id}.json`),
       rs.map(file),
       rs.map((r) => file(edit(r))),
+      sources,
       (_sha, path) => rs.map(file).find((f) => `data/${f.path}` === path)?.text ?? null,
       () => [],
     );

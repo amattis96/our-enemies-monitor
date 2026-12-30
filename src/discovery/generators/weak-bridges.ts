@@ -1,6 +1,7 @@
 import type { CanonicalPredicateId } from "../../claims/canonical-predicates.ts";
 import { activePairKeys, pairKey } from "../../editorial/inferences.ts";
 import type { Entity, Event, Relationship } from "../../model/index.ts";
+import { cutStructure } from "../structural.ts";
 import type { DiscoveryGenerator, GeneratedCandidate, GeneratorContext } from "./interface.ts";
 import {
   buildEligibleMappedRelationships,
@@ -77,54 +78,6 @@ export function shouldExcludeGenericNode(input: {
   return false;
 }
 
-function findBridgeEdges(
-  nodes: readonly string[],
-  edges: readonly { id: string; u: string; v: string }[],
-): { id: string; u: string; v: string }[] {
-  const adj = new Map<string, { to: string; edgeId: string }[]>();
-  for (const n of nodes) adj.set(n, []);
-  for (const e of edges) {
-    adj.get(e.u)?.push({ to: e.v, edgeId: e.id });
-    adj.get(e.v)?.push({ to: e.u, edgeId: e.id });
-  }
-
-  const visited = new Set<string>();
-  const tin = new Map<string, number>();
-  const low = new Map<string, number>();
-  let timer = 0;
-  const bridgeIds = new Set<string>();
-
-  function dfs(v: string, parentEdgeId: string | null): void {
-    visited.add(v);
-    timer += 1;
-    tin.set(v, timer);
-    low.set(v, timer);
-
-    for (const next of adj.get(v) ?? []) {
-      if (next.edgeId === parentEdgeId) continue;
-      if (visited.has(next.to)) {
-        const currentLow = low.get(v) ?? timer;
-        const nextTin = tin.get(next.to) ?? timer;
-        low.set(v, Math.min(currentLow, nextTin));
-      } else {
-        dfs(next.to, next.edgeId);
-        const currentLow = low.get(v) ?? timer;
-        const childLow = low.get(next.to) ?? timer;
-        low.set(v, Math.min(currentLow, childLow));
-        if (childLow > (tin.get(v) ?? 0)) {
-          bridgeIds.add(next.edgeId);
-        }
-      }
-    }
-  }
-
-  for (const n of nodes) {
-    if (!visited.has(n)) dfs(n, null);
-  }
-
-  return edges.filter((e) => bridgeIds.has(e.id));
-}
-
 /**
  * PK-11: Weak-bridge generator on semantically homogeneous subgraphs
  * (grouped by `relation_group`), using predicate- and purpose-driven
@@ -183,7 +136,6 @@ export function createWeakBridgesGenerator(
       const candidates: GeneratedCandidate[] = [];
       for (const [group, items] of byGroup.entries()) {
         if (items.length < 2) continue;
-        const nodeSet = new Set<string>();
         const edges: {
           id: string;
           u: string;
@@ -192,8 +144,6 @@ export function createWeakBridgesGenerator(
           pred: CanonicalPredicateId;
         }[] = [];
         for (const item of items) {
-          nodeSet.add(item.rel.subject);
-          nodeSet.add(item.rel.object);
           edges.push({
             id: item.rel.id,
             u: item.rel.subject,
@@ -203,20 +153,18 @@ export function createWeakBridgesGenerator(
           });
         }
 
-        const bridges = findBridgeEdges([...nodeSet], edges);
+        const { bridges } = cutStructure(edges);
         for (const b of bridges) {
           if (forbiddenPairs.has(pairKey(b.u, b.v))) continue;
           const uLabel = resolveNodeLabel(nodeMap, b.u);
           const vLabel = resolveNodeLabel(nodeMap, b.v);
-          const edgeObj = edges.find((e) => e.id === b.id);
-          if (!edgeObj) continue;
 
           candidates.push(
             makeCandidate({
               method: "weak_bridges",
               method_version: "1.0.0",
               priority: 55,
-              question: `In the ${group} subgraph, ${edgeObj.rel.id} (${edgeObj.pred}) between ${uLabel} and ${vLabel} is a single-edge weak bridge: is there independent corroboration or a parallel link?`,
+              question: `In the ${group} subgraph, ${b.rel.id} (${b.pred}) between ${uLabel} and ${vLabel} is a single-edge weak bridge: is there independent corroboration or a parallel link?`,
               refs: [b.u, b.v, b.id],
               evidences: [b.id],
               alternative_explanations: [

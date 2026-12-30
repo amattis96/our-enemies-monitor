@@ -5,10 +5,12 @@ import { choose } from "../../../src/site/i18n.ts";
 import { CATEGORY_DEFINITIONS } from "../../../src/site/inferences.ts";
 import type { Trace } from "../../../src/site/trace.ts";
 import { RELATION_GROUP_ICON } from "../../../src/site/visual.ts";
+import { getModel } from "../lib/model.ts";
 import AiNotice from "./AiNotice.astro";
 import EvidenceStamp from "./EvidenceStamp.astro";
 import Icon from "./Icon.astro";
 import NodeLink from "./NodeLink.astro";
+import PersonNotices from "./PersonNotices.astro";
 import StatusLabel from "./StatusLabel.astro";
 import T from "./T.astro";
 
@@ -20,6 +22,7 @@ interface Props {
 }
 const { trace, lang } = Astro.props;
 const c = (it: string, en: string) => choose(lang, it, en);
+const relationshipOf = (id: string) => getModel().dataset.relationships.find((r) => r.id === id);
 const unreviewed = c("proposta non rivista", "unreviewed proposal");
 ---
 
@@ -59,6 +62,7 @@ const unreviewed = c("proposta non rivista", "unreviewed proposal");
             <span class="badge">{step.relationship}</span>{" "}
             <AiNotice status={step.review_status} lang={lang} />
           </p>
+          {relationshipOf(step.relationship) && <PersonNotices relationship={relationshipOf(step.relationship)!} lang={lang} />}
           {step.caveat && (
             <p class="trace-caveat">
               <strong>{c("Cautela", "Caveat")}:</strong> <T text={step.caveat} lang={lang} />

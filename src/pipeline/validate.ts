@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
+import { recordedMappingProblems } from "../claims/canonical-predicates.ts";
 import { readM5References } from "../editorial/m5.ts";
 import {
   COLLECTION_NAMES,
@@ -10,6 +11,7 @@ import {
   RELATION_CLASS_GROUP,
   type Review,
 } from "../model/index.ts";
+import { loadTaxonomyManifest, techniqueProblems } from "../taxonomies/index.ts";
 import { aiEventEligible } from "./event-release.ts";
 import {
   consistentEvidence,
@@ -22,12 +24,14 @@ import { exposureGroupIssues } from "./exposure-groups.ts";
 import { corpusOnlyE1, genealogyIssues } from "./genealogy.ts";
 import type { DataFile } from "./load.ts";
 import { repoPath } from "./paths.ts";
+import { recordReleaseCheck } from "./record-release.ts";
 import {
   CONTEXT_PROBLEMS,
   RELEASE_PROBLEMS,
   relationshipReleaseCheck,
 } from "./relationship-release.ts";
 import { serializeRecord } from "./serialize.ts";
+import { knownOrigins } from "./source-independence.ts";
 import { SourceReader } from "./sources.ts";
 import { translationProblem } from "./translations.ts";
 
@@ -103,9 +107,14 @@ export function validateDataFiles(
   for (const event of dataset.events)
     if (event.review.status === "ai_verified" && !aiEventEligible(event, dataset.sources))
       error(pathOf(event.id), "Invalid AI event release");
-  for (const entity of dataset.entities)
-    if (entity.review.status === "ai_verified")
-      error(pathOf(entity.id), "an entity cannot be ai_verified: no release protocol exists");
+  const nodes = [...dataset.entities, ...dataset.hypotheses].filter(
+    (r) => r.review.status === "ai_verified",
+  );
+  if (nodes.length > 0) {
+    const check = recordReleaseCheck(dataset);
+    for (const r of nodes)
+      for (const problem of check(r)) error(pathOf(r.id), `AI release refused: ${problem}`);
+  }
   const released = dataset.relationships.filter((r) => r.review.status === "ai_verified");
   if (released.length > 0) {
     const check = relationshipReleaseCheck(dataset);
@@ -114,6 +123,20 @@ export function validateDataFiles(
         (CONTEXT_PROBLEMS.has(problem) ? warning : error)(
           pathOf(r.id),
           `AI relationship release withheld: ${RELEASE_PROBLEMS[problem]}`,
+        );
+  }
+  const sourceById = new Map(dataset.sources.map((s) => [s.id, s]));
+  for (const r of dataset.relationships) {
+    const known = () =>
+      knownOrigins(
+        r.sources.flatMap((id) => sourceById.get(id) ?? []),
+        sourceById,
+      );
+    for (const claim of r.person_claims ?? [])
+      if (claim.basis === "independent_reporting" && claim.independent_origins > known())
+        error(
+          pathOf(r.id),
+          `person claim ${claim.id}: ${claim.independent_origins} independent origins declared, ${known()} known among the cited sources`,
         );
   }
   const checkRefs = (owner: string, label: string, refs: string[], valid: Set<string>) => {
@@ -192,6 +215,33 @@ export function validateDataFiles(
     if (participation && !touchesEvent) {
       error(pathOf(relationship.id), "event_participation relationship without an event endpoint");
     }
+  }
+
+  // 6. A statement on a person concerns a person, and a source states it
+  const kinds = new Map(dataset.entities.map((e) => [e.id, e.kind]));
+  for (const relationship of dataset.relationships) {
+    for (const claim of relationship.person_claims ?? []) {
+      if (kinds.get(claim.id) !== "person")
+        error(pathOf(relationship.id), `person_claims: "${claim.id}" is not a person entity`);
+      if (claim.link_origin === "graph_derived")
+        error(
+          pathOf(relationship.id),
+          "a link deduced from the graph is a lead: it stays out of this repository",
+        );
+    }
+  }
+
+  // 6b. Optional readings: canonical predicate between admissible endpoints, known technique codes
+  const kindOf = (id: string) => (eventIds.has(id) ? ("event" as const) : kinds.get(id));
+  for (const relationship of dataset.relationships)
+    for (const problem of recordedMappingProblems(relationship, kindOf))
+      error(pathOf(relationship.id), `predicate_mapping: ${problem}`);
+  const coded = dataset.events.filter((e) => e.techniques);
+  if (coded.length > 0) {
+    const manifest = loadTaxonomyManifest();
+    for (const event of coded)
+      for (const problem of techniqueProblems(manifest, event.techniques ?? []))
+        error(pathOf(event.id), `techniques: ${problem}`);
   }
 
   // 7. Provenance still matches the original files

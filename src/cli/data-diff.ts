@@ -12,6 +12,7 @@ import { releaseFlags } from "../pipeline/event-release.ts";
 import { type DataFile, readDataFiles } from "../pipeline/load.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
 import { checkPolicy, controlPlaneFlags } from "../pipeline/policy.ts";
+import { recordReleaseFlags } from "../pipeline/record-release.ts";
 import { relationshipReleaseFlags } from "../pipeline/relationship-release.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
 import { withheldReasons } from "../site/articles.ts";
@@ -107,7 +108,9 @@ function run(): { markdown: string; failed: boolean } {
   const withheldArticle = (id: string) => {
     const { articles } = validateArticleFiles(readArticleFiles(), dataset);
     const article = articles.find((a) => a.id === id);
-    return article ? withheldReasons(article, published().dataset) : ["the article is not valid"];
+    return article
+      ? withheldReasons(article, published().dataset, published().hidden_persons)
+      : ["the article is not valid"];
   };
   const articlesBefore = articleFiles((file) => showAt(REPO_ROOT, anchor, file));
   const articlesAfter = articleFiles(worktree);
@@ -127,11 +130,20 @@ function run(): { markdown: string; failed: boolean } {
     ...controlPlaneFlags(changes),
     ...report.flags,
     ...batchFlags(branch, touched, released),
-    ...releaseFlags(branch, touched, before, after, atAncestor, {
+    ...releaseFlags(branch, touched, before, after, dataset.sources, atAncestor, {
       persons: personIndex(dataset),
       withheld,
     }),
-    ...relationshipReleaseFlags(branch, touched, before, after, atAncestor, withheld),
+    ...relationshipReleaseFlags(
+      branch,
+      touched,
+      before,
+      after,
+      dataset.sources,
+      atAncestor,
+      withheld,
+    ),
+    ...recordReleaseFlags(branch, before, after, dataset.sources, atAncestor, withheld),
     ...diffArticles(articlesBefore, articlesAfter, { reviewedRecords }),
     ...articleReleaseFlags(
       branch,

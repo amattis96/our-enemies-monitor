@@ -10,7 +10,18 @@
   "urls": [
     "https://ofac.treasury.gov/media/937216/download"
   ],
+  "receipts": [
+    {
+      "url": "https://ofac.treasury.gov/media/937216/download",
+      "acquired_on": "2026-12-30",
+      "sha256": "b42bed871cff3162540bc645eba298e4c0cf73d0a5b1712879a3f4fec060d65b",
+      "size_bytes": 190208,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "U.S. Treasury OFAC official PDF reopened on ofac.treasury.gov: Russia-related General License on Russian-origin diesel (media/937216/download, valid through 7 April 2027).",
   "review": {
     "status": "needs_review",
     "notes": [

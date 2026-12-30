@@ -16,14 +16,21 @@ import {
   isSearchExcluded,
   SITE_NAME_SHORT,
 } from "../../../../../src/site/page-metadata.ts";
+import {
+  PERSON_NOTICE,
+  personNotices,
+  profileChecks,
+} from "../../../../../src/site/person-notices.ts";
 import { isParticipation } from "../../../../../src/site/read-model.ts";
 import { roleMatrix } from "../../../../../src/site/roles.ts";
 import { KIND_ICON, RELATION_GROUP_ICON } from "../../../../../src/site/visual.ts";
+import AiNotice from "../../../components/AiNotice.astro";
 import ArticleBacklinks from "../../../components/ArticleBacklinks.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import Icon from "../../../components/Icon.astro";
 import NodeLink from "../../../components/NodeLink.astro";
+import PersonNotices from "../../../components/PersonNotices.astro";
 import RecordFooter from "../../../components/RecordFooter.astro";
 import RelationshipTable from "../../../components/RelationshipTable.astro";
 import T from "../../../components/T.astro";
@@ -61,6 +68,12 @@ const relationsCsv = pageRelationshipsCsv([...direct, ...participations.map((p) 
   name: (id) => model.nodeLabel(id, lang),
   url: (id) => absolute(`${model.nodeKind(id) === "event" ? "events" : "entities"}/${id}/`),
   restricted: (r) => model.isRestricted(r),
+  persons: (r) =>
+    model.isRestricted(r)
+      ? ""
+      : personNotices(r, model)
+          .map((notice) => notice[lang])
+          .join(" "),
 });
 
 // Mini-board: top 8 unrestricted direct neighbours arranged radially around the entity.
@@ -91,10 +104,12 @@ const description = entityDescription(
   { direct: direct.length, events: participations.length, hypotheses: hypotheses.length },
   lang,
 );
-const unlisted = isSearchExcluded(entity);
+const isPerson = entity.kind === "person";
+const unlisted = isSearchExcluded(entity, model);
+const checks = profileChecks(model, entity.id);
 ---
 
-<Base title={textOf(entity.name, lang)} lang={lang} description={description} jsonLd={jsonLd} alternates={packageAlternate(entity.id)} noindex={unlisted} siteName={unlisted ? SITE_NAME_SHORT : undefined} searchable>
+<Base title={textOf(entity.name, lang)} lang={lang} description={description} jsonLd={jsonLd} alternates={packageAlternate(entity.id)} noindex={unlisted} siteName={isPerson ? SITE_NAME_SHORT : undefined} searchable>
   <header class="page-head">
     <p class="kicker flex flex-wrap items-center gap-x-2">
       <a href={href("entities/", lang)}>{ui(lang).navArchive}</a> /
@@ -139,14 +154,24 @@ const unlisted = isSearchExcluded(entity);
     </div>
   </header>
   <TranslationNotice review={entity.review} lang={lang} />
+  <AiNotice status={entity.review.status} record={entity} lang={lang} />
 
   {
-    entity.kind === "person" && (
-      <div class="notice max-w-3xl">
-        {c(
-          "Persona reale. Ogni relazione indica solo ciò che la fonte citata sostiene, con il proprio livello di evidenza. Un'attribuzione istituzionale non è una condanna; la partecipazione a un evento non implica responsabilità. Le relazioni prive di fonte primaria collegata restano riservate fino alla revisione. Per segnalare correzioni usare il repository GitHub.",
-          "Real person. Each relationship states only what the cited source supports, with its own evidence level. An institutional attribution is not a conviction; participation in an event does not imply responsibility. Relationships without a linked primary source remain restricted until review. Use the GitHub repository to report corrections.",
-        )}
+    isPerson && (
+      <div class="notice max-w-3xl person-card-notice">
+        {checks.victim && <p><strong>{PERSON_NOTICE.victim[lang]}</strong></p>}
+        <p>{PERSON_NOTICE.card[lang]}</p>
+        <p>
+          {c("Ultimo controllo", "Last check")}:{" "}
+          {checks.checked_at
+            ? formatPartialDate(checks.checked_at, lang)
+            : checks.pending > 0
+              ? c("controllo in corso", "check in progress")
+              : c("nessuna affermazione da controllare", "no statement to check")}.{" "}
+          <a href={href("rettifiche/", lang)}>{c("Segnala un errore o invia una replica", "Report an error or send a reply")}</a>{" "}
+          · <a href={href("privacy/", lang)}>{c("Persone e privacy", "People and privacy")}</a>
+        </p>
+        <p class="meta">{PERSON_NOTICE.ai[lang]}</p>
       </div>
     )
   }
@@ -169,7 +194,7 @@ const unlisted = isSearchExcluded(entity);
 
     <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
       {
-        roles.total >= 3 ? (
+        roles.total + roles.targeted >= 3 ? (
           <section aria-labelledby="roles-title">
             <h2 id="roles-title" class="section-title">{c("Matrice dei ruoli", "Role matrix")}</h2>
             <p class="meta max-w-3xl">
@@ -210,11 +235,18 @@ const unlisted = isSearchExcluded(entity);
                     {levels.map((l) => <td class="num">{roles.byLevel[l]}</td>)}
                     <td class="num"><b>{roles.total}</b></td>
                   </tr>
+                  {roles.targeted > 0 && (
+                    <tr>
+                      <th scope="row">{c("Bersaglio o parte lesa", "Target or injured party")}</th>
+                      <td colspan="4" class="meta">{c("nessun ruolo né responsabilità", "no role and no responsibility")}</td>
+                      <td class="num"><b>{roles.targeted}</b></td>
+                    </tr>
+                  )}
                 </tfoot>
               </table>
             </div>
             <p class="meta text-sm max-w-3xl">
-              {c("Base", "Base")}: {roles.total} {c("relazioni pubbliche", "public relationships")} ·{" "}
+              {c("Base", "Base")}: {roles.total + roles.targeted} {c("relazioni pubbliche", "public relationships")} ·{" "}
               {c("periodo", "period")}:{" "}
               {roles.period
                 ? `${formatPartialDate(roles.period.from, lang)} – ${formatPartialDate(roles.period.to, lang)}`
@@ -307,6 +339,7 @@ const unlisted = isSearchExcluded(entity);
                   <span class="meta"> · {c("ruolo", "role")}: <span lang="it">{formatPredicate(r.predicate)}</span></span>
                 )}{" "}
                 <EvidenceStamp level={r.evidence_level} lang={lang} variant="compact" />
+                {!model.isRestricted(r) && <PersonNotices relationship={r} lang={lang} />}
               </li>
             ))}
           </ol>

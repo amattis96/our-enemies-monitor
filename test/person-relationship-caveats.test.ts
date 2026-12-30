@@ -20,7 +20,8 @@ const REVIEWED_IDS = [
 
 describe("limits on relationships about named persons (programme P2)", () => {
   const { dataset } = validateDataFiles(readDataFiles());
-  const report = publicationReport(dataset);
+  const report = publicationReport(dataset, undefined, undefined, "2026-12-30");
+  const held = ["G-0025", "G-0086", "G-0087"];
 
   it("gives every reviewed relationship a limit in Italian and English", () => {
     for (const id of REVIEWED_IDS) {
@@ -32,12 +33,12 @@ describe("limits on relationships about named persons (programme P2)", () => {
 
   it("keeps the limit in the public projection and withholds the unsupported relationship", () => {
     const visible = new Map(report.dataset.relationships.map((r) => [r.id, r]));
-    for (const id of REVIEWED_IDS.filter((r) => r !== "G-0025")) {
+    for (const id of REVIEWED_IDS.filter((r) => !held.includes(r))) {
       expect(visible.get(id)?.caveat?.it, id).toBeTruthy();
     }
-    expect(visible.has("G-0025")).toBe(false);
-    expect(report.withheld.find((w) => w.id === "G-0025")?.reasons).toEqual([
+    expect(held.filter((id) => visible.has(id))).toEqual([]);
+    expect(report.withheld.find((w) => w.id === "G-0025")?.reasons).toContain(
       "retraction_suspended",
-    ]);
+    );
   });
 });

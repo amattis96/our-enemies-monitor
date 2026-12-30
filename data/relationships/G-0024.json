@@ -3,6 +3,12 @@
   "subject": "MANAFORT",
   "predicate": "ORGANIZZA",
   "object": "HAPSBURG",
+  "predicate_mapping": {
+    "canonical_predicate": "CONTROLLED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "influence",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -10,12 +16,35 @@
     "TL-0003"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.justice.gov/archives/sco/file/1094156",
   "caveat": {
-    "it": "Mandante Yanukovych; nessuna catena Cremlino documentata",
-    "en": "Yanukovych as principal; no Kremlin chain documented"
+    "it": "Mandante Yanukovych; nessuna catena Cremlino documentata. Fatti ammessi con il patteggiamento del 14 settembre 2018; grazia presidenziale piena il 23 dicembre 2020.",
+    "en": "Yanukovych as principal; no Kremlin chain documented. Facts admitted in the guilty plea of 14 September 2018; full presidential pardon on 23 December 2020."
   },
+  "person_claims": [
+    {
+      "id": "MANAFORT",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "U.S. District Court for the District of Columbia (U.S. v. Manafort, Case 1:17-cr-00201-ABJ, Doc. 423)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2018-09-14",
+      "act_wording": "Statement of the Offenses and Other Acts (Case 1:17-cr-00201-ABJ, Doc. 423, 14 settembre 2018): ammissione di colpevolezza per cospirazione contro gli Stati Uniti (FARA/riciclaggio) con organizzazione segreta dell'Hapsburg Group (2011–2014) a favore dell'Ucraina; grazia presidenziale piena e incondizionata concessa il 23 dicembre 2020",
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],
@@ -27,8 +56,8 @@
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "524c70c0272fbe95",
-        "target_hash": "ecc2f820817003a3"
+        "source_hash": "402254f6cbf13a74",
+        "target_hash": "21d6f913834a8d00"
       }
     }
   },

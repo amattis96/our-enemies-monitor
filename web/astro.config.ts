@@ -3,7 +3,8 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { searchExcludedPages } from "../src/site/page-metadata.ts";
-import { loadReadModel } from "../src/site/read-model.ts";
+import { publicationReport } from "../src/site/publication.ts";
+import { buildReadModel, loadReadModel } from "../src/site/read-model.ts";
 import { repositoryLastmodResolver, sitePathOf } from "../src/site/sitemap.ts";
 
 const site = process.env.SITE_URL ?? "https://amattis96.github.io";
@@ -24,7 +25,9 @@ export default defineConfig({
       // Pages with `noindex` are left out. They are not blocked in robots.txt:
       // a crawler must read the page to see the directive.
       filter(page) {
-        excluded ??= searchExcludedPages(loadReadModel().dataset.entities);
+        excluded ??= searchExcludedPages(
+          buildReadModel(publicationReport(loadReadModel().dataset).dataset),
+        );
         return !excluded(sitePathOf(page, site, base));
       },
       // `lastmod` comes from Git and article dates, never from the wall clock.

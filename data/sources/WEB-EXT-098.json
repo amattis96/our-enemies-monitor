@@ -10,9 +10,20 @@
   "urls": [
     "https://www.gov.pl/web/po-lublin/aktualny-stan-czynnosci-procesowych-w-sprawie-ujawnienia-obiektow-latajacych-na-terenie-wojewodztwa-lubelskiego-i-podkarpackiego"
   ],
+  "receipts": [
+    {
+      "url": "https://www.gov.pl/web/po-lublin/aktualny-stan-czynnosci-procesowych-w-sprawie-ujawnienia-obiektow-latajacych-na-terenie-wojewodztwa-lubelskiego-i-podkarpackiego",
+      "acquired_on": "2026-12-30",
+      "sha256": "b9e890995003d7dea427a1eaf34aa5bbc834d6b3ae430d94e72118dba6842186",
+      "size_bytes": 25244,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S21"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official prosecutor's office release on gov.pl/web/po-lublin ('Prokuratura Okręgowa w Lublinie informuje...').",
   "review": {
     "status": "needs_review",
     "notes": [

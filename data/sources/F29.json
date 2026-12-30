@@ -10,9 +10,20 @@
   "urls": [
     "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/"
   ],
+  "receipts": [
+    {
+      "url": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/",
+      "acquired_on": "2026-12-30",
+      "sha256": "8a86493821d291996b8466dc7a6eb5bb5351122db8d58b456746c04c0b441097",
+      "size_bytes": 548892,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S00"
   ],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Original forensic research report reopened on citizenlab.ca ('Exposing AdFection: How Discover-Tech Turned Targeted Ads Into a Pipeline for Zero-Click Mercenary Spyware - The Citizen').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

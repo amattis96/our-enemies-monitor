@@ -3,6 +3,12 @@
   "subject": "GILL",
   "predicate": "CONDUCE_INTERVENTI_RETRIBUITI",
   "object": "EUROPARL",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "influence",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -11,12 +17,35 @@
     "TL-0092"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes",
   "caveat": {
     "it": "Condanna per corruzione UK",
     "en": "UK corruption conviction"
   },
+  "person_claims": [
+    {
+      "id": "GILL",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Crown Prosecution Service (UK) / Central Criminal Court (Old Bailey)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "Eight counts of Bribery, contrary to section 2(1) and (3) of the Bribery Act 2010 — accepting monetary payments (2018–2019) as an MEP for scripted speeches, motions, and media statements in and around the European Parliament (10 years 6 months custody; £22,592.41 confiscation order 3 Sep 2026)",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

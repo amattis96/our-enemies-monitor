@@ -3,6 +3,12 @@
   "subject": "TRUMP",
   "predicate": "CAPO_ESECUTIVO_2025_2026",
   "object": "US",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "governance",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -10,12 +16,35 @@
     "TL-0079"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.whitehouse.gov/administration/",
   "caveat": {
     "it": "Incarico pubblico documentato dalla Casa Bianca, iniziato il 20 gennaio 2025: non indica alcuna condotta illecita o coordinamento con altri.",
     "en": "Public office documented by the White House, begun on 20 January 2025: it does not indicate any wrongdoing or coordination with others."
   },
+  "person_claims": [
+    {
+      "id": "TRUMP",
+      "role": "public_function",
+      "legal_status": "not_applicable",
+      "asserted_by": "Casa Bianca (The White House)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-01-20",
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S05"
   ],

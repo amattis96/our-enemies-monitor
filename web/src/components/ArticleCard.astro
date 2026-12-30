@@ -19,7 +19,7 @@ const { article, lang, heading: Heading = "h3", featured = false, kicker } = Ast
 ---
 
 <article class:list={["card article-card", featured && "is-featured", article.fixture && "card-test"]}>
-  <Cover id={article.id} />
+  <Cover article={article} />
   <div class="article-card-body">
     {kicker && <p class="kicker kicker-signal">{kicker}</p>}
     {article.fixture && <FixtureBanner lang={lang} compact />}
