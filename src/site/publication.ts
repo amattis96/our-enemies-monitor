@@ -7,6 +7,7 @@ import {
   HYPOTHESIS_PRIORITY_FROM_BASELINE,
   type Hypothesis,
   type LocalizedText,
+  releaseNote,
 } from "../model/index.ts";
 import {
   checkPersons,
@@ -338,9 +339,15 @@ function project(
       s = !isSuspended(r.id);
     return a && b && s;
   });
-  const cited = new Set(
-    [...events, ...relationships, ...hypotheses, ...exposures].flatMap((r) => r.sources),
-  );
+  // An entity has no `sources` field: a released one rests on the two sources of its note.
+  const entitySources = entities.flatMap((e) => {
+    const note = e.review.status === "ai_verified" ? releaseNote(e) : undefined;
+    return note ? [note.primary, note.crosscheck] : [];
+  });
+  const cited = new Set([
+    ...[...events, ...relationships, ...hypotheses, ...exposures].flatMap((r) => r.sources),
+    ...entitySources,
+  ]);
   const selected = dataset.sources.filter((s) => {
     if (isSuspended(s.id)) return false;
     if (publicationEligible(s)) return true;

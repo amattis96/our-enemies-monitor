@@ -5,7 +5,7 @@ import { recordReleaseCheck, recordReleaseFlags } from "../src/pipeline/record-r
 import { serializeRecord } from "../src/pipeline/serialize.ts";
 import { validateDataFiles } from "../src/pipeline/validate.ts";
 import { validatePublicationGateway } from "../src/security/gateway.ts";
-import { publicationReport } from "../src/site/publication.ts";
+import { publicationReport, publishedDataset } from "../src/site/publication.ts";
 
 // Entities and hypotheses released by two AI providers, without a person.
 const HEAD = "a".repeat(40);
@@ -65,6 +65,17 @@ const world = (entities: Entity[], hypotheses: Hypothesis[] = []): Dataset => ({
 });
 
 describe("release of entities and hypotheses", () => {
+  it("publishes a released entity together with the sources of its note", () => {
+    const two: [string, string] = ["WEB-EXT-080", "WEB-EXT-480"];
+    const entity = release(pendingEntity());
+    entity.review.notes = [receipt(entity.id, ...two, GOOGLE)];
+    const none = { events: [], relationships: [], hypotheses: [], exposures: [] };
+    const { dataset } = publicationReport({ ...data, ...none, entities: [entity] });
+    expect(dataset.entities.map((e) => e.id)).toEqual([entity.id]);
+    expect(dataset.sources.map((s) => s.id)).toEqual(expect.arrayContaining(two));
+    expect(publishedDataset(dataset)).toEqual(dataset);
+  });
+
   it("publishes a question verified by two providers, and passes the gateway", () => {
     const question = release(pendingQuestion());
     const set = world([], [question]);
