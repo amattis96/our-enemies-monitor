@@ -19,7 +19,8 @@
   "valid_to": null,
   "primary_url": "https://www.turkiyetoday.com/world/romania-says-drones-that-hit-3-ships-were-undoubtedly-russian-3234874",
   "caveat": {
-    "it": "Attribuzione istituzionale del presidente della Romania, che il 19 dicembre 2026 ha definito senza dubbio russi i droni che il giorno prima avevano colpito tre mercantili al largo di Sulina. È una valutazione politica, distinta da un accertamento tecnico o giudiziario."
+    "it": "Attribuzione istituzionale del presidente della Romania, che il 19 dicembre 2026 ha definito senza dubbio russi i droni che il giorno prima avevano colpito tre mercantili al largo di Sulina. È una valutazione politica, distinta da un accertamento tecnico o giudiziario.",
+    "en": "Institutional attribution by the President of Romania, who on 19 December 2026 called undoubtedly Russian the drones that the day before had hit three merchant ships off Sulina. It is a political assessment, distinct from a technical or judicial finding."
   },
   "sources": [
     "WEB-EXT-204",
@@ -31,7 +32,14 @@
       "[programme L1] 2026-12-30: candidate relationship linking published event EXT-070 to existing public entities; source-stated only, Lane A.",
       "[programme A5] 2026-12-30: the explicit attribution is the President's of 19 December (WEB-EXT-205), not the Foreign Ministry's of 18 December; caveat, date and primary URL corrected.",
       "AI-Release: lane=A; record=G-0488; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-205; crosscheck=WEB-EXT-204; authority=presidente della Romania; risk=ordinary; basis=The President calls the drones undoubtedly Russian and the Foreign Ministry condemns the attacks of 18 December; limits=A political assessment, no technical or judicial finding is published"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "519e0e54ba013ca0",
+        "target_hash": "5d316f8cfaab783e"
+      }
+    }
   },
   "provenance": []
 }

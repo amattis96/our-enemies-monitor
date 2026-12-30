@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Mar Nero: tre navi mercantili colpite da droni presso Sulina, morto un comandante"
+    "it": "Mar Nero: tre navi mercantili colpite da droni presso Sulina, morto un comandante",
+    "en": "Black Sea: three merchant ships hit by drones near Sulina, one captain dead"
   },
   "description": {
-    "it": "Il 18 dicembre 2026 alcuni droni hanno colpito tre navi mercantili al largo di Sulina, in Romania: la petroliera Oris Sofi, la nave da carico GMA Sultan e la portacontainer Queen B II. Gli altri 13 membri dell'equipaggio della Oris Sofi sono stati soccorsi. Il corpo del comandante è stato ritrovato nei giorni successivi."
+    "it": "Il 18 dicembre 2026 alcuni droni hanno colpito tre navi mercantili al largo di Sulina, in Romania: la petroliera Oris Sofi, la nave da carico GMA Sultan e la portacontainer Queen B II. Gli altri 13 membri dell'equipaggio della Oris Sofi sono stati soccorsi. Il corpo del comandante è stato ritrovato nei giorni successivi.",
+    "en": "On 18 December 2026 drones hit three merchant ships off Sulina, Romania: the tanker Oris Sofi, the cargo ship GMA Sultan and the container ship Queen B II. The other 13 crew members of the Oris Sofi were rescued. The captain's body was found in the following days."
   },
   "category": null,
   "themes": [
@@ -19,13 +21,15 @@
     "infrastructure_space"
   ],
   "geography": {
-    "it": "Mar Nero, al largo di Sulina, Romania"
+    "it": "Mar Nero, al largo di Sulina, Romania",
+    "en": "Black Sea, off Sulina, Romania"
   },
   "places": [
     "RO"
   ],
   "evidence_note": {
-    "it": "E2: il ministero della Difesa rumeno ha confermato che si trattava di droni aerei. Il ritrovamento del corpo è riferito dalla stampa turca, ripresa da Baird Maritime."
+    "it": "E2: il ministero della Difesa rumeno ha confermato che si trattava di droni aerei. Il ritrovamento del corpo è riferito dalla stampa turca, ripresa da Baird Maritime.",
+    "en": "E2: the Romanian Ministry of Defence confirmed that they were aerial drones. The finding of the body is reported by the Turkish press, relayed by Baird Maritime."
   },
   "evidence_level": "E2",
   "publisher": "Baird Maritime",
@@ -48,7 +52,14 @@
       "Context only, not a duplicate or causal link: EXT-043.",
       "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
       "AI-Release: record=EXT-070; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=76e0dfe261af2c309abcf79f6574585c599224c6; date=2026-12-30; primary=WEB-EXT-203; crosscheck=WEB-EXT-204; risk=ordinary; basis=Reopened Baird Maritime (WEB-EXT-203), The Sofia Globe (WEB-EXT-204), and Turkiye Today (WEB-EXT-205), all HTTP 200, confirming 18 December 2026 drone strikes on three ships off Sulina; limits=Romanian authorities differ on exact territorial-waters position, radar trajectory data is unpublished"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "bea70c58ca07a196",
+        "target_hash": "c87ef271dc5718c4"
+      }
+    }
   },
   "provenance": []
 }
