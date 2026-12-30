@@ -1,8 +1,14 @@
 {
   "id": "E2",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 255,
   "head": "607b880dafd5bfebfe4e9e4f78a8023634732926",
-  "updated_at": "2026-12-30T17:34:30.574Z"
+  "updated_at": "2026-12-30T17:55:30.661Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Fonti riaperte per EXT-088, 090, 093, 094, 096: fatti, date e cifre confermati. OSCE, DFAE e Hansard rifiutano il mio client: EXT-096 confermato dal testo integrale DfT, EXT-091 da governo sloveno e altre testate trovate con la ricerca.",
+    "patch_id": "daa288eb64e9eba9e93c977b701578166c4c344f"
+  }
 }
