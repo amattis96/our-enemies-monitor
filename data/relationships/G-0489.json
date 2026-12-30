@@ -26,9 +26,10 @@
     "WEB-EXT-207"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
-      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-071 to existing public entities; source-stated only, Lane A."
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-071 to existing public entities; source-stated only, Lane A.",
+      "AI-Release: lane=A; record=G-0489; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-206; crosscheck=WEB-EXT-207; risk=ordinary; basis=The EU and the Chinese readouts both record the meeting in Miami on 13 December 2026; limits=A diplomatic meeting without binding agreements"
     ]
   },
   "provenance": []
