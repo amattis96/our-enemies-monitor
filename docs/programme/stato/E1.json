@@ -1,6 +1,6 @@
 {
   "id": "E1",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 243,
   "head": "2227d9d5308d6b7848b69029ad455212322333f1",
@@ -10,5 +10,6 @@
     "note": "EXT-066, 069 e 070: testo identico al record esaminato, fonti riaperte nella revisione precedente, note corrette. EXT-060 e 068 tolti come richiesto. Unire dopo A2B (PR 245), che aggiunge i Paesi mancanti alla mappa. Aggiornare il testo della PR, che elenca ancora cinque eventi.",
     "patch_id": "11a13e8fd2aeddd0171d3eb99f3ca1928e6059a7"
   },
-  "updated_at": "2026-12-30T17:36:17.585Z"
+  "updated_at": "2026-12-30T17:39:20.549Z",
+  "merge": "3534a6eb683ab979f696ffc04cf0fd6f3b232676"
 }
