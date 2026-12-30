@@ -1095,6 +1095,9 @@
     display: grid;
     gap: 0.3rem;
   }
+  .rel-cell .status {
+    justify-self: start;
+  }
   .rel-predicate {
     font-weight: 500;
     color: var(--ink);

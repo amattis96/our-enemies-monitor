@@ -189,9 +189,9 @@ const sourceRefs = z
   );
 const review = Review.describe("Editorial review state of the record.");
 /**
- * Review of the graph records an AI verification may mark. Until the release
- * protocol of these collections exists, the publication gate withholds every
- * entity and relationship with this status.
+ * Review of the graph records an AI verification may mark. The publication
+ * gate admits a relationship with this status only under its release protocol
+ * and withholds every entity, which has none.
  */
 const aiReview = (record: "entity" | "relationship") =>
   Review.extend({

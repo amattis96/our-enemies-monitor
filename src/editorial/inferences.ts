@@ -186,8 +186,9 @@ export function validateInferenceRegistry(registry: InferenceRegistry, dataset: 
     const hits = active.get(pairKey(r.subject, r.object));
     if (!hits) continue;
     const message = `${r.id} joins ${r.subject} and ${r.object}, a pair forbidden by ${hits.join(", ")}: lift the entry (maintainer) or remove the relationship`;
-    // Only a reviewed declaration blocks; an unreviewed proposal warns.
-    if (hits.some((id) => reviewed.has(id))) errors.push(message);
+    // A reviewed declaration blocks; a proposal warns, unless only an AI vouches for the relationship.
+    if (r.review.status === "ai_verified" || hits.some((id) => reviewed.has(id)))
+      errors.push(message);
     else warnings.push(message);
   }
 

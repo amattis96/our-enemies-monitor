@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { Event, type Source } from "../model/index.ts";
+import { Event, type Relationship, type Source } from "../model/index.ts";
 import type { Flag } from "./diff.ts";
 import type { DataFile } from "./load.ts";
 import { localizedTexts, translationProblem } from "./translations.ts";
@@ -68,12 +68,16 @@ export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
 }
 
 /**
- * The only edit allowed on a published AI-verified event: a first, complete
+ * The only edit allowed on a published AI-verified record: a first, complete
  * machine English translation. Everything else must stay identical.
  */
-export function onlyAddsMachineEnglish(before: string, after: string): boolean {
-  const old = Event.parse(JSON.parse(before));
-  const next = Event.parse(JSON.parse(after));
+export function onlyAddsMachineEnglish(
+  before: string,
+  after: string,
+  schema: typeof Event | typeof Relationship = Event,
+): boolean {
+  const old = schema.parse(JSON.parse(before));
+  const next = schema.parse(JSON.parse(after));
   if (old.review.translations || localizedTexts(old).some((text) => text.en !== undefined)) {
     return false;
   }

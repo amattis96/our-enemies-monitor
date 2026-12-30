@@ -6,7 +6,7 @@ import type { Language, LocalizedText } from "../../../src/model/index.ts";
 import type { BoardLayout } from "../../../src/site/board-layout.ts";
 import { cardTilt } from "../../../src/site/board-layout.ts";
 import { type CsvColumn, exportFileName, toCsv } from "../../../src/site/csv.ts";
-import { formatPredicate } from "../../../src/site/format.ts";
+import { formatPredicate, REVIEW_STATUS_LABELS } from "../../../src/site/format.ts";
 import { pick } from "../../../src/site/i18n.ts";
 import type { GraphEdge, GraphNode, HypothesisEdge } from "../../../src/site/read-model.ts";
 import {
@@ -19,6 +19,7 @@ import {
   RELATION_GROUP_ORDER,
 } from "../../../src/site/visual.ts";
 import { CSV_TYPE, downloadText, JSON_TYPE } from "../lib/download.ts";
+import { AiNotice } from "./AiNotice.tsx";
 import { BoardCaveat } from "./BoardCaveat.tsx";
 import { ExportMenu } from "./ExportMenu.tsx";
 import { SelectMenu } from "./SelectMenu.tsx";
@@ -56,6 +57,7 @@ const LABELS = {
     release: "Mostra tutta la bacheca",
     close: "Chiudi il fascicolo",
     caseFile: "Fascicolo",
+    aiTag: "IA",
     boardLabel:
       "Bacheca interattiva: trascina lo sfondo per spostarti, la rotella o i pulsanti per lo zoom; ogni scheda è un pulsante che apre il fascicolo. La vista Elenco contiene le stesse informazioni in forma di tabella.",
     empty: "Nessun filo corrisponde ai filtri.",
@@ -114,6 +116,7 @@ const LABELS = {
     release: "Show the whole board",
     close: "Close the case file",
     caseFile: "Case file",
+    aiTag: "AI",
     boardLabel:
       "Interactive board: drag the background to move, use the wheel or the buttons to zoom; each card is a button that opens its case file. The List view holds the same information as a table.",
     empty: "No thread matches the filters.",
@@ -171,6 +174,7 @@ type Edge = {
   group: string;
   level: "E1" | "E2" | "E3" | "E4" | "E5";
   priority?: string;
+  review_status?: GraphEdge["review_status"];
   caveat?: LocalizedText | null;
 };
 type Detail = "pin" | "compact" | "full";
@@ -877,6 +881,7 @@ export default function EvidenceBoard(props: Props) {
       ? { name: "priority", value: (e) => props.priorityLabels?.[e.priority ?? ""] ?? e.priority }
       : { name: "family", value: (e) => groupLabels[e.group] ?? e.group },
     { name: "evidence_level", value: (e) => e.level },
+    ...(hypotheses ? [] : [{ name: "review_status", value: (e: Edge) => e.review_status ?? null }]),
     { name: "caveat", value: (e) => (e.caveat ? localized(e.caveat, lang) : null) },
     { name: "subject_url", value: (e) => absolute(pageOf(e.source)) },
     { name: "object_url", value: (e) => absolute(pageOf(e.target)) },
@@ -936,6 +941,7 @@ export default function EvidenceBoard(props: Props) {
                     [hypotheses ? "hypothesis_type" : "predicate"]: e.literal,
                     ...(hypotheses ? { priority: e.priority } : { group: e.group }),
                     evidence_level: e.level,
+                    ...(hypotheses ? {} : { review_status: e.review_status }),
                     caveat: e.caveat ? localized(e.caveat, lang) : null,
                   })),
                 },
@@ -1233,7 +1239,7 @@ export default function EvidenceBoard(props: Props) {
                         data-group={edge.group}
                         data-level={edge.level}
                       >
-                        <title>{`${nameOf(edge.source)} → ${edge.label} → ${nameOf(edge.target)} (${edge.id}, ${edge.level})${edge.caveat ? ` · ${lang === "it" ? "Avvertenza" : "Caveat"}: ${pick(edge.caveat, lang).value}` : ""}`}</title>
+                        <title>{`${nameOf(edge.source)} → ${edge.label} → ${nameOf(edge.target)} (${edge.id}, ${edge.level})${edge.review_status === "ai_verified" ? ` · ${REVIEW_STATUS_LABELS.ai_verified[lang]}` : ""}${edge.caveat ? ` · ${lang === "it" ? "Avvertenza" : "Caveat"}: ${pick(edge.caveat, lang).value}` : ""}`}</title>
                         <path
                           d={d}
                           stroke="var(--thread-casing)"
@@ -1289,6 +1295,30 @@ export default function EvidenceBoard(props: Props) {
                             stroke="var(--thread-casing)"
                             strokeWidth={0.8}
                           />
+                        )}
+                        {edge.review_status === "ai_verified" && detail !== "pin" && (
+                          <g transform={`translate(${tx.toFixed(1)} ${(ty + 14).toFixed(1)})`}>
+                            <rect
+                              x={-12}
+                              y={-8}
+                              width={24}
+                              height={15}
+                              rx={5}
+                              fill="var(--caution-wash)"
+                              stroke="var(--caution)"
+                              strokeWidth={0.8}
+                            />
+                            <text
+                              textAnchor="middle"
+                              y={3.5}
+                              fontFamily="var(--font-mono)"
+                              fontSize={9}
+                              fontWeight={600}
+                              fill="var(--caution)"
+                            >
+                              {t.aiTag}
+                            </text>
+                          </g>
                         )}
                         {hypotheses && detail !== "pin" && (
                           <g transform={`translate(${tx.toFixed(1)} ${(ty + 14).toFixed(1)})`}>
@@ -1446,6 +1476,7 @@ export default function EvidenceBoard(props: Props) {
                 <p className="meta" style={{ margin: "0 0 0.5rem" }}>
                   {t.links(selectedEdges.length)}
                 </p>
+                <AiNotice status={selectedEdges[0]?.review_status} lang={lang} sprite={sprite} />
                 {selectedEdges[0]?.caveat && (
                   <BoardCaveat caveat={selectedEdges[0].caveat} lang={lang} />
                 )}
@@ -1543,6 +1574,7 @@ export default function EvidenceBoard(props: Props) {
                               <span className="mono">{e.id}</span>
                               {!hypotheses && groupLabels[e.group]}
                             </p>
+                            <AiNotice status={e.review_status} lang={lang} sprite={sprite} />
                             <BoardCaveat caveat={e.caveat} lang={lang} />
                           </div>
                         </li>
@@ -1586,6 +1618,7 @@ export default function EvidenceBoard(props: Props) {
                     </td>
                     <td data-label={t.predicate}>
                       <span lang="it">{e.label}</span>
+                      <AiNotice status={e.review_status} lang={lang} sprite={sprite} />
                       <BoardCaveat caveat={e.caveat} lang={lang} />
                     </td>
                     <td data-label={t.object}>
