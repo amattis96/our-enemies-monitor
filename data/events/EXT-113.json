@@ -1,7 +1,7 @@
 {
   "id": "EXT-113",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-23",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S44 OEM-20261225-001] OEM-20261225-001 (S44). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-25; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Indagine in corso. Non è dimostrata l'intenzionalità contro la Finlandia; la provenienza e la natura dell'oggetto restano valutazioni preliminari. La stampa riporta le dichiarazioni istituzionali, non una perizia autonoma.",
-      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
+      "AI-Release: record=EXT-113; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-291; crosscheck=WEB-EXT-292; risk=ordinary; basis=Reopened Finnish Presidency TP-UTVA release (WEB-EXT-291) and Washington Post report (WEB-EXT-292), both HTTP 200, confirming 23 Dec 2026 airspace violation assessment; limits=Finnish authorities assess high probability of a Russian cruise missile rather than a final judicial finding"
     ]
   },
   "provenance": []
