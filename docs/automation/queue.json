@@ -1642,7 +1642,7 @@
       "status": "closed"
     },
     "pr:284": {
-      "head": "1f8bac918dd151b281b335887e1d48407a32268d",
+      "head": "7da33b36707d40c22456b4f91bcd179176961fbe",
       "severity": "pending",
       "since": 1798671162,
       "status": "review_or_merge"
@@ -1654,7 +1654,7 @@
       "status": "review_or_merge"
     },
     "pr:286": {
-      "head": "c70d167672d4089660809c707d3af771f2403ef3",
+      "head": "7bdb310ad81f11ffc8b57b6122d69c34816ea08c",
       "severity": "pending",
       "since": 1798671500,
       "status": "review_or_merge"
@@ -3394,22 +3394,24 @@
       "status": "superseded"
     },
     "sync:284:e2f6cb72d16d2b5d0a9618be7090e6b2b13627be:1f8bac918dd151b281b335887e1d48407a32268d": {
-      "behind": 1,
-      "head": "1f8bac918dd151b281b335887e1d48407a32268d",
-      "pr": 284,
-      "severity": "pending",
-      "since": 1798671693,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798671780,
+      "status": "superseded"
     },
-    "sync:286:e2f6cb72d16d2b5d0a9618be7090e6b2b13627be:c70d167672d4089660809c707d3af771f2403ef3": {
+    "sync:286:e2f6cb72d16d2b5d0a9618be7090e6b2b13627be:7bdb310ad81f11ffc8b57b6122d69c34816ea08c": {
       "attempts": 1,
       "behind": 1,
-      "head": "c70d167672d4089660809c707d3af771f2403ef3",
-      "next": 1798673493,
+      "head": "7bdb310ad81f11ffc8b57b6122d69c34816ea08c",
+      "next": 1798673580,
       "pr": 286,
       "severity": "pending",
-      "since": 1798671693,
+      "since": 1798671780,
       "status": "reserved"
+    },
+    "sync:286:e2f6cb72d16d2b5d0a9618be7090e6b2b13627be:c70d167672d4089660809c707d3af771f2403ef3": {
+      "severity": "ok",
+      "since": 1798671780,
+      "status": "superseded"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
@@ -3482,7 +3484,7 @@
       },
       {
         "hours": 0,
-        "item": "sync:286:e2f6cb72d16d2b5d0a9618be7090e6b2b13627be:c70d167672d4089660809c707d3af771f2403ef3",
+        "item": "sync:286:e2f6cb72d16d2b5d0a9618be7090e6b2b13627be:7bdb310ad81f11ffc8b57b6122d69c34816ea08c",
         "reason": "",
         "status": "reserved"
       },
@@ -3497,12 +3499,6 @@
         "item": "pr:285",
         "reason": "",
         "status": "review_or_merge"
-      },
-      {
-        "hours": 0,
-        "item": "sync:284:e2f6cb72d16d2b5d0a9618be7090e6b2b13627be:1f8bac918dd151b281b335887e1d48407a32268d",
-        "reason": "",
-        "status": "behind"
       },
       {
         "hours": 0,
