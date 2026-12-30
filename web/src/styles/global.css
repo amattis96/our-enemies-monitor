@@ -40,7 +40,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 5.75rem;
+    scroll-padding-top: 5rem;
   }
   body {
     background: var(--paper);

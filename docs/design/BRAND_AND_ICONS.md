@@ -36,7 +36,7 @@ web manifest.
   caps, never italic.
 - **Cover (home):** a headline, not the wordmark again, beside the lens at
   cover size; see [PAGES.md](PAGES.md).
-- **Every page** has the floating bar (mark + wordmark),
+- **Every page** has the fixed top strip (mark + wordmark),
   which leaves the height to the content and to the console canvases.
 - **Social image:** `web/public/og-default.png`, 1200 × 630: mark, wordmark and
   tagline on paper, the lens running off the right edge.
