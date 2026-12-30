@@ -3,6 +3,12 @@
   "subject": "GB",
   "predicate": "HA_SANZIONATO_RETI_DI_APPROVVIGIONAMENTO_PER",
   "object": "RUMIC",
+  "predicate_mapping": {
+    "canonical_predicate": "SANCTIONED_BY",
+    "inverted": true,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "legal",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",

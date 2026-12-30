@@ -3,11 +3,18 @@
   "subject": "MAJID",
   "predicate": "COOPERAZIONE_ATTRIBUITA_OFAC",
   "object": "MOIS",
+  "predicate_mapping": {
+    "canonical_predicate": "COLLABORATED_WITH",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "intelligence",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
   "valid_from": null,
+  "valid_from_absence": "not_stated_by_source",
   "valid_to": null,
   "primary_url": "https://home.treasury.gov/news/press-releases/sb0047",
   "caveat": {

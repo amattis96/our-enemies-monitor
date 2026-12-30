@@ -3,6 +3,12 @@
   "subject": "US",
   "predicate": "APPLICA_SANZIONI",
   "object": "ICC",
+  "predicate_mapping": {
+    "canonical_predicate": "SANCTIONED_BY",
+    "inverted": true,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "legal",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -11,6 +17,7 @@
     "TL-0133"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": {

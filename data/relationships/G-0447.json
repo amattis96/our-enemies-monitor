@@ -3,6 +3,12 @@
   "subject": "FR_MFA",
   "predicate": "ATTRIBUISCE_A",
   "object": "SHAHIDKAVEH",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_BY_AUTHORITY",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "intelligence",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",

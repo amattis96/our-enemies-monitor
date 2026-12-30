@@ -3,6 +3,12 @@
   "subject": "EE",
   "predicate": "HA_DISPOSTO_LA_CHIUSURA_DEI_VALICHI_STRADALI_CON",
   "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "policy",
   "evidence_level": "E1",
   "evidence_status": "documented",

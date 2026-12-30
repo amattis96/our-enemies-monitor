@@ -3,6 +3,12 @@
   "subject": "FIDELITY",
   "predicate": "COMMITMENT_ACQUISIZIONE_2022",
   "object": "X",
+  "predicate_mapping": {
+    "canonical_predicate": "FUNDED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "financial",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -10,6 +16,7 @@
     "TL-0031"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": null,

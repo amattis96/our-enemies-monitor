@@ -3,6 +3,12 @@
   "subject": "GRAPHITE",
   "predicate": "SORVEGLIANZA_DOCUMENTATA_SU_GIORNALISTI",
   "object": "CIVEU",
+  "predicate_mapping": {
+    "canonical_predicate": "TARGETED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "surveillance",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,6 +16,7 @@
     "TL-0078"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": {
