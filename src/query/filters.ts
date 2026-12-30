@@ -161,6 +161,7 @@ function relationshipToHit(r: Relationship, model: ReadModel, lang: Language): S
     domain: null,
     relation_class: r.relation_class,
     relation_group: relationGroup(r),
+    review_status: r.review.status,
     themes: [],
     places: [],
     sources: [...r.sources],

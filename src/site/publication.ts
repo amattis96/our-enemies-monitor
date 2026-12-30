@@ -13,6 +13,7 @@ import {
   personReference,
   publicationEligible,
 } from "../pipeline/evidence-policy.ts";
+import { relationshipReleaseCheck } from "../pipeline/relationship-release.ts";
 import { DEFAULT_REGISTER_PATH, suspendedRecordIds } from "../retractions/register.ts";
 
 function defaultSuspendedRecordIds(): ReadonlySet<string> {
@@ -22,6 +23,9 @@ function defaultSuspendedRecordIds(): ReadonlySet<string> {
 export type WithheldReason =
   | "needs_review"
   | "missing_original_provenance"
+  | "ai_release_unavailable"
+  | "ai_release_ineligible"
+  | "person_lane_closed"
   | "pending_integration"
   | "withheld_endpoint"
   | "withheld_event"
@@ -105,8 +109,20 @@ export function publicationReport(
     provenance: Parameters<typeof publicationEligible>[0]["provenance"];
   }) => {
     if (publicationEligible(r)) return true;
-    add(r.id, r.review.status === "needs_review" ? "needs_review" : "missing_original_provenance");
+    if (r.review.status === "needs_review") add(r.id, "needs_review");
+    else if (r.review.status === "ai_verified") add(r.id, "ai_release_unavailable");
+    else add(r.id, "missing_original_provenance");
     return false;
+  };
+  let releaseCheck: ReturnType<typeof relationshipReleaseCheck> | undefined;
+  /** An AI-verified relationship is admitted by its own protocol only, never by the other statuses' rules. */
+  const relationshipEligible = (r: Dataset["relationships"][number]) => {
+    if (r.review.status !== "ai_verified") return eligible(r);
+    releaseCheck ??= relationshipReleaseCheck(dataset);
+    const problems = releaseCheck(r);
+    if (problems.includes("person")) add(r.id, "person_lane_closed");
+    if (problems.some((p) => p !== "person")) add(r.id, "ai_release_ineligible");
+    return problems.length === 0;
   };
   const allSourceIds = new Set(dataset.sources.map((s) => s.id));
   const invalidSources = new Set(
@@ -147,7 +163,7 @@ export function publicationReport(
     return ok;
   };
   const relationships = dataset.relationships.filter((r) => {
-    const a = eligible(r),
+    const a = relationshipEligible(r),
       b = sourcesValid(r),
       c = endpoints(r),
       d = r.events.every((id) => eventIds.has(id)),
