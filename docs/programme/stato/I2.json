@@ -1,8 +1,14 @@
 {
   "id": "I2",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "gemini",
   "pr": 244,
   "head": "cd886fa435b4bcfb621e461de284cbbaae920d8a",
-  "updated_at": "2026-12-30T12:52:10.421Z"
+  "updated_at": "2026-12-30T13:01:52.320Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "changes_requested",
+    "note": "Riaperte tutte le 19 fonti (HTTP 200) e controllati numeri, date e attribuzioni: quasi tutto confermato. Da correggere in IT e EN: (1) residenziale: R1 si contraddice, testo p. 29 'oltre 57 GW' ma tabella 1 p. 11 '89 GW, 22%'. Usare 89 GW con la tabella o segnalare la discordanza, anche nella tabella di verifica. (2) NIS2: manca che per R1 (tabella 6, p. 29) il produttore UE rientra come soggetto importante e il fornitore cloud come essenziale, e che il CRA copre l'elaborazione remota dei dati: risponde alla domanda 'chi ne risponde'. Aggiungere anche che R1 non ha esaminato le norme nazionali (p. 18). (3) CRA allegato I, 2(l): la registrazione prevede un opt-out dell'utente, omesso e rilevante per la tracciabilita. (4) Nel sommario e nel lead 'nessun blocco di massa documentato' va limitato alle fonti esaminate, come gia nel testo. Poi nuovo commit needs_review, hash e nuova nota. Il check rosso e un timeout di 5 s in test/contracts.test.ts, non dipende dall'articolo: lo sistemo nella PR 245.",
+    "patch_id": "04578bff4c86b8e809f6f0307dad14c27119567f"
+  }
 }
