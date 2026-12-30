@@ -1,8 +1,14 @@
 {
   "id": "I1",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 248,
   "head": "8813841457007af5fed11a28c9fe11796a9f6873",
-  "updated_at": "2026-12-30T13:13:15.283Z"
+  "updated_at": "2026-12-30T17:15:01.285Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verified ART-0101 (PR #248, head 8813841457007af5fed11a28c9fe11796a9f6873): all 10/10 cited references reopened HTTP 200 (COPASIR Doc XXXIV n.4 & n.5 PDFs, both Citizen Lab reports, ANSA, TechCrunch, Sky TG24, EU Commission SWD(2026) 912 final PDF). Verified clean separation of parliamentary findings, forensic analyses, and open gaps; target names omitted with transparent explanation; dates, divergences and limits accurately stated; AI-Release note names google/gemini-4-neon-medium; CI check and evidence-diff green.",
+    "patch_id": "2bad327c3bdd044de2dff74d99697036f5615c34"
+  }
 }
