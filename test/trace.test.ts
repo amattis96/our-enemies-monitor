@@ -34,9 +34,8 @@ describe("trace (B16)", () => {
     }
   });
 
-  it("shows the interruption and the hypothesis for H06, H07 and H15 (C §8.1)", () => {
+  it("shows the interruption and the hypothesis for H07 and H15 (C §8.1)", () => {
     const expected: Record<string, string[]> = {
-      H06: ["G-0086", "G-0087"],
       H07: ["G-0078", "G-0072"],
       H15: ["G-0429", "G-0427"],
     };
@@ -56,7 +55,7 @@ describe("trace (B16)", () => {
   });
 
   it("keeps the unreviewed label on classifications nobody reviewed", () => {
-    const t = traceFor(traces, "H06");
+    const t = traceFor(traces, "H07");
     const items = t?.not_said.filter((n) => n.kind === "interruption") ?? [];
     expect(items.length).toBeGreaterThan(0);
     for (const item of items) {

@@ -156,14 +156,21 @@ export function classifyPath(filePath: string): DataClass {
   return "public_publishable";
 }
 
+const AI_RELEASABLE: ReadonlySet<CollectionName> = new Set([
+  "events",
+  "relationships",
+  "entities",
+  "hypotheses",
+]);
+
 /**
  * Classify a canonical record by its review status. `needs_review` is pending
  * OSINT, not confidential; publication is still decided by the gateway.
- * `ai_verified` can release events and relationships only: an entity, or a
- * record of unknown collection, with this status is pending.
+ * `ai_verified` has a release protocol for events, relationships, entities and
+ * hypotheses only: any other record with this status is pending.
  */
 export function classifyRecord(review: { status: string }, collection?: CollectionName): DataClass {
-  if (review.status === "ai_verified" && collection !== "events" && collection !== "relationships")
+  if (review.status === "ai_verified" && !(collection && AI_RELEASABLE.has(collection)))
     return "investigative_pending";
   return review.status === "needs_review" ? "investigative_pending" : "public_publishable";
 }

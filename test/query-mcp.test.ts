@@ -36,7 +36,7 @@ describe("PK-22 Query Library (src/query/)", () => {
     const siteFiltered = orderTimeline(
       siteItems.filter((item) =>
         siteMatches(item, {
-          theme: "fimi",
+          theme: "information_manipulation",
           from: 2022,
           to: 2025,
           query: "",
@@ -49,7 +49,7 @@ describe("PK-22 Query Library (src/query/)", () => {
     );
 
     const queryTimeline = engine.getTimeline({
-      theme: "fimi",
+      theme: "information_manipulation",
       from: 2022,
       to: 2025,
       pending: true,
@@ -63,6 +63,7 @@ describe("PK-22 Query Library (src/query/)", () => {
       siteFiltered.slice(0, QUERY_COMPLEXITY_LIMITS.maxLimit).map((i) => i.id),
     );
     expect(queryTimeline.pagination?.total).toBe(siteFiltered.length);
+    expect(siteFiltered.length).toBeGreaterThan(0);
 
     // Relationship / evidenceGraph parity
     const graph = evidenceGraph(siteModel);
@@ -253,7 +254,7 @@ describe("PK-22 Query Library (src/query/)", () => {
 });
 
 describe("PK-22 Thin MCP Server (packages/mcp/)", () => {
-  it("handles initialize, ping, notifications, and lists all 12 tools", () => {
+  it("handles initialize, ping, notifications, and lists every tool", () => {
     const init = handleJsonRpcMessage(engine, {
       jsonrpc: "2.0",
       id: 1,
@@ -290,6 +291,8 @@ describe("PK-22 Thin MCP Server (packages/mcp/)", () => {
       "get_methodology",
       "get_open_questions",
       "get_coverage",
+      "get_counterevidence",
+      "compare_dates",
     ]);
   });
 

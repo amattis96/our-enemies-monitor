@@ -16,6 +16,28 @@
     "it": "Lo afferma Paul Manafort nei fatti ammessi davanti alla corte federale di Washington il 14 settembre 2018 (causa 1:17-cr-00201, documento 423). L'atto dice che l'Hapsburg Group faceva lobbying per l'Ucraina e per le politiche del suo governo; nomina il presidente Yanukovych come committente della campagna più ampia di Manafort, non del gruppo in modo specifico. Yanukovych non era imputato in quel procedimento e l'atto non dimostra una regia russa. Al 29 dicembre 2026 non abbiamo trovato smentite specifiche.",
     "en": "This is stated by Paul Manafort in the facts he admitted before the federal court in Washington on 14 September 2018 (case 1:17-cr-00201, document 423). The filing says the Hapsburg Group lobbied for Ukraine and for its government's policies; it names President Yanukovych as a principal of Manafort's wider campaign, not of the group specifically. Yanukovych was not a defendant in that case and the filing does not show Russian direction. As of 29 December 2026 we found no specific denial."
   },
+  "person_claims": [
+    {
+      "id": "YANUKOVYCH",
+      "role": "public_function",
+      "legal_status": "not_applicable",
+      "asserted_by": "U.S. District Court for the District of Columbia (Statement of the Offenses and Other Acts, U.S. v. Manafort, Doc. 423)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2018-09-14",
+      "act_wording": "Doc. 423 §§2, 4: Manafort's general U.S. lobbying campaign (2006–2015) at the direction of the Government of Ukraine, President Viktor F. Yanukovych, the Party of Regions, and the Opposition Bloc; §§9–13: Hapsburg Group (2011–2014) secretly retained by Manafort to lobby in the United States and Europe on behalf of Ukraine and Government of Ukraine policies (including fall 2012 outreach to U.S. Senators regarding a Senate resolution critical of President Yanukovych's treatment of former Prime Minister Tymoshenko)",
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

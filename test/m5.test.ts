@@ -50,4 +50,30 @@ describe("M5 source audit and Fonte_09 reconciliation", () => {
     missing.fonte09_decisions.pop();
     expect(validateM5Audit(missing, dataset).join(" ")).toContain("missing Fonte_09 decision");
   });
+
+  it("lets two AI providers release a candidate, without a human approval", () => {
+    const publish = (id: string, notes: string[]) => ({
+      ...dataset,
+      events: dataset.events.map((e) =>
+        e.id === id
+          ? {
+              ...e,
+              timeline_status: "integrated" as const,
+              review: { ...e.review, status: "ai_verified" as const, notes },
+            }
+          : e,
+      ),
+    });
+    const note = (id: string, verifier: string) =>
+      `AI-Release: record=${id}; proposer=google/gemini-4-neon-medium; verifier=${verifier}; reviewed_head=${"a".repeat(40)}; date=2026-12-30; primary=WEB-EXT-005; crosscheck=WEB-EXT-006; risk=ordinary; basis=Both sources were reopened and state the fact; limits=The author of the intrusion is not known`;
+    const claude = "anthropic/claude-opus-5-6";
+    expect(validateM5Audit(audit, publish("EXT-010", [note("EXT-010", claude)]))).toEqual([]);
+    for (const data of [
+      publish("EXT-010", []),
+      publish("EXT-010", [note("EXT-010", "google/gemini-4-neon-high")]),
+      // Decided as part of EXT-006, not as an event of its own.
+      publish("EXT-007", [note("EXT-007", claude)]),
+    ])
+      expect(validateM5Audit(audit, data).join()).toContain("unverified candidate published");
+  });
 });

@@ -16,6 +16,28 @@
     "it": "Attribuzione Consiglio UE",
     "en": "EU Council attribution"
   },
+  "person_claims": [
+    {
+      "id": "MED",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "Consiglio dell'Unione europea",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2024-05-27",
+      "act_wording": "Regolamento di esecuzione (UE) 2024/1493 del Consiglio (voce 426 Voice of Europe S.R.O. e voce 1754 Viktor Medvedchuk): Voice of Europe è finanziata e diretta segretamente da Viktor Medvedchuk tramite il suo associato Artem Marchevskyi",
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "S00"

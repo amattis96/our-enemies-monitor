@@ -4,7 +4,7 @@ The [event release protocol](automation/EVENT_RELEASE.md) extends the event sche
 
 The [relationship release protocol](automation/RELATIONSHIP_RELEASE.md) does the same for relationships. `src/pipeline/relationship-release.ts` holds the note, the eligibility rules used by validation, publication gate and gateway, and the transition rules used by `pnpm data:diff`. `src/persons/signals.ts` recognizes what may concern a natural person. Graph edges, path steps, page CSVs, STIX and MCP results carry `review_status`, and the site shows one label wherever the relationship appears (`AiNotice`).
 
-The [batch release protocol](automation/BATCH_RELEASE.md) adds a route for programme branches with two AI providers. `src/model/release-note.ts` reads the one note shared by events, relationships and articles. `src/pipeline/batch-release.ts` holds branches, lists and sizes, `src/pipeline/article-release.ts` the article transition, `src/pipeline/source-independence.ts` the test that two sources are independent. Event, relationship and article pages, Markdown copies and MCP caveats name both providers (`releaseActors`).
+The [batch release protocol](automation/BATCH_RELEASE.md) adds a route for programme branches with two AI providers. `src/model/release-note.ts` reads the one note shared by events, relationships and articles. `src/pipeline/batch-release.ts` holds branches, lists and sizes, `src/pipeline/article-release.ts` the article transition, `src/pipeline/source-independence.ts` the test that two sources are independent. It reads the owners of publishers and the reprints from the editorial register (`src/pipeline/editorial-groups.ts`, `docs/audit/programme-2026-12/editori/`), also to limit the independent origins a person claim may declare. Event, relationship and article pages, Markdown copies and MCP caveats name both providers (`releaseActors`).
 
 Task cadences come only from `docs/automation/TASKS.md` (`src/runs/cadences.ts`). Daily acquisition outcomes come from the Delivery register (`src/runs/acquisition-days.ts`). `src/audit/readme.ts` generates the README blocks. Person pages are kept out of search engines and of the sitemap by `isSearchExcluded` in `src/site/page-metadata.ts`.
 
@@ -119,12 +119,15 @@ src/
   temporal/            Temporal model, as-of queries, append-only snapshot register (PK-05)
   security/            Material classes and provider guards, publication gateway, quarantine, workflow audit (PK-01)
   claims/              Canonical predicates, claim migration, provenance (PK-06)
-  retractions/         Corrections register, impact and containment policy (PK-07)
+  retractions/         Corrections register, impact and containment policy (PK-07). `kind` separates
+                       our mistakes, outside updates and changes of method on /rettifiche/;
+                       test/rectification.test.ts follows one withdrawal across every surface
   runs/                RunManifest schema, minimization, append-only store in docs/runs/manifests/,
                        missed-run detection (PK-08)
   discovery/           Queue state machine and file store in docs/discovery/, dormant hypotheses,
                        generators (shadow by default), backtest, leads & temporal paths
-                       (PK-09–11, PK-14, PK-27)
+                       (PK-09–11, PK-14, PK-27); structural.ts holds bridges, formal concepts,
+                       event hypergraph and verification queue, as questions without persons
   orchestration/       Task contract, component lifecycle, backpressure, devil's advocate (PK-12)
   briefs/              Briefs, false alarms and countermeasures (PK-13)
   engine/              ENGINE_VERSION, engine manifest and changelog (PK-08, PK-16)
@@ -137,7 +140,8 @@ src/
   statistics/          Observational pilot, adapters, sequential/spatial/experimental methods, Data Readiness Gate, backtesting & scenarios (PK-33..PK-38)
   cli/                 Entry points used by package scripts
 packages/
-  mcp/                 Read-only MCP server exposing public projection tools (PK-22)
+  mcp/                 Read-only MCP server exposing public projection tools (PK-22): 14 tools,
+                       stdio or loopback HTTP; same IDs as site and exports (programme-mcp.test.ts)
 test/                  Vitest suites; fixtures/ holds hand-authored test inputs
                        (Fonte_10.proposals.json, a faithful subset of PR #3)
 web/                   Astro portal
@@ -417,6 +421,22 @@ Limits: only pairs of the audit have a page (there is no arbitrary
 actor-to-actor search); a pair appears when a hypothesis or a public forbidden
 inference names it. Traces are not exported as JSON.
 
+## Episodes and dossiers (A6, N3)
+
+`docs/audit/episodes/registry.v1.json` (`src/editorial/episodes.ts`) groups the
+phases of one fact without editing the events, which stay frozen once released.
+An episode needs at least two phases and a record that already declares the link
+(`declared_by`, literal text, checked). Texts carry no record ID and no person;
+entries are `proposta` until a person reviews them. `pnpm validate` checks IDs,
+order, cited sources, the 40-word summary and any `episode` field of an event.
+
+`src/site/episodes.ts` projects `/fascicoli/` and `/fascicoli/<EP-ID>/` (IT/EN,
+JSON-LD `Report`, `/fascicoli/<EP-ID>.md`): a page exists only with two public
+phases, and a statement resting on a withheld record or source is dropped. «Che
+cosa sapevamo allora» uses the date of the archived source document or a receipt,
+never the publication date. Without an `outcome` phase the dossier stays open.
+Event pages link their dossier. Dossiers are not in `data/v1`.
+
 ## Investigative views (B19)
 
 FABLE C §§5.3–5.4, 8.3, built only on data and vocabularies that already exist.
@@ -494,7 +514,8 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   the ID and never list each other, so a public phase cannot name a withheld
   one. Optional `techniques[]` `{ framework, framework_version, code, basis }`,
   where `basis` separates a technique named by a source from a project
-  classification.
+  classification; `pnpm validate` accepts only active codes of
+  `docs/taxonomies/manifest.v1.json` ([rules](taxonomies/CODING.md)).
 - **Entity:** `kind` (`state`, `institution`, `person`, `organization`,
   `company`, `asset`), name, original domain, `country` (ISO code, set for
   states only).
@@ -506,8 +527,11 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   `{ canonical_predicate, inverted, mapping_version, unmapped_reason }`, the
   reading of the original predicate in the taxonomy of
   `src/claims/canonical-predicates.ts` (non-forcing rules included), with a
-  reason when no predicate is faithful; `valid_from_absence`, why
-  `valid_from` is null; `person_claims[]`, one `PersonClaimSchema`
+  reason when no predicate is faithful (taxonomy 1.1.0 keeps accusation,
+  formal charge, attribution and conviction apart and adds target, topic,
+  issuer, place and sanction; endpoint kinds are validated in the canonical
+  direction); `valid_from_absence`, why `valid_from` is null (coverage in
+  `/copertura/`, rules in [CODING.md](taxonomies/CODING.md)); `person_claims[]`, one `PersonClaimSchema`
   (`src/model/person-claim.ts`) per natural person, whose `id` is the subject
   or object of the relationship. The schema only records these facts: the
   [person guard](automation/PERSON_GUARD.md) takes the publication decision.
@@ -559,14 +583,14 @@ Every record also carries:
   normalization. Events have two entries (timeline row and graph node row).
   Records added later by editors may have an empty list;
 - `review`: `{ status, notes, translations? }` with status
-  `imported_unreviewed`, `needs_review` or `reviewed`; events, entities and
-  relationships also accept `ai_verified` (AI verification, never human
+  `imported_unreviewed`, `needs_review` or `reviewed`; events, entities,
+  relationships and hypotheses also accept `ai_verified` (AI verification, never human
   approval). It is published only under a release protocol: incremental
   events ([rules](automation/EVENT_RELEASE.md)) and relationships without
   natural persons ([rules](automation/RELATIONSHIP_RELEASE.md)), singly or in a
-  [batch](automation/BATCH_RELEASE.md). The gate
-  withholds every other `ai_verified` relationship and every entity, with its
-  own reason in `withheld.json`.
+  [batch](automation/BATCH_RELEASE.md), and entities and hypotheses in a batch
+  (`src/pipeline/record-release.ts`). The gate withholds every other
+  `ai_verified` record, with its own reason in `withheld.json`.
   `translations.en` =
   `{ status: machine | reviewed, source_hash, target_hash }`, where the hashes
   fingerprint the Italian source and English target texts respectively.
@@ -878,6 +902,8 @@ index per language from `<html lang>`.
 | `/network/` | Evidence board island over `/data/v1/graph.json` with a build-time layout (`src/site/board-layout.ts`): filter by relation group and evidence level (E1 double, E2 solid, E3 dashed, E4 dotted thread); participation off by default; semantic zoom; drag; case-file drawer enters from the bottom below 760 px and from the right at wider widths, with internal scrolling for long content; drawer and List view show full localized caveats under each relationship, also included in SVG thread titles; `?focus=<ID>` deep link |
 | `/network/hypotheses/` | Separate hypotheses board over `/data/v1/hypotheses-graph.json`, red dash-dot threads only, labeled as non-factual |
 | `/atlas/` | One map with Europe/World switch, zoom and pan (zoom anchored on the pointer or pinch centre, proportional ⌘/Ctrl + wheel and trackpad pinch, animated button and `+`/`-`/`0` key steps, one-finger page scroll until zoomed then one-finger pan, two-finger pinch on touch; country codes keep their on-screen size and hide when the map is drawn too small to read them), country panel (`#CODE` deep link), "outside the map" tray of supranational geographies; sortable country table separating events located in the country from the literal roles of the state in events |
+| `/` | Opens with three questions (`src/site/home-questions.ts`): dependencies, public events of the last 30 days, corrections. Answers come from the public model and the corrections register; a question without data is dropped |
+| `/paesi/`, `/paesi/<ISO code>/` | The 27 EU member states (`src/site/countries.ts`, list in `src/pipeline/baseline/places.ts`), alphabetical, no ranking or compared counts: located public events, institutional responses (editorial themes `eu_nato_response` and `justice`, or the State as `ISSUER`/`SANCTIONING_AUTHORITY`), exposures as EU or world values only, and one of four coverage states. `observed_zero` and `source_unreachable` need an entry in `COUNTRY_SEARCHES` backed by a stored run manifest; there is none today, so a country without public events is `not_observed` and one with events `insufficient_coverage`. Bilingual Markdown alternates at `/paesi/<ISO code>.md` and `/paesi/index.md` |
 | `/dependencies/` | Filiera of rare-earth magnets and gas before/after (B19), then exposure cards: measures with qualifier and period, what each value measures, consequence; no cross-comparison chart and no index |
 | `/hypotheses/`, `/hypotheses/<id>/` | Register by priority, detail with limits and evidence needed; «Inference limits» section with the flagged shortest public path(s) and linked forbidden inferences (B15) |
 | `/trace/`, `/trace/<ID>/` | Ordered shortest public path between the ends of each hypothesis pair, with caveats, interruptions, open hypotheses and «what this trace does not say» (B16) |

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Dataset } from "../src/model/index.ts";
+import { aiEventEligible } from "../src/pipeline/event-release.ts";
 import { readDataFiles } from "../src/pipeline/load.ts";
 import { repoPath } from "../src/pipeline/paths.ts";
 import { validateDataFiles } from "../src/pipeline/validate.ts";
@@ -19,12 +20,13 @@ const range = (prefix: string, from: number, to: number, width = 3) =>
   );
 
 describe("Fonte_09 incremental import", () => {
-  it("keeps the 30 OEM26 items as pending, unreviewed events without provenance", () => {
+  it("keeps the 30 OEM26 items pending, or released by two AI providers, without provenance", () => {
     const events = range("EXT-", 5, 34).map((id) => dataset.events.find((e) => e.id === id));
     expect(events.every((e) => e !== undefined)).toBe(true);
     for (const event of events) {
-      expect(event?.timeline_status).toBe("pending_integration");
-      expect(event?.review.status).toBe("needs_review");
+      const released = event !== undefined && aiEventEligible(event, dataset.sources);
+      expect(event?.timeline_status).toBe(released ? "integrated" : "pending_integration");
+      expect(event?.review.status).toBe(released ? "ai_verified" : "needs_review");
       expect(event?.provenance).toEqual([]);
       expect(event?.sources).toContain("S09");
       expect(event?.evidence_level).not.toBe("E5");

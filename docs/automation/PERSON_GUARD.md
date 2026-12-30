@@ -27,6 +27,7 @@ The facts are in `person_claims` of the relationship, one entry per person.
 
 - A record that is not original and has no `person_claims` for each of its persons is held.
 - **Two providers:** `proposer` and `verifier` are compared as providers of the closed list in `src/model/release-note.ts`. Two models of one provider count as one. An unknown name does not count.
+- **Two origins** are required for a conduct described by inquiries. A victim or target is blamed for nothing: one named origin is enough.
 - **Links deduced from the graph** fail `pnpm validate`. If one still arrives, it is removed before anything is counted.
 
 ## Withheld person

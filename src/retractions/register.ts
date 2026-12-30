@@ -32,9 +32,20 @@ export const RetractionEntryStatusSchema = z
 
 export type RetractionEntryStatus = z.infer<typeof RetractionEntryStatusSchema>;
 
+/** Why a published statement changed: only the first one is our mistake. */
+export const CORRECTION_KINDS = ["oem_error", "external_update", "method_change"] as const;
+export type CorrectionKind = (typeof CORRECTION_KINDS)[number];
+
 export const RetractionEntrySchema = z.strictObject({
   id: RetractionIdSchema.describe("Stable retraction entry ID."),
-  source_id: z.string().min(1).describe("Identifier of the retracted or contested source."),
+  kind: z
+    .enum(CORRECTION_KINDS)
+    .describe("Whether OEM was wrong, the outside facts changed, or the method changed."),
+  source_id: z
+    .string()
+    .min(1)
+    .nullable()
+    .describe("Identifier of the retracted or contested source; null for a change of method."),
   level: RetractionLevelSchema.describe("Severity level of the retraction."),
   action: ResponseActionSchema.describe(
     "Response action mandated by the tiered policy for this level.",
@@ -46,6 +57,10 @@ export const RetractionEntrySchema = z.strictObject({
     .string()
     .min(1)
     .describe("ISO-8601 date or timestamp when the retraction was recorded."),
+  resolved_at: z.iso
+    .date()
+    .nullable()
+    .describe("Day the correction was completed on every surface; null while it is open."),
   reason: z.string().min(1).describe("Documented reason for the retraction or correction."),
   before: z
     .record(z.string(), z.unknown())
@@ -129,6 +144,11 @@ export function validateRetractionRegister(register: RetractionRegister): string
     }
     seenIds.add(entry.id);
 
+    if ((entry.source_id === null) !== (entry.kind === "method_change"))
+      errors.push(`Entry ${entry.id}: only a change of method has no source.`);
+    if ((entry.resolved_at === null) !== (entry.status !== "resolved"))
+      errors.push(`Entry ${entry.id}: a resolution date goes with the resolved status only.`);
+
     const expected = responseForLevel(entry.level);
     if (entry.action !== expected.action) {
       errors.push(
@@ -151,7 +171,9 @@ export function validateRetractionRegister(register: RetractionRegister): string
 
 export type AppendRetractionInput = {
   id: string;
-  source_id: string;
+  kind?: CorrectionKind;
+  source_id: string | null;
+  resolved_at?: string | null;
   level: RetractionLevel;
   status?: RetractionEntryStatus;
   recorded_at: string;
@@ -177,11 +199,13 @@ export function appendRetractionEntry(
   const rule = responseForLevel(input.level);
   const entry: RetractionEntry = RetractionEntrySchema.parse({
     id: input.id,
+    kind: input.kind ?? "external_update",
     source_id: input.source_id,
     level: input.level,
     action: rule.action,
     status: input.status ?? (rule.suspend_controlled_projections ? "contained" : "open"),
     recorded_at: input.recorded_at,
+    resolved_at: input.resolved_at ?? null,
     reason: input.reason,
     before: input.before,
     after: input.after,

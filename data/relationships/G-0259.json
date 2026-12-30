@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "SHOR",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "Consiglio dell'Unione europea",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2026-06-15",
+      "act_wording": "Decisione (PESC) 2026/1357 e Regolamento (UE) 2026/1358 del 15 giugno 2026 (nel regime Decisione 2023/891 prorogato al 29 aprile 2027): attribuzione di reti collegate a Ilan Shor ed Evrazia in azioni destabilizzanti legate alle elezioni parlamentari moldave del settembre 2025",
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S01",

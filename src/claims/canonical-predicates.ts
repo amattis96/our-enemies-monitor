@@ -16,6 +16,12 @@ import {
  * - co-presence != collaboration
  * - accusation != commission
  * - political_support != coordination
+ * - accusation, formal charge, attribution and conviction are four different statements
+ * - being the target, the place or the topic of an act is not a role in it
+ *
+ * Direction: every predicate reads subject -> object as a sentence. A record that
+ * states it the other way round (`OFAC SANCTIONING_AUTHORITY TL-0014`) keeps its
+ * endpoints and sets `predicate_mapping.inverted`.
  *
  * Relationships with `classification_status === "unmapped"` (or `"needs_review"`)
  * are excluded from automatic inferences until reviewed.
@@ -30,7 +36,8 @@ export type PredicateDirection = (typeof PREDICATE_DIRECTIONS)[number];
 export const NODE_KINDS = [...ENTITY_KINDS, "event"] as const;
 export type NodeKind = EntityKind | "event";
 
-export const MAPPING_VERSION = "1.0.0";
+/** 1.1.0: target, topic, issuer, place, sanction; formal charge, attribution and conviction apart. */
+export const MAPPING_VERSION = "1.1.0";
 
 export type CanonicalPredicateSpec = {
   readonly id: string;
@@ -105,9 +112,29 @@ export const CANONICAL_PREDICATE_TAXONOMY = {
     id: "ACCUSED_OF",
     direction: "directed",
     allowed_subjects: ALL_ACTORS,
-    allowed_objects: ALL_NODES,
+    // Only an act: with an actor here, "authority accuses actor" would pass read backwards.
+    allowed_objects: ["event"],
     relation_group: "institutional",
-    description: "Formal or public accusation/allegation; does not establish commission.",
+    description:
+      "The subject is the accused and the object is the alleged act, never the accuser. Public accusation without a formal charge; does not establish commission.",
+  },
+  CHARGED_WITH: {
+    id: "CHARGED_WITH",
+    direction: "directed",
+    allowed_subjects: ALL_ACTORS,
+    allowed_objects: ["event"],
+    relation_group: "institutional",
+    description:
+      "The subject is the person or body formally charged, the object the act or the proceeding. A charge is not a conviction.",
+  },
+  CONVICTED_OF: {
+    id: "CONVICTED_OF",
+    direction: "directed",
+    allowed_subjects: ALL_ACTORS,
+    allowed_objects: ["event"],
+    relation_group: "institutional",
+    description:
+      "The subject was convicted by a court for the object. Requires E1; the instance and any appeal belong in the caveat.",
   },
   COMMISSIONED: {
     id: "COMMISSIONED",
@@ -139,7 +166,17 @@ export const CANONICAL_PREDICATE_TAXONOMY = {
     allowed_subjects: ["state", "institution"],
     allowed_objects: ALL_NODES,
     relation_group: "institutional",
-    description: "Attribution issued by an authority; distinct from judicially established fact.",
+    description:
+      "The subject is the authority that attributes, never the attributed actor; distinct from judicially established fact.",
+  },
+  ATTRIBUTED_TO: {
+    id: "ATTRIBUTED_TO",
+    direction: "directed",
+    allowed_subjects: ["event"],
+    allowed_objects: ALL_ACTORS,
+    relation_group: "institutional",
+    description:
+      "The object is the actor an authority holds responsible for the act in the subject; not a charge and not a conviction.",
   },
   SUPPLIED: {
     id: "SUPPLIED",
@@ -148,6 +185,49 @@ export const CANONICAL_PREDICATE_TAXONOMY = {
     allowed_objects: ALL_ACTORS,
     relation_group: "economic_dependency",
     description: "Provision of goods, energy, raw materials, or technology.",
+  },
+  TARGETED: {
+    id: "TARGETED",
+    direction: "directed",
+    allowed_subjects: ALL_NODES,
+    allowed_objects: ALL_ACTORS,
+    relation_group: "security_intelligence",
+    description:
+      "The object is the target stated by the source; it gives the target no active role and does not state damage.",
+  },
+  ABOUT: {
+    id: "ABOUT",
+    direction: "directed",
+    allowed_subjects: ["event"],
+    allowed_objects: ALL_ACTORS,
+    relation_group: "context",
+    description: "The act or document deals with the object; it states no role or responsibility.",
+  },
+  ISSUED_BY: {
+    id: "ISSUED_BY",
+    direction: "directed",
+    allowed_subjects: ["event", "asset"],
+    allowed_objects: ["state", "institution", "organization"],
+    relation_group: "institutional",
+    description:
+      "The act or document was issued by the object, which answers for its content only.",
+  },
+  LOCATED_IN: {
+    id: "LOCATED_IN",
+    direction: "directed",
+    allowed_subjects: ["event", "organization", "company", "asset"],
+    allowed_objects: ["state", "asset"],
+    relation_group: "context",
+    description: "Place of the act or asset; never the responsibility of the place.",
+  },
+  SANCTIONED_BY: {
+    id: "SANCTIONED_BY",
+    direction: "directed",
+    allowed_subjects: ALL_NODES,
+    allowed_objects: ["state", "institution"],
+    relation_group: "institutional",
+    description:
+      "The object is the authority that adopted the restrictive measure or designation in the subject; an administrative measure is not a conviction.",
   },
 } as const satisfies Record<string, CanonicalPredicateSpec>;
 
@@ -166,7 +246,11 @@ export type NonForcingRuleId =
   | "funding_not_control"
   | "copresence_not_collaboration"
   | "accusation_not_commission"
-  | "political_support_not_coordination";
+  | "political_support_not_coordination"
+  | "attribution_not_judgment"
+  | "charge_not_conviction"
+  | "sanction_not_conviction"
+  | "place_or_target_not_role";
 
 export type NonForcingRule = {
   readonly id: NonForcingRuleId;
@@ -200,6 +284,38 @@ export const NON_FORCING_RULES: readonly NonForcingRule[] = [
     sourcePattern: /^(POLITICAL_SUPPORT|POLITICALLY_SUPPORT|ENDORS|SOSTEGNO_POLITICO|APPOGGIO)/i,
     forbiddenTargets: ["COORDINATED_WITH", "COMMISSIONED", "CONTROLLED"],
     reason: "Political support does not imply operational coordination.",
+  },
+  {
+    id: "charge_not_conviction",
+    sourcePattern: /(^|_)(ACCUS|ALLEG|INDICT|CHARG|SUSPECT|INCRIMIN|IMPUTA|INDAGA|INVESTIGAT)/i,
+    forbiddenTargets: ["CONVICTED_OF"],
+    reason: "An accusation, an investigation or a charge is not a conviction.",
+  },
+  {
+    id: "attribution_not_judgment",
+    sourcePattern: /(^|_)(ATTRIBU|INDICAT[OA])/i,
+    forbiddenTargets: ["CHARGED_WITH", "CONVICTED_OF"],
+    reason: "An institutional attribution is neither a formal charge nor a conviction.",
+  },
+  {
+    id: "sanction_not_conviction",
+    sourcePattern: /(^|_)(SANCTION|SANZION)/i,
+    forbiddenTargets: ["CHARGED_WITH", "CONVICTED_OF"],
+    reason: "An administrative sanction is neither a formal charge nor a conviction.",
+  },
+  {
+    id: "place_or_target_not_role",
+    sourcePattern: /^(LOCATION|TARGET|INITIAL_TARGET|TOPIC_OF)/i,
+    forbiddenTargets: [
+      "PARTICIPATED_IN",
+      "ATTRIBUTED_TO",
+      "ACCUSED_OF",
+      "CHARGED_WITH",
+      "CONVICTED_OF",
+      "COMMISSIONED",
+      "CONTROLLED",
+    ],
+    reason: "Being the place, the target or the topic of an act is not a role in it.",
   },
 ];
 
@@ -273,6 +389,14 @@ const EXACT_ORIGINAL_TO_CANONICAL: Record<
   COORDINATED_WITH: { canonical: "COORDINATED_WITH", note: null },
   ATTRIBUTED_BY_AUTHORITY: { canonical: "ATTRIBUTED_BY_AUTHORITY", note: null },
   SUPPLIED: { canonical: "SUPPLIED", note: null },
+  TARGETED: { canonical: "TARGETED", note: "Target only; no active role." },
+  ABOUT: { canonical: "ABOUT", note: "Topic only; no role." },
+  ISSUED_BY: { canonical: "ISSUED_BY", note: null },
+  LOCATED_IN: { canonical: "LOCATED_IN", note: "Place only; never responsibility." },
+  SANCTIONED_BY: { canonical: "SANCTIONED_BY", note: "Administrative measure only." },
+  CHARGED_WITH: { canonical: "CHARGED_WITH", note: "Formal charge only; not a conviction." },
+  ATTRIBUTED_TO: { canonical: "ATTRIBUTED_TO", note: "Attribution only; not a judgment." },
+  CONVICTED_OF: { canonical: "CONVICTED_OF", note: null },
 };
 
 /**
@@ -358,11 +482,23 @@ export function classifyPredicate(
     };
   }
 
+  return unmappedPredicate(
+    originalPredicate,
+    version,
+    options?.needsReview ? "needs_review" : "unmapped",
+  );
+}
+
+function unmappedPredicate(
+  originalPredicate: string,
+  version: string,
+  status: "unmapped" | "needs_review" = "unmapped",
+): PredicateMappingRecord {
   return {
     original_predicate: originalPredicate,
     canonical_predicate: null,
     mapping_version: version,
-    classification_status: options?.needsReview ? "needs_review" : "unmapped",
+    classification_status: status,
     direction: null,
     allowed_subjects: [],
     allowed_objects: [],
@@ -418,7 +554,8 @@ export function isEligibleForAutomaticInference(mapping: PredicateMappingRecord)
   return mapping.classification_status === "mapped" && mapping.canonical_predicate !== null;
 }
 
-export type RelationshipLike = Pick<Relationship, "id" | "predicate" | "relation_class">;
+export type RelationshipLike = Pick<Relationship, "id" | "predicate" | "relation_class"> &
+  Partial<Pick<Relationship, "predicate_mapping">>;
 
 export type MappedRelationship<T extends RelationshipLike = RelationshipLike> = {
   relationship: T;
@@ -433,13 +570,61 @@ export function filterRelationshipsForInference<T extends RelationshipLike>(
   return items.filter((item) => isEligibleForAutomaticInference(item.mapping));
 }
 
-/** Helper to attach default classification metadata to a Relationship without forcing unknown predicates. */
+/**
+ * Classification of a relationship: the reading recorded in `predicate_mapping`
+ * when there is one, else the exact-match table. Unknown predicates are never forced.
+ */
 export function classifyRelationship<T extends RelationshipLike = RelationshipLike>(
   relationship: T,
 ): MappedRelationship<RelationshipLike> {
+  const recorded = relationship.predicate_mapping;
   return {
     relationship,
-    mapping: classifyPredicate(relationship.predicate),
+    mapping: recorded
+      ? recorded.canonical_predicate
+        ? classifyPredicate(relationship.predicate, {
+            overrideCanonical: recorded.canonical_predicate,
+            mappingVersion: recorded.mapping_version,
+          })
+        : unmappedPredicate(relationship.predicate, recorded.mapping_version)
+      : classifyPredicate(relationship.predicate),
     relation_group: RELATION_CLASS_GROUP[relationship.relation_class],
   };
+}
+
+/**
+ * The relationship as its canonical predicate reads it: endpoints swapped when the
+ * original states it the other way round. For algorithms only; records never change.
+ */
+export function canonicalDirection<
+  T extends Pick<Relationship, "subject" | "object"> &
+    Partial<Pick<Relationship, "predicate_mapping">>,
+>(relationship: T): T {
+  return relationship.predicate_mapping?.inverted
+    ? { ...relationship, subject: relationship.object, object: relationship.subject }
+    : relationship;
+}
+
+/** Problems of the recorded mapping of one relationship, given the kind of its endpoints. */
+export function recordedMappingProblems(
+  relationship: Pick<
+    Relationship,
+    "id" | "predicate" | "relation_class" | "subject" | "object" | "evidence_level"
+  > &
+    Partial<Pick<Relationship, "predicate_mapping">>,
+  kindOf: (id: string) => NodeKind | undefined,
+): string[] {
+  const canonical = relationship.predicate_mapping?.canonical_predicate;
+  if (!canonical) return [];
+  const { subject, object } = canonicalDirection(relationship);
+  const subjectKind = kindOf(subject);
+  const objectKind = kindOf(object);
+  if (!subjectKind || !objectKind) return [];
+  const problems = validatePredicateMapping(classifyRelationship(relationship).mapping, {
+    subjectKind,
+    objectKind,
+  });
+  if (canonical === "CONVICTED_OF" && relationship.evidence_level !== "E1")
+    problems.push(`${relationship.predicate}: CONVICTED_OF requires evidence level E1`);
+  return problems;
 }
