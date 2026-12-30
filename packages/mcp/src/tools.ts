@@ -7,6 +7,7 @@ import {
   THEMES,
 } from "../../../src/model/vocabularies.ts";
 import {
+  COMPARE_BASES,
   EvidenceDepthSchema,
   QUERY_COMPLEXITY_LIMITS,
   QueryCollectionSchema,
@@ -179,6 +180,31 @@ export const PaginationOnlyInputSchema = z.strictObject({
   limit: LimitSchema.optional(),
 });
 
+const DaySchema = z.iso.date();
+
+export const GetCounterevidenceInputSchema = z.strictObject({
+  id: z.string().min(1).describe("Public event, entity, relationship or hypothesis ID."),
+  offset: OffsetSchema.optional(),
+  limit: LimitSchema.optional(),
+});
+
+export const CompareDatesInputSchema = z.strictObject({
+  from: DaySchema.describe("First day (YYYY-MM-DD). Its own changes are not included."),
+  to: DaySchema.describe("Second day (YYYY-MM-DD), included. Must be later than from."),
+  basis: z
+    .enum(COMPARE_BASES)
+    .optional()
+    .describe(
+      "archive (default): records added or edited in the Git archive. event_dates: events that began in the interval.",
+    ),
+  collections: z
+    .array(QueryCollectionSchema)
+    .optional()
+    .describe("Restrict the comparison to these public collections."),
+  offset: OffsetSchema.optional(),
+  limit: LimitSchema.optional(),
+});
+
 export const EmptyInputSchema = z.strictObject({});
 
 export type McpToolDefinition = {
@@ -192,7 +218,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: "search_records",
     description:
-      "Search public OEM records (events, entities, relationships, hypotheses, sources, exposures) with filters, pagination, sources, and caveats.",
+      "Search public OEM records (events, entities, relationships, hypotheses, sources, exposures) with filters, pagination, sources, and caveats. A period selects events that overlap it; get_timeline selects those that start in it, as the site does.",
     schema: SearchRecordsInputSchema,
     execute: (engine, args) => engine.searchRecords(SearchRecordsInputSchema.parse(args)),
   },
@@ -215,7 +241,8 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
   },
   {
     name: "get_case",
-    description: "Retrieve a public editorial case and its public claims by case ID.",
+    description:
+      "Retrieve a published editorial case and its claims by case ID. Cases still to be reviewed are not published.",
     schema: GetCaseInputSchema,
     execute: (engine, args) => engine.getCase(GetCaseInputSchema.parse(args).id),
   },
@@ -289,6 +316,23 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
       return engine.getCoverage();
     },
   },
+  {
+    name: "get_counterevidence",
+    description:
+      "Retrieve what the public records state against a record or to limit it: denials, limiting caveats, forbidden inferences, known issues and open limits. An empty list does not mean that none exists.",
+    schema: GetCounterevidenceInputSchema,
+    execute: (engine, args) => {
+      const parsed = GetCounterevidenceInputSchema.parse(args);
+      return engine.getCounterevidence(parsed.id, parsed.offset, parsed.limit);
+    },
+  },
+  {
+    name: "compare_dates",
+    description:
+      "Compare two days: public records added or edited in the archive between them, or events that began between them. Recording dates and event dates are never mixed.",
+    schema: CompareDatesInputSchema,
+    execute: (engine, args) => engine.compareDates(CompareDatesInputSchema.parse(args)),
+  },
 ];
 
 export function listMcpTools() {
@@ -311,25 +355,11 @@ export function callMcpTool(engine: QueryEngine, name: string, args: unknown = {
   }
   try {
     const result = tool.execute(engine, args ?? {});
-    if (result === null) {
-      return {
-        isError: false,
-        content: [
-          {
-            type: "text" as const,
-            text: JSON.stringify({
-              found: false,
-              message: "Record not found in the public OEM projection.",
-              snapshot: engine.snapshot,
-              staleness: engine.checkStaleness(),
-            }),
-          },
-        ],
-      };
-    }
     return {
       isError: false,
-      content: [{ type: "text" as const, text: JSON.stringify(result, null, 2) }],
+      content: [
+        { type: "text" as const, text: JSON.stringify(result ?? engine.notFound(), null, 2) },
+      ],
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
