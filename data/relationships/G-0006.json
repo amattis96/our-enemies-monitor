@@ -3,11 +3,18 @@
   "subject": "RU",
   "predicate": "APPARATO_STATALE",
   "object": "EW841",
+  "predicate_mapping": {
+    "canonical_predicate": "CONTROLLED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "operational",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
   "valid_from": null,
+  "valid_from_absence": "not_stated_by_source",
   "valid_to": null,
   "primary_url": null,
   "caveat": null,

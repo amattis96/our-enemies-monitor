@@ -3,6 +3,12 @@
   "subject": "RU",
   "predicate": "SOSTEGNO_OPERAZIONI_FAVORITE_DA",
   "object": "SHOR",
+  "predicate_mapping": {
+    "canonical_predicate": "FUNDED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "financial",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
@@ -10,6 +16,7 @@
     "TL-0053"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://eur-lex.europa.eu/eli/dec/2023/891/2026-06-15/eng",
   "caveat": {

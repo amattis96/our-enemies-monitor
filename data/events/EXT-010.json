@@ -1,7 +1,7 @@
 {
   "id": "EXT-010",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-07",
     "end": null,
@@ -41,13 +41,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "Fonte_09 OEM26-006, update type NEW_EVIDENCE. Evidence level of the main link per Fonte_09: E1 conferma aziendale; autore E4.",
       "Themes, places and the single evidence_level (the lower of any pair given) were assigned editorially from the Fonte_09 text.",
       "The date is that of the disclosure (7 November); the intrusion dates from 17 October per ANSA.",
       "The company's own statement was not acquired; the sources are press reports.",
-      "Forbidden edge: Russian state ordering the BBT SE intrusion."
+      "Forbidden edge: Russian state ordering the BBT SE intrusion.",
+      "AI-Release: record=EXT-010; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=3534a6eb683ab979f696ffc04cf0fd6f3b232676; date=2026-12-30; primary=WEB-EXT-016; crosscheck=WEB-EXT-017; risk=ordinary; basis=Reopened RaiNews Trento (WEB-EXT-016) and la Repubblica (WEB-EXT-017), both HTTP 200, confirming 7 Nov 2026 BBT SE disclosure of 17 Oct cyber intrusion on Brenner Base Tunnel servers; limits=Corporate disclosure confirms intrusion without impact on tunnel works, threat actor and full forensic report remain unpublished"
     ],
     "translations": {
       "en": {

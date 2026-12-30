@@ -3,6 +3,12 @@
   "subject": "FR",
   "predicate": "HA_CONFERMATO_PERSONALE_MILITARE_IN",
   "object": "UA",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "military",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",

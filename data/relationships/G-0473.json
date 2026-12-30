@@ -3,6 +3,12 @@
   "subject": "EXT-050",
   "predicate": "E_ATTRIBUITO_DALL_INTELLIGENCE_DANESE_A",
   "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_TO",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "intelligence",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
@@ -10,6 +16,7 @@
     "EXT-050"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://pet.dk/en/about-pet/news-list/russia-uses-danish-criminal-networks-in-assassination-attempt-on-danish-soil/2026/11/20",
   "caveat": {

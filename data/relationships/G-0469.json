@@ -3,6 +3,12 @@
   "subject": "EXT-045",
   "predicate": "COMPRENDE_DESIGNAZIONI_LEGATE_A",
   "object": "SHADOW",
+  "predicate_mapping": {
+    "canonical_predicate": "ABOUT",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "legal",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
