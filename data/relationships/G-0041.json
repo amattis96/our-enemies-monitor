@@ -16,6 +16,28 @@
     "it": "MI5 Interference Alert",
     "en": "MI5 Interference Alert"
   },
+  "person_claims": [
+    {
+      "id": "LEE",
+      "role": "institutionally_attributed",
+      "legal_status": "not_applicable",
+      "asserted_by": "MI5 (Security Service del Regno Unito), richiamato nella Rycroft Review (2026) e in [2024] UKIPTrib 7",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2022-01-13",
+      "act_wording": "MI5 Interference Alert (13 gennaio 2022, richiamato nella Rycroft Review §24 e in [2024] UKIPTrib 7 §6): facilitazione di donazioni politiche nel Regno Unito per conto di cittadini stranieri al fine di influenzare occultamente esponenti politici; nessuna condanna penale",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

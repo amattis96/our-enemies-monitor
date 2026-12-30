@@ -17,6 +17,28 @@
     "it": "Non dimostra denaro Kerimov verso SpaceX",
     "en": "Does not demonstrate Kerimov money going to SpaceX"
   },
+  "person_claims": [
+    {
+      "id": "SOB",
+      "role": "documented_activity",
+      "legal_status": "not_applicable",
+      "asserted_by": "ProPublica (18 giugno 2026; rinvio indiretto senza nominare testualmente GVA Capital)",
+      "link_origin": "source_stated",
+      "basis": "independent_reporting",
+      "independent_origins": 0,
+      "act_date": "2026-06-18",
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

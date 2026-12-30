@@ -1,10 +1,17 @@
 import { isDeepStrictEqual } from "node:util";
-import { Event, type Relationship, releaseNote, type Source } from "../model/index.ts";
+import {
+  type Entity,
+  Event,
+  type Hypothesis,
+  type Relationship,
+  releaseNote,
+  type Source,
+} from "../model/index.ts";
 import { type PersonIndex, possibleNames } from "../persons/signals.ts";
 import { releaseBatch } from "./batch-release.ts";
 import type { Flag } from "./diff.ts";
 import type { DataFile } from "./load.ts";
-import { independentSources } from "./source-independence.ts";
+import { editorialRelation, independentSources } from "./source-independence.ts";
 import { localizedTexts, translationProblem } from "./translations.ts";
 
 const marker =
@@ -93,7 +100,7 @@ export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
 export function onlyAddsMachineEnglish(
   before: string,
   after: string,
-  schema: typeof Event | typeof Relationship = Event,
+  schema: typeof Event | typeof Relationship | typeof Entity | typeof Hypothesis = Event,
 ): boolean {
   const old = schema.parse(JSON.parse(before));
   const next = schema.parse(JSON.parse(after));
@@ -119,18 +126,35 @@ function reachesPerson(e: Event, persons: PersonIndex): boolean {
   );
 }
 
+export const GROUP_PROBLEMS = {
+  same: "The two sources belong to one editorial group: they count once",
+  unknown:
+    "The editorial group of a source is unknown: it is not an independent confirmation (docs/audit/programme-2026-12/editori/)",
+} as const;
+
+/** Relation between the groups of the two sources of the note. */
+function sourceGroups(e: Event, sources: ReadonlyMap<string, Source>, batch: boolean) {
+  const receipt = batch ? batchEventReceipt(e) : eventReceipt(e);
+  const [primary, other] = [receipt?.primary, receipt?.other].map((id) => sources.get(id ?? ""));
+  return primary && other ? editorialRelation(primary, other) : "unknown";
+}
+
 export type EventReleaseContext = {
   persons: PersonIndex;
   /** Reasons why the released record is still not public. */
   withheld: (id: string) => readonly string[];
 };
 
-/** Transition rules, checked on the diff. A batch branch needs `context`. */
+/**
+ * Transition rules, checked on the diff. A batch branch needs `context`.
+ * `before` and `after` hold changed records only; `allSources` is the whole register.
+ */
 export function releaseFlags(
   branch: string,
   touched: string[],
   before: DataFile[],
   after: DataFile[],
+  allSources: readonly Source[],
   at: (sha: string, path: string) => string | null,
   context?: EventReleaseContext,
 ): Flag[] {
@@ -190,6 +214,7 @@ export function releaseFlags(
       : null;
   };
 
+  const sources = new Map(allSources.map((s) => [s.id, s]));
   const flags: Flag[] = [];
   let released = false;
   for (const file of after) {
@@ -200,6 +225,11 @@ export function releaseFlags(
     const next = Event.parse(raw);
     const message = problem(file, next);
     if (message) flags.push(blocked(next.id, message));
+    const groups = message ? "distinct" : sourceGroups(next, sources, batch !== null);
+    if (groups === "same" || (groups === "unknown" && batch))
+      flags.push(blocked(next.id, GROUP_PROBLEMS[groups]));
+    else if (groups === "unknown")
+      flags.push({ id: next.id, severity: "attention", message: GROUP_PROBLEMS[groups] });
     // Persons absent from the graph: only a reader can tell them from places and bodies.
     const texts = [next.title.it, next.description.it, next.evidence_note?.it ?? ""];
     const names = batch ? [...new Set(texts.flatMap(possibleNames))] : [];

@@ -291,3 +291,32 @@ export function migrateTechniqueIds(
 
   return { resolved_ids, migrated, unclassifiable };
 }
+
+/**
+ * Problems of the technique codes of one event (rules in docs/taxonomies/CODING.md):
+ * the code exists in the manifest, is active, and was read from the registered version.
+ */
+export function techniqueProblems(
+  manifest: TaxonomyManifest,
+  techniques: readonly {
+    framework: TaxonomyFrameworkId;
+    framework_version: string;
+    code: string;
+  }[],
+): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const { framework, framework_version, code } of techniques) {
+    const label = `${framework} ${code}`;
+    if (seen.has(label)) problems.push(`${label} is listed twice`);
+    seen.add(label);
+    const registered = manifest.frameworks[framework]?.version;
+    if (framework_version !== registered)
+      problems.push(`${label}: version ${framework_version}, the manifest registers ${registered}`);
+    const result = classifyTechnique(manifest, { framework, external_code: code });
+    if (result.status === "migrated")
+      problems.push(`${label} is deprecated: use ${result.technique.external_code}`);
+    else if (result.status !== "active") problems.push(`${label} is not in the manifest`);
+  }
+  return problems;
+}

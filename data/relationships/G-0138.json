@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "GILL",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Crown Prosecution Service (UK) / Central Criminal Court (Old Bailey)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "Eight counts of Bribery, contrary to section 2(1) and (3) of the Bribery Act 2010 — guilty plea to accepting ~£40,000 in payments (2018–2019); sentenced to 10 years 6 months custody (£22,592.41 confiscation order 3 Sep 2026)",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S01"

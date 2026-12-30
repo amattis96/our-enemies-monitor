@@ -1,0 +1,90 @@
+---
+import type { Language } from "../../../src/model/index.ts";
+import type { HomeQuestion } from "../../../src/site/home-questions.ts";
+import { choose } from "../../../src/site/i18n.ts";
+import { href } from "../lib/links.ts";
+import Icon from "./Icon.astro";
+
+// Three separate cards, one question each; every answer opens its record.
+interface Props {
+  questions: HomeQuestion[];
+  lang: Language;
+}
+const { questions, lang } = Astro.props;
+---
+
+<section aria-labelledby="questions-title" class="band">
+  <h2 id="questions-title" class="section-title">{choose(lang, "Tre domande", "Three questions")}</h2>
+  <div class="questions">
+    {
+      questions.map((q) => (
+        <article class="card question" aria-labelledby={`q-${q.id}`}>
+          <h3 id={`q-${q.id}`}>{q.question}</h3>
+          <ul class="answers">
+            {q.answers.map((a) => (
+              <li>
+                <a href={href(a.path, lang)}>
+                  <b class:list={[q.id === "dependencies" && "is-figure"]}>{a.value}</b>
+                  <span>{a.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="meta">{q.limit}</p>
+          <a class="btn btn-soft" href={href(q.more.path, lang)}>{q.more.label} <Icon name="ui-arrow-right" /></a>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .questions {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 1024px) {
+    .questions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .question {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+  .question > * {
+    margin: 0;
+  }
+  .question h3 {
+    font: 600 var(--text-xl) / 1.2 var(--font-serif);
+  }
+  .answers {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .answers a {
+    display: grid;
+    gap: 0.2rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .answers a:hover span {
+    text-decoration: underline;
+  }
+  .answers b {
+    color: var(--ink-3);
+    font: 600 var(--text-sm) / 1.3 var(--font-sans);
+  }
+  .answers b.is-figure {
+    color: var(--ink);
+    font: 600 var(--text-2xl) / 1.1 var(--font-serif);
+  }
+  .question .btn {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+</style>

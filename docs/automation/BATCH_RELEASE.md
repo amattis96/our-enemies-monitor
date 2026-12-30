@@ -10,6 +10,7 @@ The code checks form, sources and transition. It cannot check truth, nor that th
 | --- | --- | --- |
 | `agent/prog-e1` to `e6` | Events after EXT-034 | 10 |
 | `agent/prog-e7`, `e8` | EXT-001 to EXT-034, open since the [person guard](PERSON_GUARD.md). Events that reach a person stay excluded | 10 |
+| `agent/prog-e8` | Entities, hypotheses | 25, 10 |
 | `agent/prog-i1` to `i8` | `ART-0101` to `ART-0108`, each on its own branch | 1 |
 | `agent/prog-a4` | The twelve pilot relationships | 25 |
 | `agent/prog-l1` to `l4` | Relationships | 25 |
@@ -33,8 +34,11 @@ AI-Release: lane=A; record=<ID>; proposer=<provider>/<model>; verifier=<provider
 
 ## Requirements
 
-- **All:** two sources from different publishers, editorial groups and sites, neither a copy of the other. The record would really be public after the release: every linked record already is.
+- **All:** two sources from different publishers, editorial groups and sites, neither a copy of the other. Groups come from the [editorial register](../audit/programme-2026-12/editori/README.md): two outlets of one group count once, and so do an agency and its reprints. An unknown group is not an independent confirmation: it blocks a new event or relationship release, and does not withdraw what is already public. Register the publisher first, in a PR of its own. The record would really be public after the release: every linked record already is.
 - **Events:** the [event requirements](EVENT_RELEASE.md): E1 or E2, exact date, evidence note, no known issue, primary URL cited, pending candidate. Only `timeline_status`, `review.status` and the note change. An event linked to a natural person, or naming one of the graph, is refused. Persons unknown to the graph appear in the report as possible names: the verifier decides on each one.
+- **EXT-005 to EXT-034:** no human approval is needed since 30 December 2026. The M5 audit still decides which are events: a candidate marked to merge, split, correct or keep as a source is refused.
+- **Entities:** added after the baseline, never a natural person, two known and distinct editorial groups.
+- **Hypotheses:** they name no person of the graph and cite both sources of the note. A question asserts nothing, so the groups must be distinct only when it is `promoted` or `refuted`. `promoted` also needs the relationship that states the fact. To correct a released entity or hypothesis, return it to `needs_review`.
 - **Relationships:** the [relationship requirements](RELATIONSHIP_RELEASE.md), lane A only.
 - **Articles:** Italian and English files, text identical to the examined commit. Only `review.status` and the note differ.
 

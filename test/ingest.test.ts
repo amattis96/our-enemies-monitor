@@ -650,6 +650,13 @@ describe("pnpm ingest CLI", () => {
     try {
       cpSync(repoPath("data"), path.join(root, "data"), { recursive: true });
       mkdirSync(path.join(root, "sources", "incremental"), { recursive: true });
+      cpSync(
+        repoPath("docs/audit/programme-2026-12/editori"),
+        path.join(root, "docs/audit/programme-2026-12/editori"),
+        {
+          recursive: true,
+        },
+      );
       symlinkSync(repoPath("sources/original"), path.join(root, "sources", "original"));
       cpSync(repoPath("sources/incremental"), path.join(root, "sources", "incremental"), {
         recursive: true,
@@ -704,6 +711,17 @@ describe("pnpm ingest CLI", () => {
       });
       // ...and the B18 Case/Claim pilot.
       cpSync(repoPath("docs/audit/cases"), path.join(root, "docs/audit/cases"), {
+        recursive: true,
+      });
+      cpSync(
+        repoPath("docs/audit/programme-2026-12/editori"),
+        path.join(root, "docs/audit/programme-2026-12/editori"),
+        {
+          recursive: true,
+        },
+      );
+      // ...and the A6 episode registry.
+      cpSync(repoPath("docs/audit/episodes"), path.join(root, "docs/audit/episodes"), {
         recursive: true,
       });
       symlinkSync(repoPath("sources/original"), path.join(root, "sources", "original"));

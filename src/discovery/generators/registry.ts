@@ -17,6 +17,7 @@ import {
   resolveGeneratorDeps,
 } from "./open-triads.ts";
 import { createRelationChangesGenerator } from "./relation-changes.ts";
+import { createStructuralGenerator, STRUCTURAL_METHODS } from "./structural.ts";
 import { createWeakBridgesGenerator } from "./weak-bridges.ts";
 
 export { GENERATOR_ACTIVATION_STATES, type GeneratorActivationState };
@@ -81,6 +82,7 @@ export const DEFAULT_ACTIVATION_MAP: Record<string, GeneratorActivationState> = 
   missing_links: "shadow",
   judicial_updates: "shadow",
   evidentiary_gaps: "shadow",
+  ...Object.fromEntries(STRUCTURAL_METHODS.map((id) => [id, "shadow" as const])),
 };
 
 export function createGeneratorRegistry(
@@ -137,6 +139,13 @@ export function createGeneratorRegistry(
       min_ex_post_yield: 0.2,
       generator: createEvidentiaryGapsGenerator(deps),
     },
+    ...STRUCTURAL_METHODS.map((id) => ({
+      id,
+      activation: activations[id] ?? ("shadow" as const),
+      min_ex_ante_quality: 0.85,
+      min_ex_post_yield: 0.2,
+      generator: createStructuralGenerator(id, deps),
+    })),
   ];
 }
 

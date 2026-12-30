@@ -1,4 +1,4 @@
-import { classifyRelationship } from "../../claims/canonical-predicates.ts";
+import { canonicalDirection, classifyRelationship } from "../../claims/canonical-predicates.ts";
 import { comparePartialDates, type Entity, type Event } from "../../model/index.ts";
 import type { DiscoveryGenerator, GeneratedCandidate, GeneratorContext } from "./interface.ts";
 import {
@@ -80,13 +80,14 @@ export function createContradictionsGenerator(deps?: GeneratorDeps): DiscoveryGe
       >();
       for (const rel of dataset.relationships) {
         const mapped = classifyRelationship(rel);
-        const key = [rel.subject, rel.object].sort().join("|");
+        const { subject, object } = canonicalDirection(rel);
+        const key = [subject, object].sort().join("|");
         const list = byPair.get(key) ?? [];
         list.push({
           id: rel.id,
           pred: mapped.mapping.canonical_predicate,
-          subject: rel.subject,
-          object: rel.object,
+          subject,
+          object,
         });
         byPair.set(key, list);
       }
@@ -202,7 +203,9 @@ export function createContradictionsGenerator(deps?: GeneratorDeps): DiscoveryGe
       // 3. Judgments scaling back accusations
       const accusationRels = dataset.relationships.filter((r) => {
         const pred = classifyRelationship(r).mapping.canonical_predicate;
-        return pred === "ACCUSED_OF" || r.evidence_status === "allegation";
+        return (
+          pred === "ACCUSED_OF" || pred === "CHARGED_WITH" || r.evidence_status === "allegation"
+        );
       });
 
       for (const acc of accusationRels) {
@@ -304,9 +307,10 @@ export function createContradictionsGenerator(deps?: GeneratorDeps): DiscoveryGe
           pred === "ATTRIBUTED_BY_AUTHORITY" ||
           pred === "ACCUSED_OF"
         ) {
-          const list = attrByObject.get(rel.object) ?? [];
-          list.push(rel);
-          attrByObject.set(rel.object, list);
+          const read = canonicalDirection(rel);
+          const list = attrByObject.get(read.object) ?? [];
+          list.push(read);
+          attrByObject.set(read.object, list);
         }
       }
 

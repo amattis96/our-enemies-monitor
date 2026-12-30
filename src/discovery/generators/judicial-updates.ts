@@ -31,6 +31,8 @@ export function createJudicialUpdatesGenerator(deps?: GeneratorDeps): DiscoveryG
         const pred = classifyRelationship(r).mapping.canonical_predicate;
         return (
           pred === "ACCUSED_OF" ||
+          pred === "CHARGED_WITH" ||
+          pred === "ATTRIBUTED_TO" ||
           pred === "ATTRIBUTED_BY_AUTHORITY" ||
           r.evidence_level === "E2" ||
           r.evidence_level === "E4"

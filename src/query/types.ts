@@ -49,13 +49,19 @@ export const EvidenceDepthSchema = z
 export type EvidenceDepth = z.infer<typeof EvidenceDepthSchema>;
 
 export const SnapshotInfoSchema = z.strictObject({
-  snapshot_id: z.string().nullable().describe("Latest accepted or published snapshot identifier."),
+  snapshot_id: z
+    .string()
+    .nullable()
+    .describe("Registered snapshot of this exact commit, or null when there is none."),
   status: z.string().nullable().describe("Lifecycle status of the snapshot, if tracked."),
   generated_at: z
     .string()
     .nullable()
-    .describe("UTC timestamp when the local snapshot index was generated."),
-  commit: z.string().nullable().describe("Git commit SHA associated with the snapshot or export."),
+    .describe("Date of the commit the answers are read from; staleness is measured from it."),
+  commit: z
+    .string()
+    .nullable()
+    .describe("Git commit the answers are read from: the same value as `commit` in index.json."),
   dataset_hash: z.string().nullable().describe("Deterministic SHA-256 dataset hash, if available."),
 });
 export type SnapshotInfo = z.infer<typeof SnapshotInfoSchema>;
@@ -82,10 +88,22 @@ export type PaginationMeta = {
   next_offset: number | null;
 };
 
+/** Editorial status of the records of an answer, with the labels the site shows. */
+export type VerificationSummary = {
+  note: LocalizedText;
+  labels: Record<string, LocalizedText>;
+  /** Record ID to status, for every returned record that has one. */
+  records: Record<string, string>;
+};
+
 export type QueryEnvelope<T> = {
   data: T;
+  /** Public records only: an ID that is withheld or unknown is never repeated here. */
   canonical_ids: string[];
   snapshot: SnapshotInfo;
+  /** UTC day the statuses of persons were evaluated on. */
+  evaluated_on: string;
+  verification: VerificationSummary;
   staleness: StalenessCheckResult;
   sources: SourceSummary[];
   caveats: QueryCaveat[];
@@ -165,6 +183,49 @@ export type FindPathsParams = {
   lang?: Language | undefined;
 };
 
+export const COUNTEREVIDENCE_KINDS = [
+  "denial_on_record",
+  "limiting_caveat",
+  "forbidden_inference",
+  "known_issue",
+  "evidence_note",
+  "open_limit",
+] as const;
+export type CounterevidenceKind = (typeof COUNTEREVIDENCE_KINDS)[number];
+
+export type CounterevidenceItem = {
+  kind: CounterevidenceKind;
+  record_id: string;
+  text: LocalizedText;
+  /** B15 categories of a caveat; empty for the other kinds. */
+  categories: string[];
+  interrupts_composition: boolean;
+  /** `proposta` is a reading no human has reviewed. */
+  classification_state: "proposta" | "revisionata" | null;
+  sources: string[];
+};
+
+export const COMPARE_BASES = ["archive", "event_dates"] as const;
+export type CompareBasis = (typeof COMPARE_BASES)[number];
+
+export type CompareDatesParams = {
+  from: string;
+  to: string;
+  basis?: CompareBasis | undefined;
+  collections?: QueryCollection[] | undefined;
+  offset?: number | undefined;
+  limit?: number | undefined;
+};
+
+export type DateChange = {
+  id: string;
+  collection: QueryCollection;
+  change: "added" | "modified" | "occurred";
+  /** Archive: last commit in the interval. Event dates: start of the event as recorded. */
+  date: string;
+  commits: string[];
+};
+
 export type QueryPathStep = {
   relationship: string;
   subject: string;
@@ -212,6 +273,8 @@ export type FindPathsResult = {
     truncated: boolean;
   };
   b15_forbidden_for_pair: string[];
+  /** Endpoints that are not in the public projection: withheld and unknown look the same. */
+  not_public: string[];
 };
 
 export type QueryEngineOptions = {

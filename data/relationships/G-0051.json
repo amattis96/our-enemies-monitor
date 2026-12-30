@@ -11,15 +11,38 @@
   ],
   "valid_from": null,
   "valid_to": null,
-  "primary_url": "https://citizenlab.ca/research/",
+  "primary_url": "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/",
   "caveat": {
-    "it": "Operatore mandante non identificato",
-    "en": "Instructing operator not identified"
+    "it": "Lo afferma il Citizen Lab dell'Università di Toronto, dopo l'analisi forense del telefono (rapporto 194, 3 luglio 2026). Kouloglou è la persona colpita. Il governo o l'ente che ha ordinato l'intrusione non è identificato.",
+    "en": "Stated by the Citizen Lab at the University of Toronto after a forensic analysis of the phone (report 194, 3 July 2026). Kouloglou is the person targeted. The government or body that ordered the intrusion is not identified."
   },
+  "person_claims": [
+    {
+      "id": "KOUL",
+      "role": "victim_or_target",
+      "legal_status": "not_applicable",
+      "asserted_by": "The Citizen Lab (University of Toronto, Report #194)",
+      "link_origin": "source_stated",
+      "basis": "independent_reporting",
+      "independent_origins": 0,
+      "act_date": "2026-07-03",
+      "act_wording": null,
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S00",
     "S04",
-    "S05"
+    "S05",
+    "WEB-EXT-139"
   ],
   "review": {
     "status": "imported_unreviewed",
@@ -27,8 +50,8 @@
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "61c17a6546467e42",
-        "target_hash": "4b563063b417716e"
+        "source_hash": "f35a95623875bd97",
+        "target_hash": "0ec76f53acd75ba4"
       }
     }
   },
