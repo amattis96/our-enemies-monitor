@@ -14,8 +14,10 @@ interface Props {
   lang: Language;
   /** compact: glyph + code (tables); default adds the short label. Both show the plain-language definition. */
   variant?: "compact" | "default";
+  /** False only where the definitions stand once beside the stamps (column headers). */
+  explain?: boolean;
 }
-const { level, lang, variant = "default" } = Astro.props;
+const { level, lang, variant = "default", explain = true } = Astro.props;
 const definition = EVIDENCE_LEVEL_LABELS[level][lang];
 const plain = evidencePlainDefinition(level, lang);
 ---
@@ -26,7 +28,7 @@ const plain = evidencePlainDefinition(level, lang);
     {level}
     {variant === "default" ? <small>{evidenceShort(level, lang)}</small> : <span class="sr-only">{evidenceShort(level, lang)}</span>}
   </span>
-  <span class="stamp-def">{plain}</span>
+  {explain && <span class="stamp-def">{plain}</span>}
 </span>
 
 <style>

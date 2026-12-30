@@ -1,0 +1,45 @@
+---
+import type { Language } from "../../../src/model/index.ts";
+import { choose } from "../../../src/site/i18n.ts";
+
+// One section of an archive list: title, count, a first handful, then the rest on request.
+interface Props {
+  lang: Language;
+  id: string;
+  title: string;
+  count: number;
+  limit?: number;
+  wide?: boolean;
+  note?: string;
+}
+const { lang, id, title, count, limit = 8, wide = false, note } = Astro.props;
+---
+
+<section id={id} class="archive-group" data-group data-limit={limit} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title} <span class="archive-count">{count}</span></h2>
+  {note && <p class="meta">{note}</p>}
+  <ul class:list={["tiles", wide && "tiles-wide"]}><slot /></ul>
+  {count > limit && (
+    <button type="button" class="btn btn-soft" data-more>{choose(lang, `Mostra tutte le voci (${count})`, `Show all entries (${count})`)}</button>
+  )}
+</section>
+
+<style>
+  .archive-group {
+    margin-top: var(--space-7);
+  }
+  .archive-group h2 {
+    margin: 0 0 var(--space-4);
+  }
+  .archive-group > p {
+    margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  }
+  .archive-count {
+    margin-left: var(--space-1);
+    color: var(--ink-3);
+    font: 500 var(--text-base) / 1 var(--font-sans);
+  }
+  .archive-group > .btn {
+    margin-top: var(--space-4);
+  }
+</style>

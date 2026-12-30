@@ -1,11 +1,13 @@
 ---
 import type { Source } from "../../../../../src/model/index.ts";
-import { formatDateRange, SOURCE_TYPE_LABELS } from "../../../../../src/site/format.ts";
+import { SOURCE_TYPE_LABELS } from "../../../../../src/site/format.ts";
 import { choose, langParam, languageFromParam, textOf, ui } from "../../../../../src/site/i18n.ts";
 import { breadcrumbJsonLd, sourceJsonLd } from "../../../../../src/site/jsonld.ts";
 import { sourceDescription } from "../../../../../src/site/page-metadata.ts";
-import NodeLink from "../../../components/NodeLink.astro";
+import { exposureIcon } from "../../../../../src/site/visual.ts";
+import Icon from "../../../components/Icon.astro";
 import RecordFooter from "../../../components/RecordFooter.astro";
+import RecordTiles from "../../../components/RecordTiles.astro";
 import SourceRefs from "../../../components/SourceRefs.astro";
 import T from "../../../components/T.astro";
 import TranslationNotice from "../../../components/TranslationNotice.astro";
@@ -37,6 +39,8 @@ const jsonLd = [
     { name: s.id, url: pageUrl },
   ]),
 ];
+/** Citing events listed before the disclosure. */
+const SHOWN = 6;
 ---
 
 <Base title={`${s.id} · ${textOf(s.title, lang)}`} lang={lang} description={sourceDescription(s, citing.events.length + citing.relationships.length + citing.hypotheses.length + exposures.length, lang)} jsonLd={jsonLd} alternates={packageAlternate(s.id)} searchable>
@@ -45,66 +49,83 @@ const jsonLd = [
     <h1><T text={s.title} lang={lang} /></h1>
   </header>
   <TranslationNotice review={s.review} lang={lang} />
-  <dl class="grid gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr] max-w-3xl">
-    {s.publisher && (<><dt class="font-semibold">{c("Editore / autorità", "Publisher / authority")}</dt><dd>{s.publisher}</dd></>)}
+  <section class="card record-facts" aria-label={c("Scheda della fonte", "Source record")}>
+    <dl class="facts facts-2">
+      {s.publisher && (<div><dt>{c("Editore / autorità", "Publisher / authority")}</dt><dd>{s.publisher}</dd></div>)}
+      <div><dt>{c("Tipo", "Type")}</dt><dd>{SOURCE_TYPE_LABELS[s.type][lang]}</dd></div>
+      {s.cited_in.length > 0 && (<div><dt>{c("Citata in", "Cited in")}</dt><dd><SourceRefs ids={s.cited_in} lang={lang} /></dd></div>)}
+      <div>
+        <dt>{c("Record che la citano", "Records citing it")}</dt>
+        <dd>
+          {citing.events.length} {c("eventi", "events")}, {citing.relationships.length} {c("relazioni", "relationships")}, {citing.hypotheses.length} {c("ipotesi", "hypotheses")}, {exposures.length} {c("esposizioni", "exposures")}
+        </dd>
+      </div>
+    </dl>
     {
-      s.urls.length > 0 && (
-        <>
-          <dt class="font-semibold">{c("Collegamenti", "Links")}</dt>
-          <dd>
-            <ul>{s.urls.map((url) => <li class="break-all"><a href={url} rel="noopener">{url}</a></li>)}</ul>
-          </dd>
-        </>
-      )
-    }
-    {
-      s.files.length > 0 && (
-        <>
-          <dt class="font-semibold">{c("File nel repository (in italiano)", "Repository files (in Italian)")}</dt>
-          <dd>
-            <ul>{s.files.map((file) => <li class="break-all"><a href={`${repo}/${encodeURI(file)}`}>{file.split("/").pop()}</a></li>)}</ul>
-          </dd>
-        </>
-      )
-    }
-    {s.cited_in.length > 0 && (<><dt class="font-semibold">{c("Citata in", "Cited in")}</dt><dd><SourceRefs ids={s.cited_in} lang={lang} /></dd></>)}
-  </dl>
-
-  <h2>{c("Record che citano questa fonte", "Records citing this source")}</h2>
-  <p class="meta">
-    {citing.events.length} {c("eventi", "events")}, {citing.relationships.length} {c("relazioni", "relationships")}, {citing.hypotheses.length} {c("ipotesi", "hypotheses")}, {exposures.length} {c("esposizioni", "exposures")}.
-  </p>
-  {
-    citing.events.length > 0 && (
-      <details>
-        <summary class="cursor-pointer">{c("Eventi", "Events")} ({citing.events.length})</summary>
-        <ul class="mt-2">
-          {citing.events.map((e) => (
-            <li><span class="meta">{formatDateRange(e.date.start, e.date.end, lang)} · </span><NodeLink id={e.id} lang={lang} /></li>
+      s.urls.length + s.files.length > 0 && (
+        <ul class="action-list">
+          {s.urls.map((url, i) => (
+            <li><a class="btn btn-soft" href={url} rel="noopener" title={url}><Icon name="ui-external" />{c("Apri il documento", "Open the document")}: {new URL(url).hostname.replace(/^www\./, "")}{s.urls.length > 1 ? ` (${i + 1})` : ""}</a></li>
+          ))}
+          {s.files.map((file) => (
+            <li><a class="btn btn-soft" href={`${repo}/${encodeURI(file)}`}><Icon name="nav-sources" /><span lang="it">{file.split("/").pop()}</span></a></li>
           ))}
         </ul>
-      </details>
+      )
+    }
+  </section>
+
+  {
+    citing.events.length > 0 && (
+      <section>
+        <h2 class="section-title">{c("Eventi che citano questa fonte", "Events citing this source")} ({citing.events.length})</h2>
+        <RecordTiles ids={citing.events.slice(0, SHOWN).map((e) => e.id)} lang={lang} />
+        {citing.events.length > SHOWN && (
+          <details class="source-more">
+            <summary>{c(`Altri ${citing.events.length - SHOWN} eventi`, `${citing.events.length - SHOWN} more events`)}</summary>
+            <RecordTiles ids={citing.events.slice(SHOWN).map((e) => e.id)} lang={lang} />
+          </details>
+        )}
+      </section>
     )
   }
   {
     citing.hypotheses.length > 0 && (
-      <details>
-        <summary class="cursor-pointer">{c("Ipotesi", "Hypotheses")} ({citing.hypotheses.length})</summary>
-        <ul class="mt-2">
-          {citing.hypotheses.map((h) => <li><a href={href(`hypotheses/${h.id}/`, lang)}>{h.id}</a> <T text={h.question} lang={lang} /></li>)}
+      <section>
+        <h2 class="section-title">{c("Ipotesi", "Hypotheses")} ({citing.hypotheses.length})</h2>
+        <ul class="rows">
+          {citing.hypotheses.map((h) => (
+            <li><a href={href(`hypotheses/${h.id}/`, lang)}><Icon name="ev-e5" /><span class="row-text"><T text={h.question} lang={lang} /></span><Icon name="ui-arrow-right" /></a></li>
+          ))}
         </ul>
-      </details>
+      </section>
     )
   }
   {
     exposures.length > 0 && (
-      <details>
-        <summary class="cursor-pointer">{c("Esposizioni", "Exposures")} ({exposures.length})</summary>
-        <ul class="mt-2">
-          {exposures.map((x) => <li><a href={`${href("dependencies/", lang)}#${x.id}`}>{x.id}</a> <T text={x.sector} lang={lang} /></li>)}
+      <section>
+        <h2 class="section-title">{c("Esposizioni", "Exposures")} ({exposures.length})</h2>
+        <ul class="tiles">
+          {exposures.map((x) => (
+            <li>
+              <a class="card tile" href={`${href("dependencies/", lang)}#${x.id}`}>
+                <span class="medal medal-soft" aria-hidden="true"><Icon name={exposureIcon(x.id)} /></span>
+                <span class="tile-text"><T text={x.sector} lang={lang} /></span>
+              </a>
+            </li>
+          ))}
         </ul>
-      </details>
+      </section>
     )
   }
   <RecordFooter id={s.id} collection="sources" review={s.review} provenance={s.provenance} lang={lang} />
 </Base>
+
+<style>
+  .source-more {
+    margin-top: var(--space-4);
+  }
+  .source-more > summary {
+    margin-bottom: var(--space-3);
+  }
+</style>

@@ -43,7 +43,7 @@ const room = buildSituationRoom(model, lab);
       <time datetime={room.generated_at}>{room.generated_at.slice(0, 16).replace("T", ", ")} UTC</time>
     </p>
 
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
       <div class="card">
         <p class="meta">{c("Eventi pubblici", "Public events")}</p>
         <p class="figure-number">{room.coverage.events_total}</p>
@@ -85,7 +85,7 @@ const room = buildSituationRoom(model, lab);
       </div>
     </section>
 
-    <section class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section class="situation-pair">
       <div>
         <h2>{c("Tema elezioni e influenza politica", "Elections and political influence")}</h2>
         <div class="lab-cards">
@@ -117,7 +117,7 @@ const room = buildSituationRoom(model, lab);
                 <span class="lab-pill">{u.evidenceLevel ?? "N/D"}</span>
               </div>
               <p class="mb-0 text-sm">{choose(lang, u.title.it, u.title.en ?? u.title.it)}</p>
-              <p class="meta mb-0">{choose(lang, u.caveat.it, u.caveat.en ?? u.caveat.it)}</p>
+              <p class="meta mb-0 clamp">{choose(lang, u.caveat.it, u.caveat.en ?? u.caveat.it)}</p>
               <a class="card-link card-cta" href={href(u.hrefPath, lang)}>{c("Scheda", "Record")} <Icon name="ui-arrow-right" /></a>
             </article>
           ))}
@@ -125,7 +125,7 @@ const room = buildSituationRoom(model, lab);
       </div>
     </section>
 
-    <section class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section class="situation-pair">
       <div>
         <h2>{c("Domande aperte (E5)", "Open questions (E5)")}</h2>
         <div class="lab-cards">
@@ -190,3 +190,27 @@ const room = buildSituationRoom(model, lab);
     </section>
   </div>
 </Base>
+
+<style>
+  .situation-pair {
+    display: grid;
+    gap: var(--space-section);
+    margin-top: var(--space-section);
+  }
+  .situation-pair h2 {
+    margin-top: 0;
+  }
+  @media (min-width: 1100px) {
+    .situation-pair .lab-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* The record page keeps the whole caveat. */
+  .clamp {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+</style>

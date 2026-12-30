@@ -6,6 +6,7 @@ import {
 } from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
 import ArticleCard from "../../../components/ArticleCard.astro";
+import CollectionMark from "../../../components/CollectionMark.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import FixtureBanner from "../../../components/FixtureBanner.astro";
 import T from "../../../components/T.astro";
@@ -29,7 +30,7 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
 >
   <p class="kicker kicker-signal">{c("Indagini", "Investigations")}</p>
   <div class="title-row">
-    <h1>{c("Indagini e analisi", "Investigations and analyses")}</h1>
+    <h1><CollectionMark name="investigations" />{c("Indagini e analisi", "Investigations and analyses")}</h1>
     <ExportMenu
       label={ui(lang).exportLabel}
       groups={[{
@@ -127,7 +128,7 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
 </script>
 
 <style>
-  @media (min-width: 1024px) {
+  @media (min-width: 640px) {
     .article-lead {
       grid-column: 1 / -1;
     }

@@ -11,10 +11,11 @@
     "wikidata_qid": "Q115793742"
   },
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "Created for Fonte_09.",
-      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata; not reviewed by a person."
+      "Identity 2026-12-25: external identifiers added after an automatic check against Wikidata; not reviewed by a person.",
+      "AI-Release: record=NONAME057; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=2b1acf316d233551ac357498e532f435e034af9b; date=2026-12-30; primary=WEB-EXT-080; crosscheck=WEB-EXT-480; risk=ordinary; basis=The Council decision lists the group with its aliases and GovInfoSecurity reports the same designation; limits=It identifies the group, it does not attribute any single attack to it"
     ],
     "translations": {
       "en": {

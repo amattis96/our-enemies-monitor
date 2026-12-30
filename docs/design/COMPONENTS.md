@@ -40,7 +40,9 @@ A 96 × 12 SVG showing the board line style for a level (legend use).
 
 ### `RelationChip`
 
-Relation group chip: colour dot (`--series-n`) + `rel-*` icon + label. Used
+Relation group chip: `RelationMark` + label. `RelationMark` is one medallion:
+the colour of the group (`--series-n`) with its `rel-*` icon inside in the
+surface colour, never a dot beside an icon, and always next to the name. Used
 in legends, filters and the case-file drawer. Filters use the same chip as a
 toggle (`aria-pressed`).
 
@@ -99,7 +101,8 @@ with the dates of the data.
 Sticky and floating: 12 px from the top (8 px on phones), on the same left and
 right edges as the cards, `--radius-panel`, translucent raised paper with backdrop blur and
 `--shadow-2`. Its corners are concentric with the controls inside it. Left: mark
-+ wordmark. Centre: primary items; the active one has a filled capsule and
++ wordmark. Centre: primary items, each with its icon above the label in
+the colour of its collection; the active one has a filled capsule and
 `aria-current="page"`. Right: `SearchTrigger`, `LanguagePicker`, `ThemeSwitch`.
 
 ### `CollectionMark`
@@ -197,8 +200,11 @@ by type and recent searches.
 | `DataTable` | Inside a `.table-wrap` panel. Sticky header, mono IDs, tabular numbers, zebra-free with hairlines, sortable headers (`aria-sort`), row hover, horizontal scroll inside a labelled region with shadow cues; on < 760 px rows collapse into stacked cards via `display: grid` per row |
 | `FilterBar` | Console: sticky under the nav; segmented controls, chips, selects, search field; active filters summarised as removable chips + "Reset"; result count in `aria-live` |
 | `Drawer` | Right-side panel (bottom sheet on mobile), `radius-3`, scrim, focus trap, close button and Esc, deep-linkable via URL hash |
+| `CountryTile` | One country, one link: ISO code on the map colour of its event count, name, events and direct relationships. Same component on the atlas and in `/paesi/` |
+| `RecordTiles` | Grid of small linked cards: icon of kind, name, one line of meta |
+| `ArchiveFilter`, `ArchiveGroup` | Search, order, type tiles and initials over grouped tiles. A group shows eight records and a button for the rest; without JavaScript every record is listed |
 | `Popover / Tooltip` | Popover API + CSS anchor positioning with fallback; tooltip only for supplementary text, never essential |
-| `Tabs` | Underline tabs (signal underline on active) for Archive and entity pages |
+| `Tabs` | Segmented control with icon and count for the archive; chips for the tabs of an entity |
 | `Callout` | Variants: info (accent wash), caution (caution wash), limits (`LimitsNote`), fixture |
 | `EmptyState` | Illustration + one sentence + action ("Reset filters") |
 | `Button` | Primary (ink fill), secondary (outline), ghost, icon-only (with name); 40 px tall (44 on touch) |

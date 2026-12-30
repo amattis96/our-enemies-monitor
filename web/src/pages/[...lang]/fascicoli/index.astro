@@ -54,7 +54,7 @@ const jsonLd = [
   </p>
 
   {dossiers.length === 0 ? (
-    <p class="notice max-w-3xl">{c("Nessun episodio ha oggi due fasi pubbliche.", "No episode has two public phases today.")}</p>
+    <p class="notice">{c("Nessun episodio ha oggi due fasi pubbliche.", "No episode has two public phases today.")}</p>
   ) : (
     <ul class="dossier-list">
       {dossiers.map((d) => (
@@ -82,8 +82,8 @@ const jsonLd = [
 <style>
   .dossier-list {
     display: grid;
-    gap: var(--space-4);
-    max-width: 48rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: var(--space-grid);
     margin: var(--space-5) 0 0;
     padding: 0;
     list-style: none;
@@ -92,6 +92,7 @@ const jsonLd = [
     display: grid;
     gap: var(--space-3);
     justify-items: start;
+    align-content: start;
     padding: var(--space-5);
   }
   .dossier-list li > * {

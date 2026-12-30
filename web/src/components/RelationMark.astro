@@ -1,0 +1,15 @@
+---
+import type { RelationGroup } from "../../../src/model/index.ts";
+import { RELATION_GROUP_COLOR, RELATION_GROUP_ICON } from "../../../src/site/visual.ts";
+import Icon from "./Icon.astro";
+
+// Medallion of a relation group: its colour with its icon inside, always beside
+// the group's name (the sign alone is decorative).
+interface Props {
+  group: RelationGroup;
+  large?: boolean;
+}
+const { group, large = false } = Astro.props;
+---
+
+<span class:list={["medal", large && "medal-lg"]} style={`--medal:${RELATION_GROUP_COLOR[group]}`} aria-hidden="true"><Icon name={RELATION_GROUP_ICON[group]} /></span>

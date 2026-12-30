@@ -57,7 +57,7 @@ const notice = snapshotStatusNotice({
 });
 ---
 
-<section class="cite-this-page card mt-6" aria-labelledby={`cite-${id ?? "page"}`}>
+<section class="cite-this-page card" aria-labelledby={`cite-${id ?? "page"}`}>
   <h2 id={`cite-${id ?? "page"}`}>{c("Cita questa pagina", "Cite this page")}</h2>
   <p class="meta">
     {c("Data di generazione:", "Generated:")}{" "}
@@ -85,14 +85,32 @@ const notice = snapshotStatusNotice({
       </div>
     )
   }
+  <details>
+  <summary>{c("Citazione in formato APA e BibTeX", "Citation in APA and BibTeX format")}</summary>
   <div class="mt-3 grid grid-cols-1 gap-3">
     <div>
       <p class="text-sm font-medium">APA</p>
-      <pre class="mono text-xs p-2 whitespace-pre-wrap wrap-anywhere">{apa}</pre>
+      <pre class="mono text-xs whitespace-pre-wrap wrap-anywhere">{apa}</pre>
     </div>
     <div>
       <p class="text-sm font-medium">BibTeX</p>
-      <pre class="mono text-xs p-2 whitespace-pre-wrap wrap-anywhere">{bibtex}</pre>
+      <pre class="mono text-xs whitespace-pre-wrap wrap-anywhere">{bibtex}</pre>
     </div>
   </div>
+  </details>
 </section>
+
+<style>
+  .cite-this-page > :last-child {
+    margin-bottom: 0;
+  }
+  .cite-this-page pre {
+    margin: var(--space-1) 0 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-2);
+    background: var(--paper-sunken);
+  }
+  .cite-this-page p {
+    margin-bottom: var(--space-2);
+  }
+</style>

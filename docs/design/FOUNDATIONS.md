@@ -179,8 +179,12 @@ corners, not its brand, colours or icons.
    cards; labels do not wrap at 402 px when a small change avoids it.
 7. **Actions look like actions.** Opening a page is a `.btn` / `.btn-soft`, a
    grouped row (`.rows`) or a whole card with one `.card-link`; the title of a
-   clickable card is never underlined. Underlined links stay inside sentences
-   and data. No coloured stripe on one side of a box.
+   clickable card is never underlined. **No underlined links anywhere** (owner
+   decision, 30 December 2026): inside a sentence a link is a highlighted
+   phrase (weight 600 on `--accent-wash`), a record in a list is a tile or a
+   `.node-link` chip, and a bare code is never the only target. Links that wrap
+   blocks need a class, so they skip the highlight. No coloured stripe on one
+   side of a box.
 8. **Rhythm.** Sections are `--space-section` apart (40 → 80 px with the
    viewport), siblings in a grid `--space-grid` (12 → 16 px).
    A card insets its text by 24 px, a figure tile by 16 px.
