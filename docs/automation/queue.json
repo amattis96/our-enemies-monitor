@@ -154,7 +154,7 @@
       "status": "superseded"
     },
     "deploy": {
-      "run": 52823782674,
+      "run": 52824165699,
       "severity": "pending",
       "since": 1798658915,
       "status": "waiting"
@@ -1363,7 +1363,7 @@
       "status": "closed"
     },
     "pr:266": {
-      "head": "2a7ace9ba02d63cbc805b9afb6cbeb13f425684d",
+      "head": "20ceaf073c3ccf90ebb0863100caf7bae926cde6",
       "severity": "pending",
       "since": 1798655267,
       "status": "review_or_merge"
@@ -2671,6 +2671,14 @@
       "since": 1798652564,
       "status": "superseded"
     },
+    "sync:217:398ff01065f2d3a7343718d9d1f0b5a6b05c7e5e:600e310d1dd5c0985a2cfb26232e6ba097062c2e": {
+      "behind": 3,
+      "head": "600e310d1dd5c0985a2cfb26232e6ba097062c2e",
+      "pr": 217,
+      "severity": "pending",
+      "since": 1798659150,
+      "status": "behind"
+    },
     "sync:217:3d9c2e7ffb8c4286d256174b17519a27543ca869:5da2e07a6fb5c752970bebfafb4d5af59b8ad050": {
       "severity": "ok",
       "since": 1798653983,
@@ -2767,12 +2775,9 @@
       "status": "superseded"
     },
     "sync:217:c442ad28c79d5e447d7ddbb8120a99c51ef328fc:600e310d1dd5c0985a2cfb26232e6ba097062c2e": {
-      "behind": 2,
-      "head": "600e310d1dd5c0985a2cfb26232e6ba097062c2e",
-      "pr": 217,
-      "severity": "pending",
-      "since": 1798659021,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798659150,
+      "status": "superseded"
     },
     "sync:217:c674523350fffada81f74701c93ce2aab6891688:91346a999faf01b2dbee6bb57b052338191e8a1b": {
       "severity": "ok",
@@ -2904,6 +2909,16 @@
       "since": 1798651515,
       "status": "superseded"
     },
+    "sync:266:398ff01065f2d3a7343718d9d1f0b5a6b05c7e5e:20ceaf073c3ccf90ebb0863100caf7bae926cde6": {
+      "attempts": 1,
+      "behind": 1,
+      "head": "20ceaf073c3ccf90ebb0863100caf7bae926cde6",
+      "next": 1798660950,
+      "pr": 266,
+      "severity": "pending",
+      "since": 1798659150,
+      "status": "reserved"
+    },
     "sync:266:675c2f4afed4590909c668eb575c4a0273d086bf:05df5898a90adc5d00139414fa9c517dea70dca4": {
       "severity": "ok",
       "since": 1798658592,
@@ -2915,14 +2930,9 @@
       "status": "superseded"
     },
     "sync:266:c442ad28c79d5e447d7ddbb8120a99c51ef328fc:2a7ace9ba02d63cbc805b9afb6cbeb13f425684d": {
-      "attempts": 1,
-      "behind": 2,
-      "head": "2a7ace9ba02d63cbc805b9afb6cbeb13f425684d",
-      "next": 1798660821,
-      "pr": 266,
-      "severity": "pending",
-      "since": 1798659021,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798659150,
+      "status": "superseded"
     },
     "sync:266:ca2b0cec98b1a171fa10313a394a22769c434116:7eeb61bca1e42dede634dd63782987eaf4ad3fb7": {
       "severity": "ok",
@@ -3012,13 +3022,13 @@
       },
       {
         "hours": 0,
-        "item": "sync:266:c442ad28c79d5e447d7ddbb8120a99c51ef328fc:2a7ace9ba02d63cbc805b9afb6cbeb13f425684d",
+        "item": "sync:266:398ff01065f2d3a7343718d9d1f0b5a6b05c7e5e:20ceaf073c3ccf90ebb0863100caf7bae926cde6",
         "reason": "",
         "status": "reserved"
       },
       {
         "hours": 0,
-        "item": "sync:217:c442ad28c79d5e447d7ddbb8120a99c51ef328fc:600e310d1dd5c0985a2cfb26232e6ba097062c2e",
+        "item": "sync:217:398ff01065f2d3a7343718d9d1f0b5a6b05c7e5e:600e310d1dd5c0985a2cfb26232e6ba097062c2e",
         "reason": "",
         "status": "behind"
       },
