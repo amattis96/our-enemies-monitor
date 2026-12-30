@@ -1,14 +1,14 @@
 {
   "id": "A5",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 261,
   "head": "b1be9749da6da7c3375d7c1c2ba34e7a01eac938",
-  "updated_at": "2026-12-30T18:05:39.979Z",
+  "updated_at": "2026-12-30T18:13:21.831Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
-    "note": "Verificato su PR #261 (head 53bfbd12, incl. copertine N7): CI/check e evidence-diff verdi, controlli irrigiditi, nessuna approvazione umana, metodi strutturali N1 solo in shadow ed esclusi per persone.",
-    "patch_id": "f96881ca68bf1d8910c303f4eec571d0e0e8a1f4"
+    "note": "Verificato fix b1be9749 su PR #261 (check editorial groups su tutte le fonti, non solo modificate): CI/check e evidence-diff verdi.",
+    "patch_id": "92829425ec1c33a37f9c1ddfb7a22582fe1c2450"
   }
 }
