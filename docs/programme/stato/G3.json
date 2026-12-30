@@ -1,8 +1,14 @@
 {
   "id": "G3",
-  "status": "in_review",
+  "status": "changes_requested",
   "agent": "gemini",
   "pr": 246,
   "head": "bb3853af98e8c7db8f04340d36af87e85ad67303",
-  "updated_at": "2026-12-30T14:24:02.726Z"
+  "updated_at": "2026-12-30T14:26:27.412Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "changes_requested",
+    "note": "Ricevute confermate. Correggere origin_type di WEB-EXT-128, 129, 127, 028; WEB-EXT-230 original_reporting senza relies_on; togliere relies_on da 113 e 181 (regola AGENTS); passaggio per 19 basi generiche; chiarire il client usato per 043, 148, 433. Dettagli nel commento della PR 246.",
+    "patch_id": "4f92b107ff3b8014da5c05edbc3f7cd355541ec1"
+  }
 }
