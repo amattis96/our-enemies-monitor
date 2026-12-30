@@ -1,6 +1,6 @@
 {
   "id": "I5",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 250,
   "head": "711703091b6c00f4d1d34050299f8ce4216ec5b4",
@@ -10,5 +10,6 @@
     "note": "Verified ART-0105 (PR #250, head 231c26bd6965745e462cb5a35820496e4c698860): all 14/14 cited references reopened HTTP 200 (Bulgarian Prosecutor's Office 2021 & 2024, CTK/CeskeNoviny, RFE/RL Bulgaria, Seznam Zpravy, Czech Gov, BNR, BNT/BNTNews, BG Voice, Paragraf, Dir.bg, EU Today). Verified role-only treatment of suspects/owner, clear separation of Vrbetice E2 attribution, Bulgarian indirect-evidence EAWs, EMCO/Lavrov rebuttals, Gorni Lom counterexample, and open 2026 causes; CI check and evidence-diff green.",
     "patch_id": "c4898e4374ab78e03362405a52d00086d2fb90e7"
   },
-  "updated_at": "2026-12-30T17:27:20.589Z"
+  "updated_at": "2026-12-30T17:28:57.071Z",
+  "merge": "c674523350fffada81f74701c93ce2aab6891688"
 }
