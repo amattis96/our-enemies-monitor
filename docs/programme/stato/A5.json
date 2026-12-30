@@ -1,8 +1,14 @@
 {
   "id": "A5",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 271,
   "head": "759852a88df87b41d41b9b266969bdccbd8f3987",
-  "updated_at": "2026-12-30T19:30:00.092Z"
+  "updated_at": "2026-12-30T19:32:36.530Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verificato su PR #271 (head 759852a8): fonte H06 corretta (S01), seconda fonte indipendente GovInfoSecurity con ricevuta SHA-256 su G-0468 e registro editori aggiornato; CI/check e evidence-diff verdi.",
+    "patch_id": "5a005f84c87ff92d8b208aa4a1821321425232bf"
+  }
 }
