@@ -1,7 +1,7 @@
 {
   "id": "EXT-083",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-10",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S36 OEM-20261226-363] OEM-20261226-363 (S36). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-10; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Al momento dell’annuncio restavano la finalizzazione e l’approvazione formale dei testi. Una sperimentazione non equivale all’emissione.",
-      "Sidecar note: DEC26-EVT-017. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-017. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=ccc0beb51de5206bf77591844de2a27af0c609d8; date=2026-12-30; primary=WEB-EXT-231; crosscheck=WEB-EXT-232; risk=ordinary; basis=The Council and ANSA establish the 10 December political agreement on the digital euro and cash safeguards. The Council and the ECB confirm ECB authority over first issuance timing.; limits=The announcement records provisional political agreement. Formal endorsement and entry into force were pending, and a pilot does not establish issuance."
     ]
   },
   "provenance": []
