@@ -13,22 +13,25 @@
   "valid_to": null,
   "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
   "caveat": {
-    "it": "Inserimento proposto di oltre 70 ulteriori navi e divieti; la fonte non le elenca e non descrive misure in vigore.",
-    "en": "Proposed listing of over 70 more ships and bans; the source does not list them and does not describe measures in force."
+    "it": "Proposta di inserire oltre 70 navi e di vietare le petroliere assicurate in Russia. Il pacchetto adottato il 17 dicembre 2026 ne ha inserite 74 e ne ha tolte 11.",
+    "en": "Proposal to list over 70 ships and to ban tankers insured in Russia. The package adopted on 17 December 2026 listed 74 and removed 11."
   },
   "sources": [
-    "WEB-EXT-101"
+    "WEB-EXT-101",
+    "WEB-EXT-441",
+    "WEB-EXT-442"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
-      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "4b4126c00de70b75",
-        "target_hash": "c493060bc36a82f1"
+        "source_hash": "6c547c336f43629d",
+        "target_hash": "ee34648924554811"
       }
     }
   },
