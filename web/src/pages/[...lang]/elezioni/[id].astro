@@ -71,7 +71,7 @@ const ev = dossier.event;
               <p class="mb-0 font-mono text-sm">
                 {rel.subject} → {rel.predicate} → {rel.object}
               </p>
-              <AiNotice status={rel.review.status} lang={lang} />
+              <AiNotice status={rel.review.status} lang={lang} record={rel} />
               {rel.caveat && <p class="meta mb-0"><T text={rel.caveat} lang={lang} /></p>}
             </article>
           ))}

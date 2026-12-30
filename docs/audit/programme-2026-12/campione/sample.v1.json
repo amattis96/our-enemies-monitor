@@ -1,0 +1,1535 @@
+{
+  "schema_version": "1.0.0",
+  "programme_job": "G2C",
+  "audited_at": "2026-12-30",
+  "privacy_guarantee": "zero_person_names",
+  "sampling": {
+    "seed": "OEM-G2C-2026-12-30",
+    "algorithm": "SHA-256(seed + ':' + id) sorted ascending (hex)",
+    "total_sample_size": 60,
+    "frame_notes": "Gruppo A include tutti i 22 eventi con review.status='ai_verified' al 2026-12-30. Gruppo B estrae 38 eventi dai 147 eventi storici pubblici TL-* con review.status='imported_unreviewed'. Restano fuori frame i 4 eventi EXT-* con status 'imported_unreviewed' e i 90 candidati EXT-* 'needs_review' non pubblici.",
+    "group_a_ids": [
+      "EXT-036",
+      "EXT-037",
+      "EXT-042",
+      "EXT-044",
+      "EXT-045",
+      "EXT-048",
+      "EXT-049",
+      "EXT-051",
+      "EXT-052",
+      "EXT-053",
+      "EXT-054",
+      "EXT-056",
+      "EXT-057",
+      "EXT-059",
+      "EXT-061",
+      "EXT-071",
+      "EXT-072",
+      "EXT-074",
+      "EXT-075",
+      "EXT-079",
+      "EXT-081",
+      "EXT-082"
+    ],
+    "group_b_ids": [
+      "TL-0004",
+      "TL-0006",
+      "TL-0009",
+      "TL-0010",
+      "TL-0011",
+      "TL-0016",
+      "TL-0017",
+      "TL-0021",
+      "TL-0022",
+      "TL-0027",
+      "TL-0030",
+      "TL-0031",
+      "TL-0039",
+      "TL-0049",
+      "TL-0054",
+      "TL-0059",
+      "TL-0062",
+      "TL-0069",
+      "TL-0071",
+      "TL-0074",
+      "TL-0081",
+      "TL-0084",
+      "TL-0094",
+      "TL-0095",
+      "TL-0105",
+      "TL-0110",
+      "TL-0111",
+      "TL-0113",
+      "TL-0114",
+      "TL-0116",
+      "TL-0118",
+      "TL-0120",
+      "TL-0126",
+      "TL-0129",
+      "TL-0133",
+      "TL-0134",
+      "TL-0139",
+      "TL-0146"
+    ]
+  },
+  "methodology": {
+    "protocol": "blind_source_first_then_record_comparison",
+    "collectors": ["g2c-col-1", "g2c-col-2", "g2c-col-3", "g2c-col-4", "g2c-col-5", "g2c-col-6"],
+    "adjudicator": "g2c-neon",
+    "confidence_interval_method": "Wilson score 95% (z = 1.959964), computed strictly separately per group (never pooled)",
+    "error_taxonomy": [
+      "factual_error",
+      "date_precision_error",
+      "attribution_or_scope_overclaim",
+      "evidence_level_mismatch",
+      "translation_or_caveat_gap",
+      "source_missing_or_internal_only",
+      "source_unreachable",
+      "none"
+    ],
+    "severity_scale": ["critical", "major", "minor", "unverifiable_source", "ok"],
+    "substantive_error_definition": "severity in {'critical', 'major'}",
+    "factual_content_error_definition": "primary_error_type in {'factual_error', 'attribution_or_scope_overclaim'}"
+  },
+  "groups": {
+    "group_a_ai_verified": {
+      "label": "Gruppo A — Eventi ai_verified (censimento completo)",
+      "population_size": 22,
+      "sample_size": 22,
+      "sampling_fraction": 1,
+      "source_access_breakdown": {
+        "external_direct_http_200": 14,
+        "external_corroborated_via_search": 8
+      },
+      "by_severity": {
+        "critical": 0,
+        "major": 0,
+        "minor": 8,
+        "unverifiable_source": 0,
+        "ok": 14
+      },
+      "by_primary_error_type": {
+        "none": 14,
+        "translation_or_caveat_gap": 8
+      },
+      "metrics": {
+        "substantive_error_rate": {
+          "k": 0,
+          "n": 22,
+          "rate": 0,
+          "low": 0,
+          "high": 0.1487
+        },
+        "substantive_error_rate_direct_read_only": {
+          "k": 0,
+          "n": 14,
+          "rate": 0,
+          "low": 0,
+          "high": 0.2153
+        },
+        "factual_content_error_rate": {
+          "k": 0,
+          "n": 22,
+          "rate": 0,
+          "low": 0,
+          "high": 0.1487
+        },
+        "factual_content_error_rate_direct_read_only": {
+          "k": 0,
+          "n": 14,
+          "rate": 0,
+          "low": 0,
+          "high": 0.2153
+        },
+        "source_unverifiable_internal_only_rate": {
+          "k": 0,
+          "n": 22,
+          "rate": 0,
+          "low": 0,
+          "high": 0.1487
+        },
+        "minor_discrepancy_rate": {
+          "k": 8,
+          "n": 22,
+          "rate": 0.3636,
+          "low": 0.1973,
+          "high": 0.5705
+        },
+        "missing_evidence_level_rate": {
+          "k": 0,
+          "n": 22,
+          "rate": 0,
+          "low": 0,
+          "high": 0.1487
+        }
+      }
+    },
+    "group_b_historical_unreviewed": {
+      "label": "Gruppo B — Eventi storici pubblici TL-* imported_unreviewed (campione casuale)",
+      "population_size": 147,
+      "sample_size": 38,
+      "sampling_fraction": 0.2585,
+      "by_severity": {
+        "critical": 0,
+        "major": 2,
+        "minor": 12,
+        "unverifiable_source": 23,
+        "ok": 1
+      },
+      "by_primary_error_type": {
+        "factual_error": 1,
+        "attribution_or_scope_overclaim": 1,
+        "date_precision_error": 2,
+        "translation_or_caveat_gap": 10,
+        "source_missing_or_internal_only": 23,
+        "none": 1
+      },
+      "metrics": {
+        "substantive_error_rate": {
+          "k": 2,
+          "n": 38,
+          "rate": 0.0526,
+          "low": 0.0146,
+          "high": 0.1729
+        },
+        "factual_content_error_rate": {
+          "k": 2,
+          "n": 38,
+          "rate": 0.0526,
+          "low": 0.0146,
+          "high": 0.1729
+        },
+        "source_unverifiable_internal_only_rate": {
+          "k": 27,
+          "n": 38,
+          "rate": 0.7105,
+          "low": 0.5524,
+          "high": 0.83
+        },
+        "minor_discrepancy_rate": {
+          "k": 12,
+          "n": 38,
+          "rate": 0.3158,
+          "low": 0.1908,
+          "high": 0.4746
+        },
+        "missing_evidence_level_rate": {
+          "k": 38,
+          "n": 38,
+          "rate": 1,
+          "low": 0.9082,
+          "high": 1
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "EXT-036",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-13",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S12", "WEB-EXT-057", "WEB-EXT-058", "WEB-EXT-059", "WEB-EXT-060"],
+      "external_url_count": 5,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf"],
+      "finding": "Confermati data (2026-11-13), formato informale UE+UK e limiti espliciti su mancata formalizzazione e assenza di accettazione russa."
+    },
+    {
+      "id": "EXT-037",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-12",
+        "end": "2026-11-14",
+        "precision": "day"
+      },
+      "sources": ["S13", "WEB-EXT-061", "WEB-EXT-062", "WEB-EXT-063"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf", "post_snapshot_development"],
+      "finding": "Confermate comunicazioni istituzionali del 12-14 novembre 2026, livello E1 circoscritto alle dichiarazioni ufficiali e smentita aziendale. Dichiarazioni successive di fine dicembre 2026 restano esterne allo snapshot."
+    },
+    {
+      "id": "EXT-042",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-15",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S15", "WEB-EXT-075", "WEB-EXT-073", "WEB-EXT-074"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["citation_granularity_minor"],
+      "finding": "Fatti, data (2026-11-15), E1 sull'annuncio e separazione E2 sull'attribuzione confermati. Nota minore: i nomi dei tre valichi principali nella descrizione non compaiono nel comunicato primario WEB-EXT-075 (che parla genericamente di valichi stradali), bensì nel riscontro incrociato."
+    },
+    {
+      "id": "EXT-044",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-16",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S16", "WEB-EXT-078", "WEB-EXT-079", "WEB-EXT-080"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf"],
+      "finding": "Confermate decisioni PESC 2026/2556 e 2026/2546 del 16 novembre 2026 (30 persone e 2 entità), con netta separazione tra adozione (E1), attribuzioni (E2) e responsabilità penale."
+    },
+    {
+      "id": "EXT-045",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-16",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S16", "WEB-EXT-081", "WEB-EXT-082"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf", "citation_granularity_minor"],
+      "finding": "Confermate data (2026-11-16) e 113 designazioni (12 soggetti fisici e 101 entità) sotto PESC 2026/2575. Nota minore: l'elenco sources cita il comunicato del Consiglio e l'agenzia stampa ma non il collegamento diretto alla Gazzetta Ufficiale UE."
+    },
+    {
+      "id": "EXT-048",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-18",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S18", "WEB-EXT-088", "WEB-EXT-089", "WEB-EXT-090"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["minor_wording_omission"],
+      "finding": "Confermata proposta legislativa della Commissione del 18 novembre 2026 fino a 45 mld EUR (non ancora approvata né erogata). Nota minore: sia il testo italiano sia quello inglese omettono «fino a» / «up to» davanti alla componente da 20 mld EUR per sostegno al bilancio (pur indicando il tetto su 45 mld e 25 mld)."
+    },
+    {
+      "id": "EXT-049",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-10-22",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S19", "WEB-EXT-091", "WEB-EXT-092", "WEB-EXT-093"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": [],
+      "finding": "Confermata la cronologia (rilevazione 22 ottobre, conferma 26 ottobre, divulgazione 19 novembre 2026), la natura preventiva delle chiusure e l'assenza di attribuzione."
+    },
+    {
+      "id": "EXT-051",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-20",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S21", "WEB-EXT-097", "WEB-EXT-098", "WEB-EXT-099", "WEB-EXT-100"],
+      "external_url_count": 5,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["citation_not_in_sources", "partial_direct_fetch_timeout"],
+      "finding": "Confermati caduta di tre oggetti il 20 novembre 2026 e indagini della procura di Lublino, con separazione dell'attribuzione E2 e cautela sulle classificazioni provvisorie. Nota minore: l'URL dell'aggiornamento del 22 novembre citato in review.notes non è registrato in sources; WEB-EXT-097 non risponde a curl diretto."
+    },
+    {
+      "id": "EXT-052",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-23",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S22", "WEB-EXT-101", "WEB-EXT-102"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": [],
+      "finding": "Confermati data (2026-11-23), perimetro della proposta UE (STATEMENT/26/2563) e qualificazione esplicita di proposta non ancora adottata."
+    },
+    {
+      "id": "EXT-053",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-25",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S23", "WEB-EXT-103", "WEB-EXT-104"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-1",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf"],
+      "finding": "Confermato Regolamento (UE) 2026/2632 del 25 novembre 2026 (15 entità aggiunte all'Allegato IV sui controlli all'esportazione/dual-use, 1 rimossa), ben distinto da congelamenti patrimoniali e da EXT-052."
+    },
+    {
+      "id": "EXT-054",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E2",
+      "date": {
+        "start": "2026-11-24",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S23", "WEB-EXT-105", "WEB-EXT-106", "WEB-EXT-107"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf"],
+      "finding": "Confermati allerta congiunta UK NPSA/MOD del 24 novembre 2026 e livello E2 adeguato ad attribuzione istituzionale di minaccia, con limite esplicito contro la generalizzazione a singole imprese."
+    },
+    {
+      "id": "EXT-056",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-02",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S24", "WEB-EXT-111", "WEB-EXT-112", "WEB-EXT-113"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": [],
+      "finding": "Confermati avviso sanzionatorio UK del 2 dicembre 2026 (16 entità e 1 soggetto fisico) e separazione tra designazione amministrativa e condanna penale."
+    },
+    {
+      "id": "EXT-057",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-03",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S25", "WEB-EXT-114", "WEB-EXT-115", "WEB-EXT-116"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf", "crosscheck_date_offset"],
+      "finding": "Confermati orientamento comune del Consiglio GAI del 3 dicembre 2026 e distinzione dall'adozione del 17 dicembre. Nota minore: la fonte primaria WEB-EXT-114 è bloccata a curl diretto e i riscontri WEB-EXT-115/116 riguardano principalmente l'accordo degli ambasciatori dell'11 dicembre."
+    },
+    {
+      "id": "EXT-059",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-17",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S27", "WEB-EXT-168", "WEB-EXT-169"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf"],
+      "finding": "Confermati adozione formale del 22° pacchetto sanzionatorio UE del 17 dicembre 2026 e proroga di 36 mesi con clausola di riesame, senza inferire date di scadenza non presenti nel testo."
+    },
+    {
+      "id": "EXT-061",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-11-30",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": [
+        "S29",
+        "WEB-EXT-179",
+        "WEB-EXT-180",
+        "WEB-EXT-172",
+        "WEB-EXT-181",
+        "WEB-EXT-182",
+        "WEB-EXT-183",
+        "WEB-EXT-184"
+      ],
+      "external_url_count": 8,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": [],
+      "finding": "Tutte le 7 fonti esterne raggiungibili (HTTP 200); confermati chiusura fisica di 4 valichi stradali il 30 novembre (decorrenza 1 dicembre, riesame a 6 mesi, merci ferroviarie escluse) e rifiuto di inferenze causali non dimostrate."
+    },
+    {
+      "id": "EXT-071",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-13",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S33", "WEB-EXT-206", "WEB-EXT-207"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": [],
+      "finding": "Confermati i due resoconti ufficiali paralleli (UE e Cina) sull'incontro del 13 dicembre 2026 a Miami e le divergenze di inquadramento, senza implicare accordi vincolanti."
+    },
+    {
+      "id": "EXT-072",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-15",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S33", "WEB-EXT-208", "WEB-EXT-209", "WEB-EXT-210", "WEB-EXT-211"],
+      "external_url_count": 5,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf"],
+      "finding": "Confermati Dichiarazione di Doral del 15 dicembre 2026, assenza di unanimità e assenza di riferimenti all'Ucraina, con limite documentato sui briefing separati."
+    },
+    {
+      "id": "EXT-074",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-23",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S34", "WEB-EXT-212", "WEB-EXT-213", "WEB-EXT-214"],
+      "external_url_count": 4,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf", "title_scope_nuance"],
+      "finding": "Confermati l'annuncio del 23 dicembre 2026 di tre finestre di 48 ore e la dichiarazione dei sette leader europei del 24 dicembre; la correzione C-EXT del 29 dicembre ha rimosso opportunamente l'orario iniziale divergente. Nota minore: il titolo attribuisce l'annuncio a Kyiv mentre la dichiarazione europea richiama anche l'annuncio statunitense (nuance comunque esplicitata nelle note); tutte e 3 le URL risultano bloccate a curl diretto."
+    },
+    {
+      "id": "EXT-075",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-25",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S34", "WEB-EXT-215", "WEB-EXT-216"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": [],
+      "finding": "Confermati bollettino municipale del 25 dicembre 2026 (~2.100 edifici senza riscaldamento, 9 caldaie mobili ospedaliere, punti di riscaldamento) e limite esplicito che si tratta di un dato comunale attribuito, non di un censimento indipendente."
+    },
+    {
+      "id": "EXT-079",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-14",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S35", "WEB-EXT-223", "WEB-EXT-224"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-2",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["direct_fetch_blocked_waf"],
+      "finding": "Confermate discussioni del Consiglio Affari Esteri del 14 dicembre 2026 su dialogo, accesso umanitario e trattenute fiscali, con limite esplicito a posizioni politiche non vincolanti."
+    },
+    {
+      "id": "EXT-081",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-08",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S36", "WEB-EXT-227", "WEB-EXT-228"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-3",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["citation_granularity_minor", "direct_fetch_blocked_waf"],
+      "finding": "Confermati designazione DMA dell'8 dicembre 2026 per AWS e Azure, termine di 6 mesi e limiti su assenza di abuso/ottemperanza accertati. Nota minore: E1 poggia sul comunicato stampa della Commissione (WEB-EXT-227) anziché sul testo formale della decisione; WEB-EXT-228 risponde 403 a curl diretto."
+    },
+    {
+      "id": "EXT-082",
+      "group": "group_a_ai_verified",
+      "review_status": "ai_verified",
+      "evidence_level": "E1",
+      "date": {
+        "start": "2026-12-09",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S36", "WEB-EXT-229", "WEB-EXT-230"],
+      "external_url_count": 3,
+      "internal_only_sources": false,
+      "collector": "g2c-col-3",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["citation_granularity_minor", "minor_scope_omission"],
+      "finding": "Confermati presentazione del pacchetto DiversifyEU del 9 dicembre 2026 e natura di proposta non ancora legislazione vigente. Nota minore: cita il comunicato stampa IP/26/2720 e omette le modifiche al Mercato Unico e il Meccanismo di Solidarietà inclusi nel pacchetto."
+    },
+    {
+      "id": "TL-0004",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2014-03-17",
+        "end": "2014-07-31",
+        "precision": "day"
+      },
+      "sources": ["S00", "S05", "WEB-EXT-128", "WEB-EXT-129"],
+      "external_url_count": 2,
+      "internal_only_sources": false,
+      "collector": "g2c-col-3",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Confermate le date 2014-03-17 (prima decisione) e 2014-07-31 (ampliamento settoriale, Decisione 2014/512/CFSP) tramite i due atti primari della GUUE (WEB-EXT-128, WEB-EXT-129, HTTP 200): il titolo («Avvio e ampliamento del regime sanzionatorio UE sulla Russia») delimita proprio avvio e ampliamento, non la fine del regime. Manca evidence_level (null), tracciato separatamente."
+    },
+    {
+      "id": "TL-0006",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2014",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S00", "S03", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-3",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonti esclusivamente interne (S00, S03, S05) senza URL esterni; evidence_level null e precisione limitata all'anno (2014). Evento storico noto ma non verificabile dalle fonti collegate al record."
+    },
+    {
+      "id": "TL-0009",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2016",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S00", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-3",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonti esclusivamente interne (S00, S05) senza URL esterni verso rapporti istituzionali/parlamentari; evidence_level null e precisione annuale (2016). Cautele su impatto elettorale non misurato ben formulate."
+    },
+    {
+      "id": "TL-0010",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2016",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S00", "S01", "S02", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-3",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonti esclusivamente interne (S00, S01, S02, S05) senza URL esterni; evidence_level null e precisione annuale (2016). Cautela sull'impatto causale non dimostrato coerente."
+    },
+    {
+      "id": "TL-0011",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2017",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S02", "WEB-EXT-119"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-3",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "WEB-EXT-119 (comunicato MAE francese del 29 aprile 2025, HTTP 200) conferma l'attribuzione a GRU/APT28 e il record esplicita correttamente che il comunicato non nomina il singolo episodio di fuga di email. Gap minori: evidence_level null nonostante fonte istituzionale E2; precisione annuale (2017)."
+    },
+    {
+      "id": "TL-0016",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2018-11-17",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S02", "WEB-EXT-130"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-3",
+      "source_access": "external_corroborated_via_search",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "direct_fetch_blocked_waf"],
+      "finding": "Cautela contro l'origine artificiale o direzione russa coerente con lo studio citato (L'Espace Politique 40, 2020-1, protetto da filtro anti-bot Anubis ma corroborato). Gap minori: evidence_level null; URL bloccata ad accesso diretto."
+    },
+    {
+      "id": "TL-0017",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2018-03",
+        "end": null,
+        "precision": "month"
+      },
+      "sources": ["S00", "S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-3",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonti esclusivamente interne (S00, S03) senza URL esterni verso attribuzione UK o rapporti tecnici OPCW; evidence_level null; precisione mensile (2018-03)."
+    },
+    {
+      "id": "TL-0021",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2020",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-3",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonte esclusivamente interna (S03) senza URL esterni per l'attribuzione/sanzioni UE del 2025 all'Unità GRU 29155; evidence_level null; precisione annuale (2020)."
+    },
+    {
+      "id": "TL-0022",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2020",
+        "end": "2022",
+        "precision": "year"
+      },
+      "sources": ["S00", "S02"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "missing_place_code"],
+      "finding": "Fonti esclusivamente interne (S00, S02) senza link diretti ai rapporti SEAE/EUvsDisinfo; evidence_level null; places vuoto. Contenuto e cautela sull'impatto clinico non misurato coerenti con riscontro esterno."
+    },
+    {
+      "id": "TL-0027",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2021",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S00", "S04", "S05", "WEB-EXT-142"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-4",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": [
+        "missing_evidence_level",
+        "minor_wording_omission",
+        "coarse_date_precision"
+      ],
+      "finding": "WEB-EXT-142 (pagina WTO DS610, HTTP 200) conferma la chiusura della controversia il 28 novembre 2025 senza pronuncia nel merito (recepita dalla correzione del 2026-12-25). Gap minori: testo indica «Commissione» anziché «Unione europea», omette la riserva «without prejudice», data ferma al 2021 (year) e evidence_level null."
+    },
+    {
+      "id": "TL-0030",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2021-12-02",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S00", "S03", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "missing_place_code", "minor_scope_omission"],
+      "finding": "Fonti esclusivamente interne (S00, S03, S05) senza URL del Consiglio UE; data (2021-12-02) confermata esternamente. Mancano evidence_level, codice places e riferimento al perimetro (17 soggetti fisici, 11 entità e repressione interna oltre alla strumentalizzazione dei migranti)."
+    },
+    {
+      "id": "TL-0031",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2022",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S00", "S01"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "attribution_or_scope_overclaim",
+      "severity": "major",
+      "is_substantive_error": true,
+      "secondary_issues": [
+        "source_missing_or_internal_only",
+        "missing_evidence_level",
+        "coarse_date_precision"
+      ],
+      "finding": "Sovrastima/imprecisione di attribuzione: la descrizione elenca «soggetti statunitensi, cinesi e del Golfo» tra i finanziatori dell'acquisizione, ma il deposito SEC Schedule 13D (maggio 2022, Emendamento 6) elenca investitori statunitensi, fondi sovrani/holding di Qatar e Arabia Saudita e un exchange globale di criptovalute, senza alcun co-investitore istituzionale o sovrano cinese nominato. Inoltre fonti solo interne (S00, S01) ed evidence_level null."
+    },
+    {
+      "id": "TL-0039",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2022-02-24",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S00", "S01", "S02", "S03", "S04", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Data (2022-02-24), geografia (UA) e fatto storico indiscussi, ma il record cita solo codici interni (S00–S05) senza URL esterni e ha evidence_level null."
+    },
+    {
+      "id": "TL-0049",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2024",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonte esclusivamente interna (S05) senza link al rapporto VIGINUM del 2 dicembre 2024; evidence_level null; precisione annuale (2024) che non distingue data del rapporto (2024-12-02) e finestra della campagna (luglio 2023–ottobre 2024)."
+    },
+    {
+      "id": "TL-0054",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2024-03-25",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S03", "WEB-EXT-120"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-4",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "minor_scope_omission"],
+      "finding": "WEB-EXT-120 (GOV.UK, HTTP 200) conferma data (2024-03-25) e distinzione tra le due campagne (corretta il 2026-12-25). Gap minori: omette i livelli di confidenza NCSC («highly likely» vs «almost certain») e il fatto che nessun account parlamentare risulti compromesso; evidence_level null."
+    },
+    {
+      "id": "TL-0059",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2024-05",
+        "end": null,
+        "precision": "month"
+      },
+      "sources": ["S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonte esclusivamente interna (S03) senza URL esterni; evidence_level null; data limitata al mese (2024-05 rispetto al 12 maggio 2024) e mancata distinzione temporale tra l'incendio (maggio 2024) e l'attribuzione formale polacca (maggio 2025)."
+    },
+    {
+      "id": "TL-0062",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2024-06",
+        "end": null,
+        "precision": "month"
+      },
+      "sources": ["S00"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonte esclusivamente interna (S00) nel record JSON nonostante l'URL OMS Europa esista nel dossier Fonte_00; data mensile (2024-06) rispetto alla pubblicazione esatta del 12 giugno 2024; evidence_level null. Cautela ben formulata."
+    },
+    {
+      "id": "TL-0069",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2024-12-25",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-4",
+      "source_access": "internal_only",
+      "primary_error_type": "factual_error",
+      "severity": "major",
+      "is_substantive_error": true,
+      "secondary_issues": [
+        "source_missing_or_internal_only",
+        "missing_evidence_level",
+        "stale_procedural_status"
+      ],
+      "finding": "Stato procedurale materialmente superato: la descrizione riporta «procedimento finlandese con problemi di giurisdizione» senza registrare né il rigetto di primo grado (ottobre 2025) né la sentenza unanime della Corte d'Appello di Helsinki del 27 agosto 2026 che ha ribaltato il rigetto, affermato la giurisdizione penale finlandese e rinviato il caso a giudizio. Inoltre fonte solo interna (S03) ed evidence_level null."
+    },
+    {
+      "id": "TL-0071",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2025",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S02", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-5",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonti esclusivamente interne (S02, S05) senza link al quarto rapporto SEAE; cifre quantitative (540 incidenti, ~10.500 canali, 27%) non verificabili dalle fonti del record; evidence_level null."
+    },
+    {
+      "id": "TL-0074",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2025",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S04"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-5",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "structural_indicator_not_event"],
+      "finding": "Fonte esclusivamente interna (S04) senza URL o edizione IEA; percentuali di concentrazione (>80%, ~85%, >90%) non verificabili dal record; voce strutturale più che evento discreto; evidence_level null."
+    },
+    {
+      "id": "TL-0081",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2025",
+        "end": "2025-02",
+        "precision": "year"
+      },
+      "sources": ["S00", "S01"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-5",
+      "source_access": "internal_only",
+      "primary_error_type": "date_precision_error",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": [
+        "source_missing_or_internal_only",
+        "missing_evidence_level",
+        "mixed_date_precision"
+      ],
+      "finding": "Incoerenza minore di formato/precisione nel campo data: start=\"2025\" (anno), end=\"2025-02\" (mese) con precision=\"year\". Fatti centrali e cautela su assenza di mandato clandestino ed effetto elettorale ben formulati; inoltre fonti solo interne (S00, S01) ed evidence_level null."
+    },
+    {
+      "id": "TL-0084",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2025",
+        "end": null,
+        "precision": "year"
+      },
+      "sources": ["S01"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-5",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonte esclusivamente interna (S01) senza URL agli atti OFAC; accorpa due procedimenti amministrativi distinti (sanzione civile e settlement separato) sotto una sola data annuale (2025); evidence_level null. Cautela ben formulata."
+    },
+    {
+      "id": "TL-0094",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2025-12-05",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S00"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-5",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Fonte esclusivamente interna (S00) senza URL alla decisione della Commissione europea sul DSA per la sanzione da 120 mln EUR del 2025-12-05; evidence_level null. Cautela tra enforcement DSA e collusione ben formulata."
+    },
+    {
+      "id": "TL-0095",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-02-05",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S03", "WEB-EXT-150"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-5",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "minor_scope_omission"],
+      "finding": "WEB-EXT-150 (Commissione europea DG CONNECT, HTTP 200) conferma data (2026-02-05), Cable Security Toolbox e 347 mln EUR. Gap minori: omette il bando da 20 mln EUR per capacità di riparazione e l'assenza di attribuzione a singoli incidenti; evidence_level null."
+    },
+    {
+      "id": "TL-0105",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-03-11",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S05", "WEB-EXT-138"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-5",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": [
+        "missing_evidence_level",
+        "press_source_for_institutional_note",
+        "minor_scope_omission"
+      ],
+      "finding": "WEB-EXT-138 (NPR, HTTP 200) conferma data (2026-03-11) e rilascio coordinato IEA di ~400 mln di barili. Gap minori: cita una testata giornalistica anziché il comunicato primario IEA pur indicando «Decisione istituzionale» in evidence_note; omette contesto e quote non annunciate; evidence_level null."
+    },
+    {
+      "id": "TL-0110",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-05-20",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S05", "WEB-EXT-156"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-5",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": [
+        "missing_evidence_level",
+        "single_party_readout_unflagged",
+        "minor_scope_omission"
+      ],
+      "finding": "WEB-EXT-156 (MAE RPC, HTTP 200) conferma data (2026-05-20), 2 dichiarazioni congiunte e 20+20 documenti. Gap minori: evidence_note («Documenti ufficiali») non segnala che la fonte è un resoconto unilaterale di una sola parte; omette il rinnovo del trattato bilaterale; evidence_level null."
+    },
+    {
+      "id": "TL-0111",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-07-03",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S00", "S04", "S05", "WEB-EXT-139"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-5",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "minor_scope_omission"],
+      "finding": "WEB-EXT-139 (Rapporto 194 di Citizen Lab, HTTP 200) conferma titolo, fatti centrali e data di pubblicazione del rapporto (2026-07-03), coerente con l'oggetto del record («Citizen Lab documenta...»). Omissione minore: il testo non riporta le date delle infezioni forensicamente accertate (21 ottobre 2022 e 6-7 marzo 2023) né il rilievo sull'assenza di indicazioni di coinvolgimento governativo greco; evidence_level null."
+    },
+    {
+      "id": "TL-0113",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-06",
+        "end": null,
+        "precision": "month"
+      },
+      "sources": ["S00", "S01", "S02", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-5",
+      "source_access": "internal_only",
+      "primary_error_type": "date_precision_error",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": [
+        "source_missing_or_internal_only",
+        "missing_evidence_level",
+        "publication_date_as_conduct_date",
+        "already_flagged_in_known_issues"
+      ],
+      "finding": "Difetto di datazione già segnalato pubblicamente in known_issues (date_reflects_publication): date.start=\"2026-06\" riflette la pubblicazione del rapporto VIGINUM anziché le elezioni municipali francesi (marzo 2026); ridotto a minor perché l'avviso pubblico è già esposto sul record. Inoltre fonti solo interne (S00, S01, S02, S05) ed evidence_level null."
+    },
+    {
+      "id": "TL-0114",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-06-15",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S05", "WEB-EXT-140"],
+      "external_url_count": 1,
+      "internal_only_sources": false,
+      "collector": "g2c-col-6",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": [
+        "missing_evidence_level",
+        "minor_scope_omission",
+        "citation_granularity_minor"
+      ],
+      "finding": "WEB-EXT-140 (comunicato SEAE, HTTP 200) conferma data (2026-06-15) e adozione dei 6 atti giuridici UE su filiere militari-industriali, flotta ombra e FIMI. Gap minori: omette le designazioni su armi chimiche/diritti umani e il rinnovo Crimea presenti nello stesso comunicato; cita comunicato anziché GUUE; evidence_level null."
+    },
+    {
+      "id": "TL-0116",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-06-18",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S00", "S01", "S04"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Fonti esclusivamente interne (S00, S01, S04) senza URL dell'inchiesta giornalistica del 2026-06-18 (fatti e cautela su controllo non provato corroborati esternamente); evidence_level null."
+    },
+    {
+      "id": "TL-0118",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-08",
+        "end": null,
+        "precision": "month"
+      },
+      "sources": ["S04"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "coarse_date_precision"],
+      "finding": "Fonte esclusivamente interna (S04) senza URL; data limitata al mese (2026-08) pur essendo pubblicamente verificabile la firma del 2026-08-07; numeri (348 satelliti: 330 LEO, 18 MEO) corroborati esternamente; evidence_level null."
+    },
+    {
+      "id": "TL-0120",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-08-15",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Fonte esclusivamente interna (S03) senza URL; data dell'incendio (2026-08-15), attribuzione KAPO e cautela giudiziaria corroborati esternamente; evidence_level null."
+    },
+    {
+      "id": "TL-0126",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-09",
+        "end": "2026-10",
+        "precision": "month"
+      },
+      "sources": ["S00", "S02", "S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Fonti esclusivamente interne (S00, S02, S03) senza URL; proteste settembre–ottobre 2026 e cautela contro l'attribuzione di regia russa corroborati esternamente; evidence_level null."
+    },
+    {
+      "id": "TL-0129",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-09",
+        "end": null,
+        "precision": "month"
+      },
+      "sources": ["S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "minor_scope_omission"],
+      "finding": "Fonte esclusivamente interna (S03) senza URL al documento NATO di settembre 2026; la descrizione elenca 5 dei 7 requisiti di base di resilienza; evidence_level null."
+    },
+    {
+      "id": "TL-0133",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-10-09",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S00", "S05", "WEB-EXT-161", "WEB-EXT-162"],
+      "external_url_count": 2,
+      "internal_only_sources": false,
+      "collector": "g2c-col-6",
+      "source_access": "external_direct_http_200",
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "stale_evidence_note", "uncited_subclaims"],
+      "finding": "Fatti centrali confermati (designazione USA del 9 ottobre 2026, licenza transitoria fino al 7 aprile 2027 e reazione UE). Difetti minori di coerenza e citazione (non errore fattuale): evidence_note afferma ancora «giorno non specificato» contraddicendo date.start=\"2026-10-09\" (precision: day) e la descrizione («Il 9 ottobre»); inoltre le due URL citate (WEB-EXT-161, WEB-EXT-162, entrambe HTTP 200) non coprono la scadenza della licenza transitoria né la reazione UE, verificabili su pagine distinte non collegate. Manca evidence_level."
+    },
+    {
+      "id": "TL-0134",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-10-02",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S00", "S04"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Fonti esclusivamente interne (S00, S04) senza URL Eurostat; data di pubblicazione (2026-10-02) e cifre della stima flash (inflazione 3,8%, energia +18,8%) corroborati esternamente; evidence_level null."
+    },
+    {
+      "id": "TL-0139",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-10-15",
+        "end": "2026-10-16",
+        "precision": "day"
+      },
+      "sources": ["S03"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "missing_place_code"],
+      "finding": "Fonte esclusivamente interna (S03) senza URL al NATO Hybrid Symposium (15-16 ottobre 2026 a Bucarest); places omette la Romania (RO); evidence_level null."
+    },
+    {
+      "id": "TL-0146",
+      "group": "group_b_historical_unreviewed",
+      "review_status": "imported_unreviewed",
+      "evidence_level": null,
+      "date": {
+        "start": "2026-10-20",
+        "end": null,
+        "precision": "day"
+      },
+      "sources": ["S03", "S05"],
+      "external_url_count": 0,
+      "internal_only_sources": true,
+      "collector": "g2c-col-6",
+      "source_access": "internal_only",
+      "primary_error_type": "source_missing_or_internal_only",
+      "severity": "unverifiable_source",
+      "is_substantive_error": false,
+      "secondary_issues": [
+        "missing_evidence_level",
+        "unverified_exact_date",
+        "post_snapshot_development"
+      ],
+      "finding": "Fonti esclusivamente interne (S03, S05) senza URL stampa; l'inchiesta WSJ di ottobre 2026 è confermata ma la data esatta 2026-10-20 non è verificabile dalle fonti del record; a fine dicembre 2026 l'azienda ha ammesso pubblicamente i limiti di velocità su base contrattuale. Cautela «Ricostruzione contestata» coerente; evidence_level null."
+    }
+  ]
+}

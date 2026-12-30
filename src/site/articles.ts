@@ -1,15 +1,10 @@
 import { micromark } from "micromark";
 import { gfm, gfmHtml } from "micromark-extension-gfm";
-import {
-  type Article,
-  type ArticleReference,
-  type Dataset,
-  hasAiVerificationNote,
-  type Language,
-} from "../model/index.ts";
+import type { Article, ArticleReference, Dataset, Language } from "../model/index.ts";
+import { aiArticleVerified } from "../pipeline/article-verification.ts";
 import { type ArticleFile, readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts";
 import type { Issue } from "../pipeline/validate.ts";
-import { formatPredicate, REVIEW_STATUS_LABELS } from "./format.ts";
+import { formatPredicate, REVIEW_STATUS_LABELS, releaseActors } from "./format.ts";
 import { pick, textOf } from "./i18n.ts";
 import { publishedDataset } from "./publication.ts";
 import type { ReadModel } from "./read-model.ts";
@@ -30,7 +25,7 @@ export function withheldReasons(article: Article, published: Dataset): string[] 
   if (!article.fixture && !["reviewed", "ai_verified"].includes(article.review.status)) {
     reasons.push(`review status ${article.review.status}`);
   }
-  if (article.review.status === "ai_verified" && !hasAiVerificationNote(article.review.notes)) {
+  if (article.review.status === "ai_verified" && !aiArticleVerified(article, published.sources)) {
     reasons.push("missing structured AI verification provenance");
   }
   for (const collection of LINK_COLLECTIONS) {
@@ -203,6 +198,8 @@ const STRINGS = {
     review: "Bozza in attesa di revisione editoriale.",
     ai_verified:
       "Indagine prodotta o verificata con sistemi di IA: controllo editoriale automatizzato C/D, non approvazione umana. Le attribuzioni e le accuse restano circoscritte alle fonti citate; eventuali correzioni sono tracciate nel repository.",
+    ai_two_providers:
+      "Indagine verificata da sistemi di IA di due fornitori diversi, senza approvazione umana. Le attribuzioni e le accuse restano circoscritte alle fonti citate; eventuali correzioni sono tracciate nel repository.",
     machine: "Traduzione automatica dall'italiano, non ancora rivista.",
     references: "Riferimenti",
     linked: "Record collegati",
@@ -220,6 +217,8 @@ const STRINGS = {
     review: "Draft awaiting editorial review.",
     ai_verified:
       "Investigation produced or verified using AI systems: automated editorial checks by C/D, not human editorial approval. Attributions and allegations remain limited to cited sources; corrections are tracked in the repository.",
+    ai_two_providers:
+      "Investigation verified by AI systems of two different providers, without human approval. Attributions and allegations remain limited to cited sources; corrections are tracked in the repository.",
     machine: "Machine translation from Italian, not yet reviewed.",
     references: "References",
     linked: "Linked records",
@@ -262,10 +261,13 @@ export function articleMarkdown(
     ...(translation ? [`translation_status: ${translation.status}`] : []),
     `canonical_url: ${url(`articles/${article.id}/`, lang)}`,
   ];
+  const actors = releaseActors(article);
   const notices = [
     article.fixture ? t.fixture : null,
     article.review.status === "ai_verified"
-      ? t.ai_verified
+      ? actors
+        ? `${t.ai_two_providers} ${actors[lang]}`
+        : t.ai_verified
       : article.review.status === "reviewed" || article.fixture
         ? null
         : t.review,

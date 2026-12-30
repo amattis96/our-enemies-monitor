@@ -9,6 +9,7 @@ import {
   ARTICLE_GENERATOR_LABELS,
   formatPartialDate,
   REVIEW_STATUS_LABELS,
+  releaseActors,
   TRANSLATION_STATUS_LABELS,
 } from "../../../../../src/site/format.ts";
 import {
@@ -45,6 +46,7 @@ const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
 const body = pick(article.body, lang);
+const actors = releaseActors(article);
 const linked = linkedRecords(article, model, lang);
 const linkedEntities = linked.filter((r) => r.collection === "entities");
 const evidenceCounts: Record<string, number> = {
@@ -152,7 +154,10 @@ const generation = [
     {
       article.review.status === "ai_verified" && (
         <div class="notice" role="note">
-          {c(
+          {actors ? c(
+            `Analisi verificata da IA di due fornitori diversi, non approvata da un revisore umano. ${actors.it} I fatti, le attribuzioni e le ipotesi sono distinti nel testo; fonti e correzioni sono consultabili nel repository.`,
+            `Analysis verified by AI from two different providers, not approved by a human editor. ${actors.en} Facts, attributions and hypotheses are distinguished in the text; sources and corrections are available in the repository.`,
+          ) : c(
             "Analisi verificata da agenti IA (Task C e D), non approvata da un revisore umano. I fatti, le attribuzioni e le ipotesi sono distinti nel testo; fonti e correzioni sono consultabili nel repository.",
             "AI-verified analysis (Tasks C and D), not approved by a human editor. Facts, attributions and hypotheses are distinguished in the text; sources and corrections are available in the repository.",
           )}
