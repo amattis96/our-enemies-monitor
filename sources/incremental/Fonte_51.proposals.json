@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S51",
+    "file": "sources/incremental/Fonte_51_Aggiornamento_OSINT_2026-12-31.md",
+    "title": {
+      "it": "Fonte_51 | Aggiornamento OSINT mirato | 2026-12-31"
+    },
+    "created_at": "2026-12-31",
+    "coverage": {
+      "start": "2026-12-27",
+      "end": "2026-12-31"
+    },
+    "exhaustive_cutoff": "2026-12-29",
+    "baseline_source": "S50",
+    "repository_commit": "e5b5cc231f4c9483384cbb21e617614012cc904e"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Attacchi cyber ai danni di soggetti pubblici e privati, riunione a Palazzo Chigi"
+      },
+      "publisher": "Governo italiano",
+      "url": "https://www.governo.it/it/articolo/attacchi-cyber-ai-danni-di-soggetti-pubblici-e-privati-riunione-palazzo-chigi/33382",
+      "published": "2026-12-30"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Cybersicurezza, incidenti informatici in aumento: riunione a Palazzo Chigi"
+      },
+      "publisher": "ANSA",
+      "url": "https://teleborsa.ansa.it/notiziario/economia/cybersicurezza-incidenti-informatici-in-aumento-riunione-a-palazzo-chigi/",
+      "published": "2026-12-30"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Italy raises cyber alert as AI accelerates attacks on critical infrastructure"
+      },
+      "publisher": "Decode39",
+      "url": "https://decode39.com/18151/italy-raises-cyber-alert-as-ai-accelerates-attacks-on-critical-infrastructure/",
+      "published": "2026-12-30"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "Slovakia confirms cyberattack on government systems"
+      },
+      "publisher": "The Record",
+      "url": "https://therecord.media/slovakia-cyberattack-government-office",
+      "published": "2026-12-30"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "Downed drone \"unequivocally Russian and I'll send evidence to Kremlin,\" says Polish PM after Putin denial"
+      },
+      "publisher": "Notes from Poland",
+      "url": "https://notesfrompoland.com/2026/12/29/downed-drone-unequivocally-russian-and-ill-send-evidence-to-kremlin-says-polish-pm-after-putin-denial/",
+      "published": "2026-12-29"
+    },
+    {
+      "key": "R06",
+      "title": {
+        "it": "Tusk confirms Russian origin of drone that crashed in Poland on Dec 26"
+      },
+      "publisher": "Interfax-Ukraine",
+      "url": "https://en.interfax.com.ua/news/general/1259485.html",
+      "published": "2026-12-29"
+    },
+    {
+      "key": "R07",
+      "title": {
+        "it": "Tusk points out danger in Putin-Stubb call and Russian denial of drone crash in Poland"
+      },
+      "publisher": "Ukrainska Pravda",
+      "url": "https://www.pravda.com.ua/eng/news/2026/12/29/8069915/",
+      "published": "2026-12-29"
+    },
+    {
+      "key": "R08",
+      "title": {
+        "it": "€1 billion from the EU defence loan to go towards weapons for Ukraine's Defence Forces"
+      },
+      "publisher": "Ministry of Defence of Ukraine",
+      "url": "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces",
+      "published": "2026-12-29"
+    },
+    {
+      "key": "R09",
+      "title": {
+        "it": "Ukraine to allocate €1 billion from EU loan to joint weapons production"
+      },
+      "publisher": "Hromadske",
+      "url": "https://hromadske.ua/en/ukraine/276735-ukraine-to-channel-eur1-billion-from-eu-loan-into-joint-weapons-production",
+      "published": "2026-12-30"
+    },
+    {
+      "key": "R10",
+      "title": {
+        "it": "Ukraine to Invest $1.06B in Defense Production Using EU Loan Funds"
+      },
+      "publisher": "The Defense Post",
+      "url": "https://thedefensepost.com/2026/12/30/ukraine-defense-production-eu-loan/",
+      "published": "2026-12-30"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261231-001",
+      "item": "OEM-20261231-001",
+      "sources": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Italia: vertice a Palazzo Chigi sull'aumento degli attacchi cyber (1.422 incidenti tra ottobre e dicembre 2026)"
+      },
+      "description": {
+        "it": "Il 30 dicembre 2026 si è tenuta a Palazzo Chigi una riunione presieduta dal Sottosegretario Alfredo Mantovano con i vertici di ACN, DIS e delle Agenzie di intelligence. Il comunicato governativo segnala 1.422 incidenti cyber con impatto confermato tra il 1º ottobre e il 28 dicembre 2026 (contro 137 nello stesso periodo del 2025) e 101 tra il 23 e il 28 dicembre (contro 6 nel 2025). Lo sfruttamento di vulnerabilità è salito dal 7,1% al 60,6% dei casi, con un contributo attribuito all'uso di intelligenza artificiale, anche «agentica». Tra i settori più esposti figurano banche, assicurazioni, energia, telecomunicazioni e fornitori IT del comparto finanziario."
+      },
+      "date": {
+        "start": "2026-12-30",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-30",
+      "themes": [
+        "cyber",
+        "infrastructure_space",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Italia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Comunicato ufficiale del Governo italiano (governo.it, 30 dicembre 2026), resoconto ANSA/Teleborsa (30 dicembre 2026) e articolo Decode39 (30 dicembre 2026), tutti riaperti HTTP 200 il 31 dicembre 2026."
+      },
+      "publisher": "Governo italiano",
+      "url": "https://www.governo.it/it/articolo/attacchi-cyber-ai-danni-di-soggetti-pubblici-e-privati-riunione-palazzo-chigi/33382",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il comunicato non attribuisce gli attacchi a uno Stato o a un gruppo specifico, non pubblica l'elenco dei singoli incidenti né distingue tra criminalità informatica e operazioni ostili di matrice statale."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261231-002",
+      "item": "OEM-20261231-002",
+      "sources": [
+        "R04"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Slovacchia: l'Ufficio del Governo conferma un attacco informatico ai propri sistemi"
+      },
+      "description": {
+        "it": "Nella serata di martedì 29 dicembre 2026 l'Ufficio del Governo della Repubblica Slovacca ha comunicato di aver subito un attacco informatico e di aver messo offline alcuni servizi in via precauzionale. Secondo la dichiarazione ufficiale, i servizi pubblici essenziali non sono stati colpiti e hanno continuato a funzionare normalmente; le tecniche e gli strumenti osservati risultano simili a quelli di campagne note dirette contro amministrazioni pubbliche e infrastrutture critiche."
+      },
+      "date": {
+        "start": "2026-12-29",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-30",
+      "themes": [
+        "cyber",
+        "hybrid_sabotage"
+      ],
+      "geography": {
+        "it": "Slovacchia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Resoconto di The Record (30 dicembre 2026), riaperto HTTP 200 il 31 dicembre 2026, che cita la dichiarazione ufficiale dell'Ufficio del Governo slovacco del 29 dicembre."
+      },
+      "publisher": "The Record",
+      "url": "https://therecord.media/slovakia-cyberattack-government-office",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Fonte giornalistica unica riaperta HTTP 200; il sito governativo slovacco risultava offline per manutenzione. Non sono resi noti i sistemi coinvolti, la portata dei danni né l'autore dell'attacco; assenza di prove pubbliche dell'uso di IA in questo episodio."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261231-003",
+      "item": "OEM-20261231-003",
+      "sources": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Polonia: il premier Tusk respinge la smentita russa sul drone precipitato il 26 dicembre"
+      },
+      "description": {
+        "it": "Il 29 dicembre 2026, durante una riunione di governo, il primo ministro polacco Donald Tusk ha respinto la smentita del presidente russo Vladimir Putin del giorno precedente sul drone precipitato la sera del 26 dicembre nel sud-est della Polonia (presso Miętkie-Kolonia, secondo la procura polacca con ogni probabilità un drone d'attacco russo Geran-5 a turbogetto). Tusk ha diffuso pubblicamente fotografie di componenti del relitto e una data di fabbricazione recente, annunciando l'intenzione di trasmettere le prove al Cremlino e avvertendo del rischio di una strategia volta a dividere la NATO."
+      },
+      "date": {
+        "start": "2026-12-29",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-29",
+      "themes": [
+        "armed_conflict",
+        "geopolitics_diplomacy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Polonia, Russia, Ucraina"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Tre testate indipendenti riaperte HTTP 200 il 31 dicembre 2026: Notes from Poland, Interfax-Ukraine e Ukrainska Pravda (29 dicembre 2026)."
+      },
+      "publisher": "Notes from Poland",
+      "url": "https://notesfrompoland.com/2026/12/29/downed-drone-unequivocally-russian-and-ill-send-evidence-to-kremlin-says-polish-pm-after-putin-denial/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La posizione russa citata nega l'appartenenza del drone alla Russia e sostiene che l'attacco fosse diretto verso la regione ucraina di Rivne. Le indagini tecniche polacche sono ancora aperte e non è riportato alcun comunicato NATO di risposta."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261231-004",
+      "item": "OEM-20261231-004",
+      "sources": [
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Ucraina-UE: approvato lo stanziamento di 1 miliardo di euro dal prestito UE 2027 per la produzione di armamenti"
+      },
+      "description": {
+        "it": "Il 29 dicembre 2026 il Gabinetto dei ministri dell'Ucraina ha approvato la bozza di accordo con la Commissione europea per destinare 1 miliardo di euro dei fondi 2027 del Ukraine Support Loan allo sviluppo della produzione di difesa tramite lo Ukraine Support Instrument dell'European Defence Industry Programme (EDIP). I fondi, gestiti dal Ministero della Difesa ucraino e dalla DG DEFIS della Commissione europea, finanzieranno capacità produttive in Ucraina e nell'UE in tre aree prioritarie: difesa aerea e missilistica, missili e munizioni, sistemi senza pilota e anti-drone."
+      },
+      "date": {
+        "start": "2026-12-29",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-29",
+      "themes": [
+        "eu_nato_response",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Ucraina, Unione europea"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Comunicato ufficiale del Ministero della Difesa ucraino (29 dicembre 2026), ripreso da Hromadske e The Defense Post (30 dicembre 2026), tutti riaperti HTTP 200 il 31 dicembre 2026."
+      },
+      "publisher": "Ministry of Defence of Ukraine",
+      "url": "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si tratta dell'approvazione della bozza di accordo da parte del governo ucraino; l'erogazione effettiva e l'avvio operativo restano subordinati alla firma formale con la Commissione europea e all'attuazione del quadro 2027."
+      },
+      "related": []
+    }
+  ]
+}
