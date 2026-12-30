@@ -89,7 +89,8 @@
       "none"
     ],
     "severity_scale": ["critical", "major", "minor", "unverifiable_source", "ok"],
-    "substantive_error_definition": "severity in {'critical', 'major'}"
+    "substantive_error_definition": "severity in {'critical', 'major'}",
+    "factual_content_error_definition": "primary_error_type in {'factual_error', 'attribution_or_scope_overclaim'}"
   },
   "groups": {
     "group_a_ai_verified": {
@@ -97,6 +98,10 @@
       "population_size": 22,
       "sample_size": 22,
       "sampling_fraction": 1,
+      "source_access_breakdown": {
+        "external_direct_http_200": 14,
+        "external_corroborated_via_search": 8
+      },
       "by_severity": {
         "critical": 0,
         "major": 0,
@@ -115,6 +120,27 @@
           "rate": 0,
           "low": 0,
           "high": 0.1487
+        },
+        "substantive_error_rate_direct_read_only": {
+          "k": 0,
+          "n": 14,
+          "rate": 0,
+          "low": 0,
+          "high": 0.2153
+        },
+        "factual_content_error_rate": {
+          "k": 0,
+          "n": 22,
+          "rate": 0,
+          "low": 0,
+          "high": 0.1487
+        },
+        "factual_content_error_rate_direct_read_only": {
+          "k": 0,
+          "n": 14,
+          "rate": 0,
+          "low": 0,
+          "high": 0.2153
         },
         "source_unverifiable_internal_only_rate": {
           "k": 0,
@@ -146,25 +172,33 @@
       "sampling_fraction": 0.2585,
       "by_severity": {
         "critical": 0,
-        "major": 7,
-        "minor": 8,
+        "major": 2,
+        "minor": 12,
         "unverifiable_source": 23,
-        "ok": 0
+        "ok": 1
       },
       "by_primary_error_type": {
-        "date_precision_error": 4,
-        "source_missing_or_internal_only": 23,
-        "translation_or_caveat_gap": 8,
+        "factual_error": 1,
         "attribution_or_scope_overclaim": 1,
-        "factual_error": 2
+        "date_precision_error": 2,
+        "translation_or_caveat_gap": 10,
+        "source_missing_or_internal_only": 23,
+        "none": 1
       },
       "metrics": {
         "substantive_error_rate": {
-          "k": 7,
+          "k": 2,
           "n": 38,
-          "rate": 0.1842,
-          "low": 0.0922,
-          "high": 0.3342
+          "rate": 0.0526,
+          "low": 0.0146,
+          "high": 0.1729
+        },
+        "factual_content_error_rate": {
+          "k": 2,
+          "n": 38,
+          "rate": 0.0526,
+          "low": 0.0146,
+          "high": 0.1729
         },
         "source_unverifiable_internal_only_rate": {
           "k": 27,
@@ -174,11 +208,11 @@
           "high": 0.83
         },
         "minor_discrepancy_rate": {
-          "k": 8,
+          "k": 12,
           "n": 38,
-          "rate": 0.2105,
-          "low": 0.1107,
-          "high": 0.3635
+          "rate": 0.3158,
+          "low": 0.1908,
+          "high": 0.4746
         },
         "missing_evidence_level_rate": {
           "k": 38,
@@ -677,11 +711,11 @@
       "internal_only_sources": false,
       "collector": "g2c-col-3",
       "source_access": "external_direct_http_200",
-      "primary_error_type": "date_precision_error",
-      "severity": "major",
-      "is_substantive_error": true,
-      "secondary_issues": ["missing_evidence_level", "misleading_end_date"],
-      "finding": "Errore sostanziale di semantica temporale: date.end=\"2014-07-31\" codifica la data dell'ampliamento settoriale (Decisione 2014/512/CFSP) come data di fine del regime sanzionatorio UE sulla Russia, che è invece tuttora vigente. Manca inoltre evidence_level (null) nonostante due atti primari della GUUE."
+      "primary_error_type": "none",
+      "severity": "ok",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level"],
+      "finding": "Confermate le date 2014-03-17 (prima decisione) e 2014-07-31 (ampliamento settoriale, Decisione 2014/512/CFSP) tramite i due atti primari della GUUE (WEB-EXT-128, WEB-EXT-129, HTTP 200): il titolo («Avvio e ampliamento del regime sanzionatorio UE sulla Russia») delimita proprio avvio e ampliamento, non la fine del regime. Manca evidence_level (null), tracciato separatamente."
     },
     {
       "id": "TL-0006",
@@ -1110,14 +1144,14 @@
       "collector": "g2c-col-5",
       "source_access": "internal_only",
       "primary_error_type": "date_precision_error",
-      "severity": "major",
-      "is_substantive_error": true,
+      "severity": "minor",
+      "is_substantive_error": false,
       "secondary_issues": [
         "source_missing_or_internal_only",
         "missing_evidence_level",
         "mixed_date_precision"
       ],
-      "finding": "Incoerenza sostanziale nel campo data: start=\"2025\" (anno), end=\"2025-02\" (mese) con precision=\"year\". Inoltre fonti solo interne (S00, S01) ed evidence_level null. Cautela su assenza di mandato clandestino ed effetto elettorale ben formulata."
+      "finding": "Incoerenza minore di formato/precisione nel campo data: start=\"2025\" (anno), end=\"2025-02\" (mese) con precision=\"year\". Fatti centrali e cautela su assenza di mandato clandestino ed effetto elettorale ben formulati; inoltre fonti solo interne (S00, S01) ed evidence_level null."
     },
     {
       "id": "TL-0084",
@@ -1247,15 +1281,11 @@
       "internal_only_sources": false,
       "collector": "g2c-col-5",
       "source_access": "external_direct_http_200",
-      "primary_error_type": "date_precision_error",
-      "severity": "major",
-      "is_substantive_error": true,
-      "secondary_issues": [
-        "missing_evidence_level",
-        "publication_date_as_conduct_date",
-        "minor_scope_omission"
-      ],
-      "finding": "Errore sostanziale di datazione (Regola 4): date.start=\"2026-07-03\" è la data di pubblicazione del Rapporto 194 di Citizen Lab (WEB-EXT-139, HTTP 200), mentre le compromissioni forensicamente accertate risalgono al 21 ottobre 2022 e al 6-7 marzo 2023; la separazione tra data della condotta e data di pubblicazione manca sia nel testo sia in known_issues. Omette inoltre il rilievo che non vi sono indicazioni di coinvolgimento governativo greco; evidence_level null."
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
+      "secondary_issues": ["missing_evidence_level", "minor_scope_omission"],
+      "finding": "WEB-EXT-139 (Rapporto 194 di Citizen Lab, HTTP 200) conferma titolo, fatti centrali e data di pubblicazione del rapporto (2026-07-03), coerente con l'oggetto del record («Citizen Lab documenta...»). Omissione minore: il testo non riporta le date delle infezioni forensicamente accertate (21 ottobre 2022 e 6-7 marzo 2023) né il rilievo sull'assenza di indicazioni di coinvolgimento governativo greco; evidence_level null."
     },
     {
       "id": "TL-0113",
@@ -1273,14 +1303,15 @@
       "collector": "g2c-col-5",
       "source_access": "internal_only",
       "primary_error_type": "date_precision_error",
-      "severity": "major",
-      "is_substantive_error": true,
+      "severity": "minor",
+      "is_substantive_error": false,
       "secondary_issues": [
         "source_missing_or_internal_only",
         "missing_evidence_level",
-        "publication_date_as_conduct_date"
+        "publication_date_as_conduct_date",
+        "already_flagged_in_known_issues"
       ],
-      "finding": "Errore sostanziale di datazione (non corretto): date.start=\"2026-06\" riflette la pubblicazione del rapporto VIGINUM e non lo svolgimento delle elezioni municipali francesi (marzo 2026), difetto già segnalato in known_issues (date_reflects_publication) ma non corretto nel campo canonico. Inoltre fonti solo interne (S00, S01, S02, S05) ed evidence_level null."
+      "finding": "Difetto di datazione già segnalato pubblicamente in known_issues (date_reflects_publication): date.start=\"2026-06\" riflette la pubblicazione del rapporto VIGINUM anziché le elezioni municipali francesi (marzo 2026); ridotto a minor perché l'avviso pubblico è già esposto sul record. Inoltre fonti solo interne (S00, S01, S02, S05) ed evidence_level null."
     },
     {
       "id": "TL-0114",
@@ -1427,11 +1458,11 @@
       "internal_only_sources": false,
       "collector": "g2c-col-6",
       "source_access": "external_direct_http_200",
-      "primary_error_type": "factual_error",
-      "severity": "major",
-      "is_substantive_error": true,
+      "primary_error_type": "translation_or_caveat_gap",
+      "severity": "minor",
+      "is_substantive_error": false,
       "secondary_issues": ["missing_evidence_level", "stale_evidence_note", "uncited_subclaims"],
-      "finding": "Contraddizione interna tra campi e sotto-affermazioni non coperte dalle fonti citate: evidence_note afferma «giorno non specificato» contraddicendo date.start=\"2026-10-09\" (precision: day) e la descrizione («Il 9 ottobre»); inoltre nessuna delle due URL citate (WEB-EXT-161, WEB-EXT-162, entrambe HTTP 200) contiene la scadenza della licenza transitoria («7 aprile 2027») né la reazione UE (entrambe vere su pagine distinte non collegate). Manca evidence_level."
+      "finding": "Fatti centrali confermati (designazione USA del 9 ottobre 2026, licenza transitoria fino al 7 aprile 2027 e reazione UE). Difetti minori di coerenza e citazione (non errore fattuale): evidence_note afferma ancora «giorno non specificato» contraddicendo date.start=\"2026-10-09\" (precision: day) e la descrizione («Il 9 ottobre»); inoltre le due URL citate (WEB-EXT-161, WEB-EXT-162, entrambe HTTP 200) non coprono la scadenza della licenza transitoria né la reazione UE, verificabili su pagine distinte non collegate. Manca evidence_level."
     },
     {
       "id": "TL-0134",
