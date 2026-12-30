@@ -1,10 +1,8 @@
 {
   "id": "A6",
-  "status": "claimed",
+  "status": "in_review",
   "agent": "claude",
-  "pr": 261,
-  "head": "53bfbd12d31b31626b3e879f2377a715a9d940db",
-  "updated_at": "2026-12-30T20:36:50.779Z",
-  "merge": "ca2b0cec98b1a171fa10313a394a22769c434116",
-  "note": "Riaperto per la revisione delle pagine principali e interne, ramo agent/prog-dev-pages."
+  "pr": 274,
+  "head": "a1bd553bbbe9847e5c642e87b29544f3fd798e9a",
+  "updated_at": "2026-12-30T20:37:04.049Z"
 }
