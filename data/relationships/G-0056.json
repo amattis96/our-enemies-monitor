@@ -3,6 +3,12 @@
   "subject": "EMENNET",
   "predicate": "OPERAZIONI_CYBER_FIMI_IN",
   "object": "FR",
+  "predicate_mapping": {
+    "canonical_predicate": "TARGETED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "intelligence",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
@@ -11,6 +17,7 @@
     "TL-0106"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": null,

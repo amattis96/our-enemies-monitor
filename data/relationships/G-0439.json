@@ -3,6 +3,12 @@
   "subject": "CD",
   "predicate": "FORNISCE_COBALTO_IN_CATENA",
   "object": "CHNREFINE",
+  "predicate_mapping": {
+    "canonical_predicate": "SUPPLIED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "supply",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,6 +16,7 @@
     "TL-0101"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": {

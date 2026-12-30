@@ -3,6 +3,12 @@
   "subject": "OILMARKET",
   "predicate": "INFLUISCE_SU_PREZZI_2026",
   "object": "EUENERGY",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "consequence",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -11,6 +17,7 @@
     "TL-0140"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": {

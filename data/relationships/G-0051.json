@@ -3,6 +3,12 @@
   "subject": "PEGASUS",
   "predicate": "COMPROMISSIONE_FORMALE_FORENSE",
   "object": "KOUL",
+  "predicate_mapping": {
+    "canonical_predicate": "TARGETED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "surveillance",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,6 +16,7 @@
     "TL-0111"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/",
   "caveat": {

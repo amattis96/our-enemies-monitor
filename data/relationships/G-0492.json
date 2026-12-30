@@ -3,6 +3,12 @@
   "subject": "EU",
   "predicate": "HA_RAGGIUNTO_ACCORDO_EURO_DIGITALE_CON",
   "object": "EUROPARL",
+  "predicate_mapping": {
+    "canonical_predicate": "COLLABORATED_WITH",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "policy",
   "evidence_level": "E1",
   "evidence_status": "documented",

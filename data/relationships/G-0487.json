@@ -3,6 +3,12 @@
   "subject": "GB",
   "predicate": "HA_SANZIONATO_CENTRO_16_FSB_DI",
   "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "SANCTIONED_BY",
+    "inverted": true,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "policy",
   "evidence_level": "E1",
   "evidence_status": "documented",
