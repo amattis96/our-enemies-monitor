@@ -1,7 +1,7 @@
 {
   "id": "EXT-099",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-03",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S40 OEM-20261227-402] OEM-20261227-402 (S40). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-03; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La scelta degli elicotteri è distinta dalla precedente commessa per le fregate. Non si attestano consegne.",
-      "Sidecar note: DEC26-EVT-007. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-007. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=16e3e5a81829c02ef67c2207fc81e878cc214b3e; date=2026-12-30; primary=WEB-EXT-266; crosscheck=WEB-EXT-267; risk=ordinary; basis=The UK government release of 2026-12-03 confirms Norway chose the AW101-600, built at Yeovil, to operate with its Type 26 frigates; the Norwegian ministry release and press reports agree; limits=The Norwegian ministry page could not be fetched directly (HTTP 403). The choice is subject to contract and parliamentary approval; no delivery is attested."
     ]
   },
   "provenance": []
