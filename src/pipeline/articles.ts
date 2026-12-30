@@ -9,10 +9,11 @@ import {
   type Dataset,
   FIXTURE_ARTICLE_ID,
   FIXTURE_TITLE_PREFIX,
-  hasAiVerificationNote,
+  releaseNote,
 } from "../model/index.ts";
 import { publishedDataset } from "../site/publication.ts";
 import { articleMentionWarnings } from "./article-links.ts";
+import { aiArticleVerified } from "./article-verification.ts";
 import { repoPath } from "./paths.ts";
 import { sourceHash, targetHash, translationProblem } from "./translations.ts";
 import type { Issue } from "./validate.ts";
@@ -156,8 +157,13 @@ export function validateArticleFiles(files: ArticleFile[], dataset: Dataset): Ar
     if (data.fixture !== fixtureId) {
       error(file, "fixture: true is required exactly for ART-DEMO-NNN IDs");
     }
-    if (data.review.status === "ai_verified" && !hasAiVerificationNote(data.review.notes)) {
-      error(file, "ai_verified requires a structured AI-Verification: Task C note");
+    if (data.review.status === "ai_verified" && !aiArticleVerified(data, dataset.sources)) {
+      error(
+        file,
+        releaseNote(data)
+          ? "the AI-Release note must name two references (R<n>) from independent publishers and sites"
+          : "ai_verified requires a structured AI-Verification: Task C note",
+      );
     }
     if (data.fixture && data.review.status === "ai_verified") {
       error(file, "fixtures cannot be ai_verified");

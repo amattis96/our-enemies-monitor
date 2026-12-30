@@ -143,7 +143,9 @@ pnpm benchmark:score <answers.json>               # grade answers to docs/audit/
 pnpm cadence:measure --prs <f> --runs <f> [--since/--until <ISO>]  # read-only K1–K5 cadence measures (B21) from gh JSON + git
 pnpm audit:mentions [--format md|json] [--out <f>]  # read-only text–graph mention queue (B14); never writes data/
 pnpm check:roadmap      # validate docs/roadmap/plan.v1.json and progress/ (PK-00)
-pnpm check:engine-manifest  # verify engine manifest and run-log contracts
+pnpm check:engine-manifest [--write]  # verify engine manifest and run-log contracts; --write regenerates cadences and changelog
+pnpm check:readme [--write]  # generated blocks of README.md: record counts and task table
+pnpm check:missed-runs  # scheduled runs without a recorded outcome
 pnpm check:i18n-budget  # check multilingual build & Pagefind index budget (PK-31)
 pnpm check:seo          # verify Item 92 GEO/SEO contracts on web/dist (after pnpm build)
 pnpm quality:report     # read-only data quality report (PK-02)
@@ -281,6 +283,10 @@ Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is dep
 
 A pending relationship may become `ai_verified` only under the [relationship release protocol](docs/automation/RELATIONSHIP_RELEASE.md): one `agent/publish-G-NNNN` PR changing one file, with a note naming provider and model of proposer and verifier, which must be different providers. Write the real ones or stop. Relationships that may concern a natural person are refused (lane B is closed), and one deduced from the graph is never published. Entities have no AI release. Released relationships stay frozen like events. Every other gate is unchanged.
 
+## Batch release by two providers (29 December 2026)
+
+Only the programme branches listed in the [batch release protocol](docs/automation/BATCH_RELEASE.md) may release up to 10 events, 25 relationships or one article per PR as `ai_verified`. One provider proposes, a different one verifies, and the `AI-Release` note names both with their real models. Write the real ones or stop. A batch PR changes nothing but the released records. Natural persons and contested responsibility are excluded from events and relationships. The Task C routes are unchanged. The delegation ends when Z1 closes, or on 31 January 2027.
+
 ## Translations
 
 - Italian is canonical. Never edit only the `en` text to change meaning: fix
@@ -305,6 +311,8 @@ schedules execute in ChatGPT, not in GitHub Actions; recheck their live state
 before treating this snapshot as current. The retired paid Anthropic API
 workflow must not be reactivated. The legacy
 `.github/agent/research-prompt.md` is a pointer, not an active prompt.
+
+The schedules in this table are historical. [TASKS.md](docs/automation/TASKS.md) holds the current ones.
 
 | Task | Schedule (Europe/Rome) | Responsibility |
 | --- | --- | --- |

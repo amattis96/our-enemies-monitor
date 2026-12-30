@@ -1,5 +1,7 @@
 /** Display formatting and labels per language. Pure functions shared by pages and islands. */
 import type { Language, LocalizedText, Measure } from "../model/index.ts";
+// Not from the index: islands import this file and must not load the schemas.
+import { actorLabel, releaseNote } from "../model/release-note.ts";
 
 type Labels = { it: string; en: string };
 
@@ -134,6 +136,20 @@ export function withAiNotice(
   return {
     it: `${label.it} · ${text.it}`,
     ...(text.en ? { en: `${label.en} · ${text.en}` } : {}),
+  };
+}
+
+/** Who proposed and who verified an AI release, when its note names both providers. */
+export function releaseActors(record: {
+  id: string;
+  review: { status: string; notes: readonly string[] };
+}): Labels | null {
+  const note = record.review.status === "ai_verified" ? releaseNote(record) : null;
+  if (!note) return null;
+  const [proposer, verifier] = [actorLabel(note.proposer), actorLabel(note.verifier)];
+  return {
+    it: `Proposta: ${proposer}. Verifica: ${verifier}.`,
+    en: `Proposed by ${proposer}. Verified by ${verifier}.`,
   };
 }
 

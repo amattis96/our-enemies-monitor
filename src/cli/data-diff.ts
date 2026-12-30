@@ -1,8 +1,11 @@
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { COLLECTION_NAMES, type CollectionName } from "../model/index.ts";
+import { personIndex } from "../persons/signals.ts";
 import { articleIdOf, diffArticles } from "../pipeline/article-diff.ts";
-import type { ArticleFile } from "../pipeline/articles.ts";
+import { articleReleaseFlags, releasedArticles } from "../pipeline/article-release.ts";
+import { type ArticleFile, readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts";
+import { batchFlags } from "../pipeline/batch-release.ts";
 import { collectChanges, git, mergeBase, showAt } from "../pipeline/changes.ts";
 import { diffData, diffMarkdown, type Flag, relaxFlags } from "../pipeline/diff.ts";
 import { releaseFlags } from "../pipeline/event-release.ts";
@@ -11,7 +14,8 @@ import { REPO_ROOT } from "../pipeline/paths.ts";
 import { checkPolicy, controlPlaneFlags } from "../pipeline/policy.ts";
 import { relationshipReleaseFlags } from "../pipeline/relationship-release.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
-import { publicationReport } from "../site/publication.ts";
+import { withheldReasons } from "../site/articles.ts";
+import { type PublicationReport, publicationReport } from "../site/publication.ts";
 
 // Evidence diff of a branch against its merge base with a Git ref.
 //
@@ -83,24 +87,58 @@ function run(): { markdown: string; failed: boolean } {
       return null;
     }
   };
-  const atAncestor = (sha: string, file: string) => {
-    if (git(REPO_ROOT, "merge-base", sha, anchor).trim() !== sha) return null;
+  /** The file at a commit, or null unless the commit is `tip` or one of its ancestors. */
+  const atAncestorOf = (tip: string) => (sha: string, file: string) => {
+    try {
+      if (git(REPO_ROOT, "merge-base", sha, tip).trim() !== sha) return null;
+    } catch {
+      return null; // unknown commit, or no common history
+    }
     return showAt(REPO_ROOT, sha, file);
   };
-  const withheld = (id: string) =>
-    publicationReport(validateDataFiles([...current.values()]).dataset).withheld.find(
-      (w) => w.id === id,
-    )?.reasons ?? [];
+  const atAncestor = atAncestorOf(anchor);
+  const { dataset } = validateDataFiles([...current.values()]);
+  let publication: PublicationReport | undefined;
+  const published = () => {
+    publication ??= publicationReport(dataset);
+    return publication;
+  };
+  const withheld = (id: string) => published().withheld.find((w) => w.id === id)?.reasons ?? [];
+  const withheldArticle = (id: string) => {
+    const { articles } = validateArticleFiles(readArticleFiles(), dataset);
+    const article = articles.find((a) => a.id === id);
+    return article ? withheldReasons(article, published().dataset) : ["the article is not valid"];
+  };
+  const articlesBefore = articleFiles((file) => showAt(REPO_ROOT, anchor, file));
+  const articlesAfter = articleFiles(worktree);
+  const statusOf = (files: DataFile[], file: string) => {
+    const text = files.find((f) => f.path === file)?.text;
+    return text === undefined ? undefined : JSON.parse(text).review?.status;
+  };
+  const released = new Set([
+    ...after
+      .filter((f) => statusOf(after, f.path) === "ai_verified")
+      .filter((f) => statusOf(before, f.path) !== "ai_verified")
+      .map((f) => path.basename(f.path, ".json")),
+    ...releasedArticles(articlesBefore, articlesAfter),
+  ]);
   const flags: Flag[] = [
     ...checkPolicy(branch, changes),
     ...controlPlaneFlags(changes),
     ...report.flags,
-    ...releaseFlags(branch, touched, before, after, atAncestor),
+    ...batchFlags(branch, touched, released),
+    ...releaseFlags(branch, touched, before, after, atAncestor, {
+      persons: personIndex(dataset),
+      withheld,
+    }),
     ...relationshipReleaseFlags(branch, touched, before, after, atAncestor, withheld),
-    ...diffArticles(
-      articleFiles((file) => showAt(REPO_ROOT, anchor, file)),
-      articleFiles(worktree),
-      { reviewedRecords },
+    ...diffArticles(articlesBefore, articlesAfter, { reviewedRecords }),
+    ...articleReleaseFlags(
+      branch,
+      articlesBefore,
+      articlesAfter,
+      atAncestorOf("HEAD"),
+      withheldArticle,
     ),
   ];
   report.flags = relaxed ? relaxFlags(flags) : flags;

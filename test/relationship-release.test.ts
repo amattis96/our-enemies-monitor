@@ -8,6 +8,7 @@ import {
   Event,
   type Hypothesis,
   Relationship,
+  releaseNote,
   Source,
 } from "../src/model/index.ts";
 import { readsAsPersonName } from "../src/persons/signals.ts";
@@ -15,7 +16,6 @@ import { pathViolation } from "../src/pipeline/auto-merge.ts";
 import { relaxFlags } from "../src/pipeline/diff.ts";
 import { readDataFiles } from "../src/pipeline/load.ts";
 import {
-  relationshipReceipt,
   relationshipReleaseCheck,
   relationshipReleaseFlags,
 } from "../src/pipeline/relationship-release.ts";
@@ -62,7 +62,7 @@ const receipt = (parts: NoteParts = {}) => {
     ...parts,
   };
   const authority = p.authority ? `authority=${p.authority}; ` : "";
-  return `AI-Relationship: lane=${p.lane}; record=${p.record}; proposer=${p.proposer}; verifier=${p.verifier}; reviewed_head=${HEAD}; date=${p.date}; primary=${p.primary}; crosscheck=${p.crosscheck}; ${authority}risk=ordinary; basis=${p.basis}; limits=${p.limits}`;
+  return `AI-Release: lane=${p.lane}; record=${p.record}; proposer=${p.proposer}; verifier=${p.verifier}; reviewed_head=${HEAD}; date=${p.date}; primary=${p.primary}; crosscheck=${p.crosscheck}; ${authority}risk=ordinary; basis=${p.basis}; limits=${p.limits}`;
 };
 
 const URL_ = "https://institution.example/act";
@@ -168,7 +168,7 @@ const withRelation = (over: Partial<Relationship>, parts: NoteParts = {}) =>
 
 describe("release note", () => {
   const parse = (...notes: string[]) =>
-    relationshipReceipt({ ...candidate, review: review("ai_verified", notes) as never });
+    releaseNote({ ...candidate, review: review("ai_verified", notes) as never });
 
   it("names provider and model of proposer and verifier", () => {
     expect(parse("Other note", receipt())).toEqual({
