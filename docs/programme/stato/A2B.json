@@ -1,8 +1,14 @@
 {
   "id": "A2B",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 245,
   "head": "7238c5134cec2b1fd5873aa8565ec0bbf5472f38",
-  "updated_at": "2026-12-30T12:58:27.743Z"
+  "updated_at": "2026-12-30T17:12:27.856Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verified PR #245 (HEAD d9338bf3d3e5bfe96060e025411ce4133d0aea89; state head 7238c5134cec2b1fd5873aa8565ec0bbf5472f38): CI check and evidence-diff green; 7 suites / 128 tests passed locally (person-guard 23, person-surfaces 25, publication 13, page-metadata 10, contracts 5, batch-release 33, auto-merge 19). Executed 7 direct adversarial probes on decidePersonClaim (minor_or_relative -> hold, graph_derived -> hold, documented objection -> suspend/noindex, acquitted -> noindex, under_investigation -> noindex + 14d next_check, same provider -> hold, press_only -> hold) and verified IT/EN privacy.astro uses existing public rectification channel without inventing contacts and warns against attaching personal data. All A2B acceptance criteria met.",
+    "patch_id": "3486eefd486bd5fb3ae834d714485f7e05181eda"
+  }
 }
