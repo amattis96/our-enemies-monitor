@@ -23,7 +23,7 @@ const tabs = [
 <nav class="tabs" aria-label={t.navArchive}>
   {
     tabs.map(([key, label, icon]) => (
-      <a href={href(`${key}/`, lang)} aria-current={key === current ? "page" : undefined}>
+      <a href={href(`${key}/`, lang)} data-tone={key} aria-current={key === current ? "page" : undefined}>
         <Icon name={icon} />
         {label} <span class="mono text-muted">{counts[key]}</span>
       </a>

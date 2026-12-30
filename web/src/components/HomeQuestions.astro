@@ -5,12 +5,18 @@ import { choose } from "../../../src/site/i18n.ts";
 import { href } from "../lib/links.ts";
 import Icon from "./Icon.astro";
 
-// Three separate cards, one question each; every answer opens its record.
+// Three cards, one question each, with their own colour, emblem and way of
+// answering: shares, counts by theme, notes. Every answer opens its records.
 interface Props {
   questions: HomeQuestion[];
   lang: Language;
 }
 const { questions, lang } = Astro.props;
+const LOOK = {
+  dependencies: { tone: "dependencies", icon: "nav-dependencies" },
+  recent: { tone: "timeline", icon: "nav-timeline" },
+  corrections: { tone: "methodology", icon: "nav-changes" },
+} as const;
 ---
 
 <section aria-labelledby="questions-title" class="band">
@@ -18,14 +24,31 @@ const { questions, lang } = Astro.props;
   <div class="questions">
     {
       questions.map((q) => (
-        <article class="card question" aria-labelledby={`q-${q.id}`}>
+        <article class="card question" data-tone={LOOK[q.id].tone} aria-labelledby={`q-${q.id}`}>
+          <Icon name={LOOK[q.id].icon} class="emblem" />
           <h3 id={`q-${q.id}`}>{q.question}</h3>
-          <ul class="answers">
+          <ul class={q.id === "recent" ? "rows" : `answers answers-${q.id}`}>
             {q.answers.map((a) => (
               <li>
                 <a href={href(a.path, lang)}>
-                  <b class:list={[q.id === "dependencies" && "is-figure"]}>{a.value}</b>
-                  <span>{a.text}</span>
+                  {q.id === "recent" ? (
+                    <>
+                      <Icon name={a.icon ?? "nav-timeline"} />
+                      <span class="row-text">{a.text}</span>
+                      <b>{a.value}</b>
+                    </>
+                  ) : (
+                    <>
+                      <b class:list={[!a.share && "kicker"]}>{a.value}</b>
+                      {a.share && (
+                        <span class="share" aria-hidden="true">
+                          {a.share.before !== null && <i class="before" style={`width:${a.share.before}%`} />}
+                          <i class="now" style={`width:${a.share.now}%`} />
+                        </span>
+                      )}
+                      <span class="answer-text">{a.text}</span>
+                    </>
+                  )}
                 </a>
               </li>
             ))}
@@ -41,7 +64,7 @@ const { questions, lang } = Astro.props;
 <style>
   .questions {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-grid);
   }
   @media (min-width: 1024px) {
     .questions {
@@ -49,42 +72,97 @@ const { questions, lang } = Astro.props;
     }
   }
   .question {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-5);
+    overflow: hidden;
+    isolation: isolate;
     padding: var(--space-5);
   }
   .question > * {
     margin: 0;
   }
+  .question :global(.emblem) {
+    position: absolute;
+    z-index: -1;
+    right: -1.5rem;
+    bottom: -2rem;
+    width: 8rem;
+    height: 8rem;
+    color: var(--tone);
+    opacity: 0.2;
+  }
   .question h3 {
     font: 600 var(--text-xl) / 1.2 var(--font-serif);
+    text-wrap: balance;
+  }
+  @media (min-width: 1024px) {
+    .question h3 {
+      min-height: 2.4em;
+    }
   }
   .answers {
     display: grid;
-    gap: var(--space-4);
     padding: 0;
     list-style: none;
   }
   .answers a {
     display: grid;
-    gap: 0.2rem;
     color: var(--ink);
     text-decoration: none;
   }
-  .answers a:hover span {
+  .answers a:hover .answer-text {
     text-decoration: underline;
   }
-  .answers b {
-    color: var(--ink-3);
-    font: 600 var(--text-sm) / 1.3 var(--font-sans);
+  .answers-dependencies {
+    gap: var(--space-5);
   }
-  .answers b.is-figure {
-    color: var(--ink);
-    font: 600 var(--text-2xl) / 1.1 var(--font-serif);
+  .answers-dependencies a {
+    gap: var(--space-2);
+  }
+  .answers-dependencies b {
+    font: 600 var(--text-2xl) / 1 var(--font-serif);
+  }
+  /* The meter of the dependencies page; the paler part is the earlier value. */
+  .share {
+    position: relative;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: var(--radius-1);
+    background: var(--paper-sunken);
+  }
+  .share i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: var(--radius-1);
+    background: var(--ink);
+  }
+  .share .before {
+    opacity: 0.25;
+  }
+  .question .rows b {
+    font: 600 var(--text-xl) / 1 var(--font-serif);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* The rows' own inset lines up with the text of the card. */
+  .question .rows {
+    margin: 0 calc(-1 * var(--space-3));
+  }
+  .answers-corrections {
+    gap: var(--space-5);
+  }
+  .answers-corrections a {
+    gap: var(--space-1);
+    justify-items: start;
+  }
+  .answers-corrections .answer-text {
+    font: 400 var(--text-base) / 1.5 var(--font-sans);
   }
   .question .btn {
     align-self: flex-start;
+  }
+  .question .meta {
     margin-top: auto;
   }
 </style>

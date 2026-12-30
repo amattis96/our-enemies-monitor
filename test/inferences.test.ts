@@ -18,6 +18,11 @@ const registry = readInferenceRegistry();
 const report = publicationReport(dataset);
 const model = buildReadModel(report.dataset);
 const audit = counterInferenceAudit(registry, model);
+// H06 withheld by construction, whatever its current review status.
+const withoutH06 = buildReadModel({
+  ...report.dataset,
+  hypotheses: report.dataset.hypotheses.filter((h) => h.id !== "H06"),
+});
 const clone = <T>(value: T): T => structuredClone(value);
 const errorsOf = (r: InferenceRegistry, d: Dataset = dataset) =>
   validateInferenceRegistry(r, d)
@@ -178,7 +183,7 @@ describe("counter-inference audit (FABLE A E4)", () => {
   it("annotates the paths of the public hypotheses H15 and H07", () => {
     const interrupted = (id: string) =>
       annotationsFor(audit, id).find((a) => a.origin.id === id)?.interrupted_at;
-    expect(interrupted("H06")).toBeUndefined();
+    expect(annotationsFor(counterInferenceAudit(registry, withoutH06), "H06")).toEqual([]);
     expect(interrupted("H07")).toEqual(["G-0078", "G-0072"]);
     expect(interrupted("H15")).toEqual(["G-0429", "G-0427"]);
   });
@@ -191,7 +196,7 @@ describe("counter-inference audit (FABLE A E4)", () => {
       fixtureEntry("FI-904", { pairs: [["KERIMOV", "SPACEX"]], hypotheses: ["H06"], ...reviewed }),
       fixtureEntry("FI-905", { pairs: [["US", "X"]], hypotheses: ["H07"] }),
     ]);
-    const a = counterInferenceAudit(r, model);
+    const a = counterInferenceAudit(r, withoutH06);
     expect(a.forbidden_inferences.map((e) => e.id)).toEqual(["FI-902", "FI-905"]);
     // FI-904 is reviewed but its only hypothesis is withheld.
     expect(a.forbidden_inferences_not_public).toBe(3);
