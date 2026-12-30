@@ -112,6 +112,12 @@
       "since": 1798464789,
       "status": "pr_open"
     },
+    "ART-0017": {
+      "evidence": "b5e4543d91bd3f15e58316d9be4ab4158e5a87b2",
+      "severity": "failed",
+      "since": 1798614459,
+      "status": "B2_missing_branch"
+    },
     "B1:2026-12-21": {
       "severity": "ok",
       "since": 1797833447,
@@ -130,6 +136,11 @@
     "B1:2026-12-28": {
       "severity": "ok",
       "since": 1798429030,
+      "status": "saved"
+    },
+    "B1:2026-12-30": {
+      "severity": "ok",
+      "since": 1798614459,
       "status": "saved"
     },
     "base:160": {
@@ -1406,6 +1417,18 @@
       "severity": "ok",
       "since": 1798590854,
       "status": "closed"
+    },
+    "pr:236": {
+      "head": "c744d3e4f41a2338656fecc7129c1886cef9a494",
+      "severity": "pending",
+      "since": 1798609200,
+      "status": "review_or_merge"
+    },
+    "pr:237": {
+      "head": "399bd8a73daea384e062519e843b10db9d2739f0",
+      "severity": "pending",
+      "since": 1798609201,
+      "status": "review_or_merge"
     },
     "pr:88": {
       "severity": "ok",
@@ -2754,34 +2777,52 @@
   "status": {
     "blocks": [
       {
-        "hours": 141,
+        "hours": 147,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 117,
+        "hours": 124,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 39,
+        "hours": 46,
         "item": "pr:217",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 35,
+        "hours": 41,
         "item": "ART-0016",
         "reason": "",
         "status": "pr_open"
       },
       {
-        "hours": 0,
+        "hours": 6,
         "item": "A:2026-12-30",
         "reason": "",
         "status": "ready"
+      },
+      {
+        "hours": 1,
+        "item": "pr:237",
+        "reason": "",
+        "status": "review_or_merge"
+      },
+      {
+        "hours": 1,
+        "item": "pr:236",
+        "reason": "",
+        "status": "review_or_merge"
+      },
+      {
+        "hours": 0,
+        "item": "ART-0017",
+        "reason": "",
+        "status": "B2_missing_branch"
       }
     ],
     "candidates_waiting": 96,
