@@ -98,9 +98,10 @@ with the dates of the data.
 
 ### `NavBar`
 
-Sticky and floating: 12 px from the top (8 px on phones), on the same left and
-right edges as the cards, `--radius-panel`, translucent raised paper with backdrop blur and
-`--shadow-2`. Its corners are concentric with the controls inside it. Left: mark
+One strip fixed to the top, from edge to edge (owner decision, 30 December 2026:
+no floating bar). No corners or side borders, a `--rule` line below, translucent
+raised paper with backdrop blur and `--shadow-2`. Its content is centred on
+`--page-wide` and keeps the left and right edges of the cards. Left: mark
 + wordmark. Centre: primary items, each with its icon above the label in
 the colour of its collection; the active one has a filled capsule and
 `aria-current="page"`. Right: `SearchTrigger`, `LanguagePicker`, `ThemeSwitch`.

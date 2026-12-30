@@ -40,30 +40,23 @@ body {
 }
 
 /* ── Header ───────────────────────────────────────────────────── */
-/* A floating bar: same surface, corners and distance from the edges as the
-   cards. Its corners are concentric with the 8 px inset controls. */
+/* One strip fixed to the top, edge to edge; its content keeps the edges of the
+   page. `sticky` keeps its own height in the flow, so nothing hides below it. */
 .site-header {
   position: sticky;
-  top: var(--space-2);
+  top: 0;
   z-index: var(--z-sticky);
-  width: calc(100% - 2 * var(--gutter));
-  max-width: calc(var(--page-wide) - 2 * var(--gutter));
-  margin: var(--space-2) auto 0;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-panel);
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
   background: color-mix(in srgb, var(--paper-raised) 82%, transparent);
   backdrop-filter: saturate(1.6) blur(20px);
   box-shadow: var(--shadow-2);
 }
-@media (min-width: 47.5rem) {
-  .site-header {
-    top: var(--space-3);
-    margin-top: var(--space-3);
-  }
-}
 .site-header-inner {
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  max-width: var(--page-wide);
   min-height: 3.5rem;
+  margin: 0 auto;
+  padding: var(--space-2) var(--gutter);
   display: flex;
   align-items: center;
   gap: var(--space-4);
@@ -254,11 +247,9 @@ body {
 }
 /* 320 px (and 200% zoom on small phones): the brand and the two tools must fit. */
 @media (max-width: 21.875rem) {
-  .site-header {
-    width: calc(100% - 2 * var(--space-1));
-  }
   .site-header-inner {
     gap: var(--space-2);
+    padding-inline: var(--space-3);
   }
   .brand {
     gap: 0.4rem;
