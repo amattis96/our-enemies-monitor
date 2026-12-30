@@ -7,6 +7,7 @@ import {
   parseHandoff,
   pathViolation,
   plan,
+  rebuildDue,
   sameInventory,
 } from "../src/pipeline/auto-merge.ts";
 
@@ -158,6 +159,30 @@ describe("plan", () => {
       ctx,
     );
     expect(result.next).toMatchObject({ pr: 50, action: "merge" });
+  });
+});
+
+describe("daily rebuild", () => {
+  const run = (created_at: string) => ({
+    event: "push",
+    status: "completed",
+    conclusion: "success",
+    created_at,
+  });
+  it("is due when the newest run is older than 20 hours", () => {
+    const now = Date.parse("2026-12-30T12:00:00Z");
+    expect(rebuildDue([run("2026-12-29T10:00:00Z")], now)).toBe(true);
+    expect(rebuildDue([run("2026-12-29T10:00:00Z"), run("2026-12-30T01:00:00Z")], now)).toBe(false);
+    expect(rebuildDue([], now)).toBe(false);
+  });
+  it("comes last, and only while main is green", () => {
+    const behind = pull({ mergeableState: "behind" });
+    expect(plan("success", [], ctx, true).next?.action).toBe("dispatch-ci");
+    expect(plan("success", [], ctx, false).next).toBeNull();
+    expect(plan("success", [pull()], ctx, true).next?.action).toBe("merge");
+    expect(plan("success", [behind], ctx, true).next?.action).not.toBe("dispatch-ci");
+    expect(plan("pending", [], ctx, true).next).toBeNull();
+    expect(plan("failure", [], ctx, true).next).toBeNull();
   });
 });
 
