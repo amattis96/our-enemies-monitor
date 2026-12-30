@@ -55,6 +55,12 @@ describe("person guard", () => {
   });
   it("accepts victims and targets without a legal status", () => {
     expect(d({ role: "victim_or_target", legal_status: "not_applicable" }).outcome).toBe("publish");
+    // One named origin is enough for a victim; an anonymous press echo is not.
+    const victim = { role: "victim_or_target", legal_status: "not_applicable" } as const;
+    expect(d({ ...victim, basis: "independent_reporting", independent_origins: 0 }).outcome).toBe(
+      "publish",
+    );
+    expect(d({ ...victim, basis: "press_only" }).reasons).toContain("press_only");
     expect(d({ role: "victim_or_target", legal_status: "charged" }).reasons).toContain(
       "role_status_mismatch",
     );

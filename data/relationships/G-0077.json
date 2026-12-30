@@ -16,9 +16,33 @@
     "it": "Non provato incarico federale o effetto elettorale determinante",
     "en": "Federal mandate or decisive electoral effect not proven"
   },
+  "person_claims": [
+    {
+      "id": "MUSK",
+      "role": "documented_activity",
+      "legal_status": "not_applicable",
+      "asserted_by": "Alternative für Deutschland (25 gennaio 2025) e resoconti di stampa indipendenti (Reuters)",
+      "link_origin": "source_stated",
+      "basis": "independent_reporting",
+      "independent_origins": 2,
+      "act_date": "2025-01-25",
+      "act_wording": null,
+      "jurisdiction": "DE",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
-    "S02"
+    "S02",
+    "WEB-EXT-390",
+    "WEB-EXT-470"
   ],
   "review": {
     "status": "imported_unreviewed",

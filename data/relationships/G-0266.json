@@ -16,10 +16,34 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "MUSK",
+      "role": "documented_activity",
+      "legal_status": "not_applicable",
+      "asserted_by": "Alternative für Deutschland (25 gennaio 2025) e resoconti giornalistici indipendenti (Reuters)",
+      "link_origin": "source_stated",
+      "basis": "independent_reporting",
+      "independent_origins": 2,
+      "act_date": "2025-01-25",
+      "act_wording": null,
+      "jurisdiction": "DE",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S00",
-    "S01"
+    "S01",
+    "WEB-EXT-390",
+    "WEB-EXT-470"
   ],
   "review": {
     "status": "imported_unreviewed",

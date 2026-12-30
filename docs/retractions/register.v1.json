@@ -6,23 +6,26 @@
   "entries": [
     {
       "id": "RET-001",
+      "kind": "oem_error",
       "source_id": "DOJ-MANA",
       "level": "sole_decisive_evidence_withdrawn",
       "action": "precautionary_suspension",
       "status": "contained",
       "recorded_at": "2026-12-29",
-      "reason": "The only source linked to G-0025 (US v. Manafort, document 423) does not state that Gates organised the Hapsburg Group. The 8 June 2018 indictment alleges only assistance to Manafort. The court document itself is not withdrawn.",
+      "resolved_at": null,
+      "reason": "The only source linked to G-0025 (US v. Manafort, document 423) does not support the role our relationship gave to a second person. The court document itself is not withdrawn.",
       "before": {
         "G-0025": "published"
       },
       "after": {
-        "G-0025": "suspended"
+        "G-0025": "suspended",
+        "TL-0003": "corrected"
       },
       "suspended_ids": ["G-0025"],
       "flagged_ids": ["TL-0003"],
       "public_notice": {
-        "it": "Abbiamo sospeso la relazione secondo cui Rick Gates organizzava l'Hapsburg Group. L'atto giudiziario collegato attribuisce l'ingaggio del gruppo a Paul Manafort; un atto d'accusa precedente parla solo di assistenza da parte di Gates. L'atto resta valido: era la nostra relazione a dire più della fonte. Riesaminiamo anche l'evento TL-0003.",
-        "en": "We have suspended the relationship stating that Rick Gates organised the Hapsburg Group. The linked court filing attributes the group's retention to Paul Manafort; an earlier indictment mentions only assistance by Gates. The filing remains valid: our relationship said more than the source. We are also re-examining event TL-0003."
+        "it": "Abbiamo sospeso una relazione sull'Hapsburg Group: attribuiva a una persona un ruolo che l'atto giudiziario citato non le assegna. L'atto resta valido, l'errore era nostro. Il 30 dicembre 2026 abbiamo corretto nello stesso senso il testo dell'evento TL-0003.",
+        "en": "We have suspended a relationship on the Hapsburg Group: it gave a person a role that the cited court filing does not assign. The filing remains valid; the mistake was ours. On 30 December 2026 we corrected the text of event TL-0003 in the same way."
       },
       "controlled_projections": [
         "pages",
@@ -34,6 +37,29 @@
         "mcp",
         "indexes_caches"
       ],
+      "external_withdrawals": [],
+      "uncontrollable_copies_notice": "OEM guarantees containment and suspension only across OEM-controlled projections. Immutable releases, external archives, DOIs, downloaded copies, forks, third-party caches, and third-party citations remain outside OEM's direct control and cannot be recalled.",
+      "historical_facts_mutated": false
+    },
+    {
+      "id": "RET-002",
+      "kind": "method_change",
+      "source_id": null,
+      "level": "primary_evidence_contested",
+      "action": "public_review_notice",
+      "status": "open",
+      "recorded_at": "2026-12-30",
+      "resolved_at": null,
+      "reason": "Every relationship on a named person now needs an exact status, a source that supports it and a second check. Records lacking one of these are withheld until it is found.",
+      "before": {},
+      "after": {},
+      "suspended_ids": [],
+      "flagged_ids": ["ART-0001", "H01", "H06", "TL-0111"],
+      "public_notice": {
+        "it": "Da oggi ogni relazione su una persona deve avere uno stato esatto, una fonte che lo dimostri e una seconda verifica. Alcune schede non li hanno ancora tutti: restano fuori dal sito, con gli articoli e gli eventi collegati, finché la verifica non è completa. Non significa che fossero sbagliate.",
+        "en": "From today every relationship on a person needs an exact status, a source that proves it and a second check. Some records do not have all of them yet: they stay off the site, with the articles and events linked to them, until the check is complete. This does not mean they were wrong."
+      },
+      "controlled_projections": [],
       "external_withdrawals": [],
       "uncontrollable_copies_notice": "OEM guarantees containment and suspension only across OEM-controlled projections. Immutable releases, external archives, DOIs, downloaded copies, forks, third-party caches, and third-party citations remain outside OEM's direct control and cannot be recalled.",
       "historical_facts_mutated": false

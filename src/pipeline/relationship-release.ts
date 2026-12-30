@@ -1,12 +1,12 @@
 import { isDeepStrictEqual } from "node:util";
-import { type Dataset, Relationship, releaseNote } from "../model/index.ts";
+import { type Dataset, Relationship, releaseNote, type Source } from "../model/index.ts";
 import { type PersonIndex, personIndex } from "../persons/signals.ts";
 import { releaseBatch } from "./batch-release.ts";
 import type { Flag } from "./diff.ts";
-import { onlyAddsMachineEnglish } from "./event-release.ts";
+import { GROUP_PROBLEMS, onlyAddsMachineEnglish } from "./event-release.ts";
 import { consistentEvidence } from "./evidence-policy.ts";
 import type { DataFile } from "./load.ts";
-import { independentSources } from "./source-independence.ts";
+import { editorialRelation, independentSources } from "./source-independence.ts";
 
 // Release of a relationship as `ai_verified`: lane A, no natural person involved.
 // Protocol: docs/automation/RELATIONSHIP_RELEASE.md. Every rule fails closed.
@@ -23,6 +23,7 @@ export const RELEASE_PROBLEMS = {
   primary: "primary_url must be an HTTPS address of the cited primary source",
   crosscheck: "a second cited source from another publisher, group and site is required",
   known_issues: "a linked event has known issues",
+  deduced: "both sources only document the steps of a path between the same ends (lane C)",
   hypothesis: "the same pair is an open hypothesis",
 } as const;
 export type ReleaseProblem = keyof typeof RELEASE_PROBLEMS;
@@ -30,12 +31,13 @@ export type ReleaseProblem = keyof typeof RELEASE_PROBLEMS;
 /**
  * Problems another record can cause after the release. The gate withdraws the
  * relationship at once; validation only warns, or a later ingest that links a
- * person to the same event could never enter.
+ * person to the same event, or documents a step of the same path, could never enter.
  */
 export const CONTEXT_PROBLEMS: ReadonlySet<ReleaseProblem> = new Set([
   "person",
   "known_issues",
   "hypothesis",
+  "deduced",
 ]);
 
 const pair = (r: { subject: string; object: string }) => [r.subject, r.object].sort().join("|");
@@ -60,7 +62,22 @@ export function relationshipReleaseCheck(dataset: Dataset): (r: Relationship) =>
   const persons = personIndex(dataset);
   const sources = new Map(dataset.sources.map((s) => [s.id, s]));
   const events = new Map(dataset.events.map((e) => [e.id, e]));
-  const hypotheses = new Set(dataset.hypotheses.map(pair));
+  const hypotheses = new Set(dataset.hypotheses.filter((h) => h.status !== "promoted").map(pair));
+
+  const steps = new Map<string, Relationship[]>();
+  for (const r of dataset.relationships)
+    for (const id of new Set([r.subject, r.object])) steps.set(id, [...(steps.get(id) ?? []), r]);
+  /** Lane C: some path of two other relationships between the same ends cites both sources. */
+  const deduced = (r: Relationship, cited: readonly string[]) =>
+    (steps.get(r.subject) ?? []).some((first) => {
+      const middle = first.subject === r.subject ? first.object : first.subject;
+      if (middle === r.object) return false;
+      return (steps.get(middle) ?? []).some(
+        (second) =>
+          [second.subject, second.object].includes(r.object) &&
+          cited.every((id) => first.sources.includes(id) || second.sources.includes(id)),
+      );
+    });
 
   return (r) => {
     const problems = new Set<ReleaseProblem>();
@@ -94,6 +111,7 @@ export function relationshipReleaseCheck(dataset: Dataset): (r: Relationship) =>
     if (!primary || !url?.startsWith("https://") || !primary.urls.includes(url))
       return [...problems.add("primary")];
     require(!!other && independentSources(primary, other, url, sources), "crosscheck");
+    require(!deduced(r, [receipt.primary, receipt.crosscheck]), "deduced");
     return [...problems];
   };
 }
@@ -103,6 +121,7 @@ const statusOf = (file: DataFile): unknown => JSON.parse(file.text).review?.stat
 
 /**
  * Transition rules, checked on the diff. None can be waived.
+ * `before` and `after` hold changed records only; `allSources` is the whole register.
  * `withheld` returns the reasons why the released record is still not public.
  */
 export function relationshipReleaseFlags(
@@ -110,6 +129,7 @@ export function relationshipReleaseFlags(
   touched: readonly string[],
   before: readonly DataFile[],
   after: readonly DataFile[],
+  allSources: readonly Source[],
   at: (sha: string, path: string) => string | null,
   withheld: (id: string) => readonly string[],
 ): Flag[] {
@@ -133,13 +153,10 @@ export function relationshipReleaseFlags(
     );
   }
 
+  const sources = new Map(allSources.map((s) => [s.id, s]));
   let released = false;
   for (const file of after) {
     if (settled.has(file.path) || statusOf(file) !== "ai_verified") continue;
-    if (file.collection === "entities") {
-      block(file.path, "An entity cannot become ai_verified: no release protocol exists for it");
-      continue;
-    }
     if (file.collection !== "relationships") continue;
     released = true;
     const next = Relationship.parse(JSON.parse(file.text));
@@ -175,6 +192,12 @@ export function relationshipReleaseFlags(
     };
     if (!isDeepStrictEqual(next, { ...old, review })) {
       block(next.id, "Substantive change during relationship release");
+      continue;
+    }
+    const [primary, other] = [receipt.primary, receipt.crosscheck].map((id) => sources.get(id));
+    const groups = primary && other ? editorialRelation(primary, other) : "unknown";
+    if (groups !== "distinct") {
+      block(next.id, GROUP_PROBLEMS[groups]);
       continue;
     }
     const reasons = withheld(next.id);

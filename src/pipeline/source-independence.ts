@@ -1,4 +1,5 @@
 import type { Source } from "../model/index.ts";
+import { editorialGroups } from "./editorial-groups.ts";
 
 /** Words that never tell two publishers apart. */
 const PUBLISHER_NOISE = new Set(
@@ -34,7 +35,40 @@ function copiesOf(source: Source, byId: ReadonlyMap<string, Source>): Set<string
   return seen;
 }
 
-/** Two external sources from different publishers, groups and sites, neither a copy of the other. */
+/** Outlets of one group, or an agency and its reprint, are one origin. */
+export function editorialRelation(a: Source, b: Source): "same" | "unknown" | "distinct" {
+  const [x, y] = [editorialGroups(a), editorialGroups(b)];
+  if (!x.isDisjointFrom(y)) return "same";
+  // An owner name and a declared code cannot be compared.
+  const kinds = (groups: ReadonlySet<string>) =>
+    new Set([...groups].map((group) => group.startsWith("code:")));
+  return kinds(x).isDisjointFrom(kinds(y)) ? "unknown" : "distinct";
+}
+
+/** Distinct origins among the sources whose group is known; copies and groups in common merge. */
+export function knownOrigins(
+  sources: readonly Source[],
+  byId: ReadonlyMap<string, Source>,
+): number {
+  let origins: Set<string>[] = [];
+  for (const source of sources) {
+    const groups = editorialGroups(source);
+    if (groups.size === 0) continue;
+    let origin = new Set([...groups, ...[...copiesOf(source, byId)].map((id) => `source:${id}`)]);
+    origins = origins.filter((known) => {
+      if (known.isDisjointFrom(origin)) return true;
+      origin = origin.union(known);
+      return false;
+    });
+    origins.push(origin);
+  }
+  return origins.length;
+}
+
+/**
+ * Two external sources from different publishers, groups and sites, neither a copy of the other.
+ * An unknown group does not refuse here: only a new release does (release rules on the diff).
+ */
 export function independentSources(
   primary: Source,
   other: Source,
@@ -47,7 +81,7 @@ export function independentSources(
     !!primary.publisher &&
     !!other.publisher &&
     !samePublisher(primary.publisher, other.publisher) &&
-    (!primary.editorial_group || primary.editorial_group !== other.editorial_group) &&
+    editorialRelation(primary, other) !== "same" &&
     copiesOf(primary, byId).isDisjointFrom(copiesOf(other, byId)) &&
     other.urls.some((u) => u.startsWith("https://") && !sameSite(hostOf(u), hostOf(url)))
   );

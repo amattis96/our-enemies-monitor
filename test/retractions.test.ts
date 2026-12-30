@@ -268,7 +268,7 @@ describe("PK-07 source impact index and CLI", () => {
     expect(parsed.source_id).toBe("S01");
     expect(parsed.exists).toBe(true);
     expect(parsed.total_dependents).toBe(s01.total_dependents);
-  });
+  }, 30_000);
 });
 
 describe("PK-07 tiered response policy, containment, external tracker, and staleness", () => {

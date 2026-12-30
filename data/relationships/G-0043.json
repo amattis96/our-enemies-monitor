@@ -16,6 +16,28 @@
     "it": "Lo ha accertato il tribunale superiore di Dresda con la sentenza del 30 settembre 2025 (4 St 1/25): 4 anni e 9 mesi a Jian G. per attività di agente di un servizio segreto cinese, con almeno 20 documenti del Parlamento europeo trasmessi. La condanna è definitiva: la Corte federale di giustizia ha respinto il ricorso il 14 ottobre 2026. Nel processo l'imputato si è dichiarato innocente. La sentenza non prova responsabilità di altre persone né accuse ulteriori.",
     "en": "This was established by the Dresden Higher Regional Court in its judgment of 30 September 2025 (4 St 1/25): 4 years and 9 months for Jian G. for acting as an agent of a Chinese intelligence service, with at least 20 European Parliament documents passed on. The conviction is final: the Federal Court of Justice dismissed the appeal on 14 October 2026. At trial the defendant said he was innocent. The judgment does not prove the liability of other people or any further allegation."
   },
+  "person_claims": [
+    {
+      "id": "JIANG",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Oberlandesgericht Dresden (Az. 4 St 1/25) / Bundesgerichtshof (Az. 3 StR 210/26)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2026-10-14",
+      "act_wording": "Geheimdienstliche Agententätigkeit in einem besonders schweren Fall (§ 99 StGB) — Freiheitsstrafe von 4 Jahren und 9 Monaten, rechtskräftig nach Verwerfung der Revision (BGH 3 StR 210/26)",
+      "jurisdiction": "DE",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

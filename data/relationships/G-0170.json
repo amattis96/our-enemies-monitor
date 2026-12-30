@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "MUSK",
+      "role": "public_function",
+      "legal_status": "not_applicable",
+      "asserted_by": "Twitter, Inc. (SEC Form 8-K, 28 ottobre 2022)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2022-10-27",
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S00",
@@ -24,7 +46,8 @@
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "M5 2026-11-12 primary-source check: SEC corporate filing records Musk acquisition of Twitter on 27 October 2022; transactional role only."
+      "M5 2026-11-12 primary-source check: SEC corporate filing records Musk acquisition of Twitter on 27 October 2022; transactional role only.",
+      "[programme A3] 2026-12-30: the SEC filing was opened by the proposer; the verifier, whose client the SEC refuses, checked the statement against independent press reports."
     ],
     "translations": {
       "en": {
