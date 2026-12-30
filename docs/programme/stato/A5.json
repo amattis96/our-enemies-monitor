@@ -1,8 +1,14 @@
 {
   "id": "A5",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 270,
   "head": "a8471a8767755a71b44bc01767b1c7ddab4bca6c",
-  "updated_at": "2026-12-30T19:23:45.922Z"
+  "updated_at": "2026-12-30T19:25:00.532Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verificato su PR #270 (head a8471a87): sola correzione di due test (person-relationship-caveats e publication) per usare fixture invece di record reali; nessuna modifica a codice o dati; CI/check e evidence-diff verdi.",
+    "patch_id": "e1842c977e54c57149de0a080fcbc1a48da20f98"
+  }
 }
