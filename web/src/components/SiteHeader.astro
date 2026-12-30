@@ -70,7 +70,7 @@ const mark = inlineSvg("logo-mark.svg", "hdr");
         {
           items.map((item) => (
             <li>
-              <a href={item.target} aria-current={item.active ? "page" : undefined}>
+              <a href={item.target} data-tone={item.tone} aria-current={item.active ? "page" : undefined}>
                 <Icon name={item.icon} />
                 {item.label}
               </a>

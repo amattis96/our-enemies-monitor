@@ -2,14 +2,14 @@
 import { countryName, formatDateRange, formatPredicate } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, textOf, ui } from "../../../../src/site/i18n.ts";
 import { atlasCountries, atlasRows } from "../../../../src/site/read-model.ts";
+import CollectionMark from "../../components/CollectionMark.astro";
+import CountryTile from "../../components/CountryTile.astro";
 import Icon from "../../components/Icon.astro";
 import LimitsNote from "../../components/LimitsNote.astro";
-import NodeLink from "../../components/NodeLink.astro";
-import T from "../../components/T.astro";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
 import { BUCKETS, colorFor, EMPTY_COLOR, renderMap } from "../../lib/map.ts";
-import { getModel } from "../../lib/model.ts";
+import { getCountries, getModel } from "../../lib/model.ts";
 
 export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
@@ -18,6 +18,15 @@ const model = getModel();
 const rows = atlasRows(model).sort((a, b) =>
   countryName(a.code, lang).localeCompare(countryName(b.code, lang), lang),
 );
+const europeanUnion = new Set(getCountries().map((p) => p.code));
+/** One destination per country: its page (EU), else the state's profile, else its events. */
+const targetOf = (row: (typeof rows)[number]) =>
+  europeanUnion.has(row.code)
+    ? href(`paesi/${row.code}/`, lang)
+    : row.state
+      ? href(`entities/${row.state.id}/`, lang)
+      : `${href("timeline/", lang)}?q=${encodeURIComponent(countryName(row.code, lang))}`;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const located = new Map(rows.map((r) => [r.code, r.located.length]));
 const maps = [
   { id: "europe", title: c("Europa", "Europe"), map: renderMap(located, "europe") },
@@ -34,6 +43,8 @@ const tray = [
     }, new Map<string, number>())
     .entries(),
 ].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], lang));
+/** Places outside the map shown before the disclosure. */
+const TRAY = 8;
 const legend = [
   { color: EMPTY_COLOR, label: "0" },
   ...BUCKETS.map((b) => ({
@@ -52,14 +63,11 @@ const details = Object.fromEntries(
     row.code,
     {
       name: countryName(row.code, lang),
-      events: [...row.located]
-        .reverse()
-        .slice(0, 12)
-        .map((e) => ({
-          url: href(`events/${e.id}/`, lang),
-          date: formatDateRange(e.date.start, e.date.end, lang),
-          title: textOf(e.title, lang),
-        })),
+      events: [...row.located].reverse().map((e) => ({
+        url: href(`events/${e.id}/`, lang),
+        date: formatDateRange(e.date.start, e.date.end, lang),
+        title: textOf(e.title, lang),
+      })),
       count: row.located.length,
       roles: row.roles.map((r) => ({
         predicate: formatPredicate(r.predicate),
@@ -82,18 +90,17 @@ const labels = {
     "Ruoli dello Stato negli eventi (predicati letterali)",
     "Roles of the state in events (literal predicates)",
   ),
-  latest: c("Eventi più recenti", "Most recent events"),
+  latest: c("Eventi, dal più recente", "Events, most recent first"),
   open: c("Scheda dello Stato", "State profile"),
   board: c("Sulla bacheca", "On the board"),
   none: c("Nessun ruolo registrato.", "No role recorded."),
-  more: c("altri nella tabella", "more in the table"),
 };
 ---
 
 <Base title={ui(lang).navAtlas} lang={lang} wide description={c("Atlante per paese degli eventi documentati su ingerenze straniere e minacce ibride in Europa: il luogo di un evento non indica responsabilità.", "Country-level atlas of documented foreign interference and hybrid threat events in Europe: where an event took place does not indicate responsibility.")}>
   <header class="page-head">
     <p class="kicker">{ui(lang).navExplore}</p>
-    <h1>{c("Atlante", "Atlas")}</h1>
+    <h1><CollectionMark name="atlas" />{c("Atlante", "Atlas")}</h1>
     <p class="lede">
       {c(
         "Dove sono avvenuti gli eventi della cronologia, secondo la geografia indicata nel corpus. Solo livello di paese, senza coordinate inventate; un evento che nomina più paesi è contato in ciascuno.",
@@ -154,7 +161,7 @@ const labels = {
     <aside class="atlas-panel" aria-live="polite" data-panel>
       <div data-panel-empty>
         <p class="kicker">{c("Seleziona un paese", "Select a country")}</p>
-        <p class="meta">{c("Clic o Invio su un paese colorato, oppure scegli dalla tabella.", "Click or press Enter on a coloured country, or choose from the table.")}</p>
+        <p class="meta">{c("Clic o Invio su un paese colorato, oppure scegli dall'elenco dei paesi.", "Click or press Enter on a coloured country, or choose from the list of countries.")}</p>
         <p class="kicker mt-6 flex items-center gap-1.5"><Icon name="ui-no-location" />{c("Fuori mappa", "Outside the map")}</p>
         <p class="meta">
           {c(
@@ -163,10 +170,20 @@ const labels = {
           )}
         </p>
         <ul class="flex flex-wrap gap-1.5">
-          {tray.map(([place, count]) => (
-            <li><a class="chip" href={`${href("timeline/", lang)}?q=${encodeURIComponent(place)}`}>{place} <span class="mono text-muted">{count}</span></a></li>
+          {tray.slice(0, TRAY).map(([place, count]) => (
+            <li><a class="chip atlas-place" href={`${href("timeline/", lang)}?q=${encodeURIComponent(place)}`}>{place} <span class="text-muted">{count}</span></a></li>
           ))}
         </ul>
+        {tray.length > TRAY && (
+          <details class="mt-3">
+            <summary class="text-sm">{c(`Altre ${tray.length - TRAY} geografie`, `${tray.length - TRAY} more geographies`)}</summary>
+            <ul class="flex flex-wrap gap-1.5 mt-3">
+              {tray.slice(TRAY).map(([place, count]) => (
+                <li><a class="chip atlas-place" href={`${href("timeline/", lang)}?q=${encodeURIComponent(place)}`}>{place} <span class="text-muted">{count}</span></a></li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
       <div data-panel-country hidden></div>
     </aside>
@@ -184,74 +201,40 @@ const labels = {
     </p>
   </LimitsNote>
 
-  <h2 class="section-title">{c("Paesi", "Countries")}</h2>
-  <p><a class="btn btn-soft" href={href("paesi/", lang)}>{c("Schede dei 27 Stati UE", "Pages of the 27 EU member states")} <Icon name="ui-arrow-right" /></a></p>
-  <p class="meta prose-measure">
-    {c(
-      "«Eventi nel paese» deriva dalla geografia dell'evento. «Ruoli dello Stato» elenca i predicati originali (in italiano) con cui lo Stato compare negli eventi: includono bersagli, autorità che attribuiscono o sanzionano, contesto. Non è una misura di ostilità.",
-      "“Events in the country” comes from the event geography. “Roles of the state” lists the original predicates (in Italian) with which the state appears in events: they include targets, authorities attributing or sanctioning, context. It is not a measure of hostility.",
-    )}
-  </p>
-  <div class="table-wrap">
-    <table class="stack" data-sortable>
-      <thead>
-        <tr>
-          <th scope="col" aria-sort="ascending"><button type="button" class="sort-btn" data-sort="name">{c("Paese", "Country")}</button></th>
-          <th scope="col"><button type="button" class="sort-btn" data-sort="events">{c("Eventi nel paese", "Events in the country")}</button></th>
-          <th scope="col">{c("Ruoli dello Stato negli eventi", "Roles of the state in events")}</th>
-          <th scope="col"><button type="button" class="sort-btn" data-sort="direct">{c("Relazioni dirette dello Stato", "Direct relationships of the state")}</button></th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          rows.map((row) => (
-            <tr id={row.code} data-name={countryName(row.code, lang)} data-events={row.located.length} data-direct={row.direct}>
-              <th scope="row" class="font-normal">
-                <button type="button" class="link-like" data-select={row.code}>{countryName(row.code, lang)}</button>{" "}
-                <span class="meta mono">{row.code}</span>
-                {row.state && (
-                  <div class="meta">
-                    <NodeLink id={row.state.id} lang={lang} />
-                  </div>
-                )}
-              </th>
-              <td data-label={c("Eventi nel paese", "Events in the country")}>
-                {row.located.length === 0 ? (
-                  <span class="meta">0</span>
-                ) : (
-                  <details>
-                    <summary class="mono">{row.located.length}</summary>
-                    <ul class="mt-1 space-y-1">
-                      {row.located.map((event) => (
-                        <li>
-                          <span class="meta">{formatDateRange(event.date.start, event.date.end, lang)} · </span>
-                          <a href={href(`events/${event.id}/`, lang)}><T text={event.title} lang={lang} /></a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </td>
-              <td data-label={c("Ruoli dello Stato", "Roles of the state")}>
-                {row.roles.length === 0 ? (
-                  <span class="meta">—</span>
-                ) : (
-                  <ul>
-                    {row.roles.map((role) => (
-                      <li>
-                        <span lang="it">{formatPredicate(role.predicate)}</span> <span class="meta">({role.events.length})</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </td>
-              <td data-label={c("Relazioni dirette", "Direct relationships")} class="mono">{row.state ? row.direct : <span class="meta">—</span>}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-  </div>
+  <section class="band" aria-labelledby="countries-title">
+    <div class="band-head">
+      <h2 id="countries-title">{c("Paesi", "Countries")}</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="seg" role="group" aria-label={c("Ordina i paesi", "Sort the countries")}>
+          <button type="button" data-country-sort="name" aria-pressed="true">A–Z</button>
+          <button type="button" data-country-sort="events" aria-pressed="false">{c("Più eventi", "Most events")}</button>
+        </div>
+        <a class="btn btn-soft" href={href("paesi/", lang)}>{c("I 27 Stati UE", "The 27 EU states")} <Icon name="ui-arrow-right" /></a>
+      </div>
+    </div>
+    <p class="meta prose-measure">
+      {c(
+        "Il colore è quello della mappa e conta gli eventi avvenuti nel paese: non è una misura di ostilità. Le relazioni dirette sono quelle dello Stato, che può esservi anche bersaglio o autorità che sanziona.",
+        "The colour is the map's and counts the events that took place in the country: it is not a measure of hostility. Direct relationships are those of the state, which may also be a target or a sanctioning authority.",
+      )}
+    </p>
+    <ul class="tiles atlas-countries" data-countries>
+      {rows.map((row) => (
+        <li id={row.code} data-name={countryName(row.code, lang)} data-events={row.located.length}>
+          <CountryTile
+            code={row.code}
+            name={countryName(row.code, lang)}
+            events={row.located.length}
+            href={targetOf(row)}
+            meta={[
+              plural(row.located.length, c("evento", "event"), c("eventi", "events")),
+              ...(row.state && row.direct > 0 ? [plural(row.direct, c("relazione diretta", "direct relationship"), c("relazioni dirette", "direct relationships"))] : []),
+            ].join(" · ")}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
 
 <script>
@@ -314,13 +297,13 @@ const labels = {
       const list = el("ul", "atlas-events");
       for (const e of d.events) {
         const li = el("li");
-        const a = el("a", "", e.title) as HTMLAnchorElement;
+        const a = el("a", "atlas-event") as HTMLAnchorElement;
         a.href = e.url;
-        li.append(el("span", "meta mono", e.date), a);
+        a.append(el("span", "meta", e.date), el("span", "", e.title));
+        li.append(a);
         list.append(li);
       }
       events.append(list);
-      if (d.count > d.events.length) events.append(el("p", "meta", `+${d.count - d.events.length} ${labels.more}`));
       const actions = el("div", "flex flex-wrap gap-2");
       if (d.state) {
         const profile = el("a", "btn", labels.open) as HTMLAnchorElement;
@@ -568,33 +551,27 @@ const labels = {
         select(code);
       });
     }
-    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-select]")) {
-      button.addEventListener("click", () => {
-        history.replaceState(null, "", `#${button.dataset.select}`);
-        select(button.dataset.select ?? null);
-        root.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      });
-    }
     const fromHash = location.hash.slice(1);
-    if (details[fromHash]) select(fromHash);
+    if (details[fromHash]) {
+      select(fromHash);
+      // The address names a country tile further down: show the panel instead.
+      window.addEventListener("load", () => root.scrollIntoView({ block: "start" }), { once: true });
+    }
 
-    // Sortable country table.
-    const table = document.querySelector<HTMLTableElement>("[data-sortable]");
-    for (const button of table?.querySelectorAll<HTMLButtonElement>("[data-sort]") ?? []) {
+    // Order of the country tiles.
+    const countries = document.querySelector<HTMLElement>("[data-countries]");
+    const sorters = [...document.querySelectorAll<HTMLButtonElement>("[data-country-sort]")];
+    for (const button of sorters) {
       button.addEventListener("click", () => {
-        const key = button.dataset.sort ?? "name";
-        const th = button.closest("th");
-        const ascending = th?.getAttribute("aria-sort") !== "ascending";
-        for (const h of table?.querySelectorAll("th[aria-sort]") ?? []) h.removeAttribute("aria-sort");
-        th?.setAttribute("aria-sort", ascending ? "ascending" : "descending");
-        const body = table?.tBodies[0];
-        const rowsSorted = [...(body?.rows ?? [])].sort((a, b) => {
-          const va = a.dataset[key] ?? "";
-          const vb = b.dataset[key] ?? "";
-          const cmp = key === "name" ? va.localeCompare(vb) : Number(va) - Number(vb);
-          return ascending ? cmp : -cmp;
-        });
-        body?.append(...rowsSorted);
+        for (const other of sorters) other.setAttribute("aria-pressed", String(other === button));
+        const byName = (a: HTMLElement, b: HTMLElement) => (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "");
+        const tiles = [...(countries?.children ?? [])] as HTMLElement[];
+        tiles.sort((a, b) =>
+          button.dataset.countrySort === "events"
+            ? Number(b.dataset.events) - Number(a.dataset.events) || byName(a, b)
+            : byName(a, b),
+        );
+        countries?.append(...tiles);
       });
     }
   }
@@ -795,40 +772,28 @@ const labels = {
     font-size: var(--text-sm);
   }
   .atlas-events li {
+    padding: 0;
+  }
+  .atlas-panel :global(.atlas-event) {
     display: grid;
     gap: 0.1rem;
+    margin: 0 calc(-1 * var(--space-2));
+    padding: 0.55rem var(--space-2);
+    border-radius: var(--radius-1);
+    line-height: 1.4;
   }
-  .sort-btn,
-  .link-like {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    text-transform: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
+  .atlas-panel :global(.atlas-event:hover) {
+    background: var(--paper-sunken);
   }
-  .link-like {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
+  .atlas-place {
+    white-space: normal;
   }
-  .sort-btn {
-    min-height: 1.75rem;
-    padding: 0.25rem 0;
+  .atlas-countries {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    margin-top: var(--space-4);
   }
-  .sort-btn:hover {
-    color: var(--ink);
-  }
-  th:not([aria-sort]) .sort-btn::after {
-    content: " ↕";
-    color: var(--ink-3);
-  }
-  th[aria-sort="ascending"] .sort-btn::after {
-    content: " ↑";
-  }
-  th[aria-sort="descending"] .sort-btn::after {
-    content: " ↓";
+  /* The address of a country (#IT) opens the panel; the tile only marks itself. */
+  .atlas-countries li:target :global(.card) {
+    border-color: var(--ink);
   }
 </style>

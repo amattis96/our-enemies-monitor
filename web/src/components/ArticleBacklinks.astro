@@ -4,6 +4,7 @@ import { choose } from "../../../src/site/i18n.ts";
 import { href } from "../lib/links.ts";
 import { articlesLinking } from "../lib/model.ts";
 import FixtureBanner from "./FixtureBanner.astro";
+import Icon from "./Icon.astro";
 import T from "./T.astro";
 
 // Public editorial articles that link this record (back-links).
@@ -18,12 +19,14 @@ const articles = articlesLinking(id);
 {
   articles.length > 0 && (
     <section>
-      <h2>{choose(lang, "Articoli che citano questo record", "Articles citing this record")}</h2>
-      <ul class="grid gap-3">
+      <h2 class="section-title">{choose(lang, "Articoli che citano questo record", "Articles citing this record")}</h2>
+      <ul class="tiles tiles-wide">
         {articles.map((article) => (
-          <li class="card">
-            {article.fixture && <><FixtureBanner lang={lang} compact />{" "}</>}
-            <a href={href(`articles/${article.id}/`, lang)}><T text={article.title} lang={lang} /></a>
+          <li>
+            <a class="card tile" href={href(`articles/${article.id}/`, lang)}>
+              <span class="medal medal-soft" aria-hidden="true"><Icon name="nav-investigations" /></span>
+              <span class="tile-text">{article.fixture && <FixtureBanner lang={lang} compact />}<T text={article.title} lang={lang} /></span>
+            </a>
           </li>
         ))}
       </ul>

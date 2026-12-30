@@ -43,7 +43,7 @@ web manifest.
 
 ## Icon set
 
-[assets/icons.svg](assets/icons.svg) is a sprite of 79 symbols drawn for
+[assets/icons.svg](assets/icons.svg) is a sprite of 92 symbols drawn for
 this project in one grammar:
 
 - 24 × 24 grid, live area 2–22, **1.5 stroke**, round caps and joins,
@@ -62,6 +62,7 @@ this project in one grammar:
 | `ev-` | Evidence glyphs | e1 (filled square), e2 (filled triangle), e3 (half circle), e4 (ring), e5 (dashed diamond) |
 | `st-` | Record status | reviewed, needs-review, unreviewed, pending, primary (primary source), machine (machine translation), fixture (DEMO/TEST), restricted (person link withheld) |
 | `th-` | Editorial themes (map 1:1 to `THEME_LABELS` keys) | all 18 themes |
+| `dep-` | Exposures of the dependencies page (map in `EXPOSURE_ICON`, `src/site/visual.ts`) | one symbol per material, product or supply |
 | `ui-` | Interface | sun, moon, system, language, menu, close, chevron-down, arrow-right, external, download, filter, board, list, pin, fit, zoom-in, zoom-out, no-location, copy, command |
 
 Mapping rule for the implementation: icon IDs are derived from the model

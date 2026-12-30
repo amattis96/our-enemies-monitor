@@ -53,14 +53,15 @@ const visibleLabel = label ?? entry?.short[lang] ?? id;
 
 <style>
   .glossary-term {
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    text-decoration-color: var(--ink-3);
-    text-underline-offset: 0.18em;
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-1);
+    background: var(--paper-sunken);
+    font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .glossary-term:hover {
-    text-decoration-style: solid;
-    text-decoration-color: var(--accent);
+    background: color-mix(in srgb, var(--ink) 12%, var(--paper-sunken));
   }
   .glossary-inline {
     color: var(--ink-2);

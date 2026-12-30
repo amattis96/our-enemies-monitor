@@ -45,7 +45,7 @@ const defaultHeading =
         <ul class="mt-3 grid gap-2 text-sm">
           {items.map((item) => (
             <li>
-              <a href={href(item.hrefPath, lang)} data-essential-link>{item.label}</a>
+              <a href={href(item.hrefPath, lang)} class="node-link" data-essential-link>{item.label}</a>
               {item.meta && <span class="meta">{" "}· {item.meta}</span>}
               {item.caveat && <span class="meta">{" "}({item.caveat})</span>}
             </li>

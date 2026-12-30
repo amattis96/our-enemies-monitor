@@ -8,6 +8,8 @@ import {
 } from "../../../../../src/site/countries.ts";
 import { countryName } from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths } from "../../../../../src/site/i18n.ts";
+import CollectionMark from "../../../components/CollectionMark.astro";
+import CountryTile from "../../../components/CountryTile.astro";
 import Icon from "../../../components/Icon.astro";
 import LimitsNote from "../../../components/LimitsNote.astro";
 import Base from "../../../layouts/Base.astro";
@@ -37,17 +39,22 @@ const jsonLd = countryIndexJsonLd(
   searchable
 >
   <p class="kicker">{c("Stati UE", "EU member states")}</p>
-  <h1>{c("Paese per Paese", "Country by country")}</h1>
+  <h1><CollectionMark name="atlas" />{c("Paese per Paese", "Country by country")}</h1>
   <p class="lede">{COUNTRY_TEXT.indexLead[lang]}</p>
   <p class="meta prose-measure">{COUNTRY_TEXT.noComparison[lang]}</p>
 
   <section class="mt-6" aria-labelledby="countries-title">
     <h2 id="countries-title" class="section-title">{c("Paesi", "Countries")}</h2>
-    <ul class="country-grid">
+    <ul class="tiles">
       {pages.map((p) => (
-        <li class="card">
-          <h3><a class="card-link" href={href(`paesi/${p.code}/`, lang)}>{countryName(p.code, lang)}</a></h3>
-          <p class="meta">{COVERAGE_LABELS[p.coverage].label[lang]}</p>
+        <li>
+          <CountryTile
+            code={p.code}
+            name={countryName(p.code, lang)}
+            events={p.events.length}
+            href={href(`paesi/${p.code}/`, lang)}
+            meta={`${p.events.length} ${p.events.length === 1 ? c("evento", "event") : c("eventi", "events")} · ${COVERAGE_LABELS[p.coverage].label[lang].toLowerCase()}`}
+          />
         </li>
       ))}
     </ul>
@@ -97,11 +104,6 @@ const jsonLd = countryIndexJsonLd(
 <style>
   .country-section {
     margin-top: var(--space-section);
-  }
-  .country-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr));
-    gap: var(--space-3);
   }
   .card h3 {
     margin: 0 0 var(--space-1);
