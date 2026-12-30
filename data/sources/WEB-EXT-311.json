@@ -9,7 +9,18 @@
   "urls": [
     "https://ofac.treasury.gov/recent-actions/20250612"
   ],
+  "receipts": [
+    {
+      "url": "https://ofac.treasury.gov/recent-actions/20250612",
+      "acquired_on": "2026-12-30",
+      "sha256": "628670d39095d6de005e318132e1387990ac28dc6988871dac2b2e5b13e9b0de",
+      "size_bytes": 26511,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official judicial/statutory/sanctions record reopened on ofac.treasury.gov ('Counter Terrorism Designations; The U.S. Department of the Treasury's Office of Foreign Assets Control Assesses a Civil ').",
   "review": {
     "status": "needs_review",
     "notes": [

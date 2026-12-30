@@ -10,7 +10,18 @@
   "urls": [
     "https://www.ncsc.gov.ie/pdfs/HSE_Conti_140521_UPDATE.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://www.ncsc.gov.ie/pdfs/HSE_Conti_140521_UPDATE.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "90a11739d71c6cc447747a56fa56561362dddea41ed2ce3ba362592de36c5d1f",
+      "size_bytes": 100566,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "NCSC Ireland official PDF advisory reopened on ncsc.gov.ie: \"HSE Conti Ransomware Attack — Update\" (14 May 2021, HSE_Conti_140521_UPDATE.pdf).",
   "review": {
     "status": "needs_review",
     "notes": [

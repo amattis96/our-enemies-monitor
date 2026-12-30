@@ -10,9 +10,20 @@
   "urls": [
     "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "2a60da8440927c2f949abc2c47676f392c985600d4ed2950f6694fab012fb9f3",
+      "size_bytes": 71863,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S22"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission Presscorner PDF statement (STATEMENT/26/2563, ec.europa.eu).",
   "review": {
     "status": "needs_review",
     "notes": [

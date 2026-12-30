@@ -9,7 +9,18 @@
   "urls": [
     "https://www.ema.europa.eu/en/news/cyberattack-ema-update-5"
   ],
+  "receipts": [
+    {
+      "url": "https://www.ema.europa.eu/en/news/cyberattack-ema-update-5",
+      "acquired_on": "2026-12-30",
+      "sha256": "4c4fce2f25ec9c99c4ddacc66c2b20faeeff9e91bbaf13ec62ec8f8015f40ced",
+      "size_bytes": 55761,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on ema.europa.eu ('Cyberattack on EMA - update 5 | European Medicines Agency (EMA)').",
   "review": {
     "status": "needs_review",
     "notes": [

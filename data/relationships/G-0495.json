@@ -1,0 +1,29 @@
+{
+  "id": "G-0495",
+  "subject": "FI",
+  "predicate": "HA_INDAGATO_SOSPETTA_VIOLAZIONE_AEREA_DI",
+  "object": "RU",
+  "relation_class": "security",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-093"
+  ],
+  "valid_from": "2026-12-25",
+  "valid_to": null,
+  "primary_url": "https://valtioneuvosto.fi/sv/-/236553176/misstankt-krankning-av-territoriet-i-finska-viken",
+  "caveat": {
+    "it": "Segnalazione del Ministero della Difesa finlandese su una sospetta violazione dello spazio aereo presso Porvoo con indagine affidata alla Guardia di frontiera finlandese."
+  },
+  "sources": [
+    "WEB-EXT-252",
+    "WEB-EXT-253"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-093 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}
