@@ -1,0 +1,13 @@
+---
+import type { Collection } from "../../../src/site/visual.ts";
+import { COLLECTION_ICON } from "../../../src/site/visual.ts";
+import Icon from "./Icon.astro";
+
+// Icon tile of a collection in its own colour (global.css, [data-tone]).
+interface Props {
+  name: Collection;
+}
+const { name } = Astro.props;
+---
+
+<span class="tone-mark" data-tone={name} aria-hidden="true"><Icon name={COLLECTION_ICON[name]} /></span>

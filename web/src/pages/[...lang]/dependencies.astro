@@ -10,6 +10,7 @@ import {
 } from "../../../../src/site/dependencies.ts";
 import { formatMeasure } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
+import CollectionMark from "../../components/CollectionMark.astro";
 import ExportMenu from "../../components/ExportMenu.astro";
 import SourceRefs from "../../components/SourceRefs.astro";
 import T from "../../components/T.astro";
@@ -50,7 +51,7 @@ const fmtEff = (r: ConcentrationResult) => {
 <Base title={ui(lang).navDependencies} lang={lang} description={c("Esposizioni strategiche quantificate dell'Europa, con denominatori e periodi.", "Europe's quantified strategic exposures, with denominators and periods.")} searchable>
   <p class="kicker">{ui(lang).navExplore}</p>
   <div class="title-row">
-    <h1>{c("Dipendenze strategiche", "Strategic dependencies")}</h1>
+    <h1><CollectionMark name="dependencies" />{c("Dipendenze strategiche", "Strategic dependencies")}</h1>
     <ExportMenu label={ui(lang).exportLabel} groups={[{ title: ui(lang).exportDataset, items: [{ format: "JSON", label: c("Tutte le esposizioni", "All exposures"), detail: c("Valori, denominatori, periodi e fonti come pubblicati", "Values, denominators, periods and sources as published"), href: assetHref("data/v1/exposures.json") }] }]} />
   </div>
   <div class="max-w-3xl">

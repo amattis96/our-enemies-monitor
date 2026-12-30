@@ -288,7 +288,8 @@ export default function TimelineExplorer({
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!root || !filters) return;
     const measure = () => {
-      root.style.setProperty("--tl-top", `${header?.offsetHeight ?? 60}px`);
+      const gap = header ? Number.parseFloat(getComputedStyle(header).top) || 0 : 0;
+      root.style.setProperty("--tl-top", `${(header?.offsetHeight ?? 60) + gap}px`);
       root.style.setProperty("--tl-filters", `${filters.offsetHeight}px`);
     };
     measure();

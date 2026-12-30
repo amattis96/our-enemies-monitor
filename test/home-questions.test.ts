@@ -31,16 +31,45 @@ describe("home questions", () => {
     }
   });
 
-  it("lists only public events of the last days, newest first", () => {
+  it("says each dependency in a plain sentence with the figures of its record", () => {
+    for (const lang of ["it", "en"] as const) {
+      const [dependencies] = homeQuestions(model, register, TODAY, lang);
+      for (const answer of dependencies?.answers ?? []) {
+        const record = model.dataset.exposures.find((x) => answer.path.endsWith(`#${x.id}`));
+        const last = record?.measures.at(-1);
+        expect(answer.value).toContain(String(last?.value));
+        expect(answer.share?.now).toBe(last?.value);
+        expect(`${answer.value} ${answer.text}`).not.toContain("→");
+        if (last?.period) expect(answer.text).toContain(last.period);
+        if (answer.share?.before) {
+          const first = record?.measures[0];
+          expect(answer.share.before).toBe(first?.value);
+          expect(answer.text).toContain(String(first?.period));
+          expect(answer.text).toContain(String(first?.value));
+        }
+      }
+    }
+  });
+
+  it("counts the themes of the public events of the last days", () => {
     const [, recent] = homeQuestions(model, register, TODAY, "it");
     const from = new Date(Date.parse(TODAY) - RECENT_DAYS * 86_400_000).toISOString().slice(0, 10);
-    const dates = (recent?.answers ?? []).map((a) => {
-      const id = a.path.split("/")[1];
-      return model.dataset.events.find((e) => e.id === id)?.date.start ?? "";
-    });
-    expect(dates.length).toBeGreaterThan(0);
-    expect(dates.every((d) => d >= from && d <= TODAY)).toBe(true);
-    expect(dates).toEqual(dates.toSorted().toReversed());
+    const events = model.events.filter(
+      (e) =>
+        e.record_type === "event" &&
+        e.timeline_status === "integrated" &&
+        e.date.precision === "day" &&
+        e.date.start >= from &&
+        e.date.start <= TODAY,
+    );
+    const counts = (recent?.answers ?? []).map((a) => Number(a.value));
+    expect(counts.length).toBeGreaterThan(0);
+    expect(counts).toEqual(counts.toSorted((a, b) => b - a));
+    for (const a of recent?.answers ?? []) {
+      const theme = a.path.split("tema=")[1];
+      expect(Number(a.value)).toBe(events.filter((e) => e.themes.some((t) => t === theme)).length);
+    }
+    expect(recent?.limit).toContain(`${events.length} eventi`);
   });
 
   it("drops a question without data instead of showing it empty", () => {

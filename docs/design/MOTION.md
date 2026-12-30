@@ -25,7 +25,7 @@ or glows. Motion always explains a change of state or place.
 | Pattern | Where | Spec |
 | --- | --- | --- |
 | **Page transition** | All pages | Cross-document view transitions (`@view-transition { navigation: auto; }`, CSS only, no client router): the browser cross-fades between pages where supported, plain navigation elsewhere |
-| **Masthead** | Home | Full masthead on the home page only; every page has the compact sticky bar. *Deferred:* scroll-driven collapse |
+| **Cover** | Home | The red hand of the lens turns once when the page opens, then rests; still with reduced motion |
 | **Reveal on scroll** | Timeline items | 10 px rise + fade driven by a CSS view timeline (`animation-timeline: view()`, the `.reveal` class), no JavaScript; browsers without support show items at once |
 | **Settle** | Cards in grids, steps of the illustrations | 18 px rise on a CSS view timeline, without fading, so a page at rest never hides a card or an evidence level; `translate` keeps the hover and press states free; illustration steps follow each other |
 | **Card and button response** | Every clickable card and button | Border and shadow on hover, arrow moves 3 px, cover grows 4 %, press shrinks to 98 % (cards) or 97 % (buttons) |
