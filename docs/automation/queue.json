@@ -106,7 +106,7 @@
     },
     "ART-0016": {
       "evidence": "5d1c351724acb251cf84bd48ed848b7ccd49d492",
-      "head": "96c2d1e77761f3ef71943538e6f5d8f6dcaf74ea",
+      "head": "9164e3860846b1d58a4ec3b62131b5bc147cfba9",
       "pr": 217,
       "severity": "pending",
       "since": 1798464789,
@@ -1394,7 +1394,7 @@
       "status": "closed"
     },
     "pr:217": {
-      "head": "96c2d1e77761f3ef71943538e6f5d8f6dcaf74ea",
+      "head": "9164e3860846b1d58a4ec3b62131b5bc147cfba9",
       "severity": "pending",
       "since": 1798447786,
       "status": "review_or_merge"
@@ -1430,7 +1430,7 @@
       "status": "closed"
     },
     "pr:237": {
-      "head": "399bd8a73daea384e062519e843b10db9d2739f0",
+      "head": "017b9bf5b4793f6c3ba8f77e212900685c533c7b",
       "severity": "pending",
       "since": 1798609201,
       "status": "review_or_merge"
@@ -2654,14 +2654,9 @@
       "status": "superseded"
     },
     "sync:217:5b09a5652388e5294d55da23426aea571072165e:96c2d1e77761f3ef71943538e6f5d8f6dcaf74ea": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "96c2d1e77761f3ef71943538e6f5d8f6dcaf74ea",
-      "next": 1798617923,
-      "pr": 217,
-      "severity": "pending",
-      "since": 1798616123,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798616200,
+      "status": "superseded"
     },
     "sync:217:5b9c754e98e1997c3a5997fa2e540f0de4be4b49:df6c94fc7573e99fdfb8a92d23b22aa28161dc17": {
       "severity": "ok",
@@ -2764,12 +2759,9 @@
       "status": "superseded"
     },
     "sync:237:5b09a5652388e5294d55da23426aea571072165e:399bd8a73daea384e062519e843b10db9d2739f0": {
-      "behind": 1,
-      "head": "399bd8a73daea384e062519e843b10db9d2739f0",
-      "pr": 237,
-      "severity": "pending",
-      "since": 1798616123,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798616200,
+      "status": "superseded"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
@@ -2845,18 +2837,6 @@
         "item": "ART-0017",
         "reason": "",
         "status": "B2_missing_branch"
-      },
-      {
-        "hours": 0,
-        "item": "sync:237:5b09a5652388e5294d55da23426aea571072165e:399bd8a73daea384e062519e843b10db9d2739f0",
-        "reason": "",
-        "status": "behind"
-      },
-      {
-        "hours": 0,
-        "item": "sync:217:5b09a5652388e5294d55da23426aea571072165e:96c2d1e77761f3ef71943538e6f5d8f6dcaf74ea",
-        "reason": "",
-        "status": "reserved"
       }
     ],
     "candidates_waiting": 95,
