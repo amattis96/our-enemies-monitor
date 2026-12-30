@@ -1,14 +1,15 @@
 {
   "id": "A5",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 261,
   "head": "e0800615ba832a91876e97f4d01c5d6a18236f77",
-  "updated_at": "2026-12-30T18:24:18.795Z",
+  "updated_at": "2026-12-30T19:12:17.610Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verificati commit 32bafcf (record-release a due provider, human_approved/reviewed invariati) ed e080061 (fix G-0488): CI/check e evidence-diff verdi.",
     "patch_id": "cc3eac9e633e0b72ae56986527d1007f3f2edb23"
-  }
+  },
+  "merge": "ca2b0cec98b1a171fa10313a394a22769c434116"
 }
