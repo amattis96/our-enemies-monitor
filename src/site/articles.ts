@@ -1,6 +1,7 @@
 import { micromark } from "micromark";
 import { gfm, gfmHtml } from "micromark-extension-gfm";
-import type { Article, ArticleReference, Dataset, Language } from "../model/index.ts";
+import type { Article, ArticleReference, Dataset, Entity, Language } from "../model/index.ts";
+import { hiddenPersons, namesAny } from "../persons/gate.ts";
 import { aiArticleVerified } from "../pipeline/article-verification.ts";
 import { type ArticleFile, readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts";
 import type { Issue } from "../pipeline/validate.ts";
@@ -20,8 +21,14 @@ import type { ReadModel } from "./read-model.ts";
 const LINK_COLLECTIONS = ["events", "entities", "relationships", "hypotheses"] as const;
 
 /** Reasons an article is withheld from the public site; empty = published. */
-export function withheldReasons(article: Article, published: Dataset): string[] {
+export function withheldReasons(
+  article: Article,
+  published: Dataset,
+  hidden: readonly Entity[] = [],
+): string[] {
   const reasons: string[] = [];
+  const texts = [article.title, article.summary, article.body].flatMap((t) => [t.it, t.en ?? ""]);
+  if (namesAny(hidden)(texts.join("\n"))) reasons.push("names a person who is not public");
   if (!article.fixture && !["reviewed", "ai_verified"].includes(article.review.status)) {
     reasons.push(`review status ${article.review.status}`);
   }
@@ -61,9 +68,13 @@ export function compareArticles(a: Article, b: Article): number {
   return b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
 }
 
-export function publishedArticles(articles: Article[], published: Dataset): Article[] {
+export function publishedArticles(
+  articles: Article[],
+  published: Dataset,
+  hidden: readonly Entity[] = [],
+): Article[] {
   return articles
-    .filter((article) => withheldReasons(article, published).length === 0)
+    .filter((article) => withheldReasons(article, published, hidden).length === 0)
     .sort(compareArticles);
 }
 
@@ -84,7 +95,7 @@ export function loadPublishedArticles(
     const details = errors.slice(0, 10).map((e) => `${e.file}: ${e.message}`);
     throw new Error(`Invalid articles, run pnpm validate:articles:\n${details.join("\n")}`);
   }
-  return publishedArticles(articles, published);
+  return publishedArticles(articles, published, hiddenPersons(dataset, published));
 }
 
 /** Record ID → public articles that link it (events, entities, relationships, hypotheses). */
