@@ -10,9 +10,23 @@
   "urls": [
     "https://www.emta.ee/en/news/estonian-russian-road-border-crossing-points-will-be-closed-1-december-2026"
   ],
+  "receipts": [
+    {
+      "url": "https://www.emta.ee/en/news/estonian-russian-road-border-crossing-points-will-be-closed-1-december-2026",
+      "acquired_on": "2026-12-30",
+      "sha256": "85657e51a4d8297cb78f594a7031a4292f606818f32d19f5e6e8f9818f6f2a33",
+      "size_bytes": 128700,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S29"
   ],
+  "origin_type": "official_statement",
+  "relies_on": [
+    "WEB-EXT-179"
+  ],
+  "genealogy_basis": "Official notice on emta.ee implementing the Government of Estonia decision ('The Government of the Republic has decided to close the road border crossing points...', WEB-EXT-179).",
   "review": {
     "status": "needs_review",
     "notes": [

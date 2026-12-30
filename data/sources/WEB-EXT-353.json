@@ -10,7 +10,25 @@
     "https://www.govinfo.gov/content/pkg/DCPD-202500234/html/DCPD-202500234.htm",
     "https://www.whitehouse.gov/presidential-actions/2025/02/imposing-sanctions-on-the-international-criminal-court/"
   ],
+  "receipts": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/DCPD-202500234/html/DCPD-202500234.htm",
+      "acquired_on": "2026-12-30",
+      "sha256": "c9b4d098212ad57ea8cba8db58c5c0fb5e4ae5373d656b1f02857282d5c7f60b",
+      "size_bytes": 24272,
+      "last_checked": "2026-12-30"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/02/imposing-sanctions-on-the-international-criminal-court/",
+      "acquired_on": "2026-12-30",
+      "sha256": "5b276a5d9865889de6d219b8eff2d0733ed3713581e519a209c4e9611bff4427",
+      "size_bytes": 304992,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official judicial/statutory/sanctions record reopened on govinfo.gov ('DCPD202500234').",
   "review": {
     "status": "needs_review",
     "notes": [

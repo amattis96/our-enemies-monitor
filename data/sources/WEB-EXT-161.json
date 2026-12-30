@@ -10,7 +10,18 @@
   "urls": [
     "https://ofac.treasury.gov/recent-actions/20261009"
   ],
+  "receipts": [
+    {
+      "url": "https://ofac.treasury.gov/recent-actions/20261009",
+      "acquired_on": "2026-12-30",
+      "sha256": "92f632c3089c0d2e25b8ebc87010c1445fa83629d28888d6460deb8a4f80140c",
+      "size_bytes": 28469,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official judicial/statutory/sanctions record reopened on ofac.treasury.gov ('Settlement Agreement between the U.S. Department of the Treasury's Office of Foreign Assets Control and Pegasus Worldwid').",
   "review": {
     "status": "needs_review",
     "notes": [
