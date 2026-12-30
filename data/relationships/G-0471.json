@@ -21,10 +21,11 @@
     "WEB-EXT-439"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
-      "[programme A4] 2026-12-30: primary source and second source reopened; second source added."
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added.",
+      "AI-Release: lane=A; record=G-0471; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=2ec823448f4ef12f57707d678e97ef72cedd7980; date=2026-12-30; primary=WEB-EXT-088; crosscheck=WEB-EXT-439; risk=ordinary; basis=The Commission release sets out the proposed loan for 2027, and European Pravda reports the same proposal and ceiling; limits=A legislative proposal only. Adoption, disbursement and final amount are not established"
     ],
     "translations": {
       "en": {
