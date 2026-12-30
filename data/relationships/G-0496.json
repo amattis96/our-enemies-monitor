@@ -1,0 +1,29 @@
+{
+  "id": "G-0496",
+  "subject": "FR",
+  "predicate": "HA_CO_PRESIEDUTO_CONFERENZA_CONTRO",
+  "object": "SHADOW",
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-094"
+  ],
+  "valid_from": "2026-12-04",
+  "valid_to": null,
+  "primary_url": "https://www.gov.uk/government/news/ministerial-conference-on-combatting-the-shadow-fleet-and-the-circumvention-of-sanctions",
+  "caveat": {
+    "it": "Conferenza ministeriale di Parigi co-presieduta da Francia e Regno Unito sul contrasto alla flotta ombra e all’elusione delle sanzioni."
+  },
+  "sources": [
+    "WEB-EXT-254",
+    "WEB-EXT-255"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-094 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}
