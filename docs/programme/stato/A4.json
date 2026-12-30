@@ -1,14 +1,15 @@
 {
   "id": "A4",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 277,
   "head": "81f7e63a25607a00ef8f527a233d9d2dd55bf118",
-  "updated_at": "2026-12-30T20:49:57.907Z",
+  "updated_at": "2026-12-30T20:50:39.317Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Riaperti WEB-EXT-080 (EUR-Lex) e WEB-EXT-480 (GovInfoSecurity): entrambi confermano l'identità dell'organizzazione NoName057(16) senza persone nominate; verifier google/gemini-4-neon-medium coerente; CI/check e evidence-diff verdi.",
     "patch_id": "0c4134faa506ed84c9d4575d45315d9014b5150b"
-  }
+  },
+  "merge": "7b8e053438001333ed445a8d026d818104ac4a12"
 }
