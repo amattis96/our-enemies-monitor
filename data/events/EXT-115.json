@@ -1,7 +1,7 @@
 {
   "id": "EXT-115",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-27",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S47 OEM-20261228-001] OEM-20261228-001 (S47). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-27; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il riscontro giornalistico riprende dichiarazioni istituzionali; mancano dati radar indipendenti e attribuzione certa del drone. Non si identifica questo episodio con lo schianto segnalato separatamente.",
-      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
+      "AI-Release: record=EXT-115; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-295; crosscheck=WEB-EXT-296; risk=ordinary; basis=Reopened Moldovan Defence Ministry release (WEB-EXT-295) and Anadolu Agency report (WEB-EXT-296), both HTTP 200, confirming 27 Dec 2026 unauthorized drone entry and temporary airspace restriction; limits=Origin and operator of the unauthorized drone remain unattributed in the official Moldovan release"
     ]
   },
   "provenance": []

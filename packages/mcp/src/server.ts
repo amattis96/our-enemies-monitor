@@ -1,5 +1,6 @@
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
+import { publicationDay } from "../../../src/persons/gate.ts";
 import { createQueryEngine, type QueryEngine } from "../../../src/query/index.ts";
 import { callMcpTool, listMcpTools } from "./tools.ts";
 
@@ -77,7 +78,10 @@ export function handleJsonRpcMessage(
   }
 }
 
-export function startStdioServer(engine: QueryEngine = createQueryEngine()): void {
+export function startStdioServer(engine?: QueryEngine): void {
+  // Statuses of persons expire by day: a long-lived server must evaluate them again.
+  let day = publicationDay();
+  let current = engine ?? createQueryEngine();
   const rl = createInterface({ input: process.stdin, crlfDelay: Number.POSITIVE_INFINITY });
 
   rl.on("line", (line) => {
@@ -96,7 +100,11 @@ export function startStdioServer(engine: QueryEngine = createQueryEngine()): voi
       return;
     }
 
-    const response = handleJsonRpcMessage(engine, parsed);
+    if (!engine && publicationDay() !== day) {
+      day = publicationDay();
+      current = createQueryEngine();
+    }
+    const response = handleJsonRpcMessage(current, parsed);
     if (response !== null) {
       process.stdout.write(`${JSON.stringify(response)}\n`);
     }

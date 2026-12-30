@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { REPO_ROOT } from "../pipeline/paths.ts";
+import { publicationReport } from "../site/publication.ts";
+import { loadReadModel } from "../site/read-model.ts";
 import { auditSeoDist, type PublishedUrlRedirectRule } from "../site/seo.ts";
 
 function argValue(flag: string): string | undefined {
@@ -38,6 +40,7 @@ const report = auditSeoDist({
   previouslyPublishedUrls,
   redirects,
   requireXDefault: strictHreflang,
+  hiddenPersons: publicationReport(loadReadModel().dataset).hidden_persons,
 });
 
 for (const err of report.errors) {

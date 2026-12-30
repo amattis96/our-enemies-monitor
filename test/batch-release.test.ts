@@ -286,8 +286,8 @@ describe("events", () => {
     ])
       expect(eligible({}, [archive, primary, second])).toBe(false);
   });
-  it("keeps EXT-001 to EXT-034 closed until the person guard", () => {
-    expect(aiEventEligible(release(pending("EXT-020")), sources)).toBe(false);
+  it("opens EXT-001 to EXT-034 to batch notes only", () => {
+    expect(aiEventEligible(release(pending("EXT-020")), sources)).toBe(true);
   });
   it("names both providers on the site, and none for a Task C note", () => {
     expect(releaseActors(release(a))).toEqual({

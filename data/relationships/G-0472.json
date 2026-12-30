@@ -13,22 +13,24 @@
   "valid_to": null,
   "primary_url": "https://audiovisual.ec.europa.eu/de/media/video/I-298222",
   "caveat": {
-    "it": "Alcune applicazioni disattivate in via preventiva; servizi colpiti non precisati e nessuna attribuzione.",
-    "en": "Some applications disabled as a precaution; affected services not specified and no attribution."
+    "it": "Campagna rilevata il 22 ottobre 2026. Alcune applicazioni sono state disattivate in via preventiva e in gran parte ripristinate. La Commissione non ha indicato responsabili e l’indagine era ancora in corso il 19 novembre.",
+    "en": "Campaign detected on 22 October 2026. Some applications were taken down as a precaution and mostly restored. The Commission named no one responsible, and the investigation was still open on 19 November."
   },
   "sources": [
-    "WEB-EXT-091"
+    "WEB-EXT-091",
+    "WEB-EXT-440"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
-      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "61ec01356b7c2f0c",
-        "target_hash": "47e677e25d94c6a8"
+        "source_hash": "b573f0c6824e1c3d",
+        "target_hash": "b84f1a814b43964e"
       }
     }
   },
