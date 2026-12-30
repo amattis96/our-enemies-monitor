@@ -1,0 +1,29 @@
+{
+  "id": "G-0492",
+  "subject": "EU",
+  "predicate": "HA_RAGGIUNTO_ACCORDO_EURO_DIGITALE_CON",
+  "object": "EUROPARL",
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-083"
+  ],
+  "valid_from": "2026-12-10",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+  "caveat": {
+    "it": "Accordo politico tra Consiglio dell’UE e Parlamento europeo sul pacchetto moneta unica; i tempi della prima emissione spettano alla BCE."
+  },
+  "sources": [
+    "WEB-EXT-231",
+    "WEB-EXT-232"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-083 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

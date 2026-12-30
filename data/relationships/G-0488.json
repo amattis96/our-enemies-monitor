@@ -1,0 +1,29 @@
+{
+  "id": "G-0488",
+  "subject": "RO",
+  "predicate": "HA_ATTRIBUITO_ATTACCHI_DRONI_MAR_NERO_A",
+  "object": "RU",
+  "relation_class": "security",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-070"
+  ],
+  "valid_from": "2026-12-18",
+  "valid_to": null,
+  "primary_url": "https://sofiaglobe.com/2026/12/19/romania-condemns-latest-attacks-on-commercial-ships-in-black-sea/",
+  "caveat": {
+    "it": "Attribuzione istituzionale del Ministero degli Esteri romeno sugli attacchi con droni a tre mercantili presso Sulina; valutazione governativa distinta da un accertamento giudiziario."
+  },
+  "sources": [
+    "WEB-EXT-204",
+    "WEB-EXT-205"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-070 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}
