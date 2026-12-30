@@ -20,10 +20,10 @@ const home = href("", lang);
 
 /** Primary navigation areas; `also` marks sub-pages that keep the item active. */
 const items = [
-  { path: "articles/", label: t.navArticles, icon: "nav-investigations", also: [] },
+  { path: "articles/", label: t.navArticles, icon: "nav-investigations", also: ["fascicoli/"] },
   { path: "timeline/", label: t.navTimeline, icon: "nav-timeline", also: [] },
   { path: "network/", label: t.navNetwork, icon: "nav-network", also: [] },
-  { path: "atlas/", label: t.navAtlas, icon: "nav-atlas", also: [] },
+  { path: "atlas/", label: t.navAtlas, icon: "nav-atlas", also: ["paesi/"] },
   { path: "dependencies/", label: t.navDependencies, icon: "nav-dependencies", also: [] },
   {
     path: "entities/",
@@ -35,7 +35,7 @@ const items = [
     path: "methodology/",
     label: t.navMethod,
     icon: "nav-methodology",
-    also: ["glossario/", "data/", "changes/"],
+    also: ["glossario/", "data/", "changes/", "rettifiche/"],
   },
 ].map((item) => {
   const target = href(item.path, lang);

@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "KERIMOV",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "U.S. Department of the Treasury — Office of Foreign Assets Control (OFAC)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2018-04-06",
+      "act_wording": "OFAC Press Release sm0338 (6 aprile 2018): designazione SDN di Suleiman Kerimov ai sensi dell'E.O. 13661 quale funzionario del governo della Federazione Russa (membro del Consiglio della Federazione)",
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S01"

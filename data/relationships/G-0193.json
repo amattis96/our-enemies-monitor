@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "SHOR",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Curtea Supremă de Justiție / Procuratura Anticorupție della Repubblica di Moldavia",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2024-12-12",
+      "act_wording": "Decisione irrevocabile della Corte Suprema di Giustizia della Moldavia (12 dicembre 2024, comunicato Procuratura Anticorupție 13 dicembre 2024): conferma in via definitiva della condanna in contumacia a 15 anni di reclusione per frode di proporzioni particolarmente gravi nel caso Frauda Bancară (sentenza Corte d'Appello di Chișinău 13 aprile 2023), con confisca civile di 5.291.708.829 lei",
+      "jurisdiction": "MD",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S01"

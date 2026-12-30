@@ -355,23 +355,45 @@
     width: 100%;
     aspect-ratio: 16 / 8;
     border-radius: var(--radius-2);
+    /* Light from above, darker towards the lower corners */
+    background:
+      radial-gradient(
+        120% 90% at 50% 25%,
+        transparent 35%,
+        color-mix(in oklab, currentColor 20%, transparent)
+      ),
+      var(--cover-ground);
     overflow: hidden;
   }
   .cover-blue {
+    --cover-accent: var(--pin-brass);
     color: var(--seq-4);
-    background: var(--accent-wash);
+    --cover-ground: var(--accent-wash);
   }
   .cover-brass {
+    --cover-accent: var(--accent);
     color: var(--pin-brass);
-    background: var(--caution-wash);
+    --cover-ground: var(--caution-wash);
   }
   .cover-green {
+    --cover-accent: var(--pin-brass);
     color: var(--ok);
-    background: var(--ok-wash);
+    --cover-ground: var(--ok-wash);
   }
   .cover-ink {
+    --cover-accent: var(--accent);
     color: var(--ink-2);
-    background: var(--paper-sunken);
+    --cover-ground: var(--paper-sunken);
+  }
+  .cover-slate {
+    --cover-accent: var(--pin-brass);
+    color: color-mix(in oklab, var(--accent) 45%, var(--ink-2));
+    --cover-ground: color-mix(in oklab, var(--accent) 13%, var(--paper-sunken));
+  }
+  .cover-umber {
+    --cover-accent: var(--accent);
+    color: color-mix(in oklab, var(--pin-brass) 45%, var(--ink-2));
+    --cover-ground: color-mix(in oklab, var(--pin-brass) 13%, var(--paper-sunken));
   }
   .cover-art {
     transform-origin: center;

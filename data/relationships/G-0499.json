@@ -1,0 +1,29 @@
+{
+  "id": "G-0499",
+  "subject": "FI",
+  "predicate": "HA_ATTRIBUITO_VIOLAZIONE_AEREA_DEL_23_DICEMBRE_A",
+  "object": "RU",
+  "relation_class": "security",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-113"
+  ],
+  "valid_from": "2026-12-23",
+  "valid_to": null,
+  "primary_url": "https://www.presidentti.fi/tp-utvassa-esilla-23-12-2026-tapahtunut-alueloukkaus/",
+  "caveat": {
+    "it": "Valutazione istituzionale delle autorità finlandesi (Presidenza della Repubblica finlandese) che indica con elevata probabilità un missile da crociera russo."
+  },
+  "sources": [
+    "WEB-EXT-291",
+    "WEB-EXT-292"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-113 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

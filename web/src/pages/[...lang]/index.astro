@@ -1,7 +1,9 @@
 ---
 import { EVIDENCE_LEVELS, THEME_LABELS, type Theme } from "../../../../src/model/index.ts";
 import { summarize } from "../../../../src/pipeline/validate.ts";
+import { readRetractionRegister } from "../../../../src/retractions/register.ts";
 import { formatDateRange, formatPartialDate } from "../../../../src/site/format.ts";
+import { homeQuestions } from "../../../../src/site/home-questions.ts";
 import { choose, languageFromParam, languagePaths, textOf, ui } from "../../../../src/site/i18n.ts";
 import { websiteJsonLd } from "../../../../src/site/jsonld.ts";
 import { archivedResearch, archiveTitle } from "../../../../src/site/research.ts";
@@ -9,13 +11,14 @@ import { THEME_ICON } from "../../../../src/site/visual.ts";
 import ArticleCard from "../../components/ArticleCard.astro";
 import EvidenceStamp from "../../components/EvidenceStamp.astro";
 import GlossaryTerm from "../../components/GlossaryTerm.astro";
+import HomeQuestions from "../../components/HomeQuestions.astro";
 import Icon from "../../components/Icon.astro";
 import Illustration from "../../components/Illustration.astro";
 import T from "../../components/T.astro";
 import Base from "../../layouts/Base.astro";
 import { inlineSvg } from "../../lib/design.ts";
 import { href } from "../../lib/links.ts";
-import { getArticles, getModel } from "../../lib/model.ts";
+import { getArticles, getModel, getPublication } from "../../lib/model.ts";
 
 export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
@@ -23,6 +26,8 @@ const t = ui(lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
 const counts = summarize(model.dataset);
+const dataDay = getPublication().evaluated_on;
+const questions = homeQuestions(model, readRetractionRegister(), dataDay, lang);
 const latestResearch = archivedResearch().slice(0, 4);
 
 // Most recent integrated events, newest first (the "wire").
@@ -74,6 +79,24 @@ const explore = [
     ),
   ],
   [
+    "paesi/",
+    t.navCountries,
+    "nav-atlas",
+    c(
+      "Una scheda per ognuno dei 27 Paesi UE, con ciò che sappiamo e ciò che manca.",
+      "A page for each of the 27 EU countries, with what we know and what is missing.",
+    ),
+  ],
+  [
+    "fascicoli/",
+    t.navEpisodes,
+    "nav-investigations",
+    c(
+      "I fatti raccolti per vicenda, con gli atti che li collegano.",
+      "Facts gathered by case, with the records that connect them.",
+    ),
+  ],
+  [
     "dependencies/",
     t.navDependencies,
     "nav-dependencies",
@@ -98,6 +121,7 @@ const themes = (Object.keys(THEME_LABELS) as Theme[]).filter(
 );
 const mark = inlineSvg("logo-mark.svg", "mast");
 const dateline = [
+  `${c("Dati al", "Data as of")} ${formatPartialDate(dataDay, lang)}`,
   latestResearch[0] &&
     `${c("Archivio OSINT", "OSINT archive")} ${formatPartialDate(latestResearch[0].createdAt, lang)}`,
   lead &&
@@ -129,7 +153,9 @@ const dateline = [
     </header>
   </Fragment>
 
-  <section aria-labelledby="now-title">
+  <HomeQuestions questions={questions} lang={lang} />
+
+  <section aria-labelledby="now-title" class="band">
     <h2 id="now-title" class="section-title">{c("Cosa succede adesso", "What's happening now")}</h2>
     <div class="front">
       {leadArticle ? (
@@ -430,7 +456,7 @@ const dateline = [
   }
   @media (min-width: 1180px) {
     .explore {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
   }
   .explore a {

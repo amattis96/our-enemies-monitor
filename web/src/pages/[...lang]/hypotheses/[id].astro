@@ -9,6 +9,7 @@ import { choose, langParam, languageFromParam, textOf } from "../../../../../src
 import { annotationsFor, forbiddenFor } from "../../../../../src/site/inferences.ts";
 import { breadcrumbJsonLd, hypothesisJsonLd } from "../../../../../src/site/jsonld.ts";
 import { hypothesisDescription } from "../../../../../src/site/page-metadata.ts";
+import AiNotice from "../../../components/AiNotice.astro";
 import ArticleBacklinks from "../../../components/ArticleBacklinks.astro";
 import CiteThisPage from "../../../components/CiteThisPage.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
@@ -56,6 +57,7 @@ const jsonLd = [
     <h1><T text={h.question} lang={lang} /></h1>
   </header>
   <TranslationNotice review={h.review} lang={lang} />
+  <AiNotice status={h.review.status} record={h} lang={lang} />
   <div class="notice max-w-3xl">
     {c("Ipotesi aperta (E5): non è un fatto accertato né una relazione documentata.", "Open hypothesis (E5): not an established fact nor a documented relationship.")}
   </div>

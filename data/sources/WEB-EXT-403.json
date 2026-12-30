@@ -9,7 +9,18 @@
   "urls": [
     "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
   ],
+  "receipts": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+      "acquired_on": "2026-12-30",
+      "sha256": "8e1b16e5c60fdee13931d63708ebf9348690b8b47719a26b811941f0b7e2723b",
+      "size_bytes": 32709,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official judicial/statutory/sanctions record reopened on govinfo.gov ('Federal Register, Volume 91 Issue 10 (Thursday, January 15, 2026)').",
   "review": {
     "status": "needs_review",
     "notes": [

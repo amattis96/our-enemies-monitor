@@ -348,9 +348,10 @@ describe("article rendering and Markdown export", () => {
 
   it("exports a standalone Markdown file for each approved article language", () => {
     const model = buildReadModel(published);
-    const articles = loadPublishedArticles(raw);
+    // The export format, not the publication decision: ART-0001 may be withheld.
+    const { articles } = validateArticleFiles(readArticleFiles(), raw);
     const article = articles.find((item) => item.id === "ART-0001");
-    if (!article) throw new Error("approved ART-0001 missing");
+    if (!article) throw new Error("ART-0001 missing");
     expect(articleLanguages(article)).toEqual(["it", "en"]);
 
     const it = articleMarkdown(article, "it", model, url);
@@ -445,7 +446,7 @@ describe("editorial missing-link diagnostics", () => {
     const corrected = validateArticleFiles(files, raw);
     expect(corrected.issues.filter((issue) => issue.file.includes("ART-0002"))).toEqual([]);
     const articles = publishedArticles(corrected.articles, published);
-    expect(articles.map((a) => a.id)).toEqual(expect.arrayContaining(["ART-0001", "ART-0002"]));
+    expect(articles.map((a) => a.id)).toEqual(expect.arrayContaining(["ART-0002", "ART-0003"]));
     const backlinks = articleBacklinks(articles);
     expect(backlinks.get("TL-0064")?.map((a) => a.id)).toContain("ART-0002");
     expect(backlinks.get("H02")?.map((a) => a.id) ?? []).not.toContain("ART-0002");

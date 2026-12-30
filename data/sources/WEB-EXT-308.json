@@ -9,7 +9,18 @@
   "urls": [
     "https://ofac.treasury.gov/recent-actions/20251202"
   ],
+  "receipts": [
+    {
+      "url": "https://ofac.treasury.gov/recent-actions/20251202",
+      "acquired_on": "2026-12-30",
+      "sha256": "ed0c80382a117424f140db28f947df847e6c11abdf6a5ca89f79a55d447fc78e",
+      "size_bytes": 25283,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official judicial/statutory/sanctions record reopened on ofac.treasury.gov ('Settlement Agreement between the U.S. Department of the Treasury's Office of Foreign Assets Control and IPI Partners, LL').",
   "review": {
     "status": "needs_review",
     "notes": [

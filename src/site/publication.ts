@@ -24,6 +24,7 @@ import {
   personReference,
   publicationEligible,
 } from "../pipeline/evidence-policy.ts";
+import { recordReleaseCheck } from "../pipeline/record-release.ts";
 import { relationshipReleaseCheck } from "../pipeline/relationship-release.ts";
 import { DEFAULT_REGISTER_PATH, suspendedRecordIds } from "../retractions/register.ts";
 
@@ -183,6 +184,15 @@ function project(
     if (problems.some((p) => p !== "person")) add(r.id, "ai_release_ineligible");
     return problems.length === 0;
   };
+  let nodeCheck: ReturnType<typeof recordReleaseCheck> | undefined;
+  /** Entities and hypotheses: an AI-verified one passes its own protocol only. */
+  const nodeEligible = (r: Dataset["entities"][number] | Dataset["hypotheses"][number]) => {
+    if (r.review.status !== "ai_verified") return eligible(r);
+    nodeCheck ??= recordReleaseCheck(dataset);
+    if (nodeCheck(r).length === 0) return true;
+    add(r.id, "ai_release_ineligible");
+    return false;
+  };
   const allSourceIds = new Set(dataset.sources.map((s) => s.id));
   const invalidSources = new Set(
     dataset.sources
@@ -249,7 +259,7 @@ function project(
     return a && b && s && n && e.timeline_status === "integrated";
   });
   const entities = dataset.entities.filter((e) => {
-    const a = eligible(e);
+    const a = nodeEligible(e);
     const s = !isSuspended(e.id);
     if (hidden.has(e.id))
       for (const r of blocked)
@@ -285,7 +295,7 @@ function project(
   });
   const projections: PublicationReport["projections"] = [];
   const hypotheses = dataset.hypotheses.flatMap((h) => {
-    const a = eligible(h),
+    const a = nodeEligible(h),
       b = sourcesValid(h),
       c = endpoints(h),
       s = !isSuspended(h.id),

@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "SHOR",
+      "role": "judicial_subject",
+      "legal_status": "under_investigation",
+      "asserted_by": "Procuratura Generală della Repubblica di Moldavia",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2024-11-02",
+      "act_wording": "Comunicato Procuratura Generală (2 novembre 2024): attività di indagine penale (acțiuni de urmărire penală) e perquisizioni relative a presunti schemi di compravendita di voti attribuiti a membri e simpatizzanti dell'organizzazione «Șor» e del «Blocul politic Victoria» nelle elezioni presidenziali 2024",
+      "jurisdiction": "MD",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S00",

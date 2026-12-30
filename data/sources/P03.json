@@ -10,9 +10,20 @@
   "urls": [
     "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes"
   ],
+  "receipts": [
+    {
+      "url": "https://www.cps.gov.uk/cps/news/former-ukip-mep-jailed-taking-bribes",
+      "acquired_on": "2026-12-30",
+      "sha256": "f62b18154a0c095d311eee580714d76025f95f6bcd6f7452d0a04de3e5056c1a",
+      "size_bytes": 51818,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S08"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on cps.gov.uk ('Former UKIP MEP jailed for taking bribes | The Crown Prosecution Service').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

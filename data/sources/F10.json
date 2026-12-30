@@ -11,9 +11,27 @@
     "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-02102026-ap",
     "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-16102026-ap"
   ],
+  "receipts": [
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-02102026-ap",
+      "acquired_on": "2026-12-30",
+      "sha256": "264b13bbb56b2be58e06fa3a4b994a90088058be252427f8fc6a660a069d274d",
+      "size_bytes": 342785,
+      "last_checked": "2026-12-30"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-16102026-ap",
+      "acquired_on": "2026-12-30",
+      "sha256": "68be139cabc3b267f9f02db79a6c7039bbfaace9861e705fc5ff5fe5275dc2fa",
+      "size_bytes": 405903,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S00"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on ec.europa.eu ('Euro area annual inflation up to 3.8% - Euro indicators - Eurostat').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

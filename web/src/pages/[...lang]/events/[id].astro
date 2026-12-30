@@ -1,6 +1,7 @@
 ---
 import type { Event } from "../../../../../src/model/index.ts";
 import { isVictimIn } from "../../../../../src/persons/gate.ts";
+import { dossierOf } from "../../../../../src/site/episodes.ts";
 import { countryName, PRECISION_LABELS, releaseActors } from "../../../../../src/site/format.ts";
 import { choose, langParam, languageFromParam, textOf, ui } from "../../../../../src/site/i18n.ts";
 import { breadcrumbJsonLd, eventJsonLd } from "../../../../../src/site/jsonld.ts";
@@ -24,7 +25,7 @@ import TranslationNotice from "../../../components/TranslationNotice.astro";
 import WhyWeKnow from "../../../components/WhyWeKnow.astro";
 import Base from "../../../layouts/Base.astro";
 import { href, packageAlternate } from "../../../lib/links.ts";
-import { getModel } from "../../../lib/model.ts";
+import { getDossiers, getModel } from "../../../lib/model.ts";
 
 export function getStaticPaths() {
   return (["it", "en"] as const).flatMap((lang) =>
@@ -46,6 +47,7 @@ const targets = linked.filter((r) => [r.subject, r.object].some((id) => isVictim
 const participants = linked.filter((r) => !targets.includes(r));
 const citing = model.relationshipsCiting(event.id);
 const hypotheses = model.dataset.hypotheses.filter((h) => h.events.includes(event.id));
+const dossier = dossierOf(getDossiers(), event.id);
 const whyWeKnow = buildWhyWeKnow(event.id, model);
 const pageUrl = new URL(href(`events/${event.id}/`, lang), Astro.site ?? "http://localhost").href;
 const absolute = (path: string) => new URL(href(path, lang), Astro.site ?? "http://localhost").href;
@@ -99,6 +101,16 @@ const jsonLd = [
         <SourceRefs ids={issue.reported_in} lang={lang} />
       </div>
     ))
+  }
+
+  {
+    dossier && (
+      <p class="event-dossier">
+        <a class="btn btn-soft" href={href(`fascicoli/${dossier.id}/`, lang)}>
+          {c("Le altre fasi nel fascicolo", "The other phases in the dossier")} <Icon name="ui-arrow-right" />
+        </a>
+      </p>
+    )
   }
 
   <div class="event-top">
@@ -239,6 +251,9 @@ const jsonLd = [
 <style>
   .event-head {
     margin-bottom: var(--space-5);
+  }
+  .event-dossier {
+    margin: 0 0 var(--space-4);
   }
   .event-top,
   .event-main {

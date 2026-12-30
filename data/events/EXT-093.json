@@ -1,7 +1,7 @@
 {
   "id": "EXT-093",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-25",
     "end": null,
@@ -35,13 +35,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S38 OEM-20261227-385] OEM-20261227-385 (S38). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-25; the date is that of the conduct.",
       "Perpetrator claim (E2; WEB-EXT-252, WEB-EXT-253): Il ministero finlandese sospetta il coinvolgimento di un velivolo delle forze armate russe. L’accertamento è in corso.",
       "Contrary evidence and uncertainty: La stampa riprende la segnalazione istituzionale. Non si affermano una violazione accertata, una durata o un intento ostile. Episodio distinto dal missile del 23 dicembre.",
-      "Sidecar note: DEC26-EVT-063. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-063. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-093; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-252; crosscheck=WEB-EXT-253; risk=ordinary; basis=Reopened Finnish Defence Ministry release (WEB-EXT-252) and Kyiv Independent report (WEB-EXT-253), both HTTP 200, confirming 25 Dec 2026 suspected airspace violation inquiry off Porvoo; limits=Institutional attribution remains under Border Guard investigation and is not a concluded legal finding, no public Russian confirmation"
     ]
   },
   "provenance": []

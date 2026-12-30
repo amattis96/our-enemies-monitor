@@ -96,7 +96,7 @@ const generation = [
 <Base title={textOf(article.title, lang)} lang={lang} description={textOf(article.summary, lang)} alternates={markdownAlternates} jsonLd={jsonLd} searchable>
   {article.fixture && <FixtureBanner lang={lang} />}
   <article class="article">
-    <Cover id={article.id} class="article-cover" />
+    <Cover article={article} class="article-cover" />
     <p class="kicker kicker-signal">
       <a href={href("articles/", lang)} class="text-inherit no-underline">{ui(lang).navArticles}</a> · {article.id}
     </p>
