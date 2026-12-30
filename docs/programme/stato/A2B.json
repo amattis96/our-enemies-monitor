@@ -1,14 +1,15 @@
 {
   "id": "A2B",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 245,
   "head": "d9338bf3d3e5bfe96060e025411ce4133d0aea89",
-  "updated_at": "2026-12-30T17:28:09.430Z",
+  "updated_at": "2026-12-30T17:35:08.165Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verified PR #245 directly on exact HEAD d9338bf3d3e5bfe96060e025411ce4133d0aea89: CI check and evidence-diff green; 7 suites / 128 tests passed locally (person-guard 23, person-surfaces 25, publication 13, page-metadata 10, contracts 5, batch-release 33, auto-merge 19); 7 adversarial probes on decidePersonClaim passed; IT/EN privacy.astro verified.",
     "patch_id": "0631e807b0b7787b4324c867f75dc2c955ebd8bd"
-  }
+  },
+  "merge": "7b464d92a86fd67c6454f6449400138c5ff2dc0b"
 }
