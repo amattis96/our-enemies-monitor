@@ -1,14 +1,15 @@
 {
   "id": "I4",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 252,
   "head": "c56c616cd2ab11046a1ecdc7cca42346f29e3f23",
-  "updated_at": "2026-12-30T17:55:06.409Z",
+  "updated_at": "2026-12-30T18:05:48.177Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "I sette punti sono corretti: distanziamento della Commissione, tre versioni bulgare, 20.000 km, analisti contrari, E4 nel sommario.",
     "patch_id": "3d73225d6ac815a26ba0180699c052813a08ed80"
-  }
+  },
+  "merge": "e42a26ec4f655d742aa390213c6439128d1bc0e2"
 }
