@@ -10,9 +10,20 @@
   "urls": [
     "https://www.who.int/europe/publications/i/item/9789289061162"
   ],
+  "receipts": [
+    {
+      "url": "https://www.who.int/europe/publications/i/item/9789289061162",
+      "acquired_on": "2026-12-30",
+      "sha256": "64a6998d7c826fcf071ccd499caee793829f18fcc146162d460d1067afd2743e",
+      "size_bytes": 243753,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S00"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on who.int ('Commercial Determinants of Noncommunicable Diseases in the WHO European Region').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

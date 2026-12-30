@@ -10,9 +10,20 @@
   "urls": [
     "https://www.eeas.europa.eu/eeas/4th-eeas-annual-report-foreign-information-manipulation-and-interference-threats_en"
   ],
+  "receipts": [
+    {
+      "url": "https://www.eeas.europa.eu/eeas/4th-eeas-annual-report-foreign-information-manipulation-and-interference-threats_en",
+      "acquired_on": "2026-12-30",
+      "sha256": "e305e4006f169d4f218c5da6bf9501e9df3ea197315c98f9ce5411d9408c7eb2",
+      "size_bytes": 110246,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S00"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on eeas.europa.eu ('4th EEAS Annual Report on Foreign Information Manipulation and Interference Threats | EEAS').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],
