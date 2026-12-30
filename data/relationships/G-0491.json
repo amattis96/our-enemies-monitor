@@ -19,7 +19,8 @@
   "valid_to": null,
   "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2720/IP_26_2720_EN.pdf",
   "caveat": {
-    "it": "Proposta legislativa e politica presentata dalla Commissione europea (DiversifyEU e ReadyEU); l’adozione richiede il negoziato tra Consiglio UE e Parlamento europeo."
+    "it": "Proposta legislativa e politica presentata dalla Commissione europea (DiversifyEU e ReadyEU); l’adozione richiede il negoziato tra Consiglio UE e Parlamento europeo.",
+    "en": "Legislative and policy proposal presented by the European Commission (DiversifyEU and ReadyEU); adoption requires negotiation between the Council of the EU and the European Parliament."
   },
   "sources": [
     "WEB-EXT-229",
@@ -30,7 +31,14 @@
     "notes": [
       "[programme L1] 2026-12-30: candidate relationship linking published event EXT-082 to existing public entities; source-stated only, Lane A.",
       "AI-Release: lane=A; record=G-0491; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-229; crosscheck=WEB-EXT-230; risk=ordinary; basis=The Commission press release and Agence Europe both report the adoption of the package on 9 December 2026; limits=A proposal: Council and Parliament still have to negotiate it"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "ab327773931149c3",
+        "target_hash": "4e532c522b225c28"
+      }
+    }
   },
   "provenance": []
 }

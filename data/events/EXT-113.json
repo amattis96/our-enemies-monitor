@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Violazione dello spazio aereo finlandese del 23 dicembre 2026"
+    "it": "Violazione dello spazio aereo finlandese del 23 dicembre 2026",
+    "en": "Finnish airspace violation of 23 December 2026"
   },
   "description": {
-    "it": "Il 25 dicembre le autorità finlandesi hanno comunicato che l'oggetto intercettato il 23 dicembre era con elevata probabilità un missile da crociera russo."
+    "it": "Il 25 dicembre le autorità finlandesi hanno comunicato che l'oggetto intercettato il 23 dicembre era con elevata probabilità un missile da crociera russo.",
+    "en": "On 25 December the Finnish authorities announced that the object intercepted on 23 December was with high probability a Russian cruise missile."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Finlandia"
+    "it": "Finlandia",
+    "en": "Finland"
   },
   "places": [],
   "evidence_note": {
-    "it": "Comunicato della Presidenza sulla riunione straordinaria del comitato di politica estera e sicurezza; riscontro giornalistico originale del Washington Post e corroborazione Reuters e AP."
+    "it": "Comunicato della Presidenza sulla riunione straordinaria del comitato di politica estera e sicurezza; riscontro giornalistico originale del Washington Post e corroborazione Reuters e AP.",
+    "en": "Statement by the Presidency on the extraordinary meeting of the foreign and security policy committee; original press corroboration by the Washington Post and corroboration by Reuters and AP."
   },
   "evidence_level": "E2",
   "publisher": "Presidenza della Repubblica finlandese",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Indagine in corso. Non è dimostrata l'intenzionalità contro la Finlandia; la provenienza e la natura dell'oggetto restano valutazioni preliminari. La stampa riporta le dichiarazioni istituzionali, non una perizia autonoma.",
       "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
       "AI-Release: record=EXT-113; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-291; crosscheck=WEB-EXT-292; risk=ordinary; basis=Reopened Finnish Presidency TP-UTVA release (WEB-EXT-291) and Washington Post report (WEB-EXT-292), both HTTP 200, confirming 23 Dec 2026 airspace violation assessment; limits=Finnish authorities assess high probability of a Russian cruise missile rather than a final judicial finding"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "7faedaaab4b04d59",
+        "target_hash": "6eaa2b8b3c58331f"
+      }
+    }
   },
   "provenance": []
 }

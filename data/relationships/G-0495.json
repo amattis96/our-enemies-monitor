@@ -19,7 +19,8 @@
   "valid_to": null,
   "primary_url": "https://valtioneuvosto.fi/sv/-/236553176/misstankt-krankning-av-territoriet-i-finska-viken",
   "caveat": {
-    "it": "Segnalazione del Ministero della Difesa finlandese su una sospetta violazione dello spazio aereo presso Porvoo con indagine affidata alla Guardia di frontiera finlandese."
+    "it": "Segnalazione del Ministero della Difesa finlandese su una sospetta violazione dello spazio aereo presso Porvoo con indagine affidata alla Guardia di frontiera finlandese.",
+    "en": "Report by the Finnish Ministry of Defence of a suspected airspace violation near Porvoo, with the investigation entrusted to the Finnish Border Guard."
   },
   "sources": [
     "WEB-EXT-252",
@@ -30,7 +31,14 @@
     "notes": [
       "[programme L2] 2026-12-30: candidate relationship linking EXT-093 to existing public entities; source-stated only, Lane A.",
       "AI-Release: lane=A; record=G-0495; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-252; crosscheck=WEB-EXT-253; authority=Ministero della Difesa finlandese; risk=ordinary; basis=The ministry reports a suspected violation by a Russian military aircraft and The Kyiv Independent confirms the inquiry; limits=A suspicion under investigation, not an established violation"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "8b2de572142de5d1",
+        "target_hash": "f1aaad6881ea4581"
+      }
+    }
   },
   "provenance": []
 }

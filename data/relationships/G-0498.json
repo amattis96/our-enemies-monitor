@@ -19,7 +19,8 @@
   "valid_to": null,
   "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
   "caveat": {
-    "it": "Sanzione amministrativa di 1,91 miliardi di euro inflitta dalla Commissione europea ai sensi del Digital Services Act; decisione impugnabile da TikTok."
+    "it": "Sanzione amministrativa di 1,91 miliardi di euro inflitta dalla Commissione europea ai sensi del Digital Services Act; decisione impugnabile da TikTok.",
+    "en": "Administrative fine of €1.91 billion imposed by the European Commission under the Digital Services Act; TikTok may appeal the decision."
   },
   "sources": [
     "WEB-EXT-272",
@@ -30,7 +31,14 @@
     "notes": [
       "[programme L2] 2026-12-30: candidate relationship linking EXT-102 to existing public entities; source-stated only, Lane A.",
       "AI-Release: lane=A; record=G-0498; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-272; crosscheck=WEB-EXT-273; risk=ordinary; basis=The Commission announces the fine and TikTok confirms the decision while contesting it; limits=An administrative decision that TikTok says it will appeal"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "cd94b598ee97dac0",
+        "target_hash": "4acd6fdcd0688ed7"
+      }
+    }
   },
   "provenance": []
 }
