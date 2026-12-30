@@ -56,7 +56,7 @@ they are in.
 
 - **Light = "Press":** warm newsprint (`#f7f4ee`), near-black ink, a
   ministry blue for links and actions, one brand red ("signal") for the
-  masthead dot, live indicators, the active nav underline, drop caps and the
+  cover dot, live indicators, the hand of the lens, drop caps and the
   hypothesis thread.
 - **Dark = "Console":** blue-graphite night room (`#0f1217`), soft white ink,
   a lighter steel blue for actions, a warmer red for the signal. Not pure
@@ -182,7 +182,8 @@ corners, not its brand, colours or icons.
    clickable card is never underlined. Underlined links stay inside sentences
    and data. No coloured stripe on one side of a box.
 8. **Rhythm.** Sections are `--space-section` apart (40 → 80 px with the
-   viewport), siblings in a grid 12–16 px.
+   viewport), siblings in a grid `--space-grid` (12 → 16 px).
+   A card insets its text by 24 px, a figure tile by 16 px.
 9. **Evidence first.** Harmony never hides a level, a caveat, a review status
    or a limit, and never lowers contrast below WCAG AA.
 

@@ -4,22 +4,22 @@
 
 [assets/logo-mark.svg](assets/logo-mark.svg)
 
-An instrument bezel with a dial (the monitoring room) frames three pinned
-clues joined by thread (the investigation board). One thread is the red
-string; a faint sweep sector and a graticule recall a radar scope and a
-globe without drawing any real geography.
+An instrument bezel with a dial (the monitoring room) frames three clues
+joined by thread (the investigation board). One thread is the red string; a red
+sector on the rim is the hand of the instrument, as on the cover of the home
+page. Flat since v2 (30 December 2026): no highlights, no shadows.
 
-- **Construction:** 64-unit grid, centre 32/32. Bezel r 29.25 (stroke 2.5),
-  inner ring r 23.6, majors on the cardinals, minors every 15°. Pins at
-  (21,24) signal red, (44,27) and (29,44) ink; threads sag towards the
-  centre.
+- **Construction:** 64-unit grid, centre 32/32. Bezel r 29.6 (stroke 2.6),
+  glass r 21.5, majors on the cardinals, minors every 15°. Red sector from 246°
+  to 306° between glass and bezel. Clues r 3.6 at (21.5,24.5) signal red,
+  (43,27) and (29.5,43) ink; threads sag towards the centre.
 - **Colour:** ink = `currentColor`, red = `var(--signal)` with fallback
   `#b3261e`. Works on paper, on the console background and in one colour
   (set `--signal: currentColor` for monochrome stamps and print).
 - **Minimum size:** 32 px. Below that use the favicon.
 - **Clear space:** one pin diameter (≈ 6 units) on all sides.
 - **Don'ts:** no rotation, no gradients, no glow, no additional pins, no map
-  inside the lens, never recolour the red string to a relation-group colour.
+  inside the mark (only the cover art has one), never recolour the red string to a relation-group colour.
 
 ### Favicon
 
@@ -29,22 +29,17 @@ three pins and the red string; it switches ink with
 this folder. *Deferred:* `apple-touch-icon.png`, `icon-192/512.png` and a
 web manifest.
 
-### Wordmark and masthead
+### Wordmark and cover
 
 - **Wordmark:** "Our Enemies Monitor" in Newsreader 600, optical size 72,
   tracking −0.02em, on one line from 760 px, two lines below. Never in
   caps, never italic.
-- **Masthead (Press pages):** dateline row in Plex Mono (date in the reader's
-  language, edition, data cut-off with a pulsing signal dot, record counts
-  from `pnpm validate`) → centred lockup (mark + wordmark) → italic serif
-  tagline → heavy rule of the first section. Below 40rem the mark sits above
-  the title. Implemented on the home page; the dateline shows
-  edition, data cut-off and counts (no date, which would go stale).
-- **Every other page** uses only the compact sticky bar (mark + wordmark),
+- **Cover (home):** a headline, not the wordmark again, beside the lens at
+  cover size; see [PAGES.md](PAGES.md).
+- **Every page** has the floating bar (mark + wordmark),
   which leaves the height to the content and to the console canvases.
-- **Social image:** 1200 × 630, paper background, mark left, wordmark +
-  tagline right, heavy rule. *Deferred:* image generation; pages already
-  carry Open Graph title, description and locale.
+- **Social image:** `web/public/og-default.png`, 1200 × 630: mark, wordmark and
+  tagline on paper, the lens running off the right edge.
 
 ## Icon set
 
