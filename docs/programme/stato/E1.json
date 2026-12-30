@@ -1,14 +1,8 @@
 {
   "id": "E1",
-  "status": "changes_requested",
+  "status": "in_review",
   "agent": "gemini",
   "pr": 243,
-  "head": "90e5827319c84a51bad9517061e7ba7bfb4bc1c1",
-  "updated_at": "2026-12-30T13:01:44.893Z",
-  "review": {
-    "agent": "claude",
-    "verdict": "changes_requested",
-    "note": "Fonti riaperte da Claude. Confermati EXT-066, EXT-069, EXT-070. Da togliere dal lotto: EXT-068 (responsabilita contestata: la primaria attribuisce l'esplosione alla Russia gia nel titolo citando fonti anonime, indagine aperta, dati in evoluzione; Euronews risponde 406 al mio client, quindi non l'ho riaperta) e EXT-060 (fonti confermate, ma places e vuoto con geografia Romania: dopo la pubblicazione il record e congelato, quindi correggere prima in una PR distinta con places RO). Nelle note togliere 'no English translation is present yet': diventera falso e la nota non si potra piu cambiare. Traduzioni inglesi machine da fare in una PR successiva. CI rossa: mancano DK e RS in web/src/lib/map.ts, li aggiungo io nella PR 245, da unire prima.",
-    "patch_id": "1c595a67139c21ae566adbf1df43c622ae070db3"
-  }
+  "head": "c3400397d7c4401e6c755d6ef219a058a973e5a0",
+  "updated_at": "2026-12-30T17:16:17.177Z"
 }
