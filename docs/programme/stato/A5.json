@@ -1,10 +1,10 @@
 {
   "id": "A5",
-  "status": "approved",
+  "status": "in_review",
   "agent": "claude",
   "pr": 261,
-  "head": "53bfbd12d31b31626b3e879f2377a715a9d940db",
-  "updated_at": "2026-12-30T17:54:43.130Z",
+  "head": "b1be9749da6da7c3375d7c1c2ba34e7a01eac938",
+  "updated_at": "2026-12-30T18:05:39.979Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
