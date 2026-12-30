@@ -1,8 +1,14 @@
 {
   "id": "G3",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 246,
   "head": "8d6e6bb3e190917a57e0c1088d844b0822b4a3a3",
-  "updated_at": "2026-12-30T17:17:37.451Z"
+  "updated_at": "2026-12-30T17:59:24.281Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "I sei punti richiesti sono corretti e le tre ricevute prese con client da browser sono state tolte.",
+    "patch_id": "f276d21c877fc337615eefb72ffa9e347eea8ec0"
+  }
 }
