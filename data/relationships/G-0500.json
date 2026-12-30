@@ -1,0 +1,35 @@
+{
+  "id": "G-0500",
+  "subject": "EU",
+  "predicate": "HA_ESTESO_ALLEGATO_IV_REG_833_2014_SU",
+  "object": "RUMIC",
+  "predicate_mapping": {
+    "canonical_predicate": "SANCTIONED_BY",
+    "inverted": true,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-053"
+  ],
+  "valid_from": "2026-11-26",
+  "valid_to": null,
+  "primary_url": "https://eur-lex.europa.eu/eli/reg/2026/2632/oj",
+  "caveat": {
+    "it": "Regolamento (UE) 2026/2632 (GU L del 26 novembre 2026): aggiunge 15 entità all’Allegato IV del Reg. 833/2014 e revoca la voce 708 (Yusha Group Co. Ltd., valid_to 2026-11-26, assente come nodo singolo nel grafo); misura amministrativa riferita esclusivamente a entità giuridiche."
+  },
+  "sources": [
+    "WEB-EXT-471",
+    "WEB-EXT-104"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme N5] 2026-12-30: typed sanctions relationship from OJ L 2026/2632."
+    ]
+  },
+  "provenance": []
+}
