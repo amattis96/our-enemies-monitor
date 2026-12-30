@@ -1,5 +1,7 @@
 # Incremental event verification
 
+This is the Task C route, one event per PR. Programme branches use the [batch route](BATCH_RELEASE.md), with two different AI providers and the same requirements.
+
 AI release is separate from ingestion. Only Task C may propose a release in a later execution after an independent source review of a merged candidate. Never during acquisition or ingestion. Keep human decisions distinct. The single GitHub account is not proof of reviewer identity.
 
 1. Read the immutable archived proposal, the candidate and **all** cited records at one main commit. Check the original primary document, external corroboration and counterevidence, dates and procedural status. Record a claim-by-claim assessment, URLs, unresolved uncertainty and alternative interpretations in the PR. Different hosts alone do not prove independence.
