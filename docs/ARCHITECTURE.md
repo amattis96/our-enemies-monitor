@@ -224,13 +224,15 @@ cross-checks source URLs, claim references, source completeness and pending
 editorial approvals against canonical JSON. `pnpm audit:m5` runs in CI, without
 marking unapproved claims as reviewed or modifying original provenance.
 
-`publicationReport` derives the public dataset and a complete minimal withheld registry from validated canonical data; server exports reuse that report rather than calculating omissions from an already filtered dataset. `data/v1/withheld.json` exposes only ID, collection and generic reason codes, including withheld person IDs; the manifest includes per-collection withheld counts and the registry path. Withheld detail pages remain 404. The local audit also reports omitted hypothesis event/source IDs and note counts, without note text.
+`publicationReport` derives the public dataset and a complete minimal withheld registry from validated canonical data; server exports reuse that report rather than calculating omissions from an already filtered dataset. `data/v1/withheld.json` exposes only ID, collection and generic reason codes. Withheld persons are only counted, because their ID is made from the name; the manifest includes per-collection withheld counts and the registry path. Withheld detail pages remain 404. The local audit also reports omitted hypothesis event/source IDs and note counts, without note text.
 
 `pnpm audit:publication` lists canonical/public counts, states per collection and
 named-person links missing a primary reference or carrying an unregistered URL in separate lists. This is an audit work queue,
 not a declaration that source URLs or all baseline claims are verified.
 Canonical Git history remains public: this is an editorial publication policy,
 not a confidentiality boundary.
+
+The [person guard](automation/PERSON_GUARD.md) (`src/persons/`) is part of this projection. It decides each statement on a natural person from `person_claims` and the build day, withholds or adds a notice, hides a person left without public statements together with the texts that name them, and sets which profiles may be indexed. `src/site/person-notices.ts` holds the wording for every surface.
 
 ## Measurement baseline and benchmark (B12)
 
@@ -507,8 +509,8 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   reason when no predicate is faithful; `valid_from_absence`, why
   `valid_from` is null; `person_claims[]`, one `PersonClaimSchema`
   (`src/model/person-claim.ts`) per natural person, whose `id` is the subject
-  or object of the relationship. The schema only records these facts: it takes
-  no publication decision.
+  or object of the relationship. The schema only records these facts: the
+  [person guard](automation/PERSON_GUARD.md) takes the publication decision.
 - **Hypothesis:** subject, object, type, verification question, current
   limit, priority, evidence needed, sources, linked events, status.
 - **Source:** corpus document (with its file path) or external reference
@@ -872,7 +874,7 @@ index per language from `<html lang>`.
 | `/` | Front page: masthead, latest integrated event, latest entries, counts, explore tiles, how to read evidence (ladder illustration, stamps, disclaimer), themes |
 | `/timeline/` | React island, server-rendered: newest first (toggle), year density bar as period filter, theme and text filters synced to the URL (`?tema=`, `?theme=`, `da`, `a`, `q`, `ext`, `meta`, `ordine`); EXT records dashed; `dataset_metadata` hidden by default; date precision shown visually |
 | `/events/<id>/` | Date with precision, known issues, evidence note, themes, original category, countries, actors and roles, direct relationships citing the event, linked hypotheses, provenance |
-| `/entities/`, `/entities/<id>/` | Index by kind; profile with role matrix (relation group × evidence level with base, period and source; literal participation roles, B19), direct relationships, event participations, hypotheses, person notice |
+| `/entities/`, `/entities/<id>/` | Index by kind; profile with role matrix (relation group × evidence level with base, period and source; literal participation roles, B19), direct relationships, event participations, hypotheses, person notice with the date of the last check |
 | `/network/` | Evidence board island over `/data/v1/graph.json` with a build-time layout (`src/site/board-layout.ts`): filter by relation group and evidence level (E1 double, E2 solid, E3 dashed, E4 dotted thread); participation off by default; semantic zoom; drag; case-file drawer enters from the bottom below 760 px and from the right at wider widths, with internal scrolling for long content; drawer and List view show full localized caveats under each relationship, also included in SVG thread titles; `?focus=<ID>` deep link |
 | `/network/hypotheses/` | Separate hypotheses board over `/data/v1/hypotheses-graph.json`, red dash-dot threads only, labeled as non-factual |
 | `/atlas/` | One map with Europe/World switch, zoom and pan (zoom anchored on the pointer or pinch centre, proportional ⌘/Ctrl + wheel and trackpad pinch, animated button and `+`/`-`/`0` key steps, one-finger page scroll until zoomed then one-finger pan, two-finger pinch on touch; country codes keep their on-screen size and hide when the map is drawn too small to read them), country panel (`#CODE` deep link), "outside the map" tray of supranational geographies; sortable country table separating events located in the country from the literal roles of the state in events |
@@ -881,6 +883,7 @@ index per language from `<html lang>`.
 | `/trace/`, `/trace/<ID>/` | Ordered shortest public path between the ends of each hypothesis pair, with caveats, interruptions, open hypotheses and «what this trace does not say» (B16) |
 | `/sources/`, `/sources/<id>/` | Corpus documents and references, URLs, repository files, citing records |
 | `/methodology/` | Evidence levels, principles, relation groups, person rule, dates, classifications, languages, limits |
+| `/privacy/` | Published and excluded data on people, checks and due dates, search engines, objections, use of AI, visitors |
 | `/data/` | Open-data downloads with size and SHA-256, format notes, rebuild instructions |
 | `/changes/` | Known anomalies, review notes and the Git history of data changes |
 | `/search/` | Pagefind UI over pages marked `data-pagefind-body`, per language; every page also has a ⌘K / Ctrl K palette on the Pagefind JS API (the header hint shows ⌘ on Apple platforms and Ctrl elsewhere, from `data-platform` set on `<html>` before paint) |

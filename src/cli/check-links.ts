@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { Dataset } from "../model/index.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
-import type { Withheld } from "../site/publication.ts";
+import { publicationReport, type Withheld } from "../site/publication.ts";
+import { loadReadModel } from "../site/read-model.ts";
 import { leakedIds, leakedInCsv, leakedInSitemap, withheldIdSet } from "../site/surface.ts";
 
 // Verify every internal link and asset reference in the built site resolves
@@ -80,6 +81,8 @@ if (existsSync(path.join(dataDir, "withheld.json"))) {
     readJson(path.join(dataDir, "withheld.json")) as Withheld[],
     readJson(path.join(dataDir, "all.json")) as Dataset,
   );
+  for (const person of publicationReport(loadReadModel().dataset).hidden_persons)
+    withheld.add(person.id);
   const surface = [
     "articles.json",
     "changes.feed.json",
