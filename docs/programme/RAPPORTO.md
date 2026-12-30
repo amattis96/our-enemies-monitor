@@ -77,4 +77,4 @@ Un controllo esterno ha trovato questi errori, corretti dopo il rapporto:
 - **Traduzioni:** il rapporto segnalava il solo EXT-061.
 - **`articles.json`:** la nota diceva che ogni articolo è rivisto da una persona. Allora 22 su 24 erano verificati solo da IA.
 - **Concentrazione dei fornitori:** l'intervallo appare ora anche con una quota ignota sotto il 5%.
-- **Controllo di pubblicazione:** rosso per poco più di un'ora la sera del 30 dicembre, per una nota interna di S09 ([PR 280](https://github.com/amattis96/our-enemies-monitor/pull/280)). Il sito non si è fermato.
+- **Controllo di pubblicazione:** rosso dalle 19:29 alle 21:47 UTC del 30 dicembre, per una nota interna di S09 ([PR 280](https://github.com/amattis96/our-enemies-monitor/pull/280)). Il sito non si è fermato.
