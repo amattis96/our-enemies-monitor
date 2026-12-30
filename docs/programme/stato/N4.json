@@ -1,8 +1,14 @@
 {
   "id": "N4",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 263,
   "head": "a9c5e4a7d71902806d58ae51d655032c15dd2355",
-  "updated_at": "2026-12-30T17:52:56.897Z"
+  "updated_at": "2026-12-30T17:59:32.941Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "SHA-256 verificato, valori identici alla query Eurostat ripetuta oggi, HHI ricalcolati in modo indipendente per 5 aree e 4 anni; periodi X-007, X-010, X-012 presenti in Fonte_04.",
+    "patch_id": "eec6148758af9d8a1a05f60e0a29edb5d3f70aa6"
+  }
 }
