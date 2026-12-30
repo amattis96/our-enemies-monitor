@@ -417,7 +417,7 @@ Limits: only pairs of the audit have a page (there is no arbitrary
 actor-to-actor search); a pair appears when a hypothesis or a public forbidden
 inference names it. Traces are not exported as JSON.
 
-## Episodes (A6)
+## Episodes and dossiers (A6, N3)
 
 `docs/audit/episodes/registry.v1.json` (`src/editorial/episodes.ts`) groups the
 phases of one fact without editing the events, which stay frozen once released.
@@ -425,6 +425,13 @@ An episode needs at least two phases and a record that already declares the link
 (`declared_by`, literal text, checked). Texts carry no record ID and no person;
 entries are `proposta` until a person reviews them. `pnpm validate` checks IDs,
 order, cited sources, the 40-word summary and any `episode` field of an event.
+
+`src/site/episodes.ts` projects `/fascicoli/` and `/fascicoli/<EP-ID>/` (IT/EN,
+JSON-LD `Report`, `/fascicoli/<EP-ID>.md`): a page exists only with two public
+phases, and a statement resting on a withheld record or source is dropped. «Che
+cosa sapevamo allora» uses the date of the archived source document or a receipt,
+never the publication date. Without an `outcome` phase the dossier stays open.
+Event pages link their dossier. Dossiers are not in `data/v1`.
 
 ## Investigative views (B19)
 

@@ -1,0 +1,100 @@
+---
+import { DOSSIER_LIMITS } from "../../../../../src/site/episodes.ts";
+import { formatPartialDate } from "../../../../../src/site/format.ts";
+import { choose, languageFromParam, languagePaths } from "../../../../../src/site/i18n.ts";
+import { breadcrumbJsonLd } from "../../../../../src/site/jsonld.ts";
+import EvidenceStamp from "../../../components/EvidenceStamp.astro";
+import Icon from "../../../components/Icon.astro";
+import StatusLabel from "../../../components/StatusLabel.astro";
+import Base from "../../../layouts/Base.astro";
+import { href } from "../../../lib/links.ts";
+import { getDossiers } from "../../../lib/model.ts";
+
+export const getStaticPaths = () => languagePaths();
+const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
+const dossiers = getDossiers();
+const absolute = (path: string) => new URL(href(path, lang), Astro.site ?? "http://localhost").href;
+const title = c("Fascicoli: episodi seguiti nel tempo", "Dossiers: episodes followed over time");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    url: absolute("fascicoli/"),
+    inLanguage: lang,
+    hasPart: dossiers.map((d) => ({
+      "@type": "Report",
+      identifier: d.id,
+      name: d.title[lang],
+      url: absolute(`fascicoli/${d.id}/`),
+    })),
+  },
+  breadcrumbJsonLd([{ name: c("Fascicoli", "Dossiers"), url: absolute("fascicoli/") }]),
+];
+---
+
+<Base
+  title={title}
+  lang={lang}
+  jsonLd={jsonLd}
+  searchable
+  description={c(
+    "Episodi con almeno due fasi documentate: che cosa è stato annunciato, che cosa è avvenuto e che cosa resta aperto, con il livello di prova.",
+    "Episodes with at least two documented phases: what was announced, what happened and what remains open, with the evidence level.",
+  )}
+>
+  <p class="kicker">{c("Fascicoli", "Dossiers")}</p>
+  <h1>{c("Episodi seguiti nel tempo", "Episodes followed over time")}</h1>
+  <p class="lede max-w-3xl">
+    {c(
+      "Un fascicolo segue uno stesso fatto dall'annuncio all'esito. Raccoglie solo fasi pubbliche che un record dichiara già collegate, ciascuna con il proprio livello di prova, da E1 a E4.",
+      "A dossier follows one fact from announcement to outcome. It gathers only public phases that a record already declares linked, each with its own evidence level, from E1 to E4.",
+    )}
+  </p>
+
+  {dossiers.length === 0 ? (
+    <p class="notice max-w-3xl">{c("Nessun episodio ha oggi due fasi pubbliche.", "No episode has two public phases today.")}</p>
+  ) : (
+    <ul class="dossier-list">
+      {dossiers.map((d) => (
+        <li class="card">
+          <p class="flex flex-wrap items-center gap-2 meta">
+            <span class="mono">{d.id}</span>
+            <StatusLabel icon="st-pending" tone={d.open ? "caution" : "neutral"}>
+              {d.open ? c("Aperto", "Open") : c("Con esito", "With outcome")}
+            </StatusLabel>
+          </p>
+          <h2><a class="card-link" href={href(`fascicoli/${d.id}/`, lang)}>{d.title[lang]}</a></h2>
+          <p>{d.summary[lang]}</p>
+          {d.levels.map((level) => <EvidenceStamp level={level} lang={lang} />)}
+          <p class="meta">
+            {c(`${d.phases.length} fasi`, `${d.phases.length} phases`)} · {formatPartialDate(d.phases[0]?.event.date.start ?? "", lang)} – {formatPartialDate(d.phases.at(-1)?.event.date.start ?? "", lang)}
+          </p>
+          <span class="card-cta">{c("Apri il fascicolo", "Open the dossier")} <Icon name="ui-arrow-right" /></span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="meta max-w-3xl mt-6">{DOSSIER_LIMITS[lang]}</p>
+</Base>
+
+<style>
+  .dossier-list {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 48rem;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dossier-list li {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-5);
+  }
+  .dossier-list li > * {
+    margin: 0;
+  }
+</style>

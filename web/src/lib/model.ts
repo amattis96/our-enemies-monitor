@@ -1,6 +1,8 @@
+import { readEpisodeRegistry } from "../../../src/editorial/episodes.ts";
 import { readInferenceRegistry } from "../../../src/editorial/inferences.ts";
 import type { Article } from "../../../src/model/index.ts";
 import { articleBacklinks, loadPublishedArticles } from "../../../src/site/articles.ts";
+import { buildDossiers, type Dossier } from "../../../src/site/episodes.ts";
 import {
   buildManifest,
   type ExportFile,
@@ -18,6 +20,7 @@ let articles: Article[] | undefined;
 let backlinks: Map<string, Article[]> | undefined;
 let inferences: CounterInferenceAudit | undefined;
 let traces: Trace[] | undefined;
+let dossiers: Dossier[] | undefined;
 
 /** The authoritative report retains accounting from the validated canonical dataset. */
 export function getPublication(): PublicationReport {
@@ -53,6 +56,12 @@ export function getInferenceAudit(): CounterInferenceAudit {
 export function getTraces(): Trace[] {
   traces ??= buildTraces(readInferenceRegistry(), getModel(), getInferenceAudit());
   return traces;
+}
+
+/** N3 dossiers: episodes with at least two public phases. */
+export function getDossiers(): Dossier[] {
+  dossiers ??= buildDossiers(readEpisodeRegistry(), getModel());
+  return dossiers;
 }
 
 let exported: { files: ExportFile[]; manifest: Manifest } | undefined;
