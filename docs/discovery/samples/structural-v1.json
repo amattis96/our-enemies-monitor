@@ -1,0 +1,811 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-30T17:35:18Z",
+  "commit": "a5c1ffb9b281cb1c65c2b6a9d50df2a906ae593c",
+  "note": "Research questions of generators in shadow mode, from public records and without natural persons. No result is a relationship, a finding or a queue item.",
+  "methods": [
+    {
+      "id": "critical_bridges",
+      "version": "1.0.0",
+      "total": 110,
+      "results": [
+        {
+          "question": "G-0066 is the only direct relationship that joins 9 and 104 nodes of the public graph, through Russian Federation (RU) and Islamic Republic of Iran (IR). Does its source still support it, and is there a second independent one?",
+          "refs": ["G-0066", "IR", "RU"],
+          "evidences": ["G-0066", "S05"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0066."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0084 is the only direct relationship that joins 7 and 106 nodes of the public graph, through Tomales Bay Capital (TOMALES) and SpaceX (SPACEX). Does its source still support it, and is there a second independent one?",
+          "refs": ["G-0084", "SPACEX", "TOMALES"],
+          "evidences": ["G-0084", "S01", "S04"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0084."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0085 is the only direct relationship that joins 6 and 107 nodes of the public graph, through HAL9001 Partners Fund I (HAL9001) and Tomales Bay Capital (TOMALES). Does its source still support it, and is there a second independent one?",
+          "refs": ["G-0085", "HAL9001", "TOMALES"],
+          "evidences": ["G-0085", "S01"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0085."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0437 is the only direct relationship that joins 5 and 108 nodes of the public graph, through European Union (EU) and Advanced semiconductors (SEMICON). Does its source still support it, and is there a second independent one?",
+          "refs": ["EU", "G-0437", "SEMICON"],
+          "evidences": ["G-0437", "S04", "S05"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0437."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0058 is the only direct relationship that joins 4 and 109 nodes of the public graph, through Emennet Pasargad (EMENNET) and Islamic Republic of Iran (IR). Does its source still support it, and is there a second independent one?",
+          "refs": ["EMENNET", "G-0058", "IR"],
+          "evidences": ["G-0058", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0058."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0427 is the only direct relationship that joins 4 and 109 nodes of the public graph, through Global fuel market (OILMARKET) and European energy market (EUENERGY). Does its source still support it, and is there a second independent one?",
+          "refs": ["EUENERGY", "G-0427", "OILMARKET"],
+          "evidences": ["G-0427", "S04", "S05"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0427."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0028 is the only direct relationship that joins 4 and 109 nodes of the public graph, through Russian Federation (RU) and Social Design Agency (SDA). Does its source still support it, and is there a second independent one?",
+          "refs": ["G-0028", "RU", "SDA"],
+          "evidences": ["G-0028", "S01", "S02"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0028."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0059 is the only direct relationship that joins 4 and 109 nodes of the public graph, through Islamic Republic of Iran (IR) and Iranian Ministry of Intelligence (MOIS) (MOIS). Does its source still support it, and is there a second independent one?",
+          "refs": ["G-0059", "IR", "MOIS"],
+          "evidences": ["G-0059", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0059."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0039 is the only direct relationship that joins 3 and 110 nodes of the public graph, through People's Republic of China (CN) and United Front Work Department (UFWD). Does its source still support it, and is there a second independent one?",
+          "refs": ["CN", "G-0039", "UFWD"],
+          "evidences": ["G-0039", "S01"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0039."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0029 is the only direct relationship that joins 3 and 110 nodes of the public graph, through Social Design Agency (SDA) and Doppelganger (DOPP). Does its source still support it, and is there a second independent one?",
+          "refs": ["DOPP", "G-0029", "SDA"],
+          "evidences": ["G-0029", "S01", "S02"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0029."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0056 is the only direct relationship that joins 3 and 110 nodes of the public graph, through Emennet Pasargad (EMENNET) and France (FR). Does its source still support it, and is there a second independent one?",
+          "refs": ["EMENNET", "FR", "G-0056"],
+          "evidences": ["G-0056", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0056."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0002 is the only direct relationship that joins 2 and 111 nodes of the public graph, through GRU / Russian military intelligence (GRU) and APT28 / Fancy Bear (APT28). Does its source still support it, and is there a second independent one?",
+          "refs": ["APT28", "G-0002", "GRU"],
+          "evidences": ["G-0002", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0002."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0038 is the only direct relationship that joins 2 and 111 nodes of the public graph, through People's Republic of China (CN) and APT31 / China-affiliated cyber actors (APT31). Does its source still support it, and is there a second independent one?",
+          "refs": ["APT31", "CN", "G-0038"],
+          "evidences": ["G-0038", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0038."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0062 is the only direct relationship that joins 2 and 111 nodes of the public graph, through Baku Initiative Group (AZBIG) and France (FR). Does its source still support it, and is there a second independent one?",
+          "refs": ["AZBIG", "FR", "G-0062"],
+          "evidences": ["G-0062", "S05"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0062."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0421 is the only direct relationship that joins 2 and 111 nodes of the public graph, through Eagle S (ship) (EAGLES) and Baltic undersea cables (CABLES). Does its source still support it, and is there a second independent one?",
+          "refs": ["CABLES", "EAGLES", "G-0421"],
+          "evidences": ["G-0421", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0421."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0439 is the only direct relationship that joins 2 and 111 nodes of the public graph, through Democratic Republic of the Congo (CD) and Chinese refining of minerals (CHNREFINE). Does its source still support it, and is there a second independent one?",
+          "refs": ["CD", "CHNREFINE", "G-0439"],
+          "evidences": ["G-0439", "S04", "S05"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0439."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0109 is the only direct relationship that joins 2 and 111 nodes of the public graph, through People's Republic of China (CN) and COSCO (COSCO). Does its source still support it, and is there a second independent one?",
+          "refs": ["CN", "COSCO", "G-0109"],
+          "evidences": ["G-0109", "S04"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0109."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0006 is the only direct relationship that joins 2 and 111 nodes of the public graph, through Russian Federation (RU) and 841st Separate Electronic Warfare Center (EW841). Does its source still support it, and is there a second independent one?",
+          "refs": ["EW841", "G-0006", "RU"],
+          "evidences": ["G-0006", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0006."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0004 is the only direct relationship that joins 2 and 111 nodes of the public graph, through GRU / Russian military intelligence (GRU) and GRU Unit 29155 (GRU29155). Does its source still support it, and is there a second independent one?",
+          "refs": ["G-0004", "GRU", "GRU29155"],
+          "evidences": ["G-0004", "S03"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0004."
+          ],
+          "evaluation": null
+        },
+        {
+          "question": "G-0032 is the only direct relationship that joins 2 and 111 nodes of the public graph, through Russian Federation (RU) and Storm-1516 (STORM). Does its source still support it, and is there a second independent one?",
+          "refs": ["G-0032", "RU", "STORM"],
+          "evidences": ["G-0032", "S01", "S02"],
+          "alternative_explanations": [
+            "The bridge may only reflect relationships not yet collected: it measures the coverage of the corpus, not the importance of the link."
+          ],
+          "falsifiers": [
+            "A second documented relationship between the two sides, or a correction of G-0032."
+          ],
+          "evaluation": null
+        }
+      ]
+    },
+    {
+      "id": "concept_recurrence",
+      "version": "1.0.0",
+      "total": 10,
+      "results": [
+        {
+          "question": "6 events between 2023 and 2026 (TL-0046, TL-0066, TL-0069, TL-0086, TL-0095, TL-0096) are recorded with Baltic undersea cables (CABLES) and theme infrastructure_space. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["CABLES", "TL-0046", "TL-0066", "TL-0069", "TL-0086", "TL-0095", "TL-0096"],
+          "evidences": [
+            "G-0199",
+            "G-0237",
+            "G-0243",
+            "G-0277",
+            "G-0294",
+            "G-0296",
+            "TL-0046",
+            "TL-0066",
+            "TL-0069",
+            "TL-0086",
+            "TL-0095",
+            "TL-0096"
+          ],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "6 events in 2026 (TL-0124, TL-0125, TL-0126, TL-0127, TL-0128, TL-0143) are recorded with European protests, autumn 2026 (PROTEST26) and theme society_health. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["PROTEST26", "TL-0124", "TL-0125", "TL-0126", "TL-0127", "TL-0128", "TL-0143"],
+          "evidences": [
+            "G-0352",
+            "G-0355",
+            "G-0356",
+            "G-0358",
+            "G-0360",
+            "G-0387",
+            "TL-0124",
+            "TL-0125",
+            "TL-0126",
+            "TL-0127",
+            "TL-0128",
+            "TL-0143"
+          ],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "4 events in 2026 (TL-0103, TL-0122, TL-0134, TL-0140) are recorded with European energy market (EUENERGY) and theme energy. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["EUENERGY", "TL-0103", "TL-0122", "TL-0134", "TL-0140"],
+          "evidences": [
+            "G-0312",
+            "G-0348",
+            "G-0372",
+            "G-0382",
+            "TL-0103",
+            "TL-0122",
+            "TL-0134",
+            "TL-0140"
+          ],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "3 events between 2014 and 2024 (TL-0007, TL-0017, TL-0064) are recorded with GRU / Russian military intelligence (GRU) and theme hybrid_sabotage. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["GRU", "TL-0007", "TL-0017", "TL-0064"],
+          "evidences": ["G-0123", "G-0141", "G-0232", "TL-0007", "TL-0017", "TL-0064"],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "3 events between 2021 and 2025 (TL-0025, TL-0054, TL-0070) are recorded with APT31 / China-affiliated cyber actors (APT31) and theme intelligence. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["APT31", "TL-0025", "TL-0054", "TL-0070"],
+          "evidences": ["G-0157", "G-0215", "G-0244", "TL-0025", "TL-0054", "TL-0070"],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "3 events between 2022 and 2024 (TL-0032, TL-0034, TL-0047) are recorded with Doppelganger (DOPP) and theme information_manipulation. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["DOPP", "TL-0032", "TL-0034", "TL-0047"],
+          "evidences": ["G-0172", "G-0175", "G-0200", "TL-0032", "TL-0034", "TL-0047"],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "3 events between 2023 and 2025 (TL-0045, TL-0071, TL-0073) are recorded with Storm-1516 (STORM) and theme information_manipulation. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["STORM", "TL-0045", "TL-0071", "TL-0073"],
+          "evidences": ["G-0197", "G-0247", "G-0250", "TL-0045", "TL-0071", "TL-0073"],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "3 events between 2023 and 2025 (TL-0045, TL-0073, TL-0080) are recorded with Storm-1516 (STORM) and theme elections_influence. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["STORM", "TL-0045", "TL-0073", "TL-0080"],
+          "evidences": ["G-0197", "G-0250", "G-0264", "TL-0045", "TL-0073", "TL-0080"],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "3 events between 2024 and 2026 (TL-0058, TL-0064, TL-0119) are recorded with European logistics for Ukraine's defence (UKRLOG) and theme hybrid_sabotage. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["TL-0058", "TL-0064", "TL-0119", "UKRLOG"],
+          "evidences": ["G-0222", "G-0233", "G-0344", "TL-0058", "TL-0064", "TL-0119"],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        },
+        {
+          "question": "3 events in 2026 (TL-0117, TL-0130, TL-0135) are recorded with Ceuta migration crisis 2026 (CEUTA) and theme migration_borders. Do the sources describe the same way of operating, or only the same subject?",
+          "refs": ["CEUTA", "TL-0117", "TL-0130", "TL-0135"],
+          "evidences": ["G-0339", "G-0363", "G-0374", "TL-0117", "TL-0130", "TL-0135"],
+          "alternative_explanations": [
+            "The recurrence may come from the choice of the events, or from a broad theme. The entity may appear as a target, a source or an authority, not as an author."
+          ],
+          "falsifiers": ["Sources that give the events different authors, means or purposes."],
+          "evaluation": null
+        }
+      ]
+    },
+    {
+      "id": "event_hypergraph",
+      "version": "1.0.0",
+      "total": 77,
+      "results": [
+        {
+          "question": "TL-0113 and TL-0131 are both recorded with BlackCore (BLACK), Rokh Solis (ROKH). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0113", "TL-0131"],
+          "evidences": ["G-0330", "G-0331", "G-0364", "G-0365", "TL-0113", "TL-0131"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0010 and TL-0023 are both recorded with 2016 Brexit referendum (BREXIT), United Kingdom (GB). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0010", "TL-0023"],
+          "evidences": ["G-0129", "G-0130", "G-0153", "G-0154", "TL-0010", "TL-0023"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0025 and TL-0054 are both recorded with APT31 / China-affiliated cyber actors (APT31), UK Electoral Commission (ELECTCOM). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0025", "TL-0054"],
+          "evidences": ["G-0157", "G-0158", "G-0215", "G-0216", "TL-0025", "TL-0054"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0085 and TL-0089 are both recorded with People's Republic of China (CN), Rare earths and industrial magnets (REE). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0085", "TL-0089"],
+          "evidences": ["G-0275", "G-0276", "G-0281", "G-0282", "TL-0085", "TL-0089"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0117 and TL-0130 are both recorded with Ceuta migration crisis 2026 (CEUTA), Spain (ES). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0117", "TL-0130"],
+          "evidences": ["G-0339", "G-0340", "G-0362", "G-0363", "TL-0117", "TL-0130"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0033 and TL-0055 are both recorded with Portal Kombat (PORTALK). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0033", "TL-0055"],
+          "evidences": ["G-0173", "G-0217", "TL-0033", "TL-0055"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0044 and TL-0062 are both recorded with European health sector (HEALTH). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0044", "TL-0062"],
+          "evidences": ["G-0195", "G-0229", "TL-0044", "TL-0062"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0050 and TL-0106 are both recorded with Emennet Pasargad (EMENNET). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0050", "TL-0106"],
+          "evidences": ["G-0207", "G-0317", "TL-0050", "TL-0106"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0051 and TL-0082 are both recorded with Paperwall (PAPER). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0051", "TL-0082"],
+          "evidences": ["G-0209", "G-0268", "TL-0051", "TL-0082"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0067 and TL-0068 are both recorded with Romanian presidential election 2024 (ROMELEC). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0067", "TL-0068"],
+          "evidences": ["G-0238", "G-0241", "TL-0067", "TL-0068"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0071 and TL-0080 are both recorded with European External Action Service / EEAS (EEAS), Storm-1516 (STORM). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0071", "TL-0080"],
+          "evidences": ["G-0246", "G-0247", "G-0264", "G-0265", "TL-0071", "TL-0080"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0078 and TL-0124 are both recorded with European civil society, press and electorate (CIVEU). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0078", "TL-0124"],
+          "evidences": ["G-0261", "G-0353", "TL-0078", "TL-0124"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0097 and TL-0099 are both recorded with SpaceX (SPACEX). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0097", "TL-0099"],
+          "evidences": ["G-0297", "G-0302", "TL-0097", "TL-0099"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0105 and TL-0132 are both recorded with Global fuel market (OILMARKET). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0105", "TL-0132"],
+          "evidences": ["G-0315", "G-0368", "TL-0105", "TL-0132"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0025 and TL-0070 are both recorded with APT31 / China-affiliated cyber actors (APT31). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0025", "TL-0070"],
+          "evidences": ["G-0157", "G-0244", "TL-0025", "TL-0070"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0032 and TL-0034 are both recorded with Doppelganger (DOPP). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0032", "TL-0034"],
+          "evidences": ["G-0172", "G-0175", "TL-0032", "TL-0034"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0032 and TL-0047 are both recorded with Doppelganger (DOPP). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0032", "TL-0047"],
+          "evidences": ["G-0172", "G-0200", "TL-0032", "TL-0047"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0034 and TL-0047 are both recorded with Doppelganger (DOPP). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0034", "TL-0047"],
+          "evidences": ["G-0175", "G-0200", "TL-0034", "TL-0047"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0054 and TL-0070 are both recorded with APT31 / China-affiliated cyber actors (APT31). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0054", "TL-0070"],
+          "evidences": ["G-0215", "G-0244", "TL-0054", "TL-0070"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        },
+        {
+          "question": "TL-0058 and TL-0064 are both recorded with European logistics for Ukraine's defence (UKRLOG). Do the sources connect the two events, or is the common presence a coincidence of the corpus?",
+          "refs": ["TL-0058", "TL-0064"],
+          "evidences": ["G-0222", "G-0233", "TL-0058", "TL-0064"],
+          "alternative_explanations": [
+            "Presence in the same events does not show coordination. A record used often makes pairs by itself."
+          ],
+          "falsifiers": ["Sources that explain each event without the other."],
+          "evaluation": null
+        }
+      ]
+    },
+    {
+      "id": "verification_queue",
+      "version": "1.0.0",
+      "total": 20,
+      "results": [
+        {
+          "question": "Place 1 of the verification queue: TL-0037, because it adds most to the events before it: country UA, entity STARLINK, source S00, source S03, source S04, source S05, source WEB-EXT-334, source WEB-EXT-335, source WEB-EXT-336, theme armed_conflict, theme finance_sanctions, year 2022. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0037"],
+          "evidences": ["TL-0037"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 2 of the verification queue: TL-0045, because it adds most to the events before it: entity MATRY, entity STORM, source S01, source S02, source WEB-EXT-344, source WEB-EXT-345, source WEB-EXT-346, source WEB-EXT-381, theme elections_influence, theme information_manipulation, year 2023. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0045"],
+          "evidences": ["TL-0045"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 3 of the verification queue: TL-0064, because it adds most to the events before it: country DE, country GB, country PL, entity GRU, entity UKRLOG, source WEB-EXT-372, source WEB-EXT-373, theme hybrid_sabotage, theme infrastructure_space, year 2024. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0064"],
+          "evidences": ["TL-0064"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 4 of the verification queue: TL-0001, because it is the oldest event still waiting. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0001"],
+          "evidences": ["TL-0001"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 5 of the verification queue: TL-0085, because it adds most to the events before it: country CN, country US, entity REE, source WEB-EXT-393, source WEB-EXT-394, source WEB-EXT-395, theme industry_dependencies, year 2025. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0085"],
+          "evidences": ["TL-0085"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 6 of the verification queue: TL-0126, because it adds most to the events before it: country IT, entity PROTEST26, source WEB-EXT-423, source WEB-EXT-424, source WEB-EXT-425, theme society_health, year 2026. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0126"],
+          "evidences": ["TL-0126"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 7 of the verification queue: TL-0047, because it adds most to the events before it: entity DOPP, entity SDA, source WEB-EXT-349, source WEB-EXT-350, source WEB-EXT-351, theme eu_nato_response. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0047"],
+          "evidences": ["TL-0047"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 8 of the verification queue: TL-0002, because it is the oldest event still waiting. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0002"],
+          "evidences": ["TL-0002"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 9 of the verification queue: TL-0131, because it adds most to the events before it: country AO, country IL, entity BLACK, entity ROKH, source F23, source P07. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0131"],
+          "evidences": ["TL-0131"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 10 of the verification queue: TL-0145, because it adds most to the events before it: country BR, country MA, country RU, country TR, source WEB-EXT-167, theme energy. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0145"],
+          "evidences": ["TL-0145"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 11 of the verification queue: TL-0021, because it adds most to the events before it: entity GRU29155, source WEB-EXT-317, source WEB-EXT-318, theme intelligence, year 2020. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0021"],
+          "evidences": ["TL-0021"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 12 of the verification queue: TL-0004, because it is the oldest event still waiting. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0004"],
+          "evidences": ["TL-0004"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 13 of the verification queue: TL-0050, because it adds most to the events before it: country FR, country SE, entity EMENNET, source WEB-EXT-144, source WEB-EXT-145. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0050"],
+          "evidences": ["TL-0050"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 14 of the verification queue: TL-0067, because it adds most to the events before it: country RO, entity ROMELEC, entity TIKTOK, source WEB-EXT-376, theme platforms_technology. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0067"],
+          "evidences": ["TL-0067"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 15 of the verification queue: TL-0069, because it adds most to the events before it: country FI, entity CABLES, entity EAGLES, source WEB-EXT-378, source WEB-EXT-379. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0069"],
+          "evidences": ["TL-0069"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 16 of the verification queue: TL-0005, because it is the oldest event still waiting. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0005"],
+          "evidences": ["TL-0005"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 17 of the verification queue: TL-0109, because it adds most to the events before it: entity RUSANCTIONS, source WEB-EXT-140, source WEB-EXT-409, source WEB-EXT-410, source WEB-EXT-411. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0109"],
+          "evidences": ["TL-0109"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 18 of the verification queue: TL-0010, because it adds most to the events before it: entity BREXIT, source WEB-EXT-305, source WEB-EXT-306, year 2016. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0010"],
+          "evidences": ["TL-0010"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 19 of the verification queue: TL-0029, because it adds most to the events before it: country IE, entity CONTIG, source WEB-EXT-124, year 2021. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0029"],
+          "evidences": ["TL-0029"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        },
+        {
+          "question": "Place 20 of the verification queue: TL-0006, because it is the oldest event still waiting. Do its sources still support date, facts and evidence note?",
+          "refs": ["TL-0006"],
+          "evidences": ["TL-0006"],
+          "alternative_explanations": [
+            "The place depends on the attributes recorded, not on the gravity of the event or on doubts about it."
+          ],
+          "falsifiers": ["A completed verification of the event."],
+          "evaluation": null
+        }
+      ]
+    }
+  ]
+}
