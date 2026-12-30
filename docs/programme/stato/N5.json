@@ -1,8 +1,14 @@
 {
   "id": "N5",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 268,
   "head": "c918a6dd41345ec850ebc2da306531adaf332a06",
-  "updated_at": "2026-12-30T19:25:30.337Z"
+  "updated_at": "2026-12-30T19:27:15.609Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Revoche registrate e doppioni tolti. Prima di unire aggiornare la descrizione della PR, che dice ancora 'nessuna revoca' e cita EXT-117/118 e G-0501.",
+    "patch_id": "67ed905c80769bc40a62db451169602b0ded5a2b"
+  }
 }
