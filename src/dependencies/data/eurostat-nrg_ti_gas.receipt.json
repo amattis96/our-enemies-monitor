@@ -1,0 +1,25 @@
+{
+  "dataset": "nrg_ti_gas",
+  "title": {
+    "it": "Importazioni annuali di gas naturale per Paese partner (Eurostat)",
+    "en": "Natural gas imports - annual data by partner country (Eurostat)"
+  },
+  "publisher": "Eurostat (European Commission)",
+  "license": "CC BY 4.0 (Commission Decision 2011/833/EU — Eurostat copyright and reuse policy)",
+  "license_url": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+  "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?format=JSON&lang=EN&siec=G3000&unit=MIO_M3&geo=EU27_2020&geo=DE&geo=IT&geo=PL&geo=FR&time=2021&time=2022&time=2023&time=2024",
+  "retrieved_at": "2026-12-30",
+  "eurostat_updated": "2026-10-09T23:00:00+0200",
+  "product": "G3000",
+  "unit": "MIO_M3",
+  "source_file": "src/dependencies/data/eurostat-nrg_ti_gas.json",
+  "sha256": "67da710db564fc9d13aa57afbd4d2cbe067790a75f782f2bd545f6f64d3a8abd",
+  "economic_group_basis": {
+    "it": "Paese partner dichiarato a Eurostat (nessun consolidamento per gruppo societario; i transiti intra-UE come NL o BE riflettono il partner statistico/doganale, non necessariamente il produttore originario).",
+    "en": "Partner country as reported to Eurostat (no corporate group consolidation; intra-EU transit partners such as NL or BE reflect statistical/customs reporting, not necessarily original production)."
+  },
+  "unknown_share_basis": {
+    "it": "Quota non assegnata a singoli Paesi ISO-2 (include NSP 'Not specified' e aggregati regionali/riservati come EUR_OTH, ASI_NME_OTH, EX_SU_OTH). Quando ≥ 5%, HHI e fornitori equivalenti sono mostrati come intervallo [min, max].",
+    "en": "Share not assigned to individual ISO-2 partner countries (includes NSP 'Not specified' and regional/confidential aggregates such as EUR_OTH, ASI_NME_OTH, EX_SU_OTH). When ≥ 5%, HHI and effective suppliers are shown as a [min, max] interval."
+  }
+}
