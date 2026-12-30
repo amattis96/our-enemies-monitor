@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "La Commissione sanziona TikTok per 1,91 miliardi di euro"
+    "it": "La Commissione sanziona TikTok per 1,91 miliardi di euro",
+    "en": "Commission fines TikTok €1.91 billion"
   },
   "description": {
-    "it": "La Commissione europea ha inflitto a TikTok una sanzione di 1,91 miliardi di euro ai sensi del Digital Services Act. Secondo la Commissione, la piattaforma ha trascurato i rischi legati alle funzionalità che incoraggiano un uso compulsivo, soprattutto per minori e adulti vulnerabili."
+    "it": "La Commissione europea ha inflitto a TikTok una sanzione di 1,91 miliardi di euro ai sensi del Digital Services Act. Secondo la Commissione, la piattaforma ha trascurato i rischi legati alle funzionalità che incoraggiano un uso compulsivo, soprattutto per minori e adulti vulnerabili.",
+    "en": "The European Commission has imposed a fine of €1.91 billion on TikTok under the Digital Services Act. According to the Commission, the platform neglected the risks linked to features that encourage compulsive use, especially for minors and vulnerable adults."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "society_health"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "R09, IP/26/2854, pagina 1, documenta importo e motivazione. R10 riporta la posizione della società."
+    "it": "R09, IP/26/2854, pagina 1, documenta importo e motivazione. R10 riporta la posizione della società.",
+    "en": "R09, IP/26/2854, page 1, documents amount and grounds. R10 reports the company's position."
   },
   "evidence_level": "E1",
   "publisher": "Commissione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: TikTok contesta la decisione e annuncia ricorso ai giudici dell’UE. Non si presume che lo abbia già depositato o che la decisione sia definitiva.",
       "Sidecar note: DEC26-EVT-042. Targeted recovery only. No cutoff advancement.",
       "AI-Release: record=EXT-102; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-272; crosscheck=WEB-EXT-273; risk=ordinary; basis=Reopened European Commission DSA release IP/26/2854 (WEB-EXT-272) and TikTok official response (WEB-EXT-273), both HTTP 200, confirming EUR 1.91B fine under the Digital Services Act; limits=Administrative Commission decision subject to judicial appeal before the EU courts, TikTok contests the findings"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "0185900aed762c81",
+        "target_hash": "49258d6bcb53e860"
+      }
+    }
   },
   "provenance": []
 }

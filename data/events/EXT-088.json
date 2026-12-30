@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "La Commissione autorizza aiuti cechi per due nuove unità nucleari a Dukovany"
+    "it": "La Commissione autorizza aiuti cechi per due nuove unità nucleari a Dukovany",
+    "en": "Commission authorises Czech aid for two new nuclear units at Dukovany"
   },
   "description": {
-    "it": "La Commissione europea ha autorizzato, in base alle norme sugli aiuti di Stato, il sostegno ceco alla costruzione e all’esercizio di due nuove unità nucleari a Dukovany. Il progetto prevede due reattori da 976 MW ciascuno."
+    "it": "La Commissione europea ha autorizzato, in base alle norme sugli aiuti di Stato, il sostegno ceco alla costruzione e all’esercizio di due nuove unità nucleari a Dukovany. Il progetto prevede due reattori da 976 MW ciascuno.",
+    "en": "The European Commission has authorised, under State aid rules, Czech support for the construction and operation of two new nuclear units at Dukovany. The project provides for two reactors of 976 MW each."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Dukovany, Cechia"
+    "it": "Dukovany, Cechia",
+    "en": "Dukovany, Czechia"
   },
   "places": [],
   "evidence_note": {
-    "it": "R08, IP/26/2891, prima pagina, descrizione della misura ceca. R09, apertura e ricostruzione dell’iter."
+    "it": "R08, IP/26/2891, prima pagina, descrizione della misura ceca. R09, apertura e ricostruzione dell’iter.",
+    "en": "R08, IP/26/2891, first page, description of the Czech measure. R09, opening and account of the procedure."
   },
   "evidence_level": "E1",
   "publisher": "Commissione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Il piano amplia e sostituisce una misura precedente per una singola unità. L’autorizzazione agli aiuti non attesta il completamento degli impianti né capacità già disponibile.",
       "Sidecar note: DEC26-EVT-056. Targeted recovery only. No cutoff advancement.",
       "AI-Release: record=EXT-088; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-242; crosscheck=WEB-EXT-243; risk=ordinary; basis=Reopened European Commission state-aid release IP/26/2891 (WEB-EXT-242) and World Nuclear News report (WEB-EXT-243), both HTTP 200, confirming Dukovany aid approval; limits=State-aid clearance does not guarantee final construction schedule or financing closure, full public decision text follows confidentiality review"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "56f4a1bdf5fca96c",
+        "target_hash": "dcfc6828ec369bc5"
+      }
+    }
   },
   "provenance": []
 }

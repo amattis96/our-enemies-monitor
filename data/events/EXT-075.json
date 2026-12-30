@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Kyiv, aggiornamento sui punti di riscaldamento per i residenti"
+    "it": "Kyiv, aggiornamento sui punti di riscaldamento per i residenti",
+    "en": "Kyiv, update on heating points for residents"
   },
   "description": {
-    "it": "Il 25 dicembre l’amministrazione distrettuale di Dnipro a Kyiv ha riferito dell’allestimento di punti di riscaldamento nei quartieri colpiti dalle interruzioni. Secondo il bollettino, in città circa 2.100 edifici residenziali plurifamiliari erano senza riscaldamento."
+    "it": "Il 25 dicembre l’amministrazione distrettuale di Dnipro a Kyiv ha riferito dell’allestimento di punti di riscaldamento nei quartieri colpiti dalle interruzioni. Secondo il bollettino, in città circa 2.100 edifici residenziali plurifamiliari erano senza riscaldamento.",
+    "en": "On 25 December the Dnipro district administration in Kyiv reported on the setting up of heating points in the neighbourhoods affected by the outages. According to the bulletin, about 2,100 multi-family residential buildings in the city were without heating."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "society_health"
   ],
   "geography": {
-    "it": "Kyiv, Ucraina"
+    "it": "Kyiv, Ucraina",
+    "en": "Kyiv, Ukraine"
   },
   "places": [],
   "evidence_note": {
-    "it": "R04, bollettino delle 10:55, primi due paragrafi. R05, apertura del resoconto del 25 dicembre."
+    "it": "R04, bollettino delle 10:55, primi due paragrafi. R05, apertura del resoconto del 25 dicembre.",
+    "en": "R04, bulletin of 10:55, first two paragraphs. R05, opening of the report of 25 December."
   },
   "evidence_level": "E1",
   "publisher": "Amministrazione distrettuale di Dnipro, Kyiv",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Si data il bollettino, non l’inizio dei disservizi. Il dato riguarda edifici, non persone o famiglie. La stampa riprende dati locali e non costituisce un secondo censimento.",
       "Sidecar note: DEC26-EVT-062. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=60f6c93d1135d514dec315a146c0485fb8a87211; date=2026-12-29; primary=WEB-EXT-215; crosscheck=WEB-EXT-216; risk=ordinary; basis=The district bulletin records the warming-point rollout and about 2,100 apartment buildings without heat, corroborated by Hromadske reporting on the earlier city update; limits=The event dates the district bulletin. The building count is an attributed city snapshot and has no independent census."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "9c2db7108a0c068e",
+        "target_hash": "eb1097d05ef2d62b"
+      }
+    }
   },
   "provenance": []
 }

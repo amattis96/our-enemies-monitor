@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "UE: adozione del 22º pacchetto di sanzioni e proroga triennale"
+    "it": "UE: adozione del 22º pacchetto di sanzioni e proroga triennale",
+    "en": "EU: 22nd sanctions package adopted and three-year extension"
   },
   "description": {
-    "it": "Il Consiglio dell’Unione europea ha adottato il 22º pacchetto di sanzioni contro la Russia e ha prorogato di 36 mesi le sanzioni economiche in vigore."
+    "it": "Il Consiglio dell’Unione europea ha adottato il 22º pacchetto di sanzioni contro la Russia e ha prorogato di 36 mesi le sanzioni economiche in vigore.",
+    "en": "The Council of the European Union has adopted the 22nd package of sanctions against Russia and has extended the economic sanctions in force by 36 months."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Unione europea; Russia"
+    "it": "Unione europea; Russia",
+    "en": "European Union; Russia"
   },
   "places": [],
   "evidence_note": {
-    "it": "Il Consiglio dell’UE indica fine dicembre 2029, il ministero degli Esteri finlandese il 19 dicembre 2029. Entrambi confermano la proroga di 36 mesi. Il giorno esatto di scadenza resta da verificare sul testo della decisione."
+    "it": "Il Consiglio dell’UE indica fine dicembre 2029, il ministero degli Esteri finlandese il 19 dicembre 2029. Entrambi confermano la proroga di 36 mesi. Il giorno esatto di scadenza resta da verificare sul testo della decisione.",
+    "en": "The Council of the EU indicates the end of December 2029, the Finnish Ministry for Foreign Affairs 19 December 2029. Both confirm the 36-month extension. The exact expiry day remains to be checked against the text of the decision."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell'Unione europea",
@@ -43,7 +47,14 @@
       "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
       "2026-12-26: Narrowed the expiry claim to the confirmed duration. WEB-EXT-168 gives end of December 2029. Finland’s Ministry for Foreign Affairs specifies 19 December 2029 (https://um.fi/current-affairs/-/asset_publisher/gc654PySnjTX/content/id/132551249). No exact expiry inferred. Prior Reuters access limitation retained.",
       "AI-Event: Task C; reviewed_head=9835e880c46abd6bf666eb824917fa17b5bd5a1d; date=2026-12-28; primary=WEB-EXT-168; crosscheck=WEB-EXT-169; risk=ordinary; basis=The Council records adoption of the 22nd package on 17 December 2026 and a 36-month extension of the existing economic sanctions, corroborated by the full Reuters report.; limits=Limited to adoption and the stated three-year duration. Exact expiry stays outside the released claim. The annual review is compatible with the extension. No claim about enforcement or effectiveness."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "461fde6cf38b746e",
+        "target_hash": "a98efedd37cdb475"
+      }
+    }
   },
   "provenance": []
 }

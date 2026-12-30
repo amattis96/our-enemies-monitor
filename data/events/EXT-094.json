@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Francia e Regno Unito riuniscono i ministri sul contrasto alla flotta ombra"
+    "it": "Francia e Regno Unito riuniscono i ministri sul contrasto alla flotta ombra",
+    "en": "France and the United Kingdom convene ministers on countering the shadow fleet"
   },
   "description": {
-    "it": "Francia e Regno Unito hanno presieduto a Parigi una conferenza ministeriale sul contrasto alla flotta ombra e all’elusione delle sanzioni contro la Russia. Vi ha partecipato anche l’Alta rappresentante dell’UE."
+    "it": "Francia e Regno Unito hanno presieduto a Parigi una conferenza ministeriale sul contrasto alla flotta ombra e all’elusione delle sanzioni contro la Russia. Vi ha partecipato anche l’Alta rappresentante dell’UE.",
+    "en": "France and the United Kingdom chaired in Paris a ministerial conference on countering the shadow fleet and the circumvention of sanctions against Russia. The EU High Representative also took part."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "geopolitics_diplomacy"
   ],
   "geography": {
-    "it": "Parigi, Francia"
+    "it": "Parigi, Francia",
+    "en": "Paris, France"
   },
   "places": [],
   "evidence_note": {
-    "it": "R01, apertura del comunicato del 4 dicembre. R02, partecipazione del 4 documentata il 5 dicembre."
+    "it": "R01, apertura del comunicato del 4 dicembre. R02, partecipazione del 4 documentata il 5 dicembre.",
+    "en": "R01, opening of the statement of 4 December. R02, participation on the 4th documented on 5 December."
   },
   "evidence_level": "E1",
   "publisher": "Governo britannico",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: La conferenza documenta una posizione politica. Non si presume l’adozione di nuove designazioni, l’interdizione di singole navi o un effetto misurato sui proventi russi.",
       "Sidecar note: DEC26-EVT-012. Targeted recovery only. No cutoff advancement.",
       "AI-Release: record=EXT-094; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-254; crosscheck=WEB-EXT-255; risk=ordinary; basis=Reopened UK Government conference release (WEB-EXT-254) and EEAS notice (WEB-EXT-255), both HTTP 200, confirming 4 Dec 2026 Paris ministerial on Russian shadow fleet; limits=Ministerial meeting statement records political coordination rather than new binding legal sanctions"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "84a0f283e37770d8",
+        "target_hash": "9c4ea848aa48479e"
+      }
+    }
   },
   "provenance": []
 }

@@ -41,16 +41,18 @@ const fmtInt = (n: number) =>
   new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-US", {
     maximumFractionDigits: 0,
   }).format(n);
-const fmtHhi = (r: ConcentrationResult) =>
-  r.unknownMaterial ? `${fmtNum(r.hhiMin)}–${fmtNum(r.hhiMax)}` : fmtNum(r.hhiMin);
+/** An interval whenever the unknown share changes the figure shown. */
+const fmtRange = (min: number, max: number, digits?: number) => {
+  const [a, b] = [fmtNum(min, digits), fmtNum(max, digits)];
+  return a === b ? a : `${a}–${b}`;
+};
+const fmtHhi = (r: ConcentrationResult) => fmtRange(r.hhiMin, r.hhiMax);
 /** Eurostat uses UK and EL; every other partner code is ISO 3166-1. */
 const supplierName = (id: string, label: string) =>
   /^[A-Z]{2}$/.test(id) ? countryName(id === "UK" ? "GB" : id === "EL" ? "GR" : id, lang) : label;
 const fmtEff = (r: ConcentrationResult) => {
   if (r.effectiveSuppliersMin === null || r.effectiveSuppliersMax === null) return "—";
-  return r.unknownMaterial
-    ? `${fmtNum(r.effectiveSuppliersMin, 1)}–${fmtNum(r.effectiveSuppliersMax, 1)}`
-    : fmtNum(r.effectiveSuppliersMin, 1);
+  return fmtRange(r.effectiveSuppliersMin, r.effectiveSuppliersMax, 1);
 };
 ---
 
@@ -178,7 +180,7 @@ const fmtEff = (r: ConcentrationResult) => {
 
     <figure class="card mt-4" aria-labelledby="hhi-chart-title">
       <figcaption id="hhi-chart-title" class="kicker mb-3">
-        {c(`Indice HHI per Paese nel ${latestPeriod} (intervallo se quota ignota ≥ 5%)`, `HHI index by country in ${latestPeriod} (interval when unknown share ≥ 5%)`)}
+        {c(`Indice HHI per Paese nel ${latestPeriod} (intervallo se la quota ignota cambia il valore)`, `HHI index by country in ${latestPeriod} (interval when the unknown share changes the value)`)}
       </figcaption>
       <ul class="hhi-bars">
         {latestObs.map((obs) => {
@@ -202,7 +204,7 @@ const fmtEff = (r: ConcentrationResult) => {
                 aria-label={`${obs.geoLabel[lang]} ${latestPeriod}: HHI ${fmtHhi(r)}, 1/HHI ${fmtEff(r)}`}
               >
                 <div class="hhi-base" style={`width:${minPct.toFixed(1)}%`} />
-                {r.unknownMaterial && spanPct > 0 && (
+                {spanPct > 0 && (
                   <div class="hhi-range" style={`left:${minPct.toFixed(1)}%;width:${spanPct.toFixed(1)}%`} />
                 )}
               </div>
