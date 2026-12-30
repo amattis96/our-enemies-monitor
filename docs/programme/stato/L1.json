@@ -1,14 +1,15 @@
 {
   "id": "L1",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 262,
   "head": "7cf2e22e422cad1d9c207089977145df6c086d7a",
-  "updated_at": "2026-12-30T17:59:41.729Z",
+  "updated_at": "2026-12-30T18:14:12.291Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "Undici candidati needs_review coerenti con gli eventi. In G-0488 l'attribuzione esplicita e del presidente romeno (R 205, 19 dicembre), non del ministero: lo correggo io nella PR finale, prima di ogni rilascio.",
     "patch_id": "fe6a7b4ebe1b08adfa38064181751b030f00dd0f"
-  }
+  },
+  "merge": "227248117abac38b4457e661c881a587a7790c94"
 }
