@@ -1,15 +1,18 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
-import type { Language } from "../model/index.ts";
+import type { Entity, Language } from "../model/index.ts";
+import { namesAny } from "../persons/gate.ts";
 import { SITE_NAME } from "./page-metadata.ts";
 import type { Withheld } from "./publication.ts";
+import { buildReadModel } from "./read-model.ts";
 import { leakedIds, leakedInCsv, leakedInSitemap, withheldIdSet } from "./surface.ts";
 
 export type SeoIssueSeverity = "error" | "warning";
 
 export type SeoIssueCode =
   | "withheld_leak"
+  | "withheld_person_name"
   | "unreadable_search_index"
   | "missing_essential_caveat"
   | "invalid_canonical"
@@ -56,6 +59,11 @@ export type SeoAuditOptions = {
   redirects?: readonly PublishedUrlRedirectRule[];
   /** Require `x-default` whenever hreflang alternates are declared (default: true). */
   requireXDefault?: boolean;
+  /**
+   * Persons who are not public. The published registry only counts them, so the
+   * caller reads them from the canonical data. Never print their names.
+   */
+  hiddenPersons?: readonly Entity[];
 };
 
 const TITLE_MIN = 15;
@@ -254,6 +262,7 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
   const dataDir = path.join(distDir, "data", "v1");
   let withheld = new Set<string>();
   const personIds = new Set<string>();
+  const indexablePersons = new Set<string>();
   const withheldPath = path.join(dataDir, "withheld.json");
   const allPath = path.join(dataDir, "all.json");
   if (existsSync(withheldPath) && existsSync(allPath)) {
@@ -262,8 +271,12 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
       typeof withheldIdSet
     >[1];
     withheld = withheldIdSet(withheldList, dataset);
+    for (const person of options.hiddenPersons ?? []) withheld.add(person.id);
+    const model = buildReadModel(dataset);
     for (const entity of dataset.entities) {
-      if (entity.kind === "person") personIds.add(entity.id);
+      if (entity.kind !== "person") continue;
+      personIds.add(entity.id);
+      if (model.personIndexable(entity.id)) indexablePersons.add(entity.id);
     }
 
     for (const relName of ["articles.json", "changes.feed.json", "index.json"]) {
@@ -373,6 +386,25 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
     }
   }
 
+  // Names of persons who are not public: pages, exports, Markdown, previews and search index.
+  const namesHidden = namesAny(options.hiddenPersons ?? []);
+  if (options.hiddenPersons?.length) {
+    const texts = collectFiles(distDir, (n) =>
+      /\.(html|json|csv|md|svg|xml|txt|pf_fragment|pf_meta)$/.test(n),
+    );
+    for (const file of texts) {
+      const raw = readFileSync(file);
+      const text = /\.pf_/.test(file) ? gunzipSync(raw).toString("utf8") : raw.toString("utf8");
+      if (!namesHidden(text)) continue;
+      issues.push({
+        severity: "error",
+        code: "withheld_person_name",
+        location: path.relative(distDir, file),
+        message: "Names a person who is not public",
+      });
+    }
+  }
+
   // 2. Per-page checks
   const hreflangMap = new Map<string, Map<string, string>>();
   /** Person profiles and any page with `noindex`: none of them belongs in the sitemap. */
@@ -470,10 +502,11 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
 
     if (is404 || isRedirectStub) continue;
 
-    // Person profiles are public but unlisted; every other page stays indexable.
+    // A person profile is unlisted until every statement on it is checked and indexable.
     const noindex = hasNoindex(html);
-    if (isPersonPage || noindex) unlistedPages.add(sitePath);
-    if (isPersonPage && !noindex) {
+    const excluded = isPersonPage && !(profileId && indexablePersons.has(profileId));
+    if (excluded || noindex) unlistedPages.add(sitePath);
+    if (excluded && !noindex) {
       issues.push({
         severity: "error",
         code: "person_page_indexable",
@@ -481,12 +514,12 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
         message: 'Person profile is missing <meta name="robots" content="noindex">',
       });
     }
-    if (!isPersonPage && noindex) {
+    if (!excluded && noindex) {
       issues.push({
         severity: "error",
         code: "unexpected_noindex",
         location: sitePath,
-        message: "Only person profiles may carry noindex",
+        message: "Only person profiles with a statement that is not indexable may carry noindex",
       });
     }
     if (isPersonPage) {

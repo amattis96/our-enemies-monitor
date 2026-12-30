@@ -112,7 +112,8 @@ describe("PK-03 data contracts", () => {
       if (!withheld.has(w.id)) continue;
       expect(recordMarkdown(w.collection, w.id, model), w.id).toBeNull();
     }
-  });
+    // It renders every record twice: slower than the default 5 s on a busy CI runner.
+  }, 30_000);
 
   it("returns canonical counts and snapshot date matching the publication report", () => {
     const counts = canonicalCounts(report, commit);

@@ -36,6 +36,13 @@ export type ReleaseNote = {
   authority: string | null;
 };
 
+/** Provider code of `provider` or `provider/model`; null when it is not on the list. */
+export function providerOf(actor: string): string | null {
+  const [provider = "", ...model] = actor.split("/");
+  if (!Object.hasOwn(PROVIDERS, provider)) return null;
+  return model.length === 0 || PROVIDERS[provider]?.model.test(model.join("/")) ? provider : null;
+}
+
 function actor(provider: string, model: string): ReleaseActor | null {
   const known = Object.hasOwn(PROVIDERS, provider) ? PROVIDERS[provider] : undefined;
   return known?.model.test(model) ? { provider, model } : null;
