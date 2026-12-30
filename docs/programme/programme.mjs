@@ -232,9 +232,13 @@ const commands = {
     transition(job.id, (state) => {
       if (state?.agent !== agent || !["claimed", "changes_requested"].includes(state.status))
         fail(`${job.id} non è in lavorazione per ${agent}`);
+      // Contenuto già approvato e identico: non serve una seconda revisione.
+      const r = state.review;
+      if (head && r?.verdict === "approved" && r.agent !== agent && r.patch_id === patchId(head))
+        return { status: "approved", agent, pr: Number(pr), head, review: r };
       return { status: "in_review", agent, pr: pr ? Number(pr) : null, head, artifact };
     });
-    console.log(`${job.id} in revisione`);
+    console.log(`${job.id} consegnato: ${states().get(job.id)?.status}`);
   },
   review() {
     needAgent();
