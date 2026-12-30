@@ -113,15 +113,15 @@ const generation = [
           E1:{evidenceCounts.E1} · E2:{evidenceCounts.E2} · E3:{evidenceCounts.E3} · E4:{evidenceCounts.E4} · E5:{evidenceCounts.E5}
         </p>
         {linkedEntities.length > 0 && (
-          <ul class="list-disc pl-5 text-sm my-2 space-y-1">
+          <p class="dossier-entities">
             {linkedEntities.slice(0, 5).map((ent) => (
-              <li><a href={href(ent.path, lang)}>{ent.label}</a></li>
+              <a class="node-link" href={href(ent.path, lang)}>{ent.label}</a>
             ))}
-          </ul>
+          </p>
         )}
-        <div class="flex flex-wrap gap-2 mt-2 text-xs">
-          <a class="chip" href={href("network/", lang)}>{c("Apri sulla bacheca", "Open on the board")}</a>
-          <a class="chip" href={href("timeline/", lang)}>{c("Eventi in cronologia", "Events on timeline")}</a>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-soft" href={href("network/", lang)}>{c("Apri sulla bacheca", "Open on the board")}</a>
+          <a class="btn btn-soft" href={href("timeline/", lang)}>{c("Eventi in cronologia", "Events on timeline")}</a>
         </div>
       </aside>
     )}
@@ -283,6 +283,13 @@ const generation = [
   }
   .dossier-rail {
     margin: var(--space-4) 0;
+  }
+  .dossier-entities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0;
+    font-size: var(--text-sm);
   }
   .article-byline {
     display: flex;

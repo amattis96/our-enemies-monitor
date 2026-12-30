@@ -43,7 +43,7 @@ const n = trace.steps.length;
       }
     </p>
   </header>
-  <p class="notice max-w-3xl">
+  <p class="notice">
     {c(
       "Un elenco di relazioni documentate in fila non è una relazione documentata fra i due estremi. Ogni passaggio vale solo quanto il suo livello di evidenza e il suo caveat.",
       "A list of documented relationships in a row is not a documented relationship between the two ends. Each step holds only as far as its evidence level and caveat.",
@@ -52,15 +52,15 @@ const n = trace.steps.length;
   <TracePath trace={trace} lang={lang} />
   {
     trace.hypotheses.length > 0 && (
-      <section class="max-w-3xl" aria-labelledby="trace-hypotheses">
+      <section aria-labelledby="trace-hypotheses">
         <h2 id="trace-hypotheses">{c("Ipotesi aperte sulla stessa coppia", "Open hypotheses on the same pair")}</h2>
         {trace.hypotheses.map((h) => (
           <div class="card">
             <p class="trace-meta">
               <EvidenceStamp level="E5" lang={lang} variant="compact" />{" "}
-              <a class="badge" href={href(`hypotheses/${h.id}/`, lang)}>{h.id}</a>
+              <span class="badge">{h.id}</span>
             </p>
-            <p><T text={h.question} lang={lang} /></p>
+            <h3><a class="card-link" href={href(`hypotheses/${h.id}/`, lang)}><T text={h.question} lang={lang} /></a></h3>
             <p><strong>{c("Limite attuale", "Current limit")}:</strong> <T text={h.current_limit} lang={lang} /></p>
           </div>
         ))}
@@ -69,13 +69,13 @@ const n = trace.steps.length;
   }
   {
     trace.forbidden.map((f) => (
-      <p class="notice max-w-3xl">
+      <p class="notice">
         <strong>{c("Inferenza vietata", "Forbidden inference")} {f.id}:</strong>{" "}
         <T text={f.statement} lang={lang} />
       </p>
     ))
   }
-  <p class="meta max-w-3xl">
+  <p class="meta max-w-3xl mt-6">
     {c(
       "Cammino, interruzioni e classificazioni dei caveat vengono dal controllo delle inferenze (le classificazioni «proposta non rivista» non sono ancora state riviste dal manutentore).",
       "Path, interruptions and caveat classifications come from the inference audit (classifications marked “unreviewed proposal” have not yet been reviewed by the maintainer).",

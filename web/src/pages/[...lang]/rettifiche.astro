@@ -46,7 +46,7 @@ const GITHUB_ISSUE_URL =
   <section class="mt-8">
     <h2>{c("Avvisi di revisione e rettifiche", "Review notices and corrections")}</h2>
     {activeNotices.length === 0 ? (
-      <div class="notice max-w-3xl mt-4">
+      <div class="notice mt-4">
         {c(
           "Nessuna rettifica o sospensione attiva nel registro.",
           "No active correction or suspension in the register.",
@@ -60,7 +60,7 @@ const GITHUB_ISSUE_URL =
             "A record can change for three different reasons: a mistake of ours, something new that happened elsewhere, or a stricter rule. Each notice says which one.",
           )}
         </p>
-        <div class="grid gap-4 mt-4 max-w-4xl">
+        <div class="grid gap-4 md:grid-cols-2 mt-4">
           {activeNotices.map((entry) => (
             <article class="card" id={entry.id}>
               <h3>{CORRECTION_KIND_LABELS[entry.kind][lang]}</h3>
@@ -87,7 +87,7 @@ const GITHUB_ISSUE_URL =
 
   <section class="mt-8">
     <h2>{c("Porta un'evidenza o esercita il diritto di replica", "Bring evidence or exercise right of reply")}</h2>
-    <div class="grid gap-4 md:grid-cols-2 mt-4 max-w-4xl">
+    <div class="grid gap-4 md:grid-cols-2 mt-4">
       <div class="card">
         <h3>{c("Casi ordinari (segnalazione GitHub)", "Ordinary cases (GitHub issue)")}</h3>
         <p>

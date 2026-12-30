@@ -9,6 +9,8 @@ import {
   ui,
 } from "../../../../../src/site/i18n.ts";
 import { KIND_ICON } from "../../../../../src/site/visual.ts";
+import ArchiveFilter from "../../../components/ArchiveFilter.astro";
+import ArchiveGroup from "../../../components/ArchiveGroup.astro";
 import ArchiveTabs from "../../../components/ArchiveTabs.astro";
 import CollectionMark from "../../../components/CollectionMark.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
@@ -28,8 +30,15 @@ const groups = ENTITY_KINDS.map((kind) => ({
   kind,
   entities: entities
     .filter((e) => e.kind === kind)
-    .sort((a, b) => textOf(a.name, lang).localeCompare(textOf(b.name, lang), lang)),
+    .map((entity) => ({
+      entity,
+      label: textOf(entity.name, lang),
+      links: model.relationshipsOf(entity.id).length,
+    }))
+    .sort((a, b) => b.links - a.links || a.label.localeCompare(b.label, lang)),
 }));
+const initialOf = (label: string) =>
+  (/\p{L}/u.exec(label)?.[0] ?? "").normalize("NFD").slice(0, 1).toUpperCase();
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 ---
 
@@ -52,178 +61,64 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     )}
   </p>
 
-  <div class="entity-controls my-5" data-entity-controls>
-    <div class="entity-search-row">
-      <label class="entity-search-field">
-        <span class="kicker">{c("Filtra entità", "Filter entities")}</span>
-        <input type="search" id="entity-filter-q" placeholder={c("Nome o ID…", "Name or ID…")} />
-      </label>
-      <div class="seg" role="group" aria-label={c("Ordina", "Sort")}>
-        <button type="button" id="sort-az" aria-pressed="true">A–Z</button>
-        <button type="button" id="sort-links" aria-pressed="false">{c("Più collegamenti", "Most links")}</button>
-      </div>
-    </div>
-    <div class="entity-alpha" role="group" aria-label={c("Filtro alfabetico", "Alphabet bar")}>
+  <ArchiveFilter
+    lang={lang}
+    id="entity-filter-q"
+    label={c("Cerca un'entità", "Search an entity")}
+    placeholder={c("Cerca per nome", "Search by name")}
+    groups={groups.map((g) => ({ id: g.kind, label: ENTITY_KIND_PLURALS[g.kind][lang], icon: KIND_ICON[g.kind], count: g.entities.length }))}
+    sortLinks
+  >
+    <div class="entity-alpha" role="group" aria-label={c("Iniziale del nome", "First letter of the name")}>
       <button type="button" class="chip" data-alpha="" aria-pressed="true">{c("Tutte", "All")}</button>
       {alphabet.map((letter) => (
         <button type="button" class="chip" data-alpha={letter} aria-pressed="false">{letter}</button>
       ))}
     </div>
-  </div>
-
-  <nav aria-label={c("Tipi di entità", "Entity types")} class="flex flex-wrap gap-2 my-6">
-    {
-      groups.map((g) => (
-        <a class="chip" href={`#${g.kind}`}>
-          <Icon name={KIND_ICON[g.kind]} />
-          {ENTITY_KIND_PLURALS[g.kind][lang]} <span class="mono text-muted" data-group-count={g.kind}>{g.entities.length}</span>
-        </a>
-      ))
-    }
-  </nav>
+  </ArchiveFilter>
   {
     groups.map((g) => (
-      <section id={g.kind} data-entity-group={g.kind}>
-        <h2 class="section-title flex items-center gap-2">
-          <Icon name={KIND_ICON[g.kind]} />
-          {ENTITY_KIND_PLURALS[g.kind][lang]}
-        </h2>
-        <ul class="card entity-list">
-          {g.entities.map((e) => {
-            const label = textOf(e.name, lang);
-            const relCount = model.relationshipsOf(e.id).length;
-            return (
-              <li data-name={label.toLowerCase()} data-id={e.id.toLowerCase()} data-links={String(relCount)} data-initial={label.slice(0, 1).toUpperCase()}>
-                <a href={href(`entities/${e.id}/`, lang)}>
-                  <span><T text={e.name} lang={lang} /></span>
-                  <span class="mono text-xs text-muted">{e.id} · {relCount}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <ArchiveGroup
+        lang={lang}
+        id={g.kind}
+        title={ENTITY_KIND_PLURALS[g.kind][lang]}
+        count={g.entities.length}
+        note={g.kind === "person" ? c("Il numero di relazioni non indica colpevolezza: conta gli atti documentati, anche a favore o subiti.", "The number of relationships does not indicate guilt: it counts documented acts, including favourable or suffered ones.") : undefined}
+      >
+        {g.entities.map(({ entity, label, links }) => (
+          <li data-name={label} data-id={entity.id.toLowerCase()} data-links={links} data-initial={initialOf(label)}>
+            <a class="card tile" href={href(`entities/${entity.id}/`, lang)}>
+              <span class="medal medal-soft" aria-hidden="true"><Icon name={KIND_ICON[g.kind]} /></span>
+              <span class="tile-text"><span><T text={entity.name} lang={lang} /></span><span class="tile-meta">{links} {links === 1 ? c("relazione", "relationship") : c("relazioni", "relationships")}</span></span>
+            </a>
+          </li>
+        ))}
+      </ArchiveGroup>
     ))
   }
 </Base>
 
-<script is:inline>
-  (() => {
-    const qInput = document.getElementById("entity-filter-q");
-    const sortAz = document.getElementById("sort-az");
-    const sortLinks = document.getElementById("sort-links");
-    const alphaBtns = Array.from(document.querySelectorAll("[data-alpha]"));
-    const sections = Array.from(document.querySelectorAll("[data-entity-group]"));
-    let activeAlpha = "";
-    let sortMode = "az";
-
-    const apply = () => {
-      const q = (qInput?.value || "").trim().toLowerCase();
-      for (const sec of sections) {
-        const list = sec.querySelector(".entity-list");
-        if (!list) continue;
-        const items = Array.from(list.children);
-        items.sort((a, b) => {
-          if (sortMode === "links") {
-            return Number(b.getAttribute("data-links") || 0) - Number(a.getAttribute("data-links") || 0);
-          }
-          return (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || "");
-        });
-        let visibleCount = 0;
-        for (const li of items) {
-          list.appendChild(li);
-          const name = li.getAttribute("data-name") || "";
-          const id = li.getAttribute("data-id") || "";
-          const initial = li.getAttribute("data-initial") || "";
-          const matchQ = !q || name.includes(q) || id.includes(q);
-          const matchAlpha = !activeAlpha || initial === activeAlpha;
-          const show = matchQ && matchAlpha;
-          li.hidden = !show;
-          if (show) visibleCount++;
-        }
-        sec.hidden = visibleCount === 0;
-        const kind = sec.getAttribute("data-entity-group");
-        const badge = document.querySelector(`[data-group-count="${kind}"]`);
-        if (badge) badge.textContent = String(visibleCount);
-      }
-    };
-
-    qInput?.addEventListener("input", apply);
-    sortAz?.addEventListener("click", () => {
-      sortMode = "az";
-      sortAz.setAttribute("aria-pressed", "true");
-      sortLinks?.setAttribute("aria-pressed", "false");
-      apply();
-    });
-    sortLinks?.addEventListener("click", () => {
-      sortMode = "links";
-      sortLinks.setAttribute("aria-pressed", "true");
-      sortAz?.setAttribute("aria-pressed", "false");
-      apply();
-    });
-    for (const btn of alphaBtns) {
-      btn.addEventListener("click", () => {
-        activeAlpha = btn.getAttribute("data-alpha") || "";
-        for (const b of alphaBtns) b.setAttribute("aria-pressed", String(b === btn));
-        apply();
-      });
-    }
-  })();
-</script>
-
 <style>
-  .entity-controls {
-    display: grid;
-    gap: var(--space-3);
-  }
-  .entity-search-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    align-items: end;
-  }
-  .entity-search-field {
-    display: grid;
-    gap: 0.25rem;
-    flex: 1 1 16rem;
-  }
-  .entity-search-field input {
-    height: 2.5rem;
-    padding: 0 0.65rem;
-  }
+  /* One scrolling line on phones, all the letters at a glance elsewhere. */
   .entity-alpha {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.35rem;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 2px var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .entity-list {
-    display: grid;
-    gap: 0 var(--space-3);
-    padding: var(--space-2);
+  .entity-alpha .chip {
+    flex: none;
+    justify-content: center;
+    min-width: 2.1rem;
+    min-height: 2.1rem;
   }
-  @media (min-width: 640px) {
-    .entity-list {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 760px) {
+    .entity-alpha {
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
     }
-  }
-  @media (min-width: 1024px) {
-    .entity-list {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  .entity-list a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.75rem;
-    min-height: 2.75rem;
-    padding: 0.7rem var(--space-3);
-    border-radius: var(--radius-2);
-    color: var(--ink);
-    text-decoration: none;
-    transition: background-color var(--dur-fast) var(--ease-standard);
-  }
-  .entity-list a:hover {
-    background: var(--paper-sunken);
   }
 </style>

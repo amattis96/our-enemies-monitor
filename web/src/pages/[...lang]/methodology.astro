@@ -3,18 +3,20 @@ import {
   EVIDENCE_LEVEL_LABELS,
   EVIDENCE_LEVELS,
   RELATION_CLASS_GROUP,
-  RELATION_GROUPS,
+  type RelationGroup,
 } from "../../../../src/model/index.ts";
 import { RELATION_GROUP_LABELS } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
 import {
+  EVIDENCE_ICON,
   EVIDENCE_THREAD,
-  RELATION_GROUP_COLOR,
-  RELATION_GROUP_ICON,
+  evidenceShort,
+  RELATION_GROUP_ORDER,
 } from "../../../../src/site/visual.ts";
-import EvidenceStamp from "../../components/EvidenceStamp.astro";
+import CollectionMark from "../../components/CollectionMark.astro";
 import Icon from "../../components/Icon.astro";
 import Illustration from "../../components/Illustration.astro";
+import RelationMark from "../../components/RelationMark.astro";
 import Base from "../../layouts/Base.astro";
 import { assetHref, href } from "../../lib/links.ts";
 
@@ -22,12 +24,10 @@ export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 
-const classesByGroup = RELATION_GROUPS.map((group) => ({
-  group,
-  classes: Object.entries(RELATION_CLASS_GROUP)
+const classesOf = (group: RelationGroup) =>
+  Object.entries(RELATION_CLASS_GROUP)
     .filter(([, g]) => g === group)
-    .map(([c]) => c),
-}));
+    .map(([name]) => name);
 
 const CONTENT = {
   it: {
@@ -36,10 +36,8 @@ const CONTENT = {
     levelsTitle: "Livelli di evidenza",
     levelsText:
       "Il livello descrive il sostegno a una specifica affermazione o relazione, non la reputazione complessiva di un'entità. Una condanna è E1 per la condanna, non per tutte le accuse esterne citate nella motivazione; una sanzione è E1 per l'atto e può essere E2 per la responsabilità attribuita.",
-    levelCol: "Livello",
-    meaningCol: "Significato",
-    e5Note: "Il livello E5 non compare mai nella rete delle relazioni: le ipotesi vivono nel",
-    e5Link: "registro delle ipotesi",
+    e5Note:
+      "Il livello E5 non compare mai nella rete delle relazioni: le ipotesi vivono in un registro separato.",
     principlesTitle: "Principi",
     principles: [
       [
@@ -74,7 +72,6 @@ const CONTENT = {
     groupsTitle: "Tipi di relazione",
     groupsText:
       "Ogni relazione conserva la classe e il predicato originali, da leggere letteralmente. I gruppi servono solo a filtrare la visualizzazione e non aggiungono affermazioni.",
-    groupCol: "Gruppo",
     classesCol: "Classi originali",
     personsTitle: "Persone nominate",
     personsText:
@@ -110,10 +107,8 @@ const CONTENT = {
     levelsTitle: "Evidence levels",
     levelsText:
       "A level describes the support for a specific statement or relationship, not an entity's overall reputation. A conviction is E1 for the conviction, not for every external allegation cited in the reasoning; a sanction is E1 for the act and may be E2 for the responsibility it attributes.",
-    levelCol: "Level",
-    meaningCol: "Meaning",
-    e5Note: "Level E5 never appears in the relationship network: hypotheses live in the",
-    e5Link: "hypothesis register",
+    e5Note:
+      "Level E5 never appears in the relationship network: hypotheses live in a separate register.",
     principlesTitle: "Principles",
     principles: [
       [
@@ -148,7 +143,6 @@ const CONTENT = {
     groupsTitle: "Relationship types",
     groupsText:
       "Each relationship keeps its original class and predicate, to be read literally. Groups only serve to filter the visualisation and add no claims.",
-    groupCol: "Group",
     classesCol: "Original classes",
     personsTitle: "Named people",
     personsText:
@@ -180,120 +174,244 @@ const CONTENT = {
   },
 };
 const t = CONTENT[lang];
+const sections = [
+  ["levels", t.levelsTitle],
+  ["principles", t.principlesTitle],
+  ["groups", t.groupsTitle],
+  ["rules", c("Regole di lettura", "Reading rules")],
+  ["limits", t.limitsTitle],
+] as const;
 ---
 
 <Base title={ui(lang).navMethodology} lang={lang} description={choose(lang, "Come il sito classifica le prove: livelli da E1 a E5, stati di revisione, dati trattenuti e limiti di ogni affermazione pubblicata.", "How the site classifies evidence: levels E1 to E5, review states, withheld data and the limits of every published statement.")} searchable>
-  <p class="kicker">{ui(lang).navMethod}</p>
-  <h1>{ui(lang).navMethodology}</h1>
-  <p class="lede">{t.intro}</p>
+  <header class="page-head">
+    <p class="kicker">{ui(lang).navMethod}</p>
+    <h1><CollectionMark name="methodology" />{ui(lang).navMethodology}</h1>
+    <p class="lede">{t.intro}</p>
+  </header>
+  <nav class="action-list" aria-label={c("In questa pagina", "On this page")}>
+    {sections.map(([id, label]) => <a class="chip method-jump" href={`#${id}`}>{label}</a>)}
+  </nav>
 
-  <h2 class="section-title">{t.levelsTitle}</h2>
-  <p class="notice max-w-3xl">{c("Le ipotesi storiche provvisorie conservano soltanto eventi pubblici e citazioni originali ancora presenti; note e aggiornamenti non revisionati sono omessi. Il registro dei dati trattenuti distingue gli ID trattenuti da quelli inesistenti.", "Provisional legacy hypotheses retain only public events and original citations still present; unreviewed notes and updates are omitted. The withheld data registry distinguishes withheld IDs from nonexistent ones.")} {" "}<a href={assetHref("data/v1/withheld.json")}>withheld.json</a></p>
-  <div class="method-hero">
-    <Illustration name="evidence-ladder" />
-    <p>{t.levelsText}</p>
-  </div>
-  <div class="table-wrap max-w-3xl">
-    <table>
-      <thead><tr><th scope="col">{t.levelCol}</th><th scope="col">{t.meaningCol}</th><th scope="col"><span class="sr-only">—</span></th></tr></thead>
-      <tbody>
-        {EVIDENCE_LEVELS.map((level) => (
-          <tr>
-            <td><EvidenceStamp level={level} lang={lang} /></td>
-            <td>{EVIDENCE_LEVEL_LABELS[level][lang]}</td>
-            <td aria-hidden="true">
-              <svg class="thread-swatch" viewBox="0 0 96 12">
-                {EVIDENCE_THREAD[level].double ? (
-                  <path d="M2 4h92M2 8h92" stroke="currentColor" stroke-width="1.4" />
-                ) : (
-                  <path d="M2 6h92" stroke={level === "E5" ? "var(--signal)" : "currentColor"} stroke-width={EVIDENCE_THREAD[level].width} stroke-dasharray={EVIDENCE_THREAD[level].dash ?? undefined} stroke-linecap="round" />
-                )}
-              </svg>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p class="meta max-w-3xl mt-2">
-    {t.e5Note}{" "}<a href={href("hypotheses/", lang)}>{t.e5Link}</a>.
-  </p>
+  <section class="band" aria-labelledby="levels">
+    <h2 id="levels" class="section-title">{t.levelsTitle}</h2>
+    <div class="limits method-levels">
+      <Illustration name="evidence-ladder" />
+      <p>{t.levelsText}</p>
+    </div>
+    <ul class="method-grid method-thirds">
+      {EVIDENCE_LEVELS.map((level) => (
+        <li class="card method-card">
+          <div class="method-stamp">
+            <span class="stamp" data-level={level}><Icon name={EVIDENCE_ICON[level]} />{level}</span>
+            <svg class="thread-swatch" viewBox="0 0 96 12" aria-hidden="true">
+              {EVIDENCE_THREAD[level].double ? (
+                <path d="M2 4h92M2 8h92" stroke="currentColor" stroke-width="1.4" />
+              ) : (
+                <path d="M2 6h92" stroke={level === "E5" ? "var(--signal)" : "currentColor"} stroke-width={EVIDENCE_THREAD[level].width} stroke-dasharray={EVIDENCE_THREAD[level].dash ?? undefined} stroke-linecap="round" />
+              )}
+            </svg>
+          </div>
+          <h3>{evidenceShort(level, lang)}</h3>
+          <p>{EVIDENCE_LEVEL_LABELS[level][lang]}</p>
+        </li>
+      ))}
+      <li class="card method-card">
+        <span class="tone-mark" data-tone="hypotheses" aria-hidden="true"><Icon name="nav-hypotheses" /></span>
+        <h3><a class="card-link" href={href("hypotheses/", lang)}>{c("Registro delle ipotesi", "Hypothesis register")}</a></h3>
+        <p>{t.e5Note}</p>
+        <span class="card-cta">{c("Apri il registro", "Open the register")} <Icon name="ui-arrow-right" /></span>
+      </li>
+    </ul>
+    <div class="notice">
+      <p>{c("Le ipotesi storiche provvisorie conservano soltanto eventi pubblici e citazioni originali ancora presenti; note e aggiornamenti non revisionati sono omessi. Il registro dei dati trattenuti distingue gli ID trattenuti da quelli inesistenti.", "Provisional legacy hypotheses retain only public events and original citations still present; unreviewed notes and updates are omitted. The withheld data registry distinguishes withheld IDs from nonexistent ones.")}</p>
+      <a class="btn btn-soft" href={assetHref("data/v1/withheld.json")}><Icon name="ui-download" />{c("Registro dei dati trattenuti", "Withheld data registry")}</a>
+    </div>
+  </section>
 
-  <h2 class="section-title">{t.principlesTitle}</h2>
-  <ol class="list-decimal pl-5 max-w-3xl space-y-1">
-    {t.principles.map(([title, text]) => <li><strong>{title}</strong> {text}</li>)}
-  </ol>
+  <section class="band" aria-labelledby="principles">
+    <h2 id="principles" class="section-title">{t.principlesTitle}</h2>
+    <ol class="method-grid method-principles">
+      {t.principles.map(([title, text], i) => (
+        <li class="card method-card">
+          <span class="method-number" aria-hidden="true">{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="method-pair">
+      <figure class="card"><Illustration name="not-transitive" /><figcaption>{c("A → B e B → C non implicano A → C.", "A → B and B → C do not imply A → C.")}</figcaption></figure>
+      <figure class="card"><Illustration name="separate-claims" /><figcaption>{c("Evento, autore, mandante, movente e impatto: cinque affermazioni distinte.", "Event, perpetrator, sponsor, motive and impact: five separate claims.")}</figcaption></figure>
+    </div>
+  </section>
 
-  <div class="method-pair">
-    <figure><Illustration name="not-transitive" /><figcaption class="meta">{lang === "it" ? "A → B e B → C non implicano A → C." : "A → B and B → C do not imply A → C."}</figcaption></figure>
-    <figure><Illustration name="separate-claims" /><figcaption class="meta">{lang === "it" ? "Evento, autore, mandante, movente e impatto: cinque affermazioni distinte." : "Event, perpetrator, sponsor, motive and impact: five separate claims."}</figcaption></figure>
-  </div>
+  <section class="band" aria-labelledby="groups">
+    <h2 id="groups" class="section-title">{t.groupsTitle}</h2>
+    <p class="max-w-3xl">{t.groupsText}</p>
+    <ul class="method-grid method-groups">
+      {RELATION_GROUP_ORDER.map((group) => (
+        <li class="card method-card">
+          <RelationMark group={group} large />
+          <h3>{RELATION_GROUP_LABELS[group][lang]}</h3>
+          <p class="meta">{t.classesCol}</p>
+          <p class="method-classes">{classesOf(group).map((name) => <span class="badge">{name}</span>)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-  <h2 class="section-title">{t.groupsTitle}</h2>
-  <p class="max-w-3xl">{t.groupsText}</p>
-  <div class="table-wrap max-w-3xl">
-    <table>
-      <thead><tr><th scope="col">{t.groupCol}</th><th scope="col">{t.classesCol}</th></tr></thead>
-      <tbody>
-        {classesByGroup.map(({ group, classes }) => (
-          <tr><td><span class="inline-flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full" style={`background:${RELATION_GROUP_COLOR[group]}`} /><Icon name={RELATION_GROUP_ICON[group]} />{RELATION_GROUP_LABELS[group][lang]}</span></td><td class="font-mono text-xs">{classes.join(", ")}</td></tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <section class="band" aria-labelledby="rules">
+    <h2 id="rules" class="section-title">{c("Regole di lettura", "Reading rules")}</h2>
+    <ul class="method-grid method-rules">
+      {([
+        ["kind-person", t.personsTitle, t.personsText],
+        ["nav-timeline", t.datesTitle, t.datesText],
+        ["nav-atlas", t.classificationTitle, t.classificationText],
+        ["nav-dependencies", t.dependenciesTitle, t.dependenciesText],
+        ["ui-language", t.languageTitle, t.languageText],
+      ] as const).map(([icon, title, text]) => (
+        <li class="card method-card">
+          <Icon name={icon} class="method-icon" />
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+      <li class="card method-card">
+        <Icon name="nav-changes" class="method-icon" />
+        <h3>{t.correctionsTitle}</h3>
+        <p>{t.correctionsText}</p>
+        <a class="btn btn-soft method-action" href="https://github.com/amattis96/our-enemies-monitor/blob/main/CONTRIBUTING.md">{t.correctionsLink} <Icon name="ui-external" /></a>
+      </li>
+    </ul>
+  </section>
 
-  <h2 class="section-title">{t.personsTitle}</h2>
-  <p class="max-w-3xl">{t.personsText}</p>
-  <h2 class="section-title">{t.datesTitle}</h2>
-  <p class="max-w-3xl">{t.datesText}</p>
-  <h2 class="section-title">{t.classificationTitle}</h2>
-  <p class="max-w-3xl">{t.classificationText}</p>
-  <h2 class="section-title">{t.dependenciesTitle}</h2>
-  <p class="max-w-3xl">{t.dependenciesText}</p>
-  <h2 class="section-title">{t.languageTitle}</h2>
-  <p class="max-w-3xl">{t.languageText}</p>
-
-  <h2 class="section-title">{t.limitsTitle}</h2>
-  <ul class="list-disc pl-5 max-w-3xl space-y-1">
-    {t.limits.map((item) => <li>{item}</li>)}
-  </ul>
-
-  <h2 class="section-title">{t.correctionsTitle}</h2>
-  <p class="max-w-3xl">
-    {t.correctionsText}{" "}
-    <a href="https://github.com/amattis96/our-enemies-monitor/blob/main/CONTRIBUTING.md">{t.correctionsLink}</a>.
-  </p>
+  <section class="band" aria-labelledby="limits">
+    <h2 id="limits" class="section-title">{t.limitsTitle}</h2>
+    <ul class="method-grid">
+      {t.limits.map((item) => <li class="card method-card method-limit"><p>{item}</p></li>)}
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .method-hero {
-    display: grid;
-    gap: var(--space-5);
-    align-items: center;
-    margin-bottom: var(--space-4);
+  .method-jump {
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    font-size: var(--text-sm);
   }
-  @media (min-width: 900px) {
-    .method-hero {
-      grid-template-columns: minmax(20rem, 1fr) 1fr;
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-grid);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .method-groups {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    margin-top: var(--space-4);
+  }
+  /* Seven principles: the last one closes its row. */
+  @media (min-width: 640px) {
+    .method-principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .method-principles > :last-child {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 1100px) {
+    .method-thirds {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .method-principles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 760px) {
+    .method-rules {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .method-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+  .method-card > :is(h3, p) {
+    margin: 0;
+  }
+  .method-card > h3 {
+    margin-top: var(--space-1);
+  }
+  .method-card > p {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+  }
+  .method-card > .meta {
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+  }
+  .method-limit > p {
+    color: var(--ink);
+    font-size: var(--text-base);
+  }
+  .method-levels {
+    margin: 0 0 var(--space-grid);
+  }
+  .method-stamp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+  }
+  .method-stamp .stamp {
+    font-size: var(--text-sm);
+  }
+  .method-number {
+    color: var(--ink-3);
+    font: 600 var(--text-2xl) / 1 var(--font-serif);
+    font-variant-numeric: lining-nums;
+  }
+  .method-card > :global(.method-icon) {
+    width: 2rem;
+    height: 2rem;
+    color: var(--ink-2);
+  }
+  .method-classes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .method-classes .badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .method-action {
+    margin-top: auto;
   }
   .method-pair {
     display: grid;
-    gap: var(--space-5);
-    margin-top: var(--space-6);
+    gap: var(--space-grid);
+    margin-top: var(--space-grid);
   }
   @media (min-width: 760px) {
     .method-pair {
       grid-template-columns: 1fr 1fr;
     }
   }
-  .method-pair figcaption {
-    margin-top: var(--space-2);
+  .method-pair figure {
+    margin: 0;
+    padding: var(--space-5);
   }
-  :global(.illustration svg) {
-    width: 100%;
-    height: auto;
-    display: block;
+  .method-pair figcaption {
+    margin-top: var(--space-4);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
   }
   .thread-swatch {
     width: 96px;

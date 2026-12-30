@@ -4,13 +4,12 @@ import { formatPredicate } from "../../../src/site/format.ts";
 import { choose } from "../../../src/site/i18n.ts";
 import { CATEGORY_DEFINITIONS } from "../../../src/site/inferences.ts";
 import type { Trace } from "../../../src/site/trace.ts";
-import { RELATION_GROUP_ICON } from "../../../src/site/visual.ts";
 import { getModel } from "../lib/model.ts";
 import AiNotice from "./AiNotice.astro";
 import EvidenceStamp from "./EvidenceStamp.astro";
-import Icon from "./Icon.astro";
 import NodeLink from "./NodeLink.astro";
 import PersonNotices from "./PersonNotices.astro";
+import RelationMark from "./RelationMark.astro";
 import StatusLabel from "./StatusLabel.astro";
 import T from "./T.astro";
 
@@ -28,7 +27,7 @@ const unreviewed = c("proposta non rivista", "unreviewed proposal");
 
 {
   trace.steps.length === 0 ? (
-    <p class="notice max-w-3xl">{trace.not_said[0]?.text[lang]}</p>
+    <p class="notice">{trace.not_said[0]?.text[lang]}</p>
   ) : (
     <ol class="trace-list" aria-label={c("Passaggi del tracciato", "Steps of the trace")}>
       {trace.steps.map((step, i) => (
@@ -53,7 +52,7 @@ const unreviewed = c("proposta non rivista", "unreviewed proposal");
           <p class="trace-claim">
             <span class="trace-n" aria-hidden="true">{i + 1}</span>
             <NodeLink id={step.subject} lang={lang} />{" "}
-            <Icon name={RELATION_GROUP_ICON[step.group]} />{" "}
+            <RelationMark group={step.group} />{" "}
             <span lang="it">{formatPredicate(step.predicate)}</span>{" "}
             <NodeLink id={step.object} lang={lang} />
           </p>
@@ -74,7 +73,7 @@ const unreviewed = c("proposta non rivista", "unreviewed proposal");
   )
 }
 
-<section class="max-w-3xl trace-not-said" aria-labelledby="trace-not-said">
+<section class="trace-not-said" aria-labelledby="trace-not-said">
   <h2 id="trace-not-said">{c("Che cosa questo tracciato non dice", "What this trace does not say")}</h2>
   <ul>
     {

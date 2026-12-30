@@ -1,8 +1,16 @@
 ---
 import { SOURCE_TYPES } from "../../../../../src/model/index.ts";
-import { formatPartialDate, SOURCE_TYPE_LABELS } from "../../../../../src/site/format.ts";
-import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
+import { formatPartialDate } from "../../../../../src/site/format.ts";
+import {
+  choose,
+  languageFromParam,
+  languagePaths,
+  textOf,
+  ui,
+} from "../../../../../src/site/i18n.ts";
 import { archivedResearch, archiveTitle } from "../../../../../src/site/research.ts";
+import ArchiveFilter from "../../../components/ArchiveFilter.astro";
+import ArchiveGroup from "../../../components/ArchiveGroup.astro";
 import ArchiveTabs from "../../../components/ArchiveTabs.astro";
 import CollectionMark from "../../../components/CollectionMark.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
@@ -15,7 +23,18 @@ import { getModel } from "../../../lib/model.ts";
 
 export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
+const SOURCE_ICON: Record<string, string> = {
+  corpus_document: "nav-sources",
+  external_reference: "st-primary",
+  unspecified_web: "ui-external",
+};
+const TYPE_PLURAL: Record<string, string> = {
+  corpus_document: c("Documenti del corpus", "Corpus documents"),
+  external_reference: c("Riferimenti esterni", "External references"),
+  unspecified_web: c("Fonti web non specificate", "Unspecified web sources"),
+};
 const research = archivedResearch();
 const groups = SOURCE_TYPES.map((type) => ({
   type,
@@ -29,62 +48,56 @@ const groups = SOURCE_TYPES.map((type) => ({
     <h1><CollectionMark name="sources" />{ui(lang).navSources}</h1>
     <ExportMenu label={ui(lang).exportLabel} groups={[{ title: ui(lang).exportDataset, items: collectionExports("sources", ui(lang).navSources, lang) }]} />
   </div>
-  <p class="max-w-3xl">
+  <p class="lede">
     {choose(
       lang,
       "I codici S00–S08 sono i documenti del corpus del progetto, consolidamenti secondari datati: non sostituiscono la verifica sulla fonte primaria. F e P sono i riferimenti pubblici citati nei registri di Fonte_00 e Fonte_08. Alcune citazioni delle ricerche originali rimandano a sessioni e non a URL permanenti.",
       "Codes S00–S08 are the project's corpus documents, dated secondary consolidations: they do not replace verification against the primary source. F and P are the public references cited in the registers of Fonte_00 and Fonte_08. Some citations in the original research point to research sessions rather than permanent URLs.",
     )}
   </p>
+  <ArchiveFilter
+    lang={lang}
+    id="source-filter-q"
+    label={c("Cerca una fonte", "Search a source")}
+    placeholder={c("Cerca per titolo, editore o codice", "Search by title, publisher or code")}
+    groups={[
+      ...groups.map((g) => ({ id: g.type, label: TYPE_PLURAL[g.type] ?? g.type, icon: SOURCE_ICON[g.type] ?? "nav-sources", count: g.sources.length })),
+      { id: "research", label: c("Ricerche archiviate", "Archived research"), icon: "nav-search", count: research.length },
+    ]}
+  />
   {
     groups.map((g) => (
-      <section>
-        <h2>{SOURCE_TYPE_LABELS[g.type][lang]} ({g.sources.length})</h2>
-        <ul class="rows source-rows">
-          {g.sources.map((s) => (
-            <li>
-              <a href={href(`sources/${s.id}/`, lang)}>
-                <span class="row-code">{s.id}</span>
-                <span class="row-text">
-                  <T text={s.title} lang={lang} />
-                  {s.publisher && <span class="meta source-publisher">{s.publisher}</span>}
-                </span>
-                <Icon name="ui-arrow-right" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ArchiveGroup lang={lang} id={g.type} title={TYPE_PLURAL[g.type] ?? g.type} count={g.sources.length} limit={8} wide>
+        {g.sources.map((s) => (
+          <li data-name={`${textOf(s.title, lang)} ${s.publisher ?? ""}`} data-id={s.id.toLowerCase()}>
+            <a class="card tile" href={href(`sources/${s.id}/`, lang)}>
+              <span class="medal medal-soft" aria-hidden="true"><Icon name={SOURCE_ICON[g.type] ?? "nav-sources"} /></span>
+              <span class="tile-text"><span><T text={s.title} lang={lang} /></span><span class="tile-meta">{[s.publisher, s.id].filter(Boolean).join(" · ")}</span></span>
+            </a>
+          </li>
+        ))}
+      </ArchiveGroup>
     ))
   }
-  <section class="mt-12" aria-labelledby="recent-source-title">
-    <h2 id="recent-source-title">{choose(lang, "Fonti incrementali e dossier tematici", "Incremental sources and thematic dossiers")} ({research.length})</h2>
-    <p class="max-w-3xl">
-      {choose(
-        lang,
-        "Questi documenti sono archiviati integralmente in GitHub, ma non equivalgono automaticamente a record canonici convalidati. La cronologia e i grafi pubblicano solo dati che superano i controlli di integrazione.",
-        "These documents are archived in full on GitHub, but are not automatically validated canonical records. The timeline and graphs expose only data that passes ingestion and publication controls.",
-      )}
-    </p>
-    <ul class="rows source-rows">
-      {research.map((source) => (
-        <li>
-          <a href={source.url} rel="noopener">
-            <span class="row-code">{source.id}</span>
-            <span class="row-text">
-              {archiveTitle(source.title)}
-              <span class="meta source-publisher">{formatPartialDate(source.createdAt, lang)} · {source.kind === "incremental" ? "OSINT" : choose(lang, "Tematico", "Thematic")}</span>
-            </span>
-            <Icon name="ui-external" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <ArchiveGroup
+    lang={lang}
+    id="research"
+    title={c("Fonti incrementali e dossier tematici", "Incremental sources and thematic dossiers")}
+    count={research.length}
+    limit={8}
+    wide
+    note={c(
+      "Archiviati integralmente in GitHub: non equivalgono a record convalidati. Cronologia e grafi pubblicano solo dati che superano i controlli di integrazione.",
+      "Archived in full on GitHub: they are not validated records. The timeline and graphs expose only data that passes ingestion and publication controls.",
+    )}
+  >
+    {research.map((source) => (
+      <li data-name={archiveTitle(source.title)} data-id={source.id.toLowerCase()}>
+        <a class="card tile" href={source.url} rel="noopener">
+          <span class="medal medal-soft" aria-hidden="true"><Icon name="ui-external" /></span>
+          <span class="tile-text"><span lang={lang === "it" ? undefined : "it"}>{archiveTitle(source.title)}</span><span class="tile-meta">{formatPartialDate(source.createdAt, lang)} · {source.kind === "incremental" ? "OSINT" : c("Tematico", "Thematic")} · {source.id}</span></span>
+        </a>
+      </li>
+    ))}
+  </ArchiveGroup>
 </Base>
-
-<style>
-  .source-publisher {
-    display: block;
-  }
-</style>
