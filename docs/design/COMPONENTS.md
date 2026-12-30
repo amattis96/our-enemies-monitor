@@ -86,21 +86,31 @@ popover (record ID + title + URL + access date).
 Full-width dashed magenta tape across the top of fixture articles with the
 `st-fixture` icon; unchanged semantics.
 
-## 3. Masthead and navigation
+## 3. Cover and navigation
 
-### `Masthead` (Press pages)
+### Cover (home)
 
-Dateline row → lockup → tagline → first section rule (see
-[BRAND_AND_ICONS.md](BRAND_AND_ICONS.md#wordmark-and-masthead)). Collapses
-on scroll into `NavBar`.
+Headline, tagline and two actions beside `HeroLens` (see
+[BRAND_AND_ICONS.md](BRAND_AND_ICONS.md#wordmark-and-cover)), then three cards
+with the dates of the data.
 
 ### `NavBar`
 
-Sticky, translucent paper (`color-mix` 88 % + backdrop blur). Left: small
-mark + wordmark (when the masthead is collapsed or on console pages). Centre:
-primary items with `nav-*` icons; active item gets a 3 px signal underline
-and `aria-current="page"`. Right: `SearchTrigger`, `LanguagePicker`,
-`ThemeSwitch`.
+Sticky and floating: 12 px from the top (8 px on phones), on the same left and
+right edges as the cards, `--radius-panel`, translucent raised paper with backdrop blur and
+`--shadow-2`. Its corners are concentric with the controls inside it. Left: mark
++ wordmark. Centre: primary items; the active one has a filled capsule and
+`aria-current="page"`. Right: `SearchTrigger`, `LanguagePicker`, `ThemeSwitch`.
+
+### `CollectionMark`
+
+Icon in the colour of its collection; surfaces and borders stay neutral. `COLLECTION_ICON` in
+`src/site/visual.ts` gives the icon, `[data-tone]` in `global.css` the colour:
+timeline `--series-1`, board `--series-6`, entities `--series-2`, hypotheses
+`--series-5`, sources `--series-4`, dependencies `--series-3`.
+Every other section is ink; red stays scarce. Used in the home figures, the Explore
+cards, the menu sheet, the archive tabs and the title of each collection page,
+always with the label.
 
 - **Desktop (≥ 1180 px):** seven direct items — Investigations, Timeline,
   Board, Atlas, Dependencies, Archive (entities, hypotheses, sources,

@@ -51,6 +51,7 @@
   --space-8: 4rem;
   --space-9: 6rem;
   --space-section: clamp(2.5rem, 1.6rem + 3.4vw, 5rem); /* between page sections */
+  --space-grid: clamp(0.75rem, 0.62rem + 0.52vw, 1rem); /* between sibling cards: 12 → 16px */
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
   --page-max: 80rem; /* 1280px */
   --page-wide: 96rem; /* 1536px, console views */

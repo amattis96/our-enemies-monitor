@@ -40,7 +40,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5.75rem;
   }
   body {
     background: var(--paper);
@@ -404,7 +404,7 @@
   }
   .article-cards {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-grid);
   }
   @media (min-width: 640px) {
     .article-cards {
@@ -426,7 +426,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-2);
-    padding: var(--space-4) var(--space-3) var(--space-3);
+    padding: var(--space-4);
   }
   .article-card-body > * {
     margin: 0;
@@ -489,7 +489,7 @@
     border: 1px solid color-mix(in srgb, var(--caution) 24%, var(--caution-wash));
     background: var(--caution-wash);
     color: var(--ink);
-    padding: 0.85rem 1rem;
+    padding: var(--space-4);
     margin: 1rem 0;
     border-radius: var(--radius-panel);
   }
@@ -840,15 +840,55 @@
     }
   }
 
+  /* One data colour per collection of records, on its icon only: surfaces and
+     borders stay those of every other card. Everything else is ink. */
+  [data-tone] {
+    --tone: var(--ink);
+  }
+  [data-tone="timeline"] {
+    --tone: var(--series-1);
+  }
+  [data-tone="network"] {
+    --tone: var(--series-6);
+  }
+  [data-tone="entities"] {
+    --tone: var(--series-2);
+  }
+  [data-tone="hypotheses"] {
+    --tone: var(--series-5);
+  }
+  [data-tone="sources"] {
+    --tone: var(--series-4);
+  }
+  [data-tone="dependencies"] {
+    --tone: var(--series-3);
+  }
+  .tone-mark {
+    display: inline-block;
+    flex: none;
+    color: var(--tone);
+    line-height: 0;
+  }
+  :is(.chip, .tabs a)[data-tone] > .icon {
+    color: var(--tone);
+  }
+  .tone-mark .icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  h1 > .tone-mark {
+    margin-right: var(--space-3);
+    vertical-align: middle;
+  }
+
   /* KPI tiles */
   .kpis {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-2);
+    gap: var(--space-grid);
   }
   @media (min-width: 760px) {
     .kpis {
-      gap: var(--space-3);
       grid-template-columns: repeat(3, 1fr);
     }
   }
@@ -866,11 +906,17 @@
     display: block;
     line-height: 1.35;
   }
+  .kpis .tone-mark {
+    margin-bottom: var(--space-3);
+  }
+  .kpi[data-tone] {
+    padding: var(--space-4);
+  }
   .kpis b {
     display: block;
     font: 600 var(--text-2xl) / 1 var(--font-serif);
     font-variant-numeric: tabular-nums lining-nums;
-    margin-bottom: 0.35rem;
+    margin-bottom: var(--space-2);
   }
   a.kpi:hover {
     background: var(--paper-sunken);

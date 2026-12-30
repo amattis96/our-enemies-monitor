@@ -9,14 +9,15 @@ import { websiteJsonLd } from "../../../../src/site/jsonld.ts";
 import { archivedResearch, archiveTitle } from "../../../../src/site/research.ts";
 import { THEME_ICON } from "../../../../src/site/visual.ts";
 import ArticleCard from "../../components/ArticleCard.astro";
+import CollectionMark from "../../components/CollectionMark.astro";
 import EvidenceStamp from "../../components/EvidenceStamp.astro";
 import GlossaryTerm from "../../components/GlossaryTerm.astro";
+import HeroLens from "../../components/HeroLens.astro";
 import HomeQuestions from "../../components/HomeQuestions.astro";
 import Icon from "../../components/Icon.astro";
 import Illustration from "../../components/Illustration.astro";
 import T from "../../components/T.astro";
 import Base from "../../layouts/Base.astro";
-import { inlineSvg } from "../../lib/design.ts";
 import { href } from "../../lib/links.ts";
 import { getArticles, getModel, getPublication } from "../../lib/model.ts";
 
@@ -34,7 +35,7 @@ const latestResearch = archivedResearch().slice(0, 4);
 const recent = model.events
   .filter((e) => e.record_type === "event" && e.timeline_status === "integrated")
   .toReversed()
-  .slice(0, 6);
+  .slice(0, 8);
 const lead = recent[0];
 const editorials = getArticles().filter((a) => !a.fixture);
 const leadArticle = editorials[0];
@@ -42,12 +43,12 @@ const stories = editorials.slice(1, 4);
 const wire = leadArticle ? recent : recent.slice(1);
 
 const kpis = [
-  ["timeline/", counts.timeline_events, c("eventi in cronologia", "timeline events")],
-  ["network/", counts.direct_relationships, c("relazioni dirette", "direct relationships")],
-  ["entities/", counts.entities, c("entità", "entities")],
-  ["hypotheses/", counts.hypotheses, c("ipotesi aperte", "open hypotheses")],
-  ["sources/", counts.sources, c("fonti", "sources")],
-  ["dependencies/", counts.exposures, c("esposizioni", "exposures")],
+  ["timeline", counts.timeline_events, c("eventi in cronologia", "timeline events")],
+  ["network", counts.direct_relationships, c("relazioni dirette", "direct relationships")],
+  ["entities", counts.entities, c("entità", "entities")],
+  ["hypotheses", counts.hypotheses, c("ipotesi aperte", "open hypotheses")],
+  ["sources", counts.sources, c("fonti", "sources")],
+  ["dependencies", counts.exposures, c("esposizioni", "exposures")],
 ] as const;
 
 const explore = [
@@ -119,41 +120,31 @@ for (const event of model.events)
 const themes = (Object.keys(THEME_LABELS) as Theme[]).filter(
   (th) => (themeCounts.get(th) ?? 0) > 0 && th !== "research_metadata",
 );
-const mark = inlineSvg("logo-mark.svg", "mast");
-const dateline = [
-  `${c("Dati al", "Data as of")} ${formatPartialDate(dataDay, lang)}`,
-  latestResearch[0] &&
-    `${c("Archivio OSINT", "OSINT archive")} ${formatPartialDate(latestResearch[0].createdAt, lang)}`,
-  lead &&
-    `${c("Ultimo evento in cronologia", "Latest timeline event")} ${formatPartialDate(lead.date.start, lang)}`,
-]
-  .filter(Boolean)
-  .join(" · ");
+const facts = [
+  [c("Dati aggiornati al", "Data as of"), dataDay],
+  [c("Ultimo evento registrato", "Latest recorded event"), lead?.date.start],
+  [c("Ultimo dossier in archivio", "Latest archived dossier"), latestResearch[0]?.createdAt],
+].flatMap(([label, day]) => (label && day ? [[label, formatPartialDate(day, lang)]] : []));
 ---
 
 <Base title="Our Enemies Monitor" lang={lang} description={t.siteTagline} jsonLd={websiteJsonLd({ lang, pageUrl: new URL(href("", lang), Astro.site ?? "http://localhost").href, description: t.siteTagline })} searchable>
-  <Fragment slot="masthead">
-    <div class="dateline" data-pagefind-ignore>
-      <div class="dateline-inner">
-        <span>{t.editionLabel}</span>
-        <span class="live">
-          <span>{dateline}<span class="dateline-extra"> · {counts.timeline_events} {c("eventi", "events")} · {counts.relationships} {c("relazioni", "relationships")}</span></span>
-        </span>
+  <header slot="masthead" class="hero" data-pagefind-ignore>
+    <div class="hero-cover">
+      <div class="hero-art"><HeroLens /></div>
+      <div class="hero-text">
+        <p class="hero-edition"><span class="live"><span>{t.editionLabel} · {c("Osservatorio su fonti aperte", "Open-source observatory")}</span></span></p>
+        <h1 class="hero-title">{c("Le pressioni sull'Europa, fonte per fonte", "The pressures on Europe, source by source")}</h1>
+        <p class="hero-tagline">{t.siteTagline}</p>
+        <p class="hero-actions">
+          <a class="btn" href={href("inizia-qui/", lang)}>{c("Inizia qui", "Start here")} <Icon name="ui-arrow-right" /></a>
+          <a class="btn btn-soft" href={href("articles/", lang)}>{c("Leggi le indagini", "Read the investigations")}</a>
+        </p>
       </div>
     </div>
-    <header class="masthead">
-      <div class="masthead-lockup">
-        <span class="masthead-mark" set:html={mark} />
-        <h1 class="masthead-title">Our Enemies Monitor</h1>
-      </div>
-      <p class="masthead-tagline">{t.siteTagline}</p>
-      <p class="masthead-start">
-        <a class="btn btn-soft" href={href("inizia-qui/", lang)}>{c("Prima visita? Inizia qui", "First visit? Start here")} <Icon name="ui-arrow-right" /></a>
-      </p>
-    </header>
-  </Fragment>
-
-  <HomeQuestions questions={questions} lang={lang} />
+    <dl class="hero-facts">
+      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </header>
 
   <section aria-labelledby="now-title" class="band">
     <h2 id="now-title" class="section-title">{c("Cosa succede adesso", "What's happening now")}</h2>
@@ -196,6 +187,8 @@ const dateline = [
     </div>
   </section>
 
+  <HomeQuestions questions={questions} lang={lang} />
+
   {
     latestResearch.length > 0 && (
       <section aria-labelledby="research-title" class="band">
@@ -234,8 +227,9 @@ const dateline = [
     <h2 id="console-title" class="section-title">{c("Il monitor in cifre", "The monitor in figures")}</h2>
     <div class="kpis">
       {
-        kpis.map(([path, value, label]) => (
-          <a class="card kpi" href={href(path, lang)}>
+        kpis.map(([name, value, label]) => (
+          <a class="card kpi" data-tone={name} href={href(`${name}/`, lang)}>
+            <CollectionMark name={name} />
             <b data-count={value}>{value}</b>
             <span class="kicker">{label}</span>
           </a>
@@ -251,7 +245,7 @@ const dateline = [
         explore.map(([path, title, icon, text]) => (
           <li>
             <a class="card" href={href(path, lang)}>
-              <Icon name={icon} class="explore-icon" />
+              <span class="tone-mark" data-tone={icon.replace("nav-", "")}><Icon name={icon} /></span>
               <span class="explore-title">{title}</span>
               <span class="explore-text">{text}</span>
             </a>
@@ -263,7 +257,7 @@ const dateline = [
       {
         archive.map(([path, title, icon, count]) => (
           <li>
-            <a class="chip" href={href(path, lang)}><Icon name={icon} />{title} <span class="mono">{count}</span></a>
+            <a class="chip" data-tone={path.replace("/", "")} href={href(path, lang)}><Icon name={icon} />{title} <span class="mono">{count}</span></a>
           </li>
         ))
       }
@@ -367,7 +361,7 @@ const dateline = [
 <style>
   .front {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-grid);
   }
   .front > :global(*) {
     min-width: 0;
@@ -380,7 +374,7 @@ const dateline = [
   .front :global(.cover) {
     flex: 1 1 auto;
     min-height: 9rem;
-    max-height: 24rem;
+    max-height: 28rem;
   }
   .front :global(.article-card-body) {
     flex: 0 0 auto;
@@ -394,8 +388,8 @@ const dateline = [
   .front-wire {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-4) var(--space-2) var(--space-3);
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-3);
   }
   .front-wire h3 {
     margin: 0 var(--space-3);
@@ -404,8 +398,15 @@ const dateline = [
   .front-wire .rows a {
     font: 600 var(--text-base) / 1.3 var(--font-serif);
   }
+  /* The last two only fill the column beside the lead story. */
+  @media (max-width: 1023px) {
+    .front-wire li:nth-child(n + 7) {
+      display: none;
+    }
+  }
   .front-wire > .btn {
-    margin: auto var(--space-2) 0;
+    align-self: flex-start;
+    margin: auto var(--space-3) 0;
   }
   .front-date {
     display: block;
@@ -415,7 +416,7 @@ const dateline = [
   }
   .research-cards {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-grid);
     margin-top: var(--space-4);
   }
   @media (min-width: 640px) {
@@ -447,7 +448,7 @@ const dateline = [
   }
   .explore {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-grid);
   }
   @media (min-width: 760px) {
     .explore {
@@ -464,14 +465,9 @@ const dateline = [
     gap: 0.5rem;
     align-content: start;
     height: 100%;
-    padding: var(--space-5) var(--space-4);
+    padding: var(--space-5);
     color: var(--ink);
     text-decoration: none;
-  }
-  .explore a :global(.explore-icon) {
-    width: 2rem;
-    height: 2rem;
-    color: var(--ink);
   }
   .explore-title {
     font: 600 var(--text-xl) / 1.15 var(--font-serif);
@@ -484,7 +480,7 @@ const dateline = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-    margin-top: var(--space-3);
+    margin-top: var(--space-4);
   }
   .read-grid {
     display: grid;
@@ -495,6 +491,9 @@ const dateline = [
     .read-grid {
       grid-template-columns: minmax(18rem, 2fr) 3fr;
     }
+  }
+  .read-grid p:last-child {
+    margin: var(--space-4) 0 0;
   }
   .read-grid :global(.illustration svg) {
     width: 100%;

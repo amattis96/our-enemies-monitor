@@ -3,6 +3,7 @@ import { layoutBoard } from "../../../../../src/site/board-layout.ts";
 import { ENTITY_KIND_LABELS, RELATION_GROUP_LABELS } from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
 import { evidenceGraph, isParticipation } from "../../../../../src/site/read-model.ts";
+import CollectionMark from "../../../components/CollectionMark.astro";
 import LimitsNote from "../../../components/LimitsNote.astro";
 import TextAlternative from "../../../components/TextAlternative.astro";
 import EvidenceBoard from "../../../islands/EvidenceBoard.tsx";
@@ -34,7 +35,7 @@ const textItems = graph.nodes.map((node) => ({
 <Base title={ui(lang).navNetwork} lang={lang} wide description={c("Bacheca investigativa delle relazioni documentate fra entità ed eventi.", "Investigation board of documented relationships between entities and events.")}>
   <header class="page-head">
     <p class="kicker">{ui(lang).navExplore}</p>
-    <h1>{c("Bacheca delle relazioni documentate", "Board of documented relationships")}</h1>
+    <h1><CollectionMark name="network" />{c("Bacheca delle relazioni documentate", "Board of documented relationships")}</h1>
     <p class="lede">
       {c(
         "Ogni scheda è un'entità o un evento; ogni filo è una relazione tipizzata. Il colore del filo indica la famiglia di relazione, il suo tratteggio il livello di evidenza (E1–E4). La partecipazione a eventi è esclusa di default.",

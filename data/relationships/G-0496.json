@@ -26,9 +26,10 @@
     "WEB-EXT-255"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
-      "[programme L2] 2026-12-30: candidate relationship linking EXT-094 to existing public entities; source-stated only, Lane A."
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-094 to existing public entities; source-stated only, Lane A.",
+      "AI-Release: lane=A; record=G-0496; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-254; crosscheck=WEB-EXT-255; risk=ordinary; basis=The British government and the EU diplomatic service both say that France and the United Kingdom chaired the conference; limits=It proves the conference, not the effect of its commitments"
     ]
   },
   "provenance": []
