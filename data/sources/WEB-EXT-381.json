@@ -2,18 +2,20 @@
   "id": "WEB-EXT-381",
   "type": "external_reference",
   "title": {
-    "it": "4th EEAS Report on Foreign Information Manipulation and Interference Threats (March 2026)"
+    "it": "4th EEAS Report on Foreign Information Manipulation and Interference Threats: Dismantling the FIMI House of Cards (March 2026)"
   },
   "publisher": "European External Action Service (EEAS)",
   "files": [],
   "urls": [
-    "https://www.eeas.europa.eu/sites/default/files/2026/documents/EEAS%204th%20Threat%20Report_web.pdf"
+    "https://www.eeas.europa.eu/sites/default/files/2026/documents/EEAS%204th%20Threat%20Report_web%20version_1.pdf",
+    "https://www.eeas.europa.eu/sites/default/files/2026/documents/EEAS%204th%20Threat%20Report_web.pdf",
+    "https://euvsdisinfo.eu/uploads/2026/03/EEAS-4th-Threat-Report_web_compressed.pdf"
   ],
   "cited_in": [],
   "review": {
     "status": "needs_review",
     "notes": [
-      "[programme G1] Reopened HTTP 200 on 2026-12-30 from phase6-sources/findings.json (published 2026-03-09 (PDF creationDate; footer says March 2026))."
+      "[programme G1] Reopened HTTP 200 on 2026-12-30 from phase6-sources/findings.json (published March 2026; merged EEAS web PDFs and EUvsDisinfo compressed mirror into single canonical source)."
     ]
   },
   "provenance": []
