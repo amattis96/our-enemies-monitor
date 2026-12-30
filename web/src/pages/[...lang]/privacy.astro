@@ -1,0 +1,176 @@
+---
+import { CHECK_DAYS, OPEN_STATUSES } from "../../../../src/persons/guard.ts";
+import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
+import { PERSON_NOTICE } from "../../../../src/site/person-notices.ts";
+import { LEGAL_STATUS_ENTRIES } from "../../../../src/site/vocabulary.ts";
+import Base from "../../layouts/Base.astro";
+import { href } from "../../lib/links.ts";
+
+export const getStaticPaths = () => languagePaths();
+const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
+const statuses = (Object.keys(CHECK_DAYS) as (keyof typeof CHECK_DAYS)[]).sort(
+  (a, b) => CHECK_DAYS[a] - CHECK_DAYS[b],
+);
+const statusLabel = (status: keyof typeof CHECK_DAYS) =>
+  status === "not_applicable"
+    ? c(
+        "Incarico, proprietà, attribuzione o altro fatto",
+        "Office, ownership, attribution or other fact",
+      )
+    : LEGAL_STATUS_ENTRIES[status].label[lang];
+---
+
+<Base
+  title={c("Persone e privacy", "People and privacy")}
+  lang={lang}
+  description={c(
+    "Quali dati sulle persone pubblica il progetto, con quali controlli, che cosa resta escluso e come segnalare un errore.",
+    "Which data on people the project publishes, under which checks, what stays out and how to report an error.",
+  )}
+>
+  <p class="kicker">{ui(lang).navMethod}</p>
+  <h1>{c("Persone e privacy", "People and privacy")}</h1>
+  <p class="lede max-w-3xl">
+    {c(
+      "Il progetto pubblica solo ciò che una fonte pubblica afferma su una persona, con il suo stato esatto e la data dell'ultimo controllo.",
+      "The project publishes only what a public source states about a person, with the exact status and the date of the last check.",
+    )}
+  </p>
+
+  <div class="privacy-cards">
+    <section class="card">
+      <h2>{c("Finalità", "Purpose")}</h2>
+      <p>{PERSON_NOTICE.purpose[lang]}</p>
+    </section>
+    <section class="card">
+      <h2>{c("Come leggere una scheda", "How to read a profile")}</h2>
+      <p>{PERSON_NOTICE.card[lang]}</p>
+    </section>
+    <section class="card">
+      <h2>{c("Uso dell'IA", "Use of AI")}</h2>
+      <p>{PERSON_NOTICE.ai[lang]}</p>
+    </section>
+    <section class="card">
+      <h2>{c("Vittime e bersagli", "Victims and targets")}</h2>
+      <p>{PERSON_NOTICE.victim[lang]} {c("L'etichetta compare accanto a ogni relazione che la riguarda.", "The label appears beside every relationship concerning them.")}</p>
+    </section>
+    <section class="card">
+      <h2>{c("Dati pubblicati", "Published data")}</h2>
+      <p>
+        {c(
+          "Nome come appare nella fonte, ruolo nel fatto, autorità o testata che lo afferma, atto con data e formulazione, stato giuridico, eventuale smentita. I dati provengono da atti ufficiali, registri e stampa.",
+          "Name as it appears in the source, role in the fact, authority or publisher that states it, act with date and wording, legal status, any denial. The data come from official acts, registers and the press.",
+        )}
+      </p>
+    </section>
+    <section class="card">
+      <h2>{c("Dati esclusi", "Excluded data")}</h2>
+      <p>
+        {c(
+          "Minori, familiari, salute, indirizzi e contatti. Non pubblichiamo punteggi, profili di pericolosità né legami dedotti da un algoritmo. Un'omonimia possibile blocca la pubblicazione.",
+          "Minors, relatives, health, addresses and contacts. We publish no scores, no danger profiles and no links deduced by an algorithm. A possible namesake blocks publication.",
+        )}
+      </p>
+    </section>
+  </div>
+
+  <section class="mt-8">
+    <h2>{c("Controlli periodici", "Periodic checks")}</h2>
+    <p class="max-w-3xl">
+      {c(
+        "Ogni affermazione controllata ha una scadenza. Se passa, compare un avviso. Se il procedimento è ancora aperto e il controllo non arriva entro un secondo periodo uguale, l'affermazione viene sospesa. Un fatto definitivo non sparisce per un controllo in ritardo.",
+        "Every checked statement has a due date. When it passes, a notice appears. If the proceedings are still open and no check arrives within a second equal period, the statement is suspended. A final fact does not disappear because a check is late.",
+      )}
+    </p>
+    <div class="table-wrap mt-4 max-w-3xl">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{c("Stato", "Status")}</th>
+            <th scope="col">{c("Controllo ogni", "Check every")}</th>
+            <th scope="col">{c("Se scade", "If overdue")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {statuses.map((status) => (
+            <tr>
+              <th scope="row">{statusLabel(status)}</th>
+              <td>{CHECK_DAYS[status]} {c("giorni", "days")}</td>
+              <td>{OPEN_STATUSES.has(status) ? c("Avviso, poi sospensione", "Notice, then suspension") : c("Avviso", "Notice")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="max-w-3xl mt-4">
+      {c(
+        "Le affermazioni raccolte prima di queste regole restano visibili con l'avviso «controllo in corso» finché non vengono riesaminate. Le scadenze sono nello",
+        "Statements collected before these rules stay visible with the notice “check in progress” until they are reviewed. Due dates are in the",
+      )}{" "}
+      <a href={href("stato/", lang)}>{c("stato delle esecuzioni", "execution status")}</a>.
+    </p>
+  </section>
+
+  <section class="mt-8 max-w-3xl">
+    <h2>{c("Motori di ricerca", "Search engines")}</h2>
+    <p>
+      {c(
+        "La scheda di una persona chiede ai motori di ricerca di non indicizzarla se anche una sola affermazione è in corso di controllo, riguarda un procedimento aperto o si è chiusa a favore della persona. La richiesta riguarda la scheda: altre pagine che citano la persona, come gli eventi, restano indicizzabili.",
+        "A person's profile asks search engines not to index it if even one statement is being checked, concerns open proceedings or ended in the person's favour. The request covers the profile: other pages that mention the person, such as events, stay indexable.",
+      )}
+    </p>
+  </section>
+
+  <section class="mt-8 max-w-3xl">
+    <h2>{c("Errori, repliche e rimozioni", "Errors, replies and removals")}</h2>
+    <p>
+      {c(
+        "Usa la pagina",
+        "Use the page",
+      )}{" "}
+      <a href={href("rettifiche/", lang)}>{c("Rettifiche e diritto di replica", "Corrections and right of reply")}</a>.{" "}
+      {c(
+        "Il canale attuale è pubblico: non allegare documenti e non scrivere dati personali. Indica l'ID del record e chiedi un contatto. Un canale riservato non è ancora disponibile.",
+        "The current channel is public: do not attach documents and do not write personal data. Give the record ID and ask for a contact. A private channel is not available yet.",
+      )}
+    </p>
+    <p>
+      {c(
+        "Una contestazione senza documenti viene segnalata accanto all'affermazione. Una contestazione documentata la sospende fino al riesame.",
+        "An objection without documents is flagged beside the statement. A documented objection suspends it until review.",
+      )}
+    </p>
+  </section>
+
+  <section class="mt-8 max-w-3xl">
+    <h2>{c("Chi visita il sito", "Visitors of the site")}</h2>
+    <p>
+      {c(
+        "Il sito non usa cookie, statistiche di visita o moduli. Il browser conserva solo sul tuo dispositivo il tema scelto e l'ultima visita alla pagina iniziale. Le pagine sono ospitate da GitHub Pages, che può registrare dati tecnici come l'indirizzo IP secondo la",
+        "The site uses no cookies, visit statistics or forms. The browser keeps, on your device only, the chosen theme and the last visit to the home page. Pages are hosted by GitHub Pages, which may log technical data such as the IP address under the",
+      )}{" "}
+      <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" rel="noopener">{c("propria informativa", "GitHub privacy statement")}</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .privacy-cards {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  @media (min-width: 760px) {
+    .privacy-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .privacy-cards h2 {
+    margin-top: 0;
+    font-size: var(--text-lg);
+  }
+  .privacy-cards p {
+    margin-bottom: 0;
+  }
+</style>

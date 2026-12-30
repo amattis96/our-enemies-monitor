@@ -8,9 +8,12 @@ import {
 import { CADENCE_STATUS_LABELS, readTaskCadences } from "../../../../src/runs/cadences.ts";
 import { formatPartialDate } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
+import { personCheckQueue } from "../../../../src/site/person-notices.ts";
+import { LEGAL_STATUS_ENTRIES } from "../../../../src/site/vocabulary.ts";
 import { latestSnapshotId } from "../../../../src/temporal/snapshots.ts";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
+import { getModel, getPublication } from "../../lib/model.ts";
 
 export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
@@ -25,6 +28,14 @@ const missed = runs.filter((r) => r.status === "missed").length;
 const register = readAcquisitionRegister();
 const gaps = register?.days.filter((d) => d.outcome === "gap") ?? [];
 const days = visibleAcquisitionDays(register?.days ?? []);
+const publication = getPublication();
+const queue = personCheckQueue(getModel(), publication.evaluated_on);
+const withheldFor = (reason: string) =>
+  publication.withheld.filter(
+    (w) => w.collection === "relationships" && (w.reasons as string[]).includes(reason),
+  ).length;
+const suspended = withheldFor("person_check_suspended");
+const incomplete = withheldFor("person_check_incomplete");
 const snapshot = latestSnapshotId();
 
 const RUN_STATUS_LABELS: Record<string, { it: string; en: string }> = {
@@ -172,6 +183,42 @@ const runLabel = (task: string) => {
                   </span>
                 </td>
                 <td data-label={c("Motore", "Engine")} class="font-mono">{run.engine_version}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <section class="mt-8">
+    <h2 id="persons">{c("Controlli sulle persone", "Checks on people")}</h2>
+    <p class="max-w-3xl">
+      {c(
+        `Affermazioni pubbliche su persone, in ordine di scadenza e senza nomi. ${queue.pending} attendono il primo controllo. ${suspended} sono sospese e ${incomplete} trattenute perché manca un requisito.`,
+        `Public statements on people, by due date and without names. ${queue.pending} await their first check. ${suspended} are suspended and ${incomplete} withheld because a requirement is missing.`,
+      )}{" "}
+      <a href={href("privacy/", lang)}>{c("Come funzionano i controlli", "How the checks work")}</a>.
+    </p>
+    {queue.items.length > 0 && (
+      <div class="table-wrap mt-4 max-w-4xl">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{c("Relazione", "Relationship")}</th>
+              <th scope="col">{c("Stato giuridico", "Legal status")}</th>
+              <th scope="col">{c("Prossimo controllo", "Next check")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {queue.items.map((item) => (
+              <tr>
+                <td class="font-mono">{item.id}</td>
+                <td>{item.legal_statuses.map((s) => LEGAL_STATUS_ENTRIES[s].label[lang]).join(", ")}</td>
+                <td>
+                  <time datetime={item.next_check}>{formatPartialDate(item.next_check, lang)}</time>
+                  {item.overdue && <strong> · {c("in ritardo", "overdue")}</strong>}
+                </td>
               </tr>
             ))}
           </tbody>
