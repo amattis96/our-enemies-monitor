@@ -1,14 +1,15 @@
 {
   "id": "I6",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 257,
   "head": "2c934976a384b266bb65a1420a2157e576f68120",
-  "updated_at": "2026-12-30T17:59:07.092Z",
+  "updated_at": "2026-12-30T18:08:07.654Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "Direttiva 2024/1226 (artt. 17-20, considerando 39), eucrim, Eurojust 2021 e 2024, Gleiss Lutz riaperti: date, 18 Stati, 133.000-37,5 milioni confermati. Il testo della Gazzetta italiana si carica solo via JavaScript: non letto direttamente.",
     "patch_id": "eb0eff9de7cdc0912c6ab9eab8863ba7186a93c5"
-  }
+  },
+  "merge": "839089508a0ae342f1df8e01c086bf6e3c6dc80e"
 }
