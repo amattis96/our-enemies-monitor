@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { type InferenceRegistry, readInferenceRegistry } from "../editorial/inferences.ts";
 import { type Article, COLLECTION_NAMES, type Dataset } from "../model/index.ts";
+import { mentionsAny } from "../persons/gate.ts";
 import { REPO_ROOT, SCHEMAS_DIR } from "../pipeline/paths.ts";
 import { summarize } from "../pipeline/validate.ts";
 import { loadPublishedArticles } from "./articles.ts";
@@ -12,7 +13,7 @@ import { type DataCommit, dataHistory } from "./history.ts";
 import { counterInferenceAudit } from "./inferences.ts";
 import { buildMetadataFiles } from "./metadata.ts";
 import { buildArticlesIndex, buildChangesFeed, buildRecordPackages } from "./packages.ts";
-import { type PublicationReport, publicationReport } from "./publication.ts";
+import { type PublicationReport, publicationReport, publicRegistry } from "./publication.ts";
 import { buildReadModel, evidenceGraph, hypothesisGraph, loadReadModel } from "./read-model.ts";
 import { type ArchivedResearch, archivedResearch } from "./research.ts";
 import { buildVocabulary } from "./vocabulary.ts";
@@ -20,7 +21,9 @@ import { buildVocabulary } from "./vocabulary.ts";
 /**
  * Downloadable data exports published under `data/v1/`. Content is
  * deterministic for a given commit (no build timestamps), so a mirror built
- * from the same commit publishes byte-identical files and digests.
+ * from the same commit publishes byte-identical files and digests. The one
+ * exception are statements on persons, whose checks expire by day: set
+ * `OEM_PUBLICATION_DAY` to reproduce an earlier build.
  */
 export type ExportFile = { path: string; text: string };
 
@@ -116,6 +119,7 @@ export function buildCatalog(
       published: Object.fromEntries(COLLECTION_NAMES.map((name) => [name, dataset[name].length])),
       withheld: report.counts,
       withheld_registry: "withheld.json",
+      withheld_unlisted_persons: report.hidden_persons.length,
     },
     read_first: ["vocabulary.json"],
     record_packages: {
@@ -144,6 +148,17 @@ export function buildCatalog(
   };
 }
 
+/** Commit subjects are free text: one that names a person who is not public is replaced. */
+export function neutralHistory(
+  history: readonly DataCommit[],
+  report: Pick<PublicationReport, "hidden_persons">,
+): DataCommit[] {
+  const names = mentionsAny(report.hidden_persons);
+  return history.map((commit) =>
+    names(commit.subject) ? { ...commit, subject: "Data change" } : commit,
+  );
+}
+
 const CSV_COLLECTIONS = ["events", "entities", "relationships", "hypotheses", "sources"] as const;
 
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
@@ -163,7 +178,7 @@ export function exportFiles(
     text: `${JSON.stringify(dataset[name], null, 2)}\n`,
   }));
   const all = { path: "all.json", text: `${JSON.stringify(dataset, null, 2)}\n` };
-  const model = buildReadModel(dataset);
+  const model = buildReadModel(dataset, undefined, report.evaluated_on);
   const restricted = new Set(
     dataset.relationships.filter((r) => model.isRestricted(r)).map((r) => r.id),
   );
@@ -184,11 +199,14 @@ export function exportFiles(
     ...collections,
     all,
     ...graphs,
-    { path: "withheld.json", text: `${JSON.stringify(report.withheld, null, 2)}\n` },
+    { path: "withheld.json", text: `${JSON.stringify(publicRegistry(report), null, 2)}\n` },
     { path: "inferences.json", text: json(counterInferenceAudit(registry, model)) },
     { path: "articles.json", text: json(buildArticlesIndex(articles, dataset, EXPORT_VERSION)) },
-    { path: "changes.feed.json", text: json(buildChangesFeed(history, dataset)) },
-    ...collectionCsvs(dataset, (id) => restricted.has(id)),
+    {
+      path: "changes.feed.json",
+      text: json(buildChangesFeed(neutralHistory(history, report), dataset)),
+    },
+    ...collectionCsvs(dataset, (id) => restricted.has(id), model.personCheck),
     ...buildRecordPackages(dataset, commit, EXPORT_VERSION, new Set(report.transformed)),
     ...schemas,
   ];

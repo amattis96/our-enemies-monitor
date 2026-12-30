@@ -1,7 +1,7 @@
 {
   "id": "EXT-114",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-26",
     "end": null,
@@ -34,12 +34,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S46 OEM-20261227-001] OEM-20261227-001 (S46). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-26; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Non equivale a nomina definitiva: eventuali obiezioni entro il 31 dicembre impediscono l'adozione ministeriale. Nessuna missione in Ucraina è autorizzata da questo atto. Testo integrale della risoluzione non acquisito; finestra originale non esplicitata nell'ordine verify. Data AP riferita all'edizione indicizzata del 27 dicembre.",
-      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
+      "AI-Release: record=EXT-114; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-293; crosscheck=WEB-EXT-294; risk=ordinary; basis=Reopened Swiss FDFA OSCE chair page (WEB-EXT-293) and Associated Press report (WEB-EXT-294), both HTTP 200, confirming 26 Dec 2026 Permanent Council draft agreement on 2027-2030 chairs; limits=Silence procedure launched for formal adoption by participating States without guaranteed final consent until deadline expires"
     ]
   },
   "provenance": []

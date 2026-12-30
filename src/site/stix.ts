@@ -20,6 +20,7 @@ import {
   projectLaboratory,
   type SanitizedColdCase,
 } from "./laboratory.ts";
+import { personTexts } from "./person-notices.ts";
 import { type PublicationReport, publicationReport } from "./publication.ts";
 import { buildReadModel, type ReadModel } from "./read-model.ts";
 
@@ -75,6 +76,8 @@ export type StixRelationship = {
   x_oem_evidence_level: Relationship["evidence_level"];
   x_oem_review_status: Relationship["review"]["status"];
   x_oem_caveat: string | null;
+  /** Status of the persons involved; absent when none is. */
+  x_oem_person_status?: string[];
 };
 
 export type StixObject = StixIdentity | StixIncident | StixRelationship;
@@ -129,7 +132,7 @@ function resolveModel(input: PublicationReport | ReadModel | Dataset): {
 } {
   if ("kind" in input) {
     return {
-      model: buildReadModel(input.dataset),
+      model: buildReadModel(input.dataset, undefined, input.evaluated_on),
       withheld: new Set(input.withheld.map((w) => w.id)),
     };
   }
@@ -138,7 +141,7 @@ function resolveModel(input: PublicationReport | ReadModel | Dataset): {
   }
   const report = publicationReport(input);
   return {
-    model: buildReadModel(report.dataset),
+    model: buildReadModel(report.dataset, undefined, report.evaluated_on),
     withheld: new Set(report.withheld.map((w) => w.id)),
   };
 }
@@ -238,6 +241,7 @@ export function buildCyberStixBundle(
 
   for (const rel of cyberRelationships) {
     const ts = toIsoTimestamp(rel.valid_from, defaultTs);
+    const persons = personTexts(rel, model).map((text) => text.en ?? text.it);
     const sourceType = cyberEventIds.has(rel.subject) ? "incident" : "identity";
     const targetType = cyberEventIds.has(rel.object) ? "incident" : "identity";
     objects.push({
@@ -262,6 +266,7 @@ export function buildCyberStixBundle(
       x_oem_evidence_level: rel.evidence_level,
       x_oem_review_status: rel.review.status,
       x_oem_caveat: rel.caveat ? (rel.caveat.en ?? rel.caveat.it) : null,
+      ...(persons.length > 0 ? { x_oem_person_status: persons } : {}),
     });
   }
 

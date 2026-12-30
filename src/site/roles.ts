@@ -3,6 +3,7 @@ import {
   type RelationGroup,
   type Relationship,
 } from "../model/index.ts";
+import { isVictimIn } from "../persons/gate.ts";
 import { type ReadModel, relationGroup } from "./read-model.ts";
 import { RELATION_GROUP_ORDER } from "./visual.ts";
 
@@ -30,6 +31,8 @@ export type RoleMatrix = {
    * entity page.
    */
   restricted: number;
+  /** Statements in which the node is a target or an injured party: never a role, so outside `rows`. */
+  targeted: number;
   /** Span of the start dates of linked events; null when no relationship links an event. */
   period: { from: string; to: string } | null;
   /** Relationships with no linked event, outside `period`. */
@@ -51,15 +54,21 @@ export function roleMatrix(model: ReadModel, nodeId: string): RoleMatrix {
   const byLevel = zero();
   const predicates = new Map<string, number>();
   let restricted = 0;
+  let targeted = 0;
   let undated = 0;
   const dates: string[] = [];
   for (const r of relationships) {
-    byLevel[r.evidence_level] += 1;
+    const target = isVictimIn(r, nodeId);
+    if (!target) byLevel[r.evidence_level] += 1;
     const starts = linkedEvents(model, r).flatMap((id) => model.event(id)?.date.start ?? []);
     if (starts.length === 0) undated += 1;
     dates.push(...starts);
     if (model.isRestricted(r)) {
       restricted += 1;
+      continue;
+    }
+    if (target) {
+      targeted += 1;
       continue;
     }
     const group = relationGroup(r);
@@ -74,13 +83,14 @@ export function roleMatrix(model: ReadModel, nodeId: string): RoleMatrix {
   const from = dates[0];
   const to = dates.at(-1);
   return {
-    total: relationships.length,
+    total: relationships.length - targeted,
     rows: RELATION_GROUP_ORDER.flatMap((g) => rows.get(g) ?? []),
     byLevel,
     predicates: [...predicates]
       .map(([predicate, count]) => ({ predicate, count }))
       .sort((a, b) => b.count - a.count || a.predicate.localeCompare(b.predicate)),
     restricted,
+    targeted,
     period: from && to ? { from, to } : null,
     undated,
   };
