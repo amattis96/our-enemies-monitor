@@ -1,7 +1,7 @@
 {
   "id": "EXT-069",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-16",
     "end": null,
@@ -38,7 +38,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S32 OEM-20261225-322] OEM-20261225-322 (S32). Update type NEW_EVIDENCE; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-16; the date is that of the conduct.",
@@ -46,7 +46,8 @@
       "Contrary evidence and uncertainty: Il documento non pubblica le prove a sostegno e non elenca i piani, salvo un caso tedesco già noto. In passato il Cremlino ha definito falsa un'accusa simile. La redazione è chiusa al 3 dicembre: i fatti successivi non sono considerati.",
       "Context only, not a duplicate or causal link: EXT-050.",
       "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
-      "Sidecar note: The perpetrator claim stays null: the document describes plans, not an attributed act in this record."
+      "Sidecar note: The perpetrator claim stays null: the document describes plans, not an attributed act in this record.",
+      "AI-Release: record=EXT-069; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=76e0dfe261af2c309abcf79f6574585c599224c6; date=2026-12-30; primary=WEB-EXT-201; crosscheck=WEB-EXT-202; risk=ordinary; basis=Reopened Danish FE annual threat assessment PDF (WEB-EXT-201, pp. 3, 6, 26, 28) and independent DR report (WEB-EXT-202), both HTTP 200, confirming 16 December 2026 warning on Russian hybrid plans; limits=Intelligence assessment and forecast with 3 December 2026 editorial cutoff without published underlying evidence"
     ]
   },
   "provenance": []
