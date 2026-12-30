@@ -1,0 +1,37 @@
+{
+  "id": "WEB-EXT-480",
+  "type": "external_reference",
+  "title": {
+    "it": "L'Europa sanziona hacker filorussi e una fabbrica di disinformazione (16/11/2026)",
+    "en": "Europe Sanctions Pro-Russian Hackers and Disinfo Factory (16 November 2026)"
+  },
+  "publisher": "GovInfoSecurity",
+  "files": [],
+  "urls": [
+    "https://www.govinfosecurity.com/europe-sanctions-pro-russian-hackers-disinfo-factory-a-33407"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.govinfosecurity.com/europe-sanctions-pro-russian-hackers-disinfo-factory-a-33407",
+      "acquired_on": "2026-12-30",
+      "sha256": "6ceacb80196138483927aa223a2e6e9ea302fdb1bb134f4775ce06dc77d6e458",
+      "size_bytes": 406862,
+      "last_checked": "2026-12-30"
+    }
+  ],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme E8] 2026-12-30: independent report of the EU listing of NoName057(16), read in full."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "e8e75d3c9ce17828",
+        "target_hash": "32a1e2fab1974e48"
+      }
+    }
+  },
+  "provenance": []
+}
