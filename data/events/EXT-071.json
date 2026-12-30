@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Miami, colloquio tra UE e Cina a margine del G20"
+    "it": "Miami, colloquio tra UE e Cina a margine del G20",
+    "en": "Miami, EU-China talks on the margins of the G20"
   },
   "description": {
-    "it": "Il 13 dicembre a Miami i presidenti della Commissione europea e del Consiglio europeo hanno incontrato il presidente cinese. Nel resoconto europeo, i due presidenti hanno chiesto risultati concreti sull’accesso ai mercati e sull’affidabilità delle catene di approvvigionamento."
+    "it": "Il 13 dicembre a Miami i presidenti della Commissione europea e del Consiglio europeo hanno incontrato il presidente cinese. Nel resoconto europeo, i due presidenti hanno chiesto risultati concreti sull’accesso ai mercati e sull’affidabilità delle catene di approvvigionamento.",
+    "en": "On 13 December in Miami the presidents of the European Commission and of the European Council met the Chinese president. In the European readout, the two presidents called for concrete results on market access and on the reliability of supply chains."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Miami, Stati Uniti"
+    "it": "Miami, Stati Uniti",
+    "en": "Miami, United States"
   },
   "places": [],
   "evidence_note": {
-    "it": "R01, READ/26/2818, p. 1, e R02, apertura del comunicato, confermano l’incontro e la data locale. Entrambi i resoconti sono del 14 dicembre."
+    "it": "R01, READ/26/2818, p. 1, e R02, apertura del comunicato, confermano l’incontro e la data locale. Entrambi i resoconti sono del 14 dicembre.",
+    "en": "R01, READ/26/2818, p. 1, and R02, opening of the statement, confirm the meeting and the local date. Both readouts are dated 14 December."
   },
   "evidence_level": "E1",
   "publisher": "Commissione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: La richiesta è europea. Il resoconto cinese sottolinea il partenariato e le divergenze sul de-risking. Non si deduce un accordo vincolante o una modifica delle forniture.",
       "Sidecar note: DEC26-EVT-025. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=e0814ef050981fb5ad6dbcedd0af48ba2cd5f6af; date=2026-12-28; primary=WEB-EXT-206; crosscheck=WEB-EXT-207; risk=ordinary; basis=The EU and Chinese readouts confirm the local date and meeting, and the EU readout records the European market access and supply-chain requests; limits=The EU asks are attributed to its own readout. The Chinese account stresses partnership and diverges on de-risking. No binding agreement or supply change follows"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "bafa1eda2fe6cfa5",
+        "target_hash": "276317d8a4cf81ef"
+      }
+    }
   },
   "provenance": []
 }

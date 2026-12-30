@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "La Commissione designa Amazon e Microsoft come gatekeeper per AWS e Azure"
+    "it": "La Commissione designa Amazon e Microsoft come gatekeeper per AWS e Azure",
+    "en": "Commission designates Amazon and Microsoft as gatekeepers for AWS and Azure"
   },
   "description": {
-    "it": "La Commissione europea ha designato Amazon per AWS e Microsoft per Azure come gatekeeper nel settore dei servizi cloud ai sensi del Digital Markets Act. Ha indicato sei mesi per adeguare i due servizi agli obblighi applicabili."
+    "it": "La Commissione europea ha designato Amazon per AWS e Microsoft per Azure come gatekeeper nel settore dei servizi cloud ai sensi del Digital Markets Act. Ha indicato sei mesi per adeguare i due servizi agli obblighi applicabili.",
+    "en": "The European Commission has designated Amazon for AWS and Microsoft for Azure as gatekeepers in the cloud services sector under the Digital Markets Act. It set six months to bring the two services into line with the applicable obligations."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "R01, apertura e sezione sui prossimi passi. R02, resoconto da Bruxelles e reazioni delle imprese."
+    "it": "R01, apertura e sezione sui prossimi passi. R02, resoconto da Bruxelles e reazioni delle imprese.",
+    "en": "R01, opening and section on next steps. R02, report from Brussels and reactions of the companies."
   },
   "evidence_level": "E1",
   "publisher": "Commissione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: La designazione riguarda i servizi indicati e non accerta un abuso. Reuters riporta che Amazon intende impugnare la decisione e che Microsoft contesta la valutazione del ruolo di Google Cloud.",
       "Sidecar note: DEC26-EVT-014. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=754b94e8fa2a4d63d0f25bcce5f571df46301251; date=2026-12-30; primary=WEB-EXT-227; crosscheck=WEB-EXT-228; risk=ordinary; basis=The Commission decisions and independently reported company responses corroborate the AWS and Azure designations and the six-month compliance period; limits=The designations concern specified services. They establish neither abuse nor actual compliance, and the reported objections do not establish any appeal outcome."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "998658fecac8fa11",
+        "target_hash": "0fbf58b77e0d75dd"
+      }
+    }
   },
   "provenance": []
 }

@@ -51,8 +51,15 @@ const groups = SOURCE_TYPES.map((type) => ({
   <p class="lede">
     {choose(
       lang,
-      "I codici S00–S08 sono i documenti del corpus del progetto, consolidamenti secondari datati: non sostituiscono la verifica sulla fonte primaria. F e P sono i riferimenti pubblici citati nei registri di Fonte_00 e Fonte_08. Alcune citazioni delle ricerche originali rimandano a sessioni e non a URL permanenti.",
-      "Codes S00–S08 are the project's corpus documents, dated secondary consolidations: they do not replace verification against the primary source. F and P are the public references cited in the registers of Fonte_00 and Fonte_08. Some citations in the original research point to research sessions rather than permanent URLs.",
+      "I codici S00–S08 sono i documenti del corpus del progetto, consolidamenti secondari datati: non sostituiscono la verifica sulla fonte primaria.",
+      "Codes S00–S08 are the project's corpus documents, dated secondary consolidations: they do not replace verification against the primary source.",
+    )}
+  </p>
+  <p class="meta prose-measure">
+    {choose(
+      lang,
+      "F e P sono i riferimenti pubblici citati nei registri di Fonte_00 e Fonte_08. Alcune citazioni delle ricerche originali rimandano a sessioni e non a URL permanenti.",
+      "F and P are the public references cited in the registers of Fonte_00 and Fonte_08. Some citations in the original research point to research sessions rather than permanent URLs.",
     )}
   </p>
   <ArchiveFilter

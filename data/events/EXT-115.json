@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Moldavia: volo non autorizzato di un drone e restrizione temporanea dello spazio aereo settentrionale"
+    "it": "Moldavia: volo non autorizzato di un drone e restrizione temporanea dello spazio aereo settentrionale",
+    "en": "Moldova: unauthorised drone flight and temporary restriction of northern airspace"
   },
   "description": {
-    "it": "Il Centro operazioni aeree dell'esercito moldavo ha riferito un'incursione non autorizzata nella mattina del 27 dicembre e una conseguente restrizione precauzionale dello spazio aereo settentrionale, revocata dopo l'uscita del drone."
+    "it": "Il Centro operazioni aeree dell'esercito moldavo ha riferito un'incursione non autorizzata nella mattina del 27 dicembre e una conseguente restrizione precauzionale dello spazio aereo settentrionale, revocata dopo l'uscita del drone.",
+    "en": "The Air Operations Centre of the Moldovan army reported an unauthorised incursion on the morning of 27 December and a consequent precautionary restriction of northern airspace, lifted after the drone left."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "migration_borders"
   ],
   "geography": {
-    "it": "Repubblica di Moldavia, area settentrionale"
+    "it": "Repubblica di Moldavia, area settentrionale",
+    "en": "Republic of Moldova, northern area"
   },
   "places": [],
   "evidence_note": {
-    "it": "Comunicato istituzionale aggiornato il 27 dicembre; riscontro editoriale Anadolu tramite Moldova1. TV8 conferma la restrizione di 15 minuti. Nessuna smentita individuata."
+    "it": "Comunicato istituzionale aggiornato il 27 dicembre; riscontro editoriale Anadolu tramite Moldova1. TV8 conferma la restrizione di 15 minuti. Nessuna smentita individuata.",
+    "en": "Institutional statement updated on 27 December; press corroboration by Anadolu via Moldova1. TV8 confirms the 15-minute restriction. No denial found."
   },
   "evidence_level": "E2",
   "publisher": "Ministero della Difesa della Repubblica di Moldavia",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Il riscontro giornalistico riprende dichiarazioni istituzionali; mancano dati radar indipendenti e attribuzione certa del drone. Non si identifica questo episodio con lo schianto segnalato separatamente.",
       "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
       "AI-Release: record=EXT-115; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-295; crosscheck=WEB-EXT-296; risk=ordinary; basis=Reopened Moldovan Defence Ministry release (WEB-EXT-295) and Anadolu Agency report (WEB-EXT-296), both HTTP 200, confirming 27 Dec 2026 unauthorized drone entry and temporary airspace restriction; limits=Origin and operator of the unauthorized drone remain unattributed in the official Moldovan release"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "131e1204ac49a4d3",
+        "target_hash": "bedbee1b6e53abb8"
+      }
+    }
   },
   "provenance": []
 }

@@ -376,5 +376,7 @@ describe("withheld records never reach the machine-readable surface (D A15)", ()
       expect(entry.id).not.toMatch(/DEMO/);
       expect(["reviewed", "ai_verified"]).toContain(entry.review_status);
     }
+    // The note must not promise a human review that most articles do not have.
+    expect(index.note).toContain("human-reviewed or AI-verified");
   });
 });

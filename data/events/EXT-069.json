@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Danimarca: l'intelligence militare segnala piani russi per uccidere dirigenti dell'industria della difesa"
+    "it": "Danimarca: l'intelligence militare segnala piani russi per uccidere dirigenti dell'industria della difesa",
+    "en": "Denmark: military intelligence reports Russian plans to kill defence industry executives"
   },
   "description": {
-    "it": "Il 16 dicembre 2026 il servizio di intelligence militare danese FE ha pubblicato la valutazione annuale delle minacce esterne. Il documento prevede che la Russia intensifichi la guerra ibrida nel 2027 e afferma che pianifica l'uccisione di dirigenti dell'industria europea della difesa."
+    "it": "Il 16 dicembre 2026 il servizio di intelligence militare danese FE ha pubblicato la valutazione annuale delle minacce esterne. Il documento prevede che la Russia intensifichi la guerra ibrida nel 2027 e afferma che pianifica l'uccisione di dirigenti dell'industria europea della difesa.",
+    "en": "On 16 December 2026 the Danish military intelligence service FE published its annual assessment of external threats. The document expects Russia to intensify hybrid warfare in 2027 and states that it is planning the killing of executives of the European defence industry."
   },
   "category": null,
   "themes": [
@@ -20,13 +22,15 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Danimarca ed Europa"
+    "it": "Danimarca ed Europa",
+    "en": "Denmark and Europe"
   },
   "places": [
     "DK"
   ],
   "evidence_note": {
-    "it": "E2: valutazione istituzionale letta nel documento originale. È un giudizio di intelligence e in parte una previsione, non la prova di singoli fatti."
+    "it": "E2: valutazione istituzionale letta nel documento originale. È un giudizio di intelligence e in parte una previsione, non la prova di singoli fatti.",
+    "en": "E2: institutional assessment read in the original document. It is an intelligence judgement and partly a forecast, not proof of individual facts."
   },
   "evidence_level": "E2",
   "publisher": "Forsvarets Efterretningstjeneste (FE), Danimarca",
@@ -48,7 +52,14 @@
       "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
       "Sidecar note: The perpetrator claim stays null: the document describes plans, not an attributed act in this record.",
       "AI-Release: record=EXT-069; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=76e0dfe261af2c309abcf79f6574585c599224c6; date=2026-12-30; primary=WEB-EXT-201; crosscheck=WEB-EXT-202; risk=ordinary; basis=Reopened Danish FE annual threat assessment PDF (WEB-EXT-201, pp. 3, 6, 26, 28) and independent DR report (WEB-EXT-202), both HTTP 200, confirming 16 December 2026 warning on Russian hybrid plans; limits=Intelligence assessment and forecast with 3 December 2026 editorial cutoff without published underlying evidence"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "ef3f649b6359046e",
+        "target_hash": "24cf51b924b59309"
+      }
+    }
   },
   "provenance": []
 }

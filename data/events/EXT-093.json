@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "La Finlandia indaga su una possibile violazione dello spazio aereo presso Porvoo"
+    "it": "La Finlandia indaga su una possibile violazione dello spazio aereo presso Porvoo",
+    "en": "Finland investigates a possible airspace violation near Porvoo"
   },
   "description": {
-    "it": "Il ministero della Difesa finlandese ha segnalato una sospetta violazione dello spazio aereo da parte di un velivolo militare russo nella serata del 25 dicembre. La Guardia di frontiera finlandese è incaricata dell’indagine."
+    "it": "Il ministero della Difesa finlandese ha segnalato una sospetta violazione dello spazio aereo da parte di un velivolo militare russo nella serata del 25 dicembre. La Guardia di frontiera finlandese è incaricata dell’indagine.",
+    "en": "The Finnish Ministry of Defence reported a suspected airspace violation by a Russian military aircraft on the evening of 25 December. The Finnish Border Guard is in charge of the investigation."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Golfo di Finlandia, al largo di Porvoo"
+    "it": "Golfo di Finlandia, al largo di Porvoo",
+    "en": "Gulf of Finland, off Porvoo"
   },
   "places": [],
   "evidence_note": {
-    "it": "R09, comunicato in svedese delle 22:21, Borgå è il nome svedese di Porvoo. R10, ricostruzione del 26 dicembre."
+    "it": "R09, comunicato in svedese delle 22:21, Borgå è il nome svedese di Porvoo. R10, ricostruzione del 26 dicembre.",
+    "en": "R09, statement in Swedish of 22:21, Borgå is the Swedish name of Porvoo. R10, reconstruction of 26 December."
   },
   "evidence_level": "E2",
   "publisher": "Ministero della Difesa finlandese",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: La stampa riprende la segnalazione istituzionale. Non si affermano una violazione accertata, una durata o un intento ostile. Episodio distinto dal missile del 23 dicembre.",
       "Sidecar note: DEC26-EVT-063. Targeted recovery only. No cutoff advancement.",
       "AI-Release: record=EXT-093; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-252; crosscheck=WEB-EXT-253; risk=ordinary; basis=Reopened Finnish Defence Ministry release (WEB-EXT-252) and Kyiv Independent report (WEB-EXT-253), both HTTP 200, confirming 25 Dec 2026 suspected airspace violation inquiry off Porvoo; limits=Institutional attribution remains under Border Guard investigation and is not a concluded legal finding, no public Russian confirmation"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "0e8c248d16dca430",
+        "target_hash": "4337c3959c019206"
+      }
+    }
   },
   "provenance": []
 }

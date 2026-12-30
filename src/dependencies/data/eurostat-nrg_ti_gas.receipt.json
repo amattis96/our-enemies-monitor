@@ -19,7 +19,7 @@
     "en": "Partner country as reported to Eurostat (no corporate group consolidation; intra-EU transit partners such as NL or BE reflect statistical/customs reporting, not necessarily original production)."
   },
   "unknown_share_basis": {
-    "it": "Quota non assegnata a singoli Paesi ISO-2 (include NSP 'Not specified' e aggregati regionali/riservati come EUR_OTH, ASI_NME_OTH, EX_SU_OTH). Quando ≥ 5%, HHI e fornitori equivalenti sono mostrati come intervallo [min, max].",
-    "en": "Share not assigned to individual ISO-2 partner countries (includes NSP 'Not specified' and regional/confidential aggregates such as EUR_OTH, ASI_NME_OTH, EX_SU_OTH). When ≥ 5%, HHI and effective suppliers are shown as a [min, max] interval."
+    "it": "Quota non assegnata a singoli Paesi ISO-2 (include NSP 'Not specified' e aggregati regionali/riservati come EUR_OTH, ASI_NME_OTH, EX_SU_OTH). Quando cambia il valore mostrato, HHI e fornitori equivalenti sono mostrati come intervallo [min, max].",
+    "en": "Share not assigned to individual ISO-2 partner countries (includes NSP 'Not specified' and regional/confidential aggregates such as EUR_OTH, ASI_NME_OTH, EX_SU_OTH). When it changes the figure shown, HHI and effective suppliers are shown as a [min, max] interval."
   }
 }

@@ -275,6 +275,7 @@ Only the programme branches listed in the [batch release protocol](docs/automati
   `pnpm i18n:import`, or remove the record's `en` texts and
   `review.translations`.
 - Both `source_hash` (Italian) and `target_hash` (English) must match. Hashes detect edits, not semantic fidelity or reviewer identity. Import requires non-empty dictionary entries for every text in each record; partial matches are ignored and reported. An empty dictionary is a no-op. See [translation glossary](docs/TRANSLATION_GLOSSARY.md).
+- `pnpm validate` warns with the list of released (`ai_verified`) events, entities, hypotheses and relationships that still lack English.
 - `pnpm articles:hash --write ID ...` updates only selected articles after translation; stale reviewed translations require human review.
 - AI translations are imported with `--status machine`; only a human
   reviewer may import with `--status reviewed`.
