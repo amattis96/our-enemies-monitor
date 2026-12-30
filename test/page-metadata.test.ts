@@ -14,6 +14,7 @@ import {
   searchExcludedPages,
   TITLE_MAX,
 } from "../src/site/page-metadata.ts";
+import type { ReadModel } from "../src/site/read-model.ts";
 
 const read = (file: string) => readFileSync(path.join(REPO_ROOT, file), "utf8");
 const hypothesis = JSON.parse(read("data/hypotheses/H01.json"));
@@ -41,9 +42,14 @@ describe("page metadata", () => {
 
   it("excludes person profiles, and nothing else, from search engines", () => {
     const entities = ENTITY_KINDS.map((kind) => ({ id: `X-${kind}`, kind }));
-    expect(entities.filter(isSearchExcluded).map((e) => e.kind)).toEqual(["person"]);
+    const model = (indexable: boolean) =>
+      ({ dataset: { entities }, personIndexable: () => indexable }) as unknown as ReadModel;
+    const kinds = (m: ReadModel) =>
+      entities.filter((e) => isSearchExcluded(e, m)).map((e) => e.kind);
+    expect(kinds(model(false))).toEqual(["person"]);
+    expect(kinds(model(true))).toEqual([]);
 
-    const excluded = searchExcludedPages(entities);
+    const excluded = searchExcludedPages(model(false));
     expect(excluded("/entities/X-person/")).toBe(true);
     expect(excluded("/en/entities/X-person/")).toBe(true);
     for (const page of [

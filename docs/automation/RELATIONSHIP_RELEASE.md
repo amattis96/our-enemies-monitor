@@ -5,7 +5,7 @@ Owner decision, 29 December 2026. A relationship can be published as `ai_verifie
 | Lane | Relationships | State |
 | --- | --- | --- |
 | A | Between states, institutions, organizations, companies and assets | Open |
-| B | Reaching a natural person in any way | Closed: refused everywhere |
+| B | Reaching a natural person in any way | Closed: refused everywhere. It needs a legal opinion and the owner's confirmation |
 | C | Deduced from the graph or by an algorithm | Never public. An internal lead that starts a search for a source |
 
 No candidate is picked by hand. The same rules apply to every country and actor, and every refusal records its reason.
@@ -25,7 +25,7 @@ All are checked by `src/pipeline/relationship-release.ts`. One missing requireme
 
 ## Persons
 
-Until lane B opens, a relationship is refused when one of these is true:
+The [person guard](PERSON_GUARD.md) governs the statements already in the corpus. It does not open lane B. Until that opens, a relationship is refused when one of these is true:
 
 - an end is a person, belongs to the `persons` domain or has a name or alias that reads as a personal name under another kind;
 - an end or a linked event is connected to a person by any relationship, even a withheld one;

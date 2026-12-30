@@ -9,7 +9,7 @@ The code checks form, sources and transition. It cannot check truth, nor that th
 | Branch | May release | Per PR |
 | --- | --- | --- |
 | `agent/prog-e1` to `e6` | Events after EXT-034 | 10 |
-| `agent/prog-e7`, `e8` | EXT-001 to EXT-034, closed until the person guard (A2B) | 10 |
+| `agent/prog-e7`, `e8` | EXT-001 to EXT-034, open since the [person guard](PERSON_GUARD.md). Events that reach a person stay excluded | 10 |
 | `agent/prog-i1` to `i8` | `ART-0101` to `ART-0108`, each on its own branch | 1 |
 | `agent/prog-a4` | The twelve pilot relationships | 25 |
 | `agent/prog-l1` to `l4` | Relationships | 25 |

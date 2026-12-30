@@ -9,26 +9,28 @@
   "events": [
     "EXT-053"
   ],
-  "valid_from": "2026-11-25",
+  "valid_from": "2026-11-27",
   "valid_to": null,
   "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602632",
   "caveat": {
-    "it": "Restrizioni verso 15 entità del complesso militare-industriale o a esso collegate, non verso l’intera base industriale.",
-    "en": "Restrictions on 15 entities in or linked to the military-industrial complex, not on the whole industrial base."
+    "it": "Restrizioni verso 15 entità del complesso militare-industriale o a esso collegate, non verso l’intera base industriale. Adottate il 25 novembre 2026, in vigore dal 27.",
+    "en": "Restrictions on 15 entities in or linked to the military-industrial complex, not on the whole industrial base. Adopted on 25 November 2026, in force from 27 November."
   },
   "sources": [
-    "WEB-EXT-104"
+    "WEB-EXT-104",
+    "WEB-EXT-443"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
-      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated, valid_from set to the entry into force."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "8c0dc11aa9bb1101",
-        "target_hash": "55e10df6c0ddf58a"
+        "source_hash": "29a3d6eafaf74f94",
+        "target_hash": "285815a20e38e9a9"
       }
     }
   },
