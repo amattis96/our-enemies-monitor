@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Event, Source } from "../src/model/index.ts";
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
-import { aiEventEligible, releaseFlags } from "../src/pipeline/event-release.ts";
+import { aiEventEligible, GROUP_PROBLEMS, releaseFlags } from "../src/pipeline/event-release.ts";
 import { localizedTexts, sourceHash, targetHash } from "../src/pipeline/translations.ts";
 import { publicationReport } from "../src/site/publication.ts";
 
@@ -121,11 +121,27 @@ const file = (e: Event) => ({
   collection: "events" as const,
   text: JSON.stringify(e),
 });
+const sourceFile = (s: Source) => ({
+  path: `sources/${s.id}.json`,
+  collection: "sources" as const,
+  text: JSON.stringify(s),
+});
 describe("event-only release", () => {
   it("requires a bound single-record transition", () => {
-    const check = (e: Event, ref = branch, blob = file(original).text) =>
-      releaseFlags(ref, [path], [file(original)], [file(e)], () => blob);
+    const check = (e: Event, ref = branch, blob = file(original).text, cited = sources) =>
+      releaseFlags(ref, [path], [file(original)], [file(e), ...cited.map(sourceFile)], () => blob);
     expect(check(next)).toEqual([]);
+    const flag = (id: string, publisher: string) =>
+      check(
+        next,
+        branch,
+        undefined,
+        sources.map((s) => (s.id === id ? { ...s, publisher } : s)),
+      ).map((f) => [f.severity, f.message]);
+    expect(flag("WEB-EXT-114", "Unregistered Institution")).toEqual([
+      ["attention", GROUP_PROBLEMS.unknown],
+    ]);
+    expect(flag("WEB-EXT-115", "European Commission")).toEqual([["error", GROUP_PROBLEMS.same]]);
     expect(check(next, "agent/ingest-25")).toHaveLength(1);
     expect(check(next, branch, "other")).toHaveLength(1);
     expect(check({ ...next, evidence_level: "E2" })).toHaveLength(1);

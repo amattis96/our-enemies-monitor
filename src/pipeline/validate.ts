@@ -28,6 +28,7 @@ import {
   relationshipReleaseCheck,
 } from "./relationship-release.ts";
 import { serializeRecord } from "./serialize.ts";
+import { knownOrigins } from "./source-independence.ts";
 import { SourceReader } from "./sources.ts";
 import { translationProblem } from "./translations.ts";
 
@@ -114,6 +115,20 @@ export function validateDataFiles(
         (CONTEXT_PROBLEMS.has(problem) ? warning : error)(
           pathOf(r.id),
           `AI relationship release withheld: ${RELEASE_PROBLEMS[problem]}`,
+        );
+  }
+  const sourceById = new Map(dataset.sources.map((s) => [s.id, s]));
+  for (const r of dataset.relationships) {
+    const known = () =>
+      knownOrigins(
+        r.sources.flatMap((id) => sourceById.get(id) ?? []),
+        sourceById,
+      );
+    for (const claim of r.person_claims ?? [])
+      if (claim.basis === "independent_reporting" && claim.independent_origins > known())
+        error(
+          pathOf(r.id),
+          `person claim ${claim.id}: ${claim.independent_origins} independent origins declared, ${known()} known among the cited sources`,
         );
   }
   const checkRefs = (owner: string, label: string, refs: string[], valid: Set<string>) => {

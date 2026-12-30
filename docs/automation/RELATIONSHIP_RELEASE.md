@@ -16,12 +16,13 @@ All are checked by `src/pipeline/relationship-release.ts`. One missing requireme
 
 1. **Evidence:** E1 or E2 with its matching `evidence_status`. E3, E4 and a pair that is an open hypothesis are excluded.
 2. **Primary source:** `primary_url` is an HTTPS address of the cited primary source.
-3. **Second source:** cited too, from another publisher and another site. The same `editorial_group`, a copy (`derived_from`) and "X via Y" count as one source.
+3. **Second source:** cited too, from another publisher and another site. The same `editorial_group`, a copy (`derived_from`) and "X via Y" count as one source. So do two publishers of one group in the [editorial register](../audit/programme-2026-12/editori/README.md). An unknown group blocks a new release.
 4. **Date:** `valid_from` is present and not later than the verification.
 5. **Caveat:** present. For E2 it names the attributing authority with the same words as the note.
 6. **Origin:** a candidate added after the baseline (`provenance` empty). Imported and reviewed records keep their own route.
 7. **Links:** both ends and every linked event already public, without known issues or suspensions.
 8. **No person:** see below.
+9. **Not deduced (lane C):** refused when both sources only document the steps of a path of two relationships between the same ends. The rule can also stop a direct link that one act really states: then cite a source specific to that link.
 
 ## Persons
 
@@ -60,6 +61,6 @@ AI-Release: lane=A; record=G-NNNN; proposer=<provider>/<model>; verifier=<provid
 ## After the release
 
 - The record is frozen, except for a first complete `machine` English translation. To withdraw it use the retraction register.
-- If a later change removes a requirement, the gate withholds the relationship at once. `pnpm validate` fails when the record or its sources caused it. It only warns when another record did (a person linked to the same event, a known issue, a hypothesis), so that record can still enter.
+- If a later change removes a requirement, the gate withholds the relationship at once. `pnpm validate` fails when the record or its sources caused it. It only warns when another record did (a person linked to the same event, a known issue, a hypothesis, a step of the same path), so that record can still enter.
 - An unreviewed forbidden inference on the same pair is an error here, not a warning.
 - Entities have no AI release: `ai_verified` on an entity fails validation.

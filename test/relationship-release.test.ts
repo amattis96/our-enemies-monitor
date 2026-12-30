@@ -14,6 +14,7 @@ import {
 import { readsAsPersonName } from "../src/persons/signals.ts";
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
 import { relaxFlags } from "../src/pipeline/diff.ts";
+import { GROUP_PROBLEMS } from "../src/pipeline/event-release.ts";
 import { readDataFiles } from "../src/pipeline/load.ts";
 import {
   relationshipReleaseCheck,
@@ -315,6 +316,23 @@ describe("lane A eligibility", () => {
     const imported = { ...other, review: { ...other.review, status: "imported_unreviewed" } };
     expect(reasons(world({ sources: [primary, imported as Source] }))).toContain("invalid_source");
   });
+  it("refuses an arc that joins two documented steps (lane C)", () => {
+    const middle = entity("ZZMID", "organization", "Organizzazione di esempio");
+    const step = (id: string, subject: string, object: string, sources: string[]) =>
+      Relationship.parse({ ...candidate, id, subject, object, events: [], sources });
+    const joined = (first: string[], second: string[]) =>
+      world({
+        entities: [institution, state, middle],
+        relationships: [
+          release(),
+          step("G-9002", "ZZORG", "ZZMID", first),
+          step("G-9003", "ZZSTATE", "ZZMID", second),
+        ],
+      });
+    refused(joined(["WEB-EXT-901"], ["WEB-EXT-902"]), "deduced");
+    refused(joined(["WEB-EXT-901", "WEB-EXT-902"], ["S03"]), "deduced");
+    expect(problems(joined(["WEB-EXT-901"], ["S03"]))).toEqual([]);
+  });
   it("excludes known issues, open hypotheses and baseline records", () => {
     const issue = { code: "conflicting_statement", note: { it: "Contestato." } };
     refused(world({ events: [{ ...event, known_issues: [issue] as never }] }), "known_issues");
@@ -435,18 +453,41 @@ describe("transition", () => {
   const flags = (
     before: Relationship | null,
     after: Relationship | null,
-    o: { branch?: string; touched?: string[]; blob?: string | null; withheld?: string[] } = {},
+    o: {
+      branch?: string;
+      touched?: string[];
+      blob?: string | null;
+      withheld?: string[];
+      sources?: Source[];
+    } = {},
   ) =>
     relationshipReleaseFlags(
       o.branch ?? branch,
       o.touched ?? [`data/${path}`],
       before ? [file(before)] : [],
-      after ? [file(after)] : [],
+      [
+        ...(after ? [file(after)] : []),
+        ...(o.sources ?? grouped).map((s) => file(s, `sources/${s.id}.json`, "sources")),
+      ],
       () => (o.blob === undefined ? (before ? file(before).text : null) : o.blob),
       () => o.withheld ?? [],
     );
   const released = release();
+  const grouped = [
+    { ...primary, editorial_group: "example-institution" },
+    { ...other, editorial_group: "example-gazette" },
+  ];
 
+  it("refuses a new release when a group is unknown or shared", () => {
+    const message = (sources: Source[]) =>
+      flags(candidate, released, { sources }).map((f) => [f.severity, f.waivable, f.message]);
+    expect(message([primary, other])).toEqual([["error", false, GROUP_PROBLEMS.unknown]]);
+    expect(message(grouped.map((s) => ({ ...s, editorial_group: "one-group" })))).toEqual([
+      ["error", false, GROUP_PROBLEMS.same],
+    ]);
+    // Already public: an unknown group does not withdraw it.
+    expect(problems(world())).toEqual([]);
+  });
   it("accepts only status and note, on a dedicated branch, from the reviewed text", () => {
     expect(flags(candidate, released)).toEqual([]);
     for (const refusedFlags of [
@@ -569,8 +610,10 @@ describe("in the real corpus", () => {
         caveats: { code: string; text: string; record_id?: string }[];
       };
       expect(JSON.stringify(result.data), name).toContain('"review_status":"ai_verified"');
-      const notice = result.caveats.find((c) => c.code === "ai_verified");
-      expect(notice, name).toMatchObject({ record_id: real.id });
+      const notice = result.caveats.find(
+        (c) => c.code === "ai_verified" && c.record_id === real.id,
+      );
+      expect(notice, name).toBeDefined();
       expect(notice?.text, name).toContain(LABEL.it);
       expect(notice?.text, name).toContain(LABEL.en);
     }

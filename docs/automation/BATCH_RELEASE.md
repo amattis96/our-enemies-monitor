@@ -33,7 +33,7 @@ AI-Release: lane=A; record=<ID>; proposer=<provider>/<model>; verifier=<provider
 
 ## Requirements
 
-- **All:** two sources from different publishers, editorial groups and sites, neither a copy of the other. The record would really be public after the release: every linked record already is.
+- **All:** two sources from different publishers, editorial groups and sites, neither a copy of the other. Groups come from the [editorial register](../audit/programme-2026-12/editori/README.md): two outlets of one group count once, and so do an agency and its reprints. An unknown group is not an independent confirmation: it blocks a new event or relationship release, and does not withdraw what is already public. Register the publisher first, in a PR of its own. The record would really be public after the release: every linked record already is.
 - **Events:** the [event requirements](EVENT_RELEASE.md): E1 or E2, exact date, evidence note, no known issue, primary URL cited, pending candidate. Only `timeline_status`, `review.status` and the note change. An event linked to a natural person, or naming one of the graph, is refused. Persons unknown to the graph appear in the report as possible names: the verifier decides on each one.
 - **Relationships:** the [relationship requirements](RELATIONSHIP_RELEASE.md), lane A only.
 - **Articles:** Italian and English files, text identical to the examined commit. Only `review.status` and the note differ.

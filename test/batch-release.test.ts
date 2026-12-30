@@ -8,7 +8,7 @@ import type { ArticleFile } from "../src/pipeline/articles.ts";
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
 import { BATCH_LIMITS, batchFlags, releaseBatch } from "../src/pipeline/batch-release.ts";
 import { relaxFlags } from "../src/pipeline/diff.ts";
-import { aiEventEligible, releaseFlags } from "../src/pipeline/event-release.ts";
+import { aiEventEligible, GROUP_PROBLEMS, releaseFlags } from "../src/pipeline/event-release.ts";
 import { relationshipReleaseFlags } from "../src/pipeline/relationship-release.ts";
 import { releaseActors } from "../src/site/format.ts";
 
@@ -115,8 +115,12 @@ const archive = source("S90", "OEM", "https://oem.example/", {
   urls: [],
   cited_in: [],
 });
-const primary = source("WEB-EXT-901", "Example Institution", URL_);
-const other = source("WEB-EXT-902", "Example Gazette", "https://gazette.example/news");
+const primary = source("WEB-EXT-901", "Example Institution", URL_, {
+  editorial_group: "example-institution",
+});
+const other = source("WEB-EXT-902", "Example Gazette", "https://gazette.example/news", {
+  editorial_group: "example-gazette",
+});
 const sources = [archive, primary, other];
 
 const pending = (id: string, extra: object = {}) =>
@@ -151,6 +155,11 @@ const eventFile = (e: Event) => ({
   collection: "events" as const,
   text: JSON.stringify(e),
 });
+const sourceFile = (s: Source) => ({
+  path: `sources/${s.id}.json`,
+  collection: "sources" as const,
+  text: JSON.stringify(s),
+});
 const person = {
   id: "ZZPERSON",
   kind: "person",
@@ -170,13 +179,14 @@ describe("events", () => {
       examined = before,
       persons = noPersons,
       withheld = (_id: string): string[] => [],
+      cited = sources,
     } = {},
   ) =>
     releaseFlags(
       branch,
       after.map((e) => `data/events/${e.id}.json`),
       before.map(eventFile),
-      after.map(eventFile),
+      [...after.map(eventFile), ...cited.map(sourceFile)],
       (sha, path) => {
         const found = examined.find((e) => path === `data/events/${e.id}.json`);
         return sha === HEAD && found ? JSON.stringify(found) : null;
@@ -188,6 +198,18 @@ describe("events", () => {
   it("releases several events in one PR", () => {
     expect(check([a, b], [release(a), release(b)])).toEqual([]);
     expect(aiEventEligible(release(a), sources)).toBe(true);
+  });
+  it("counts one group once and does not count an unknown group", () => {
+    const { editorial_group: _, ...unregistered } = other;
+    const unknown = [archive, primary, unregistered as Source];
+    const same = [archive, primary, { ...other, editorial_group: "example-institution" }];
+    const messages = (cited: Source[]) =>
+      check([a], [release(a)], { cited }).map((f) => [f.severity, f.message]);
+    expect(messages(unknown)).toEqual([["error", GROUP_PROBLEMS.unknown]]);
+    expect(messages(same)).toEqual([["error", GROUP_PROBLEMS.same]]);
+    // An event already public stays public when a group is unknown.
+    expect(aiEventEligible(release(a), unknown)).toBe(true);
+    expect(aiEventEligible(release(a), same)).toBe(false);
   });
   it("reports every wrong record, and no waiver lowers it", () => {
     const flags = check([a, b], [{ ...release(a), evidence_level: "E2" }, release(b)]);
@@ -331,7 +353,7 @@ describe("relationships", () => {
       branch,
       rs.map((r) => `data/relationships/${r.id}.json`),
       rs.map(file),
-      rs.map((r) => file(edit(r))),
+      [...rs.map((r) => file(edit(r))), ...sources.map(sourceFile)],
       (_sha, path) => rs.map(file).find((f) => `data/${f.path}` === path)?.text ?? null,
       () => [],
     );

@@ -1,10 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
-import { Event, type Relationship, releaseNote, type Source } from "../model/index.ts";
+import { Event, type Relationship, releaseNote, Source } from "../model/index.ts";
 import { type PersonIndex, possibleNames } from "../persons/signals.ts";
 import { releaseBatch } from "./batch-release.ts";
 import type { Flag } from "./diff.ts";
 import type { DataFile } from "./load.ts";
-import { independentSources } from "./source-independence.ts";
+import { editorialRelation, independentSources } from "./source-independence.ts";
 import { localizedTexts, translationProblem } from "./translations.ts";
 
 const marker =
@@ -119,6 +119,19 @@ function reachesPerson(e: Event, persons: PersonIndex): boolean {
   );
 }
 
+export const GROUP_PROBLEMS = {
+  same: "The two sources belong to one editorial group: they count once",
+  unknown:
+    "The editorial group of a source is unknown: it is not an independent confirmation (docs/audit/programme-2026-12/editori/)",
+} as const;
+
+/** Relation between the groups of the two sources of the note. */
+function sourceGroups(e: Event, sources: ReadonlyMap<string, Source>, batch: boolean) {
+  const receipt = batch ? batchEventReceipt(e) : eventReceipt(e);
+  const [primary, other] = [receipt?.primary, receipt?.other].map((id) => sources.get(id ?? ""));
+  return primary && other ? editorialRelation(primary, other) : "unknown";
+}
+
 export type EventReleaseContext = {
   persons: PersonIndex;
   /** Reasons why the released record is still not public. */
@@ -190,6 +203,12 @@ export function releaseFlags(
       : null;
   };
 
+  const sources = new Map(
+    after
+      .filter((f) => f.collection === "sources")
+      .map((f) => Source.parse(JSON.parse(f.text)))
+      .map((s) => [s.id, s]),
+  );
   const flags: Flag[] = [];
   let released = false;
   for (const file of after) {
@@ -200,6 +219,11 @@ export function releaseFlags(
     const next = Event.parse(raw);
     const message = problem(file, next);
     if (message) flags.push(blocked(next.id, message));
+    const groups = message ? "distinct" : sourceGroups(next, sources, batch !== null);
+    if (groups === "same" || (groups === "unknown" && batch))
+      flags.push(blocked(next.id, GROUP_PROBLEMS[groups]));
+    else if (groups === "unknown")
+      flags.push({ id: next.id, severity: "attention", message: GROUP_PROBLEMS[groups] });
     // Persons absent from the graph: only a reader can tell them from places and bodies.
     const texts = [next.title.it, next.description.it, next.evidence_note?.it ?? ""];
     const names = batch ? [...new Set(texts.flatMap(possibleNames))] : [];

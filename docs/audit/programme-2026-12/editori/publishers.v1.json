@@ -1,7 +1,7 @@
 {
   "version": 1,
   "programme_job": "G2D",
-  "checked_on": "2026-12-29",
+  "checked_on": "2026-12-30",
   "description": "Registro normalizzato dei publisher presenti in data/sources/*.json, con gruppo proprietario, stato di verifica, tipologia, fonte documentale specifica della proprietà, data effettiva della proprietà separata da checked_at e mappatura leggibile dalla macchina delle riprese (reprise_of). Progettato come base dati per il calcolo dell'indipendenza editoriale (incarico A5 / D16).",
   "conventions": {
     "type_values": ["agenzia", "testata", "istituzione", "sconosciuto"],
@@ -13,33 +13,36 @@
     "non_media_policy": "Think tank, ONG, laboratori accademici, riviste scientifiche, basi dati civiche e comunicati aziendali primari ricevono type='sconosciuto' con qualificazione esplicita in notes."
   },
   "summary": {
-    "total_source_files": 383,
-    "sources_with_publisher": 337,
-    "sources_without_publisher": 46,
-    "unique_raw_publishers": 204,
-    "normalized_entries": 145,
+    "total_source_files": 528,
+    "sources_with_publisher": 481,
+    "sources_without_publisher": 47,
+    "unique_raw_publishers": 295,
+    "registered_raw_publishers": 233,
+    "unregistered_raw_publishers": 62,
+    "sources_with_unregistered_publisher": 71,
+    "normalized_entries": 147,
     "entries_by_ownership_status": {
-      "verified": 70,
+      "verified": 72,
       "institutional": 73,
       "unknown": 2
     },
-    "known_owner_entries": 143,
+    "known_owner_entries": 145,
     "unknown_owner_entries": 2,
     "entries_with_ownership_date": 28,
-    "entries_without_ownership_date": 117,
+    "entries_without_ownership_date": 119,
     "entries_by_type": {
-      "agenzia": 7,
       "testata": 55,
+      "agenzia": 9,
       "istituzione": 73,
       "sconosciuto": 10
     },
     "shared_owner_groups_count": 12,
-    "reprise_sources_count": 28,
+    "reprise_sources_count": 31,
     "reprise_sources_by_kind": {
       "institutional_release_coverage": 1,
-      "media_reprise": 1,
-      "wire_syndication": 21,
-      "media_syndication": 1,
+      "media_reprise": 2,
+      "wire_syndication": 22,
+      "media_syndication": 2,
       "wire_co_attribution": 1,
       "press_release_reprise": 2,
       "regulatory_filing_mirror": 1
@@ -70,32 +73,28 @@
       ]
     },
     {
-      "owner_group": "Governo del Regno Unito",
-      "entry_ids": ["uk-dft", "uk-fcdo", "uk-government", "uk-mi5"]
-    },
-    {
       "owner_group": "Governo dell'Ucraina",
       "entry_ids": ["ua-digital-state", "ua-presidency", "ua-sbu", "united24-media"]
+    },
+    {
+      "owner_group": "Governo del Regno Unito",
+      "entry_ids": ["uk-dft", "uk-fcdo", "uk-government", "uk-mi5"]
     },
     {
       "owner_group": "Nazioni Unite",
       "entry_ids": ["un-hrmmu", "un-news", "un-ocha", "un-peacekeeping"]
     },
     {
-      "owner_group": "Governo dell'Estonia",
-      "entry_ids": ["ee-emta", "ee-government", "ee-mfa"]
+      "owner_group": "Skydance Corporation",
+      "entry_ids": ["cbs-news", "cnn", "tvn24"]
     },
     {
       "owner_group": "Governo della Danimarca",
       "entry_ids": ["dk-fe", "dk-nordsjaellands-politi", "dk-pet"]
     },
     {
-      "owner_group": "Skydance Corporation",
-      "entry_ids": ["cbs-news", "cnn", "tvn24"]
-    },
-    {
-      "owner_group": "Governo dei Paesi Bassi",
-      "entry_ids": ["nl-government", "nl-mod"]
+      "owner_group": "Governo dell'Estonia",
+      "entry_ids": ["ee-emta", "ee-government", "ee-mfa"]
     },
     {
       "owner_group": "Governo della Cina",
@@ -104,6 +103,10 @@
     {
       "owner_group": "Governo della Francia",
       "entry_ids": ["fr-meae", "fr-viginum"]
+    },
+    {
+      "owner_group": "Governo dei Paesi Bassi",
+      "entry_ids": ["nl-government", "nl-mod"]
     },
     {
       "owner_group": "Governo della Polonia",
@@ -390,10 +393,40 @@
       "republished_by": "Investing.com",
       "kind": "wire_syndication",
       "basis": "Lancio d'agenzia Reuters ripubblicato da Investing.com ('Reuters via Investing.com')."
+    },
+    "WEB-EXT-440": {
+      "publisher_id": "dpa",
+      "raw_publisher": "CIO (dpa)",
+      "reprise_of": "dpa",
+      "original_publisher_id": "dpa",
+      "original_owner_group": "dpa Deutsche Presse-Agentur GmbH",
+      "republished_by": "CIO",
+      "kind": "wire_syndication",
+      "basis": "Lancio dpa pubblicato da CIO, come indicato dal publisher 'CIO (dpa)'."
+    },
+    "WEB-EXT-431": {
+      "publisher_id": "kyiv-post",
+      "raw_publisher": "Kyiv Post (citing Reuters)",
+      "reprise_of": "Reuters",
+      "original_publisher_id": "reuters",
+      "original_owner_group": "Thomson Reuters",
+      "republished_by": "Kyiv Post",
+      "kind": "media_reprise",
+      "basis": "Articolo che riprende Reuters, come indicato dal publisher 'Kyiv Post (citing Reuters)'."
+    },
+    "WEB-EXT-397": {
+      "publisher_id": "csis",
+      "raw_publisher": "CSIS (mirrored by RTBF)",
+      "reprise_of": "CSIS",
+      "original_publisher_id": "csis",
+      "original_owner_group": "Center for Strategic and International Studies, Inc.",
+      "republished_by": "RTBF",
+      "kind": "media_syndication",
+      "basis": "Documento CSIS ospitato da RTBF, come indicato dal publisher 'CSIS (mirrored by RTBF)'."
     }
   },
   "null_publisher_sources": {
-    "count": 46,
+    "count": 47,
     "note": "Documenti di sintesi del corpus interno (S00-S47) e segnaposto WEB privi del campo publisher in data/sources/.",
     "source_ids": [
       "S00",
@@ -441,6 +474,7 @@
       "S44",
       "S46",
       "S47",
+      "S48",
       "WEB"
     ]
   },
@@ -504,7 +538,15 @@
       "ownership_source": "https://www.aljazeera.com/about-us",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-158", "WEB-EXT-182", "WEB-EXT-190", "WEB-EXT-199"],
+      "source_ids": [
+        "WEB-EXT-158",
+        "WEB-EXT-182",
+        "WEB-EXT-190",
+        "WEB-EXT-199",
+        "WEB-EXT-368",
+        "WEB-EXT-405",
+        "WEB-EXT-444"
+      ],
       "notes": "Emittente e testata internazionale di proprietà di Al Jazeera Media Network, entità pubblica finanziata dallo Stato del Qatar."
     },
     {
@@ -712,14 +754,14 @@
     {
       "id": "citizen-lab",
       "normalized_name": "The Citizen Lab",
-      "raw_publishers": ["Citizen Lab"],
+      "raw_publishers": ["Citizen Lab", "The Citizen Lab"],
       "owner_group": "University of Toronto (Munk School of Global Affairs & Public Policy)",
       "ownership_status": "verified",
       "type": "sconosciuto",
       "ownership_source": "https://citizenlab.ca/who-we-are/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["F22", "F23", "F29", "WEB-EXT-139"],
+      "source_ids": ["F22", "F23", "F29", "WEB-EXT-139", "WEB-EXT-356"],
       "notes": "Laboratorio di ricerca accademica interdisciplinare della University of Toronto; tipo 'sconosciuto' perché centro di ricerca universitario (non agenzia, testata né istituzione governativa)."
     },
     {
@@ -800,14 +842,24 @@
     {
       "id": "csis",
       "normalized_name": "Center for Strategic and International Studies (CSIS)",
-      "raw_publishers": ["CSIS"],
+      "raw_publishers": ["CSIS", "CSIS (mirrored by RTBF)"],
       "owner_group": "Center for Strategic and International Studies, Inc.",
       "ownership_status": "verified",
       "type": "sconosciuto",
       "ownership_source": "https://www.csis.org/about",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["F01"],
+      "source_ids": ["F01", "WEB-EXT-397"],
+      "reprise_of": {
+        "WEB-EXT-397": {
+          "reprise_of": "CSIS",
+          "original_publisher_id": "csis",
+          "original_owner_group": "Center for Strategic and International Studies, Inc.",
+          "republished_by": "RTBF",
+          "kind": "media_syndication",
+          "basis": "Documento CSIS ospitato da RTBF, come indicato dal publisher 'CSIS (mirrored by RTBF)'."
+        }
+      },
       "notes": "Think tank statunitense non profit (501(c)(3)) con sede a Washington; tipo 'sconosciuto' perché think tank di ricerca (non agenzia, testata né istituzione pubblica)."
     },
     {
@@ -889,6 +941,29 @@
       "notes": "Servizio nazionale di sicurezza e intelligence civile della Danimarca, dipendente dal Ministero della Giustizia danese."
     },
     {
+      "id": "dpa",
+      "normalized_name": "dpa",
+      "raw_publishers": ["CIO (dpa)"],
+      "owner_group": "dpa Deutsche Presse-Agentur GmbH",
+      "ownership_status": "verified",
+      "type": "agenzia",
+      "ownership_source": "https://www.dpa.com/de/ueber-die-dpa",
+      "ownership_date": null,
+      "checked_at": "2026-12-30",
+      "source_ids": ["WEB-EXT-440"],
+      "reprise_of": {
+        "WEB-EXT-440": {
+          "reprise_of": "dpa",
+          "original_publisher_id": "dpa",
+          "original_owner_group": "dpa Deutsche Presse-Agentur GmbH",
+          "republished_by": "CIO",
+          "kind": "wire_syndication",
+          "basis": "Lancio dpa pubblicato da CIO, come indicato dal publisher 'CIO (dpa)'."
+        }
+      },
+      "notes": "Agenzia di stampa tedesca, società comune dei media tedeschi con oltre 170 soci secondo la pagina citata. 'CIO (dpa)' è un lancio dpa pubblicato da CIO (IDG Tech Media GmbH), normalizzato sotto l'agenzia d'origine."
+    },
+    {
       "id": "dr",
       "normalized_name": "DR (Danmarks Radio)",
       "raw_publishers": ["DR"],
@@ -937,7 +1012,7 @@
       "ownership_source": "https://valitsus.ee/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-073", "WEB-EXT-179"],
+      "source_ids": ["WEB-EXT-073", "WEB-EXT-179", "WEB-EXT-421"],
       "notes": "Esecutivo nazionale della Repubblica di Estonia."
     },
     {
@@ -950,7 +1025,7 @@
       "ownership_source": "https://www.vm.ee/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-072", "WEB-EXT-075"],
+      "source_ids": ["WEB-EXT-072", "WEB-EXT-075", "WEB-EXT-317"],
       "notes": "Dicastero esecutivo del Governo della Repubblica di Estonia."
     },
     {
@@ -1049,7 +1124,10 @@
         "Commissione europea / DG CNECT",
         "Commissione europea, DG SANTE",
         "Commissione UE",
-        "European Commission"
+        "European Commission",
+        "European Commission (copy hosted by Eerste Kamer der Staten-Generaal)",
+        "European Commission (DG DEFIS)",
+        "European Commission, EU Space"
       ],
       "owner_group": "Unione europea",
       "ownership_status": "institutional",
@@ -1075,7 +1153,12 @@
         "WEB-EXT-241",
         "WEB-EXT-242",
         "WEB-EXT-262",
-        "WEB-EXT-272"
+        "WEB-EXT-272",
+        "WEB-EXT-334",
+        "WEB-EXT-401",
+        "WEB-EXT-412",
+        "WEB-EXT-414",
+        "WEB-EXT-415"
       ],
       "notes": "Istituzione esecutiva dell'Unione europea; include le comunicazioni delle Direzioni generali DG CNECT e DG SANTE."
     },
@@ -1127,8 +1210,11 @@
       "raw_publishers": [
         "Delegazione UE in Serbia",
         "EEAS",
+        "EEAS (Delegation of the European Union to Belarus)",
+        "EEAS (Delegation of the European Union to Ukraine)",
         "EEAS, Delegation of the European Union to Ukraine",
         "European External Action Service",
+        "European External Action Service (EEAS)",
         "Servizio europeo per l'azione esterna",
         "Servizio europeo per l’azione esterna"
       ],
@@ -1145,7 +1231,20 @@
         "WEB-EXT-173",
         "WEB-EXT-196",
         "WEB-EXT-255",
-        "WEB-EXT-263"
+        "WEB-EXT-263",
+        "WEB-EXT-300",
+        "WEB-EXT-301",
+        "WEB-EXT-319",
+        "WEB-EXT-322",
+        "WEB-EXT-337",
+        "WEB-EXT-369",
+        "WEB-EXT-370",
+        "WEB-EXT-381",
+        "WEB-EXT-399",
+        "WEB-EXT-409",
+        "WEB-EXT-410",
+        "WEB-EXT-411",
+        "WEB-EXT-420"
       ],
       "notes": "Servizio diplomatico dell'Unione europea; include le delegazioni UE in Ucraina e in Serbia."
     },
@@ -1183,7 +1282,8 @@
         "WEB-EXT-128",
         "WEB-EXT-129",
         "WEB-EXT-175",
-        "WEB-EXT-195"
+        "WEB-EXT-195",
+        "WEB-EXT-438"
       ],
       "notes": "Gazzetta ufficiale e banca dati giuridica dell'Unione europea, gestita dall'Ufficio delle pubblicazioni dell'UE."
     },
@@ -1197,7 +1297,14 @@
       "ownership_source": "https://www.consilium.europa.eu/en/european-council/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-057", "WEB-EXT-208", "WEB-EXT-213", "WEB-EXT-233", "WEB-EXT-279"],
+      "source_ids": [
+        "WEB-EXT-057",
+        "WEB-EXT-208",
+        "WEB-EXT-213",
+        "WEB-EXT-233",
+        "WEB-EXT-279",
+        "WEB-EXT-339"
+      ],
       "notes": "Istituzione dell'Unione europea composta dai capi di Stato o di governo degli Stati membri."
     },
     {
@@ -1216,14 +1323,18 @@
     {
       "id": "eu-parliament-eprs",
       "normalized_name": "Parlamento europeo (EPRS)",
-      "raw_publishers": ["European Parliamentary Research Service", "Parlamento europeo/EPRS"],
+      "raw_publishers": [
+        "European Parliamentary Research Service",
+        "European Parliamentary Research Service (EPRS)",
+        "Parlamento europeo/EPRS"
+      ],
       "owner_group": "Unione europea",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://www.europarl.europa.eu/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["F16", "WEB-EXT-163"],
+      "source_ids": ["F16", "WEB-EXT-163", "WEB-EXT-413"],
       "notes": "Servizio di ricerca del Parlamento europeo (European Parliamentary Research Service)."
     },
     {
@@ -1262,7 +1373,7 @@
       "ownership_source": "https://www.eurointegration.com.ua/eng/about/",
       "ownership_date": "2014-04-11",
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-247"],
+      "source_ids": ["WEB-EXT-247", "WEB-EXT-439", "WEB-EXT-443"],
       "notes": "Testata online ucraina gestita dall'ONG indipendente 'European Pravda' (EDRPOU 39178343, registrata l'11 aprile 2014; cfr. anche https://vb.ua/company/39178343); opera in partnership distributiva con Ukrainska Pravda (Dragon Capital), ma non è di proprietà di Dragon Capital."
     },
     {
@@ -1307,23 +1418,27 @@
     {
       "id": "fi-presidency",
       "normalized_name": "Presidenza della Repubblica finlandese",
-      "raw_publishers": ["Presidenza della Repubblica finlandese"],
+      "raw_publishers": [
+        "Office of the President of the Republic of Finland",
+        "Presidenza della Repubblica finlandese"
+      ],
       "owner_group": "Presidenza della Repubblica di Finlandia",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://www.presidentti.fi/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-291"],
+      "source_ids": ["WEB-EXT-291", "WEB-EXT-297"],
       "notes": "Ufficio del Presidente della Repubblica di Finlandia."
     },
     {
       "id": "fr-meae",
       "normalized_name": "Ministère de l'Europe et des Affaires étrangères",
       "raw_publishers": [
+        "Ministero degli Esteri francese",
         "Ministère de l'Europe et des Affaires étrangères",
-        "Ministère de l’Europe et des Affaires étrangères",
-        "Ministero degli Esteri francese"
+        "Ministère de l'Europe et des Affaires étrangères (France)",
+        "Ministère de l’Europe et des Affaires étrangères"
       ],
       "owner_group": "Governo della Francia",
       "ownership_status": "institutional",
@@ -1331,20 +1446,37 @@
       "ownership_source": "https://www.diplomatie.gouv.fr/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-005", "WEB-EXT-119", "WEB-EXT-144", "WEB-EXT-174"],
+      "source_ids": ["WEB-EXT-005", "WEB-EXT-119", "WEB-EXT-144", "WEB-EXT-174", "WEB-EXT-344"],
       "notes": "Dicastero esecutivo degli Affari esteri della Repubblica francese."
     },
     {
       "id": "fr-viginum",
       "normalized_name": "VIGINUM / SGDSN",
-      "raw_publishers": ["VIGINUM", "VIGINUM / SGDSN"],
+      "raw_publishers": [
+        "SGDSN / VIGINUM",
+        "SGDSN / VIGINUM (France)",
+        "VIGINUM",
+        "VIGINUM / SGDSN"
+      ],
       "owner_group": "Governo della Francia",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://www.sgdsn.gouv.fr/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["F21", "P07"],
+      "source_ids": [
+        "F21",
+        "P07",
+        "WEB-EXT-326",
+        "WEB-EXT-327",
+        "WEB-EXT-328",
+        "WEB-EXT-345",
+        "WEB-EXT-346",
+        "WEB-EXT-354",
+        "WEB-EXT-355",
+        "WEB-EXT-363",
+        "WEB-EXT-376"
+      ],
       "notes": "Servizio tecnico francese di vigilanza sulle ingerenze digitali straniere, incardinato nel Secrétariat général de la défense et de la sécurité nationale (SGDSN, Primo ministro francese)."
     },
     {
@@ -1491,6 +1623,19 @@
       "notes": "Servizio editoriale e di monitoraggio normativo europeo operato da Comecon Media GmbH (Düsseldorf, HRB 58263)."
     },
     {
+      "id": "interfax-ukraine",
+      "normalized_name": "Interfax-Ukraine",
+      "raw_publishers": ["Interfax-Ukraine"],
+      "owner_group": "Interfax-Ukraine News Agency LLC",
+      "ownership_status": "verified",
+      "type": "agenzia",
+      "ownership_source": "https://en.interfax.com.ua/about.html",
+      "ownership_date": null,
+      "checked_at": "2026-12-30",
+      "source_ids": ["WEB-EXT-441"],
+      "notes": "Agenzia ucraina attiva dal 1992. La pagina citata indica la società editrice e un titolare effettivo privato. Distinta da Interfax (Russia)."
+    },
+    {
       "id": "it-daily",
       "normalized_name": "IT-Daily",
       "raw_publishers": ["IT-Daily"],
@@ -1535,14 +1680,24 @@
     {
       "id": "kyiv-post",
       "normalized_name": "Kyiv Post",
-      "raw_publishers": ["Kyiv Post"],
+      "raw_publishers": ["Kyiv Post", "Kyiv Post (citing Reuters)"],
       "owner_group": "KADORR Group",
       "ownership_status": "verified",
       "type": "testata",
       "ownership_source": "https://www.kyivpost.com/post/44679",
       "ownership_date": "2024-10-28",
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-165"],
+      "source_ids": ["WEB-EXT-165", "WEB-EXT-431"],
+      "reprise_of": {
+        "WEB-EXT-431": {
+          "reprise_of": "Reuters",
+          "original_publisher_id": "reuters",
+          "original_owner_group": "Thomson Reuters",
+          "republished_by": "Kyiv Post",
+          "kind": "media_reprise",
+          "basis": "Articolo che riprende Reuters, come indicato dal publisher 'Kyiv Post (citing Reuters)'."
+        }
+      },
       "notes": "Quotidiano ucraino in lingua inglese acquisito nel 2018 dal fondatore di KADORR Group; passato alla proprietà dell'erede familiare alla guida di KADORR Group dopo la scomparsa del fondatore il 28 ottobre 2024."
     },
     {
@@ -1613,14 +1768,14 @@
     {
       "id": "lrt-bns",
       "normalized_name": "LRT / BNS",
-      "raw_publishers": ["LRT / BNS"],
+      "raw_publishers": ["LRT (Lithuanian National Radio and Television)", "LRT / BNS"],
       "owner_group": "Lietuvos nacionalinis radijas ir televizija (LRT)",
       "ownership_status": "verified",
       "type": "testata",
       "ownership_source": "https://apie.lrt.lt/en/about-lrt/the-most-reliable-media",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-147"],
+      "source_ids": ["WEB-EXT-147", "WEB-EXT-372"],
       "reprise_of": {
         "WEB-EXT-147": {
           "reprise_of": "Baltic News Service (BNS)",
@@ -1649,14 +1804,17 @@
     {
       "id": "lv-vdd",
       "normalized_name": "Valsts drošības dienests (VDD)",
-      "raw_publishers": ["State Security Service (VDD), Latvia"],
+      "raw_publishers": [
+        "Latvian State Security Service (VDD)",
+        "State Security Service (VDD), Latvia"
+      ],
       "owner_group": "Governo della Lettonia",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://vdd.gov.lv/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-185"],
+      "source_ids": ["WEB-EXT-185", "WEB-EXT-422"],
       "notes": "Servizio di sicurezza dello Stato della Repubblica di Lettonia (sotto vigilanza del Ministero dell'Interno)."
     },
     {
@@ -1708,7 +1866,16 @@
       "ownership_source": "https://www.nato.int/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["F05", "P01", "WEB-EXT-126", "WEB-EXT-246"],
+      "source_ids": [
+        "F05",
+        "P01",
+        "WEB-EXT-126",
+        "WEB-EXT-246",
+        "WEB-EXT-382",
+        "WEB-EXT-428",
+        "WEB-EXT-429",
+        "WEB-EXT-430"
+      ],
       "notes": "Organizzazione politico-militare intergovernativa."
     },
     {
@@ -1949,7 +2116,7 @@
       "ownership_source": "https://trm.md/ro/despre-noi",
       "ownership_date": "2004-08-01",
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-045"],
+      "source_ids": ["WEB-EXT-045", "WEB-EXT-362"],
       "notes": "Emittente radiofonica dell'istituzione pubblica nazionale autonoma Compania 'Teleradio-Moldova' (TRM), membro EBU."
     },
     {
@@ -2196,14 +2363,14 @@
     {
       "id": "rte",
       "normalized_name": "RTÉ",
-      "raw_publishers": ["RTÉ"],
+      "raw_publishers": ["RTÉ", "RTÉ News"],
       "owner_group": "Raidió Teilifís Éireann (emittente pubblica irlandese)",
       "ownership_status": "verified",
       "type": "testata",
       "ownership_source": "https://about.rte.ie/information-about-rte-2/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-198"],
+      "source_ids": ["WEB-EXT-198", "WEB-EXT-406"],
       "notes": "Emittente radiotelevisiva pubblica nazionale dell'Irlanda, ente statutario indipendente membro EBU."
     },
     {
@@ -2287,14 +2454,14 @@
     {
       "id": "the-record",
       "normalized_name": "The Record",
-      "raw_publishers": ["The Record"],
+      "raw_publishers": ["The Record", "The Record from Recorded Future News"],
       "owner_group": "Mastercard (Recorded Future)",
       "ownership_status": "verified",
       "type": "testata",
       "ownership_source": "https://www.mastercard.com/global/en/news-and-trends/press/2024/december/mastercard-finalizes-acquisition-of-recorded-future.html",
       "ownership_date": "2024-12-20",
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-194"],
+      "source_ids": ["WEB-EXT-194", "WEB-EXT-349", "WEB-EXT-374", "WEB-EXT-378", "WEB-EXT-437"],
       "notes": "Testata di cybersicurezza edita da Recorded Future News (cfr. https://therecord.media/about); Recorded Future è stata acquisita da Mastercard il 20 dicembre 2024 (comunicato ufficiale Mastercard)."
     },
     {
@@ -2476,14 +2643,14 @@
     {
       "id": "uk-fcdo",
       "normalized_name": "Foreign, Commonwealth & Development Office (FCDO)",
-      "raw_publishers": ["FCDO", "Governo britannico / FCDO"],
+      "raw_publishers": ["FCDO", "Governo britannico / FCDO", "UK Government (FCDO)"],
       "owner_group": "Governo del Regno Unito",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-054", "WEB-EXT-111", "WEB-EXT-112"],
+      "source_ids": ["WEB-EXT-054", "WEB-EXT-111", "WEB-EXT-112", "WEB-EXT-304"],
       "notes": "Ministero degli Esteri del Regno Unito, dipartimento dell'esecutivo britannico."
     },
     {
@@ -2492,7 +2659,11 @@
       "raw_publishers": [
         "Governo britannico",
         "Prime Minister's Office, 10 Downing Street",
-        "UK Government"
+        "UK Government",
+        "UK Government (FCDO / GOV.UK)",
+        "UK Government (FCDO / Home Office / PM)",
+        "UK Government (FCO / NCSC)",
+        "UK Government (GOV.UK)"
       ],
       "owner_group": "Governo del Regno Unito",
       "ownership_status": "institutional",
@@ -2506,21 +2677,30 @@
         "WEB-EXT-193",
         "WEB-EXT-254",
         "WEB-EXT-267",
-        "WEB-EXT-268"
+        "WEB-EXT-268",
+        "WEB-EXT-306",
+        "WEB-EXT-309",
+        "WEB-EXT-313",
+        "WEB-EXT-314",
+        "WEB-EXT-330",
+        "WEB-EXT-338"
       ],
       "notes": "Esecutivo del Regno Unito (HM Government), incluso 10 Downing Street."
     },
     {
       "id": "uk-judiciary",
       "normalized_name": "Judiciary of England and Wales",
-      "raw_publishers": ["Judiciary of England and Wales"],
+      "raw_publishers": [
+        "Central Criminal Court (Judiciary of England and Wales)",
+        "Judiciary of England and Wales"
+      ],
       "owner_group": "Potere giudiziario del Regno Unito",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://www.judiciary.uk/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-176"],
+      "source_ids": ["WEB-EXT-176", "WEB-EXT-312"],
       "notes": "Magistratura indipendente di Inghilterra e Galles (sentenze e motivazioni giudiziarie)."
     },
     {
@@ -2585,7 +2765,7 @@
       "ownership_source": "https://news.un.org/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-162"],
+      "source_ids": ["WEB-EXT-162", "WEB-EXT-352"],
       "notes": "Servizio giornalistico ufficiale del Dipartimento della Comunicazione globale delle Nazioni Unite."
     },
     {
@@ -2685,6 +2865,8 @@
       "raw_publishers": [
         "Dipartimento del Tesoro degli Stati Uniti",
         "OFAC",
+        "OFAC (U.S. Department of the Treasury)",
+        "U.S. Department of the Treasury",
         "US Department of the Treasury",
         "US Treasury OFAC"
       ],
@@ -2701,21 +2883,28 @@
         "WEB-EXT-160",
         "WEB-EXT-161",
         "WEB-EXT-256",
-        "WEB-EXT-257"
+        "WEB-EXT-257",
+        "WEB-EXT-307",
+        "WEB-EXT-308",
+        "WEB-EXT-310",
+        "WEB-EXT-311",
+        "WEB-EXT-333",
+        "WEB-EXT-335",
+        "WEB-EXT-351"
       ],
       "notes": "Dipartimento del Tesoro degli Stati Uniti e relativo Office of Foreign Assets Control (OFAC)."
     },
     {
       "id": "us-white-house",
       "normalized_name": "Casa Bianca (White House)",
-      "raw_publishers": ["Casa Bianca"],
+      "raw_publishers": ["Casa Bianca", "The White House"],
       "owner_group": "Governo degli Stati Uniti",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://www.whitehouse.gov/",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["F06", "F19", "P09", "P10", "WEB-EXT-211", "WEB-EXT-225"],
+      "source_ids": ["F06", "F19", "P09", "P10", "WEB-EXT-211", "WEB-EXT-225", "WEB-EXT-389"],
       "notes": "Ufficio esecutivo del Presidente degli Stati Uniti."
     },
     {
