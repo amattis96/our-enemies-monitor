@@ -1,6 +1,8 @@
 {
   "id": "R1",
-  "status": "claimed",
+  "status": "in_review",
   "agent": "gemini",
-  "updated_at": "2026-12-30T17:41:34.869Z"
+  "pr": 260,
+  "head": "2bc30f152480feb70986f92b8d1a76a90a5f1a59",
+  "updated_at": "2026-12-30T17:45:48.911Z"
 }
