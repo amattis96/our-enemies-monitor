@@ -323,6 +323,13 @@ const jsonLd = [
     margin: 0;
     overflow-wrap: anywhere;
   }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .event-facts dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-5);
+      width: 100%;
+    }
+  }
   .event-facts dt {
     margin-bottom: 0.2rem;
     font: 600 var(--text-micro) / 1.4 var(--font-mono);

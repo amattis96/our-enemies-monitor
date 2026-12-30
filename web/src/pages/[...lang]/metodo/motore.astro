@@ -49,7 +49,7 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
       )}
     </p>
     <div class="table-wrap mt-4">
-      <table>
+      <table class="stack">
         <thead>
           <tr>
             <th scope="col">{c("Ruolo", "Role")}</th>
@@ -61,8 +61,8 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
           {manifest.roles.map((role) => (
             <tr>
               <td><strong>{role.label[lang]}</strong></td>
-              <td>{role.responsibilities[lang]}</td>
-              <td>
+              <td data-label={c("Responsabilità", "Responsibilities")}>{role.responsibilities[lang]}</td>
+              <td data-label={c("Può impostare «Rivisto»", "Can set «Reviewed»")}>
                 {role.can_set_human_reviewed
                   ? c("Sì (solo titolare umano)", "Yes (human maintainer only)")
                   : c("No", "No")}
@@ -110,7 +110,7 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
 
   <section class="mt-8">
     <h2>{c("Significato di «Verificato da IA» e «Rivisto»", "Meaning of «AI Verified» and «Reviewed»")}</h2>
-    <div class="grid gap-4 md:grid-cols-2 mt-4 max-w-4xl">
+    <div class="grid gap-4 md:grid-cols-2 mt-4">
       <div class="card">
         <h3>{c("Verificato da IA (ai_verified)", "AI Verified (ai_verified)")}</h3>
         <p>
@@ -134,7 +134,7 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
 
   <section class="mt-8">
     <h2>{c("Metodi registrati", "Registered methods")}</h2>
-    <div class="grid gap-4 mt-4 max-w-4xl">
+    <div class="grid gap-4 mt-4">
       {manifest.methods.map((method) => (
         <article class="card">
           <p class="meta">
@@ -159,7 +159,7 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
   <section class="mt-8">
     <h2>{c("Cadenze e modelli dichiarati", "Declared cadences and models")}</h2>
     <div class="table-wrap mt-4">
-      <table>
+      <table class="stack">
         <thead>
           <tr>
             <th scope="col">{c("Attività", "Task")}</th>
@@ -172,9 +172,9 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
           {cadences.map((cadence) => (
             <tr>
               <td class="font-mono">{cadence.task_id}</td>
-              <td>{cadence.role}</td>
-              <td>{cadence.label[lang]}{cadence.rule ? ` (${cadence.timezone})` : ""}</td>
-              <td>{CADENCE_STATUS_LABELS[cadence.status][lang]}</td>
+              <td data-label={c("Ruolo", "Role")}>{cadence.role}</td>
+              <td data-label={c("Pianificazione", "Schedule")}>{cadence.label[lang]}{cadence.rule ? ` (${cadence.timezone})` : ""}</td>
+              <td data-label={c("Stato", "Status")}>{CADENCE_STATUS_LABELS[cadence.status][lang]}</td>
             </tr>
           ))}
         </tbody>

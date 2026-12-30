@@ -1,0 +1,22 @@
+---
+import { BUCKETS } from "../lib/map.ts";
+
+// A country as one tile: ISO code on the colour the map gives to its events.
+interface Props {
+  code: string;
+  name: string;
+  events: number;
+  href: string;
+  meta: string;
+}
+const { code, name, events, href, meta } = Astro.props;
+const step = BUCKETS.findIndex((b) => events >= b.min && events <= b.max);
+const fill = BUCKETS[step]?.color ?? "var(--paper-sunken)";
+// The two strongest steps need the surface colour for the code to stay readable.
+const ink = step >= 2 ? "var(--paper-raised)" : "var(--ink)";
+---
+
+<a class="card tile" href={href}>
+  <span class="medal medal-code" style={`--medal:${fill};--medal-ink:${ink}`} aria-hidden="true">{code}</span>
+  <span class="tile-text">{name}<span class="tile-meta">{meta}</span></span>
+</a>

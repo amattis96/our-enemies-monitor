@@ -13,9 +13,11 @@ import AiNotice from "../../../components/AiNotice.astro";
 import ArticleBacklinks from "../../../components/ArticleBacklinks.astro";
 import CiteThisPage from "../../../components/CiteThisPage.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
+import Icon from "../../../components/Icon.astro";
 import InferencePath from "../../../components/InferencePath.astro";
 import NodeLink from "../../../components/NodeLink.astro";
 import RecordFooter from "../../../components/RecordFooter.astro";
+import RecordTiles from "../../../components/RecordTiles.astro";
 import SourceRefs from "../../../components/SourceRefs.astro";
 import T from "../../../components/T.astro";
 import TranslationNotice from "../../../components/TranslationNotice.astro";
@@ -52,57 +54,42 @@ const jsonLd = [
   <header class="page-head">
     <p class="kicker flex flex-wrap items-center gap-2">
       <a href={href("hypotheses/", lang)}>{c("Ipotesi", "Hypotheses")}</a> / {h.id}
-      <EvidenceStamp level="E5" lang={lang} />
     </p>
     <h1><T text={h.question} lang={lang} /></h1>
+    <p><EvidenceStamp level="E5" lang={lang} /></p>
   </header>
   <TranslationNotice review={h.review} lang={lang} />
   <AiNotice status={h.review.status} record={h} lang={lang} />
-  <div class="notice max-w-3xl">
+  <div class="notice">
     {c("Ipotesi aperta (E5): non è un fatto accertato né una relazione documentata.", "Open hypothesis (E5): not an established fact nor a documented relationship.")}
+    {h.review.status === "imported_unreviewed" && <>{" "}{c("Baseline provvisoria: gli aggiornamenti non revisionati non sono mostrati; i collegamenti riguardano solo eventi pubblici.", "Provisional baseline: unreviewed updates are not shown; links cover public events only.")}</>}
   </div>
-  {h.review.status === "imported_unreviewed" && <p class="notice max-w-3xl">{c("Baseline provvisoria: gli aggiornamenti non revisionati non sono mostrati; i collegamenti riguardano solo eventi pubblici.", "Provisional baseline: unreviewed updates are not shown; links include only public events.")}</p>}
-  <dl class="grid gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr] max-w-3xl">
-    <dt class="font-semibold">{c("Soggetti", "Subjects")}</dt>
-    <dd><NodeLink id={h.subject} lang={lang} /> · <NodeLink id={h.object} lang={lang} /></dd>
-    <dt class="font-semibold">{c("Tipo di ipotesi", "Hypothesis type")}</dt>
-    <dd lang="it">{formatPredicate(h.hypothesis_type)}</dd>
-    <dt class="font-semibold">{c("Limite attuale", "Current limit")}</dt>
-    <dd><T text={h.current_limit} lang={lang} /></dd>
-    <dt class="font-semibold">{c("Prove necessarie", "Evidence needed")}</dt>
-    <dd><T text={h.evidence_needed} lang={lang} /></dd>
-    <dt class="font-semibold">{c("Priorità", "Priority")}</dt>
-    <dd>{PRIORITY_LABELS[h.priority][lang]}</dd>
-    <dt class="font-semibold">{c("Stato", "Status")}</dt>
-    <dd>{HYPOTHESIS_STATUS_LABELS[h.status][lang]}</dd>
-    {
-      h.events.length > 0 && (
-        <>
-          <dt class="font-semibold">{c("Eventi collegati", "Linked events")}</dt>
-          <dd>
-            <ul>
-              {h.events.map((id) => (
-                <li><NodeLink id={id} lang={lang} /></li>
-              ))}
-            </ul>
-          </dd>
-        </>
-      )
-    }
-    {
-      h.external_url && (
-        <>
-          <dt class="font-semibold">{c("Riferimento esterno", "External reference")}</dt>
-          <dd><a href={h.external_url} rel="noopener">{h.external_url}</a></dd>
-        </>
-      )
-    }
-    <dt class="font-semibold">{c("Fonti del corpus", "Corpus sources")}</dt>
-    <dd><SourceRefs ids={h.sources} lang={lang} /></dd>
-  </dl>
-  <p class="max-w-3xl">
-    <a href={href(`trace/${h.id}/`, lang)}>{c("Apri il tracciato fra i due soggetti", "Open the trace between the two subjects")}</a>
-  </p>
+  <section class="card record-facts" aria-label={c("Scheda dell'ipotesi", "Hypothesis record")}>
+    <dl class="facts facts-2">
+      <div class="fact-wide">
+        <dt>{c("Soggetti", "Subjects")}</dt>
+        <dd class="flex flex-wrap gap-2"><NodeLink id={h.subject} lang={lang} /> <NodeLink id={h.object} lang={lang} /></dd>
+      </div>
+      <div><dt>{c("Limite attuale", "Current limit")}</dt><dd><T text={h.current_limit} lang={lang} /></dd></div>
+      <div><dt>{c("Prove necessarie", "Evidence needed")}</dt><dd><T text={h.evidence_needed} lang={lang} /></dd></div>
+      <div><dt>{c("Stato", "Status")}</dt><dd>{HYPOTHESIS_STATUS_LABELS[h.status][lang]}</dd></div>
+      <div><dt>{c("Priorità", "Priority")}</dt><dd>{PRIORITY_LABELS[h.priority][lang]}</dd></div>
+      <div><dt>{c("Tipo di ipotesi", "Hypothesis type")}</dt><dd lang="it">{formatPredicate(h.hypothesis_type)}</dd></div>
+      <div><dt>{c("Fonti del corpus", "Corpus sources")}</dt><dd><SourceRefs ids={h.sources} lang={lang} /></dd></div>
+    </dl>
+    <p class="action-list">
+      <a class="btn btn-soft" href={href(`trace/${h.id}/`, lang)}><Icon name="nav-network" />{c("Tracciato fra i due soggetti", "Trace between the two subjects")}</a>
+      {h.external_url && <a class="btn btn-soft" href={h.external_url} rel="noopener"><Icon name="ui-external" />{c("Riferimento esterno", "External reference")}: {new URL(h.external_url).hostname.replace(/^www\./, "")}</a>}
+    </p>
+  </section>
+  {
+    h.events.length > 0 && (
+      <section>
+        <h2 class="section-title">{c("Eventi collegati", "Linked events")}</h2>
+        <RecordTiles ids={h.events} lang={lang} />
+      </section>
+    )
+  }
   <InferencePath annotations={annotationsFor(audit, h.id)} forbidden={forbiddenFor(audit, h.id)} lang={lang} />
   <CiteThisPage title={`${c("Ipotesi", "Hypothesis")} ${h.id}`} url={pageUrl} lang={lang} id={h.id} />
 

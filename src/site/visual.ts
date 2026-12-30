@@ -80,6 +80,25 @@ export const COLLECTION_ICON: Record<Collection, string> = {
   methodology: "nav-methodology",
 };
 
+/** What each exposure is about, as a sign of the card; a new record gets the generic one. */
+const EXPOSURE_ICON: Readonly<Record<string, string>> = {
+  "X-001": "dep-container",
+  "X-002": "dep-refinery",
+  "X-003": "dep-magnet",
+  "X-004": "dep-mine",
+  "X-005": "dep-crystal",
+  "X-006": "dep-battery",
+  "X-007": "dep-layers",
+  "X-008": "dep-pill",
+  "X-009": "dep-chip",
+  "X-010": "rel-financial",
+  "X-011": "dep-flame",
+  "X-012": "dep-tanker",
+  "X-013": "dep-satellite",
+  "X-014": "dep-port",
+};
+export const exposureIcon = (id: string): string => EXPOSURE_ICON[id] ?? "nav-dependencies";
+
 /** Display order of relation groups in legends and filters. */
 export const RELATION_GROUP_ORDER: RelationGroup[] = [
   "security_intelligence",
@@ -146,6 +165,8 @@ export function referencedIcons(themes: readonly Theme[]): string[] {
     ...Object.values(RELATION_GROUP_ICON),
     ...Object.values(EVIDENCE_ICON),
     ...Object.values(REVIEW_ICON),
+    ...Object.values(COLLECTION_ICON),
+    ...Object.values(EXPOSURE_ICON),
   ];
 }
 

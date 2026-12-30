@@ -44,7 +44,7 @@ const ev = dossier.event;
     <p class="meta">
       {dossier.id} · {formatPartialDate(ev.date.start, lang)}{ev.evidence_level ? ` · ${ev.evidence_level}` : ""} · {REVIEW_STATUS_LABELS[ev.review.status][lang]}
     </p>
-    <div class="notice max-w-3xl mt-4">
+    <div class="notice mt-4">
       {choose(lang, dossier.caveat.it, dossier.caveat.en)}
     </div>
 

@@ -1,0 +1,227 @@
+---
+import type { Language } from "../../../src/model/index.ts";
+import { choose } from "../../../src/site/i18n.ts";
+import Icon from "./Icon.astro";
+
+// Search, order and type filter of an archive list. It works on the sections of
+// the same page marked [data-group], whose <li> carry data-name, data-id,
+// data-links and data-initial. Sections stay short until they are opened; with
+// no JavaScript every record is listed.
+interface Props {
+  lang: Language;
+  id: string;
+  label: string;
+  placeholder: string;
+  groups: { id: string; label: string; icon: string; count: number }[];
+  sortLinks?: boolean;
+}
+const { lang, id, label, placeholder, groups, sortLinks = false } = Astro.props;
+const c = (it: string, en: string) => choose(lang, it, en);
+---
+
+<div class="archive-filter" data-archive-filter>
+  <div class="archive-bar">
+    <label class="archive-search">
+      <span class="sr-only">{label}</span>
+      <Icon name="nav-search" />
+      <input type="search" id={id} placeholder={placeholder} autocomplete="off" data-archive-q />
+    </label>
+    {sortLinks && (
+      <div class="seg" role="group" aria-label={c("Ordina", "Sort")}>
+        <button type="button" data-archive-sort="links" aria-pressed="true">{c("Più relazioni", "Most relationships")}</button>
+        <button type="button" data-archive-sort="name" aria-pressed="false">A–Z</button>
+      </div>
+    )}
+  </div>
+  <div class:list={["archive-kinds", groups.length === 4 && "is-even"]} role="group" aria-label={c("Filtra per tipo", "Filter by type")}>
+    {groups.map((g) => (
+      <button type="button" class="card archive-kind" data-archive-kind={g.id} aria-pressed="false">
+        <Icon name={g.icon} />
+        <span class="archive-kind-text"><b>{g.count}</b>{g.label}</span>
+      </button>
+    ))}
+  </div>
+  <slot />
+  <p class="meta" role="status" data-archive-status data-none={c("Nessun risultato. Prova con un nome più breve o togli i filtri.", "No results. Try a shorter name or clear the filters.")} data-some={c("risultati", "results")}></p>
+</div>
+<noscript><style is:inline>[data-group] li[hidden], [data-group] li.is-beyond { display: block; } .archive-filter, [data-more] { display: none; }</style></noscript>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-archive-filter]");
+    if (!root) return;
+    const start = () => {
+      const q = root.querySelector("[data-archive-q]");
+      const status = root.querySelector("[data-archive-status]");
+      const kinds = [...root.querySelectorAll("[data-archive-kind]")];
+      const letters = [...root.querySelectorAll("[data-alpha]")];
+      const sorters = [...root.querySelectorAll("[data-archive-sort]")];
+      const sections = [...document.querySelectorAll("[data-group]")];
+      const opened = new Set();
+      let kind = "";
+      let letter = "";
+      let order = "";
+      const press = (buttons, on) => {
+        for (const b of buttons) b.setAttribute("aria-pressed", String(on(b)));
+      };
+      const fold = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+      const apply = () => {
+        const query = fold(q?.value.trim() ?? "");
+        const searching = Boolean(query || letter);
+        let total = 0;
+        for (const section of sections) {
+          const list = section.querySelector("ul");
+          const items = [...list.children];
+          if (order) {
+            const byName = (a, b) => a.dataset.name.localeCompare(b.dataset.name);
+            items.sort((a, b) => (order === "links" ? Number(b.dataset.links) - Number(a.dataset.links) || byName(a, b) : byName(a, b)));
+            list.append(...items);
+          }
+          const limit = searching || opened.has(section.id) ? Number.POSITIVE_INFINITY : Number(section.dataset.limit);
+          let shown = 0;
+          for (const li of items) {
+            const match =
+              (!query || fold(li.dataset.name).includes(query) || li.dataset.id.includes(query)) &&
+              (!letter || li.dataset.initial === letter);
+            if (match) shown++;
+            li.hidden = !match;
+            li.classList.toggle("is-beyond", match && shown > limit);
+          }
+          section.hidden = shown === 0 || Boolean(kind && kind !== section.id);
+          if (!section.hidden) total += shown;
+          const more = section.querySelector("[data-more]");
+          if (more) more.hidden = searching || opened.has(section.id) || shown <= limit;
+        }
+        if (status) status.textContent = total === 0 ? status.dataset.none : searching ? `${total} ${status.dataset.some}` : "";
+      };
+      const choose = (value) => {
+        kind = value;
+        press(kinds, (b) => b.dataset.archiveKind === kind);
+        apply();
+      };
+      q?.addEventListener("input", apply);
+      for (const b of kinds) b.addEventListener("click", () => choose(kind === b.dataset.archiveKind ? "" : b.dataset.archiveKind));
+      for (const b of letters) {
+        b.addEventListener("click", () => {
+          letter = b.dataset.alpha;
+          press(letters, (x) => x === b);
+          apply();
+        });
+      }
+      for (const b of sorters) {
+        b.addEventListener("click", () => {
+          order = b.dataset.archiveSort;
+          press(sorters, (x) => x === b);
+          apply();
+        });
+      }
+      for (const section of sections) {
+        section.querySelector("[data-more]")?.addEventListener("click", () => {
+          const first = section.querySelector("li.is-beyond a");
+          opened.add(section.id);
+          apply();
+          first?.focus({ preventScroll: true });
+        });
+      }
+      const fromHash = location.hash.slice(1);
+      if (kinds.some((b) => b.dataset.archiveKind === fromHash)) choose(fromHash);
+      else apply();
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  })();
+</script>
+
+<style>
+  .archive-filter {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-5) 0 var(--space-6);
+  }
+  .archive-filter > p {
+    margin: 0;
+  }
+  .archive-filter > p:empty {
+    display: none;
+  }
+  .archive-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .archive-search {
+    position: relative;
+    flex: 1 1 16rem;
+  }
+  .archive-search :global(.icon) {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  .archive-search input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 0.9rem 0 2.6rem;
+    /* 16px: smaller text makes iOS zoom the page on focus. */
+    font-size: 1rem;
+  }
+  .archive-kinds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .archive-kinds {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 640px) {
+    .archive-kinds.is-even {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .archive-kinds {
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+  }
+  .archive-kind {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .archive-kind :global(.icon) {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--ink-2);
+  }
+  .archive-kind:hover {
+    border-color: var(--ink-3);
+  }
+  .archive-kind[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--paper-sunken);
+  }
+  .archive-kind-text {
+    display: grid;
+    min-width: 0;
+    color: var(--ink-2);
+    font: 500 var(--text-xs) / 1.3 var(--font-sans);
+  }
+  .archive-kind b {
+    color: var(--ink);
+    font: 600 var(--text-xl) / 1.1 var(--font-serif);
+    font-variant-numeric: lining-nums;
+  }
+  :global([data-group] li.is-beyond) {
+    display: none;
+  }
+</style>

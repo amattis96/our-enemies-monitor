@@ -10,7 +10,9 @@ import ArchiveTabs from "../../../components/ArchiveTabs.astro";
 import CollectionMark from "../../../components/CollectionMark.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import GlossaryTerm from "../../../components/GlossaryTerm.astro";
+import Icon from "../../../components/Icon.astro";
 import NodeLink from "../../../components/NodeLink.astro";
+import StatusLabel from "../../../components/StatusLabel.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
 import { collectionExports } from "../../../lib/exports.ts";
@@ -34,7 +36,7 @@ const groups = HYPOTHESIS_PRIORITIES.map((priority) => ({
     <h1><CollectionMark name="hypotheses" />{c("Registro delle ipotesi aperte", "Register of open hypotheses")}</h1>
     <ExportMenu label={ui(lang).exportLabel} groups={[{ title: c("Ipotesi E5: domande, non fatti", "E5 hypotheses: questions, not facts"), items: collectionExports("hypotheses", c("Tutte le ipotesi pubblicate", "All published hypotheses"), lang) }]} />
   </div>
-  <div class="notice max-w-3xl">
+  <div class="notice">
     {c(
       "Domande investigative falsificabili, non relazioni accertate",
       "Falsifiable investigative questions, not established relationships",
@@ -42,62 +44,81 @@ const groups = HYPOTHESIS_PRIORITIES.map((priority) => ({
     {c(
       "Un'ipotesi prioritaria non diventa vera per la sua priorità. Può essere promossa a relazione solo con una fonte primaria e la verifica di due fornitori di IA diversi.",
       "A priority hypothesis does not become true because of its priority. It can be promoted to a relationship only with a primary source and the check of two different AI providers.",
-    )}{" "}
-    <a href={href("network/hypotheses/", lang)}>{c("Grafo esplorativo", "Exploratory graph")}</a>
-    · <a href={href("trace/", lang)}>{c("Tracciati", "Traces")}</a>.
+    )}
   </div>
+  <p class="action-list">
+    <a class="btn btn-soft" href={href("network/hypotheses/", lang)}><Icon name="nav-network" />{c("Grafo esplorativo", "Exploratory graph")}</a>
+    <a class="btn btn-soft" href={href("trace/", lang)}><Icon name="nav-changes" />{c("Tracciati", "Traces")}</a>
+  </p>
   {
     groups.map((g) => (
       <section>
-        <h2>{c("Priorità", "Priority")}: {PRIORITY_LABELS[g.priority][lang].toLowerCase()} ({g.items.length})</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{c("Domanda investigativa", "Investigative question")}</th>
-                <th scope="col">{c("Soggetti", "Subjects")}</th>
-                <th scope="col">{c("Stato, verifica e prove necessarie", "Status, verification and evidence needed")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {g.items.map((h) => {
-                const trace = tracesById.get(h.id);
-                const lastNote = h.review.notes.at(-1);
-                return (
-                  <tr>
-                    <td>
-                      <a href={href(`hypotheses/${h.id}/`, lang)} title={`${h.id}`}>
-                        <T text={h.question} lang={lang} />
-                      </a>
-                      <div class="meta font-mono">{h.id}</div>
-                    </td>
-                    <td><NodeLink id={h.subject} lang={lang} /> · <NodeLink id={h.object} lang={lang} /></td>
-                    <td>
-                      <div><strong>{HYPOTHESIS_STATUS_LABELS[h.status][lang]}</strong></div>
-                      <div class="meta">
-                        {c("Verifica:", "Verification:")} {REVIEW_STATUS_LABELS[h.review.status][lang]}
-                        {lastNote ? ` · ${lastNote}` : ""}
-                      </div>
-                      <div class="meta">
-                        {c("Prove necessarie:", "Evidence needed:")}{" "}
-                        <T text={h.evidence_needed} lang={lang} />
-                      </div>
-                      {trace && (
-                        <div class="meta">
-                          <a href={href(`trace/${h.id}/`, lang)}>
-                            {c("Tracciato collegato", "Linked trace")} ({trace.steps.length}{" "}
-                            {trace.steps.length === 1 ? c("passaggio", "step") : c("passaggi", "steps")})
-                          </a>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <h2>{c("Priorità", "Priority")} {PRIORITY_LABELS[g.priority][lang].toLowerCase()} <span class="hyp-count">{g.items.length}</span></h2>
+        <ul class="hyp-cards">
+          {g.items.map((h) => {
+            const trace = tracesById.get(h.id);
+            const lastNote = h.review.notes.at(-1);
+            return (
+              <li class="card hyp-card">
+                <p class="hyp-status"><StatusLabel icon="ev-e5">{HYPOTHESIS_STATUS_LABELS[h.status][lang]}</StatusLabel></p>
+                <h3><a class="card-link" href={href(`hypotheses/${h.id}/`, lang)} title={h.id}><T text={h.question} lang={lang} /></a></h3>
+                <p class="hyp-subjects"><NodeLink id={h.subject} lang={lang} /> <NodeLink id={h.object} lang={lang} /></p>
+                <dl class="facts">
+                  <div><dt>{c("Prove necessarie", "Evidence needed")}</dt><dd><T text={h.evidence_needed} lang={lang} /></dd></div>
+                  <div>
+                    <dt>{c("Verifica", "Verification")}</dt>
+                    <dd>{REVIEW_STATUS_LABELS[h.review.status][lang]}{lastNote ? ` · ${lastNote}` : ""}</dd>
+                  </div>
+                </dl>
+                {trace && (
+                  <a class="btn btn-soft hyp-trace" href={href(`trace/${h.id}/`, lang)}>
+                    {c("Tracciato collegato", "Linked trace")} ({trace.steps.length}{" "}
+                    {trace.steps.length === 1 ? c("passaggio", "step") : c("passaggi", "steps")})
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
     ))
   }
 </Base>
+
+<style>
+  .hyp-count {
+    margin-left: var(--space-1);
+    color: var(--ink-3);
+    font: 500 var(--text-base) / 1 var(--font-sans);
+  }
+  .hyp-cards {
+    display: grid;
+    gap: var(--space-grid);
+    margin-top: var(--space-4);
+  }
+  @media (min-width: 760px) {
+    .hyp-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .hyp-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-5);
+    overflow-wrap: anywhere;
+  }
+  .hyp-card > :is(p, h3) {
+    margin: 0;
+  }
+  .hyp-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .hyp-trace {
+    margin-top: auto;
+  }
+</style>
