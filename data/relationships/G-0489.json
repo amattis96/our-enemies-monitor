@@ -1,0 +1,29 @@
+{
+  "id": "G-0489",
+  "subject": "EU",
+  "predicate": "HA_TENUTO_COLLOQUIO_BILATERALE_CON",
+  "object": "CN",
+  "relation_class": "diplomacy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-071"
+  ],
+  "valid_from": "2026-12-13",
+  "valid_to": null,
+  "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/read_26_2818/READ_26_2818_EN.pdf",
+  "caveat": {
+    "it": "Colloquio bilaterale a margine del G20 di Miami documentato dai resoconti ufficiali UE e cinese; incontro diplomatico privo di accordi vincolanti."
+  },
+  "sources": [
+    "WEB-EXT-206",
+    "WEB-EXT-207"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-071 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}
