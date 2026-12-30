@@ -3,7 +3,7 @@
   "record_type": "event",
   "timeline_status": "pending_integration",
   "date": {
-    "start": "2026-12-24",
+    "start": "2026-12-23",
     "end": null,
     "precision": "day"
   },
@@ -11,7 +11,7 @@
     "it": "Otto Paesi europei non-UE si allineano alle sanzioni cyber UE del 14 dicembre 2026"
   },
   "description": {
-    "it": "Tra il 23 e il 24 dicembre 2026 otto Paesi europei non appartenenti all'UE (Ucraina, Norvegia, Islanda, Moldova, Albania, Bosnia-Erzegovina, Montenegro e Macedonia del Nord) si sono allineati alle misure restrittive cyber adottate dal Consiglio UE il 14 dicembre 2026."
+    "it": "Con una dichiarazione dell'Alto rappresentante datata 23 dicembre 2026, l'UE ha reso noto che otto Paesi europei non appartenenti all'Unione (Ucraina, Norvegia, Islanda, Moldova, Albania, Bosnia-Erzegovina, Montenegro e Macedonia del Nord) si allineano alle misure restrittive cyber adottate dal Consiglio UE il 14 dicembre 2026."
   },
   "category": null,
   "themes": [
@@ -24,7 +24,7 @@
   },
   "places": [],
   "evidence_note": {
-    "it": "Tre testate indipendenti riaperte HTTP 200 il 30 dicembre 2026 riferiscono l'allineamento di otto Paesi partner alle sanzioni cyber UE del 14 dicembre; pagina Consilium HTTP 403."
+    "it": "Tre testate riaperte il 30 dicembre 2026 riferiscono l'allineamento di otto Paesi partner alle sanzioni cyber UE del 14 dicembre. Il 23 dicembre è la data della dichiarazione dell'Alto rappresentante (decisione PESC 2026/2747); il 24 è quella degli articoli. La pagina del Consiglio risponde HTTP 403: la data risulta dal suo indirizzo e dai motori di ricerca, non da una lettura diretta."
   },
   "evidence_level": "E2",
   "publisher": "The Brussels Times",
@@ -42,7 +42,8 @@
       "[ingest S49 OEM-20261224-001] OEM-20261224-001 (S49). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-24; the date is that of the conduct.",
       "Contrary evidence and uncertainty: L'allineamento politico richiede attuazione nazionale nei singoli ordinamenti; nessuna nuova designazione individuale aggiunta in questo record.",
-      "Sidecar note: Candidate only. Systematic coverage sweep 2026-12-04 to 2026-12-29 closing the 23-24 December gap."
+      "Sidecar note: Candidate only. Systematic coverage sweep 2026-12-04 to 2026-12-29 closing the 23-24 December gap.",
+      "[correction 2026-12-30] Event date moved from 2026-12-24 (press publication) to 2026-12-23 (date of the statement by the High Representative on behalf of the EU). This supersedes the date in the earlier note. Basis: search results for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/ and https://euagenda.eu/news/958754. Both pages returned HTTP 403 to the editor's client: the primary page must be read before any release."
     ]
   },
   "provenance": []
