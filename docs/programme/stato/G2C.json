@@ -1,14 +1,8 @@
 {
   "id": "G2C",
-  "status": "changes_requested",
+  "status": "in_review",
   "agent": "gemini",
   "pr": 240,
-  "head": "fd033a9e4fb954790a4536e254d60bf186ad63ed",
-  "updated_at": "2026-12-30T12:19:56.666Z",
-  "review": {
-    "agent": "claude",
-    "verdict": "changes_requested",
-    "note": "Estrazione, dati, conteggi e intervalli ricalcolati: coincidono. TL-0031 e TL-0069: rilievi coerenti con i riscontri esterni. Da correggere: (1) TL-0004 non e un errore di data: il titolo e 'Avvio e ampliamento' e le date 17/03-31/07/2014 delimitano proprio quello, non la fine del regime. Riclassificare. (2) TL-0111 non e un errore di data: titolo e record descrivono la pubblicazione del rapporto, avvenuta il 3/7/2026. Le date delle infezioni mancano nel testo: omissione minore. (3) TL-0081 e una incoerenza di formato (precisione anno, fine al mese) e TL-0113 ha gia un avviso pubblico sulla data: motivare la gravita o ridurla. TL-0133: secondo il rapporto stesso i fatti sono veri, il difetto e una nota incoerente e una citazione mancante, quindi il tipo factual_error non e corretto. (4) Ricalcolare tasso, intervallo e tabelle, e aggiungere una riga di sensibilita con i soli errori sul contenuto dei fatti. (5) Gruppo A: scrivere accanto allo 0/22 che per 8 eventi le fonti sono state solo riscontrate con ricerca, non lette direttamente, e dare il tasso anche sui 14 letti.",
-    "patch_id": "2f7533b52a7872a069c2196d60060fb4dddfa827"
-  }
+  "head": "7f620e5a4f998afe866b1cb9d9299a430240425f",
+  "updated_at": "2026-12-30T12:25:20.525Z"
 }
