@@ -1,5 +1,9 @@
 ---
 import {
+  type ConcentrationResult,
+  loadEurostatGasSeries,
+} from "../../../../src/dependencies/concentration.ts";
+import {
   CHAIN_GAPS,
   EXPOSURE_GROUP_LABELS,
   exposureGroupViews,
@@ -21,6 +25,26 @@ const exposures = getModel().dataset.exposures;
 const groups = exposureGroupViews(exposures);
 const noPeriod = c("periodo non indicato dalla fonte", "period not stated by the source");
 const repo = "https://github.com/amattis96/our-enemies-monitor/blob/main/data/exposures";
+const gasSeries = loadEurostatGasSeries();
+const latestPeriod = gasSeries.periods.at(-1) ?? "2024";
+const latestObs = gasSeries.observations.filter((o) => o.period === latestPeriod);
+const fmtNum = (n: number, digits = 2) =>
+  new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-US", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(n);
+const fmtInt = (n: number) =>
+  new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-US", {
+    maximumFractionDigits: 0,
+  }).format(n);
+const fmtHhi = (r: ConcentrationResult) =>
+  r.unknownMaterial ? `${fmtNum(r.hhiMin)}–${fmtNum(r.hhiMax)}` : fmtNum(r.hhiMin);
+const fmtEff = (r: ConcentrationResult) => {
+  if (r.effectiveSuppliersMin === null || r.effectiveSuppliersMax === null) return "—";
+  return r.unknownMaterial
+    ? `${fmtNum(r.effectiveSuppliersMin, 1)}–${fmtNum(r.effectiveSuppliersMax, 1)}`
+    : fmtNum(r.effectiveSuppliersMin, 1);
+};
 ---
 
 <Base title={ui(lang).navDependencies} lang={lang} description={c("Esposizioni strategiche quantificate dell'Europa, con denominatori e periodi.", "Europe's quantified strategic exposures, with denominators and periods.")} searchable>
@@ -111,6 +135,102 @@ const repo = "https://github.com/amattis96/our-enemies-monitor/blob/main/data/ex
       </section>
     )
   }
+
+  <section aria-labelledby="eurostat-gas-title" class="mt-6">
+    <h2 id="eurostat-gas-title" class="section-title">
+      {c("Concentrazione dei fornitori: importazioni di gas (Eurostat, 2021–2024)", "Supplier concentration: natural gas imports (Eurostat, 2021–2024)")}
+    </h2>
+    <div class="max-w-3xl">
+      <div class="notice">
+        {c(
+          "Una concentrazione non è un'intenzione ostile. L'indice HHI (0–1) e i fornitori equivalenti (1/HHI) misurano la struttura statistica delle importazioni dichiarate a Eurostat rispetto al totale (MIO_M3), non la vulnerabilità politica o la coercizione.",
+          "A concentration is not a hostile intent. The HHI index (0–1) and effective suppliers (1/HHI) measure the statistical structure of imports reported to Eurostat against total volume (MIO_M3), not political vulnerability or coercion.",
+        )}
+      </div>
+      <p class="meta text-sm mt-3">
+        <strong>{c("Gruppo economico", "Economic group")}:</strong> {gasSeries.receipt.economic_group_basis[lang]}
+        {" "}<strong>{c("Quota ignota", "Unknown share")}:</strong> {gasSeries.receipt.unknown_share_basis[lang]}
+      </p>
+    </div>
+
+    <figure class="card mt-4" aria-labelledby="hhi-chart-title">
+      <figcaption id="hhi-chart-title" class="kicker mb-3">
+        {c(`Indice HHI per Paese nel ${latestPeriod} (intervallo se quota ignota ≥ 5%)`, `HHI index by country in ${latestPeriod} (interval when unknown share ≥ 5%)`)}
+      </figcaption>
+      <ul class="hhi-bars">
+        {latestObs.map((obs) => {
+          const r = obs.concentration;
+          const minPct = Math.min(100, r.hhiMin * 100);
+          const spanPct = Math.min(100 - minPct, Math.max(0, (r.hhiMax - r.hhiMin) * 100));
+          return (
+            <li class="hhi-row">
+              <div class="flex flex-wrap justify-between gap-x-3 text-sm">
+                <span>
+                  <strong>{obs.geoLabel[lang]}</strong>{" "}
+                  <span class="meta">({c("quota ignota", "unknown")}: {fmtNum(r.unknownShare * 100, 1)}%)</span>
+                </span>
+                <span class="font-mono">
+                  HHI {fmtHhi(r)} · 1/HHI {fmtEff(r)}
+                </span>
+              </div>
+              <div
+                class="hhi-track"
+                role="img"
+                aria-label={`${obs.geoLabel[lang]} ${latestPeriod}: HHI ${fmtHhi(r)}, 1/HHI ${fmtEff(r)}`}
+              >
+                <div class="hhi-base" style={`width:${minPct.toFixed(1)}%`} />
+                {r.unknownMaterial && spanPct > 0 && (
+                  <div class="hhi-range" style={`left:${minPct.toFixed(1)}%;width:${spanPct.toFixed(1)}%`} />
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </figure>
+
+    <div class="table-wrap mt-4">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{c("Paese", "Country")}</th>
+            <th scope="col">{c("Anno", "Year")}</th>
+            <th scope="col">{c("Totale (MIO_M3)", "Total (MIO_M3)")}</th>
+            <th scope="col">{c("Primo fornitore", "Top supplier")}</th>
+            <th scope="col">{c("Quota ignota", "Unknown share")}</th>
+            <th scope="col">{c("HHI (0–1)", "HHI (0–1)")}</th>
+            <th scope="col">{c("Fornitori eq. (1/HHI)", "Eff. suppliers (1/HHI)")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {gasSeries.observations.map((obs) => {
+            const r = obs.concentration;
+            const top = r.suppliers[0];
+            return (
+              <tr>
+                <td>{obs.geoLabel[lang]}</td>
+                <td class="font-mono">{obs.period}</td>
+                <td class="font-mono">{fmtInt(r.total)}</td>
+                <td>{top ? `${top.label} (${fmtNum(top.share * 100, 1)}%)` : "—"}</td>
+                <td class="font-mono">{fmtNum(r.unknownShare * 100, 1)}%</td>
+                <td class="font-mono">{fmtHhi(r)}</td>
+                <td class="font-mono">{fmtEff(r)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="meta text-sm mt-3">
+      {c("Fonte", "Source")}: {gasSeries.receipt.publisher}, <span class="font-mono">{gasSeries.receipt.dataset}</span>
+      {" "}({c("aggiornamento Eurostat", "Eurostat updated")}: {gasSeries.receipt.eurostat_updated.slice(0, 10)},
+      {" "}{c("acquisizione", "retrieved")}: {gasSeries.receipt.retrieved_at}) ·
+      {" "}<a href={gasSeries.receipt.license_url}>{c("Licenza CC BY 4.0", "CC BY 4.0 license")}</a> ·
+      {" "}<a href={gasSeries.receipt.query_url}>{c("Query API Eurostat", "Eurostat API query")}</a> ·
+      {" "}SHA-256 <code class="font-mono">{gasSeries.receipt.sha256.slice(0, 16)}…</code>
+    </p>
+  </section>
 
   <h2 class="section-title">{c("Schede", "Cards")} ({exposures.length})</h2>
   <ul class="grid gap-4 md:grid-cols-2 mt-4">
@@ -227,6 +347,37 @@ const repo = "https://github.com/amattis96/our-enemies-monitor/blob/main/data/ex
     border-radius: var(--radius-1);
   }
   .meter-target > div {
+    background: repeating-linear-gradient(135deg, var(--ink) 0 3px, transparent 3px 6px);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .hhi-bars {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hhi-row {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .hhi-track {
+    position: relative;
+    height: 0.65rem;
+    background: var(--paper-sunken);
+    border-radius: var(--radius-1);
+    overflow: hidden;
+  }
+  .hhi-base {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--ink);
+    border-radius: var(--radius-1);
+  }
+  .hhi-range {
+    position: absolute;
+    top: 0;
+    bottom: 0;
     background: repeating-linear-gradient(135deg, var(--ink) 0 3px, transparent 3px 6px);
     box-shadow: inset 0 0 0 1px var(--ink);
   }
