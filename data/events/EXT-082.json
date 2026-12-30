@@ -1,7 +1,7 @@
 {
   "id": "EXT-082",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-09",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S36 OEM-20261226-362] OEM-20261226-362 (S36). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-09; the date is that of the conduct.",
       "Contrary evidence and uncertainty: L’adozione del pacchetto da parte della Commissione non equivale all’approvazione legislativa di ogni proposta. Restano da misurare gli effetti sulle dipendenze.",
-      "Sidecar note: DEC26-EVT-016. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-016. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=754b94e8fa2a4d63d0f25bcce5f571df46301251; date=2026-12-30; primary=WEB-EXT-229; crosscheck=WEB-EXT-230; risk=ordinary; basis=The dated Commission release and separate Brussels reporting confirm the DiversifyEU package, diversification instrument, trade defence and ReadyEU proposals; limits=These are Commission proposals. The announcement does not establish final legislative adoption, activation, or reduced dependencies."
     ]
   },
   "provenance": []
