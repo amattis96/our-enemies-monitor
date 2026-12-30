@@ -1,15 +1,18 @@
 {
   "id": "A4",
-  "status": "done",
+  "status": "claimed",
   "agent": "claude",
-  "pr": 247,
-  "head": "852971cc762f4719081626ee5792f40761c4e0b4",
-  "updated_at": "2026-12-30T14:30:36.321Z",
-  "review": {
-    "agent": "gemini",
-    "verdict": "approved",
-    "note": "PR #247 (Part 1 prep, needs_review only) verified on head 852971cc762f4719081626ee5792f40761c4e0b4: CI/check and evidence-diff green; 11 Lane A relationships + WEB-EXT-437..444 only, G-0468 excluded (NONAME057 pending), zero person/provenance/predicate/evidence tampering; reopened 6 source pairs incl. all 3 E2 attributions (G-0467, G-0469, G-0472, G-0476, G-0477, G-0479) confirming caveats/denials/dates. Non-blocking note: G-0469 pairs EEAS+EUR-Lex (both europa.eu, passes current code; watch under A5). Part 2 release PR still needed after merge.",
-    "patch_id": "1ea63308273a9a78f62ffdf13e295533e05c3344"
+  "note": "Riaperto con approvazione del titolare: la PR 247 (preparazione) è unita, manca la PR di rilascio, che richiede una nuova verifica.",
+  "preparation": {
+    "pr": 247,
+    "head": "852971cc762f4719081626ee5792f40761c4e0b4",
+    "review": {
+      "agent": "gemini",
+      "verdict": "approved",
+      "note": "PR #247 (Part 1 prep, needs_review only) verified on head 852971cc762f4719081626ee5792f40761c4e0b4: CI/check and evidence-diff green; 11 Lane A relationships + WEB-EXT-437..444 only, G-0468 excluded (NONAME057 pending), zero person/provenance/predicate/evidence tampering; reopened 6 source pairs incl. all 3 E2 attributions (G-0467, G-0469, G-0472, G-0476, G-0477, G-0479) confirming caveats/denials/dates. Non-blocking note: G-0469 pairs EEAS+EUR-Lex (both europa.eu, passes current code; watch under A5). Part 2 release PR still needed after merge.",
+      "patch_id": "1ea63308273a9a78f62ffdf13e295533e05c3344"
+    },
+    "merge": "2ec823448f4ef12f57707d678e97ef72cedd7980"
   },
-  "merge": "2ec823448f4ef12f57707d678e97ef72cedd7980"
+  "updated_at": "2026-12-30T17:09:51.000Z"
 }
