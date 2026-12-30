@@ -1,0 +1,21 @@
+{
+  "id": "S50",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_50 | Aggiornamento OSINT mirato | 2026-12-30"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_50_Aggiornamento_OSINT_2026-12-30.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S50] Incremental source (coverage 2026-12-26–2026-12-30, created 2026-12-30, baseline S49, commit 16e3e5a81829c02ef67c2207fc81e878cc214b3e), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 3 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
