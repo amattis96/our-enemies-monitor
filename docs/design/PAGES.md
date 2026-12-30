@@ -10,13 +10,18 @@ interaction change. ASCII sketches are desktop; mobile notes follow.
 ## Home — "Osservatorio" (Press)
 
 ```
-┌ dateline: date · edition · data cut-off ● · counts ───────────────────────┐
-│                    (mark)  Our Enemies Monitor                            │
-│        Osservatorio indipendente su interferenze, minacce ibride…         │
+┌ COVER ────────────────────────────────────────────────────────────────────┐
+│ edition · open-source observatory                        ╭ the lens ─     │
+│ Le pressioni sull'Europa, fonte per fonte (h1)           │ Europe under   │
+│ tagline · [ Inizia qui → ] [ Leggi le indagini ]         ╰ the glass ─    │
+└───────────────────────────────────────────────────────────────────────────┘
+│ Data as of      │ Latest recorded event   │ Latest archived dossier       │
 ╞═══════════════════════════════════════════════════════════════════════════╡
 │ LEAD INVESTIGATION card (2/3)            │ LATEST EVENTS card (1/3)       │
 │ cover · kicker · display title · summary │ 6 most recent, grouped rows    │
 │ date · review status                     │ [ Cronologia → ]               │
+├───────────────────────────────────────────────────────────────────────────┤
+│ THREE QUESTIONS  shares · themes of the last 30 days · corrections         │
 ├───────────────────────────────────────────────────────────────────────────┤
 │ THE CONSOLE  KPI tiles: events · relationships · entities · hypotheses ·  │
 │ sources · exposures (published counts, count-up once on view)            │
@@ -35,13 +40,19 @@ interaction change. ASCII sketches are desktop; mobile notes follow.
   recent integrated timeline event as a "dispatch" with an explicit
   "Dalla cronologia / From the timeline" kicker; fixture articles never
   appear on the home page.
-- The baseline/cut-off paragraph stays in the How-to-read block; the
-  dateline shows edition, data cut-off and counts (no build date, which
-  would go stale on a static site).
+- The baseline/cut-off paragraph stays in the How-to-read block; three
+  cards under the cover give the data day, the latest event and the latest
+  archived dossier.
+- The cover does not repeat the name and mark of the bar: it enlarges the lens
+  (`HeroLens.astro`, drawn at build time) in the colours of the atlas. It carries
+  no data, no pin and no red over the map, so it never points at a country.
+- Three questions: same neutral card, each with its own emblem and form (shares out of
+  100, counts by theme, notes). Answers are full sentences; their figures and
+  years come from the records.
 - New sources: four clickable cards with date and code; the title drops the
   file name and the date, and a label says it is an archive document, not an
   approved event.
-- Mobile: masthead compresses, sections stack, KPI tiles 2 × 3.
+- Mobile: the lens sits above the words, sections stack, KPI tiles 2 × 3.
 
 ## Investigations index (Press)
 

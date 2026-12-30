@@ -10,6 +10,7 @@ import {
 } from "../../../../../src/site/i18n.ts";
 import { KIND_ICON } from "../../../../../src/site/visual.ts";
 import ArchiveTabs from "../../../components/ArchiveTabs.astro";
+import CollectionMark from "../../../components/CollectionMark.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import Icon from "../../../components/Icon.astro";
 import T from "../../../components/T.astro";
@@ -35,7 +36,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 <Base title={ui(lang).navEntities} lang={lang} description={choose(lang, "Stati, istituzioni, organizzazioni, aziende e persone citati nel corpus, con relazioni documentate e livelli di evidenza.", "States, institutions, organisations, companies and people cited in the corpus, with documented relationships and evidence levels.")}>
   <ArchiveTabs lang={lang} current="entities" counts={{ entities: entities.length, hypotheses: hypotheses.length, sources: sources.length }} />
   <div class="title-row">
-    <h1>{ui(lang).navEntities}</h1>
+    <h1><CollectionMark name="entities" />{ui(lang).navEntities}</h1>
     <ExportMenu
       label={ui(lang).exportLabel}
       groups={[
