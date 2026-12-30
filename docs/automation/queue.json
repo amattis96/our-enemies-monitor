@@ -73,6 +73,13 @@
       "since": 1798572943,
       "status": "merged"
     },
+    "A:2026-12-30": {
+      "packet": "539a7da6adb18abbf6acd5bf6ad77ce9dd618e53",
+      "progress": "ready",
+      "severity": "pending",
+      "since": 1798590194,
+      "status": "ready"
+    },
     "ART-0011": {
       "evidence": "77d1dc120e97795b11d91734e5386b9568f9d524",
       "severity": "ok",
@@ -99,7 +106,7 @@
     },
     "ART-0016": {
       "evidence": "5d1c351724acb251cf84bd48ed848b7ccd49d492",
-      "head": "30ccf1ee0db6ec52ba7af781ef669ca5511db5c4",
+      "head": "dbb9a5f25b02613594c8b8bb8372cab7639366cf",
       "pr": 217,
       "severity": "pending",
       "since": 1798464789,
@@ -1367,7 +1374,7 @@
       "status": "closed"
     },
     "pr:217": {
-      "head": "30ccf1ee0db6ec52ba7af781ef669ca5511db5c4",
+      "head": "dbb9a5f25b02613594c8b8bb8372cab7639366cf",
       "severity": "pending",
       "since": 1798447786,
       "status": "review_or_merge"
@@ -2647,14 +2654,9 @@
       "status": "superseded"
     },
     "sync:217:ce2286e3ff919fccb6b9a3a27e254194f8fd6436:30ccf1ee0db6ec52ba7af781ef669ca5511db5c4": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "30ccf1ee0db6ec52ba7af781ef669ca5511db5c4",
-      "next": 1798585966,
-      "pr": 217,
-      "severity": "pending",
-      "since": 1798584091,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798590194,
+      "status": "superseded"
     },
     "sync:217:dad3ead4768c3dbeaa7b52c1ba23699e538546ce:17a4caed1ee84791117777fcb44b03f7d170bcde": {
       "severity": "ok",
@@ -2740,52 +2742,52 @@
   "status": {
     "blocks": [
       {
-        "hours": 139,
+        "hours": 141,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 115,
+        "hours": 117,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 37,
+        "hours": 39,
         "item": "pr:217",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 33,
+        "hours": 34,
         "item": "ART-0016",
         "reason": "",
         "status": "pr_open"
       },
       {
-        "hours": 3,
+        "hours": 4,
         "item": "pr:227",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 0,
+        "hours": 1,
         "item": "ingest",
         "reason": "",
         "status": "pr_open"
       },
       {
-        "hours": 0,
+        "hours": 1,
         "item": "ingest:agent/ingest-fonte-48-b84976e71bd9784897f307cb88413d5b22f9d064:open",
         "reason": "",
         "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:217:ce2286e3ff919fccb6b9a3a27e254194f8fd6436:30ccf1ee0db6ec52ba7af781ef669ca5511db5c4",
+        "item": "A:2026-12-30",
         "reason": "",
-        "status": "reserved"
+        "status": "ready"
       }
     ],
     "candidates_waiting": 95,
@@ -2801,13 +2803,6 @@
     },
     "exhaustive_cutoff": "2026-12-03",
     "flow": [
-      {
-        "day": "2026-12-16",
-        "dropped": 0,
-        "entered": 0,
-        "published": 0,
-        "returned": 0
-      },
       {
         "day": "2026-12-17",
         "dropped": 0,
@@ -2897,6 +2892,13 @@
         "dropped": 0,
         "entered": 0,
         "published": 3,
+        "returned": 0
+      },
+      {
+        "day": "2026-12-30",
+        "dropped": 0,
+        "entered": 0,
+        "published": 0,
         "returned": 0
       }
     ],
