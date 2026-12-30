@@ -3,6 +3,12 @@
   "subject": "EBRD",
   "predicate": "ANNUNCIA_IMPEGNI_PER",
   "object": "EXT-028",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "policy",
   "evidence_level": "E1",
   "evidence_status": "documented",

@@ -3,6 +3,12 @@
   "subject": "EUENERGY",
   "predicate": "FATTORE_ECONOMICO_PLAUSIBILE",
   "object": "PROTEST26",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "consequence",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -11,6 +17,7 @@
     "TL-0143"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": {

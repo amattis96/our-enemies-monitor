@@ -3,6 +3,12 @@
   "subject": "EUENVOYS",
   "predicate": "RAGGIUNGONO_ACCORDO_SU",
   "object": "EXT-024",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "policy",
   "evidence_level": "E3",
   "evidence_status": "corroborated",

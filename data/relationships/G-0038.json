@@ -3,6 +3,12 @@
   "subject": "CN",
   "predicate": "ATTRIBUZIONE_DI_INTELLIGENCE",
   "object": "APT31",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "technical",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
@@ -11,6 +17,7 @@
     "TL-0070"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": null,

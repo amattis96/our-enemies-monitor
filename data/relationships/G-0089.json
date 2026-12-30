@@ -3,6 +3,12 @@
   "subject": "HERITAGE",
   "predicate": "ASSET_ATTRIBUITI_A",
   "object": "KERIMOV",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "financial",
   "evidence_level": "E1",
   "evidence_status": "documented",
@@ -11,6 +17,7 @@
     "TL-0014"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://home.treasury.gov/news/press-releases/jy0841",
   "caveat": {

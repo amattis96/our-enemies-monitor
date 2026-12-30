@@ -165,7 +165,8 @@ describe("B05 hypothesis projection and withheld registry", () => {
         report.dataset.hypotheses.some((h) => h.id === id),
       ),
     ).toBe(true);
-    expect(report.dataset.hypotheses).toHaveLength(20);
+    // Released hypotheses may add to the 20 projected from the baseline.
+    expect(report.dataset.hypotheses.length).toBeGreaterThanOrEqual(20);
     expect(report.dataset.hypotheses.find((h) => h.id === "H19")?.events).toEqual([]);
     expect(report.dataset.hypotheses.find((h) => h.id === "H20")?.events).toEqual([]);
     // Counts derive from the actual withheld records. Subsequent M6 ingests
@@ -206,9 +207,11 @@ describe("B05 hypothesis projection and withheld registry", () => {
     if (!h) throw new Error("missing H15");
     const candidate = copy.events.find((e) => e.id === "EXT-025");
     if (!candidate) throw new Error("missing candidate");
-    // Pending by construction: the real record may be released one day.
-    candidate.timeline_status = "pending_integration";
-    candidate.review = { status: "needs_review", notes: [] };
+    // Pending by construction, with every other event of Fonte_09: a released one publishes S09.
+    for (const event of copy.events.filter((e) => e.sources.includes("S09"))) {
+      event.timeline_status = "pending_integration";
+      event.review = { status: "needs_review", notes: [] };
+    }
     const marker = "UNREVIEWED_SENTINEL_CONTENT";
     candidate.title.it = marker;
     h.events.push(candidate.id);

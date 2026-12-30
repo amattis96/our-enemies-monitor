@@ -1,7 +1,7 @@
 {
   "id": "EXT-006",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-01",
     "end": "2026-11-02",
@@ -40,12 +40,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "Fonte_09 OEM26-002, update type NEW_EVENT. Evidence level of the main link per Fonte_09: E1 incidente confermato istituzionalmente; autori non conclusivi.",
       "Themes, places and the single evidence_level (the lower of any pair given) were assigned editorially from the Fonte_09 text.",
       "Italy's share of this wave is recorded separately in EXT-007.",
-      "Keep separate from H23 and H24."
+      "Keep separate from H23 and H24.",
+      "AI-Release: record=EXT-006; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=3534a6eb683ab979f696ffc04cf0fd6f3b232676; date=2026-12-30; primary=WEB-EXT-007; crosscheck=WEB-EXT-008; risk=ordinary; basis=Reopened European Commission DG CNECT joint statement (WEB-EXT-007) and ANSA report (WEB-EXT-008), both HTTP 200, confirming early Nov 2026 second wave of commercial refrigeration cyber incidents across EU states; limits=Joint EU statement confirms technical incidents and coordination without attributing responsibility to a specific threat actor"
     ],
     "translations": {
       "en": {

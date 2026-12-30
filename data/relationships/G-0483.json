@@ -3,6 +3,12 @@
   "subject": "UA",
   "predicate": "HA_CHIESTO_CHIARIMENTI_SU_STARSHIELD_A",
   "object": "SPACEX",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "technology",
   "evidence_level": "E1",
   "evidence_status": "documented",
