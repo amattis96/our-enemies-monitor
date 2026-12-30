@@ -7,6 +7,7 @@ import {
   formatMeasure,
   formatPartialDate,
   formatPredicate,
+  splitLead,
 } from "../src/site/format.ts";
 import { dataHistory } from "../src/site/history.ts";
 import { languagePaths, pick } from "../src/site/i18n.ts";
@@ -205,6 +206,15 @@ describe("exports", () => {
 });
 
 describe("formatting", () => {
+  it("splits a lead on whole sentences, without losing or changing text", () => {
+    const word = (n: number) => `${"Parola ".repeat(n).trim()}.`;
+    expect(splitLead(`${word(30)} ${word(5)} ${word(20)}`, "it")).toEqual([
+      `${word(30)} ${word(5)}`,
+      word(20),
+    ]);
+    expect(splitLead(word(50), "it")).toEqual([word(50), ""]);
+    expect(splitLead("Il 15 dicembre 2026 alle 19.30. Poi altro.", "it")[1]).toBe("");
+  });
   it("formats partial dates without inventing precision", () => {
     expect(formatPartialDate("2007")).toBe("2007");
     expect(formatPartialDate("2007-04")).toBe("aprile 2007");

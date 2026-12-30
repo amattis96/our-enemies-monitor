@@ -33,7 +33,7 @@ import {
 import { serializeRecord } from "./serialize.ts";
 import { knownOrigins } from "./source-independence.ts";
 import { SourceReader } from "./sources.ts";
-import { translationProblem } from "./translations.ts";
+import { localizedTexts, translationProblem } from "./translations.ts";
 
 export type Issue = { severity: "error" | "warning"; file: string; message: string };
 
@@ -207,6 +207,14 @@ export function validateDataFiles(
     const problem = translationProblem(record);
     if (problem) error(pathOf(record.id), problem);
   }
+  const italianOnly = [...dataset.events, ...dataset.relationships, ...nodes].filter(
+    (r) => r.review.status === "ai_verified" && localizedTexts(r).some((t) => t.en === undefined),
+  );
+  if (italianOnly.length > 0)
+    warning(
+      "data/",
+      `${italianOnly.length} released record(s) without English: ${italianOnly.map((r) => r.id).join(", ")}`,
+    );
 
   // 5. Event participation must point at an event (otherwise it reads as a direct link)
   for (const relationship of dataset.relationships) {

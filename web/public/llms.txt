@@ -8,6 +8,7 @@
 - **Public projection only:** Withheld or restricted records are excluded from all pages, exports, feeds, and sitemaps.
 - **Evidence levels (E1–E5):** Levels classify the kind of evidentiary basis (E1 judicial/official, E2 institutional attribution, E3 journalistic/OSINT, E4 technical/corporate, E5 open verification hypothesis), not a ranking.
 - **Hypotheses (E5) are not facts:** Hypothesis pages (`H##`) record open verification questions and must never be cited as established relationships.
+- **AI-verified records:** Records and articles marked `ai_verified` were checked by AI systems against their sources; no person reviewed them.
 - **Provisional imports:** Records marked `imported_unreviewed` are provisional baseline entries, not independently verified facts.
 - **License:** CC0-1.0 for project-original data; cited third-party sources retain their own rights.
 

@@ -8,7 +8,8 @@ Due fornitori: Claude ha curato soprattutto le funzioni del sito, Gemini sopratt
 | --- | ---: | ---: |
 | Eventi pubblici | 167 | 186 |
 | Relazioni pubbliche | 432 | 449 |
-| Eventi nuovi collegati al grafo pubblico | 0 | 20 |
+| Eventi nuovi citati da una relazione pubblica | 0 | 17 |
+| di cui presenti nel grafo come nodi | 0 | 2 |
 | Articoli | 15 | 24 |
 | Fonti con ricevuta di controllo | 0 | 225 |
 
@@ -58,7 +59,7 @@ Il campione precede i lotti del 30 dicembre: per quelli non esiste ancora un tas
 ## Limiti noti
 
 - G-0008 e G-0009 riportano ancora i numeri dei regolamenti di base UE. G-0446 non cita la confisca del 3 settembre 2026.
-- Circa 61 editori non sono nel registro dei gruppi editoriali. EXT-061 non ha la traduzione inglese.
+- Circa 61 editori non sono nel registro dei gruppi editoriali. Alla chiusura mancava l'inglese a 24 eventi pubblici e a 9 relazioni.
 - Nella [roadmap](../roadmap/progress/) nessun pacchetto è stato promosso: 33 restano `awaiting_acceptance`, 4 bloccati e 1 rinviato. La consegna del codice non basta a dichiararli accettati.
 
 ## Decisioni che restano al titolare
@@ -67,3 +68,13 @@ Il campione precede i lotti del 30 dicembre: per quelli non esiste ancora un tas
 2. Casella riservata per le rettifiche: serve un indirizzo.
 3. Hosting per l'MCP pubblico e GitHub App al posto del token personale.
 4. Rami da cancellare su GitHub: 41 già uniti e 18 vecchie preparazioni di import, i cui file sono tutti su `main`.
+
+## Correzioni dopo la chiusura
+
+Un controllo esterno ha trovato questi errori, corretti dopo il rapporto:
+
+- **Eventi collegati al grafo:** erano indicati 20, sono 17. Il conteggio includeva tre eventi citati solo nelle note.
+- **Traduzioni:** il rapporto segnalava il solo EXT-061.
+- **`articles.json`:** la nota diceva che ogni articolo è rivisto da una persona. Allora 22 su 24 erano verificati solo da IA.
+- **Concentrazione dei fornitori:** l'intervallo appare ora anche con una quota ignota sotto il 5%.
+- **Controllo di pubblicazione:** rosso dalle 19:29 alle 21:47 UTC del 30 dicembre, per una nota interna di S09 ([PR 280](https://github.com/amattis96/our-enemies-monitor/pull/280)). Il sito non si è fermato.
