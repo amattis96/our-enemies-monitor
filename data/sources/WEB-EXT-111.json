@@ -10,9 +10,20 @@
   "urls": [
     "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf#page=1"
   ],
+  "receipts": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/6b0fadd6839d4e6143e04111/Sanctions_Notice__Russia__2_December_2026.pdf#page=1",
+      "acquired_on": "2026-12-30",
+      "sha256": "005edcaf07ee35bfdf34a7e83c5cd598e329ce754997974f874bc352296f3dce",
+      "size_bytes": 261296,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S24"
   ],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official UK FCDO Sanctions Notice PDF published on assets.publishing.service.gov.uk (Sanctions Notice: Russia, 2 December 2026).",
   "review": {
     "status": "needs_review",
     "notes": [

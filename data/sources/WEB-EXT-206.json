@@ -9,9 +9,20 @@
   "urls": [
     "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/read_26_2818/READ_26_2818_EN.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/read_26_2818/READ_26_2818_EN.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "f037b2de16cd8dd65a6e9db2d5e8323713ff7d778e70458e000081e6e54a9ec3",
+      "size_bytes": 68777,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S33"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission Presscorner readout PDF (READ/26/2818, ec.europa.eu).",
   "review": {
     "status": "needs_review",
     "notes": [

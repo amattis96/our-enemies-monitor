@@ -9,6 +9,15 @@
   "urls": [
     "https://docs-venice.coe.int/api/Document?pdffile=CDL-AD(2025)003-e"
   ],
+  "receipts": [
+    {
+      "url": "https://docs-venice.coe.int/api/Document?pdffile=CDL-AD(2025)003-e",
+      "acquired_on": "2026-12-30",
+      "sha256": "225198fee64226beabbb1ce2eece0c876101332f93acfa8219e7595b21956143",
+      "size_bytes": 479454,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
   "review": {
     "status": "needs_review",
