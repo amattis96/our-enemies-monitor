@@ -193,9 +193,11 @@ describe("B05 hypothesis projection and withheld registry", () => {
       ),
     ).toBe(true);
     const files = exportFiles(report);
-    expect(JSON.parse(files.find((f) => f.path === "withheld.json")?.text ?? "null")).toEqual(
-      report.withheld,
-    );
+    // A person's ID is made from the name: the public registry only counts persons.
+    const listed = JSON.parse(files.find((f) => f.path === "withheld.json")?.text ?? "null");
+    const persons = new Set(raw.entities.filter((e) => e.kind === "person").map((e) => e.id));
+    expect(listed).toEqual(report.withheld.filter((r) => !persons.has(r.id)));
+    expect(report.withheld.length - listed.length).toBe(report.hidden_persons.length);
     expect(buildManifest(report, files).withheld.counts).toEqual(report.counts);
   });
   it("omits candidate links, arbitrary notes and incremental citations without mutating input", () => {

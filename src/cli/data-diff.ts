@@ -107,7 +107,9 @@ function run(): { markdown: string; failed: boolean } {
   const withheldArticle = (id: string) => {
     const { articles } = validateArticleFiles(readArticleFiles(), dataset);
     const article = articles.find((a) => a.id === id);
-    return article ? withheldReasons(article, published().dataset) : ["the article is not valid"];
+    return article
+      ? withheldReasons(article, published().dataset, published().hidden_persons)
+      : ["the article is not valid"];
   };
   const articlesBefore = articleFiles((file) => showAt(REPO_ROOT, anchor, file));
   const articlesAfter = articleFiles(worktree);

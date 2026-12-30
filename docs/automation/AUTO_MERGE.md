@@ -42,6 +42,10 @@ waits for its CI. Evidence, publication (`ai_verified` vs human `reviewed`)
 and article-review rules are unchanged: they are enforced by Task C and by
 the required checks.
 
+## Daily rebuild
+
+Checks on persons expire by day, so the site must be rebuilt even when nothing changes. When `main` is green, no PR can be merged or updated and the newest CI run on `main` started over 20 hours ago, the gate dispatches CI, which also deploys. See the [person guard](PERSON_GUARD.md#checks-by-date). `AUTOMERGE_ENABLED=false` stops this too: rebuild by hand while it is off.
+
 ## Maintainer settings
 
 - **Recommended:** secret `AUTOMERGE_TOKEN`, a fine-grained personal access

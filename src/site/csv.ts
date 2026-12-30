@@ -1,4 +1,5 @@
 import type { Dataset, Language, LocalizedText } from "../model/index.ts";
+import type { PersonCheck } from "../persons/gate.ts";
 
 /**
  * CSV exports (RFC 4180) of the public projection and of the filtered views
@@ -50,6 +51,12 @@ function bilingual<T>(
   ];
 }
 
+type CheckOf = (relationship: Dataset["relationships"][number]) => PersonCheck | null;
+
+/** `<person ID>:<value>` for each statement on a person. */
+const claimList = (r: Dataset["relationships"][number], field: "role" | "legal_status") =>
+  (r.person_claims ?? []).map((claim) => `${claim.id}:${claim[field]}`);
+
 type Row<K extends keyof Dataset> = Dataset[K][number];
 
 /**
@@ -60,6 +67,7 @@ type Row<K extends keyof Dataset> = Dataset[K][number];
 export function collectionCsvs(
   dataset: Dataset,
   restricted: (id: string) => boolean = () => false,
+  check: CheckOf = () => null,
 ): { path: string; text: string }[] {
   const names = new Map<string, LocalizedText>([
     ...dataset.entities.map((e) => [e.id, e.name] as const),
@@ -114,6 +122,16 @@ export function collectionCsvs(
     { name: "valid_to", value: (r) => r.valid_to },
     { name: "primary_url", value: (r) => r.primary_url },
     ...bilingual<Row<"relationships">>("caveat", (r) => (restricted(r.id) ? null : r.caveat)),
+    { name: "person_check", value: (r) => (restricted(r.id) ? null : (check(r)?.outcome ?? null)) },
+    { name: "person_roles", value: (r) => (restricted(r.id) ? null : claimList(r, "role")) },
+    {
+      name: "person_legal_statuses",
+      value: (r) => (restricted(r.id) ? null : claimList(r, "legal_status")),
+    },
+    {
+      name: "person_next_check",
+      value: (r) => (restricted(r.id) ? null : (check(r)?.next_check ?? null)),
+    },
     { name: "sources", value: (r) => r.sources },
     { name: "review_status", value: (r) => r.review.status },
   ];
@@ -202,6 +220,8 @@ export function pageRelationshipsCsv(
     name: (id: string) => string;
     url: (id: string) => string;
     restricted: (relationship: Dataset["relationships"][number]) => boolean;
+    /** Status of the persons involved, in the page language. */
+    persons?: (relationship: Dataset["relationships"][number]) => string;
   },
 ): string {
   type R = Dataset["relationships"][number];
@@ -228,6 +248,7 @@ export function pageRelationshipsCsv(
     { name: "valid_to", value: (r) => r.valid_to },
     { name: "primary_url", value: (r) => (helpers.restricted(r) ? null : r.primary_url) },
     { name: "caveat", value: caveat },
+    { name: "person_status", value: (r) => helpers.persons?.(r) ?? null },
     { name: "sources", value: (r) => r.sources },
     { name: "subject_url", value: (r) => helpers.url(r.subject) },
     { name: "object_url", value: (r) => helpers.url(r.object) },
