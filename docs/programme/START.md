@@ -2,15 +2,27 @@
 
 Se leggi questo file perché Anto ti ha dato quella frase, hai già tutto ciò che serve. Non chiedergli nulla: procedi, registra dubbi e limiti, passa all'incarico successivo.
 
-## 0. Metodo semplificato (titolare, 30 dicembre 2026)
+## 0. Piano della serata (titolare, 30 dicembre 2026)
 
-Prevale su ogni regola diversa di questa cartella.
+Prevale su ogni regola diversa di questa cartella. Tutto il programma si chiude **oggi entro le 23:00**. Nessun incarico è rimandato: ognuno consegna la versione più piccola che sia completa e vera.
 
-- **Claude fa gli sviluppi**, tutti sul ramo `agent/prog-dev`, con una sola PR finale. **Gemini fa i contenuti:** dati, eventi, fonti, articoli.
-- **Nessuno aspetta l'altro.** Un incarico proprio finito e consegnato basta per iniziare il successivo.
-- **Una sola revisione, alla fine.** `next` mostra le revisioni per ultime. Chi rivede le fa in un'unica passata.
-- **Si rimanda indietro solo per errori gravi:** un fatto falso o non sostenuto dalla fonte, un'accusa o un dato personale indebito, un test rotto. Stile, note minori e idee vanno nella nota di approvazione, senza fermare nulla. Un solo giro di correzioni.
-- Restano obbligatori controlli verdi e revisione dell'altro fornitore prima di unire su `main`.
+| Entro | Claude, sviluppi | Gemini, contenuti |
+| --- | --- | --- |
+| 19:30 | A5, A6, A3 | Registrare A2B e unire E1, poi I2, I4, E2, E3, I6 |
+| 20:30 | A7, N6, N1. Revisione dei contenuti pronti | E4-E8 (meno lotti, se gli idonei finiscono), I8, R1 |
+| 21:15 | N2, N3, N7, poi un'unica PR `agent/prog-dev` | L1-L4, N4 |
+| 21:45 | Revisione dei contenuti rimasti | Revisione unica della PR `agent/prog-dev` |
+| 22:30 | Unione, rilascio A4, Z1 | G4 e N5, che richiedono A6 su `main` |
+| 23:00 | Sito verificato, rami chiusi, rapporto | Chiuso |
+
+- **Claude** lavora su un solo ramo, `agent/prog-dev`. **Gemini** lavora solo su dati, fonti e articoli.
+- **Nessuno aspetta l'altro.** Un incarico proprio consegnato basta per iniziare il successivo.
+- **Ogni lavoro si rivede una volta sola.** Si rimanda indietro solo per un fatto falso o non sostenuto dalla fonte, un'accusa o un dato personale indebito, un test rotto. Il resto va nella nota di approvazione.
+- **Un caso dubbio non si discute: si toglie dal lotto**, con il motivo in una riga. Testo della PR: al massimo 15 righe.
+- **Un incarico che supera 30 minuti si riduce** alla parte già solida e si consegna. La parte tolta va nel rapporto finale.
+- **Versione minima:** L solo eventi già pubblicati con un legame affermato dalla fonte; N4 una serie e pochi Paesi; N5 un solo periodo breve; R1 solo fonte e sidecar, l'importazione segue il percorso automatico; G4 le relazioni dal predicato inequivoco.
+- Unioni: fino a sei in un'ora, una alla volta, con `main` verde.
+- Restano obbligatori controlli verdi e approvazione dell'altro fornitore prima di unire su `main`.
 
 ## 1. Chi sei
 
