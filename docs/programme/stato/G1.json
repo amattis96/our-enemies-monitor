@@ -1,8 +1,14 @@
 {
   "id": "G1",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 242,
   "head": "b3eeacaccd0f5803a77e3712d202e1b66a486853",
-  "updated_at": "2026-12-30T12:31:00.758Z"
+  "updated_at": "2026-12-30T12:31:33.507Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Correzioni applicate: rapporto SEAE, ordine esecutivo 14203 e sentenza IPT hanno ora una sola fonte ciascuno, riusata negli eventi indicati. WEB-EXT-329 e una decisione distinta del 2023: resta. Differenza dal giro precedente limitata a 5 eventi e 7 fonti; 134 fonti nuove, tutte usate, nessun URL doppio; check ed evidence-diff verdi. Le fonti restano needs_review e gli eventi imported_unreviewed. Restano da correggere altrove i testi di TL-0031 e TL-0069.",
+    "patch_id": "b9fab410a0aa6a80d0b04ba51b4c314a7ee3dc4b"
+  }
 }
