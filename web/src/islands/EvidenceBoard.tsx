@@ -1,7 +1,7 @@
 import { select } from "d3-selection";
 import "d3-transition";
 import { type D3ZoomEvent, type ZoomBehavior, zoom, zoomIdentity } from "d3-zoom";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Language, LocalizedText } from "../../../src/model/index.ts";
 import type { BoardLayout } from "../../../src/site/board-layout.ts";
 import { cardTilt } from "../../../src/site/board-layout.ts";
@@ -1017,10 +1017,15 @@ export default function EvidenceBoard(props: Props) {
                     aria-pressed={groups.has(group)}
                     onClick={() => toggle(groups, group, setGroups)}
                   >
-                    <span className="dot" style={{ background: RELATION_GROUP_COLOR[group] }} />
-                    <svg className="icon" aria-hidden="true">
-                      <use href={`${sprite}#${RELATION_GROUP_ICON[group]}`} />
-                    </svg>
+                    <span
+                      className="medal"
+                      style={{ "--medal": RELATION_GROUP_COLOR[group] } as CSSProperties}
+                      aria-hidden="true"
+                    >
+                      <svg className="icon" aria-hidden="true">
+                        <use href={`${sprite}#${RELATION_GROUP_ICON[group]}`} />
+                      </svg>
+                    </span>
                     {groupLabels[group]}
                   </button>
                 ))}

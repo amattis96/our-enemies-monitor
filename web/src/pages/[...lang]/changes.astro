@@ -38,6 +38,11 @@ const noted = (
     .map((r) => ({ collection, id: r.id, notes: r.review.notes })),
 );
 
+const NOTED_GROUPS = [...new Set(noted.map((r) => r.collection))].map((collection) => ({
+  collection,
+  records: noted.filter((r) => r.collection === collection),
+}));
+
 const COLLECTION_LABELS: Record<CollectionName, { it: string; en: string }> = {
   events: { it: "eventi", en: "events" },
   entities: { it: "entità", en: "entities" },
@@ -86,12 +91,13 @@ const summary = (records: RecordTouch[]) => {
   </p>
 
   <h2>{c("Anomalie note della baseline", "Known baseline anomalies")} ({withIssues.length})</h2>
-  <ul class="list-disc pl-5 space-y-1">
+  <ul class="grid gap-3">
     {
       withIssues.flatMap((event) =>
         event.known_issues.map((issue) => (
-          <li>
-            <NodeLink id={event.id} lang={lang} /> <span class="meta font-mono">{event.id}</span>: <T text={issue.note} lang={lang} />
+          <li class="card">
+            <p><NodeLink id={event.id} lang={lang} /> <span class="meta font-mono">{event.id}</span></p>
+            <p><T text={issue.note} lang={lang} /></p>
           </li>
         )),
       )
@@ -99,22 +105,36 @@ const summary = (records: RecordTouch[]) => {
   </ul>
 
   <h2>{c("Note di revisione", "Review notes")} ({noted.length})</h2>
-  <ul class="list-disc pl-5 space-y-1">
+  <p class="max-w-3xl">
+    {c(
+      "Annotazioni di lavoro sui singoli record, nella lingua in cui sono state scritte. Apri una raccolta per leggerle.",
+      "Working notes on individual records, in the language they were written in. Open a collection to read them.",
+    )}
+  </p>
+  <div class="note-groups">
     {
-      noted.map((r) => (
-        <li>
-          <span class="font-mono">{r.id}</span> <span class="meta">({COLLECTION_LABELS[r.collection][lang]})</span>: {r.notes.join(" ")}
-        </li>
+      NOTED_GROUPS.map((group) => (
+        <details class="card">
+          <summary><b class="note-group">{COLLECTION_LABELS[group.collection][lang]}</b> <span class="meta">{group.records.length}</span></summary>
+          <ul class="note-list">
+            {group.records.map((r) => (
+              <li>
+                <a class="badge" href={recordHref({ collection: r.collection, id: r.id, status: "modified" })}>{r.id}</a>
+                <p>{r.notes.join(" ")}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
       ))
     }
-  </ul>
+  </div>
 
   <h2>{c("Storia delle modifiche ai dati", "History of data changes")} ({history.length})</h2>
   {history.length === 0 && <p class="meta">{c("Storia Git non disponibile in questa build.", "Git history not available in this build.")}</p>}
-  <ol class="space-y-4">
+  <ol class="grid gap-3">
     {
       history.map((commit) => (
-        <li class="border-l-2 border-line pl-3">
+        <li class="card">
           <p class="meta mb-0">
             <DateRange start={commit.date.slice(0, 10)} lang={lang} /> ·{" "}
             <a class="font-mono" href={`${repo}/commit/${commit.sha}`}>{commit.sha.slice(0, 7)}</a>
@@ -145,3 +165,27 @@ const summary = (records: RecordTouch[]) => {
     <a href={assetHref("data/v1/changes.feed.json")}>{c("feed delle modifiche (JSON Feed)", "changes feed (JSON Feed)")}</a>
   </p>
 </Base>
+
+<style>
+  .note-groups {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .note-group {
+    display: inline-block;
+  }
+  .note-group::first-letter {
+    text-transform: uppercase;
+  }
+  .note-list {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+  .note-list p {
+    margin: var(--space-2) 0 0;
+    color: var(--ink-2);
+  }
+</style>
