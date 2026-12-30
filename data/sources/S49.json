@@ -1,0 +1,21 @@
+{
+  "id": "S49",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_49 | Copertura sistematica 4-29 dicembre 2026 | 2026-12-30"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_49_Copertura_Sistematica_2026-12-04_29.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S49] Incremental source (coverage 2026-12-04–2026-12-29, created 2026-12-30, baseline S48, commit 3534a6eb683ab979f696ffc04cf0fd6f3b232676), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 1 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
