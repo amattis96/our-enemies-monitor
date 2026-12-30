@@ -106,7 +106,7 @@
     },
     "ART-0016": {
       "evidence": "5d1c351724acb251cf84bd48ed848b7ccd49d492",
-      "head": "5de902a9e5d81b888ee203df4b4399121be76fde",
+      "head": "9a791bdb2187816fb76d7aa4c9fc723ff2cc129d",
       "pr": 217,
       "severity": "pending",
       "since": 1798464789,
@@ -1553,7 +1553,7 @@
       "status": "closed"
     },
     "pr:217": {
-      "head": "5de902a9e5d81b888ee203df4b4399121be76fde",
+      "head": "9a791bdb2187816fb76d7aa4c9fc723ff2cc129d",
       "severity": "pending",
       "since": 1798447786,
       "status": "review_or_merge"
@@ -3033,14 +3033,9 @@
       "status": "superseded"
     },
     "sync:217:7b8e053438001333ed445a8d026d818104ac4a12:5de902a9e5d81b888ee203df4b4399121be76fde": {
-      "attempts": 1,
-      "behind": 4,
-      "head": "5de902a9e5d81b888ee203df4b4399121be76fde",
-      "next": 1798665896,
-      "pr": 217,
-      "severity": "pending",
-      "since": 1798664028,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798665254,
+      "status": "superseded"
     },
     "sync:217:80b04780ecd7494d489d976c4d51fed463ee338f:cc3ee29bf2e54d0b653064ba98287f2a0a8e5160": {
       "severity": "ok",
@@ -3336,7 +3331,7 @@
   "status": {
     "blocks": [
       {
-        "hours": 161,
+        "hours": 162,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
@@ -3382,12 +3377,6 @@
         "item": "ingest:agent/ingest-fonte-49-d6f2d6b4ec717a6d3d6c68a328617ff6bb2e6f15:open",
         "reason": "",
         "status": "pr_open"
-      },
-      {
-        "hours": 0,
-        "item": "sync:217:7b8e053438001333ed445a8d026d818104ac4a12:5de902a9e5d81b888ee203df4b4399121be76fde",
-        "reason": "",
-        "status": "reserved"
       }
     ],
     "candidates_waiting": 77,
