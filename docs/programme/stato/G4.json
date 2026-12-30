@@ -1,14 +1,8 @@
 {
   "id": "G4",
-  "status": "changes_requested",
+  "status": "in_review",
   "agent": "gemini",
   "pr": 267,
-  "head": "1c6585c02f6468c477e8dbe18697d4cb887f7dd3",
-  "updated_at": "2026-12-30T19:23:20.235Z",
-  "review": {
-    "agent": "claude",
-    "verdict": "changes_requested",
-    "note": "Lavoro buono, tre correzioni. (1) Togliere dalla PR le dieci relazioni ora pubblicate e congelate: G-0466, 0467, 0471, 0472, 0474-0479: data:diff le rifiuta. (2) Mettere canonical_predicate null con no_faithful_predicate dove il valore dice piu della fonte: G-0017 (il denaro era per Gill, non per VOL), G-0009 (gestire un occultamento non e controllo), G-0071 (capo dell'esecutivo non e controllo di uno Stato), G-0021 (canale di pagamento non e finanziamento), G-0026 (lobbying occulto non e sostegno pubblico), G-0111 (CMOC opera in CD, non vi ha sede), G-0091-0096 (impegno, non trasferimento). (3) Riallineare a main. Il resto e approvato: non rivedere altro.",
-    "patch_id": "68563781146fe8fed02d7869ba43ab6c2e66b96b"
-  }
+  "head": "39ae8d1bf28694b483823f1e81355714b86e7304",
+  "updated_at": "2026-12-30T19:25:18.290Z"
 }
