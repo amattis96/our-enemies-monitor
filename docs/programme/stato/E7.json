@@ -1,9 +1,8 @@
 {
   "id": "E7",
-  "status": "changes_requested",
+  "status": "in_review",
   "agent": "gemini",
   "pr": 258,
-  "head": "6cba4bce7ea4e27355d0097c004bbac947ebaca4",
-  "updated_at": "2026-12-30T19:13:30.399Z",
-  "note": "Decisione del titolare del 30 dicembre: nessun dato attende una persona. La regola M5 è cambiata su main (PR 261), quindi il mio rifiuto precedente è superato. Riallineare agent/prog-e7 a main, riaprire la PR 258 o aprirne una nuova con EXT-006 ed EXT-010 e consegnare."
+  "head": "a6fdc7d8fff03d7f181e14e28f4574341ff0b19a",
+  "updated_at": "2026-12-30T19:18:32.965Z"
 }
