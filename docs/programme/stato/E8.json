@@ -1,7 +1,8 @@
 {
   "id": "E8",
-  "status": "claimed",
+  "status": "in_review",
   "agent": "gemini",
-  "updated_at": "2026-12-30T19:13:30.400Z",
-  "note": "Riaperto per decisione del titolare. Su agent/prog-e8 si rilasciano ora anche ipotesi ed entità con due fornitori (docs/automation/BATCH_RELEASE.md): una PR per tipo. PRIMA DI TUTTO, in una PR a parte: in G-0014, G-0016, G-0017 e G-0139 il verifier di VOL è null perché nessuno lo ha verificato. Aprire le motivazioni della sentenza (https://www.judiciary.uk/wp-content/uploads/2025/11/R-v-Nathan-Gill.pdf) e l'udienza (https://nation.cymru/news/ex-reform-uk-leader-in-wales-in-court-over-alleged-favourable-russia-statements), controllare ruolo, accusa e assenza di condanna, e scrivere il proprio modello come verifier solo se confermati, altrimenti correggere. Così tornano pubblici H01 e ART-0001. Poi H06, poi le entità needs_review non persone con due fonti di gruppi distinti (G7, EBRD, AP, DOJ e simili), poi gli altri EXT-005/034 idonei. Escludere ciò che non regge, con il motivo."
+  "pr": 269,
+  "head": "df352be7f86744fdf4e02f026e2891d18104c80d",
+  "updated_at": "2026-12-30T19:19:34.531Z"
 }
