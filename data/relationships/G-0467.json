@@ -13,22 +13,24 @@
   "valid_to": null,
   "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602556",
   "caveat": {
-    "it": "Misura restrittiva amministrativa, non condanna penale. Riguarda il soggetto giuridico.",
-    "en": "Administrative restrictive measure, not a criminal conviction. It concerns the legal entity."
+    "it": "Misura restrittiva amministrativa, non condanna penale. Riguarda il soggetto giuridico, già sottoposto dal 2023 ad altre sanzioni UE legate alla guerra in Ucraina.",
+    "en": "Administrative restrictive measure, not a criminal conviction. It concerns the legal entity, already under other EU sanctions linked to the war in Ukraine since 2023."
   },
   "sources": [
-    "WEB-EXT-079"
+    "WEB-EXT-079",
+    "WEB-EXT-437"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
-      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "f27d7f5f771ad64f",
-        "target_hash": "5693b8472b9233a9"
+        "source_hash": "6929b565db9c92b1",
+        "target_hash": "bc524a7acc48ff84"
       }
     }
   },
