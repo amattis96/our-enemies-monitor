@@ -21,7 +21,7 @@ const REVIEWED_IDS = [
 describe("limits on relationships about named persons (programme P2)", () => {
   const { dataset } = validateDataFiles(readDataFiles());
   const report = publicationReport(dataset, undefined, undefined, "2026-12-30");
-  const held = ["G-0014", "G-0016", "G-0017", "G-0025", "G-0086", "G-0087"];
+  const held = ["G-0025", "G-0086", "G-0087"];
 
   it("gives every reviewed relationship a limit in Italian and English", () => {
     for (const id of REVIEWED_IDS) {
