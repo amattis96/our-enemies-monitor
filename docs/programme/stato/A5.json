@@ -1,14 +1,15 @@
 {
   "id": "A5",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 278,
   "head": "14779ddf5cd39f12ceebee0cb8396d4abc559a9a",
-  "updated_at": "2026-12-30T20:53:32.856Z",
+  "updated_at": "2026-12-30T21:30:09.379Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verificata G-0468 su PR #278 (head 14779ddf): designazione UE del 16 novembre 2026 di NoName057(16) (misura amministrativa, nessuna persona nominata), fonti WEB-EXT-080 e WEB-EXT-480, verifier google/gemini-4-neon-medium coerente; CI/check e evidence-diff verdi.",
     "patch_id": "d97ce3e03f05bffcc041727200bf1e2ffc758112"
-  }
+  },
+  "merge": "d5cc4788b5ab5a67dd6f89f9c0057fdaeac74460"
 }
