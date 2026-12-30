@@ -106,7 +106,7 @@
     },
     "ART-0016": {
       "evidence": "5d1c351724acb251cf84bd48ed848b7ccd49d492",
-      "head": "b277d20a09e983e5f38dd0766d0799b78971a6dd",
+      "head": "24057de1775f1f37c09666e00f810141da3296b6",
       "pr": 217,
       "severity": "pending",
       "since": 1798464789,
@@ -154,7 +154,7 @@
       "status": "superseded"
     },
     "deploy": {
-      "run": 52810030397,
+      "run": 52811014475,
       "severity": "pending",
       "since": 1798653761,
       "status": "waiting"
@@ -1275,7 +1275,7 @@
       "status": "closed"
     },
     "pr:217": {
-      "head": "b277d20a09e983e5f38dd0766d0799b78971a6dd",
+      "head": "24057de1775f1f37c09666e00f810141da3296b6",
       "severity": "pending",
       "since": 1798447786,
       "status": "review_or_merge"
@@ -2595,6 +2595,16 @@
       "since": 1798405840,
       "status": "superseded"
     },
+    "sync:217:09a1460e2f62897115a4534cd07a9449cf67abbe:24057de1775f1f37c09666e00f810141da3296b6": {
+      "attempts": 1,
+      "behind": 2,
+      "head": "24057de1775f1f37c09666e00f810141da3296b6",
+      "next": 1798656389,
+      "pr": 217,
+      "severity": "pending",
+      "since": 1798654589,
+      "status": "reserved"
+    },
     "sync:217:1272a43f1206169a93348221686f6e68cd70a5a0:4d24678ac41a8e51e4e58926f4773b305c6e8ccc": {
       "severity": "ok",
       "since": 1798575925,
@@ -2721,14 +2731,9 @@
       "status": "superseded"
     },
     "sync:217:d4b29bbed363ae0d0043992ee2ef0ddfe334b700:b277d20a09e983e5f38dd0766d0799b78971a6dd": {
-      "attempts": 1,
-      "behind": 2,
-      "head": "b277d20a09e983e5f38dd0766d0799b78971a6dd",
-      "next": 1798656156,
-      "pr": 217,
-      "severity": "pending",
-      "since": 1798654356,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798654589,
+      "status": "superseded"
     },
     "sync:217:dad3ead4768c3dbeaa7b52c1ba23699e538546ce:17a4caed1ee84791117777fcb44b03f7d170bcde": {
       "severity": "ok",
@@ -2907,7 +2912,7 @@
       },
       {
         "hours": 0,
-        "item": "sync:217:d4b29bbed363ae0d0043992ee2ef0ddfe334b700:b277d20a09e983e5f38dd0766d0799b78971a6dd",
+        "item": "sync:217:09a1460e2f62897115a4534cd07a9449cf67abbe:24057de1775f1f37c09666e00f810141da3296b6",
         "reason": "",
         "status": "reserved"
       },
