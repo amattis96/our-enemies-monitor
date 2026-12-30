@@ -13,22 +13,25 @@
   "valid_to": null,
   "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_26_2563/STATEMENT_26_2563_EN.pdf",
   "caveat": {
-    "it": "Proposta del 22º pacchetto, non adozione.",
-    "en": "Proposal of the 22nd package, not its adoption."
+    "it": "Proposta del 22º pacchetto, presentata il 23 novembre 2026. La relazione riguarda la proposta, non il testo adottato dal Consiglio il 17 dicembre.",
+    "en": "Proposal of the 22nd package, presented on 23 November 2026. The relationship concerns the proposal, not the text adopted by the Council on 17 December."
   },
   "sources": [
-    "WEB-EXT-101"
+    "WEB-EXT-101",
+    "WEB-EXT-441",
+    "WEB-EXT-442"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
-      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person."
+      "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added, caveat updated."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "6dfa8727db8dc55f",
-        "target_hash": "9f091d8d260386f7"
+        "source_hash": "ea1d516efb30389b",
+        "target_hash": "4d9f78405bcd3005"
       }
     }
   },
