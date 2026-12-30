@@ -10,7 +10,18 @@
   "urls": [
     "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a"
   ],
+  "receipts": [
+    {
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a",
+      "acquired_on": "2026-12-30",
+      "sha256": "e0145c9cbecd12e9fec07595830161893f931a539591ec9e2bcfcf3b78475d6c",
+      "size_bytes": 87848,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on cisa.gov ('Iranian State Actors Conduct Cyber Operations Against the Government of Albania | CISA').",
   "review": {
     "status": "needs_review",
     "notes": [

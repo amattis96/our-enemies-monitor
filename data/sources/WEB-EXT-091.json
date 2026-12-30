@@ -10,9 +10,20 @@
   "urls": [
     "https://audiovisual.ec.europa.eu/de/media/video/I-298222"
   ],
+  "receipts": [
+    {
+      "url": "https://audiovisual.ec.europa.eu/de/media/video/I-298222",
+      "acquired_on": "2026-12-30",
+      "sha256": "9c402ef7c1e04e2dae53841d2cbb9e395835877ea87efd88edf68ead62e6a59f",
+      "size_bytes": 355901,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S19"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission Audiovisual Service record ('EC Midday press briefing of 19/11/2026', CYBERSECURITY Q&A).",
   "review": {
     "status": "needs_review",
     "notes": [

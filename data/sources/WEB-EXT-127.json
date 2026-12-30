@@ -10,7 +10,18 @@
   "urls": [
     "https://www.justice.gov/file/1094131/download"
   ],
+  "receipts": [
+    {
+      "url": "https://www.justice.gov/file/1094131/download",
+      "acquired_on": "2026-12-30",
+      "sha256": "847f37a757326bd6c3401f239ef7d962defc653a8b275ed0de63d08b7e09964b",
+      "size_bytes": 2624887,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on justice.gov.",
   "review": {
     "status": "needs_review",
     "notes": [

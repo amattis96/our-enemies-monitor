@@ -9,9 +9,23 @@
   "urls": [
     "https://agenceurope.eu/en/bulletin/article/14000/1/with-diversifyeu-european-commission-embraces-the-language-of-power"
   ],
+  "receipts": [
+    {
+      "url": "https://agenceurope.eu/en/bulletin/article/14000/1/with-diversifyeu-european-commission-embraces-the-language-of-power",
+      "acquired_on": "2026-12-30",
+      "sha256": "85069ff6ac73c4a839f3165440efb9070c0020455970ed8c0459c81710c0d880",
+      "size_bytes": 63979,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S36"
   ],
+  "origin_type": "wire",
+  "relies_on": [
+    "WEB-EXT-229"
+  ],
+  "genealogy_basis": "Agence Europe bulletin article (n. 14000/1) reporting the European Commission DiversifyEU package (WEB-EXT-229).",
   "review": {
     "status": "needs_review",
     "notes": [

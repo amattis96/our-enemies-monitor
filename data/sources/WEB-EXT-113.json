@@ -10,9 +10,23 @@
   "urls": [
     "https://www.internazionale.it/ultime-notizie-reuters/2026/12/02/uk-targets-russia-s-space-ambitions-with-new-round-of-sanctions"
   ],
+  "receipts": [
+    {
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/02/uk-targets-russia-s-space-ambitions-with-new-round-of-sanctions",
+      "acquired_on": "2026-12-30",
+      "sha256": "3a16080bca33f9313dbb636a26f238deb7bd924e74b888b3d6337bec0f52f930",
+      "size_bytes": 88029,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S24"
   ],
+  "origin_type": "wire",
+  "relies_on": [
+    "WEB-EXT-112"
+  ],
+  "genealogy_basis": "Dateline 'LONDON, Dec 2 (Reuters)' syndicated on internazionale.it/ultime-notizie-reuters/; reports the UK sanctions announcement (WEB-EXT-112).",
   "review": {
     "status": "needs_review",
     "notes": [

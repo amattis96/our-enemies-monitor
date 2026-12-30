@@ -10,9 +10,20 @@
   "urls": [
     "https://home.treasury.gov/news/press-releases/sb0047"
   ],
+  "receipts": [
+    {
+      "url": "https://home.treasury.gov/news/press-releases/sb0047",
+      "acquired_on": "2026-12-30",
+      "sha256": "5d1ffdb36e069eae53a59459f540fb9a93af523d598b9770c66a1f1196c13f7e",
+      "size_bytes": 68263,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S07"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on home.treasury.gov ('Treasury Sanctions Swedish Gang and Leader Serving Iranian Regime | U.S. Department of the Treasury').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

@@ -9,7 +9,18 @@
   "urls": [
     "https://www.eeas.europa.eu/sites/default/files/documents/2025/EEAS-3nd-ThreatReport-March-2025-05-Digital-HD.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://www.eeas.europa.eu/sites/default/files/documents/2025/EEAS-3nd-ThreatReport-March-2025-05-Digital-HD.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "c29fbe1e80b69cf4c3316094e69ee3992cd211c8cd929e069d4896fe138c0576",
+      "size_bytes": 10777001,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on eeas.europa.eu.",
   "review": {
     "status": "needs_review",
     "notes": [

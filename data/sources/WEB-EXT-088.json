@@ -10,9 +10,20 @@
   "urls": [
     "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en"
   ],
+  "receipts": [
+    {
+      "url": "https://enlargement.ec.europa.eu/news/commission-proposes-eur45-billion-additional-financial-support-ukraine-2027-2026-11-18_en",
+      "acquired_on": "2026-12-30",
+      "sha256": "321a9e315e1b47518c4668aebd07bf44e111d361317b35fafceaddf4bc230b06",
+      "size_bytes": 114354,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S18"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission news release on enlargement.ec.europa.eu ('Today, the European Commission adopted a set of legislative proposals...').",
   "review": {
     "status": "needs_review",
     "notes": [

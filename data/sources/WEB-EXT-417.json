@@ -9,7 +9,18 @@
   "urls": [
     "https://medienservice.sachsen.de/medien/news/1099149/download_pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://medienservice.sachsen.de/medien/news/1099149/download_pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "43e1db71168ace43410ea9eb76a9a9f68a58a08f8cda5c1b7cf495b997c92091",
+      "size_bytes": 68390,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on medienservice.sachsen.de.",
   "review": {
     "status": "needs_review",
     "notes": [

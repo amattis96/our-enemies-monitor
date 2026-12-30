@@ -10,9 +10,20 @@
   "urls": [
     "https://www.gov.uk/government/news/ceos-from-sensitive-sectors-receive-briefings-on-russia-threats"
   ],
+  "receipts": [
+    {
+      "url": "https://www.gov.uk/government/news/ceos-from-sensitive-sectors-receive-briefings-on-russia-threats",
+      "acquired_on": "2026-12-30",
+      "sha256": "3e6a2cb0cf43038ea9ff319d3beb246659cc0ede8c49ffec2c7330a831d757d3",
+      "size_bytes": 76514,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S23"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official UK Government news release on gov.uk/government/news.",
   "review": {
     "status": "needs_review",
     "notes": [
