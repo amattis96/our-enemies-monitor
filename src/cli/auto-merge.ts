@@ -11,6 +11,7 @@ import {
   plan,
   REQUIRED_CHECKS,
   type Run,
+  rebuildDue,
 } from "../pipeline/auto-merge.ts";
 
 // Chooses the next automated integration action (read-only).
@@ -118,7 +119,7 @@ function main(): void {
     return { ...facts, commits, files, reviewedFiles, checks };
   });
 
-  const result = plan(mainCi, pulls, { repo, owner, canUpdate });
+  const result = plan(mainCi, pulls, { repo, owner, canUpdate }, rebuildDue(ciRuns, Date.now()));
   const next = result.next;
 
   const lines = [

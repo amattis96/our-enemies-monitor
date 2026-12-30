@@ -12,10 +12,12 @@ import {
   type Relationship,
   type Source,
 } from "../model/index.ts";
+import { checkPersons, type PersonCheck, publicationDay } from "../persons/gate.ts";
 import { type M5References, personReference } from "../pipeline/evidence-policy.ts";
 import { readDataFiles } from "../pipeline/load.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
 import { textOf } from "./i18n.ts";
+import { personTexts } from "./person-notices.ts";
 import { RELATION_GROUP_OVERRIDES } from "./visual.ts";
 
 /**
@@ -43,6 +45,10 @@ export type ReadModel = {
     hypotheses: Hypothesis[];
   };
   isRestricted: (relationship: Relationship) => boolean;
+  /** Check of a relationship on a person; null when it concerns none. */
+  personCheck: (relationship: Relationship) => PersonCheck | null;
+  /** The profile may be indexed: every public statement on the person is checked and indexable. */
+  personIndexable: (entityId: string) => boolean;
   /** Localized name of an entity or title of an event. */
   nodeName: (id: string) => LocalizedText;
   nodeLabel: (id: string, lang?: Language) => string;
@@ -62,6 +68,7 @@ export function loadReadModel(): ReadModel {
 export function buildReadModel(
   dataset: Dataset,
   references: M5References = readM5References(),
+  today: string = publicationDay(),
 ): ReadModel {
   const index = <T extends { id: string }>(records: T[]) => new Map(records.map((r) => [r.id, r]));
   const events = index(dataset.events);
@@ -93,8 +100,18 @@ export function buildReadModel(
   );
   const persons = new Set(dataset.entities.filter((e) => e.kind === "person").map((e) => e.id));
 
+  const checks = new Map(
+    dataset.relationships.map((r) => [r.id, checkPersons(r, (id) => persons.has(id), today)]),
+  );
+  const personCheck = (r: Relationship) => checks.get(r.id) ?? null;
+
   return {
     dataset,
+    personCheck,
+    personIndexable: (id) => {
+      const own = byNode.get(id) ?? [];
+      return own.length > 0 && own.every((r) => personCheck(r)?.indexable === true);
+    },
     events: [...dataset.events].sort(compareEvents),
     event: (id) => events.get(id),
     entity: (id) => entities.get(id),
@@ -148,6 +165,8 @@ export type GraphEdge = {
   evidence_level: Relationship["evidence_level"];
   review_status: Relationship["review"]["status"];
   caveat: LocalizedText | null;
+  /** Status of the persons involved, to show wherever the edge is shown. Absent when none is. */
+  persons?: LocalizedText[];
 };
 export type Graph = { nodes: GraphNode[]; edges: GraphEdge[] };
 
@@ -167,6 +186,7 @@ export function evidenceGraph(model: ReadModel): Graph {
       evidence_level: r.evidence_level,
       review_status: r.review.status,
       caveat: r.caveat,
+      ...(model.personCheck(r) ? { persons: personTexts(r, model) } : {}),
     }));
   return { nodes: nodesOf(model, edges), edges };
 }

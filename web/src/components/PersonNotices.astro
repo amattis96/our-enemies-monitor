@@ -1,0 +1,43 @@
+---
+import type { Language, Relationship } from "../../../src/model/index.ts";
+import { type PersonNotice, personNotices } from "../../../src/site/person-notices.ts";
+import { getModel } from "../lib/model.ts";
+import Icon from "./Icon.astro";
+
+// Status of the persons in a relationship. Use it wherever a relationship is
+// shown; it renders nothing when no person is involved.
+interface Props {
+  relationship: Relationship;
+  lang: Language;
+}
+const { relationship, lang } = Astro.props;
+const notices = personNotices(relationship, getModel());
+const ICON: Record<PersonNotice["kind"], string> = {
+  pending: "st-pending",
+  open: "st-pending",
+  status: "st-primary",
+  victim: "kind-person",
+  denial: "ui-list",
+  overdue: "st-pending",
+  objection: "st-needs-review",
+};
+---
+
+{notices.map((notice) => (
+  <span class="person-notice" data-person-notice={notice.kind}><Icon name={ICON[notice.kind]} /> <span>{notice[lang]}</span></span>
+))}
+
+<style>
+  .person-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .person-notice :global(.icon) {
+    flex: none;
+    margin-top: 0.15em;
+  }
+</style>

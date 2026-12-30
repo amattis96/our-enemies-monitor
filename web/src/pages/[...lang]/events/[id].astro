@@ -1,5 +1,6 @@
 ---
 import type { Event } from "../../../../../src/model/index.ts";
+import { isVictimIn } from "../../../../../src/persons/gate.ts";
 import { countryName, PRECISION_LABELS, releaseActors } from "../../../../../src/site/format.ts";
 import { choose, langParam, languageFromParam, textOf, ui } from "../../../../../src/site/i18n.ts";
 import { breadcrumbJsonLd, eventJsonLd } from "../../../../../src/site/jsonld.ts";
@@ -40,7 +41,9 @@ const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
 const actors = releaseActors(event);
 const countries = atlasCountries(event.places);
-const participants = model.relationshipsOf(event.id).filter(isParticipation);
+const linked = model.relationshipsOf(event.id).filter(isParticipation);
+const targets = linked.filter((r) => [r.subject, r.object].some((id) => isVictimIn(r, id)));
+const participants = linked.filter((r) => !targets.includes(r));
 const citing = model.relationshipsCiting(event.id);
 const hypotheses = model.dataset.hypotheses.filter((h) => h.events.includes(event.id));
 const whyWeKnow = buildWhyWeKnow(event.id, model);
@@ -187,6 +190,15 @@ const jsonLd = [
       <RelationshipCards relationships={participants} label={c("Attori e ruoli", "Actors and roles")} lang={lang} about={event.id} />
     ) : (
       <p class="meta">{c("Nessun attore registrato.", "No actor recorded.")}</p>
+    )
+  }
+
+  {
+    targets.length > 0 && (
+      <>
+        <h2 class="section-title">{c("Bersagli e parti lese", "Targets and injured parties")}</h2>
+        <RelationshipCards relationships={targets} label={c("Bersagli e parti lese", "Targets and injured parties")} lang={lang} about={event.id} />
+      </>
     )
   }
 
