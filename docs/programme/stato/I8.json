@@ -1,14 +1,15 @@
 {
   "id": "I8",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 259,
   "head": "91d6033cd1a733f0f5ffec3a8415a8c782ef63d8",
-  "updated_at": "2026-12-30T18:00:12.024Z",
+  "updated_at": "2026-12-30T18:10:05.559Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "Commissione di Venezia par. 77 (mai solo intelligence riservata), VIGINUM, IP/24/6487, Procura moldava, sentenza di Straseni (condanna di primo grado, appellabile) e RFE/RL riaperti: confermati.",
     "patch_id": "0f95ed9d96a4de8bf2ac0d206b04d03bf1cc0ac0"
-  }
+  },
+  "merge": "d4b29bbed363ae0d0043992ee2ef0ddfe334b700"
 }
