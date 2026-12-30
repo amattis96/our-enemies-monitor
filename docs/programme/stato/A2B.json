@@ -1,10 +1,10 @@
 {
   "id": "A2B",
-  "status": "approved",
+  "status": "in_review",
   "agent": "claude",
   "pr": 245,
-  "head": "7238c5134cec2b1fd5873aa8565ec0bbf5472f38",
-  "updated_at": "2026-12-30T17:12:27.856Z",
+  "head": "d9338bf3d3e5bfe96060e025411ce4133d0aea89",
+  "updated_at": "2026-12-30T17:12:59.462Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
