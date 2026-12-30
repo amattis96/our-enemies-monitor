@@ -1744,7 +1744,7 @@
       "status": "review_or_merge"
     },
     "pr:294": {
-      "head": "b915ff355f665116b52e05a08f1d5c9834a06ab5",
+      "head": "1e2c968d8638232d2ecb12274854b025072ebcaa",
       "severity": "pending",
       "since": 1798672441,
       "status": "review_or_merge"
@@ -3643,12 +3643,14 @@
       "status": "superseded"
     },
     "sync:293:f5a91a806c068688963404c837f701b8dcc42307:a9392dc8a578788f96f9d2ed1a1e1b0509ac724f": {
+      "attempts": 1,
       "behind": 1,
       "head": "a9392dc8a578788f96f9d2ed1a1e1b0509ac724f",
+      "next": 1798676056,
       "pr": 293,
       "severity": "pending",
       "since": 1798674181,
-      "status": "behind"
+      "status": "reserved"
     },
     "sync:294:44e50e5a960520edbdb1f163f8d1b8998866c40d:4bcf854bba309986a16177236894154cb80dc2dd": {
       "severity": "ok",
@@ -3676,14 +3678,9 @@
       "status": "superseded"
     },
     "sync:294:f5a91a806c068688963404c837f701b8dcc42307:b915ff355f665116b52e05a08f1d5c9834a06ab5": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "b915ff355f665116b52e05a08f1d5c9834a06ab5",
-      "next": 1798675981,
-      "pr": 294,
-      "severity": "pending",
-      "since": 1798674181,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798674256,
+      "status": "superseded"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
@@ -3750,12 +3747,6 @@
       },
       {
         "hours": 0,
-        "item": "sync:294:f5a91a806c068688963404c837f701b8dcc42307:b915ff355f665116b52e05a08f1d5c9834a06ab5",
-        "reason": "",
-        "status": "reserved"
-      },
-      {
-        "hours": 0,
         "item": "pr:294",
         "reason": "",
         "status": "review_or_merge"
@@ -3764,7 +3755,7 @@
         "hours": 0,
         "item": "sync:293:f5a91a806c068688963404c837f701b8dcc42307:a9392dc8a578788f96f9d2ed1a1e1b0509ac724f",
         "reason": "",
-        "status": "behind"
+        "status": "reserved"
       },
       {
         "hours": 0,
