@@ -1,14 +1,15 @@
 {
   "id": "Z1",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 279,
   "head": "8f5f46a709b8cf4711d4f5430e7337356a9cbbc1",
-  "updated_at": "2026-12-30T21:32:58.732Z",
+  "updated_at": "2026-12-30T21:33:35.404Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verificata PR #279 (Z1, head 8f5f46a7): rapporto finale docs/programme/RAPPORTO.md accurato e trasparente su numeri, errori corretti, limiti noti e decisioni residue; delega chiusa in AGENTS.md e BATCH_RELEASE.md; CI/check e evidence-diff verdi.",
     "patch_id": "d1122e429dace7f6dc11a8f7027595df712cc80e"
-  }
+  },
+  "merge": "18cd30227d2d9f6a37b34180acc6fd366631784b"
 }
