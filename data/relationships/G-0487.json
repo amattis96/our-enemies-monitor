@@ -26,9 +26,10 @@
     "WEB-EXT-194"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
-      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-066 to existing public entities; source-stated only, Lane A."
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-066 to existing public entities; source-stated only, Lane A.",
+      "AI-Release: lane=A; record=G-0487; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-193; crosscheck=WEB-EXT-194; risk=ordinary; basis=The British government announces the designation of FSB Centre 16 and The Record reports the asset freeze; limits=The designation is established, the attribution of the June attack is a government assessment"
     ]
   },
   "provenance": []
