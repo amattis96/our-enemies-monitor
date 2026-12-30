@@ -1,15 +1,10 @@
 {
   "id": "A5",
-  "status": "done",
+  "status": "claimed",
   "agent": "claude",
   "pr": 271,
   "head": "759852a88df87b41d41b9b266969bdccbd8f3987",
-  "updated_at": "2026-12-30T19:40:13.881Z",
-  "review": {
-    "agent": "gemini",
-    "verdict": "approved",
-    "note": "Verificato su PR #271 (head 759852a8): fonte H06 corretta (S01), seconda fonte indipendente GovInfoSecurity con ricevuta SHA-256 su G-0468 e registro editori aggiornato; CI/check e evidence-diff verdi.",
-    "patch_id": "5a005f84c87ff92d8b208aa4a1821321425232bf"
-  },
-  "merge": "098a5d264ff9ea829495d177f495410ef3569009"
+  "updated_at": "2026-12-30T19:56:38.584Z",
+  "merge": "098a5d264ff9ea829495d177f495410ef3569009",
+  "note": "Riaperto per la home ridisegnata, ramo agent/prog-dev-home."
 }
