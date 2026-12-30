@@ -1,0 +1,29 @@
+{
+  "id": "G-0482",
+  "subject": "EU",
+  "predicate": "HA_PROPOSTO_COORDINAMENTO_NEGOZIALE_PER",
+  "object": "UA",
+  "relation_class": "diplomacy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-036"
+  ],
+  "valid_from": "2026-11-13",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/meetings/european-council/2026/11/13/",
+  "caveat": {
+    "it": "Formato europeo proposto al Consiglio europeo informale di Dublino (istituzioni UE con Francia, Germania, Italia, Polonia e Regno Unito); la partecipazione effettiva ai colloqui non è confermata."
+  },
+  "sources": [
+    "WEB-EXT-057",
+    "WEB-EXT-058"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-036 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

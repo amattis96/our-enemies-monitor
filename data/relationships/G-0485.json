@@ -1,0 +1,29 @@
+{
+  "id": "G-0485",
+  "subject": "EU",
+  "predicate": "HA_ADOTTATO_22_PACCHETTO_SANZIONI_CONTRO",
+  "object": "RU",
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-059"
+  ],
+  "valid_from": "2026-12-17",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+  "caveat": {
+    "it": "Adozione del 22º pacchetto di sanzioni e proroga triennale da parte del Consiglio UE; non misura l’efficacia applicativa o il grado di elusione."
+  },
+  "sources": [
+    "WEB-EXT-168",
+    "WEB-EXT-169"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-059 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

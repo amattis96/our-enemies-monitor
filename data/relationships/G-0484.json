@@ -1,0 +1,29 @@
+{
+  "id": "G-0484",
+  "subject": "EU",
+  "predicate": "HA_CONCORDATO_ORIENTAMENTO_VISTI_VERSO",
+  "object": "RU",
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-057"
+  ],
+  "valid_from": "2026-12-03",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/meetings/jha/2026/12/03/",
+  "caveat": {
+    "it": "Orientamento politico dei ministri dell’interno UE su viaggi non essenziali e scrutinio dei visti dalla Russia; l’attuazione richiede misure nazionali e atti applicativi."
+  },
+  "sources": [
+    "WEB-EXT-114",
+    "WEB-EXT-116"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L1] 2026-12-30: candidate relationship linking published event EXT-057 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}
