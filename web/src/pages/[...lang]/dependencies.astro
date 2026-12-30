@@ -5,13 +5,16 @@ import {
 } from "../../../../src/dependencies/concentration.ts";
 import {
   CHAIN_GAPS,
+  EXPOSURE_GROUP_KIND_LABELS,
   EXPOSURE_GROUP_LABELS,
   exposureGroupViews,
 } from "../../../../src/site/dependencies.ts";
-import { formatMeasure } from "../../../../src/site/format.ts";
+import { countryName, formatMeasure } from "../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
+import { exposureIcon } from "../../../../src/site/visual.ts";
 import CollectionMark from "../../components/CollectionMark.astro";
 import ExportMenu from "../../components/ExportMenu.astro";
+import Icon from "../../components/Icon.astro";
 import SourceRefs from "../../components/SourceRefs.astro";
 import T from "../../components/T.astro";
 import TranslationNotice from "../../components/TranslationNotice.astro";
@@ -40,6 +43,9 @@ const fmtInt = (n: number) =>
   }).format(n);
 const fmtHhi = (r: ConcentrationResult) =>
   r.unknownMaterial ? `${fmtNum(r.hhiMin)}–${fmtNum(r.hhiMax)}` : fmtNum(r.hhiMin);
+/** Eurostat uses UK and EL; every other partner code is ISO 3166-1. */
+const supplierName = (id: string, label: string) =>
+  /^[A-Z]{2}$/.test(id) ? countryName(id === "UK" ? "GB" : id === "EL" ? "GR" : id, lang) : label;
 const fmtEff = (r: ConcentrationResult) => {
   if (r.effectiveSuppliersMin === null || r.effectiveSuppliersMax === null) return "—";
   return r.unknownMaterial
@@ -49,29 +55,29 @@ const fmtEff = (r: ConcentrationResult) => {
 ---
 
 <Base title={ui(lang).navDependencies} lang={lang} description={c("Esposizioni strategiche quantificate dell'Europa, con denominatori e periodi.", "Europe's quantified strategic exposures, with denominators and periods.")} searchable>
+  <header class="page-head">
   <p class="kicker">{ui(lang).navExplore}</p>
   <div class="title-row">
     <h1><CollectionMark name="dependencies" />{c("Dipendenze strategiche", "Strategic dependencies")}</h1>
     <ExportMenu label={ui(lang).exportLabel} groups={[{ title: ui(lang).exportDataset, items: [{ format: "JSON", label: c("Tutte le esposizioni", "All exposures"), detail: c("Valori, denominatori, periodi e fonti come pubblicati", "Values, denominators, periods and sources as published"), href: assetHref("data/v1/exposures.json") }] }]} />
   </div>
-  <div class="max-w-3xl">
-    <p>
+    <p class="lede">
       {c(
         "Esposizioni quantificate dalla matrice della Fonte_08 (§12.2). Una dipendenza non equivale a coercizione né a ostilità del fornitore.",
         "Exposures quantified in the Fonte_08 matrix (§12.2). A dependency is neither coercion nor hostility on the supplier's part.",
       )}
     </p>
+  </header>
     <div class="notice">
       {c(
         "I valori non sono confrontabili fra loro: misurano universi diversi (domanda UE, produzione mondiale, siti produttivi, valore in euro). Il 98% delle importazioni di magneti e il 91% della raffinazione mondiale non sono due misure dello stesso fenomeno. Per questo ogni scheda riporta cosa misura il valore, e non esiste un indice complessivo.",
         "The values are not comparable with each other: they measure different universes (EU demand, world production, production sites, value in euros). The 98% of magnet imports and the 91% of world refining are not two measures of the same phenomenon. That is why each card states what the value measures, and there is no overall index.",
       )}
     </div>
-  </div>
 
   {
     groups.length > 0 && (
-      <section aria-labelledby="groups-title" class="mt-6">
+      <section aria-labelledby="groups-title" class="band">
         <h2 id="groups-title" class="section-title">{c("Filiere e confronti prima/dopo", "Supply chains and before/after comparisons")}</h2>
         <p class="meta max-w-3xl">
           {c(
@@ -79,80 +85,96 @@ const fmtEff = (r: ConcentrationResult) => {
             "Editorial grouping of the cards below: it orders stages and adds no value or causal link. Each stage shows its value, period, what it measures and source.",
           )}
         </p>
-        {groups.map((g) =>
-          g.kind === "supply_chain" ? (
-            <figure class="chain" aria-labelledby={`${g.id}-title`}>
-              <figcaption id={`${g.id}-title`} class="kicker">{c("Filiera", "Supply chain")} · {EXPOSURE_GROUP_LABELS[g.id][lang]}</figcaption>
-              <ol class="chain-stages">
-                {g.stages.map((s, i) => (
-                  <li class:list={["chain-stage", g.mostConcentrated.includes(s.exposure.id) && "chain-top"]}>
-                    {s.sameQuantityAsPrevious === false && (
-                      <p class="chain-change meta">{c("Cambio di grandezza: non confrontabile con lo stadio precedente", "Change of quantity: not comparable with the previous stage")}</p>
-                    )}
-                    <p class="meta mb-1"><span class="font-mono">{i + 1}</span> · <a href={`#${s.exposure.id}`} class="font-mono">{s.exposure.id}</a></p>
-                    <h3 class="text-base mt-0"><T text={s.exposure.sector} lang={lang} /></h3>
-                    <strong>{formatMeasure(s.measure, lang)}</strong>
-                    <p class="text-sm mb-1"><T text={s.measure.label} lang={lang} /> · <span class="meta">{s.measure.period ?? noPeriod}</span></p>
-                    <p class="meta text-sm mb-1">{c("Cosa misura", "What it measures")}: <T text={s.exposure.scope} lang={lang} /></p>
-                    <p class="meta text-sm mb-0">{c("Fonti", "Sources")}: <SourceRefs ids={s.exposure.sources} lang={lang} /></p>
-                    {g.mostConcentrated.includes(s.exposure.id) && (
-                      <p class="chain-flag text-sm mb-0">
-                        {c(
-                          `Stadio più concentrato fra i ${g.comparedStages} che misurano la stessa grandezza`,
-                          `Most concentrated of the ${g.comparedStages} stages measuring the same quantity`,
+        {groups.map((g) => (
+          <figure class="chain" aria-labelledby={`${g.id}-title`}>
+            <figcaption id={`${g.id}-title`} class="chain-title">
+              {EXPOSURE_GROUP_LABELS[g.id][lang]}
+              <span class="meta">{EXPOSURE_GROUP_KIND_LABELS[g.kind][lang]}</span>
+            </figcaption>
+            {g.kind === "supply_chain" ? (
+              <>
+                <ol class="chain-stages">
+                  {g.stages.map((s, i) => {
+                    const top = g.mostConcentrated.includes(s.exposure.id);
+                    return (
+                      <li class="card stage">
+                        <div class="stage-head">
+                          <span class="medal medal-lg" style="--medal:var(--series-3)" aria-hidden="true"><Icon name={exposureIcon(s.exposure.id)} /></span>
+                          <span class="meta">{c(`Stadio ${i + 1} di ${g.stages.length}`, `Stage ${i + 1} of ${g.stages.length}`)}</span>
+                        </div>
+                        <h3><a class="card-link" href={`#${s.exposure.id}`}><T text={s.exposure.sector} lang={lang} /></a></h3>
+                        <p class="stage-value">{formatMeasure(s.measure, lang)}</p>
+                        {s.measure.unit === "percent" && <div class="meter" aria-hidden="true"><div style={`width:${Math.min(s.measure.value, 100)}%`} /></div>}
+                        <p class="stage-label"><T text={s.measure.label} lang={lang} /> · {s.measure.period ?? noPeriod}</p>
+                        <p class="meta">{c("Cosa misura", "What it measures")}: <T text={s.exposure.scope} lang={lang} /></p>
+                        {s.sameQuantityAsPrevious === false && (
+                          <p class="status status-caution">{c("Cambio di grandezza: non confrontabile con lo stadio precedente", "Change of quantity: not comparable with the previous stage")}</p>
                         )}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ol>
-              <p class="meta text-sm">
-                {c("Non documentato nel corpus", "Not documented in the corpus")}: {CHAIN_GAPS[lang]}.
-              </p>
-            </figure>
-          ) : (
-            <figure class="chain" aria-labelledby={`${g.id}-title`}>
-              <figcaption id={`${g.id}-title`} class="kicker">{c("Prima / dopo", "Before / after")} · {EXPOSURE_GROUP_LABELS[g.id][lang]}</figcaption>
-              <ul class="pairs">
-                {g.pairs.map((p) => (
-                  <li>
-                    <p class="meta mb-1"><a href={`#${p.exposure.id}`} class="font-mono">{p.exposure.id}</a> · <T text={p.exposure.sector} lang={lang} /></p>
-                    <div class="pair-row">
-                      <span><strong>{formatMeasure(p.before, lang)}</strong> <span class="meta">({p.before.period ?? noPeriod})</span></span>
-                      <span aria-hidden="true" class="pair-arrow">→</span>
-                      <span class="sr-only">{c("poi", "then")}</span>
-                      <span><strong>{formatMeasure(p.after, lang)}</strong> <span class="meta">({p.after.period ?? noPeriod})</span></span>
-                    </div>
-                    <p class="meta text-sm mb-0">
-                      {c("Cosa misura", "What it measures")}: <T text={p.exposure.scope} lang={lang} /> · {c("Fonti", "Sources")}: <SourceRefs ids={p.exposure.sources} lang={lang} />
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <p class="meta text-sm">{c("Nessuna differenza è calcolata: i valori hanno qualificatori diversi («quasi», «circa», «meno del»).", "No difference is computed: the values carry different qualifiers (“nearly”, “about”, “less than”).")}</p>
-            </figure>
-          ),
-        )}
+                        {top && (
+                          <p class="status">
+                            {c(
+                              `Stadio più concentrato fra i ${g.comparedStages} che misurano la stessa grandezza`,
+                              `Most concentrated of the ${g.comparedStages} stages measuring the same quantity`,
+                            )}
+                          </p>
+                        )}
+                        <p class="stage-foot meta">{c("Fonti", "Sources")} <SourceRefs ids={s.exposure.sources} lang={lang} /></p>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p class="meta">
+                  {c("Non documentato nel corpus", "Not documented in the corpus")}: {CHAIN_GAPS[lang]}.
+                </p>
+              </>
+            ) : (
+              <>
+                <ul class="pairs">
+                  {g.pairs.map((p) => (
+                    <li class="card stage">
+                      <div class="stage-head">
+                        <span class="medal medal-lg" style="--medal:var(--series-3)" aria-hidden="true"><Icon name={exposureIcon(p.exposure.id)} /></span>
+                        <h3><a class="card-link" href={`#${p.exposure.id}`}><T text={p.exposure.sector} lang={lang} /></a></h3>
+                      </div>
+                      <dl class="pair">
+                        {([[c("Prima", "Before"), p.before], [c("Dopo", "After"), p.after]] as const).map(([label, m]) => (
+                          <div>
+                            <dt class="meta">{label} · {m.period ?? noPeriod}</dt>
+                            <dd>
+                              <span class="stage-value">{formatMeasure(m, lang)}</span>
+                              {m.unit === "percent" && <div class="meter" aria-hidden="true"><div style={`width:${Math.min(m.value, 100)}%`} /></div>}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <p class="meta">{c("Cosa misura", "What it measures")}: <T text={p.exposure.scope} lang={lang} /></p>
+                      <p class="stage-foot meta">{c("Fonti", "Sources")} <SourceRefs ids={p.exposure.sources} lang={lang} /></p>
+                    </li>
+                  ))}
+                </ul>
+                <p class="meta">{c("Nessuna differenza è calcolata: i valori hanno qualificatori diversi («quasi», «circa», «meno del»).", "No difference is computed: the values carry different qualifiers (“nearly”, “about”, “less than”).")}</p>
+              </>
+            )}
+          </figure>
+        ))}
       </section>
     )
   }
 
-  <section aria-labelledby="eurostat-gas-title" class="mt-6">
+  <section aria-labelledby="eurostat-gas-title" class="band">
     <h2 id="eurostat-gas-title" class="section-title">
       {c("Concentrazione dei fornitori: importazioni di gas (Eurostat, 2021–2024)", "Supplier concentration: natural gas imports (Eurostat, 2021–2024)")}
     </h2>
-    <div class="max-w-3xl">
       <div class="notice">
         {c(
           "Una concentrazione non è un'intenzione ostile. L'indice HHI (0–1) e i fornitori equivalenti (1/HHI) misurano la struttura statistica delle importazioni dichiarate a Eurostat rispetto al totale (MIO_M3), non la vulnerabilità politica o la coercizione.",
           "A concentration is not a hostile intent. The HHI index (0–1) and effective suppliers (1/HHI) measure the statistical structure of imports reported to Eurostat against total volume (MIO_M3), not political vulnerability or coercion.",
         )}
       </div>
-      <p class="meta text-sm mt-3">
+      <p class="meta max-w-3xl">
         <strong>{c("Gruppo economico", "Economic group")}:</strong> {gasSeries.receipt.economic_group_basis[lang]}
         {" "}<strong>{c("Quota ignota", "Unknown share")}:</strong> {gasSeries.receipt.unknown_share_basis[lang]}
       </p>
-    </div>
 
     <figure class="card mt-4" aria-labelledby="hhi-chart-title">
       <figcaption id="hhi-chart-title" class="kicker mb-3">
@@ -191,7 +213,7 @@ const fmtEff = (r: ConcentrationResult) => {
     </figure>
 
     <div class="table-wrap mt-4">
-      <table>
+      <table class="gas">
         <thead>
           <tr>
             <th scope="col">{c("Paese", "Country")}</th>
@@ -212,7 +234,7 @@ const fmtEff = (r: ConcentrationResult) => {
                 <td>{obs.geoLabel[lang]}</td>
                 <td class="font-mono">{obs.period}</td>
                 <td class="font-mono">{fmtInt(r.total)}</td>
-                <td>{top ? `${top.label} (${fmtNum(top.share * 100, 1)}%)` : "—"}</td>
+                <td>{top ? `${supplierName(top.id, top.label)} (${fmtNum(top.share * 100, 1)}%)` : "—"}</td>
                 <td class="font-mono">{fmtNum(r.unknownShare * 100, 1)}%</td>
                 <td class="font-mono">{fmtHhi(r)}</td>
                 <td class="font-mono">{fmtEff(r)}</td>
@@ -233,118 +255,180 @@ const fmtEff = (r: ConcentrationResult) => {
     </p>
   </section>
 
-  <h2 class="section-title">{c("Schede", "Cards")} ({exposures.length})</h2>
-  <ul class="grid gap-4 md:grid-cols-2 mt-4">
-    {
-      exposures.map((x) => (
-        <li class="card exposure" id={x.id}>
-          <p class="meta mb-1">
-            <span class="font-mono">{x.id}</span>
+  <section class="band" aria-labelledby="cards-title">
+    <h2 id="cards-title" class="section-title">{c("Tutte le esposizioni", "All exposures")} ({exposures.length})</h2>
+    <ul class="exposures">
+      {
+        exposures.map((x) => (
+          <li class="card exposure" id={x.id}>
+            <div class="stage-head">
+              <span class="medal medal-lg" style="--medal:var(--series-3)" aria-hidden="true"><Icon name={exposureIcon(x.id)} /></span>
+              <h3><T text={x.sector} lang={lang} /></h3>
+            </div>
             {x.status === "target" && (
-              <span class="status status-caution ml-2">{c("obiettivo/programma, non osservato", "target/programme, not observed")}</span>
+              <span class="status status-caution">{c("obiettivo/programma, non osservato", "target/programme, not observed")}</span>
             )}
-          </p>
-          <h2 class="mt-1 text-xl"><T text={x.sector} lang={lang} /></h2>
-          <TranslationNotice review={x.review} lang={lang} />
-          <ul class="space-y-2">
-            {x.measures.map((m) => (
-              <li>
-                <div class="flex flex-wrap justify-between gap-x-3">
-                  <span><T text={m.label} lang={lang} />{m.period && <span class="meta"> ({m.period})</span>}</span>
-                  <strong>{formatMeasure(m, lang)}</strong>
-                </div>
-                {m.unit === "percent" && (
-                  <div class:list={["meter", x.status === "target" && "meter-target"]} aria-hidden="true">
-                    <div style={`width:${Math.min(m.value, 100)}%`} />
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-          <dl class="facts mt-4 text-sm">
-            <dt class="font-semibold">{c("Cosa misura", "What it measures")}</dt>
-            <dd><T text={x.scope} lang={lang} /></dd>
-            <dt class="font-semibold">{c("Conseguenza e cautela", "Consequence and caveat")}</dt>
-            <dd><T text={x.consequence} lang={lang} /></dd>
-            <dt class="font-semibold">{c("Indicatore originale", "Original indicator")}</dt>
-            <dd class="meta"><T text={x.indicator} lang={lang} /></dd>
-            <dt class="font-semibold">{c("Fonti", "Sources")}</dt>
-            <dd>
-              <SourceRefs ids={x.sources} lang={lang} />{" "}
-              <a class="meta" href={`${repo}/${x.id}.json`}>{c("record", "record")}</a>
-            </dd>
-          </dl>
-        </li>
-      ))
-    }
-  </ul>
+            <TranslationNotice review={x.review} lang={lang} />
+            <ul class="exposure-measures">
+              {x.measures.map((m) => (
+                <li>
+                  <p class="stage-value">{formatMeasure(m, lang)}</p>
+                  <p class="stage-label"><T text={m.label} lang={lang} />{m.period && ` · ${m.period}`}</p>
+                  {m.unit === "percent" && (
+                    <div class:list={["meter", x.status === "target" && "meter-target"]} aria-hidden="true">
+                      <div style={`width:${Math.min(m.value, 100)}%`} />
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <dl class="facts">
+              <div><dt>{c("Cosa misura", "What it measures")}</dt><dd><T text={x.scope} lang={lang} /></dd></div>
+              <div><dt>{c("Conseguenza e cautela", "Consequence and caveat")}</dt><dd><T text={x.consequence} lang={lang} /></dd></div>
+              <div><dt>{c("Indicatore originale", "Original indicator")}</dt><dd><T text={x.indicator} lang={lang} /></dd></div>
+            </dl>
+            <p class="stage-foot meta">
+              {c("Fonti", "Sources")} <SourceRefs ids={x.sources} lang={lang} />
+              <a class="badge exposure-record" href={`${repo}/${x.id}.json`}>{c("Dati", "Data")} {x.id}</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .exposure strong {
-    font: 600 var(--text-xl) / 1 var(--font-serif);
-    font-variant-numeric: tabular-nums;
-  }
   .chain {
-    margin: 1.5rem 0;
+    margin: var(--space-6) 0 0;
   }
-  .chain-stages {
-    display: grid;
-    gap: 0.75rem;
-    padding: 0;
-    list-style: none;
+  .chain > p,
+  .chain > :global(.meta:last-child) {
+    margin: var(--space-3) 0 0;
   }
-  @media (min-width: 760px) {
-    .chain-stages {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-  .chain-stage {
-    padding: 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-panel);
-    background: var(--paper-raised);
-  }
-  .chain-stage strong,
-  .pairs strong {
-    font: 600 var(--text-xl) / 1.2 var(--font-serif);
-    font-variant-numeric: tabular-nums;
-  }
-  .chain-top {
-    border-width: 2px;
-    border-color: var(--ink);
-  }
-  .chain-flag {
-    font-weight: 600;
-  }
-  .chain-change {
-    border-left: 3px dashed var(--rule-strong);
-    padding-left: 0.5rem;
-  }
-  .pairs {
-    padding: 0;
-    list-style: none;
-  }
-  .pairs li {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .pair-row {
+  .chain-title {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.5rem 1rem;
+    gap: 0 var(--space-3);
+    margin-bottom: var(--space-4);
+    font: 600 var(--text-lg) / 1.3 var(--font-serif);
+  }
+  .chain-title .meta {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  .chain-stages,
+  .pairs,
+  .exposures {
+    display: grid;
+    gap: var(--space-grid);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stage,
+  .exposure {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-5);
+  }
+  .stage > :global(*),
+  .exposure > :global(*),
+  .stage h3,
+  .exposure h3,
+  .exposure-measures p {
+    margin: 0;
+  }
+  .stage .status,
+  .exposure > .status {
+    align-self: flex-start;
+    font-size: var(--text-xs);
+  }
+  .stage-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .stage-value {
+    margin: 0;
+    font: 600 var(--text-2xl) / 1.1 var(--font-serif);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .stage-label {
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+  .stage-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .stage > .stage-foot,
+  .exposure > .stage-foot {
+    margin-top: auto;
+    padding-top: var(--space-1);
+  }
+  .exposure-record {
+    margin-left: auto;
+  }
+  .exposure:target {
+    border-color: var(--ink);
+  }
+  .exposure-measures {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  .pair dd {
+    margin: var(--space-1) 0 0;
+  }
+  @media (min-width: 640px) {
+    .chain-stages,
+    .pairs,
+    .exposures {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1100px) {
+    .chain-stages {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+    /* The direction of the chain, in the space between two stages. */
+    .chain-stages > li + li::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-5) / 2 - 5px);
+      top: calc(var(--space-5) + 1.5rem - 4px);
+      width: 8px;
+      height: 8px;
+      border: solid var(--ink-3);
+      border-width: 1.5px 1.5px 0 0;
+      rotate: 45deg;
+    }
+  }
+  .gas td {
+    white-space: nowrap;
   }
   .meter {
     height: 0.5rem;
-    margin-top: 0.4rem;
+    margin-top: var(--space-2);
     background: var(--paper-sunken);
     border-radius: var(--radius-1);
     overflow: hidden;
   }
   .meter > div {
     height: 100%;
-    background: var(--ink);
+    background: var(--series-3);
     border-radius: var(--radius-1);
   }
   .meter-target > div {
@@ -372,14 +456,14 @@ const fmtEff = (r: ConcentrationResult) => {
   .hhi-base {
     position: absolute;
     inset: 0 auto 0 0;
-    background: var(--ink);
+    background: var(--series-3);
     border-radius: var(--radius-1);
   }
   .hhi-range {
     position: absolute;
     top: 0;
     bottom: 0;
-    background: repeating-linear-gradient(135deg, var(--ink) 0 3px, transparent 3px 6px);
-    box-shadow: inset 0 0 0 1px var(--ink);
+    background: repeating-linear-gradient(135deg, var(--series-3) 0 3px, transparent 3px 6px);
+    box-shadow: inset 0 0 0 1px var(--series-3);
   }
 </style>

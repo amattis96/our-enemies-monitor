@@ -230,15 +230,15 @@ Goal: one navigable, beautiful map instead of two static ones.
 │ legend 0 · 1 · 2–3 · 4–7 · 8+                 │ → open state entity      │
 │ OUTSIDE THE MAP tray: Unione europea · 21 …   │ → timeline filtered      │
 └───────────────────────────────────────────────┴──────────────────────────┘
-│ Countries table (sortable, searchable): country · events · roles · direct │
+│ Countries: tiles, A–Z or by number of events, one link each               │
 ```
 
 - **Single map** with a Europe ↔ World switch (two build-time projections,
   World at 110m resolution), zoom by buttons or ⌘/Ctrl + wheel, drag to pan
   (viewBox), hover outline + native tooltip (name, count), click/Enter
   selects and fills the panel (below the map on narrow screens).
-- **Keyboard:** coloured countries are links (Tab, Enter); the table rows
-  have a button that selects the country; the table is the full twin.
+- **Keyboard:** coloured countries are links (Tab, Enter); the country
+  tiles below are the full twin and open the page of the country or its state.
 - **Labels:** ISO codes at the projected centroid of countries with events
   (World: only 4+ events), mono 11 px with paper halo.
   *Deferred:* animated projection interpolation, collision avoidance.
@@ -249,23 +249,29 @@ Goal: one navigable, beautiful map instead of two static ones.
   events took place, not who did them.
 - Deep link: `#IT`-style hash selects a country (keeps current anchors).
 - Map geometry stays build-time (`d3-geo` + `world-atlas`), inline SVG for
-  no-JS; a small page script adds the switch, zoom, selection and table
-  sorting.
+  no-JS; a small page script adds the switch, zoom, selection and the
+  order of the tiles.
 
 ## Dependencies (Console)
 
-- Grid of exposure cards: title, `ExposureMeter` with the value always
-  labelled and the denominator in words, observed vs target (hatched),
-  "what it measures / consequence and caution" in two short blocks, sources.
+- Supply chains and before/after comparisons first: a serif heading for the
+  chain, then one card per stage with the medallion of its material (`dep-*`),
+  the stage number, the value and its meter. The whole card opens the full
+  record below; source codes stay separate targets.
+- Grid of exposure cards: title, medallion, value always labelled and the
+  denominator in words, "what it measures / consequence and caution" in two
+  short blocks, sources.
 - Order and notice as in the data (values are not comparable across cards;
   no composite index). *Deferred:* grouping by domain.
 
 ## Archive (Console)
 
-- Three tabs over the existing indexes (`/entities/`, `/hypotheses/`,
-  `/sources/`) with counts. Entities: jump chips per kind with `kind-`
-  icons, rows with name, mono ID and relationship count.
-  *Deferred:* in-page search, sorting and the alphabet bar.
+- Three tabs with icon and count (`/entities/`, `/hypotheses/`, `/sources/`).
+- `ArchiveFilter` on top of each index: search by name, order, one tile per
+  kind that filters the page, initials. Records are tiles in groups of eight
+  with a "show all" button; the filter and the hash of a kind open the rest.
+- The number of relationships of a person carries the note that it does not
+  indicate guilt.
 
 ## Entity page (Press head, Console body)
 
@@ -274,7 +280,8 @@ kicker: Archive / kind icon + kind · ID · domain · country (→ atlas)
 H1 serif name
 KPI strip: direct relationships · events · open on the board · hypotheses
 person notice (real person: literal reading, restricted links)
-Direct relationships (DataTable, stamps, family chip, sources)
+Role matrix with relation medallions
+Direct relationships (cards, stamps, family medallion, sources)
 Events it appears in (date, role predicate, stamp)
 Open hypotheses · Articles citing the record
 RecordFooter (ID copy, review status, provenance, report a correction)
@@ -304,15 +311,16 @@ RecordFooter (ID copy, review status, provenance, report a correction)
 
 ## Methodology (Press)
 
-- Evidence ladder as hero, the full `EvidenceStamp` legend with a thread
-  swatch per level, *not-transitive* and *separate-claims* illustrations,
-  relation groups with colour dot and icon. *Deferred:* sticky table of
-  contents.
+- Same grid as every other page: index chips, then sections of separate
+  cards. Evidence ladder with one card per level (stamp and thread swatch),
+  numbered principles with the *not-transitive* and *separate-claims*
+  illustrations, one card per relation group with its medallion and original
+  classes, reading rules, corpus limits.
 
 ## Data, changes
 
-- Restyled through the shared components (kicker, tables, callouts).
-  *Deferred:* download cards and a timeline-style change log.
+- Changes: cards for anomalies and commits; review notes folded in one
+  `<details>` per collection. *Deferred:* download cards.
 
 ## Search
 

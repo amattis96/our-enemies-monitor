@@ -23,7 +23,7 @@ import {
 } from "../../../../../src/site/person-notices.ts";
 import { isParticipation } from "../../../../../src/site/read-model.ts";
 import { roleMatrix } from "../../../../../src/site/roles.ts";
-import { KIND_ICON, RELATION_GROUP_ICON } from "../../../../../src/site/visual.ts";
+import { KIND_ICON } from "../../../../../src/site/visual.ts";
 import AiNotice from "../../../components/AiNotice.astro";
 import ArticleBacklinks from "../../../components/ArticleBacklinks.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
@@ -32,6 +32,7 @@ import Icon from "../../../components/Icon.astro";
 import NodeLink from "../../../components/NodeLink.astro";
 import PersonNotices from "../../../components/PersonNotices.astro";
 import RecordFooter from "../../../components/RecordFooter.astro";
+import RelationMark from "../../../components/RelationMark.astro";
 import RelationshipTable from "../../../components/RelationshipTable.astro";
 import T from "../../../components/T.astro";
 import TranslationNotice from "../../../components/TranslationNotice.astro";
@@ -107,6 +108,17 @@ const description = entityDescription(
 const isPerson = entity.kind === "person";
 const unlisted = isSearchExcluded(entity, model);
 const checks = profileChecks(model, entity.id);
+const DOMAIN_IT: Record<string, string> = {
+  "commerce-infrastructure": "commercio e infrastrutture",
+  dependencies: "dipendenze",
+  geopolitics: "geopolitica",
+  "influence-technology": "influenza e tecnologia",
+  institutional: "istituzioni",
+  "intelligence-security": "intelligence e sicurezza",
+  persons: "persone",
+  targets: "bersagli",
+};
+const domain = c(DOMAIN_IT[entity.domain] ?? entity.domain, entity.domain.replaceAll("-", " and "));
 ---
 
 <Base title={textOf(entity.name, lang)} lang={lang} description={description} jsonLd={jsonLd} alternates={packageAlternate(entity.id)} noindex={unlisted} siteName={isPerson ? SITE_NAME_SHORT : undefined} searchable>
@@ -114,7 +126,7 @@ const checks = profileChecks(model, entity.id);
     <p class="kicker flex flex-wrap items-center gap-x-2">
       <a href={href("entities/", lang)}>{ui(lang).navArchive}</a> /
       <span class="inline-flex items-center gap-1"><Icon name={KIND_ICON[entity.kind]} />{ENTITY_KIND_LABELS[entity.kind][lang]}</span>
-      · <span>{entity.id}</span> · {c("dominio", "domain")} {entity.domain}
+      · <span>{entity.id}</span> · {c("dominio", "domain")} {domain}
       {entity.country && <> · <a href={`${href("atlas/", lang)}#${entity.country}`}>{countryName(entity.country, lang)}</a></>}
     </p>
     <div class="title-row">
@@ -139,8 +151,8 @@ const checks = profileChecks(model, entity.id);
     </div>
     <p class="lede mt-3">
       {c(
-        `Scheda di sintesi: ${ENTITY_KIND_LABELS[entity.kind][lang]} nel dominio ${entity.domain}. Documenta ${direct.length} relazioni dirette, ${participations.length} partecipazioni ad eventi e ${hypotheses.length} ipotesi aperte.`,
-        `Synthesis: ${ENTITY_KIND_LABELS[entity.kind][lang]} in domain ${entity.domain}. Documents ${direct.length} direct relationships, ${participations.length} event participations and ${hypotheses.length} open hypotheses.`,
+        `Scheda di sintesi: ${ENTITY_KIND_LABELS[entity.kind][lang]} nel dominio ${domain}. Documenta ${direct.length} relazioni dirette, ${participations.length} partecipazioni ad eventi e ${hypotheses.length} ipotesi aperte.`,
+        `Synthesis: ${ENTITY_KIND_LABELS[entity.kind][lang]} in domain ${domain}. Documents ${direct.length} direct relationships, ${participations.length} event participations and ${hypotheses.length} open hypotheses.`,
       )}
       {roles.period && (
         <>{" "}{c("Arco temporale osservato:", "Observed span:")}{" "}{formatPartialDate(roles.period.from, lang)} – {formatPartialDate(roles.period.to, lang)}.</>
@@ -158,7 +170,7 @@ const checks = profileChecks(model, entity.id);
 
   {
     isPerson && (
-      <div class="notice max-w-3xl person-card-notice">
+      <div class="notice person-card-notice">
         {checks.victim && <p><strong>{PERSON_NOTICE.victim[lang]}</strong></p>}
         <p>{PERSON_NOTICE.card[lang]}</p>
         <p>
@@ -209,14 +221,14 @@ const checks = profileChecks(model, entity.id);
                 <thead>
                   <tr>
                     <th scope="col">{c("Gruppo", "Group")}</th>
-                    {levels.map((l) => <th scope="col" class="num"><EvidenceStamp level={l} lang={lang} variant="compact" /></th>)}
+                    {levels.map((l) => <th scope="col" class="num"><EvidenceStamp level={l} lang={lang} variant="compact" explain={false} /></th>)}
                     <th scope="col" class="num">{c("Totale", "Total")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {roles.rows.map((row) => (
                     <tr>
-                      <th scope="row"><span class="inline-flex items-center gap-1"><Icon name={RELATION_GROUP_ICON[row.group]} />{RELATION_GROUP_LABELS[row.group][lang]}</span></th>
+                      <th scope="row"><span class="inline-flex items-center gap-2"><RelationMark group={row.group} />{RELATION_GROUP_LABELS[row.group][lang]}</span></th>
                       {levels.map((l) => <td class="num">{row.byLevel[l] || <span class="text-muted">·</span>}</td>)}
                       <td class="num"><b>{row.total}</b></td>
                     </tr>
@@ -315,7 +327,7 @@ const checks = profileChecks(model, entity.id);
             ))}
           </svg>
           <p class="meta mb-0 mt-2">
-            <a href={`${href("network/", lang)}?focus=${entity.id}`}>{c("Apri l'intera rete sulla bacheca", "Open full network on the board")}</a>
+            <a class="btn btn-soft" href={`${href("network/", lang)}?focus=${entity.id}`}>{c("Apri l'intera rete sulla bacheca", "Open full network on the board")}</a>
           </p>
         </div>
       ) : (
@@ -330,14 +342,14 @@ const checks = profileChecks(model, entity.id);
         participations.length > 0 ? (
           <ol class="entity-timeline">
             {participations.map(({ r, event }) => (
-              <li class="entity-timeline-item">
-                {event && <span class="mono meta">{formatDateRange(event.date.start, event.date.end, lang)}</span>}{" "}
-                <NodeLink id={r.subject === entity.id ? r.object : r.subject} lang={lang} />
-                {model.isRestricted(r) ? (
-                  <span class="meta"> · {c("ruolo riservato in attesa di fonte primaria", "role restricted pending a primary source")}</span>
-                ) : (
-                  <span class="meta"> · {c("ruolo", "role")}: <span lang="it">{formatPredicate(r.predicate)}</span></span>
-                )}{" "}
+              <li class="card entity-timeline-item">
+                {event && <p class="meta">{formatDateRange(event.date.start, event.date.end, lang)}</p>}
+                <p><NodeLink id={r.subject === entity.id ? r.object : r.subject} lang={lang} icon={false} /></p>
+                <p class="meta">
+                  {model.isRestricted(r)
+                    ? c("ruolo riservato in attesa di fonte primaria", "role restricted pending a primary source")
+                    : <>{c("ruolo", "role")}: <span lang="it">{formatPredicate(r.predicate)}</span></>}
+                </p>
                 <EvidenceStamp level={r.evidence_level} lang={lang} variant="compact" />
                 {!model.isRestricted(r) && <PersonNotices relationship={r} lang={lang} />}
               </li>
@@ -355,10 +367,10 @@ const checks = profileChecks(model, entity.id);
           <>
             <h2 class="section-title">{c("Ipotesi aperte che la riguardano", "Open hypotheses concerning it")} ({hypotheses.length})</h2>
             <p class="meta">{c("Domande investigative non dimostrate: non sono relazioni accertate.", "Unproven investigative questions: they are not established relationships.")}</p>
-            <ul class="list-disc pl-5">
+            <ul class="rows">
               {hypotheses.map((h) => (
                 <li>
-                  <a href={href(`hypotheses/${h.id}/`, lang)}>{h.id}</a>: <T text={h.question} lang={lang} />
+                  <a href={href(`hypotheses/${h.id}/`, lang)}><Icon name="ev-e5" /><span class="row-text"><T text={h.question} lang={lang} /></span><Icon name="ui-arrow-right" /></a>
                 </li>
               ))}
             </ul>
@@ -395,8 +407,11 @@ const checks = profileChecks(model, entity.id);
     flex-wrap: wrap;
     gap: var(--space-2);
     margin: var(--space-5) 0 var(--space-3);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--rule);
+  }
+  .entity-tablist .chip {
+    min-height: 2.5rem;
+    padding: 0 var(--space-4);
+    font-size: var(--text-sm);
   }
   .mini-board-wrap {
     max-width: 28rem;
@@ -407,19 +422,44 @@ const checks = profileChecks(model, entity.id);
     display: block;
   }
   .entity-timeline {
-    list-style: none;
-    padding-left: var(--space-4);
-    border-left: 2px solid var(--rule-strong);
     display: grid;
     gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 760px) {
+    .entity-timeline {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .entity-timeline-item {
-    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    justify-items: start;
+    min-width: 0;
+  }
+  .entity-timeline-item > p {
+    margin: 0;
   }
   .roles th,
   .roles td {
     padding: 0.45rem 0.6rem;
     border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 479px) {
+    .roles th,
+    .roles td {
+      padding-inline: 0.15rem;
+      font-size: var(--text-xs);
+      letter-spacing: 0;
+    }
+    .roles :global(.stamp) {
+      padding-inline: 0.2em;
+      gap: 0.15em;
+      font-size: var(--text-micro);
+    }
   }
   .roles th.num,
   .roles td.num {

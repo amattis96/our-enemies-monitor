@@ -66,7 +66,7 @@ const UI = {
     exportJson: "Record completi con fonti e revisione",
     exportPackage: "Scheda in JSON (pacchetto del record)",
     canonicalRecord: "Record canonico",
-    recordHistory: "storia delle modifiche",
+    recordHistory: "Storia delle modifiche",
     dataRow: "riga dati",
     line: "riga",
     sourcesNone: "nessuna fonte indicata",

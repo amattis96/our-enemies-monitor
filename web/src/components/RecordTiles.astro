@@ -1,0 +1,37 @@
+---
+import type { Language } from "../../../src/model/index.ts";
+import { formatDateRange } from "../../../src/site/format.ts";
+import { KIND_ICON } from "../../../src/site/visual.ts";
+import { nodeHref } from "../lib/links.ts";
+import { getModel } from "../lib/model.ts";
+import Icon from "./Icon.astro";
+import T from "./T.astro";
+
+// Records (events or entities) as tiles: one card and one target each.
+interface Props {
+  ids: string[];
+  lang: Language;
+}
+const { ids, lang } = Astro.props;
+const model = getModel();
+---
+
+<ul class="tiles tiles-wide">
+  {
+    ids.map((id) => {
+      const event = model.event(id);
+      const kind = model.nodeKind(id) ?? "event";
+      return (
+        <li>
+          <a class="card tile" href={nodeHref(id, kind, lang)}>
+            <span class="medal medal-soft" aria-hidden="true"><Icon name={KIND_ICON[kind]} /></span>
+            <span class="tile-text">
+              <T text={model.nodeName(id)} lang={lang} />
+              {event && <span class="tile-meta">{formatDateRange(event.date.start, event.date.end, lang)}</span>}
+            </span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
