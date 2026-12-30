@@ -1,7 +1,7 @@
 {
   "id": "EXT-102",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-17",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S40 OEM-20261227-405] OEM-20261227-405 (S40). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-17; the date is that of the conduct.",
       "Contrary evidence and uncertainty: TikTok contesta la decisione e annuncia ricorso ai giudici dell’UE. Non si presume che lo abbia già depositato o che la decisione sia definitiva.",
-      "Sidecar note: DEC26-EVT-042. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-042. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-102; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-272; crosscheck=WEB-EXT-273; risk=ordinary; basis=Reopened European Commission DSA release IP/26/2854 (WEB-EXT-272) and TikTok official response (WEB-EXT-273), both HTTP 200, confirming EUR 1.91B fine under the Digital Services Act; limits=Administrative Commission decision subject to judicial appeal before the EU courts, TikTok contests the findings"
     ]
   },
   "provenance": []

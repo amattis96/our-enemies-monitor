@@ -1,7 +1,7 @@
 {
   "id": "EXT-090",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-02",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S38 OEM-20261227-382] OEM-20261227-382 (S38). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-02; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Le fonti documentano la consultazione e le posizioni espresse. Nessuna consegna di aiuti è desunta dagli annunci.",
-      "Sidecar note: DEC26-EVT-006. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-006. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-090; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-246; crosscheck=WEB-EXT-247; risk=ordinary; basis=Reopened NATO Foreign Ministers release (WEB-EXT-246) and European Pravda report (WEB-EXT-247), both HTTP 200, confirming 2 Dec 2026 NATO-Ukraine Council review; limits=Public communique summarizes political pledges without binding disbursement schedules or full operational details"
     ]
   },
   "provenance": []
