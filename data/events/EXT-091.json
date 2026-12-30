@@ -8,21 +8,25 @@
     "precision": "day"
   },
   "title": {
-    "it": "OSCE, chiusura del Consiglio ministeriale senza accordo sulle future presidenze"
+    "it": "OSCE, chiusura del Consiglio ministeriale senza accordo sulle future presidenze",
+    "en": "OSCE, Ministerial Council closes without agreement on future chairpersonships"
   },
   "description": {
-    "it": "Alla chiusura della riunione di Lugano la presidenza svizzera ha richiamato i progressi sul bilancio dell’OSCE. Al 4 dicembre mancava ancora il consenso sulla successione delle presidenze."
+    "it": "Alla chiusura della riunione di Lugano la presidenza svizzera ha richiamato i progressi sul bilancio dell’OSCE. Al 4 dicembre mancava ancora il consenso sulla successione delle presidenze.",
+    "en": "At the close of the Lugano meeting the Swiss chairpersonship recalled the progress on the OSCE budget. As of 4 December there was still no consensus on the succession of chairpersonships."
   },
   "category": null,
   "themes": [
     "geopolitics_diplomacy"
   ],
   "geography": {
-    "it": "Lugano, Svizzera"
+    "it": "Lugano, Svizzera",
+    "en": "Lugano, Switzerland"
   },
   "places": [],
   "evidence_note": {
-    "it": "R05, passaggio sui bilanci 2026 e 2027. R06, sezione sulle presidenze future."
+    "it": "R05, passaggio sui bilanci 2026 e 2027. R06, sezione sulle presidenze future.",
+    "en": "R05, passage on the 2026 and 2027 budgets. R06, section on future chairpersonships."
   },
   "evidence_level": "E1",
   "publisher": "OSCE",
@@ -41,7 +45,14 @@
       "Contrary evidence and uncertainty: Entrambe le fonti riportano il bilancio della presidenza svizzera. La situazione è riferita alla chiusura di Lugano. Il successivo progetto di successione del 26 dicembre è oggetto di una raccolta separata.",
       "Sidecar note: DEC26-EVT-011. Targeted recovery only. No cutoff advancement.",
       "AI-Release: record=EXT-091; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-248; crosscheck=WEB-EXT-249; risk=ordinary; basis=Reopened OSCE Ministerial Council closing release (WEB-EXT-248) and Swiss FDFA review (WEB-EXT-249), both HTTP 200, confirming 4 Dec 2026 Lugano closure without chair consensus; limits=Snapshot as of 4 Dec 2026, subsequent 26 Dec 2026 Permanent Council draft agreement on 2027-2030 chairs is tracked separately in EXT-114"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "1ccf4265ac10fec3",
+        "target_hash": "9739c39c2c5c316e"
+      }
+    }
   },
   "provenance": []
 }

@@ -21,8 +21,6 @@ export type SupplierInput = {
 export type ConcentrationInput = {
   total: number;
   suppliers: readonly SupplierInput[];
-  /** Unknown share threshold above which HHI is reported as an interval (default 0.05 = 5%). */
-  materialUnknownThreshold?: number;
 };
 
 export type SupplierShare = {
@@ -38,7 +36,6 @@ export type ConcentrationResult = {
   knownSum: number;
   unknownValue: number;
   unknownShare: number;
-  unknownMaterial: boolean;
   /** Lower bound of HHI (unknown share atomized across infinitely many tiny suppliers). */
   hhiMin: number;
   /** Tight upper bound of HHI (entire unknown share concentrated in the largest supplier). */
@@ -50,8 +47,10 @@ export type ConcentrationResult = {
   suppliers: SupplierShare[];
 };
 
+/** Rounding of the parts may exceed the declared total by this much, no more. */
+const ROUNDING_TOLERANCE = 0.001;
+
 export function computeConcentration(input: ConcentrationInput): ConcentrationResult {
-  const threshold = input.materialUnknownThreshold ?? 0.05;
   const total = Math.max(0, input.total);
   const grouped = new Map<string, { label: string; value: number; members: string[] }>();
 
@@ -82,9 +81,11 @@ export function computeConcentration(input: ConcentrationInput): ConcentrationRe
     .sort((a, b) => b.value - a.value);
 
   const knownSum = suppliers.reduce((sum, s) => sum + s.value, 0);
+  // Shares of a total smaller than its parts would be false, not just imprecise.
+  if (knownSum > total * (1 + ROUNDING_TOLERANCE))
+    throw new RangeError(`known supplies (${knownSum}) exceed the declared total (${total})`);
   const unknownValue = Math.max(0, total - knownSum);
   const unknownShare = total > 0 ? unknownValue / total : 0;
-  const unknownMaterial = unknownShare >= threshold;
 
   const hhiMin = suppliers.reduce((sum, s) => sum + s.share * s.share, 0);
   const maxKnownShare = suppliers[0]?.share ?? 0;
@@ -100,7 +101,6 @@ export function computeConcentration(input: ConcentrationInput): ConcentrationRe
     knownSum,
     unknownValue,
     unknownShare,
-    unknownMaterial,
     hhiMin,
     hhiMax,
     effectiveSuppliersMin: hhiMax > 0 ? 1 / hhiMax : null,
@@ -208,26 +208,26 @@ export function loadEurostatGasSeries(rootDir = REPO_ROOT): EurostatSeries {
   const geoStride = strides[geoDim] ?? 0;
   const timeStride = strides[timeDim] ?? 0;
 
-  const valueAt = (partner: string, geo: string, time: string): number => {
+  /** `undefined` is a value Eurostat does not report, never a zero. */
+  const valueAt = (partner: string, geo: string, time: string): number | undefined => {
     const pIdx = partnerIndex[partner];
     const gIdx = geoIndex[geo];
     const tIdx = timeIndex[time];
-    if (pIdx === undefined || gIdx === undefined || tIdx === undefined) return 0;
+    if (pIdx === undefined || gIdx === undefined || tIdx === undefined) return undefined;
     const idx = pIdx * partnerStride + gIdx * geoStride + tIdx * timeStride;
-    return data.value[String(idx)] ?? 0;
+    return data.value[String(idx)];
   };
 
   const observations: EurostatObservation[] = [];
   for (const geo of geos) {
     for (const period of periods) {
       const total = valueAt("TOTAL", geo, period);
-      const suppliers: SupplierInput[] = iso2Partners
-        .map((code) => ({
-          id: code,
-          label: partnerLabels[code] ?? code,
-          value: valueAt(code, geo, period),
-        }))
-        .filter((s) => s.value > 0);
+      if (!total) throw new Error(`Eurostat reports no total for ${geo} ${period}`);
+      // A partner without a value stays in the unknown share, which is total minus known.
+      const suppliers: SupplierInput[] = iso2Partners.flatMap((code) => {
+        const value = valueAt(code, geo, period);
+        return value ? [{ id: code, label: partnerLabels[code] ?? code, value }] : [];
+      });
       observations.push({
         geo,
         geoLabel: GEO_LABELS[geo] ?? { it: geo, en: geo },

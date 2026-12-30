@@ -13,7 +13,6 @@ describe("supplier concentration (N4)", () => {
       ],
     });
     expect(result.unknownShare).toBe(0);
-    expect(result.unknownMaterial).toBe(false);
     expect(result.hhiMin).toBeCloseTo(0.34, 10);
     expect(result.hhiMax).toBeCloseTo(0.34, 10);
     expect(result.effectiveSuppliersMin).toBeCloseTo(1 / 0.34, 10);
@@ -36,7 +35,7 @@ describe("supplier concentration (N4)", () => {
     expect(result.hhiMin).toBeCloseTo(0.34, 10);
   });
 
-  it("reports a [min, max] interval when unknown share is material (>= 5%)", () => {
+  it("reports a [min, max] interval when a share is unknown", () => {
     const result = computeConcentration({
       total: 100,
       suppliers: [
@@ -45,7 +44,6 @@ describe("supplier concentration (N4)", () => {
       ],
     });
     expect(result.unknownShare).toBeCloseTo(0.2, 10);
-    expect(result.unknownMaterial).toBe(true);
     // Lower bound: 0.5^2 + 0.3^2 = 0.34
     expect(result.hhiMin).toBeCloseTo(0.34, 10);
     // Upper bound: (0.5 + 0.2)^2 + 0.3^2 = 0.49 + 0.09 = 0.58
@@ -72,12 +70,25 @@ describe("supplier concentration (N4)", () => {
 
     // Italy reports 0% unknown share in 2024 -> exact HHI (no interval).
     const it2024 = series.observations.find((o) => o.geo === "IT" && o.period === "2024");
-    expect(it2024?.concentration.unknownMaterial).toBe(false);
     expect(it2024?.concentration.hhiMin).toBeCloseTo(it2024?.concentration.hhiMax ?? 0, 10);
 
-    // Poland 2024 has >90% unallocated/confidential partners -> material unknown interval.
+    // Poland 2024 has >90% unallocated/confidential partners -> wide interval.
     const pl2024 = series.observations.find((o) => o.geo === "PL" && o.period === "2024");
-    expect(pl2024?.concentration.unknownMaterial).toBe(true);
     expect(pl2024?.concentration.hhiMax).toBeGreaterThan(pl2024?.concentration.hhiMin ?? 1);
+  });
+
+  it("keeps the interval of a small unknown share under a dominant supplier", () => {
+    const series = loadEurostatGasSeries();
+    const de = series.observations.find((o) => o.geo === "DE" && o.period === "2024");
+    expect(de?.concentration.unknownShare).toBeCloseTo(0.038, 3);
+    expect(de?.concentration.hhiMin).toBeCloseTo(0.3184, 4);
+    expect(de?.concentration.hhiMax).toBeCloseTo(0.3558, 4);
+  });
+
+  it("refuses supplies that exceed the declared total, beyond rounding", () => {
+    const of = (value: number) => () =>
+      computeConcentration({ total: 100, suppliers: [{ id: "A", value }] });
+    expect(of(100.05)).not.toThrow();
+    expect(of(101)).toThrow(/exceed the declared total/);
   });
 });

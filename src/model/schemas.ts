@@ -624,7 +624,7 @@ export const Relationship = z
         "Why valid_from is null, once examined; never present together with a date. Absent when not examined. Definitions: vocabulary.json#/valid_from_absence_reasons.",
       ),
     valid_to: PartialDate.nullable().describe(
-      "End of validity when stated by a source; null when unknown or ongoing.",
+      "End of validity when stated by a source; null when unknown or ongoing. Null never proves that the link still holds today.",
     ),
     primary_url: Url.nullable().describe(
       "URL of the primary document supporting the statement; null when not linked.",

@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Estonia: chiusi i valichi stradali con la Russia"
+    "it": "Estonia: chiusi i valichi stradali con la Russia",
+    "en": "Estonia: road border crossings with Russia closed"
   },
   "description": {
-    "it": "Il 30 novembre 2026 alle 19 locali la polizia di frontiera estone ha chiuso i varchi stradali nelle località di Narva, Koidula, Luhamaa e Saatse. Il 1º dicembre i varchi non hanno riaperto. La sospensione del transito di persone e veicoli disposta dal governo prevede un riesame dopo sei mesi. Il traffico ferroviario di merci via Narva è escluso dalla misura."
+    "it": "Il 30 novembre 2026 alle 19 locali la polizia di frontiera estone ha chiuso i varchi stradali nelle località di Narva, Koidula, Luhamaa e Saatse. Il 1º dicembre i varchi non hanno riaperto. La sospensione del transito di persone e veicoli disposta dal governo prevede un riesame dopo sei mesi. Il traffico ferroviario di merci via Narva è escluso dalla misura.",
+    "en": "On 30 November 2026 at 19:00 local time the Estonian border police closed the road crossings at Narva, Koidula, Luhamaa and Saatse. On 1 December the crossings did not reopen. The suspension of the transit of people and vehicles ordered by the government provides for a review after six months. Rail freight traffic via Narva is excluded from the measure."
   },
   "category": null,
   "themes": [
@@ -19,13 +21,15 @@
     "geopolitics_diplomacy"
   ],
   "geography": {
-    "it": "Valichi di Narva, Koidula, Luhamaa e Saatse, Estonia"
+    "it": "Valichi di Narva, Koidula, Luhamaa e Saatse, Estonia",
+    "en": "Narva, Koidula, Luhamaa and Saatse crossings, Estonia"
   },
   "places": [
     "EE"
   ],
   "evidence_note": {
-    "it": "R01 documenta la decisione governativa con decorrenza dal 1º dicembre. R03 conferma l’esclusione del trasporto merci su rotaia. R02 e R07 documentano l’esecuzione alle 19 del 30 novembre, R05 riscontra l’orario a Narva. R07 è una ripubblicazione del testo estone della polizia, non una conferma indipendente."
+    "it": "R01 documenta la decisione governativa con decorrenza dal 1º dicembre. R03 conferma l’esclusione del trasporto merci su rotaia. R02 e R07 documentano l’esecuzione alle 19 del 30 novembre, R05 riscontra l’orario a Narva. R07 è una ripubblicazione del testo estone della polizia, non una conferma indipendente.",
+    "en": "R01 documents the government decision taking effect on 1 December. R03 confirms the exclusion of rail freight. R02 and R07 document the enforcement at 19:00 on 30 November, R05 corroborates the time at Narva. R07 is a republication of the Estonian police text, not an independent confirmation."
   },
   "evidence_level": "E1",
   "publisher": "Governo estone",
@@ -53,7 +57,14 @@
       "Sidecar note: Single-topic search. No cutoff advancement.",
       "Sidecar note: G-0466 is a candidate relationship on the same measure, linked to EXT-042: not a duplicate event.",
       "AI-Event: Task C; reviewed_head=9835e880c46abd6bf666eb824917fa17b5bd5a1d; date=2026-12-28; primary=WEB-EXT-179; crosscheck=WEB-EXT-182; risk=ordinary; basis=The Estonian government documents the road-only measure and six-month review. The reproduced PPA statement and ERR document implementation, and AFP independently confirms the 30 November evening closure at Narva.; limits=Effective date is 1 December, distinct from the 30 November physical closures. AFP confirms the hour only at Narva. No automatic reopening, no claim of present border status and no causal attribution to a sabotage incident."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "8ac0cab24ab678c3",
+        "target_hash": "68b3a70a1429b3c3"
+      }
+    }
   },
   "provenance": []
 }
