@@ -1,0 +1,16 @@
+---
+import type { Language, Relationship } from "../../../src/model/index.ts";
+import { REVIEW_STATUS_LABELS } from "../../../src/site/format.ts";
+import { REVIEW_ICON, REVIEW_TONE } from "../../../src/site/visual.ts";
+import StatusLabel from "./StatusLabel.astro";
+
+// Notice of a relationship released by AI verification alone; nothing for the
+// other statuses. Use it wherever a relationship is shown.
+interface Props {
+  status: Relationship["review"]["status"];
+  lang: Language;
+}
+const { status, lang } = Astro.props;
+---
+
+{status === "ai_verified" && <StatusLabel icon={REVIEW_ICON[status]} tone={REVIEW_TONE[status]}>{REVIEW_STATUS_LABELS[status][lang]}</StatusLabel>}

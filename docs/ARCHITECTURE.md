@@ -2,6 +2,8 @@
 
 The [event release protocol](automation/EVENT_RELEASE.md) extends the event schema only. Validation, strict diff, publication projection and main-side merge inventory jointly constrain an AI release. It is not a human review.
 
+The [relationship release protocol](automation/RELATIONSHIP_RELEASE.md) does the same for relationships. `src/pipeline/relationship-release.ts` holds the note, the eligibility rules used by validation, publication gate and gateway, and the transition rules used by `pnpm data:diff`. `src/persons/signals.ts` recognizes what may concern a natural person. Graph edges, path steps, page CSVs, STIX and MCP results carry `review_status`, and the site shows one label wherever the relationship appears (`AiNotice`).
+
 **Status (26 November 2026):** M1–M7 built. M8–M13 investigative engine (PK-00…PK-38): code delivered in five waves, but only PK-00, 03, 04, 05, 15A and 21 are `completed`; every other delivered package is `awaiting_acceptance` until its blocking packages are completed and the owner decisions it depends on are resolved (`pnpm check:roadmap`, enforced by `pnpm check`). D1, D12 and D14 were resolved on 26 November 2026: **single public repository**, see [Single repository and material classes](#single-repository-and-material-classes). `PK-15B` and `PK-34`–`PK-36` remain blocked, `PK-32` deferred (D8). New discovery generators run only in `shadow`. M5 retains claim-level verification and publication quarantine. M6 provides deterministic sidecar ingestion and bilingual editorial articles. M7 implements the Dossier design system. Four scheduled ChatGPT tasks handle incremental OSINT plus separate ingest PRs, investigations, review/fixes and controlled merge, while deterministic GitHub Actions performs CI and Pages deploy. Research Markdown merged under `sources/incremental/` and `sources/thematic/` appears automatically in the website's documentary archive, **without** advancing canonical timeline/graph counts or claim approval. Approved real articles replace the former demonstration fixtures.
 This document describes the implemented code; see [AGENTS.md](../AGENTS.md) for agent rules.
 
@@ -553,9 +555,11 @@ Every record also carries:
 - `review`: `{ status, notes, translations? }` with status
   `imported_unreviewed`, `needs_review` or `reviewed`; events, entities and
   relationships also accept `ai_verified` (AI verification, never human
-  approval). Only eligible incremental events are published with it: the gate
-  withholds every `ai_verified` entity and relationship on all surfaces
-  (`test/ai-verified-withheld.test.ts`) until their release protocol exists.
+  approval). It is published only under a release protocol: incremental
+  events ([rules](automation/EVENT_RELEASE.md)) and relationships without
+  natural persons ([rules](automation/RELATIONSHIP_RELEASE.md)). The gate
+  withholds every other `ai_verified` relationship and every entity, with its
+  own reason in `withheld.json`.
   `translations.en` =
   `{ status: machine | reviewed, source_hash, target_hash }`, where the hashes
   fingerprint the Italian source and English target texts respectively.

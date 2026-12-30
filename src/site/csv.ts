@@ -222,6 +222,7 @@ export function pageRelationshipsCsv(
     { name: "relation_class", value: (r) => r.relation_class },
     { name: "evidence_level", value: (r) => r.evidence_level },
     { name: "evidence_status", value: (r) => r.evidence_status },
+    { name: "review_status", value: (r) => r.review.status },
     { name: "events", value: (r) => r.events },
     { name: "valid_from", value: (r) => r.valid_from },
     { name: "valid_to", value: (r) => r.valid_to },

@@ -1,5 +1,5 @@
 /** Display formatting and labels per language. Pure functions shared by pages and islands. */
-import type { Language, Measure } from "../model/index.ts";
+import type { Language, LocalizedText, Measure } from "../model/index.ts";
 
 type Labels = { it: string; en: string };
 
@@ -123,6 +123,19 @@ export const REVIEW_STATUS_LABELS = {
   ai_verified: { it: "Verificato da IA", en: "AI-verified (not human-reviewed)" },
   reviewed: { it: "Rivisto", en: "Reviewed" },
 } satisfies Record<string, Labels>;
+
+/** Puts the AI verification label before a text about an `ai_verified` record. */
+export function withAiNotice(
+  record: { review: { status: string } },
+  text: LocalizedText,
+): LocalizedText {
+  if (record.review.status !== "ai_verified") return text;
+  const label = REVIEW_STATUS_LABELS.ai_verified;
+  return {
+    it: `${label.it} · ${text.it}`,
+    ...(text.en ? { en: `${label.en} · ${text.en}` } : {}),
+  };
+}
 
 export const TRANSLATION_STATUS_LABELS = {
   machine: { it: "traduzione automatica non rivista", en: "unreviewed machine translation" },

@@ -666,8 +666,8 @@ const REVIEW_DEFINITIONS = {
     en: "Reviewed by a human editor.",
   },
   ai_verified: {
-    it: "Verificato da sistemi di IA, senza approvazione umana. Fra i record del grafo sono pubblicati solo gli eventi incrementali idonei; entità e relazioni con questo stato restano escluse dal portale e dagli export.",
-    en: "Verified by AI systems, without human approval. Among graph records only eligible incremental events are published; entities and relationships with this status stay excluded from the portal and the exports.",
+    it: "Verificato da sistemi di IA, senza approvazione umana. Fra i record del grafo sono pubblicati solo gli eventi incrementali e le relazioni idonei al rispettivo protocollo; le relazioni che riguardano persone e le entità con questo stato restano escluse dal portale e dagli export.",
+    en: "Verified by AI systems, without human approval. Among graph records only incremental events and relationships that meet their own protocol are published; relationships concerning persons and entities with this status stay excluded from the portal and the exports.",
   },
 } satisfies Record<(typeof AI_REVIEW_STATUSES)[number], Label>;
 
@@ -676,6 +676,18 @@ const WITHHELD_REASONS: Record<WithheldReason, Label> = {
   missing_original_provenance: {
     it: "Non rivisto e senza provenienza dalla baseline originale",
     en: "Unreviewed and without original baseline provenance",
+  },
+  ai_release_unavailable: {
+    it: "Verificato da IA, ma per questo tipo di record non esiste una via di pubblicazione automatica",
+    en: "AI-verified, but no automated release route exists for this type of record",
+  },
+  ai_release_ineligible: {
+    it: "Verificato da IA, ma senza i requisiti del protocollo di pubblicazione",
+    en: "AI-verified, but without the requirements of the release protocol",
+  },
+  person_lane_closed: {
+    it: "Può riguardare una persona: non pubblicabile con la sola verifica dell'IA",
+    en: "May concern a person: not publishable on AI verification alone",
   },
   pending_integration: {
     it: "Evento non ancora integrato nella cronologia",

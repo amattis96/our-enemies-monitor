@@ -34,11 +34,12 @@ import { buildCyberStixBundle, buildSituationRoom } from "../src/site/stix.ts";
 import { leakedIds, leakedInCsv, withheldIdSet } from "../src/site/surface.ts";
 
 /**
- * `ai_verified` is a valid status of entities and relationships, but no
- * release protocol exists for them: every surface must behave as if the
- * record were still pending. The targets are records that are public today,
- * complete and with original provenance, so that nothing but the status can
- * explain why they disappear.
+ * `ai_verified` is a valid status of entities and relationships, but entities
+ * have no release protocol and a relationship is public only under its own
+ * (relationship-release.test.ts), which excludes baseline records and this
+ * note without providers. Every surface must behave as if these records were
+ * still pending. The targets are public today, complete and with original
+ * provenance, so that nothing but the status can explain why they disappear.
  */
 const NOTE =
   "AI-Relationship: Task C; lane=A; reviewed_head=0123456789abcdef0123456789abcdef01234567; date=2026-12-29; primary=WEB-EXT-005; crosscheck=WEB-EXT-006; basis=Synthetic note of a complete and correctly formed receipt; limits=Synthetic limits for the test";
@@ -123,7 +124,9 @@ describe("an ai_verified relationship or entity stays withheld", () => {
   it("leaves the public projection, with everything that depends on it", () => {
     const withheld = new Map(report.withheld.map((w) => [w.id, w]));
     expect(withheld.get(relationshipId)?.collection).toBe("relationships");
+    expect(withheld.get(relationshipId)?.reasons).toContain("ai_release_ineligible");
     expect(withheld.get(entityId)?.collection).toBe("entities");
+    expect(withheld.get(entityId)?.reasons).toEqual(["ai_release_unavailable"]);
     const dependent = before.dataset.relationships.filter((r) =>
       [r.subject, r.object].includes(entityId),
     );
@@ -242,12 +245,15 @@ describe("an ai_verified relationship or entity stays withheld", () => {
     const verdict = validatePublicationGateway(edited);
     expect(verdict.checks.visibility_enforced).toBe(true);
     expect(leakedIds(verdict.public_dataset, hidden)).toEqual([]);
-    for (const collection of ["entities", "relationships", undefined] as const)
+    for (const collection of ["entities", undefined] as const)
       expect(
         checkBoundary(classifyRecord({ status: "ai_verified" }, collection), "public_site").allowed,
         collection,
       ).toBe(false);
-    expect(classifyRecord({ status: "ai_verified" }, "events")).toBe("public_publishable");
+    // The class is only a first filter for the two collections with a release protocol:
+    // the gateway above still refuses this relationship.
+    for (const collection of ["events", "relationships"] as const)
+      expect(classifyRecord({ status: "ai_verified" }, collection)).toBe("public_publishable");
   });
 
   it("never counts as an established or human-approved statement", () => {

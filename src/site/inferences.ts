@@ -6,7 +6,7 @@ import {
   type InferenceRegistry,
   pairKey,
 } from "../editorial/inferences.ts";
-import type { Dataset, LocalizedText } from "../model/index.ts";
+import type { Dataset, LocalizedText, Relationship } from "../model/index.ts";
 import { evidenceGraph, type ReadModel } from "./read-model.ts";
 
 /**
@@ -81,6 +81,7 @@ export type PathStep = {
   subject: string;
   predicate: string;
   object: string;
+  review_status: Relationship["review"]["status"];
   caveat: LocalizedText | null;
   categories: CaveatCategory[];
   interrupts_composition: boolean;
@@ -226,6 +227,7 @@ export function auditedPairs(registry: InferenceRegistry, model: ReadModel): Pat
         subject: edge.source,
         predicate: edge.predicate,
         object: edge.target,
+        review_status: edge.review_status,
         caveat: edge.caveat,
         categories: c?.categories ?? [],
         interrupts_composition: c?.interrupts_composition ?? false,
