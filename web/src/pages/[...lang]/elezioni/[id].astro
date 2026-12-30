@@ -5,6 +5,7 @@ import {
   type ElectionDossierProjection,
   projectElectionDossiers,
 } from "../../../../../src/site/stix.ts";
+import AiNotice from "../../../components/AiNotice.astro";
 import Icon from "../../../components/Icon.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
@@ -70,6 +71,7 @@ const ev = dossier.event;
               <p class="mb-0 font-mono text-sm">
                 {rel.subject} → {rel.predicate} → {rel.object}
               </p>
+              <AiNotice status={rel.review.status} lang={lang} />
               {rel.caveat && <p class="meta mb-0"><T text={rel.caveat} lang={lang} /></p>}
             </article>
           ))}

@@ -179,6 +179,8 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   `docs/ARCHITECTURE.md` and §4 of the M6 workflow).
 - `src/pipeline/ingest/` — sidecar reconciliation, ID allocation, plan
   validation and reports used by `src/cli/ingest.ts`.
+- `src/persons/signals.ts` — signs that a record may concern a natural person;
+  it only stops AI releases, so doubt counts as a person.
 - `src/pipeline/` — loading, canonical serialization (`serialize.ts`),
   validation (`validate.ts`). `baseline/` holds the one-time importer and the
   known-issue registry for the original files.
@@ -274,6 +276,10 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 ## Event release exception (19 December 2026)
 
 Only after the [event release protocol](docs/automation/EVENT_RELEASE.md) is deployed on main may C propose a separate `agent/publish-EXT-NNN` PR for an already merged, eligible incremental event. A subsequent C execution must independently verify it. This narrow exception supersedes article-only AI status language for events. No human status, source, claim or evidence change is authorized in a release PR. Before release, C-EXT may propose a separate pending-candidate correction under [Secondary discrepancies](docs/automation/EVENT_RELEASE.md#secondary-discrepancies). C reviews it as ingest. C may also narrow incidental details in editable article drafts and candidates on their existing branches under the same materiality test. Preserve citations, counterevidence and the central thesis, align languages and hashes, document limits and reverify before any verdict. All other publication and merge gates remain. Released events stay frozen, except for a first complete `machine` English translation (owner decision, 25 December 2026).
+
+## Relationship release exception (29 December 2026)
+
+A pending relationship may become `ai_verified` only under the [relationship release protocol](docs/automation/RELATIONSHIP_RELEASE.md): one `agent/publish-G-NNNN` PR changing one file, with a note naming provider and model of proposer and verifier, which must be different providers. Write the real ones or stop. Relationships that may concern a natural person are refused (lane B is closed), and one deduced from the graph is never published. Entities have no AI release. Released relationships stay frozen like events. Every other gate is unchanged.
 
 ## Translations
 

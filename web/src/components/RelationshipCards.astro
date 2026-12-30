@@ -9,6 +9,7 @@ import { choose, ui } from "../../../src/site/i18n.ts";
 import { relationGroup } from "../../../src/site/read-model.ts";
 import { RELATION_GROUP_COLOR, RELATION_GROUP_ICON } from "../../../src/site/visual.ts";
 import { getModel } from "../lib/model.ts";
+import AiNotice from "./AiNotice.astro";
 import EvidenceStamp from "./EvidenceStamp.astro";
 import Icon from "./Icon.astro";
 import NodeLink from "./NodeLink.astro";
@@ -43,6 +44,7 @@ const t = ui(lang);
             {!restricted && r.object !== about && <>{" "}<Icon name="ui-arrow-right" />{" "}<NodeLink id={r.object} lang={lang} /></>}
           </p>
           <EvidenceStamp level={r.evidence_level} lang={lang} />
+          <AiNotice status={r.review.status} lang={lang} />
           {restricted ? (
             <StatusLabel icon="st-restricted">{t.restricted}</StatusLabel>
           ) : (

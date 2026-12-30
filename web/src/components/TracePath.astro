@@ -5,6 +5,7 @@ import { choose } from "../../../src/site/i18n.ts";
 import { CATEGORY_DEFINITIONS } from "../../../src/site/inferences.ts";
 import type { Trace } from "../../../src/site/trace.ts";
 import { RELATION_GROUP_ICON } from "../../../src/site/visual.ts";
+import AiNotice from "./AiNotice.astro";
 import EvidenceStamp from "./EvidenceStamp.astro";
 import Icon from "./Icon.astro";
 import NodeLink from "./NodeLink.astro";
@@ -55,7 +56,8 @@ const unreviewed = c("proposta non rivista", "unreviewed proposal");
           </p>
           <p class="trace-meta">
             <EvidenceStamp level={step.evidence_level} lang={lang} variant="compact" />{" "}
-            <span class="badge">{step.relationship}</span>
+            <span class="badge">{step.relationship}</span>{" "}
+            <AiNotice status={step.review_status} lang={lang} />
           </p>
           {step.caveat && (
             <p class="trace-caveat">

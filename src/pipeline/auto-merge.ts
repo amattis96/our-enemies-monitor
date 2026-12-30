@@ -98,6 +98,15 @@ export function pathViolation(headRef: string, files: FileChange[]): string | nu
       ? null
       : "Invalid event release inventory";
   }
+  if (headRef.startsWith("agent/publish-G-")) {
+    const id = headRef.slice("agent/publish-".length);
+    return /^G-\d{4}$/.test(id) &&
+      files.length === 1 &&
+      files[0]?.path === `data/relationships/${id}.json` &&
+      files[0]?.status === "modified"
+      ? null
+      : "Invalid relationship release inventory";
+  }
   const rules = BRANCHES.find((b) => b.match(headRef));
   if (!rules)
     return `branch ${headRef} is not an automated research/ingest/publish/runs/discovery branch`;

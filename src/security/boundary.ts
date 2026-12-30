@@ -159,11 +159,12 @@ export function classifyPath(filePath: string): DataClass {
 /**
  * Classify a canonical record by its review status. `needs_review` is pending
  * OSINT, not confidential; publication is still decided by the gateway.
- * `ai_verified` releases events only: without that collection the record is
- * pending, as every entity and relationship with this status.
+ * `ai_verified` can release events and relationships only: an entity, or a
+ * record of unknown collection, with this status is pending.
  */
 export function classifyRecord(review: { status: string }, collection?: CollectionName): DataClass {
-  if (review.status === "ai_verified" && collection !== "events") return "investigative_pending";
+  if (review.status === "ai_verified" && collection !== "events" && collection !== "relationships")
+    return "investigative_pending";
   return review.status === "needs_review" ? "investigative_pending" : "public_publishable";
 }
 

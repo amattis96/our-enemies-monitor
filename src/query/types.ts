@@ -8,6 +8,7 @@ import type {
   LocalizedText,
   RelationClass,
   RelationGroup,
+  Relationship,
 } from "../model/index.ts";
 import type { StalenessCheckResult } from "../retractions/policy.ts";
 import type { DataCommit } from "../site/history.ts";
@@ -117,6 +118,8 @@ export type SearchHit = {
   domain: string | null;
   relation_class: string | null;
   relation_group: RelationGroup | null;
+  /** Editorial status, on relationships only. */
+  review_status?: Relationship["review"]["status"];
   themes: string[];
   places: string[];
   sources: string[];
@@ -173,6 +176,7 @@ export type QueryPathStep = {
   group: RelationGroup;
   evidence_level: EvidenceLevel;
   evidence_status: string;
+  review_status: Relationship["review"]["status"];
   valid_from: string | null;
   valid_to: string | null;
   primary_url: string | null;
