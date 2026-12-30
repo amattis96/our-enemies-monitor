@@ -1,14 +1,15 @@
 {
   "id": "A6",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 274,
   "head": "a1bd553bbbe9847e5c642e87b29544f3fd798e9a",
-  "updated_at": "2026-12-30T20:38:15.861Z",
+  "updated_at": "2026-12-30T20:38:48.825Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Verificato su PR #274 (head a1bd553b): sole modifiche UI/design e documentazione, nessun dato né piano di controllo toccato; CI/check e evidence-diff verdi.",
     "patch_id": "92d0d9f84c0ddf7465d9dcce34e018a8e3777fa9"
-  }
+  },
+  "merge": "1e050e2f0f669bec89a05358fc0cef572c176608"
 }
