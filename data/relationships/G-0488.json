@@ -26,10 +26,11 @@
     "WEB-EXT-205"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[programme L1] 2026-12-30: candidate relationship linking published event EXT-070 to existing public entities; source-stated only, Lane A.",
-      "[programme A5] 2026-12-30: the explicit attribution is the President's of 19 December (WEB-EXT-205), not the Foreign Ministry's of 18 December; caveat, date and primary URL corrected."
+      "[programme A5] 2026-12-30: the explicit attribution is the President's of 19 December (WEB-EXT-205), not the Foreign Ministry's of 18 December; caveat, date and primary URL corrected.",
+      "AI-Release: lane=A; record=G-0488; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-205; crosscheck=WEB-EXT-204; authority=presidente della Romania; risk=ordinary; basis=The President calls the drones undoubtedly Russian and the Foreign Ministry condemns the attacks of 18 December; limits=A political assessment, no technical or judicial finding is published"
     ]
   },
   "provenance": []
