@@ -1,14 +1,15 @@
 {
   "id": "G2C",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 240,
   "head": "7f620e5a4f998afe866b1cb9d9299a430240425f",
-  "updated_at": "2026-12-30T12:26:14.859Z",
+  "updated_at": "2026-12-30T12:34:38.686Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "Cinque correzioni applicate. Conteggi e intervalli ricalcolati: gruppo B 2/38, gruppo A 0/22 e 0/14 sui letti direttamente. Il valore iniziale era 7/38: la riduzione nasce da riclassificazioni chieste in revisione, motivate una per una nel rapporto. Prima dell'unione aggiornare la descrizione della PR, che riporta ancora 7/38. TL-0031 e TL-0069 restano da correggere in un incarico sui dati.",
     "patch_id": "87bd8302b38893f4740ecca078a101e61fe79820"
-  }
+  },
+  "merge": "60ea0128a8d51b5badbdfecd520629d1a79fe152"
 }
