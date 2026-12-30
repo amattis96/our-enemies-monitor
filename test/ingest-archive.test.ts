@@ -641,6 +641,13 @@ describe("CLI: archive order, invalid sidecars and pnpm validate:sidecars (R9, R
       repoPath("docs/audit/M5_2026-11-12.json"),
       path.join(root, "docs/audit/M5_2026-11-12.json"),
     );
+    cpSync(
+      repoPath("docs/audit/programme-2026-12/editori"),
+      path.join(root, "docs/audit/programme-2026-12/editori"),
+      {
+        recursive: true,
+      },
+    );
     symlinkSync(repoPath("sources/original"), path.join(root, "sources", "original"));
     cpSync(repoPath("data"), path.join(root, "data"), { recursive: true });
   });

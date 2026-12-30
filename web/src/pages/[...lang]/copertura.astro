@@ -2,6 +2,7 @@
 import { EVIDENCE_LEVELS, THEME_LABELS } from "../../../../src/model/index.ts";
 import { choose, languageFromParam, languagePaths, textOf } from "../../../../src/site/i18n.ts";
 import { projectLaboratory } from "../../../../src/site/laboratory.ts";
+import { VALID_FROM_ABSENCE_ENTRIES } from "../../../../src/site/vocabulary.ts";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
 import { getModel } from "../../lib/model.ts";
@@ -12,6 +13,11 @@ const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 
 const lab = projectLaboratory(getModel());
+const starts = lab.coverage.relationship_starts;
+const reasons = (
+  Object.keys(VALID_FROM_ABSENCE_ENTRIES) as (keyof typeof VALID_FROM_ABSENCE_ENTRIES)[]
+).filter((reason) => starts.explained[reason] > 0);
+const explained = reasons.reduce((sum, reason) => sum + starts.explained[reason], 0);
 ---
 
 <Base
@@ -72,6 +78,37 @@ const lab = projectLaboratory(getModel());
           </span>
         ))}
       </div>
+    </section>
+
+    <section class="mt-8" aria-labelledby="starts-title">
+      <h2 id="starts-title">{c("Date di inizio delle relazioni", "Start dates of relationships")}</h2>
+      <p class="max-w-3xl">
+        {c(
+          "La data di inizio è quella indicata dalla fonte per il legame, mai la data di pubblicazione. Quando manca, il record ne dice il motivo; senza motivo, la relazione non è ancora stata esaminata.",
+          "The start date is the one the source states for the link, never the publication date. When it is missing, the record says why; without a reason, the relationship has not been examined yet.",
+        )}
+      </p>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 mt-3">
+        <div class="card">
+          <p class="meta">{c("Con data di inizio", "With a start date")}</p>
+          <p class="figure-number">{starts.dated}</p>
+        </div>
+        <div class="card">
+          <p class="meta">{c("Senza data, motivo indicato", "No date, reason given")}</p>
+          <p class="figure-number">{explained}</p>
+        </div>
+        <div class="card">
+          <p class="meta">{c("Da esaminare", "To be examined")}</p>
+          <p class="figure-number">{starts.not_examined}</p>
+        </div>
+      </div>
+      {reasons.length > 0 && (
+        <div class="flex flex-wrap gap-3 mt-3">
+          {reasons.map((reason) => (
+            <span class="lab-pill">{VALID_FROM_ABSENCE_ENTRIES[reason].label[lang]}: {starts.explained[reason]}</span>
+          ))}
+        </div>
+      )}
     </section>
 
     <section class="mt-8">

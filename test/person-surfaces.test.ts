@@ -21,7 +21,14 @@ import { roleMatrix } from "../src/site/roles.ts";
 import { buildCyberStixBundle } from "../src/site/stix.ts";
 
 const TODAY = "2026-12-29";
-const { dataset: raw } = validateDataFiles(readDataFiles());
+const { dataset: canonical } = validateDataFiles(readDataFiles());
+/** Baseline relationships before their fields were recorded, so that each case sets its own. */
+const raw = {
+  ...canonical,
+  relationships: canonical.relationships.map((r) =>
+    r.review.status === "imported_unreviewed" ? { ...r, person_claims: undefined } : r,
+  ),
+};
 const kinds = new Map(raw.entities.map((e) => [e.id, e.kind]));
 const isPerson = (id: string) => kinds.get(id) === "person";
 const baseline = publicationReport(raw, undefined, undefined, TODAY);

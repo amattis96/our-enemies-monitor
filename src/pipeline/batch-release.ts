@@ -3,14 +3,18 @@ import type { Flag } from "./diff.ts";
 // Batch release by two providers. Protocol: docs/automation/BATCH_RELEASE.md.
 // This file knows branches, lists and sizes; each record type checks its own rules.
 
-type ReleaseKind = "events" | "relationships" | "articles";
+type ReleaseKind = "events" | "relationships" | "articles" | "entities" | "hypotheses";
 export const BATCH_LIMITS: Readonly<Record<ReleaseKind, number>> = {
   events: 10,
   relationships: 25,
   articles: 1,
+  entities: 25,
+  hypotheses: 10,
 };
 
 const isRelationship = (id: string) => /^G-\d{4}$/.test(id);
+/** Entities and hypotheses: their IDs carry no dash. */
+const isNode = (id: string) => /^[A-Z][A-Z0-9_]*$/.test(id);
 const eventNumber = (id: string) => Number(/^EXT-(\d{3})$/.exec(id)?.[1] ?? Number.NaN);
 const PILOT = new Set(
   [466, 467, 468, 469, 471, 472, 474, 475, 476, 477, 478, 479].map((n) => `G-0${n}`),
@@ -19,7 +23,11 @@ const PILOT = new Set(
 /** Records each programme branch may release. A branch absent here releases nothing in a batch. */
 const LISTS: readonly { job: RegExp; accepts: (id: string, n: string) => boolean }[] = [
   { job: /^e([1-6])$/, accepts: (id) => eventNumber(id) > 34 },
-  { job: /^e([78])$/, accepts: (id) => eventNumber(id) >= 1 && eventNumber(id) <= 34 },
+  { job: /^e(7)$/, accepts: (id) => eventNumber(id) >= 1 && eventNumber(id) <= 34 },
+  {
+    job: /^e(8)$/,
+    accepts: (id) => (eventNumber(id) >= 1 && eventNumber(id) <= 34) || isNode(id),
+  },
   { job: /^i([1-8])$/, accepts: (id, n) => id === `ART-010${n}` },
   { job: /^a(4)$/, accepts: (id) => PILOT.has(id) },
   { job: /^l([1-4])$/, accepts: isRelationship },
@@ -40,6 +48,8 @@ export function releaseBatch(branch: string): ReleaseBatch | null {
 const KINDS: readonly { kind: ReleaseKind; path: RegExp }[] = [
   { kind: "events", path: /^data\/events\/(EXT-\d{3})\.json$/ },
   { kind: "relationships", path: /^data\/relationships\/(G-\d{4})\.json$/ },
+  { kind: "entities", path: /^data\/entities\/([A-Z][A-Z0-9_]*)\.json$/ },
+  { kind: "hypotheses", path: /^data\/hypotheses\/(H\d{2,3})\.json$/ },
   { kind: "articles", path: /^content\/articles\/(ART-\d{4})\.(?:it|en)\.md$/ },
 ];
 

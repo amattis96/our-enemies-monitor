@@ -1,5 +1,6 @@
+import { classifyRelationship } from "../../claims/canonical-predicates.ts";
 import { activePairKeys, pairKey } from "../../editorial/inferences.ts";
-import type { Event } from "../../model/index.ts";
+import type { Dataset, Event, Theme } from "../../model/index.ts";
 import type { DiscoveryGenerator, GeneratedCandidate, GeneratorContext } from "./interface.ts";
 import {
   buildDirectPairSet,
@@ -11,18 +12,56 @@ import {
   resolveNodeLabel,
 } from "./open-triads.ts";
 
+/** The only themes whose events can have an undeclared sponsor worth asking about. */
+export const HOSTILE_ACT_THEMES: readonly Theme[] = [
+  "hybrid_sabotage",
+  "cyber",
+  "information_manipulation",
+];
+
 /**
- * PK-11: Identifies missing links in documented chains:
- * 1. Events with documented participants or attributions lacking a COMMISSIONED/CONTROLLED link.
- * 2. Documented FUNDED/OWNED chains reaching an intermediary without a direct link to the target event.
+ * Events the generator may question: sabotage, intrusion or manipulation, with an
+ * attribution already public. Asking who is behind a summit, an acquisition or a
+ * sanctions package would suggest a sponsor where there is no hostile act.
+ */
+export function attributedHostileEvents(dataset: Dataset): Set<string> {
+  const hostile = new Set(
+    dataset.events
+      .filter(
+        (e) =>
+          e.record_type === "event" &&
+          e.review.status !== "needs_review" &&
+          e.themes.some((t) => HOSTILE_ACT_THEMES.includes(t)),
+      )
+      .map((e) => e.id),
+  );
+  const attributed = new Set<string>();
+  for (const r of dataset.relationships) {
+    if (r.review.status === "needs_review") continue;
+    const predicate = classifyRelationship(r).mapping.canonical_predicate;
+    if (
+      r.evidence_level !== "E2" &&
+      predicate !== "ATTRIBUTED_TO" &&
+      predicate !== "ATTRIBUTED_BY_AUTHORITY"
+    )
+      continue;
+    for (const id of [r.subject, r.object, ...r.events]) if (hostile.has(id)) attributed.add(id);
+  }
+  return attributed;
+}
+
+/**
+ * PK-11: Identifies missing links in documented chains, only for `attributedHostileEvents`:
+ * 1. Events with documented participants or an attributed actor lacking a COMMISSIONED/CONTROLLED link.
+ * 2. Documented CONTROLLED/OWNED chains reaching an intermediary without a direct link to the target event.
  */
 export function createMissingLinksGenerator(deps?: GeneratorDeps): DiscoveryGenerator {
   return {
     metadata: {
       id: "missing_links",
-      version: "1.0.0",
+      version: "1.1.0",
       description:
-        "Finds missing structural links in documented operational or attribution chains while excluding forbidden pairs and unmapped predicates.",
+        "Finds missing structural links behind publicly attributed sabotage, intrusion or manipulation events while excluding forbidden pairs and unmapped predicates.",
     },
     generate(_context: GeneratorContext): GeneratedCandidate[] {
       const { dataset, inferenceRegistry } = resolveGeneratorDeps(deps);
@@ -31,7 +70,10 @@ export function createMissingLinksGenerator(deps?: GeneratorDeps): DiscoveryGene
       const forbiddenPairs = activePairKeys(inferenceRegistry);
       const eligible = buildEligibleMappedRelationships(dataset, inferenceRegistry);
 
-      const eventsById = new Map<string, Event>(dataset.events.map((e) => [e.id, e]));
+      const inScope = attributedHostileEvents(dataset);
+      const eventsById = new Map<string, Event>(
+        dataset.events.filter((e) => inScope.has(e.id)).map((e) => [e.id, e]),
+      );
       const candidates: GeneratedCandidate[] = [];
       const seenKeys = new Set<string>();
       const push = (c: GeneratedCandidate) => {
@@ -41,14 +83,17 @@ export function createMissingLinksGenerator(deps?: GeneratorDeps): DiscoveryGene
         }
       };
 
-      // Pattern 1: Event has PARTICIPATED_IN or ATTRIBUTED_BY_AUTHORITY but no COMMISSIONED/CONTROLLED link
+      // Pattern 1: Event has PARTICIPATED_IN or ATTRIBUTED_TO but no COMMISSIONED/CONTROLLED link
       const eventLinks = new Map<
         string,
         { hasCommissionOrControl: boolean; participants: string[]; relIds: string[] }
       >();
       for (const item of eligible) {
         const pred = item.mapping.canonical_predicate;
-        const target = item.relationship.object;
+        // ATTRIBUTED_TO reads act -> actor; the attributing authority is never an actor here.
+        const attributed = pred === "ATTRIBUTED_TO";
+        const { subject, object } = item.relationship;
+        const [actor, target] = attributed ? [object, subject] : [subject, object];
         if (!eventsById.has(target)) continue;
         const entry = eventLinks.get(target) ?? {
           hasCommissionOrControl: false,
@@ -57,8 +102,8 @@ export function createMissingLinksGenerator(deps?: GeneratorDeps): DiscoveryGene
         };
         if (pred === "COMMISSIONED" || pred === "CONTROLLED") {
           entry.hasCommissionOrControl = true;
-        } else if (pred === "PARTICIPATED_IN" || pred === "ATTRIBUTED_BY_AUTHORITY") {
-          entry.participants.push(item.relationship.subject);
+        } else if (pred === "PARTICIPATED_IN" || attributed) {
+          entry.participants.push(actor);
           entry.relIds.push(item.relationship.id);
         }
         eventLinks.set(target, entry);
@@ -67,14 +112,14 @@ export function createMissingLinksGenerator(deps?: GeneratorDeps): DiscoveryGene
       for (const [eventId, info] of eventLinks.entries()) {
         if (info.hasCommissionOrControl || info.participants.length === 0) continue;
         const ev = eventsById.get(eventId);
-        if (!ev || ev.record_type === "dataset_metadata") continue;
+        if (!ev) continue;
         const primaryActor = info.participants[0];
         if (!primaryActor || forbiddenPairs.has(pairKey(primaryActor, eventId))) continue;
 
         push(
           makeCandidate({
             method: "missing_links",
-            method_version: "1.0.0",
+            method_version: "1.1.0",
             priority: 62,
             question: `Event ${ev.id} (${ev.title.it}) has documented participation/attribution (${info.relIds.join(", ")}) but lacks a documented commissioning or operational control link. Is there a missing upstream sponsor/executor link?`,
             refs: [ev.id, ...info.participants, ...info.relIds],
@@ -114,7 +159,7 @@ export function createMissingLinksGenerator(deps?: GeneratorDeps): DiscoveryGene
           push(
             makeCandidate({
               method: "missing_links",
-              method_version: "1.0.0",
+              method_version: "1.1.0",
               priority: 66,
               question: `${resolveNodeLabel(nodeMap, source)} controls/owns ${resolveNodeLabel(nodeMap, bridge)} (${ctrl.relationship.id}), which participated in ${targetEvent} (${part.relationship.id}): is a direct operational or awareness link for ${source} missing?`,
               refs: [source, bridge, targetEvent, ctrl.relationship.id, part.relationship.id],

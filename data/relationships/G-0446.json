@@ -16,6 +16,28 @@
     "it": "Lo documenta il Crown Prosecution Service: Nathan Gill si è dichiarato colpevole di otto capi di corruzione e il 21 novembre 2025 è stato condannato a 10 anni e 6 mesi dalla corte penale centrale di Londra. Al 29 dicembre 2026 non abbiamo trovato appelli. La condanna riguarda solo lui: non prova responsabilità dei partiti di cui ha fatto parte né un legame con Voice of Europe.",
     "en": "Documented by the Crown Prosecution Service: Nathan Gill pleaded guilty to eight counts of bribery and on 21 November 2025 was sentenced to 10 years and 6 months by the Central Criminal Court in London. As of 29 December 2026 we found no appeal. The conviction concerns him alone: it does not prove the liability of the parties he belonged to or a link with Voice of Europe."
   },
+  "person_claims": [
+    {
+      "id": "GILL",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Crown Prosecution Service (UK) / Central Criminal Court (Old Bailey)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "Eight counts of Bribery, contrary to section 2(1) and (3) of the Bribery Act 2010 (guilty plea; sentenced to 10 years 6 months custody)",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "WEB"

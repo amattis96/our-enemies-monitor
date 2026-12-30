@@ -2,6 +2,7 @@ import { z } from "zod";
 import { COLLECTION_NAMES, COLLECTIONS, type Dataset } from "../model/index.ts";
 import { consistentEvidence, type M5References } from "../pipeline/evidence-policy.ts";
 import { corpusOnlyE1 } from "../pipeline/genealogy.ts";
+import { recordReleaseCheck } from "../pipeline/record-release.ts";
 import { relationshipReleaseCheck } from "../pipeline/relationship-release.ts";
 import { publicationReport } from "../site/publication.ts";
 
@@ -155,12 +156,17 @@ export function validatePublicationGateway(
 
   const released = visible.relationships.filter((r) => r.review.status === "ai_verified");
   const releaseCheck = released.length > 0 ? relationshipReleaseCheck(dataset) : () => [];
+  const releasedNodes = [...visible.entities, ...visible.hypotheses].filter(
+    (r) => r.review.status === "ai_verified",
+  );
+  const nodeCheck = releasedNodes.length > 0 ? recordReleaseCheck(dataset) : () => [];
   const visibilityEnforced =
     visible.events.every(
       (e) => e.review.status !== "needs_review" && e.timeline_status === "integrated",
     ) &&
-    // Entities have no AI release protocol; a relationship must pass its own against the full dataset.
-    visible.entities.every((e) => !["needs_review", "ai_verified"].includes(e.review.status)) &&
+    // An AI release must pass its own protocol against the full dataset.
+    visible.entities.every((e) => e.review.status !== "needs_review") &&
+    releasedNodes.every((r) => nodeCheck(r).length === 0) &&
     visible.relationships.every((r) => r.review.status !== "needs_review") &&
     released.every((r) => releaseCheck(r).length === 0) &&
     visible.hypotheses.every((h) => h.review.status !== "needs_review") &&

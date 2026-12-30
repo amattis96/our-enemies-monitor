@@ -34,10 +34,10 @@ import { buildCyberStixBundle, buildSituationRoom } from "../src/site/stix.ts";
 import { leakedIds, leakedInCsv, withheldIdSet } from "../src/site/surface.ts";
 
 /**
- * `ai_verified` is a valid status of entities and relationships, but entities
- * have no release protocol and a relationship is public only under its own
- * (relationship-release.test.ts), which excludes baseline records and this
- * note without providers. Every surface must behave as if these records were
+ * `ai_verified` is a valid status of entities and relationships, but each is
+ * public only under its own protocol (relationship-release.test.ts,
+ * record-release.test.ts), which excludes baseline records and this note
+ * without providers. Every surface must behave as if these records were
  * still pending. The targets are public today, complete and with original
  * provenance, so that nothing but the status can explain why they disappear.
  */
@@ -109,16 +109,13 @@ beforeAll(() => {
 });
 
 describe("an ai_verified relationship or entity stays withheld", () => {
-  it("is valid in the schema only for entities and relationships", () => {
+  it("is valid in the schema for graph records, never for a source", () => {
     const relationship = edited.relationships.find((r) => r.id === relationshipId);
     const entity = edited.entities.find((e) => e.id === entityId);
     expect(Relationship.safeParse(relationship).success).toBe(true);
     expect(Entity.safeParse(entity).success).toBe(true);
-    for (const [schema, record] of [
-      [Hypothesis, canonical.hypotheses[0]],
-      [Source, canonical.sources[0]],
-    ] as const)
-      expect(schema.safeParse(verified(record as never)).success).toBe(false);
+    expect(Hypothesis.safeParse(verified(canonical.hypotheses[0] as never)).success).toBe(true);
+    expect(Source.safeParse(verified(canonical.sources[0] as never)).success).toBe(false);
   });
 
   it("leaves the public projection, with everything that depends on it", () => {
@@ -126,7 +123,7 @@ describe("an ai_verified relationship or entity stays withheld", () => {
     expect(withheld.get(relationshipId)?.collection).toBe("relationships");
     expect(withheld.get(relationshipId)?.reasons).toContain("ai_release_ineligible");
     expect(withheld.get(entityId)?.collection).toBe("entities");
-    expect(withheld.get(entityId)?.reasons).toEqual(["ai_release_unavailable"]);
+    expect(withheld.get(entityId)?.reasons).toEqual(["ai_release_ineligible"]);
     const dependent = before.dataset.relationships.filter((r) =>
       [r.subject, r.object].includes(entityId),
     );
@@ -221,6 +218,8 @@ describe("an ai_verified relationship or entity stays withheld", () => {
       get_relations: [{ node_id: entityId }, { limit: 50 }],
       get_evidence: [{ id: relationshipId }, { id: entityId }],
       find_paths: [{ from: entityId, to: "RU" }],
+      get_counterevidence: [{ id: relationshipId }, { id: entityId }, { id: "RU" }],
+      compare_dates: [{ from: "2026-01-01", to: "2026-12-31", limit: 100 }],
     };
     for (const tool of MCP_TOOLS) {
       for (const args of byId[tool.name] ?? [{}]) {
@@ -245,14 +244,14 @@ describe("an ai_verified relationship or entity stays withheld", () => {
     const verdict = validatePublicationGateway(edited);
     expect(verdict.checks.visibility_enforced).toBe(true);
     expect(leakedIds(verdict.public_dataset, hidden)).toEqual([]);
-    for (const collection of ["entities", undefined] as const)
+    for (const collection of ["sources", undefined] as const)
       expect(
         checkBoundary(classifyRecord({ status: "ai_verified" }, collection), "public_site").allowed,
         collection,
       ).toBe(false);
-    // The class is only a first filter for the two collections with a release protocol:
-    // the gateway above still refuses this relationship.
-    for (const collection of ["events", "relationships"] as const)
+    // The class is only a first filter for the collections with a release protocol:
+    // the gateway above still refuses both records.
+    for (const collection of ["events", "relationships", "entities", "hypotheses"] as const)
       expect(classifyRecord({ status: "ai_verified" }, collection)).toBe("public_publishable");
   });
 

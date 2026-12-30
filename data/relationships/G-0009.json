@@ -17,6 +17,28 @@
     "it": "Lo afferma il Consiglio dell'Unione europea nel regolamento di esecuzione (UE) 2024/1493 del 27 maggio 2024, che indica Artem Marchevskyi come «capo segreto di Voice of Europe». È una sanzione amministrativa, non una condanna penale, e non prova reati di chi è stato intervistato o citato dalla testata. Marchevskyi e Voice of Europe risultano ancora nell'elenco UE, prorogato fino al 22 settembre 2029. Al 29 dicembre 2026 non abbiamo trovato smentite specifiche né sentenze di annullamento.",
     "en": "This is stated by the Council of the European Union in Implementing Regulation (EU) 2024/1493 of 27 May 2024, which describes Artem Marchevskyi as the “concealed head of Voice of Europe”. It is an administrative sanction, not a criminal conviction, and does not prove offences by people interviewed or quoted by the outlet. Marchevskyi and Voice of Europe are still on the EU list, extended until 22 September 2029. As of 29 December 2026 we found no specific denial and no annulment ruling."
   },
+  "person_claims": [
+    {
+      "id": "MAR",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "Consiglio dell'Unione europea",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2024-05-27",
+      "act_wording": "Regolamento di esecuzione (UE) 2024/1493 del Consiglio: indicato come 'capo segreto di Voice of Europe' (concealed head of Voice of Europe) con ruolo nella costituzione della società a Praga e nella diffusione di disinformazione concertata",
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "S00"
