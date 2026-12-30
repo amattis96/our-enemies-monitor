@@ -1,10 +1,8 @@
 {
   "id": "A5",
-  "status": "claimed",
+  "status": "in_review",
   "agent": "claude",
-  "pr": 273,
-  "head": "81e61a7b32c6cb7ca14e64275b8c04939bdef6be",
-  "updated_at": "2026-12-30T20:51:25.227Z",
-  "merge": "a64b07f74ce0a5faea94af8a23f5aeb81a53030e",
-  "note": "Riaperto per la pubblicazione di G-0468, ramo agent/prog-l4."
+  "pr": 278,
+  "head": "14779ddf5cd39f12ceebee0cb8396d4abc559a9a",
+  "updated_at": "2026-12-30T20:52:10.918Z"
 }
