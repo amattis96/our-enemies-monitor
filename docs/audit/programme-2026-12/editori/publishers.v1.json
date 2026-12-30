@@ -13,25 +13,25 @@
     "non_media_policy": "Think tank, ONG, laboratori accademici, riviste scientifiche, basi dati civiche e comunicati aziendali primari ricevono type='sconosciuto' con qualificazione esplicita in notes."
   },
   "summary": {
-    "total_source_files": 529,
-    "sources_with_publisher": 482,
+    "total_source_files": 530,
+    "sources_with_publisher": 483,
     "sources_without_publisher": 47,
-    "unique_raw_publishers": 296,
-    "registered_raw_publishers": 235,
+    "unique_raw_publishers": 297,
+    "registered_raw_publishers": 236,
     "unregistered_raw_publishers": 61,
     "sources_with_unregistered_publisher": 70,
-    "normalized_entries": 148,
+    "normalized_entries": 149,
     "entries_by_ownership_status": {
-      "verified": 73,
+      "verified": 74,
       "institutional": 73,
       "unknown": 2
     },
-    "known_owner_entries": 146,
+    "known_owner_entries": 147,
     "unknown_owner_entries": 2,
     "entries_with_ownership_date": 28,
-    "entries_without_ownership_date": 120,
+    "entries_without_ownership_date": 121,
     "entries_by_type": {
-      "testata": 55,
+      "testata": 56,
       "agenzia": 9,
       "istituzione": 73,
       "sconosciuto": 11
@@ -2985,6 +2985,19 @@
       "checked_at": "2026-12-29",
       "source_ids": ["WEB-EXT-029"],
       "notes": "Emittente radiotelevisiva pubblica nazionale della Finlandia disciplinata dalla legge Yleisradio Oy (1380/1993, Finlex; controllata al 99,98% dallo Stato finlandese e vigilata dal Parlamento; cfr. anche https://statemediamonitor.com/2026/09/finish-broadcasting-corporation-yle/), membro EBU."
+    },
+    {
+      "id": "govinfosecurity",
+      "normalized_name": "GovInfoSecurity",
+      "raw_publishers": ["GovInfoSecurity"],
+      "owner_group": "Information Security Media Group (ISMG)",
+      "ownership_status": "verified",
+      "type": "testata",
+      "ownership_source": "https://www.govinfosecurity.com/europe-sanctions-pro-russian-hackers-disinfo-factory-a-33407",
+      "ownership_date": null,
+      "checked_at": "2026-12-30",
+      "source_ids": ["WEB-EXT-480"],
+      "notes": "Testata statunitense: il piè di pagina dichiara il copyright di Information Security Media Group, Corp."
     }
   ]
 }
