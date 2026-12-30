@@ -1,14 +1,15 @@
 {
   "id": "I2",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 244,
   "head": "76e5a4acac197b8020b80148e331e9c8ac44613d",
-  "updated_at": "2026-12-30T17:54:57.473Z",
+  "updated_at": "2026-12-30T18:04:01.756Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "Le quattro correzioni richieste sono nel testo: 89/57 GW con discordanza dichiarata, NIS2 e CRA da R1 tabella 6, opt-out del registro, limite alle fonti esaminate.",
     "patch_id": "a36f05222dd2f90f53ffd8a12ead56d5bd94a0c5"
-  }
+  },
+  "merge": "5ff7b69b1410fbc01b22e9b042148db3283426f2"
 }
