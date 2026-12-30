@@ -1,14 +1,15 @@
 {
   "id": "E7",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 258,
   "head": "a6fdc7d8fff03d7f181e14e28f4574341ff0b19a",
-  "updated_at": "2026-12-30T19:26:18.808Z",
+  "updated_at": "2026-12-30T19:29:18.662Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "EXT-006 ed EXT-010: fatti e fonti confermati; con la PR 270 su main tutti i test passano in locale. Unire dopo il riallineamento.",
     "patch_id": "e25e0b81d9ea92b36dbbeb164f1d2aae1f3c180a"
-  }
+  },
+  "merge": "c442ad28c79d5e447d7ddbb8120a99c51ef328fc"
 }
