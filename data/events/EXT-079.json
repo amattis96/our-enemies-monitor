@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Il Consiglio Affari esteri discute le relazioni con il nuovo governo israeliano"
+    "it": "Il Consiglio Affari esteri discute le relazioni con il nuovo governo israeliano",
+    "en": "Foreign Affairs Council discusses relations with the new Israeli government"
   },
   "description": {
-    "it": "Il 14 dicembre i ministri degli Esteri dell’UE hanno espresso ampio consenso sulla necessità di dialogare con il nuovo governo israeliano. Hanno ribadito la richiesta di accesso umanitario a Gaza e di sblocco delle entrate fiscali spettanti all’Autorità palestinese."
+    "it": "Il 14 dicembre i ministri degli Esteri dell’UE hanno espresso ampio consenso sulla necessità di dialogare con il nuovo governo israeliano. Hanno ribadito la richiesta di accesso umanitario a Gaza e di sblocco delle entrate fiscali spettanti all’Autorità palestinese.",
+    "en": "On 14 December the EU foreign ministers expressed broad consensus on the need for dialogue with the new Israeli government. They reiterated the call for humanitarian access to Gaza and for the release of the tax revenues due to the Palestinian Authority."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Bruxelles, Belgio"
+    "it": "Bruxelles, Belgio",
+    "en": "Brussels, Belgium"
   },
   "places": [],
   "evidence_note": {
-    "it": "R05, sezione sul Medio Oriente. R06, apertura e dichiarazioni di Kallas sul dialogo."
+    "it": "R05, sezione sul Medio Oriente. R06, apertura e dichiarazioni di Kallas sul dialogo.",
+    "en": "R05, section on the Middle East. R06, opening and Kallas's statements on dialogue."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell’Unione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Il resoconto descrive orientamenti politici. Non documenta un accordo vincolante, l’effettivo trasferimento delle entrate né la rimozione delle restrizioni.",
       "Sidecar note: DEC26-EVT-029. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=dad3ead4768c3dbeaa7b52c1ba23699e538546ce; date=2026-12-29; primary=WEB-EXT-223; crosscheck=WEB-EXT-224; risk=ordinary; basis=The Council meeting results and press reporting of the briefing corroborate broad support for dialogue and the calls for Gaza access and release of withheld Palestinian tax revenues.; limits=The meeting recorded policy positions. The sources establish no binding agreement, transfer of revenues or easing of humanitarian restrictions."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "7b70ea568b4d7a0b",
+        "target_hash": "5de17352a3e29371"
+      }
+    }
   },
   "provenance": []
 }

@@ -19,7 +19,8 @@
   "valid_to": null,
   "primary_url": "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
   "caveat": {
-    "it": "Designazione britannica del Centro 16 dell’FSB nel regime sanzionatorio cyber; l’atto sanzionatorio è E1, mentre l’attribuzione dell’attacco energetico di giugno è governativa."
+    "it": "Designazione britannica del Centro 16 dell’FSB nel regime sanzionatorio cyber; l’atto sanzionatorio è E1, mentre l’attribuzione dell’attacco energetico di giugno è governativa.",
+    "en": "British designation of FSB Centre 16 under the cyber sanctions regime; the sanctioning act is E1, while the attribution of the June energy attack is governmental."
   },
   "sources": [
     "WEB-EXT-193",
@@ -30,7 +31,14 @@
     "notes": [
       "[programme L1] 2026-12-30: candidate relationship linking published event EXT-066 to existing public entities; source-stated only, Lane A.",
       "AI-Release: lane=A; record=G-0487; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-193; crosscheck=WEB-EXT-194; risk=ordinary; basis=The British government announces the designation of FSB Centre 16 and The Record reports the asset freeze; limits=The designation is established, the attribution of the June attack is a government assessment"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "ed9d5225b7db4f21",
+        "target_hash": "22c5d3beeac6a426"
+      }
+    }
   },
   "provenance": []
 }

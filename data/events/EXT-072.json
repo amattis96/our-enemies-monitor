@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "G20 di Miami, approvazione della dichiarazione di Doral"
+    "it": "G20 di Miami, approvazione della dichiarazione di Doral",
+    "en": "G20 in Miami, Doral declaration approved"
   },
   "description": {
-    "it": "Il 15 dicembre il Consiglio europeo ha comunicato l’approvazione della dichiarazione di Doral al vertice del G20 di Miami. Il testo tratta crescita, energia, innovazione e commercio. Tra gli aderenti figurano l’Unione europea e la Russia. La dichiarazione non menziona l’Ucraina."
+    "it": "Il 15 dicembre il Consiglio europeo ha comunicato l’approvazione della dichiarazione di Doral al vertice del G20 di Miami. Il testo tratta crescita, energia, innovazione e commercio. Tra gli aderenti figurano l’Unione europea e la Russia. La dichiarazione non menziona l’Ucraina.",
+    "en": "On 15 December the European Council announced the approval of the Doral declaration at the G20 summit in Miami. The text covers growth, energy, innovation and trade. The European Union and Russia are among those endorsing it. The declaration does not mention Ukraine."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "energy"
   ],
   "geography": {
-    "it": "Miami, Stati Uniti"
+    "it": "Miami, Stati Uniti",
+    "en": "Miami, United States"
   },
   "places": [],
   "evidence_note": {
-    "it": "R03, annuncio del 15 dicembre. R04, testo completo e adesioni a pagina 8. R05, riscontro giornalistico del 16 dicembre."
+    "it": "R03, annuncio del 15 dicembre. R04, testo completo e adesioni a pagina 8. R05, riscontro giornalistico del 16 dicembre.",
+    "en": "R03, announcement of 15 December. R04, full text and endorsements on page 8. R05, press corroboration of 16 December."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio europeo",
@@ -44,7 +48,14 @@
       "Contrary evidence and uncertainty: Il vertice si è tenuto il 14 e 15 dicembre. Si data l’annuncio. Non si presume unanimità. Il riferimento alle tregue in Ucraina nel bilancio statunitense R06 non figura nel testo collettivo. L’omissione non prova né esclude discussioni o intese separate.",
       "Sidecar note: DEC26-EVT-031. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=e0814ef050981fb5ad6dbcedd0af48ba2cd5f6af; date=2026-12-28; primary=WEB-EXT-208; crosscheck=WEB-EXT-210; risk=ordinary; basis=The Council announcement and the full declaration establish endorsement, subject matter and listed participants, corroborated by El Pais reporting; limits=Endorsement was not unanimous. Ukraine is absent from the declaration, while the separate US briefing discusses holiday ceasefires. No inference about separate agreements"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "bf28fbdb05ca2c11",
+        "target_hash": "80c8dbe11c8c8934"
+      }
+    }
   },
   "provenance": []
 }

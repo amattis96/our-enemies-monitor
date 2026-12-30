@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "DiversifyEU, la Commissione presenta misure per diversificare le forniture"
+    "it": "DiversifyEU, la Commissione presenta misure per diversificare le forniture",
+    "en": "DiversifyEU, the Commission presents measures to diversify supplies"
   },
   "description": {
-    "it": "La Commissione europea ha presentato il pacchetto DiversifyEU. Le proposte includono uno strumento per diversificare le forniture, misure di difesa commerciale e ReadyEU per rispondere a pressioni economiche."
+    "it": "La Commissione europea ha presentato il pacchetto DiversifyEU. Le proposte includono uno strumento per diversificare le forniture, misure di difesa commerciale e ReadyEU per rispondere a pressioni economiche.",
+    "en": "The European Commission has presented the DiversifyEU package. The proposals include an instrument to diversify supplies, trade defence measures and ReadyEU to respond to economic pressure."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "R03, IP/26/2720, prima pagina e sezioni sugli strumenti. R04, corrispondenza del 9 nel bollettino del 10 dicembre."
+    "it": "R03, IP/26/2720, prima pagina e sezioni sugli strumenti. R04, corrispondenza del 9 nel bollettino del 10 dicembre.",
+    "en": "R03, IP/26/2720, first page and sections on the instruments. R04, matching item of the 9th in the bulletin of 10 December."
   },
   "evidence_level": "E1",
   "publisher": "Commissione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: L’adozione del pacchetto da parte della Commissione non equivale all’approvazione legislativa di ogni proposta. Restano da misurare gli effetti sulle dipendenze.",
       "Sidecar note: DEC26-EVT-016. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=754b94e8fa2a4d63d0f25bcce5f571df46301251; date=2026-12-30; primary=WEB-EXT-229; crosscheck=WEB-EXT-230; risk=ordinary; basis=The dated Commission release and separate Brussels reporting confirm the DiversifyEU package, diversification instrument, trade defence and ReadyEU proposals; limits=These are Commission proposals. The announcement does not establish final legislative adoption, activation, or reduced dependencies."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "07bf0ca2609b9821",
+        "target_hash": "912450c45ef22d12"
+      }
+    }
   },
   "provenance": []
 }

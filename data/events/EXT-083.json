@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Accordo politico sull’euro digitale e sul ruolo del contante"
+    "it": "Accordo politico sull’euro digitale e sul ruolo del contante",
+    "en": "Political agreement on the digital euro and on the role of cash"
   },
   "description": {
-    "it": "Il Consiglio dell’UE e il Parlamento europeo hanno raggiunto un accordo politico sull’euro digitale e sul rafforzamento del ruolo del contante. La decisione sui tempi della prima emissione spetta alla BCE."
+    "it": "Il Consiglio dell’UE e il Parlamento europeo hanno raggiunto un accordo politico sull’euro digitale e sul rafforzamento del ruolo del contante. La decisione sui tempi della prima emissione spetta alla BCE.",
+    "en": "The Council of the EU and the European Parliament have reached a political agreement on the digital euro and on strengthening the role of cash. The decision on the timing of the first issuance rests with the ECB."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "platforms_technology"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "R05, apertura e prossimi passi. R06, resoconto ANSA del 10 dicembre sull’accordo."
+    "it": "R05, apertura e prossimi passi. R06, resoconto ANSA del 10 dicembre sull’accordo.",
+    "en": "R05, opening and next steps. R06, ANSA report of 10 December on the agreement."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell’Unione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Al momento dell’annuncio restavano la finalizzazione e l’approvazione formale dei testi. Una sperimentazione non equivale all’emissione.",
       "Sidecar note: DEC26-EVT-017. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=ccc0beb51de5206bf77591844de2a27af0c609d8; date=2026-12-30; primary=WEB-EXT-231; crosscheck=WEB-EXT-232; risk=ordinary; basis=The Council and ANSA establish the 10 December political agreement on the digital euro and cash safeguards. The Council and the ECB confirm ECB authority over first issuance timing.; limits=The announcement records provisional political agreement. Formal endorsement and entry into force were pending, and a pilot does not establish issuance."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "3c4abbd9f320bf7a",
+        "target_hash": "6da1a77888a4ea25"
+      }
+    }
   },
   "provenance": []
 }
