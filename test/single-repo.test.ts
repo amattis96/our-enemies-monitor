@@ -127,6 +127,9 @@ describe("2, 3. Candidates live in the repository without being presented as fac
 
   it("the gateway admits no needs_review record and is not weakened by repository storage", () => {
     const verdict = validatePublicationGateway(canonical);
+    // The whole verdict: publish-gateway.yml rejects `main` on any leak or error.
+    expect([...verdict.errors, ...verdict.leaks]).toEqual([]);
+    expect(verdict.passed).toBe(true);
     expect(verdict.checks.visibility_enforced).toBe(true);
     const projected = verdict.public_dataset ?? report.dataset;
     for (const collection of ["events", "entities", "relationships", "hypotheses"] as const) {
