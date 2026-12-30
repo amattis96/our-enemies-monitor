@@ -190,10 +190,9 @@ const sourceRefs = z
 const review = Review.describe("Editorial review state of the record.");
 /**
  * Review of the graph records an AI verification may mark. The publication
- * gate admits a relationship with this status only under its release protocol
- * and withholds every entity, which has none.
+ * gate admits a record with this status only under its release protocol.
  */
-const aiReview = (record: "entity" | "relationship") =>
+const aiReview = (record: "entity" | "relationship" | "hypothesis") =>
   Review.extend({
     status: z
       .enum(AI_REVIEW_STATUSES)
@@ -668,7 +667,7 @@ export const Hypothesis = z.strictObject({
     .enum(HYPOTHESIS_STATUSES)
     .describe("Status of the question. Definitions: vocabulary.json#/hypothesis_statuses."),
   sources: sourceRefs,
-  review,
+  review: aiReview("hypothesis"),
   provenance,
 });
 

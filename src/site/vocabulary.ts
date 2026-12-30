@@ -735,8 +735,8 @@ const REVIEW_DEFINITIONS = {
     en: "Reviewed by a human editor.",
   },
   ai_verified: {
-    it: "Verificato da sistemi di IA, senza approvazione umana. Fra i record del grafo sono pubblicati solo gli eventi incrementali e le relazioni idonei al rispettivo protocollo; le relazioni che riguardano persone e le entità con questo stato restano escluse dal portale e dagli export.",
-    en: "Verified by AI systems, without human approval. Among graph records only incremental events and relationships that meet their own protocol are published; relationships concerning persons and entities with this status stay excluded from the portal and the exports.",
+    it: "Verificato da sistemi di IA, senza approvazione umana. Un record del grafo è pubblicato solo se rispetta il protocollo del suo tipo; quelli che riguardano persone restano esclusi da questa via.",
+    en: "Verified by AI systems, without human approval. A graph record is published only if it meets the protocol of its type; those concerning persons stay excluded from this route.",
   },
 } satisfies Record<(typeof AI_REVIEW_STATUSES)[number], Label>;
 

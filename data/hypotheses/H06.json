@@ -1,42 +1,40 @@
 {
   "id": "H06",
-  "subject": "KERIMOV",
-  "object": "HAL9001",
-  "hypothesis_type": "FLUSSO_DI_CAPITALE_KERIMOV_SPACEX",
+  "subject": "HAL9001",
+  "object": "SPACEX",
+  "hypothesis_type": "ORIGINE_FONDI_HAL9001_SPACEX",
   "question": {
-    "it": "Esiste prova bancaria di fondi Kerimov entrati nell’investimento HAL9001 o SpaceX?",
-    "en": "Is there banking evidence of Kerimov funds entering the HAL9001 or SpaceX investment?"
+    "it": "Chi ha fornito il denaro che HAL9001 Partners Fund I ha investito in un fondo SpaceX nel 2020?",
+    "en": "Who provided the money that HAL9001 Partners Fund I invested in a SpaceX fund in 2020?"
   },
   "current_limit": {
-    "it": "NESSUNA prova nel corpus; vietata la catena per semplice vicinanza Sob-GVA.",
-    "en": "NO evidence in the corpus; a chain based on mere Sob-GVA proximity is not allowed."
+    "it": "ProPublica riferisce un investimento di circa 10 milioni di dollari nel 2020, senza poter indicare i proprietari finali. Nessuna fonte del corpus mostra l'origine del denaro: una vicinanza fra soggetti non la dimostra.",
+    "en": "ProPublica reports an investment of about $10 million in 2020 without being able to name the ultimate owners. No source in the corpus shows where the money came from: proximity between parties does not prove it."
   },
   "priority": "critical",
   "evidence_needed": {
-    "it": "LP register HAL9001, wire transfers, UBO KYC, side letters, documenti di fondi",
-    "en": "HAL9001 LP register, wire transfers, UBO KYC, side letters, fund documents"
+    "it": "Registro dei soci del fondo, titolari effettivi (KYC), bonifici, accordi collaterali",
+    "en": "Register of the fund's partners, beneficial owners (KYC), transfers, side letters"
   },
   "events": [
-    "TL-0084",
     "TL-0116"
   ],
   "external_url": "https://www.propublica.org/article/spacex-elon-musk-ipo-foreign-investors-china",
   "status": "open_unproven",
   "sources": [
-    "S00",
-    "S01",
-    "S04"
+    "S04",
+    "F27"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
-      "[programme A3] 2026-12-30: withheld, a public question must not tie a person to funds the corpus declares unproven."
+      "Rewritten on 30 December 2026: the original question named a person beside funds the corpus declares unproven. The original row stays in provenance."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "b591929c8734a30e",
-        "target_hash": "2e989a32a26f5f1a"
+        "source_hash": "69b17729f6900639",
+        "target_hash": "06cf5acb500760bb"
       }
     }
   },

@@ -1,5 +1,12 @@
 import { isDeepStrictEqual } from "node:util";
-import { Event, type Relationship, releaseNote, type Source } from "../model/index.ts";
+import {
+  type Entity,
+  Event,
+  type Hypothesis,
+  type Relationship,
+  releaseNote,
+  type Source,
+} from "../model/index.ts";
 import { type PersonIndex, possibleNames } from "../persons/signals.ts";
 import { releaseBatch } from "./batch-release.ts";
 import type { Flag } from "./diff.ts";
@@ -93,7 +100,7 @@ export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
 export function onlyAddsMachineEnglish(
   before: string,
   after: string,
-  schema: typeof Event | typeof Relationship = Event,
+  schema: typeof Event | typeof Relationship | typeof Entity | typeof Hypothesis = Event,
 ): boolean {
   const old = schema.parse(JSON.parse(before));
   const next = schema.parse(JSON.parse(after));

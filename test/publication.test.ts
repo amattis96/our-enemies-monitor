@@ -206,6 +206,9 @@ describe("B05 hypothesis projection and withheld registry", () => {
     if (!h) throw new Error("missing H15");
     const candidate = copy.events.find((e) => e.id === "EXT-025");
     if (!candidate) throw new Error("missing candidate");
+    // Pending by construction: the real record may be released one day.
+    candidate.timeline_status = "pending_integration";
+    candidate.review = { status: "needs_review", notes: [] };
     const marker = "UNREVIEWED_SENTINEL_CONTENT";
     candidate.title.it = marker;
     h.events.push(candidate.id);

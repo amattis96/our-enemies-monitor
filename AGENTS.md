@@ -52,7 +52,7 @@ its evidence level, and never imply more than the source establishes.
    date of a conduct, or a country into a coordinate.
 5. **Hypotheses are not relationships.** E5 material goes only in
    `data/hypotheses/`. Promoting a hypothesis to a relationship requires a
-   cited primary source and explicit human approval.
+   cited primary source and a release verified by two different AI providers.
 6. **Event, perpetrator, sponsor, motive and impact are separate claims.**
    Institutional attribution (E2) is not a conviction (E1). Participation in
    an event is not control, financing or coordination.
@@ -628,9 +628,13 @@ Unchanged imported hypotheses are projected from their own Fonte_07 row: only ev
 The structured M5 audit in `docs/audit/M5_2026-11-12.json` records source
 matching, the disposition proposed for every Fonte_09 candidate, and atomic
 claim-level support/limitations. Run `pnpm audit:m5` as part of `pnpm check`.
-`human_approved: false` is a real publication gate; it must not be set to true
-by agents, scripts or purely automatic checks. M5 source matching is not the
-same as an editor signing off on legal or factual responsibility.
+**No record waits for a person (owner decision, 30 December 2026).** OEM is
+run by AI: whatever is held needs a better source or a second provider, never a
+human signature. Two providers can release Fonte_09 candidates, entities and
+hypotheses under the [batch protocol](docs/automation/BATCH_RELEASE.md), and a
+`reviewed` record or article may return to `needs_review` to be corrected.
+`human_approved` and `reviewed` only record what a person did: agents never set
+them, and never name a verifier that has not verified yet as if it had.
 
 ## Forbidden inferences (B15)
 

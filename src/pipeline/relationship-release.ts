@@ -62,7 +62,7 @@ export function relationshipReleaseCheck(dataset: Dataset): (r: Relationship) =>
   const persons = personIndex(dataset);
   const sources = new Map(dataset.sources.map((s) => [s.id, s]));
   const events = new Map(dataset.events.map((e) => [e.id, e]));
-  const hypotheses = new Set(dataset.hypotheses.map(pair));
+  const hypotheses = new Set(dataset.hypotheses.filter((h) => h.status !== "promoted").map(pair));
 
   const steps = new Map<string, Relationship[]>();
   for (const r of dataset.relationships)
@@ -157,10 +157,6 @@ export function relationshipReleaseFlags(
   let released = false;
   for (const file of after) {
     if (settled.has(file.path) || statusOf(file) !== "ai_verified") continue;
-    if (file.collection === "entities") {
-      block(file.path, "An entity cannot become ai_verified: no release protocol exists for it");
-      continue;
-    }
     if (file.collection !== "relationships") continue;
     released = true;
     const next = Relationship.parse(JSON.parse(file.text));

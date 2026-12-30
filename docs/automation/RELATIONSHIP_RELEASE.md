@@ -63,4 +63,4 @@ AI-Release: lane=A; record=G-NNNN; proposer=<provider>/<model>; verifier=<provid
 - The record is frozen, except for a first complete `machine` English translation. To withdraw it use the retraction register.
 - If a later change removes a requirement, the gate withholds the relationship at once. `pnpm validate` fails when the record or its sources caused it. It only warns when another record did (a person linked to the same event, a known issue, a hypothesis, a step of the same path), so that record can still enter.
 - An unreviewed forbidden inference on the same pair is an error here, not a warning.
-- Entities have no AI release: `ai_verified` on an entity fails validation.
+- Entities and hypotheses have [their own release](BATCH_RELEASE.md#requirements).

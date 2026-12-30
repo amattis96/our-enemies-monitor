@@ -24,6 +24,7 @@ import { exposureGroupIssues } from "./exposure-groups.ts";
 import { corpusOnlyE1, genealogyIssues } from "./genealogy.ts";
 import type { DataFile } from "./load.ts";
 import { repoPath } from "./paths.ts";
+import { recordReleaseCheck } from "./record-release.ts";
 import {
   CONTEXT_PROBLEMS,
   RELEASE_PROBLEMS,
@@ -106,9 +107,14 @@ export function validateDataFiles(
   for (const event of dataset.events)
     if (event.review.status === "ai_verified" && !aiEventEligible(event, dataset.sources))
       error(pathOf(event.id), "Invalid AI event release");
-  for (const entity of dataset.entities)
-    if (entity.review.status === "ai_verified")
-      error(pathOf(entity.id), "an entity cannot be ai_verified: no release protocol exists");
+  const nodes = [...dataset.entities, ...dataset.hypotheses].filter(
+    (r) => r.review.status === "ai_verified",
+  );
+  if (nodes.length > 0) {
+    const check = recordReleaseCheck(dataset);
+    for (const r of nodes)
+      for (const problem of check(r)) error(pathOf(r.id), `AI release refused: ${problem}`);
+  }
   const released = dataset.relationships.filter((r) => r.review.status === "ai_verified");
   if (released.length > 0) {
     const check = relationshipReleaseCheck(dataset);

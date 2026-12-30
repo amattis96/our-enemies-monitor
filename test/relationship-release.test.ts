@@ -359,11 +359,11 @@ describe("lane A eligibility", () => {
     for (const id of ["G-9001", "WEB-EXT-902", "ZZORG", "EXT-901"])
       expect(reasons(world(), [id]).length, id).toBeGreaterThan(0);
   });
-  it("never publishes an entity by AI verification", () => {
+  it("never publishes an entity with the note of another record", () => {
     const verified = { ...institution, review: review("ai_verified", [receipt()]) } as Entity;
     const report = publicationReport(world({ entities: [verified, state] }), new Map(), new Set());
     expect(report.withheld.find((w) => w.id === "ZZORG")?.reasons).toEqual([
-      "ai_release_unavailable",
+      "ai_release_ineligible",
     ]);
     expect(report.withheld.find((w) => w.id === "G-9001")?.reasons).toEqual(["withheld_endpoint"]);
   });
@@ -524,18 +524,7 @@ describe("transition", () => {
     expect(flags(released, { ...english, valid_to: "2026-12-12" }, o)).toHaveLength(1);
     expect(flags(english, released, o)).toHaveLength(1);
   });
-  it("refuses an ai_verified entity and an empty release branch", () => {
-    const verified = { ...institution, review: review("ai_verified") };
-    const entityFlags = relationshipReleaseFlags(
-      "agent/x",
-      [],
-      [],
-      [file(verified, "entities/ZZORG.json", "entities")],
-      [],
-      () => null,
-      () => [],
-    );
-    expect(entityFlags).toHaveLength(1);
+  it("refuses an empty release branch", () => {
     expect(flags(null, null, { touched: ["README.md"] })).toHaveLength(1);
     expect(flags(null, null, { touched: ["README.md"], branch: "agent/x" })).toEqual([]);
   });
@@ -563,7 +552,12 @@ describe("in the real corpus", () => {
   const real = release({ ...candidate, subject: "EU", object: "UA", events: [] });
 
   beforeAll(() => {
-    canonical = validateDataFiles(readDataFiles()).dataset;
+    const { dataset } = validateDataFiles(readDataFiles());
+    // Without the arcs released so far: these tests are about a new one.
+    canonical = {
+      ...dataset,
+      relationships: dataset.relationships.filter((r) => r.review.status !== "ai_verified"),
+    };
     edited = {
       ...canonical,
       relationships: [...canonical.relationships, real],

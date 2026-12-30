@@ -583,14 +583,14 @@ Every record also carries:
   normalization. Events have two entries (timeline row and graph node row).
   Records added later by editors may have an empty list;
 - `review`: `{ status, notes, translations? }` with status
-  `imported_unreviewed`, `needs_review` or `reviewed`; events, entities and
-  relationships also accept `ai_verified` (AI verification, never human
+  `imported_unreviewed`, `needs_review` or `reviewed`; events, entities,
+  relationships and hypotheses also accept `ai_verified` (AI verification, never human
   approval). It is published only under a release protocol: incremental
   events ([rules](automation/EVENT_RELEASE.md)) and relationships without
   natural persons ([rules](automation/RELATIONSHIP_RELEASE.md)), singly or in a
-  [batch](automation/BATCH_RELEASE.md). The gate
-  withholds every other `ai_verified` relationship and every entity, with its
-  own reason in `withheld.json`.
+  [batch](automation/BATCH_RELEASE.md), and entities and hypotheses in a batch
+  (`src/pipeline/record-release.ts`). The gate withholds every other
+  `ai_verified` record, with its own reason in `withheld.json`.
   `translations.en` =
   `{ status: machine | reviewed, source_hash, target_hash }`, where the hashes
   fingerprint the Italian source and English target texts respectively.

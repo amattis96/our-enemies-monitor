@@ -12,6 +12,7 @@ import { releaseFlags } from "../pipeline/event-release.ts";
 import { type DataFile, readDataFiles } from "../pipeline/load.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
 import { checkPolicy, controlPlaneFlags } from "../pipeline/policy.ts";
+import { recordReleaseFlags } from "../pipeline/record-release.ts";
 import { relationshipReleaseFlags } from "../pipeline/relationship-release.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
 import { withheldReasons } from "../site/articles.ts";
@@ -142,6 +143,7 @@ function run(): { markdown: string; failed: boolean } {
       atAncestor,
       withheld,
     ),
+    ...recordReleaseFlags(branch, before, after, dataset.sources, atAncestor, withheld),
     ...diffArticles(articlesBefore, articlesAfter, { reviewedRecords }),
     ...articleReleaseFlags(
       branch,

@@ -44,7 +44,13 @@ describe("batch as a whole", () => {
   const relationPaths = (ids: string[]) => ids.map((id) => `data/relationships/${id}.json`);
 
   it("accepts each type up to its limit and refuses one more", () => {
-    expect(BATCH_LIMITS).toEqual({ events: 10, relationships: 25, articles: 1 });
+    expect(BATCH_LIMITS).toEqual({
+      events: 10,
+      relationships: 25,
+      articles: 1,
+      entities: 25,
+      hypotheses: 10,
+    });
     expect(check("agent/prog-e1", eventPaths(events(10)), events(10))).toEqual([]);
     expect(messages(check("agent/prog-e1", eventPaths(events(11)), events(11)))).toContain(
       "at most 10",
@@ -71,6 +77,9 @@ describe("batch as a whole", () => {
     expect(accepts("agent/prog-e1", "EXT-034")).toBe(false);
     expect(accepts("agent/prog-e7", "EXT-034")).toBe(true);
     expect(accepts("agent/prog-e7", "EXT-035")).toBe(false);
+    for (const id of ["EXT-034", "H06", "G7"]) expect(accepts("agent/prog-e8", id)).toBe(true);
+    for (const id of ["EXT-035", "G-0466"]) expect(accepts("agent/prog-e8", id)).toBe(false);
+    expect(accepts("agent/prog-e7", "G7")).toBe(false);
     expect(accepts("agent/prog-e1", "TL-0001")).toBe(false);
     expect(accepts("agent/prog-a4", "G-0466")).toBe(true);
     expect(accepts("agent/prog-a4", "G-0470")).toBe(false);
