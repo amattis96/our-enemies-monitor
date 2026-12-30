@@ -1,7 +1,7 @@
 {
   "id": "EXT-070",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-18",
     "end": null,
@@ -38,7 +38,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S32 OEM-20261225-323] OEM-20261225-323 (S32). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-23; the date is that of the conduct.",
@@ -46,7 +46,8 @@
       "Impact claim (E2; WEB-EXT-203, WEB-EXT-204): Un morto, il comandante della Oris Sofi, e un incendio a bordo di almeno due navi.",
       "Contrary evidence and uncertainty: Le autorità rumene discordano sulla posizione della Oris Sofi, dentro o appena fuori le acque territoriali. Il presidente cita le traiettorie come prova, ma i dati non sono pubblici. La Russia nega in generale di colpire Paesi della NATO. Le fonti discordano anche sull'incendio a bordo della Queen B II.",
       "Context only, not a duplicate or causal link: EXT-043.",
-      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement."
+      "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
+      "AI-Release: record=EXT-070; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=76e0dfe261af2c309abcf79f6574585c599224c6; date=2026-12-30; primary=WEB-EXT-203; crosscheck=WEB-EXT-204; risk=ordinary; basis=Reopened Baird Maritime (WEB-EXT-203), The Sofia Globe (WEB-EXT-204), and Turkiye Today (WEB-EXT-205), all HTTP 200, confirming 18 December 2026 drone strikes on three ships off Sulina; limits=Romanian authorities differ on exact territorial-waters position, radar trajectory data is unpublished, and no English translation is present yet"
     ]
   },
   "provenance": []
