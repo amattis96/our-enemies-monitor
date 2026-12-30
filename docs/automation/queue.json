@@ -114,7 +114,7 @@
     },
     "ART-0017": {
       "evidence": "b5e4543d91bd3f15e58316d9be4ab4158e5a87b2",
-      "head": "03b27f70e1e86c1244aa4a168274c2f398156889",
+      "head": "d3ac456c45d08c519cb4b12f8f7d5e43f4e36ee3",
       "pr": 239,
       "severity": "pending",
       "since": 1798632936,
@@ -1268,7 +1268,7 @@
       "status": "closed"
     },
     "pr:239": {
-      "head": "03b27f70e1e86c1244aa4a168274c2f398156889",
+      "head": "d3ac456c45d08c519cb4b12f8f7d5e43f4e36ee3",
       "severity": "pending",
       "since": 1798632684,
       "status": "review_or_merge"
@@ -2547,12 +2547,14 @@
       "status": "superseded"
     },
     "sync:217:be65b21233458d7810ea99db3cd47cdbb62c0147:a298a2a87ca358a5a7dea43ac4ca6921295d989e": {
+      "attempts": 1,
       "behind": 1,
       "head": "a298a2a87ca358a5a7dea43ac4ca6921295d989e",
+      "next": 1798634806,
       "pr": 217,
       "severity": "pending",
       "since": 1798632936,
-      "status": "behind"
+      "status": "reserved"
     },
     "sync:217:c31bf60c4ef2a8b16d0f061a5324576d6a5b1b18:04f9413ac0c4c442891714194359ecba7463e2bb": {
       "severity": "ok",
@@ -2630,14 +2632,9 @@
       "status": "superseded"
     },
     "sync:239:be65b21233458d7810ea99db3cd47cdbb62c0147:03b27f70e1e86c1244aa4a168274c2f398156889": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "03b27f70e1e86c1244aa4a168274c2f398156889",
-      "next": 1798634736,
-      "pr": 239,
-      "severity": "pending",
-      "since": 1798632936,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798633006,
+      "status": "superseded"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
@@ -2710,12 +2707,6 @@
       },
       {
         "hours": 0,
-        "item": "sync:239:be65b21233458d7810ea99db3cd47cdbb62c0147:03b27f70e1e86c1244aa4a168274c2f398156889",
-        "reason": "",
-        "status": "reserved"
-      },
-      {
-        "hours": 0,
         "item": "pr:239",
         "reason": "",
         "status": "review_or_merge"
@@ -2724,7 +2715,7 @@
         "hours": 0,
         "item": "sync:217:be65b21233458d7810ea99db3cd47cdbb62c0147:a298a2a87ca358a5a7dea43ac4ca6921295d989e",
         "reason": "",
-        "status": "behind"
+        "status": "reserved"
       },
       {
         "hours": 0,
