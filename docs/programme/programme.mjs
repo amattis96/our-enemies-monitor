@@ -85,7 +85,14 @@ function transition(id, change) {
   return fail("Push dello stato non riuscito: riprovare");
 }
 const finished = (state) => state?.status === "done" || state?.status === "blocked";
-const ready = (job, all) => job.deps.every((dep) => finished(all.get(dep)));
+/** Non si aspetta l'altro fornitore per le dipendenze facoltative, né la revisione dei propri incarichi. */
+const ready = (job, all) =>
+  job.deps.every(
+    (dep) =>
+      finished(all.get(dep)) ||
+      (job.id !== "Z1" &&
+        (job.optional?.includes(dep) || all.get(dep)?.agent === job.owner)),
+  );
 /** Un incarico dipendente da uno bloccato parte solo se può farne a meno. */
 const stuck = (job, all) =>
   job.deps.filter((d) => all.get(d)?.status === "blocked" && !job.optional?.includes(d));
@@ -95,13 +102,14 @@ function actions(all) {
   const of = (status) => [...all.values()].filter((s) => s.status === status);
   const hours = (s) => (Date.now() - Date.parse(s.updated_at)) / 3.6e6;
   for (const s of of("approved")) if (s.agent === agent || hours(s) > 2) list.push(["merge", s.id]);
-  for (const s of of("in_review")) if (s.agent !== agent) list.push(["review", s.id]);
   for (const s of of("changes_requested")) if (s.agent === agent) list.push(["fix", s.id]);
   for (const s of of("claimed")) if (s.agent === agent) list.push(["resume", s.id]);
   for (const job of jobs) {
     if (all.has(job.id) || job.owner !== agent || !ready(job, all)) continue;
     list.push([stuck(job, all).length ? "block" : "start", job.id]);
   }
+  // Le revisioni vengono per ultime: una sola passata, a lavoro proprio finito.
+  for (const s of of("in_review")) if (s.agent !== agent) list.push(["review", s.id]);
   return list;
 }
 function show(all) {
@@ -126,6 +134,12 @@ function patchId(head) {
   });
   const out = spawnSync("git", ["patch-id", "--stable"], { cwd: HERE, input: diff });
   return out.stdout.toString().split(" ")[0].trim();
+}
+
+/** Il commit dichiarato deve essere quello attuale della PR. */
+function checkHead(pr, head) {
+  const live = JSON.parse(gh(`repos/${REPO}/pulls/${pr}`)).head.sha;
+  if (live !== head) fail(`La PR ${pr} è al commit ${live}, non ${head}`);
 }
 
 const commands = {
@@ -200,9 +214,9 @@ const commands = {
       if (!ready(job, all) || stuck(job, all).length) fail(`${job.id} ha dipendenze aperte`);
       return { status: "claimed", agent };
     });
-    const folder = join(lanes, job.id);
+    const folder = join(lanes, job.lane ?? job.id);
     if (!existsSync(folder)) {
-      const branch = job.branch ?? `agent/prog-${job.id.toLowerCase()}`;
+      const branch = job.branch ?? `agent/prog-${(job.lane ?? job.id).toLowerCase()}`;
       const known = git(HERE, "ls-remote", "--heads", "origin", branch) !== "";
       git(HERE, "fetch", "-q", "origin");
       git(HERE, "worktree", "add", "-q", "-B", branch, folder, `origin/${known ? branch : "main"}`);
@@ -215,6 +229,7 @@ const commands = {
     const { pr, head, artifact } = options;
     if (!artifact && !(pr && /^[0-9a-f]{40}$/.test(head ?? "")))
       fail("Servono --pr e --head (40 caratteri), oppure --artifact");
+    if (!artifact) checkHead(pr, head);
     transition(job.id, (state) => {
       if (state?.agent !== agent || !["claimed", "changes_requested"].includes(state.status))
         fail(`${job.id} non è in lavorazione per ${agent}`);
@@ -230,11 +245,11 @@ const commands = {
     transition(args[0], (state) => {
       if (state?.status !== "in_review") fail(`${args[0]} non è in revisione`);
       if (state.agent === agent) fail("Chi scrive non verifica: serve un altro fornitore");
-      if (!state.artifact && options.head !== state.head)
-        fail(`La revisione riguarda ${options.head}, la consegna ${state.head}`);
-      const review = { agent, verdict, note, patch_id: state.head ? patchId(state.head) : null };
+      if (!state.artifact) checkHead(state.pr, options.head);
+      const head = state.artifact ? undefined : options.head;
+      const review = { agent, verdict, note, patch_id: head ? patchId(head) : null };
       const status = verdict === "approved" && state.artifact ? "done" : verdict;
-      return { ...state, status, review };
+      return { ...state, head, status, review };
     });
     console.log(`${args[0]}: ${verdict}`);
   },

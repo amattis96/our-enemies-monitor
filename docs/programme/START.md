@@ -2,6 +2,16 @@
 
 Se leggi questo file perché Anto ti ha dato quella frase, hai già tutto ciò che serve. Non chiedergli nulla: procedi, registra dubbi e limiti, passa all'incarico successivo.
 
+## 0. Metodo semplificato (titolare, 30 dicembre 2026)
+
+Prevale su ogni regola diversa di questa cartella.
+
+- **Claude fa gli sviluppi**, tutti sul ramo `agent/prog-dev`, con una sola PR finale. **Gemini fa i contenuti:** dati, eventi, fonti, articoli.
+- **Nessuno aspetta l'altro.** Un incarico proprio finito e consegnato basta per iniziare il successivo.
+- **Una sola revisione, alla fine.** `next` mostra le revisioni per ultime. Chi rivede le fa in un'unica passata.
+- **Si rimanda indietro solo per errori gravi:** un fatto falso o non sostenuto dalla fonte, un'accusa o un dato personale indebito, un test rotto. Stile, note minori e idee vanno nella nota di approvazione, senza fermare nulla. Un solo giro di correzioni.
+- Restano obbligatori controlli verdi e revisione dell'altro fornitore prima di unire su `main`.
+
 ## 1. Chi sei
 
 - Claude Code o altro strumento Anthropic: `--agent claude`

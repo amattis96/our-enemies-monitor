@@ -167,6 +167,7 @@
     },
     {
       "id": "A5",
+      "lane": "dev",
       "title": "Gruppi editoriali nel calcolo dell'indipendenza",
       "owner": "claude",
       "deps": ["G2D", "A2B"],
@@ -183,6 +184,7 @@
     },
     {
       "id": "A3",
+      "lane": "dev",
       "title": "Migrazione delle 51 relazioni su persone",
       "owner": "claude",
       "deps": ["A2B", "G2B", "A4"],
@@ -281,6 +283,7 @@
     },
     {
       "id": "A6",
+      "lane": "dev",
       "title": "Tassonomia, date e fasi degli episodi",
       "owner": "claude",
       "deps": ["A3", "A5", "G2C"],
@@ -342,6 +345,7 @@
     },
     {
       "id": "A7",
+      "lane": "dev",
       "title": "Rettifica su tutte le superfici",
       "owner": "claude",
       "deps": ["A2B", "A6"],
@@ -419,6 +423,7 @@
     },
     {
       "id": "N1",
+      "lane": "dev",
       "title": "Metodi strutturali in shadow",
       "owner": "claude",
       "deps": ["A6"],
@@ -428,6 +433,7 @@
     },
     {
       "id": "N2",
+      "lane": "dev",
       "title": "Schede Paese e mappa delle lacune",
       "owner": "claude",
       "deps": ["E8", "A2B"],
@@ -437,6 +443,7 @@
     },
     {
       "id": "N3",
+      "lane": "dev",
       "title": "Fascicoli degli episodi",
       "owner": "claude",
       "deps": ["A6", "L4"],
@@ -473,6 +480,7 @@
     },
     {
       "id": "N6",
+      "lane": "dev",
       "title": "MCP: stesse risposte del sito",
       "owner": "claude",
       "deps": ["A5", "A7"],
@@ -482,6 +490,7 @@
     },
     {
       "id": "N7",
+      "lane": "dev",
       "title": "Home per domande e registro delle rettifiche",
       "owner": "claude",
       "deps": ["N2", "N3", "N4", "A7", "N1"],
