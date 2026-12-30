@@ -1,8 +1,14 @@
 {
   "id": "G2B",
-  "status": "in_review",
+  "status": "done",
   "agent": "gemini",
   "pr": null,
   "artifact": "/Users/antoniomattis/oem-riservato/G2B",
-  "updated_at": "2026-12-30T12:08:58.604Z"
+  "updated_at": "2026-12-30T12:19:49.128Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Le quattro correzioni richieste sono presenti in tutte le voci indicate. Conteggi ricalcolati: 51 voci, 42 pubblicabili, 9 trattenute. In questo giro ho controllato solo correzioni e totali; le fonti erano state riaperte nel giro 1. Le voci vanno ricontrollate prima di entrare nei dati.",
+    "patch_id": null
+  }
 }
