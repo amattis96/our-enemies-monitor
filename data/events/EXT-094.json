@@ -1,7 +1,7 @@
 {
   "id": "EXT-094",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-04",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S39 OEM-20261227-391] OEM-20261227-391 (S39). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-04; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La conferenza documenta una posizione politica. Non si presume l’adozione di nuove designazioni, l’interdizione di singole navi o un effetto misurato sui proventi russi.",
-      "Sidecar note: DEC26-EVT-012. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-012. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-094; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-254; crosscheck=WEB-EXT-255; risk=ordinary; basis=Reopened UK Government conference release (WEB-EXT-254) and EEAS notice (WEB-EXT-255), both HTTP 200, confirming 4 Dec 2026 Paris ministerial on Russian shadow fleet; limits=Ministerial meeting statement records political coordination rather than new binding legal sanctions"
     ]
   },
   "provenance": []

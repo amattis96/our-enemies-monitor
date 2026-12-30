@@ -1,7 +1,7 @@
 {
   "id": "EXT-100",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-10",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S40 OEM-20261227-403] OEM-20261227-403 (S40). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-10; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il contratto riguarda lo sviluppo. Non documenta l’entrata in servizio dei velivoli.",
-      "Sidecar note: DEC26-EVT-020. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-020. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-100; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=e31395e21fbfde9abda002dae6e31cea992340b5; date=2026-12-30; primary=WEB-EXT-268; crosscheck=WEB-EXT-269; risk=ordinary; basis=Reopened UK Government press release (WEB-EXT-268) and Reuters report via Euronext (WEB-EXT-269), both HTTP 200, confirming GBP 27M Project NYX drone contract with Anduril UK; limits=Procurement award announcement without published technical performance benchmarks or final operational deployment date"
     ]
   },
   "provenance": []
