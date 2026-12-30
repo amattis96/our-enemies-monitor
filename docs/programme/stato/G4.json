@@ -1,8 +1,14 @@
 {
   "id": "G4",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 267,
   "head": "39ae8d1bf28694b483823f1e81355714b86e7304",
-  "updated_at": "2026-12-30T19:25:18.290Z"
+  "updated_at": "2026-12-30T19:27:07.184Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Corrette le tre richieste; 196 relazioni, nessuna congelata. Test e data:diff verdi anche insieme a N5.",
+    "patch_id": "89a13b96fde6b6985f8a0bdc696fba46ac9afb7a"
+  }
 }
