@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.0",
+  "report_id": "T1-SUITABILITY-2026-12-30",
+  "generated_at": "2026-12-30T11:00:00.000Z",
+  "programme_job": "T1",
+  "dataset_id": "oem_curated_corpus_without_observational_pilot",
+  "dataset_revision": "eb40c096bb988ed24f975235f2f0d1f96f28c29d",
+  "observational_pilot_present": false,
+  "observational_pilot_elapsed_months": 0,
+  "min_administrative_months": 12,
+  "readiness_thresholds": {
+    "max_missing_period_ratio": 0.1,
+    "max_source_discontinuities": 1,
+    "min_usable_observations": 30,
+    "min_observed_cycles": 2,
+    "max_collection_criteria_changes": 0,
+    "min_test_observations": 12
+  },
+  "methods_evaluated": [
+    "cusum (pk34_cusum_ewma)",
+    "ewma (pk34_cusum_ewma)",
+    "kulldorff_space_time_scan (pk35_kulldorff_scan)",
+    "hawkes_process (pk36_hawkes_process)",
+    "aalen_johansen (pk36_aalen_johansen)"
+  ],
+  "methods_activated": [],
+  "overall_verdict": "unsuitable",
+  "valid_closing_outcome": true,
+  "corpus_snapshot": {
+    "events_total": 263,
+    "timeline_events": 169,
+    "pending_events": 94,
+    "baseline_events": 147,
+    "incremental_events": 116,
+    "ai_verified_events": 22,
+    "human_reviewed_events": 0,
+    "entities_total": 220,
+    "relationships_total": 479,
+    "sources_total": 386,
+    "hypotheses_total": 32,
+    "exposures_total": 14,
+    "temporal": {
+      "events_2026_all": 167,
+      "events_2026_share_all": 0.635,
+      "events_2026_public": 75,
+      "events_2026_share_public": 0.4438,
+      "by_precision_all": {
+        "month": 43,
+        "day": 167,
+        "year": 53
+      },
+      "by_precision_public": {
+        "day": 75,
+        "month": 41,
+        "year": 53
+      },
+      "months_span_2007_04_to_2026_12": 237,
+      "months_with_events_all": 42,
+      "missing_months_all": 195,
+      "missing_month_ratio_all": 0.8228,
+      "months_with_events_public": 41,
+      "missing_months_public": 196,
+      "missing_month_ratio_public": 0.827,
+      "monthly_2026_all": {
+        "2026-01": 1,
+        "2026-02": 4,
+        "2026-03": 7,
+        "2026-04": 2,
+        "2026-05": 1,
+        "2026-06": 6,
+        "2026-07": 2,
+        "2026-08": 3,
+        "2026-09": 11,
+        "2026-10": 25,
+        "2026-11": 45,
+        "2026-12": 59
+      },
+      "monthly_2026_public": {
+        "2026-01": 1,
+        "2026-02": 4,
+        "2026-03": 7,
+        "2026-04": 2,
+        "2026-05": 1,
+        "2026-06": 6,
+        "2026-07": 2,
+        "2026-08": 3,
+        "2026-09": 9,
+        "2026-10": 18,
+        "2026-11": 11,
+        "2026-12": 10
+      }
+    },
+    "spatial": {
+      "events_with_places_all": 151,
+      "events_without_places_all": 112,
+      "events_with_places_public": 108,
+      "events_with_coordinates": 0,
+      "missing_eu27_all": ["AT", "BG", "CY", "GR", "HR", "HU", "LU", "MT", "SI", "SK"],
+      "missing_eu27_public": [
+        "AT",
+        "BG",
+        "CY",
+        "DK",
+        "GR",
+        "HR",
+        "HU",
+        "LU",
+        "LV",
+        "MT",
+        "SI",
+        "SK"
+      ],
+      "subsea_keyword_matches": 2,
+      "gnss_keyword_matches": 1
+    },
+    "cohort_timing": {
+      "events_with_attribution_date": 0,
+      "events_with_retraction_date": 0
+    }
+  },
+  "calibration_reference_section_6": {
+    "source_document": "OEM_Analisi_definitiva_unificata_2026-12-29.md (Section 6)",
+    "parameters": {
+      "distribution": "poisson",
+      "target_arl0": 100,
+      "ewma_lambda": 0.2,
+      "cusum_shift_multiplier": 1.5,
+      "code_replications": 400,
+      "astra_replications": 10000
+    },
+    "arl0_results": [
+      {
+        "mean_per_period": 1,
+        "target": 100,
+        "real_code_mean": 116.5,
+        "real_code_se": 5.2,
+        "astra_sim_mean": 129.2,
+        "astra_sim_se": 1.2
+      },
+      {
+        "mean_per_period": 5,
+        "target": 100,
+        "real_code_mean": 567.1,
+        "real_code_se": 30,
+        "astra_sim_mean": 586.6,
+        "astra_sim_se": 5.8
+      },
+      {
+        "mean_per_period": 10,
+        "target": 100,
+        "real_code_mean": 757.3,
+        "real_code_se": 38.9,
+        "astra_sim_mean": 764.6,
+        "astra_sim_se": 7.5
+      }
+    ],
+    "detection_delay_periods": [
+      {
+        "mean_per_period": 1,
+        "shift_plus_50pct": 17,
+        "shift_doubling": 8
+      },
+      {
+        "mean_per_period": 5,
+        "shift_plus_50pct": 8.3,
+        "shift_doubling": 3.5
+      },
+      {
+        "mean_per_period": 10,
+        "shift_plus_50pct": 5.6,
+        "shift_doubling": 2.4
+      }
+    ]
+  },
+  "gate_decisions": {
+    "pk34_cusum_ewma": {
+      "method": "pk34_cusum_ewma",
+      "dataset_id": "oem_curated_corpus_without_observational_pilot",
+      "dataset_revision": "eb40c096bb988ed24f975235f2f0d1f96f28c29d",
+      "elapsed_months": 0,
+      "outcome": "unsuitable",
+      "activated": false,
+      "administrative_minimum_met": false,
+      "elapsed_months_sufficient_alone": false,
+      "thresholds": {
+        "max_missing_period_ratio": 0.1,
+        "max_source_discontinuities": 1,
+        "min_usable_observations": 30,
+        "min_observed_cycles": 2,
+        "max_collection_criteria_changes": 0,
+        "min_test_observations": 12
+      },
+      "criteria": [
+        {
+          "criterion": "completeness",
+          "passed": false,
+          "detail": "Failed completeness: missing_period_ratio=1.000 (max 0.1), source_discontinuities=2 (max 1)."
+        },
+        {
+          "criterion": "denominator",
+          "passed": false,
+          "detail": "Failed denominator: present=false, coherent=false."
+        },
+        {
+          "criterion": "volume",
+          "passed": false,
+          "detail": "Failed volume: usable_observations=0 < 30."
+        },
+        {
+          "criterion": "seasonality",
+          "passed": false,
+          "detail": "Failed seasonality: observed_cycles=0 < 2."
+        },
+        {
+          "criterion": "stability",
+          "passed": false,
+          "detail": "Failed stability: collection_criteria_changes=2 > 0."
+        },
+        {
+          "criterion": "validability",
+          "passed": false,
+          "detail": "Failed validability: available=false, test_observations=0 (min 12)."
+        }
+      ],
+      "failed_criteria": [
+        "completeness",
+        "denominator",
+        "volume",
+        "seasonality",
+        "stability",
+        "validability"
+      ],
+      "unsuitability_report": {
+        "report_type": "unsuitability_report",
+        "method": "pk34_cusum_ewma",
+        "generated_at": "2026-12-30T11:00:00.000Z",
+        "elapsed_months": 0,
+        "failed_criteria": [
+          "completeness",
+          "denominator",
+          "volume",
+          "seasonality",
+          "stability",
+          "validability"
+        ],
+        "rationale": "Curated corpus in data/ is an editorial selection without a public exposure denominator, without an observational_pilot series (0 elapsed months vs 12-month administrative minimum), without 2 full seasonal cycles, and without an independent out-of-sample test window. Additionally, sequential.ts CUSUM/EWMA thresholds show ARL0 drift on Poisson counts (Section 6) and multiple_testing_control does not alter control limits.",
+        "valid_closing_outcome": true
+      }
+    },
+    "pk35_kulldorff_scan": {
+      "method": "pk35_kulldorff_scan",
+      "dataset_id": "oem_curated_corpus_without_observational_pilot",
+      "dataset_revision": "eb40c096bb988ed24f975235f2f0d1f96f28c29d",
+      "elapsed_months": 0,
+      "outcome": "unsuitable",
+      "activated": false,
+      "administrative_minimum_met": false,
+      "elapsed_months_sufficient_alone": false,
+      "thresholds": {
+        "max_missing_period_ratio": 0.1,
+        "max_source_discontinuities": 1,
+        "min_usable_observations": 30,
+        "min_observed_cycles": 2,
+        "max_collection_criteria_changes": 0,
+        "min_test_observations": 12
+      },
+      "criteria": [
+        {
+          "criterion": "completeness",
+          "passed": false,
+          "detail": "Failed completeness: missing_period_ratio=1.000 (max 0.1), source_discontinuities=2 (max 1)."
+        },
+        {
+          "criterion": "denominator",
+          "passed": false,
+          "detail": "Failed denominator: present=false, coherent=false."
+        },
+        {
+          "criterion": "volume",
+          "passed": false,
+          "detail": "Failed volume: usable_observations=0 < 30."
+        },
+        {
+          "criterion": "seasonality",
+          "passed": false,
+          "detail": "Failed seasonality: observed_cycles=0 < 2."
+        },
+        {
+          "criterion": "stability",
+          "passed": false,
+          "detail": "Failed stability: collection_criteria_changes=2 > 0."
+        },
+        {
+          "criterion": "validability",
+          "passed": false,
+          "detail": "Failed validability: available=false, test_observations=0 (min 12)."
+        }
+      ],
+      "failed_criteria": [
+        "completeness",
+        "denominator",
+        "volume",
+        "seasonality",
+        "stability",
+        "validability"
+      ],
+      "unsuitability_report": {
+        "report_type": "unsuitability_report",
+        "method": "pk35_kulldorff_scan",
+        "generated_at": "2026-12-30T11:00:00.000Z",
+        "elapsed_months": 0,
+        "failed_criteria": [
+          "completeness",
+          "denominator",
+          "volume",
+          "seasonality",
+          "stability",
+          "validability"
+        ],
+        "rationale": "No spatial observational_pilot series exists with infrastructure_density, ordinary_activity exposure denominators, or sub-country geolocation_precision (data/events/ contains only coarse ISO country codes in places[] with 0 coordinates and 10 EU-27 countries at 0 localized events). Furthermore, spatial.ts lacks a Monte Carlo/Gumbel null distribution of the maximum LLR and multi-resolution sensitivity verification.",
+        "valid_closing_outcome": true
+      }
+    },
+    "pk36_hawkes_process": {
+      "method": "pk36_hawkes_process",
+      "dataset_id": "oem_curated_corpus_without_observational_pilot",
+      "dataset_revision": "eb40c096bb988ed24f975235f2f0d1f96f28c29d",
+      "elapsed_months": 0,
+      "outcome": "unsuitable",
+      "activated": false,
+      "administrative_minimum_met": false,
+      "elapsed_months_sufficient_alone": false,
+      "thresholds": {
+        "max_missing_period_ratio": 0.1,
+        "max_source_discontinuities": 1,
+        "min_usable_observations": 30,
+        "min_observed_cycles": 2,
+        "max_collection_criteria_changes": 0,
+        "min_test_observations": 12
+      },
+      "criteria": [
+        {
+          "criterion": "completeness",
+          "passed": false,
+          "detail": "Failed completeness: missing_period_ratio=1.000 (max 0.1), source_discontinuities=2 (max 1)."
+        },
+        {
+          "criterion": "denominator",
+          "passed": false,
+          "detail": "Failed denominator: present=false, coherent=false."
+        },
+        {
+          "criterion": "volume",
+          "passed": false,
+          "detail": "Failed volume: usable_observations=0 < 30."
+        },
+        {
+          "criterion": "seasonality",
+          "passed": false,
+          "detail": "Failed seasonality: observed_cycles=0 < 2."
+        },
+        {
+          "criterion": "stability",
+          "passed": false,
+          "detail": "Failed stability: collection_criteria_changes=2 > 0."
+        },
+        {
+          "criterion": "validability",
+          "passed": false,
+          "detail": "Failed validability: available=false, test_observations=0 (min 12)."
+        }
+      ],
+      "failed_criteria": [
+        "completeness",
+        "denominator",
+        "volume",
+        "seasonality",
+        "stability",
+        "validability"
+      ],
+      "unsuitability_report": {
+        "report_type": "unsuitability_report",
+        "method": "pk36_hawkes_process",
+        "generated_at": "2026-12-30T11:00:00.000Z",
+        "elapsed_months": 0,
+        "failed_criteria": [
+          "completeness",
+          "denominator",
+          "volume",
+          "seasonality",
+          "stability",
+          "validability"
+        ],
+        "rationale": "No systematic point-process observational series exists (0 elapsed months of observational_pilot collection). In the curated corpus, only a subset of events carry day-level dates (exact timestamps absent; 43 month-only and 53 year-only), collection intensity is heavily concentrated in 2026 (167/263 events), and experimental.ts terminates the likelihood integral at tMax (last event) while taking comparison baseline AICs externally.",
+        "valid_closing_outcome": true
+      }
+    },
+    "pk36_aalen_johansen": {
+      "method": "pk36_aalen_johansen",
+      "dataset_id": "oem_curated_corpus_without_observational_pilot",
+      "dataset_revision": "eb40c096bb988ed24f975235f2f0d1f96f28c29d",
+      "elapsed_months": 0,
+      "outcome": "unsuitable",
+      "activated": false,
+      "administrative_minimum_met": false,
+      "elapsed_months_sufficient_alone": false,
+      "thresholds": {
+        "max_missing_period_ratio": 0.1,
+        "max_source_discontinuities": 1,
+        "min_usable_observations": 30,
+        "min_observed_cycles": 2,
+        "max_collection_criteria_changes": 0,
+        "min_test_observations": 12
+      },
+      "criteria": [
+        {
+          "criterion": "completeness",
+          "passed": false,
+          "detail": "Failed completeness: missing_period_ratio=1.000 (max 0.1), source_discontinuities=2 (max 1)."
+        },
+        {
+          "criterion": "denominator",
+          "passed": false,
+          "detail": "Failed denominator: present=false, coherent=false."
+        },
+        {
+          "criterion": "volume",
+          "passed": false,
+          "detail": "Failed volume: usable_observations=0 < 30."
+        },
+        {
+          "criterion": "seasonality",
+          "passed": false,
+          "detail": "Failed seasonality: observed_cycles=0 < 2."
+        },
+        {
+          "criterion": "stability",
+          "passed": false,
+          "detail": "Failed stability: collection_criteria_changes=2 > 0."
+        },
+        {
+          "criterion": "validability",
+          "passed": false,
+          "detail": "Failed validability: available=false, test_observations=0 (min 12)."
+        }
+      ],
+      "failed_criteria": [
+        "completeness",
+        "denominator",
+        "volume",
+        "seasonality",
+        "stability",
+        "validability"
+      ],
+      "unsuitability_report": {
+        "report_type": "unsuitability_report",
+        "method": "pk36_aalen_johansen",
+        "generated_at": "2026-12-30T11:00:00.000Z",
+        "elapsed_months": 0,
+        "failed_criteria": [
+          "completeness",
+          "denominator",
+          "volume",
+          "seasonality",
+          "stability",
+          "validability"
+        ],
+        "rationale": "No prospectively or systematically defined attribution cohort exists with structured time-zero (incident date), attribution timestamp, competing non-hostile/retraction timestamp, or administrative censoring date (0 records carry structured follow-up durations or competing-risks outcomes in data/).",
+        "valid_closing_outcome": true
+      }
+    }
+  },
+  "runner_verification": {
+    "pk34_cusum_ewma": {
+      "status": "blocked",
+      "visibility": "internal_only",
+      "queue_items_count": 0,
+      "false_alarm_backtest_status": "non_evaluable",
+      "false_alarm_backtest_evaluable": false
+    },
+    "pk35_kulldorff_scan": {
+      "status": "blocked",
+      "visibility": "internal_only",
+      "clusters_count": 0
+    },
+    "pk36_hawkes_process": {
+      "status": "blocked",
+      "causal_proof": false,
+      "outperforms_simpler_baselines": false
+    },
+    "pk36_aalen_johansen": {
+      "status": "blocked",
+      "estimator": "aalen_johansen_competing_risks",
+      "cold_case_reopening_estimated": false
+    }
+  }
+}

@@ -29,3 +29,7 @@ No statistical method enters the Our Enemies Monitor engine without passing its 
 - **PK-35 (`spatial.ts`)**: Gate-conditioned Kulldorff space-time scan statistic with exposure model and explicit geolocation precision; public-aggregation disclosure guard.
 - **PK-36 (`experimental.ts`)**: Gate-conditioned Aalen-Johansen competing-risks attribution timing (no Kaplan-Meier cold-case reopening), capture-recapture (genealogical vs statistical independence caveat), co-occurrence with degree/case-structure null model (Louvain/Leiden internal-only), and Hawkes processes vs simpler baselines & external common causes (never causal proof).
 - **PK-38 (`scenarios.ts`)**: End-to-end scenario runner (`acquisition -> discovery -> verification -> retraction -> publication`), interruption/recovery test, zero-leakage historical check, and anomaly/corrective register.
+
+## Suitability Reports
+
+- **2026-12-30 (`eb40c09`)**: [Suitability Report (`SUITABILITY_REPORT_2026-12-30.md`)](./SUITABILITY_REPORT_2026-12-30.md) and machine-readable gate decisions ([`suitability-report.2026-12-30.json`](./suitability-report.2026-12-30.json)) — formal `unsuitable` closing outcome for CUSUM, EWMA, Kulldorff space-time scan, Hawkes process, and Aalen-Johansen; zero methods activated.
