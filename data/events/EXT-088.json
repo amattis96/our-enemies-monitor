@@ -1,7 +1,7 @@
 {
   "id": "EXT-088",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-22",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S37 OEM-20261226-374] OEM-20261226-374 (S37). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-22; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il piano amplia e sostituisce una misura precedente per una singola unità. L’autorizzazione agli aiuti non attesta il completamento degli impianti né capacità già disponibile.",
-      "Sidecar note: DEC26-EVT-056. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-056. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-088; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-242; crosscheck=WEB-EXT-243; risk=ordinary; basis=Reopened European Commission state-aid release IP/26/2891 (WEB-EXT-242) and World Nuclear News report (WEB-EXT-243), both HTTP 200, confirming Dukovany aid approval; limits=State-aid clearance does not guarantee final construction schedule or financing closure, full public decision text follows confidentiality review"
     ]
   },
   "provenance": []
