@@ -1,7 +1,7 @@
 {
   "id": "EXT-089",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-02",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S38 OEM-20261227-381] OEM-20261227-381 (S38). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-02; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il mandato non equivale all’adozione definitiva della direttiva. La rappresentanza di interessi non dimostra interferenze illecite.",
-      "Sidecar note: DEC26-EVT-004. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-004. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=4f7427128a3492f8c979bff3be276eadbfc6050b; date=2026-12-30; primary=WEB-EXT-244; crosscheck=WEB-EXT-245; risk=ordinary; basis=Agence Europe bulletin 13995 of 2026-12-03 (WEB-EXT-245, datelined Brussels 2026-12-02), read directly (HTTP 200), confirms the Council of the EU agreed on 2026-12-02 its negotiating position on the proposed directive harmonising transparency rules for interest representation activities carried out on behalf of third countries, using minimum harmonisation and interconnected national registers; search-engine records of the Council press release of 2026-12-02 (WEB-EXT-244) corroborate the same negotiating mandate.; limits=The Council press release page (WEB-EXT-244) returned HTTP 403 and was corroborated via search-engine records rather than direct reading. A negotiating mandate is not final adoption of the directive, and interest representation does not demonstrate unlawful interference. No natural-person claim is made."
     ]
   },
   "provenance": []
