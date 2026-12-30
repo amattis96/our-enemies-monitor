@@ -1,7 +1,7 @@
 {
   "id": "EXT-060",
   "record_type": "event",
-  "timeline_status": "integrated",
+  "timeline_status": "pending_integration",
   "date": {
     "start": "2026-12-17",
     "end": null,
@@ -36,13 +36,12 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "ai_verified",
+    "status": "needs_review",
     "notes": [
       "[ingest S28 OEM-20261222-001] OEM-20261222-001 (S28). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-17; the date is that of the conduct.",
       "Contrary evidence and uncertainty: AP conferma la dichiarazione, non autonomamente le responsabilità. Indagini in corso. Secondo AP, Mosca ha negato il proprio coinvolgimento nell’incendio di Brașov e ha più volte respinto le accuse di sabotaggio in Europa; nessuna replica specifica individuata.",
-      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
-      "AI-Release: record=EXT-060; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=76e0dfe261af2c309abcf79f6574585c599224c6; date=2026-12-30; primary=WEB-EXT-177; crosscheck=WEB-EXT-178; risk=ordinary; basis=Reopened SRI press release (WEB-EXT-177) and independent AP report via ABC News (WEB-EXT-178), both HTTP 200, confirming Romania announced thwarted sabotage plots on 17 December 2026; limits=Official attribution remains E2 without published forensic evidence, investigations are ongoing, and no English translation is present yet"
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
     ]
   },
   "provenance": []
