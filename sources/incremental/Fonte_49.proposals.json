@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S49",
+    "file": "sources/incremental/Fonte_49_Copertura_Sistematica_2026-12-04_29.md",
+    "title": {
+      "it": "Fonte_49 | Copertura sistematica 4-29 dicembre 2026 | 2026-12-30"
+    },
+    "created_at": "2026-12-30",
+    "coverage": {
+      "start": "2026-12-04",
+      "end": "2026-12-29"
+    },
+    "exhaustive_cutoff": "2026-12-29",
+    "baseline_source": "S48",
+    "repository_commit": "3534a6eb683ab979f696ffc04cf0fd6f3b232676"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Eight nations align with EU cyber-attack sanctions, expand global reach of measures"
+      },
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/2463175/eight-nations-align-with-eu-cyber-attack-sanctions-expand-global-reach-of-measures",
+      "published": "2026-12-24"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Cyber Sanctions Over French Supermarket Hacks Reach Kyiv and Oslo"
+      },
+      "publisher": "The European Post",
+      "url": "https://theeuropeanpost.eu/external-relations/cyber-sanctions-over-french-supermarket-hacks-reach-kyiv-and-oslo/",
+      "published": "2026-12-24"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Four Western Balkan Countries Align With EU Cyber Sanctions"
+      },
+      "publisher": "AdriaDefense",
+      "url": "https://www.adriadefense.com/four-western-balkan-countries-align-with-eu-cyber-sanctions/",
+      "published": "2026-12-24"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261224-001",
+      "item": "OEM-20261224-001",
+      "sources": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "notes": [
+        "Candidate only. Systematic coverage sweep 2026-12-04 to 2026-12-29 closing the 23-24 December gap."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Otto Paesi europei non-UE si allineano alle sanzioni cyber UE del 14 dicembre 2026"
+      },
+      "description": {
+        "it": "Tra il 23 e il 24 dicembre 2026 otto Paesi europei non appartenenti all'UE (Ucraina, Norvegia, Islanda, Moldova, Albania, Bosnia-Erzegovina, Montenegro e Macedonia del Nord) si sono allineati alle misure restrittive cyber adottate dal Consiglio UE il 14 dicembre 2026."
+      },
+      "date": {
+        "start": "2026-12-24",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-24",
+      "themes": [
+        "cyber",
+        "finance_sanctions",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Unione europea, Paesi partner europei"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Tre testate indipendenti riaperte HTTP 200 il 30 dicembre 2026 riferiscono l'allineamento di otto Paesi partner alle sanzioni cyber UE del 14 dicembre; pagina Consilium HTTP 403."
+      },
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/2463175/eight-nations-align-with-eu-cyber-attack-sanctions-expand-global-reach-of-measures",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'allineamento politico richiede attuazione nazionale nei singoli ordinamenti; nessuna nuova designazione individuale aggiunta in questo record."
+      },
+      "related": []
+    }
+  ]
+}

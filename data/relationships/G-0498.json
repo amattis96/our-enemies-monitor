@@ -1,0 +1,29 @@
+{
+  "id": "G-0498",
+  "subject": "EC",
+  "predicate": "HA_SANZIONATO_AI_SENSI_DEL_DSA",
+  "object": "TIKTOK",
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-102"
+  ],
+  "valid_from": "2026-12-17",
+  "valid_to": null,
+  "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
+  "caveat": {
+    "it": "Sanzione amministrativa di 1,91 miliardi di euro inflitta dalla Commissione europea ai sensi del Digital Services Act; decisione impugnabile da TikTok."
+  },
+  "sources": [
+    "WEB-EXT-272",
+    "WEB-EXT-273"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-102 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}
