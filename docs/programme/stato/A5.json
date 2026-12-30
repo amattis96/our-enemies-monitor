@@ -1,8 +1,14 @@
 {
   "id": "A5",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 273,
   "head": "81e61a7b32c6cb7ca14e64275b8c04939bdef6be",
-  "updated_at": "2026-12-30T19:56:46.810Z"
+  "updated_at": "2026-12-30T19:58:03.296Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verificate le 3 frasi sulle dipendenze contro X-011, X-001 e X-008 in IT/EN (numeri, qualificatori, periodi e unità fedeli ai record; nota non bloccante: su X-001 si può specificare 'magneti alle terre rare'). CI/check e evidence-diff verdi.",
+    "patch_id": "98ebe8e386cb3ce468d1ec713c71216083a50443"
+  }
 }
