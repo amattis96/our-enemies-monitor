@@ -26,9 +26,10 @@
     "WEB-EXT-247"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
-      "[programme L2] 2026-12-30: candidate relationship linking EXT-090 to existing public entities; source-stated only, Lane A."
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-090 to existing public entities; source-stated only, Lane A.",
+      "AI-Release: lane=A; record=G-0494; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-246; crosscheck=WEB-EXT-247; risk=ordinary; basis=NATO and European Pravda both report the NATO-Ukraine Council of 2 December 2026 and the needs it discussed; limits=A consultation, distinct from the commitments of single allies"
     ]
   },
   "provenance": []

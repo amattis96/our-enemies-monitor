@@ -26,9 +26,10 @@
     "WEB-EXT-243"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
-      "[programme L2] 2026-12-30: candidate relationship linking EXT-088 to existing public entities; source-stated only, Lane A."
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-088 to existing public entities; source-stated only, Lane A.",
+      "AI-Release: lane=A; record=G-0493; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=WEB-EXT-242; crosscheck=WEB-EXT-243; risk=ordinary; basis=The Commission press release and World Nuclear News both report the approval of 22 December 2026; limits=State aid clearance only, it does not prove that construction has started"
     ]
   },
   "provenance": []
