@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S50",
+    "file": "sources/incremental/Fonte_50_Aggiornamento_OSINT_2026-12-30.md",
+    "title": {
+      "it": "Fonte_50 | Aggiornamento OSINT mirato | 2026-12-30"
+    },
+    "created_at": "2026-12-30",
+    "coverage": {
+      "start": "2026-12-26",
+      "end": "2026-12-30"
+    },
+    "exhaustive_cutoff": "2026-12-29",
+    "baseline_source": "S49",
+    "repository_commit": "16e3e5a81829c02ef67c2207fc81e878cc214b3e"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "NATO plans AWACS air surveillance over Nordics following missile incursions"
+      },
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20264138",
+      "published": "2026-12-28"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Estonian politicians: Russian boundary-testing demands a response"
+      },
+      "publisher": "ERR News",
+      "url": "https://news.err.ee/1610235523/estonian-politicians-russian-boundary-testing-demands-a-response",
+      "published": "2026-12-29"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Russia labels Finnish-Russian Society an 'undesirable organisation'"
+      },
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20264236",
+      "published": "2026-12-28"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "Minister of Defence Häkkänen: Finland will procure counter-drone radars"
+      },
+      "publisher": "Finnish Ministry of Defence",
+      "url": "https://www.defmin.fi/en/-/minister-of-defence-hakkanen-finland-will-procure-counter-drone-radars",
+      "published": "2026-12-29"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "Finland buying €80m anti-drone radar system"
+      },
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20264335",
+      "published": "2026-12-29"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20261230-001",
+      "item": "OEM-20261230-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "NATO: previsto in gennaio lo schieramento di aerei AWACS sui Paesi nordici"
+      },
+      "description": {
+        "it": "Il 28 dicembre un alto ufficiale militare NATO ha riferito a Yle che l'Alleanza prevede di schierare in gennaio aerei radar di sorveglianza aerea AWACS nella regione nordica, dopo l'intercettazione di un missile russo in Finlandia il 23 dicembre. Il ministro della Difesa estone Martin Herem ha dichiarato il 28 dicembre che lo schieramento migliorerebbe la consapevolezza situazionale."
+      },
+      "date": {
+        "start": "2026-12-28",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-28",
+      "themes": [
+        "eu_nato_response",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Paesi nordici, Finlandia, Estonia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Yle (28 dicembre) cita per e-mail un alto ufficiale militare NATO non nominato; ERR (29 dicembre) riporta il piano e le dichiarazioni del ministro estone. Nessun comunicato NATO diretto letto: nato.int non riporta la notizia nella pagina notizie."
+      },
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20264138",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il piano è riferito da una fonte militare anonima, non da un comunicato ufficiale NATO; date, numero di velivoli e basi non sono precisati. Il presidente finlandese ha dichiarato che non vi sono motivi per ritenere l'incursione un atto deliberato contro la Finlandia; la causa tecnica indicata dalla Russia non è accertata in modo indipendente."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261230-002",
+      "item": "OEM-20261230-002",
+      "sources": [
+        "R03"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Russia designa la Società Finlandia-Russia come organizzazione «indesiderabile»"
+      },
+      "description": {
+        "it": "Il 28 dicembre la società civile finlandese Suomi–Venäjä-seura (Società Finlandia-Russia) ha annunciato che il ministero della Giustizia russo l'ha designata «organizzazione indesiderabile», status che in Russia può comportare multe o pene detentive per chi partecipa alle sue attività."
+      },
+      "date": {
+        "start": "2026-12-28",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-28",
+      "themes": [
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Finlandia, Russia"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Yle (28 dicembre) riporta l'annuncio della stessa Società e le dichiarazioni del suo direttore esecutivo. Il sito della Società non è stato raggiungibile; il provvedimento russo non è stato letto direttamente."
+      },
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20264236",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Fonte unica riaperta; provvedimento primario russo non verificato. Secondo la Società l'impatto sulle sue attività è limitato (nessuna attività in Russia dall'inizio degli anni 2020). Movente e intento della designazione non sono accertati."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20261230-003",
+      "item": "OEM-20261230-003",
+      "sources": [
+        "R04",
+        "R05"
+      ],
+      "notes": [
+        "Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Finlandia: autorizzato l'acquisto di radar anti-drone da circa 80 milioni di euro"
+      },
+      "description": {
+        "it": "Il 29 dicembre il ministro della Difesa finlandese Antti Häkkänen ha autorizzato le Forze di difesa ad acquisire un sistema radar per il contrasto ai velivoli senza pilota, fornito dall'olandese Robin Radar Systems B.V., per un valore contrattuale di circa 80 milioni di euro IVA esclusa."
+      },
+      "date": {
+        "start": "2026-12-29",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-29",
+      "themes": [
+        "eu_nato_response",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Finlandia, Paesi Bassi"
+      },
+      "places": [],
+      "evidence_note": {
+        "it": "Comunicato del Ministero della Difesa finlandese (pubblicato il 29 dicembre, in inglese il 30 dicembre) e resoconto di Yle (29 dicembre)."
+      },
+      "publisher": "Finnish Ministry of Defence",
+      "url": "https://www.defmin.fi/en/-/minister-of-defence-hakkanen-finland-will-procure-counter-drone-radars",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il comunicato non collega l'acquisto a un singolo episodio e non indica tempi di consegna; il nesso con il missile del 23 dicembre non è dichiarato dal Ministero."
+      },
+      "related": []
+    }
+  ]
+}
