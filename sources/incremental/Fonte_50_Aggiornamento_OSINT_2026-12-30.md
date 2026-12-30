@@ -4,11 +4,11 @@ Ricerca mirata dal 2026-12-26 al 2026-12-30 (sovrapposizione di oltre 72 ore con
 
 ## OEM-20261230-001 | NATO: previsto in gennaio lo schieramento di aerei AWACS sui Paesi nordici
 
-Il 28 dicembre un alto ufficiale militare NATO ha riferito a Yle che l'Alleanza prevede di schierare in gennaio aerei radar di sorveglianza aerea AWACS nella regione nordica, dopo l'intercettazione di un missile russo in Finlandia il 23 dicembre. Il ministro della Difesa estone Martin Herem ha dichiarato il 28 dicembre che lo schieramento migliorerebbe la consapevolezza situazionale.
+Nella serata di domenica 27 dicembre (notizia pubblicata da Yle il 28 dicembre) un alto ufficiale militare NATO ha riferito a Yle che l'Alleanza prevede di schierare in gennaio aerei radar di sorveglianza aerea AWACS nella regione nordica, dopo l'intercettazione di un missile russo in Finlandia il 23 dicembre. Il ministro della Difesa estone Martin Herem ha dichiarato il 28 dicembre che lo schieramento migliorerebbe la consapevolezza situazionale.
 
 ### Evidenze e limiti
 
-Livello proposto E2. Yle (28 dicembre) cita per e-mail un alto ufficiale militare NATO non nominato; ERR (29 dicembre) riporta il piano e le dichiarazioni del ministro estone. Nessun comunicato NATO diretto letto: nato.int non riporta la notizia nella pagina notizie.
+Livello proposto E2. Yle (pubblicato il 28 dicembre, 08:24) riferisce che la mossa è stata confermata domenica sera (27 dicembre) da un alto ufficiale militare NATO non nominato via e-mail; ERR (29 dicembre) conferma che la notizia è emersa domenica e riporta le dichiarazioni del ministro estone di lunedì 28. Nessun comunicato NATO diretto letto: nato.int non riporta la notizia nella pagina notizie.
 
 Il piano è riferito da una fonte militare anonima, non da un comunicato ufficiale NATO; date, numero di velivoli e basi non sono precisati. Il presidente finlandese ha dichiarato che non vi sono motivi per ritenere l'incursione un atto deliberato contro la Finlandia; la causa tecnica indicata dalla Russia non è accertata in modo indipendente.
 
