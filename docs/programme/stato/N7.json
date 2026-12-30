@@ -1,8 +1,14 @@
 {
   "id": "N7",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 261,
-  "head": "d4d0503663aa1b6e20be912853c8f9f897e5f8cc",
-  "updated_at": "2026-12-30T17:51:12.322Z"
+  "head": "53bfbd12d31b31626b3e879f2377a715a9d940db",
+  "updated_at": "2026-12-30T17:56:01.943Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verificato su PR #261 (head 53bfbd12, incl. copertine N7): CI/check e evidence-diff verdi, controlli irrigiditi, nessuna approvazione umana, metodi strutturali N1 solo in shadow ed esclusi per persone.",
+    "patch_id": "f96881ca68bf1d8910c303f4eec571d0e0e8a1f4"
+  }
 }
