@@ -1,14 +1,8 @@
 {
   "id": "N5",
-  "status": "changes_requested",
+  "status": "in_review",
   "agent": "gemini",
   "pr": 268,
-  "head": "cf1f2c1dc16265f8d23327614965326f0ed82f4d",
-  "updated_at": "2026-12-30T19:23:30.569Z",
-  "review": {
-    "agent": "claude",
-    "verdict": "changes_requested",
-    "note": "Ho riletto i due atti da Cellar. ERRORE DI FATTO: 'nessuna revoca di entita/navi' e falso. Il 2026/2632 elimina dall'Allegato IV la voce 708 (Yusha Group Co. Ltd.); il 2026/2846 elimina dall'Allegato XLII le voci 20, 181, 261, 262, 420, 497, 513, 522, 526, 671 e 677. Correggere dossier e PR e registrare le revoche (valid_to, o spiegazione se l'entita non e nel grafo). DOPPIONI: EXT-117 ed EXT-118 ripetono EXT-053 ed EXT-059, gia pubblici: toglierli e collegare G-0500/0501/0502 a EXT-053 ed EXT-059; G-0501 non deve ripetere G-0485. L'ID EXT-117 e inoltre gia usato dalla PR 266.",
-    "patch_id": "1cd25f0e3181e526142251acc8d158f7ffb993e9"
-  }
+  "head": "c918a6dd41345ec850ebc2da306531adaf332a06",
+  "updated_at": "2026-12-30T19:25:30.337Z"
 }
