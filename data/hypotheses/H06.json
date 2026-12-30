@@ -26,10 +26,11 @@
     "F27"
   ],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "Rewritten on 30 December 2026: the original question named a person beside funds the corpus declares unproven. The original row stays in provenance.",
-      "Source corrected on 30 December 2026: S01 describes the fund, S04 does not mention it."
+      "Source corrected on 30 December 2026: S01 describes the fund, S04 does not mention it.",
+      "AI-Release: record=H06; proposer=anthropic/claude-opus-5-6; verifier=google/gemini-4-neon-medium; reviewed_head=23870c90bd28def0e0282de921e8e33cb1194c0a; date=2026-12-30; primary=F27; crosscheck=S01; risk=ordinary; basis=ProPublica reports the investment and says that the ultimate owners of the fund are hidden; limits=An open question: no source shows where the money came from and nobody is accused"
     ],
     "translations": {
       "en": {
