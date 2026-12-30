@@ -21,7 +21,6 @@ const paint = (accent?: boolean) => (accent ? "var(--cover-accent)" : "currentCo
         fill={s.stroke ? "none" : paint(s.accent)}
         stroke={s.stroke ? paint(s.accent) : undefined}
         stroke-width={s.stroke}
-        stroke-linecap={s.stroke ? "round" : undefined}
         stroke-linejoin={s.stroke ? "round" : undefined}
       />
     ))}

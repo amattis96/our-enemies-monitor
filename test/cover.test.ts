@@ -31,7 +31,7 @@ describe("article covers", () => {
         seen.add(cover.subject);
         expect(cover.shapes.length).toBeGreaterThan(2);
         for (const { d, opacity } of cover.shapes) {
-          expect(d).toMatch(/^M[-\d. MLHVCSaqhvlz]+$/);
+          expect(d).toMatch(/^M[-\d. MLHVCQAahvlz]+$/);
           expect(opacity).toBeLessThanOrEqual(1);
         }
       }

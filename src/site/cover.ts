@@ -5,12 +5,15 @@ import type { LocalizedText } from "../model/index.ts";
  * subject has one drawing, and the article ID varies its composition. Same
  * article, same cover; no image service, no stored file, nothing to approve.
  *
+ * The style is that of engravings, charts and technical drawings: fine dense
+ * lines, sharp edges, muted grounds, one marked line. Never pictorial or playful.
+ *
  * A cover is decorative: no words, no real places, no flags or people, and
  * nothing that reads as data, blame or damage. Colours come from the tokens.
  */
 
 export const COVER_SIZE = { width: 640, height: 360 } as const;
-export const COVER_GROUNDS = ["blue", "brass", "green", "ink", "violet", "rose"] as const;
+export const COVER_GROUNDS = ["blue", "brass", "green", "ink", "slate", "umber"] as const;
 export type CoverGround = (typeof COVER_GROUNDS)[number];
 
 /** One path: filled unless `stroke` gives a width; `accent` uses the second tone. */
@@ -18,297 +21,581 @@ export type CoverShape = { d: string; opacity: number; stroke?: number; accent?:
 export type Cover = { subject: CoverSubject; ground: CoverGround; shapes: CoverShape[] };
 
 type Random = (min: number, max: number) => number;
+type Point = [number, number];
+
+/** Line weights of an engraving: a hairline, a drawn line, one marked line. */
+const HAIR = 1.3;
+const LINE = 2.2;
+const MARK = 4;
 
 const n = (value: number) => Math.round(value * 10) / 10;
 const range = (length: number) => Array.from({ length }, (_, i) => i);
 
-const disc = (cx: number, cy: number, r: number) =>
-  `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 0 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-2 * r)} 0z`;
+const ring = (cx: number, cy: number, rx: number, ry = rx, tilt = 0) => {
+  const [dx, dy] = [rx * Math.cos(tilt), rx * Math.sin(tilt)];
+  const arc = `A${n(rx)} ${n(ry)} ${n((tilt * 180) / Math.PI)} 1 0`;
+  return `M${n(cx - dx)} ${n(cy - dy)}${arc} ${n(cx + dx)} ${n(cy + dy)}${arc} ${n(cx - dx)} ${n(cy - dy)}`;
+};
+const box = (x: number, y: number, w: number, h: number) =>
+  `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`;
+const line = (points: Point[]) => `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}`;
+const polygon = (points: Point[]) => `${line(points)}z`;
 
-const box = (x: number, y: number, w: number, h: number, radius: number) => {
-  const r = Math.min(radius, w / 2, h / 2);
-  const corner = (dx: number, dy: number) => `a${n(r)} ${n(r)} 0 0 1 ${n(dx)} ${n(dy)}`;
-  return `M${n(x + r)} ${n(y)}h${n(w - 2 * r)}${corner(r, r)}v${n(h - 2 * r)}${corner(-r, r)}h${n(2 * r - w)}${corner(-r, -r)}v${n(2 * r - h)}${corner(r, -r)}z`;
+/** Smooth curve through points, for contours. */
+const curve = (points: Point[]) => {
+  const [first, ...rest] = points;
+  const last = rest.at(-1);
+  if (!first || !last) return "";
+  const middle = rest.slice(0, -1).map(([x, y], i) => {
+    const next = rest[i + 1] ?? last;
+    return `Q${n(x)} ${n(y)} ${n((x + next[0]) / 2)} ${n((y + next[1]) / 2)}`;
+  });
+  return `M${n(first[0])} ${n(first[1])}${middle.join("")}L${n(last[0])} ${n(last[1])}`;
 };
 
-const polygon = (points: [number, number][]) =>
-  `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}z`;
-
-const around = (cx: number, cy: number, r: number, sides: number, turn = 0): [number, number][] =>
-  range(sides).map((i) => {
-    const angle = turn + (i * 2 * Math.PI) / sides;
-    return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
-  });
-
-/** Smooth line across the whole width; closed to the bottom edge when `fill`. */
-const wave = (y: number, swing: number, random: Random, fill = false) => {
-  const h = range(4).map(() => y + random(-swing, swing));
-  const line = `M-20 ${n(h[0] ?? y)}C120 ${n(h[1] ?? y)} 200 ${n(h[2] ?? y)} 320 ${n(y)}S540 ${n(h[3] ?? y)} 660 ${n(h[0] ?? y)}`;
-  return fill ? `${line}V380H-20z` : line;
+/** Height of a terrain that changes slowly from one contour to the next. */
+const terrain = (random: Random) => {
+  const [a, b, c, d] = [random(0, 6), random(0, 6), random(70, 110), random(150, 230)];
+  return (x: number, level: number) =>
+    15 * Math.sin(x / c + a + level * 0.22) + 24 * Math.sin(x / d + b - level * 0.13);
+};
+const contours = (random: Random, from: number, count: number, step: number, calm = 1) => {
+  const height = terrain(random);
+  return range(count).map((i) =>
+    curve(range(18).map((k) => [-20 + k * 40, from + i * step + height(k * 40, i) * calm])),
+  );
 };
 
 const DRAWINGS = {
-  /** Lines laid on a sea floor. */
-  cables: (random) => [
-    ...range(3).map((i) => ({
-      d: wave(190 + i * 58, 26, random, true),
-      opacity: 0.14 + i * 0.1,
-    })),
-    ...range(3).map((i) => ({
-      d: wave(120 + i * 66, 60, random),
-      opacity: 0.85 - i * 0.2,
-      stroke: 9 - i * 2.5,
-      accent: i === 0,
-    })),
-  ],
-  /** Hulls on a horizon. */
+  /** Depth contours, and one laid line across them. */
+  cables: (random) => {
+    const y = random(120, 170);
+    const route: Point[] = range(9).map((i) => [-20 + i * 85, y + i * 9 + random(-26, 26)]);
+    return [
+      { d: contours(random, 40, 24, 14).join(""), opacity: 0.55, stroke: HAIR },
+      { d: curve(route), opacity: 1, stroke: MARK, accent: true },
+      { d: curve(route.map(([x, h]) => [x, h + 11])), opacity: 0.8, stroke: HAIR, accent: true },
+    ];
+  },
+  /** A long hull low on the water, crossed by bearings. */
   shipping: (random) => {
-    const x = random(60, 190);
-    const hull = (left: number, y: number, w: number): string =>
-      `M${n(left)} ${n(y)}h${n(w)}l${n(-w * 0.12)} ${n(w * 0.16)}h${n(-w * 0.74)}z`;
+    const [x, w] = [random(90, 170), random(330, 390)];
+    const from: Point = [random(480, 620), 350];
+    const deck = range(9).map((i) => box(x + 34 + i * ((w - 150) / 9), 170, 14, 7));
     return [
-      { d: disc(random(420, 540), random(90, 130), 58), opacity: 0.5, accent: true },
-      { d: hull(x + 250, 178, 170), opacity: 0.34 },
-      { d: hull(x, 200, 300), opacity: 0.72 },
-      { d: box(x + 36, 150, 54, 50, 10), opacity: 0.55 },
-      { d: wave(238, 12, random, true), opacity: 0.34 },
-      { d: wave(292, 16, random, true), opacity: 0.4 },
+      { d: contours(random, 206, 13, 13, 0.3).join(""), opacity: 0.55, stroke: HAIR },
+      {
+        d: range(7)
+          .map((i) => line([from, [60 + i * 95, -10]]))
+          .join(""),
+        opacity: 0.34,
+        stroke: HAIR,
+      },
+      { d: `M${n(x)} 177h${n(w)}l-15 25h${n(28 - w)}z`, opacity: 0.86 },
+      {
+        d: `${box(x + w - 76, 146, 42, 31)}${box(x + w - 60, 130, 12, 16)}${deck.join("")}`,
+        opacity: 0.86,
+      },
+      { d: `M-10 202H650`, opacity: 1, stroke: LINE, accent: true },
     ];
   },
-  /** Orbits and the bodies on them. */
+  /** Orbital planes around a limb. */
   orbit: (random) => {
-    const [x, y] = [random(210, 430), 410];
-    return [
-      { d: disc(x, y, 150), opacity: 0.5 },
-      ...range(4).map((i) => ({ d: disc(x, y, 205 + i * 52), opacity: 0.6 - i * 0.1, stroke: 3 })),
-      ...range(4).map((i) => {
-        const angle = -random(0.22, 0.78) * Math.PI;
-        const r = 205 + i * 52;
-        return {
-          d: disc(x + r * Math.cos(angle), y + r * Math.sin(angle), 17 - i * 2),
-          opacity: 0.95,
-          accent: i % 2 === 0,
-        };
-      }),
+    const [x, y, tilt] = [random(230, 410), random(170, 200), random(-0.5, 0.5)];
+    const at = (rx: number, ry: number, angle: number): Point => [
+      x + rx * Math.cos(angle) * Math.cos(tilt) - ry * Math.sin(angle) * Math.sin(tilt),
+      y + rx * Math.cos(angle) * Math.sin(tilt) + ry * Math.sin(angle) * Math.cos(tilt),
     ];
-  },
-  /** Rings that fade before they meet. */
-  signal: (random) => {
-    const [a, b] = [random(130, 230), random(420, 520)];
     return [
-      ...range(6).map((i) => ({
-        d: disc(a, 190, 26 + i * 38),
-        opacity: 0.8 - i * 0.11,
-        stroke: i ? 7 : 20,
-      })),
-      ...range(4).map((i) => ({
-        d: disc(b, 150, 20 + i * 34),
-        opacity: 0.7 - i * 0.14,
-        stroke: i ? 5 : 16,
+      {
+        d: range(8)
+          .map((i) => ring(x, y, 78, 78 * Math.cos((i * Math.PI) / 16), tilt))
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+      },
+      {
+        d: range(6)
+          .map((i) => ring(x, y, 78 * Math.cos((i * Math.PI) / 12), 78, tilt))
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+      },
+      {
+        d: range(11)
+          .map((i) => ring(x, y, 128 + i * 26, 40 + i * 13, tilt))
+          .join(""),
+        opacity: 0.5,
+        stroke: HAIR,
+      },
+      { d: ring(x, y, 232, 92, tilt), opacity: 1, stroke: LINE, accent: true },
+      {
+        d: range(3)
+          .map((i) => ring(...at(232, 92, random(0, 1.6) + i * 2.1), 6))
+          .join(""),
+        opacity: 1,
         accent: true,
-      })),
+      },
     ];
   },
-  /** A die and its traces. */
+  /** Two emitters and the pattern where they meet. */
+  signal: (random) => {
+    const [a, b, y] = [random(150, 240), random(400, 490), random(140, 220)];
+    return [
+      {
+        d: range(26)
+          .map((i) => ring(a, 180, 10 + i * 13))
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+      },
+      {
+        d: range(26)
+          .map((i) => ring(b, y, 10 + i * 13))
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+        accent: true,
+      },
+      { d: ring(a, 180, 5), opacity: 1 },
+      { d: ring(b, y, 5), opacity: 1, accent: true },
+    ];
+  },
+  /** A die with dense traces that bend at 45 degrees. */
   chip: (random) => {
-    const [x, y] = [random(200, 330), random(80, 120)];
-    const legs = range(5).flatMap((i) => {
-      const at = 24 + i * 31;
+    const [x, y] = [random(220, 330), random(100, 130)];
+    const side = 130;
+    const traces = range(14).flatMap((i) => {
+      const at = 6 + i * 9;
+      const fan = (i - 6.5) * random(7, 11);
+      const run = 34 + Math.abs(i - 6.5) * 6;
+      const [cx, cy] = [x + at, y + at];
       return [
-        `M${n(x + at)} ${n(y - 6)}V${n(random(-20, 40))}`,
-        `M${n(x + at)} ${n(y + 178)}V${n(random(310, 380))}`,
-        `M${n(x - 6)} ${n(y + at)}H${n(random(-20, 110))}`,
-        `M${n(x + 178)} ${n(y + at)}H${n(random(540, 660))}`,
+        line([
+          [cx, y],
+          [cx, y - run / 2],
+          [cx + fan, y - run / 2 - Math.abs(fan)],
+          [cx + fan, -20],
+        ]),
+        line([
+          [cx, y + side],
+          [cx, y + side + run / 2],
+          [cx + fan, y + side + run / 2 + Math.abs(fan)],
+          [cx + fan, 380],
+        ]),
+        line([
+          [x, cy],
+          [x - run, cy],
+          [x - run - Math.abs(fan), cy + fan],
+          [-20, cy + fan],
+        ]),
+        line([
+          [x + side, cy],
+          [x + side + run, cy],
+          [x + side + run + Math.abs(fan), cy + fan],
+          [660, cy + fan],
+        ]),
       ];
     });
     return [
-      { d: legs.join(""), opacity: 0.5, stroke: 6 },
-      { d: box(x, y, 172, 172, 30), opacity: 0.62 },
-      { d: box(x + 44, y + 44, 84, 84, 18), opacity: 0.9, accent: true },
+      { d: traces.join(""), opacity: 0.6, stroke: HAIR },
+      { d: box(x, y, side, side), opacity: 0.88 },
+      {
+        d: range(9)
+          .map((i) => box(x + 23 + i * 9.5, y + 23, 5, 84))
+          .join(""),
+        opacity: 1,
+        accent: true,
+      },
     ];
   },
-  /** Cut stones. */
-  minerals: (random) =>
-    range(4).flatMap((i) => {
-      const [x, y] = [100 + i * 146 + random(-22, 22), 215 + random(-50, 40)];
-      const r = random(76, 118);
-      const p = around(x, y, r, 6, random(0, 1));
-      const [first, second, third] = p;
-      if (!first || !second || !third) return [];
-      return [
-        { d: polygon(p), opacity: 0.3 + i * 0.08, accent: i === 2 },
-        { d: polygon([first, second, third, [x, y]]), opacity: 0.4, accent: i === 2 },
-      ];
-    }),
-  /** Pipes with rounded turns, and round tanks. */
+  /** Faceted surface. */
+  minerals: (random) => {
+    const p = range(5).map((row) =>
+      range(8).map(
+        (i): Point => [-30 + i * 100 + random(-34, 34), -20 + row * 100 + random(-32, 32)],
+      ),
+    );
+    const facets = range(4).flatMap((row) =>
+      range(7).flatMap((i) => {
+        const [a, b, c, d] = [p[row]?.[i], p[row]?.[i + 1], p[row + 1]?.[i], p[row + 1]?.[i + 1]];
+        return a && b && c && d ? [polygon([a, b, c]), polygon([b, d, c])] : [];
+      }),
+    );
+    const vein = Math.floor(random(14, 34));
+    return [
+      ...facets.map((d, i) => ({
+        d,
+        opacity: random(0.06, 0.52),
+        accent: i === vein || i === vein + 1,
+      })),
+      { d: facets.join(""), opacity: 0.5, stroke: HAIR },
+    ];
+  },
+  /** Bundles of ducts, and tanks seen from above. */
   energy: (random) => {
-    const turn = random(200, 300);
+    const [x, y, tanks] = [random(210, 290), random(70, 110), random(430, 470)];
+    const duct = (i: number) =>
+      line([
+        [-20, y + i * 9],
+        [x - i * 9, y + i * 9],
+        [x - i * 9, 290 - i * 9],
+        [660, 290 - i * 9],
+      ]);
     return [
-      ...range(3).map((i) => ({ d: disc(410 + i * 92, 236, 70), opacity: 0.22 + i * 0.12 })),
-      ...range(3).map((i) => {
-        const [x, y] = [turn - i * 46, 70 + i * 46];
-        return {
-          d: `M-20 ${y}H${n(x - 40)}q40 0 40 40V${n(268 - i * 46)}q0 40 40 40H660`,
-          opacity: 0.8 - i * 0.18,
-          stroke: 22,
-          accent: i === 0,
-        };
-      }),
+      {
+        d: range(9)
+          .filter((i) => i !== 4)
+          .map(duct)
+          .join(""),
+        opacity: 0.7,
+        stroke: HAIR,
+      },
+      { d: duct(4), opacity: 1, stroke: MARK, accent: true },
+      {
+        d: range(2)
+          .flatMap((t) => range(9).map((i) => ring(tanks + t * 132, 118, 58 - i * 6)))
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+      },
+      { d: `${ring(tanks, 118, 58)}${ring(tanks + 132, 118, 58)}`, opacity: 0.2 },
     ];
   },
-  /** Honeycomb of fuel cells. */
+  /** Section of a fuel lattice. */
   nuclear: (random) => {
-    const lit = Math.floor(random(5, 14));
-    return range(21).map((i) => {
-      const [row, column] = [Math.floor(i / 7), i % 7];
-      const p = around(50 + column * 92 + (row % 2) * 46, 100 + row * 80, 46, 6, Math.PI / 6);
-      return {
-        d: polygon(p),
-        opacity: i === lit || i === lit + 2 ? 0.92 : random(0.14, 0.46),
-        accent: i === lit || i === lit + 2,
-      };
+    const cells = range(77).map((i): Point => {
+      const [row, column] = [Math.floor(i / 11), i % 11];
+      return [10 + column * 62 + (row % 2) * 31, 18 + row * 54];
     });
+    const hexagon = ([x, y]: Point) =>
+      polygon(
+        range(6).map((k) => [
+          x + 34 * Math.sin((k * Math.PI) / 3),
+          y + 34 * Math.cos((k * Math.PI) / 3),
+        ]),
+      );
+    const rods = cells.filter(() => random(0, 1) > 0.62);
+    const marked = Math.floor(random(3, 9));
+    return [
+      { d: cells.map(hexagon).join(""), opacity: 0.55, stroke: HAIR },
+      { d: cells.map(([x, y]) => ring(x, y, 19)).join(""), opacity: 0.45, stroke: HAIR },
+      { d: rods.map(([x, y]) => ring(x, y, 13)).join(""), opacity: 0.55 },
+      {
+        d: rods
+          .slice(marked, marked + 3)
+          .map(([x, y]) => ring(x, y, 19))
+          .join(""),
+        opacity: 1,
+        accent: true,
+      },
+    ];
   },
-  /** Parcels on a belt. */
+  /** Volumes in axonometry, shaded by hatching. */
   parcels: (random) => {
-    let x = random(-30, 10);
-    return [
-      { d: "M-20 300H660", opacity: 0.6, stroke: 10 },
-      ...range(5).flatMap((i) => {
-        const [w, h] = [random(96, 140), random(84, 190)];
-        const left = x;
-        x += w + 16;
-        return [
-          { d: box(left, 292 - h, w, h, 16), opacity: 0.34 + (i % 3) * 0.14 },
-          { d: box(left + w / 2 - 9, 292 - h, 18, h, 0), opacity: 0.5, accent: true },
-        ];
-      }),
-    ];
-  },
-  /** Rows of long storage roofs. */
-  depots: (random) => {
-    const roof = (x: number, y: number, w: number) =>
-      `M${n(x)} ${n(y)}v${n(-w * 0.2)}a${n(w / 2)} ${n(w / 2.6)} 0 0 1 ${n(w)} 0v${n(w * 0.2)}z`;
-    return range(3).flatMap((row) => {
-      const w = 130 + row * 44;
-      const shift = random(-90, -10);
-      return range(6).map((i) => ({
-        d: roof(shift + i * (w + 18), 170 + row * 82, w),
-        opacity: 0.22 + row * 0.2,
-        accent: row === 1 && i === 2,
-      }));
-    });
-  },
-  /** Bars of a voice. */
-  voice: (random) => {
-    const peak = random(5, 15);
-    return range(21).map((i) => {
-      const h = 40 + 230 * Math.exp(-((i - peak) ** 2) / 30) * random(0.55, 1);
-      return {
-        d: box(18 + i * 29.5, 180 - h / 2, 17, h, 9),
-        opacity: i % 5 === 2 ? 0.9 : 0.5,
-        accent: i % 5 === 2,
-      };
-    });
-  },
-  /** Discs passing from hand to hand. */
-  money: (random) => {
-    const points = range(6).map((i): [number, number] => [58 + i * 105, 180 + random(-78, 78)]);
-    return [
-      { d: `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}`, opacity: 0.6, stroke: 4 },
-      ...points.map(([x, y], i) => ({
-        d: disc(x, y, random(34, 66)),
-        opacity: 0.34 + (i % 2) * 0.14,
-      })),
-      ...points.map(([x, y], i) => ({ d: disc(x, y, 14), opacity: 0.95, accent: i % 2 === 0 })),
-    ];
-  },
-  /** Columns under a beam. */
-  law: (random) => {
-    const [x, count] = [random(60, 150), Math.round(random(5, 7))];
-    const w = 420 / count;
-    return [
-      { d: disc(random(430, 540), 120, 96), opacity: 0.3, accent: true },
-      { d: box(x - 20, 84, 440, 34, 12), opacity: 0.8 },
-      ...range(count).map((i) => ({
-        d: box(x + i * w, 130, w * 0.52, 164, 10),
-        opacity: 0.4 + (i % 2) * 0.16,
-      })),
-      { d: box(x - 40, 306, 480, 80, 12), opacity: 0.6 },
-    ];
-  },
-  /** Lines of a list, some of them closed. */
-  sanctions: (random) =>
-    range(6).flatMap((i) => {
-      const y = 34 + i * 52;
-      const w = random(200, 430);
-      return [
-        { d: disc(86, y + 15, 15), opacity: 0.85, accent: i % 2 === 0 },
-        { d: box(126, y, w, 30, 15), opacity: 0.32 + (i % 3) * 0.14 },
-        { d: box(140 + w, y, random(40, 110), 30, 15), opacity: 0.2 },
+    const marked = Math.floor(random(1, 5));
+    return range(6).flatMap((i) => {
+      const [x, w, h] = [40 + i * 106, random(40, 56), random(70, 190)];
+      const y = 330 - (i % 2) * 34;
+      const k = w * 0.5;
+      const top: Point[] = [
+        [x, y - h],
+        [x + w, y - h - k],
+        [x + 2 * w, y - h],
+        [x + w, y - h + k],
       ];
-    }),
-  /** Stacked containers. */
-  port: (random) =>
-    range(4).flatMap((row) => {
-      const shift = random(-100, -10);
-      return range(5).map((i) => ({
-        d: box(shift + i * 158, 24 + row * 84, 148, 74, 12),
-        opacity: random(0.2, 0.75) * (row === 0 && i % 2 ? 0 : 1),
-        accent: (row + i) % 4 === 1,
+      const hatch = range(Math.floor(h / 6)).map((j) =>
+        line([
+          [x + w, y + k - j * 6],
+          [x + 2 * w, y - j * 6],
+        ]),
+      );
+      const accent = i === marked;
+      return [
+        {
+          d: polygon([
+            [x, y - h],
+            [x + w, y - h + k],
+            [x + w, y + k],
+            [x, y],
+          ]),
+          opacity: 0.34,
+          accent,
+        },
+        { d: hatch.join(""), opacity: 0.7, stroke: HAIR, accent },
+        { d: polygon(top), opacity: 0.8, stroke: HAIR, accent },
+      ];
+    });
+  },
+  /** Vaults in section, in receding rows. */
+  depots: (random) => {
+    const vault = (x: number, y: number, r: number) =>
+      `M${n(x - r)} ${n(y)}V${n(y - r * 0.4)}a${n(r)} ${n(r)} 0 0 1 ${n(2 * r)} 0V${n(y)}`;
+    const marked = Math.floor(random(1, 4));
+    return range(3).flatMap((row) => {
+      const [r, y, shift] = [44 + row * 16, 120 + row * 102, random(-30, 30)];
+      return range(7).map((i) => ({
+        d: range(6)
+          .map((k) => vault(shift + i * (2 * r + 10), y, r - k * (r / 7)))
+          .join(""),
+        opacity: 0.4 + row * 0.18,
+        stroke: HAIR,
+        accent: row === 1 && i === marked,
       }));
-    }),
-  /** Overlapping sheets. */
+    });
+  },
+  /** A recorded voice. */
+  voice: (random) => {
+    const [a, b, c] = [random(0, 6), random(0, 6), random(160, 460)];
+    const strokes = range(124).map((i) => {
+      const x = 10 + i * 5;
+      const envelope = 0.24 + 0.76 * Math.exp(-(((x - c) / 150) ** 2));
+      const h =
+        6 +
+        140 * envelope * Math.abs(Math.sin(i / 3.1 + a) * Math.sin(i / 11 + b)) * random(0.6, 1);
+      return { x, d: `M${x} ${n(180 - h)}V${n(180 + h)}` };
+    });
+    const near = (x: number) => Math.abs(x - c) < 34;
+    return [
+      { d: "M-10 180H650", opacity: 0.6, stroke: HAIR },
+      {
+        d: strokes
+          .filter((s) => !near(s.x))
+          .map((s) => s.d)
+          .join(""),
+        opacity: 0.7,
+        stroke: LINE,
+      },
+      {
+        d: strokes
+          .filter((s) => near(s.x))
+          .map((s) => s.d)
+          .join(""),
+        opacity: 1,
+        stroke: LINE,
+        accent: true,
+      },
+    ];
+  },
+  /** Flows that split and join. */
+  money: (random) => {
+    const from = range(3).map((i) => 70 + i * 105 + random(-20, 20));
+    const to = range(4).map((i) => 50 + i * 86 + random(-16, 16));
+    const flow = (y1: number, y2: number) =>
+      `M-10 ${n(y1)}H90C${n(random(250, 330))} ${n(y1)} ${n(random(310, 390))} ${n(y2)} 550 ${n(y2)}H650`;
+    const marked = Math.floor(random(0, 12));
+    return from.flatMap((y1, i) =>
+      to.map((y2, j) => ({
+        d: range(5)
+          .map((k) => flow(y1 + (j * 5 + k - 10) * 2.6, y2 + (i * 5 + k - 7) * 2.6))
+          .join(""),
+        opacity: i * 4 + j === marked ? 1 : 0.5,
+        stroke: HAIR,
+        accent: i * 4 + j === marked,
+      })),
+    );
+  },
+  /** Fluted columns, drawn as an elevation. */
+  law: (random) => {
+    const [count, x] = [Math.round(random(5, 7)), random(-30, 10)];
+    const pitch = 680 / count;
+    const w = pitch * 0.5;
+    const marked = Math.floor(random(1, count - 1));
+    return [
+      {
+        d: range(7)
+          .map((i) => `M-10 ${34 + i * 6}H650`)
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+      },
+      ...range(count).map((i) => ({
+        d: range(12)
+          .map(
+            (k) => `M${n(x + i * pitch + w * (0.5 - 0.5 * Math.cos((k * Math.PI) / 11)))} 84V312`,
+          )
+          .join(""),
+        opacity: 0.75,
+        stroke: HAIR,
+        accent: i === marked,
+      })),
+      {
+        d: range(count)
+          .map(
+            (i) =>
+              `${box(x + i * pitch - 8, 74, w + 16, 10)}${box(x + i * pitch - 8, 312, w + 16, 10)}`,
+          )
+          .join(""),
+        opacity: 0.6,
+      },
+      {
+        d: range(4)
+          .map((i) => `M-10 ${328 + i * 9}H650`)
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+      },
+    ];
+  },
+  /** A register with struck lines. */
+  sanctions: (random) => {
+    const rows = range(15).map((i) => 22 + i * 23);
+    const marked = Math.floor(random(3, 11));
+    const words = (y: number) => {
+      let x = 74;
+      return range(4).map(() => {
+        const w = random(36, 130);
+        const d = box(x, y - 13, w, 7);
+        x += w + 12;
+        return d;
+      });
+    };
+    return [
+      {
+        d: `${rows.map((y) => `M-10 ${y}H650`).join("")}M52 -10V370M590 -10V370`,
+        opacity: 0.45,
+        stroke: HAIR,
+      },
+      {
+        d: rows
+          .filter((_, i) => i !== marked)
+          .flatMap(words)
+          .join(""),
+        opacity: 0.5,
+      },
+      { d: box(74, (rows[marked] ?? 0) - 17, random(330, 480), 13), opacity: 1, accent: true },
+    ];
+  },
+  /** A terminal yard from above. */
+  port: (random) => {
+    const berth = random(250, 290);
+    const slots = range(6).flatMap((row) => {
+      const y = 14 + row * 40;
+      return range(26).map((i) => ({
+        d: box(8 + i * 25, y, 21, 9) + box(8 + i * 25, y + 12, 21, 9),
+        fill: random(0, 1),
+      }));
+    });
+    return [
+      { d: slots.map((s) => s.d).join(""), opacity: 0.5, stroke: HAIR },
+      {
+        d: slots
+          .filter((s) => s.fill > 0.5 && s.fill <= 0.94)
+          .map((s) => s.d)
+          .join(""),
+        opacity: 0.5,
+      },
+      {
+        d: slots
+          .filter((s) => s.fill > 0.94)
+          .map((s) => s.d)
+          .join(""),
+        opacity: 1,
+        accent: true,
+      },
+      { d: `M-10 ${n(berth)}H650`, opacity: 1, stroke: LINE },
+      { d: contours(random, berth + 26, 8, 12, 0.2).join(""), opacity: 0.45, stroke: HAIR },
+    ];
+  },
+  /** Typed sheets, slightly out of line. */
   papers: (random) =>
     range(4).flatMap((i) => {
-      const [x, y] = [70 + i * 116 + random(-14, 14), 50 + random(-16, 40)];
+      const [x, y, lean] = [26 + i * 150, 34 + random(-14, 26), random(-0.07, 0.07)];
+      const at = (dx: number, dy: number): Point => [x + dx - dy * lean, y + dy + dx * lean];
+      const row = (j: number, to: number) => line([at(18, 34 + j * 17), at(to, 34 + j * 17)]);
+      const marked = Math.floor(random(3, 12));
       return [
-        { d: box(x, y, 190, 250, 22), opacity: 0.26 + i * 0.06, accent: i === 1 },
-        ...range(4).map((line) => ({
-          d: box(x + 26, y + 40 + line * 40, random(60, 138), 12, 6),
-          opacity: 0.55,
-        })),
+        { d: polygon([at(0, 0), at(138, 0), at(138, 290), at(0, 290)]), opacity: 0.13 },
+        {
+          d: polygon([at(0, 0), at(138, 0), at(138, 290), at(0, 290)]),
+          opacity: 0.8,
+          stroke: HAIR,
+        },
+        {
+          d: range(14)
+            .filter((j) => j !== marked)
+            .map((j) => row(j, random(70, 122)))
+            .join(""),
+          opacity: 0.6,
+          stroke: LINE,
+        },
+        { d: row(marked, 120), opacity: 1, stroke: 9, accent: i % 2 === 1 },
       ];
     }),
-  /** Tall slats with one gap. */
+  /** Contours crossed by a surveyed line. */
   border: (random) => {
-    const gap = Math.floor(random(3, 9));
+    const x = random(230, 380);
+    const route = range(10).map(
+      (i): Point => [x + i * random(4, 9) + random(-22, 22), -10 + i * 42],
+    );
     return [
-      { d: disc(58 + gap * 48, 150, 74), opacity: 0.6, accent: true },
-      { d: wave(290, 18, random, true), opacity: 0.3 },
-      ...range(13)
-        .filter((i) => i !== gap)
-        .map((i) => ({ d: box(18 + i * 48, random(50, 90), 24, 330, 12), opacity: 0.56 })),
+      { d: contours(random, -20, 30, 14, 1.3).join(""), opacity: 0.5, stroke: HAIR },
+      { d: line(route), opacity: 1, stroke: LINE, accent: true },
+      { d: line(route.map(([a, b]) => [a + 9, b])), opacity: 1, stroke: LINE, accent: true },
+      { d: route.map(([a, b]) => box(a - 1, b - 5, 11, 11)).join(""), opacity: 1, accent: true },
     ];
   },
-  /** An aperture that opens on a point. */
+  /** An iris drawn as an instrument. */
   lens: (random) => {
-    const [x, turn] = [random(220, 420), random(0, 1)];
-    const outer = around(x, 180, 168, 6, turn);
-    const inner = around(x, 180, 70, 6, turn + 0.7);
+    const [x, turn] = [random(230, 410), random(0, 1)];
+    const ray = (i: number, count: number, from: number, to: number, skew = 0) => {
+      const a = turn + (i * 2 * Math.PI) / count;
+      return line([
+        [x + from * Math.cos(a), 180 + from * Math.sin(a)],
+        [x + to * Math.cos(a + skew), 180 + to * Math.sin(a + skew)],
+      ]);
+    };
     return [
-      { d: disc(x, 180, 214), opacity: 0.16 },
-      ...range(6).flatMap((i) => {
-        const [a, b, c] = [outer[i], outer[(i + 1) % 6], inner[i]];
-        return a && b && c ? [{ d: polygon([a, b, c]), opacity: 0.3 + (i % 3) * 0.16 }] : [];
-      }),
-      { d: disc(x, 180, 34), opacity: 0.95, accent: true },
+      {
+        d: range(120)
+          .map((i) => ray(i, 120, 52, 128, 0.7))
+          .join(""),
+        opacity: 0.6,
+        stroke: HAIR,
+      },
+      {
+        d: range(72)
+          .map((i) => ray(i, 72, 146, i % 6 ? 156 : 168))
+          .join(""),
+        opacity: 0.8,
+        stroke: HAIR,
+      },
+      {
+        d: range(5)
+          .map((i) => ring(x, 180, 178 + i * 34))
+          .join(""),
+        opacity: 0.4,
+        stroke: HAIR,
+      },
+      { d: `${ring(x, 180, 140)}${ring(x, 180, 132)}`, opacity: 0.8, stroke: HAIR },
+      { d: ring(x, 180, 46), opacity: 0.88 },
+      {
+        d: `${ring(x, 180, 62)}M${n(x)} -10V120M${n(x)} 240V370`,
+        opacity: 1,
+        stroke: LINE,
+        accent: true,
+      },
     ];
   },
-  /** Fallback: nodes and threads, as in the logo. */
+  /** Fallback: points and threads, as in the logo. */
   threads: (random) => {
-    const p = range(7).map((i): [number, number] => [50 + i * 90, 180 + random(-120, 120)]);
-    const links = p.slice(2).map(([x, y], i) => {
-      const from = p[i];
-      return from ? `M${n(from[0])} ${n(from[1])}L${n(x)} ${n(y)}` : "";
-    });
+    const p = range(26).map(
+      (i): Point => [
+        14 + (i % 9) * 76 + random(-26, 26),
+        50 + Math.floor(i / 9) * 125 + random(-44, 44),
+      ],
+    );
+    const pairs = p.flatMap((a, i) =>
+      p
+        .slice(i + 1)
+        .filter((b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 165)
+        .map((b) => line([a, b])),
+    );
+    const from = Math.floor(random(2, 6));
     return [
-      { d: links.join(""), opacity: 0.6, stroke: 4 },
-      ...p.map(([x, y], i) => ({
-        d: disc(x, y, random(18, 44)),
-        opacity: 0.7,
-        accent: i % 3 === 0,
-      })),
+      { d: pairs.join(""), opacity: 0.5, stroke: HAIR },
+      { d: p.map(([x, y]) => ring(x, y, 5)).join(""), opacity: 0.85 },
+      { d: line(p.slice(from, from + 4)), opacity: 1, stroke: LINE, accent: true },
     ];
   },
 } satisfies Record<string, (random: Random) => CoverShape[]>;
