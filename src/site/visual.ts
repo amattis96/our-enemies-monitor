@@ -51,6 +51,35 @@ export const RELATION_GROUP_COLOR: Record<RelationGroup, string> = {
   context: "var(--series-neutral)",
 };
 
+/**
+ * Collections of the site, each with one icon and one colour used wherever the
+ * collection appears (home figures, menu, tabs, page titles). The colours are
+ * the validated data tokens; they are always paired with icon and label.
+ */
+export const COLLECTIONS = [
+  "timeline",
+  "network",
+  "entities",
+  "hypotheses",
+  "sources",
+  "dependencies",
+  "atlas",
+  "investigations",
+  "methodology",
+] as const;
+export type Collection = (typeof COLLECTIONS)[number];
+export const COLLECTION_ICON: Record<Collection, string> = {
+  timeline: "nav-timeline",
+  network: "nav-network",
+  entities: "nav-entities",
+  hypotheses: "nav-hypotheses",
+  sources: "nav-sources",
+  dependencies: "nav-dependencies",
+  atlas: "nav-atlas",
+  investigations: "nav-investigations",
+  methodology: "nav-methodology",
+};
+
 /** Display order of relation groups in legends and filters. */
 export const RELATION_GROUP_ORDER: RelationGroup[] = [
   "security_intelligence",

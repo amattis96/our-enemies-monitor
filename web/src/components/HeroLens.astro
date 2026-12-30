@@ -1,0 +1,84 @@
+---
+import { LENS, lensGlobe } from "../lib/lens.ts";
+
+// Cover art of the home page: the logo's bezel, dial and red sweep around
+// Europe, in the colours of the atlas (sea, land, blue). Decorative: no data.
+const { size, centre, glass } = LENS;
+const globe = lensGlobe();
+const ticks = Array.from({ length: 120 }, (_, i) => i * 3);
+const rad = (deg: number) => ((deg - 90) * Math.PI) / 180;
+const at = (deg: number, r: number) =>
+  `${(centre + r * Math.cos(rad(deg))).toFixed(1)} ${(centre + r * Math.sin(rad(deg))).toFixed(1)}`;
+// The red sweep stays on the bezel, outside the glass: over the map it would
+// point at a country. It fades backwards from the hand in thin slices.
+const HAND = 306;
+const [inner, outer] = [glass + 2, 302];
+const slices = Array.from({ length: 30 }, (_, i) => {
+  const [from, to] = [HAND - (i + 1) * 2, HAND - i * 2];
+  return {
+    d: `M${at(from, inner)}L${at(from, outer)}A${outer} ${outer} 0 0 1 ${at(to, outer)}L${at(to, inner)}A${inner} ${inner} 0 0 0 ${at(from, inner)}Z`,
+    o: 0.3 * (1 - i / 30),
+  };
+});
+---
+
+<svg class="hero-lens" viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false">
+  <circle cx={centre} cy={centre} r={glass} fill="var(--paper-sunken)" />
+  <g fill="none" stroke="currentColor">
+    <circle cx={centre} cy={centre} r="312" stroke-width="7" />
+    <circle cx={centre} cy={centre} r="272" stroke-width="1.2" opacity="0.5" />
+    <circle cx={centre} cy={centre} r={glass} stroke-width="1.2" opacity="0.5" />
+    <path d={globe.graticule} stroke-width="0.8" opacity="0.28" />
+    {
+      ticks.map((deg) => {
+        const major = deg % 30 === 0;
+        return (
+          <path
+            d={`M${at(deg, major ? 278 : 290)}L${at(deg, 302)}`}
+            stroke-width={deg % 90 === 0 ? 5 : major ? 2.6 : 1.1}
+            opacity={major ? 1 : 0.6}
+          />
+        );
+      })
+    }
+  </g>
+  <path d={globe.others} class="lens-others" />
+  <path d={globe.union} class="lens-union" />
+  <g class="lens-sweep">
+    {slices.map((s) => <path d={s.d} fill="var(--signal)" opacity={s.o.toFixed(3)} />)}
+    <path d={`M${at(HAND, inner)}L${at(HAND, 312)}`} stroke="var(--signal)" stroke-width="5" stroke-linecap="round" />
+  </g>
+</svg>
+
+<style>
+  .hero-lens {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ink);
+  }
+  .lens-others {
+    fill: var(--seq-0);
+    stroke: var(--paper-raised);
+    stroke-width: 0.8;
+  }
+  .lens-union {
+    fill: var(--seq-3);
+    stroke: var(--paper-raised);
+    stroke-width: 1;
+  }
+  .lens-sweep {
+    transform-origin: 320px 320px;
+  }
+  /* One turn when the page opens, then still. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lens-sweep {
+      animation: lens-turn 2.4s var(--ease-enter) both;
+    }
+  }
+  @keyframes lens-turn {
+    from {
+      transform: rotate(-300deg);
+    }
+  }
+</style>
