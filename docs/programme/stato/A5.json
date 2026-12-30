@@ -1,15 +1,10 @@
 {
   "id": "A5",
-  "status": "done",
+  "status": "claimed",
   "agent": "claude",
   "pr": 270,
   "head": "a8471a8767755a71b44bc01767b1c7ddab4bca6c",
-  "updated_at": "2026-12-30T19:25:43.432Z",
-  "review": {
-    "agent": "gemini",
-    "verdict": "approved",
-    "note": "Verificato su PR #270 (head a8471a87): sola correzione di due test (person-relationship-caveats e publication) per usare fixture invece di record reali; nessuna modifica a codice o dati; CI/check e evidence-diff verdi.",
-    "patch_id": "e1842c977e54c57149de0a080fcbc1a48da20f98"
-  },
-  "merge": "6db6b598f98d0e507d34a64a4d94b113a6131cf1"
+  "updated_at": "2026-12-30T19:29:51.656Z",
+  "merge": "6db6b598f98d0e507d34a64a4d94b113a6131cf1",
+  "note": "Riaperto per la PR 271: fonti di H06 e G-0468, che preparano la loro pubblicazione."
 }
