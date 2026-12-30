@@ -1,8 +1,14 @@
 {
   "id": "I7",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 251,
   "head": "d4278f4b54f825d64e99911aee80eb9368f13a63",
-  "updated_at": "2026-12-30T13:33:06.188Z"
+  "updated_at": "2026-12-30T17:15:23.619Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verified ART-0107 (PR #251, head d4278f4b54f825d64e99911aee80eb9368f13a63): all 17/17 cited references reopened HTTP 200 (CGPJ 2023 & 2026, elDiario, Brussels Times, The Register, VRT, Intercept, 1959 Convention, LTO, beck-aktuell, netzpolitik, CTK, AP/DTN, BGH StB 60/25, Generalbundesanwalt 2026-07-02, Al Jazeera 2026-10-14, Marruecom). Verified careful comparative structure across 3 ally-linked cases and 2 controls (Vrbetice, Nord Stream), no unproven claim of political interference, non-sample caveat and open questions; CI check and evidence-diff green.",
+    "patch_id": "55b359b0d3b9edd8c1cd3af1bfe1583dd65f8aa1"
+  }
 }
