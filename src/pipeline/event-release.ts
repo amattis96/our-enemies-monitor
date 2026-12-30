@@ -1,13 +1,30 @@
 import { isDeepStrictEqual } from "node:util";
-import { Event, type Relationship, type Source } from "../model/index.ts";
+import { Event, type Relationship, releaseNote, type Source } from "../model/index.ts";
+import { type PersonIndex, possibleNames } from "../persons/signals.ts";
+import { releaseBatch } from "./batch-release.ts";
 import type { Flag } from "./diff.ts";
 import type { DataFile } from "./load.ts";
+import { independentSources } from "./source-independence.ts";
 import { localizedTexts, translationProblem } from "./translations.ts";
 
 const marker =
   /^AI-Event: Task C; reviewed_head=([a-f0-9]{40}); date=(\d{4}-\d{2}-\d{2}); primary=(WEB-EXT-\d{3}); crosscheck=(WEB-EXT-\d{3}); risk=ordinary; basis=(.{30,}); limits=(.{20,})$/;
 
-export function eventReceipt(e: Event) {
+/** Last Fonte_09 event. EXT-001 to EXT-034 stay closed until the person guard (A2B) opens them, to batches only. */
+const LAST_PROTECTED_EVENT = 34;
+const PROTECTED_EVENTS_OPEN: boolean = false;
+
+type EventReceipt = { head: string; primary: string; other: string };
+
+/** The two-provider note of a batch release. */
+export function batchEventReceipt(e: Event): EventReceipt | null {
+  const note = releaseNote(e);
+  if (!note || note.date < e.date.start) return null;
+  return { head: note.head, primary: note.primary, other: note.crosscheck };
+}
+
+/** The single-event note of Task C. */
+export function eventReceipt(e: Event): EventReceipt | null {
   const notes = e.review.notes.filter((n) => n.startsWith("AI-Event:"));
   const m = notes.length === 1 ? marker.exec(notes[0] ?? "") : null;
   if (!m?.[1] || !m[2] || !m[3] || !m[4] || m[3] === m[4]) return null;
@@ -23,12 +40,13 @@ export function eventReceipt(e: Event) {
 }
 
 export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
-  const receipt = eventReceipt(e);
+  const batch = batchEventReceipt(e);
+  const receipt = batch ?? eventReceipt(e);
   if (
     !receipt ||
     e.review.status !== "ai_verified" ||
     !/^EXT-\d{3}$/.test(e.id) ||
-    Number(e.id.slice(4)) <= 34 ||
+    (Number(e.id.slice(4)) <= LAST_PROTECTED_EVENT && !(batch && PROTECTED_EVENTS_OPEN)) ||
     e.timeline_status !== "integrated" ||
     e.record_type !== "event" ||
     e.provenance.length ||
@@ -53,6 +71,8 @@ export function aiEventEligible(e: Event, sources: readonly Source[]): boolean {
     primary.publisher === other.publisher ||
     !primary.urls.includes(e.url)
   )
+    return false;
+  if (batch && !independentSources(primary, other, e.url, new Map(sources.map((s) => [s.id, s]))))
     return false;
   const url = new URL(e.url);
   return (
@@ -90,61 +110,108 @@ export function onlyAddsMachineEnglish(
   return isDeepStrictEqual(stripped, old);
 }
 
+/** Any natural person in an event: linked by a relationship, or named in its texts. */
+function reachesPerson(e: Event, persons: PersonIndex): boolean {
+  return (
+    persons.touchesPerson(e.id) ||
+    [...localizedTexts(e).flatMap((t) => [t.it, t.en]), ...e.review.notes].some(
+      (text) => text !== undefined && persons.names(text),
+    )
+  );
+}
+
+export type EventReleaseContext = {
+  persons: PersonIndex;
+  /** Reasons why the released record is still not public. */
+  withheld: (id: string) => readonly string[];
+};
+
+/** Transition rules, checked on the diff. A batch branch needs `context`. */
 export function releaseFlags(
   branch: string,
   touched: string[],
   before: DataFile[],
   after: DataFile[],
   at: (sha: string, path: string) => string | null,
+  context?: EventReleaseContext,
 ): Flag[] {
-  const blocked = (id: string, message: string): Flag[] => [
-    { id, message, severity: "error", waivable: false },
-  ];
-  const release = branch.startsWith("agent/publish-EXT-");
-  const translated = new Set<string>();
+  const blocked = (id: string, message: string): Flag => ({
+    id,
+    message,
+    severity: "error",
+    waivable: false,
+  });
+  const batch = releaseBatch(branch);
+  const settled = new Set<string>();
   for (const file of before) {
     if (file.collection === "events" && JSON.parse(file.text).review?.status === "ai_verified") {
       const now = after.find((f) => f.path === file.path);
       if (now && onlyAddsMachineEnglish(file.text, now.text)) {
-        translated.add(file.path);
+        settled.add(file.path);
         continue;
       }
-      return blocked(
-        file.path,
-        "AI-verified event is frozen, except for a first machine English translation. Use the retraction register for suspension.",
-      );
+      return [
+        blocked(
+          file.path,
+          "AI-verified event is frozen, except for a first machine English translation. Use the retraction register for suspension.",
+        ),
+      ];
     }
   }
-  for (const file of after) {
-    if (file.collection !== "events" || translated.has(file.path)) continue;
-    const raw = JSON.parse(file.text);
-    if (raw.review?.status !== "ai_verified") continue;
-    const next = Event.parse(raw);
-    const path = "data/events/" + next.id + ".json";
+
+  /** Why this event cannot be released on this branch, or null. */
+  const problem = (file: DataFile, next: Event): string | null => {
+    const path = `data/events/${next.id}.json`;
     const prior = before.find((f) => f.path === file.path);
-    const receipt = eventReceipt(next);
-    if (
-      !prior ||
-      !receipt ||
-      branch !== "agent/publish-" + next.id ||
-      touched.length !== 1 ||
-      touched[0] !== path ||
-      at(receipt.head, path) !== prior.text
-    )
-      return blocked(next.id, "Event release requires a dedicated branch and reviewed base blob");
+    const receipt = batch ? batchEventReceipt(next) : eventReceipt(next);
+    const inScope = batch
+      ? batch.accepts(next.id)
+      : branch === `agent/publish-${next.id}` && touched.length === 1 && touched[0] === path;
+    if (!prior || !receipt || !inScope || at(receipt.head, path) !== prior.text)
+      return batch
+        ? "Batch event release requires a two-provider note, a record of this branch's list and the reviewed base blob"
+        : "Event release requires a dedicated branch and reviewed base blob";
     const old = Event.parse(JSON.parse(prior.text));
     if (old.review.status !== "needs_review" || old.timeline_status !== "pending_integration")
-      return blocked(next.id, "Only pending candidates may be released");
+      return "Only pending candidates may be released";
     const note = next.review.notes.at(-1);
-    if (!note?.startsWith("AI-Event:")) return blocked(next.id, "Missing appended receipt");
+    if (!note?.startsWith(batch ? "AI-Release:" : "AI-Event:")) return "Missing appended receipt";
     const expected = {
       ...old,
       timeline_status: "integrated",
       review: { ...old.review, status: "ai_verified", notes: [...old.review.notes, note] },
     };
-    if (!isDeepStrictEqual(next, expected))
-      return blocked(next.id, "Substantive change during event release");
-    return [];
+    if (!isDeepStrictEqual(next, expected)) return "Substantive change during event release";
+    if (!batch) return null;
+    if (!context || reachesPerson(next, context.persons))
+      return "The event concerns a natural person: excluded from batch release";
+    const reasons = context.withheld(next.id);
+    return reasons.length > 0
+      ? `The released event would stay withheld: ${reasons.join(", ")}`
+      : null;
+  };
+
+  const flags: Flag[] = [];
+  let released = false;
+  for (const file of after) {
+    if (file.collection !== "events" || settled.has(file.path)) continue;
+    const raw = JSON.parse(file.text);
+    if (raw.review?.status !== "ai_verified") continue;
+    released = true;
+    const next = Event.parse(raw);
+    const message = problem(file, next);
+    if (message) flags.push(blocked(next.id, message));
+    // Persons absent from the graph: only a reader can tell them from places and bodies.
+    const texts = [next.title.it, next.description.it, next.evidence_note?.it ?? ""];
+    const names = batch ? [...new Set(texts.flatMap(possibleNames))] : [];
+    if (names.length > 0)
+      flags.push({
+        id: next.id,
+        severity: "attention",
+        message: `possible personal names, exclude the event if any is a natural person: ${names.join(", ")}`,
+      });
   }
-  return release ? blocked(branch, "Missing AI event release") : [];
+  if (branch.startsWith("agent/publish-EXT-") && !released)
+    flags.push(blocked(branch, "Missing AI event release"));
+  return flags;
 }
