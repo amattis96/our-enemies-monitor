@@ -1,8 +1,14 @@
 {
   "id": "E0",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 241,
   "head": "6201d5392e876d1724f16b5fb3f0c8dabd89dbf0",
-  "updated_at": "2026-12-30T12:18:01.106Z"
+  "updated_at": "2026-12-30T12:32:10.453Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verificato su 6201d5392e876d1724f16b5fb3f0c8dabd89dbf0 (diff prima del corpo PR): perimetro rispettato (zero modifiche in data/, nuovi moduli nel control plane); CI check ed evidence-diff verdi; test locali 67/68 file (774 test, solo gh-retry fallisce su macOS per assenza di GNU timeout) piu lint, typecheck, validate, sidecars, articles, schemas e audit:m5 tutti verdi. Eseguite 5 prove avverse tutte bloccate senza deroga: lotto da 11 eventi, nota con stesso fornitore/provider contraffatto/modello incrociato/data futura o invalida/doppia nota AI, rilascio prematuro di EXT-034 su agent/prog-e7 (chiuso da PROTECTED_EVENTS_OPEN=false), file estraneo misto al lotto, evento con cognome di alias persona in evidence_note. Via Task C invariata, ai_verified distinto da reviewed/human_approved, etichette con entrambi i fornitori presenti su sito, Markdown e MCP.",
+    "patch_id": "b225f5e057881f7c510f5a2c969fad3ef6ce3ecd"
+  }
 }
