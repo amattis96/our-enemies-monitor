@@ -1,15 +1,10 @@
 {
   "id": "A4",
-  "status": "done",
+  "status": "claimed",
   "agent": "claude",
   "pr": 275,
   "head": "34b6ea3f417ee9b444ea87d3dd37e5898eafaeec",
-  "updated_at": "2026-12-30T20:43:09.503Z",
-  "review": {
-    "agent": "gemini",
-    "verdict": "approved",
-    "note": "Riaperta F27 (ProPublica, HTTP 200) e verificata S01: confermato investimento ~10 mln USD di HAL9001 in fondo SpaceX senza titolari effettivi noti; H06 resta domanda aperta E5 senza persone nominate; verifier google/gemini-4-neon-medium coerente; CI/check e evidence-diff verdi.",
-    "patch_id": "273af05f766a3f722aaa40ad323648f6678bcce5"
-  },
-  "merge": "a8cf62dc7a6168627c1f653ddacf0d28a2dad3db"
+  "updated_at": "2026-12-30T20:48:22.636Z",
+  "merge": "a8cf62dc7a6168627c1f653ddacf0d28a2dad3db",
+  "note": "Riaperto per la pubblicazione di NONAME057, ramo agent/prog-e8."
 }
