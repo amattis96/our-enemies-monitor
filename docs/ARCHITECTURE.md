@@ -124,7 +124,8 @@ src/
                        missed-run detection (PK-08)
   discovery/           Queue state machine and file store in docs/discovery/, dormant hypotheses,
                        generators (shadow by default), backtest, leads & temporal paths
-                       (PK-09–11, PK-14, PK-27)
+                       (PK-09–11, PK-14, PK-27); structural.ts holds bridges, formal concepts,
+                       event hypergraph and verification queue, as questions without persons
   orchestration/       Task contract, component lifecycle, backpressure, devil's advocate (PK-12)
   briefs/              Briefs, false alarms and countermeasures (PK-13)
   engine/              ENGINE_VERSION, engine manifest and changelog (PK-08, PK-16)
