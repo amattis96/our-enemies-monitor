@@ -358,20 +358,34 @@
     overflow: hidden;
   }
   .cover-blue {
+    --cover-accent: var(--pin-brass);
     color: var(--seq-4);
     background: var(--accent-wash);
   }
   .cover-brass {
+    --cover-accent: var(--accent);
     color: var(--pin-brass);
     background: var(--caution-wash);
   }
   .cover-green {
+    --cover-accent: var(--pin-brass);
     color: var(--ok);
     background: var(--ok-wash);
   }
   .cover-ink {
+    --cover-accent: var(--accent);
     color: var(--ink-2);
     background: var(--paper-sunken);
+  }
+  .cover-violet {
+    --cover-accent: var(--pin-brass);
+    color: var(--series-6);
+    background: color-mix(in oklab, var(--series-6) 14%, var(--paper));
+  }
+  .cover-rose {
+    --cover-accent: var(--accent);
+    color: var(--series-5);
+    background: color-mix(in oklab, var(--series-5) 14%, var(--paper));
   }
   .cover-art {
     transform-origin: center;
