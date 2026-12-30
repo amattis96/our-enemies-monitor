@@ -1,14 +1,15 @@
 {
   "id": "A4",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 272,
   "head": "799bc3d6f496aaf53b075fe1669bc5d1b6ee3d48",
-  "updated_at": "2026-12-30T19:45:21.149Z",
+  "updated_at": "2026-12-30T20:32:42.054Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Riaperti tutti i 18 URL (18/18 HTTP 200) per G-0487, 0488, 0489, 0491, 0493, 0494, 0495, 0496, 0498; verifier google/gemini-4-neon-medium coerente, autorità E2 esplicite su G-0488 e G-0495; CI/check e evidence-diff verdi.",
     "patch_id": "0629a9d766448b2d021b98d6f0a2a53dd5d7b0da"
-  }
+  },
+  "merge": "80b04780ecd7494d489d976c4d51fed463ee338f"
 }
