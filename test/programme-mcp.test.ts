@@ -217,7 +217,8 @@ const QUESTIONS: Record<string, () => Question> = {
     const read = exported("inferences.json").caveat_classifications.map(
       (c: Json) => c.relationship,
     );
-    const limits = (r: Json) => read.includes(r.id) || isNegativeCaveat(r);
+    const denied = (r: Json) => r.person_claims?.some((c: Json) => c.denial === "recorded");
+    const limits = (r: Json) => read.includes(r.id) || isNegativeCaveat(r) || denied(r);
     const entity = first(
       byDegree.filter((e) => site.relationshipsOf(e.id).filter(limits).length > 1),
       "entity with limiting caveats",
@@ -227,7 +228,9 @@ const QUESTIONS: Record<string, () => Question> = {
       export: ids(exported("relationships.json").filter(touches(entity.id)).filter(limits)),
       mcp: all("get_counterevidence", { id: entity.id })
         .filter((i) => i.kind === "limiting_caveat" || i.kind === "denial_on_record")
-        .map((i) => i.record_id),
+        .map((i) => i.record_id)
+        // One relationship may carry both a denial and a limit.
+        .filter((id, i, list) => list.indexOf(id) === i),
     };
   },
   "records changed in the archive": () => {

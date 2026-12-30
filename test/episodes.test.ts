@@ -48,6 +48,7 @@ describe("episode registry", () => {
     expect(edited((e) => (e.declared_by.text = "Seguito naturale di EXT-042"))).toContain(
       'EP-0001: EXT-061 does not say "Seguito naturale di EXT-042"',
     );
+    expect(edited((e) => (e.shared_act = "22º pacchetto"))).toHaveLength(3);
     expect(edited((e) => (e.declared_by.text = "Single-topic search"))).toContain(
       "EP-0001: declared_by.text must name another phase",
     );
@@ -105,7 +106,9 @@ describe("public dossiers", () => {
   });
 
   it("has no page with fewer than two public phases and drops what rests on a withheld source", () => {
-    expect(buildDossiers(registry, without(report.dataset, ["EXT-061"]))).toEqual([]);
+    expect(buildDossiers(registry, without(report.dataset, ["EXT-061"])).map((d) => d.id)).toEqual([
+      "EP-0002",
+    ]);
     const partial = buildDossiers(registry, without(report.dataset, ["WEB-EXT-181"]))[0];
     expect(partial?.sources).not.toContain("WEB-EXT-181");
     const full = dossierOf(dossiers, "EXT-042");

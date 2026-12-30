@@ -3,7 +3,7 @@
   "version": 1,
   "as_of_commit": "17e6cc6",
   "notes": [
-    "Un episodio riunisce le fasi documentate di uno stesso fatto. Entra qui solo se un record dichiara già il collegamento (declared_by): due record vicini non sono un episodio e una ricorrenza non è un coordinamento.",
+    "Un episodio riunisce le fasi documentate di uno stesso fatto. Entra qui solo se un record dichiara già il collegamento (declared_by) o se tutte le fasi nominano lo stesso atto ufficiale numerato (shared_act): due record vicini non sono un episodio e una ricorrenza non è un coordinamento.",
     "Le voci sono `proposta`: scritte da un agente solo dal testo dei record e delle fonti archiviate, senza nuove ricerche. Solo una persona può impostare `revisionata`.",
     "I testi non citano ID né nomi di persone: ogni voce elenca i propri record e fonti, e il sito la mostra solo se sono tutti pubblici.",
     "Il registro non modifica gli eventi: EXT-042 ed EXT-061 sono pubblicati e congelati. Se un evento porta il campo `episode`, deve coincidere con il registro."
@@ -24,10 +24,19 @@
         "sources": []
       },
       "phases": [
-        { "event": "EXT-042", "phase": "announcement" },
-        { "event": "EXT-061", "phase": "implementation" }
+        {
+          "event": "EXT-042",
+          "phase": "announcement"
+        },
+        {
+          "event": "EXT-061",
+          "phase": "implementation"
+        }
       ],
-      "declared_by": { "record": "EXT-061", "text": "Follow-up of EXT-042" },
+      "declared_by": {
+        "record": "EXT-061",
+        "text": "Follow-up of EXT-042"
+      },
       "roles": [
         {
           "actor": {
@@ -42,7 +51,10 @@
           "sources": ["WEB-EXT-075"]
         },
         {
-          "actor": { "it": "Governo estone", "en": "Estonian government" },
+          "actor": {
+            "it": "Governo estone",
+            "en": "Estonian government"
+          },
           "text": {
             "it": "Ha disposto la sospensione del transito di persone e veicoli.",
             "en": "Ordered the suspension of the transit of people and vehicles."
@@ -51,7 +63,10 @@
           "sources": ["WEB-EXT-179"]
         },
         {
-          "actor": { "it": "Polizia di frontiera estone", "en": "Estonian border police" },
+          "actor": {
+            "it": "Polizia di frontiera estone",
+            "en": "Estonian border police"
+          },
           "text": {
             "it": "Ha chiuso i varchi alle 19 locali del 30 novembre.",
             "en": "Closed the crossings at 19:00 local time on 30 November."
@@ -118,7 +133,10 @@
       ],
       "changes": [
         {
-          "topic": { "it": "Attuazione", "en": "Implementation" },
+          "topic": {
+            "it": "Attuazione",
+            "en": "Implementation"
+          },
           "before": {
             "it": "Prevista dal 1º dicembre, non ancora in vigore.",
             "en": "Planned from 1 December, not yet in force."
@@ -131,7 +149,10 @@
           "sources": []
         },
         {
-          "topic": { "it": "Perimetro", "en": "Scope" },
+          "topic": {
+            "it": "Perimetro",
+            "en": "Scope"
+          },
           "before": {
             "it": "Tre valichi stradali: Narva, Luhamaa e Koidula.",
             "en": "Three road crossings: Narva, Luhamaa and Koidula."
@@ -144,8 +165,14 @@
           "sources": []
         },
         {
-          "topic": { "it": "Durata", "en": "Duration" },
-          "before": { "it": "Non specificata.", "en": "Not specified." },
+          "topic": {
+            "it": "Durata",
+            "en": "Duration"
+          },
+          "before": {
+            "it": "Non specificata.",
+            "en": "Not specified."
+          },
           "after": {
             "it": "Riesame dopo sei mesi, senza riapertura automatica.",
             "en": "Review after six months, with no automatic reopening."
@@ -183,6 +210,148 @@
       "translation_status": "machine",
       "state": "proposta",
       "proposed_by": "agent (A6/N3, 2026-12-30)",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "id": "EP-0002",
+      "title": {
+        "it": "UE: il 22º pacchetto di sanzioni contro la Russia",
+        "en": "EU: the 22nd package of sanctions against Russia"
+      },
+      "summary": {
+        "text": {
+          "it": "La Commissione europea ha presentato il 22º pacchetto di sanzioni contro la Russia il 23 novembre 2026. Il Consiglio UE lo ha adottato il 17 dicembre. Proposta e adozione sono documentate (E1); gli effetti no.",
+          "en": "The European Commission presented the 22nd package of sanctions against Russia on 23 November 2026. The EU Council adopted it on 17 December. Proposal and adoption are documented (E1); the effects are not."
+        },
+        "records": ["EXT-052", "EXT-059"],
+        "sources": []
+      },
+      "phases": [
+        {
+          "event": "EXT-052",
+          "phase": "announcement"
+        },
+        {
+          "event": "EXT-059",
+          "phase": "implementation"
+        }
+      ],
+      "declared_by": {
+        "record": "EXT-059",
+        "text": "ha adottato il 22º pacchetto di sanzioni contro la Russia"
+      },
+      "shared_act": "22º pacchetto",
+      "roles": [
+        {
+          "actor": {
+            "it": "Commissione europea",
+            "en": "European Commission"
+          },
+          "text": {
+            "it": "Ha presentato la proposta.",
+            "en": "Presented the proposal."
+          },
+          "records": ["EXT-052"],
+          "sources": ["WEB-EXT-101"]
+        },
+        {
+          "actor": {
+            "it": "Consiglio dell'Unione europea",
+            "en": "Council of the European Union"
+          },
+          "text": {
+            "it": "Ha adottato il pacchetto e prorogato di 36 mesi le sanzioni economiche in vigore.",
+            "en": "Adopted the package and extended the existing economic sanctions by 36 months."
+          },
+          "records": ["EXT-059"],
+          "sources": ["WEB-EXT-168"]
+        }
+      ],
+      "evidence": [
+        {
+          "polarity": "supporting",
+          "text": {
+            "it": "La dichiarazione della Commissione documenta la presentazione della proposta.",
+            "en": "The Commission's statement documents the presentation of the proposal."
+          },
+          "records": ["EXT-052"],
+          "sources": ["WEB-EXT-101"]
+        },
+        {
+          "polarity": "supporting",
+          "text": {
+            "it": "Il comunicato del Consiglio documenta l'adozione; Reuters la conferma.",
+            "en": "The Council's press release documents the adoption; Reuters confirms it."
+          },
+          "records": ["EXT-059"],
+          "sources": ["WEB-EXT-168", "WEB-EXT-169"]
+        },
+        {
+          "polarity": "contrary",
+          "text": {
+            "it": "Proposta e testo adottato possono differire: non abbiamo confrontato gli atti giuridici per intero.",
+            "en": "The proposal and the adopted text may differ: we have not compared the legal acts in full."
+          },
+          "records": ["EXT-052", "EXT-059"],
+          "sources": []
+        }
+      ],
+      "changes": [
+        {
+          "topic": {
+            "it": "Valore giuridico",
+            "en": "Legal force"
+          },
+          "before": {
+            "it": "Proposta, senza effetto finché il Consiglio non decide.",
+            "en": "Proposal, with no effect until the Council decides."
+          },
+          "after": {
+            "it": "Pacchetto adottato dal Consiglio.",
+            "en": "Package adopted by the Council."
+          },
+          "records": ["EXT-052", "EXT-059"],
+          "sources": []
+        },
+        {
+          "topic": {
+            "it": "Durata delle sanzioni economiche",
+            "en": "Duration of the economic sanctions"
+          },
+          "before": {
+            "it": "La nostra scheda sulla proposta non la indica.",
+            "en": "Our record of the proposal does not state it."
+          },
+          "after": {
+            "it": "Proroga di 36 mesi. Il giorno esatto di scadenza resta da verificare.",
+            "en": "Extended by 36 months. The exact expiry day is still to be checked."
+          },
+          "records": ["EXT-052", "EXT-059"],
+          "sources": []
+        }
+      ],
+      "open_questions": [
+        {
+          "text": {
+            "it": "Quali misure della proposta sono cambiate nel testo adottato?",
+            "en": "Which measures of the proposal changed in the adopted text?"
+          },
+          "records": ["EXT-052", "EXT-059"],
+          "sources": []
+        },
+        {
+          "text": {
+            "it": "Quali effetti ha avuto il pacchetto? Le fonti consultate non li misurano.",
+            "en": "What effects has the package had? The sources consulted do not measure them."
+          },
+          "records": ["EXT-059"],
+          "sources": []
+        }
+      ],
+      "translation_status": "machine",
+      "state": "proposta",
+      "proposed_by": "agent (N3, 2026-12-30)",
       "reviewer": null,
       "reviewed_on": null
     }

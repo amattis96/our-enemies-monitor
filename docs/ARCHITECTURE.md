@@ -119,7 +119,9 @@ src/
   temporal/            Temporal model, as-of queries, append-only snapshot register (PK-05)
   security/            Material classes and provider guards, publication gateway, quarantine, workflow audit (PK-01)
   claims/              Canonical predicates, claim migration, provenance (PK-06)
-  retractions/         Corrections register, impact and containment policy (PK-07)
+  retractions/         Corrections register, impact and containment policy (PK-07). `kind` separates
+                       our mistakes, outside updates and changes of method on /rettifiche/;
+                       test/rectification.test.ts follows one withdrawal across every surface
   runs/                RunManifest schema, minimization, append-only store in docs/runs/manifests/,
                        missed-run detection (PK-08)
   discovery/           Queue state machine and file store in docs/discovery/, dormant hypotheses,
@@ -900,6 +902,7 @@ index per language from `<html lang>`.
 | `/network/` | Evidence board island over `/data/v1/graph.json` with a build-time layout (`src/site/board-layout.ts`): filter by relation group and evidence level (E1 double, E2 solid, E3 dashed, E4 dotted thread); participation off by default; semantic zoom; drag; case-file drawer enters from the bottom below 760 px and from the right at wider widths, with internal scrolling for long content; drawer and List view show full localized caveats under each relationship, also included in SVG thread titles; `?focus=<ID>` deep link |
 | `/network/hypotheses/` | Separate hypotheses board over `/data/v1/hypotheses-graph.json`, red dash-dot threads only, labeled as non-factual |
 | `/atlas/` | One map with Europe/World switch, zoom and pan (zoom anchored on the pointer or pinch centre, proportional ⌘/Ctrl + wheel and trackpad pinch, animated button and `+`/`-`/`0` key steps, one-finger page scroll until zoomed then one-finger pan, two-finger pinch on touch; country codes keep their on-screen size and hide when the map is drawn too small to read them), country panel (`#CODE` deep link), "outside the map" tray of supranational geographies; sortable country table separating events located in the country from the literal roles of the state in events |
+| `/` | Opens with three questions (`src/site/home-questions.ts`): dependencies, public events of the last 30 days, corrections. Answers come from the public model and the corrections register; a question without data is dropped |
 | `/paesi/`, `/paesi/<ISO code>/` | The 27 EU member states (`src/site/countries.ts`, list in `src/pipeline/baseline/places.ts`), alphabetical, no ranking or compared counts: located public events, institutional responses (editorial themes `eu_nato_response` and `justice`, or the State as `ISSUER`/`SANCTIONING_AUTHORITY`), exposures as EU or world values only, and one of four coverage states. `observed_zero` and `source_unreachable` need an entry in `COUNTRY_SEARCHES` backed by a stored run manifest; there is none today, so a country without public events is `not_observed` and one with events `insufficient_coverage`. Bilingual Markdown alternates at `/paesi/<ISO code>.md` and `/paesi/index.md` |
 | `/dependencies/` | Filiera of rare-earth magnets and gas before/after (B19), then exposure cards: measures with qualifier and period, what each value measures, consequence; no cross-comparison chart and no index |
 | `/hypotheses/`, `/hypotheses/<id>/` | Register by priority, detail with limits and evidence needed; «Inference limits» section with the flagged shortest public path(s) and linked forbidden inferences (B15) |

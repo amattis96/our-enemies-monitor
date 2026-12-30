@@ -12,7 +12,8 @@ import type { Issue } from "../pipeline/validate.ts";
  * inference registry: it links events that are already published and frozen
  * without editing them. `src/site/episodes.ts` projects it publicly.
  *
- * An episode exists only when a record already declares the link. Two similar
+ * An episode exists only when a record already declares the link, or when every
+ * phase names the same numbered official act. Two similar
  * records are not an episode, and a recurrence is not coordination.
  */
 
@@ -36,6 +37,8 @@ export const Episode = z.strictObject({
     .min(2),
   /** The record that already declares the link, with its literal words. */
   declared_by: z.strictObject({ record: z.string().regex(EVENT_ID), text: z.string().min(10) }),
+  /** Official act named in the same words by every phase: one act, not a resemblance. */
+  shared_act: z.string().min(10).optional(),
   /** Bodies and what they did in the episode. Never a natural person. */
   roles: z.array(z.strictObject({ actor: Text, text: Text, ...basis })),
   evidence: z.array(
@@ -109,7 +112,12 @@ export function validateEpisodeRegistry(registry: EpisodeRegistry, dataset: Data
     if (!declaring) fail(`declared_by must be one of its phases, not ${record}`);
     else if (![...declaring.review.notes, declaring.description.it].some((n) => n.includes(text)))
       fail(`${record} does not say "${text}"`);
-    if (!members.some((id) => id !== record && text.includes(id)))
+    const act = episode.shared_act;
+    if (act !== undefined) {
+      if (!text.includes(act)) fail("declared_by.text must name the shared act");
+      for (const id of members)
+        if (!events.get(id)?.description.it.includes(act)) fail(`${id} does not name "${act}"`);
+    } else if (!members.some((id) => id !== record && text.includes(id)))
       fail("declared_by.text must name another phase");
 
     const statements = [
