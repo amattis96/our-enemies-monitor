@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
   type CanonicalPredicateId,
+  canonicalDirection,
   classifyRelationship,
   isEligibleForAutomaticInference,
 } from "../claims/canonical-predicates.ts";
@@ -359,9 +360,10 @@ export function findTemporalPaths(input: {
       adj.set(from, list);
     };
 
-    addEdge(r.subject, r.object);
+    const { subject, object } = canonicalDirection(r);
+    addEdge(subject, object);
     if (mapped.mapping.direction === "bidirectional") {
-      addEdge(r.object, r.subject);
+      addEdge(object, subject);
     }
 
     degrees.set(r.subject, (degrees.get(r.subject) ?? 0) + 1);

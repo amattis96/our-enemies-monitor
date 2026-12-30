@@ -111,7 +111,7 @@ const UI = {
     navNetwork: "Evidence board",
     navAtlas: "Atlas",
     navCountries: "Countries",
-    navEpisodes: "Case files",
+    navEpisodes: "Dossiers",
     navDependencies: "Dependencies",
     navEntities: "Entities",
     navHypotheses: "Hypotheses",

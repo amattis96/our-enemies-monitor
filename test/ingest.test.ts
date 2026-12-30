@@ -720,6 +720,10 @@ describe("pnpm ingest CLI", () => {
           recursive: true,
         },
       );
+      // ...and the A6 episode registry.
+      cpSync(repoPath("docs/audit/episodes"), path.join(root, "docs/audit/episodes"), {
+        recursive: true,
+      });
       symlinkSync(repoPath("sources/original"), path.join(root, "sources", "original"));
       cpSync(repoPath("sources/incremental"), path.join(root, "sources", "incremental"), {
         recursive: true,

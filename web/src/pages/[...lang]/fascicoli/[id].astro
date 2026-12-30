@@ -1,0 +1,253 @@
+---
+import {
+  DOSSIER_LIMITS,
+  type Dossier,
+  dossierJsonLd,
+  knowledgeSteps,
+} from "../../../../../src/site/episodes.ts";
+import { formatPartialDate } from "../../../../../src/site/format.ts";
+import { choose, langParam, languageFromParam, ui } from "../../../../../src/site/i18n.ts";
+import { breadcrumbJsonLd } from "../../../../../src/site/jsonld.ts";
+import { EPISODE_PHASE_LABELS, EPISODE_PHASE_LIMITS } from "../../../../../src/site/vocabulary.ts";
+import CiteThisPage from "../../../components/CiteThisPage.astro";
+import EvidenceStamp from "../../../components/EvidenceStamp.astro";
+import Icon from "../../../components/Icon.astro";
+import SourceRefs from "../../../components/SourceRefs.astro";
+import StatusLabel from "../../../components/StatusLabel.astro";
+import T from "../../../components/T.astro";
+import Base from "../../../layouts/Base.astro";
+import { assetHref, href } from "../../../lib/links.ts";
+import { getDossiers, getModel } from "../../../lib/model.ts";
+
+export function getStaticPaths() {
+  return (["it", "en"] as const).flatMap((lang) =>
+    getDossiers().map((dossier) => ({
+      params: { lang: langParam(lang), id: dossier.id },
+      props: { dossier },
+    })),
+  );
+}
+
+const { dossier } = Astro.props as { dossier: Dossier };
+const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
+const absolute = (path: string) => new URL(href(path, lang), Astro.site ?? "http://localhost").href;
+const pageUrl = absolute(`fascicoli/${dossier.id}/`);
+const day = (date: string) => formatPartialDate(date, lang);
+const steps = knowledgeSteps(dossier);
+const markdown = assetHref(`fascicoli/${dossier.id}.md`);
+const evidence = [
+  { title: c("Prove a favore", "Supporting evidence"), items: dossier.supporting },
+  { title: c("Prove contrarie e limiti", "Contrary evidence and limits"), items: dossier.contrary },
+].filter((group) => group.items.length > 0);
+const jsonLd = [
+  dossierJsonLd({
+    lang,
+    pageUrl,
+    dossier,
+    model: getModel(),
+    eventUrl: (id) => absolute(`events/${id}/`),
+  }),
+  breadcrumbJsonLd([
+    { name: c("Fascicoli", "Dossiers"), url: absolute("fascicoli/") },
+    { name: dossier.title[lang], url: pageUrl },
+  ]),
+];
+---
+
+<Base
+  title={dossier.title[lang]}
+  lang={lang}
+  description={dossier.summary[lang]}
+  jsonLd={jsonLd}
+  alternates={[{ href: markdown, type: "text/markdown", title: `${dossier.id} (Markdown)` }]}
+  searchable
+>
+  <header>
+    <p class="kicker"><a href={href("fascicoli/", lang)}>{c("Fascicoli", "Dossiers")}</a> / {dossier.id}</p>
+    <h1>{dossier.title[lang]}</h1>
+    <p class="lede max-w-3xl">{dossier.summary[lang]}</p>
+    <p class="labels">
+      <StatusLabel icon="st-pending" tone={dossier.open ? "caution" : "neutral"}>
+        {dossier.open
+          ? c("Aperto: nessun esito documentato", "Open: no documented outcome")
+          : c("Esito documentato", "Documented outcome")}
+      </StatusLabel>
+      {dossier.state === "proposta" && (
+        <StatusLabel icon="st-needs-review">{c("Raggruppamento proposto da IA, non rivisto da una persona", "Grouping proposed by AI, not reviewed by a person")}</StatusLabel>
+      )}
+      {lang === "en" && dossier.translation_status === "machine" && (
+        <StatusLabel icon="st-machine">{ui(lang).translationNotice}</StatusLabel>
+      )}
+    </p>
+  </header>
+
+  <section aria-labelledby="chronology">
+    <h2 class="section-title" id="chronology">{c("Cronologia", "Chronology")}</h2>
+    <ol class="stack">
+      {dossier.phases.map(({ event, phase }) => (
+        <li class="card">
+          <p class="kicker">{EPISODE_PHASE_LABELS[phase][lang]} · <time datetime={event.date.start}>{day(event.date.start)}</time></p>
+          <h3><a class="card-link" href={href(`events/${event.id}/`, lang)}><T text={event.title} lang={lang} /></a></h3>
+          <p><T text={event.description} lang={lang} /></p>
+          {event.evidence_level && <EvidenceStamp level={event.evidence_level} lang={lang} />}
+          {event.review.status === "ai_verified" && (
+            <StatusLabel icon="st-pending" tone="caution">{c("Verifica IA senza revisione umana", "AI verification without human review")}</StatusLabel>
+          )}
+          <p class="meta">{EPISODE_PHASE_LIMITS[phase][lang]}</p>
+          <span class="card-cta">{c("Scheda evento", "Event record")} <span class="mono">{event.id}</span> <Icon name="ui-arrow-right" /></span>
+        </li>
+      ))}
+    </ol>
+    <p class="notice" data-caveat>{DOSSIER_LIMITS[lang]}</p>
+  </section>
+
+  {dossier.roles.length > 0 && (
+    <section aria-labelledby="roles">
+      <h2 class="section-title" id="roles">{c("Ruoli documentati", "Documented roles")}</h2>
+      <ul class="stack stack-3">
+        {dossier.roles.map((role) => (
+          <li class="card">
+            <h3>{role.actor[lang]}</h3>
+            <p>{role.text[lang]}</p>
+            <SourceRefs ids={role.sources} lang={lang} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {evidence.map((group, i) => (
+    <section aria-labelledby={`evidence-${i}`}>
+      <h2 class="section-title" id={`evidence-${i}`}>{group.title}</h2>
+      <ul class="stack stack-3">
+        {group.items.map((item) => (
+          <li class="card">
+            <p>{item.text[lang]}</p>
+            <SourceRefs ids={item.sources} lang={lang} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  {steps.length > 0 && (
+    <section aria-labelledby="then">
+      <h2 class="section-title" id="then">{c("Che cosa sapevamo allora", "What we knew then")}</h2>
+      <p class="max-w-3xl">
+        {c(
+          "Le date sono quelle in cui l'archivio ha acquisito le fonti, non quelle dei fatti né di oggi.",
+          "The dates are those on which the archive acquired the sources, not those of the facts or of today.",
+        )}
+      </p>
+      <ol class="stack">
+        {steps.map((step) => (
+          <li class="card">
+            <p class="kicker">{c("Archivio al", "Archive on")} <time datetime={step.on}>{day(step.on)}</time></p>
+            {step.known.map(({ event, phase, acquired_on, lag_days }) => (
+              <p>
+                <strong>{EPISODE_PHASE_LABELS[phase][lang]}</strong>{" "}
+                {c(`del ${day(event.date.start)}`, `of ${day(event.date.start)}`)}
+                {acquired_on === step.on && lag_days !== null && (
+                  <span class="meta">{" "}· {lag_days === 1 ? c("acquisito dopo 1 giorno", "acquired after 1 day") : c(`acquisito dopo ${lag_days} giorni`, `acquired after ${lag_days} days`)}</span>
+                )}
+              </p>
+            ))}
+            {step.missing.length > 0 && (
+              <p class="meta">{c("Non ancora in archivio:", "Not yet in the archive:")} {step.missing.map((p) => EPISODE_PHASE_LABELS[p.phase][lang].toLowerCase()).join(", ")}</p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {dossier.changes.length > 0 && (
+    <section aria-labelledby="changes">
+      <h2 class="section-title" id="changes">{c("Che cosa è cambiato", "What changed")}</h2>
+      <ul class="stack stack-3">
+        {dossier.changes.map((change) => (
+          <li class="card">
+            <h3>{change.topic[lang]}</h3>
+            <dl>
+              <dt>{c("Prima", "Before")}</dt>
+              <dd>{change.before[lang]}</dd>
+              <dt>{c("Dopo", "After")}</dt>
+              <dd>{change.after[lang]}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="open">
+    <h2 class="section-title" id="open">{c("Questioni aperte", "Open questions")}</h2>
+    <ul class="stack stack-3">
+      {dossier.open_questions.map((question) => (
+        <li class="card">
+          <p>{question.text[lang]}</p>
+          {question.sources.length > 0 && <SourceRefs ids={question.sources} lang={lang} />}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CiteThisPage title={dossier.title[lang]} url={pageUrl} lang={lang} id={dossier.id} />
+  <p class="mt-6"><a class="btn btn-soft" href={markdown}>{c("Versione testuale (Markdown)", "Text version (Markdown)")} <Icon name="ui-download" /></a></p>
+</Base>
+
+<style>
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+  }
+  .stack {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stack > li {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    justify-items: start;
+    min-width: 0;
+    padding: var(--space-5);
+    overflow-wrap: anywhere;
+  }
+  .stack > li > * {
+    margin: 0;
+  }
+  .stack h3 {
+    font-size: var(--text-lg);
+  }
+  .stack + .notice {
+    margin-top: var(--space-3);
+  }
+  dl {
+    display: grid;
+    gap: var(--space-1);
+  }
+  dt {
+    color: var(--ink-3);
+    font: 600 var(--text-micro) / 1.4 var(--font-mono);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0 0 var(--space-2);
+  }
+  @media (min-width: 768px) {
+    .stack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stack-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
