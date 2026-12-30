@@ -2,8 +2,20 @@
 import type { Event } from "../../../../../src/model/index.ts";
 import { isVictimIn } from "../../../../../src/persons/gate.ts";
 import { dossierOf } from "../../../../../src/site/episodes.ts";
-import { countryName, PRECISION_LABELS, releaseActors } from "../../../../../src/site/format.ts";
-import { choose, langParam, languageFromParam, textOf, ui } from "../../../../../src/site/i18n.ts";
+import {
+  countryName,
+  PRECISION_LABELS,
+  releaseActors,
+  splitLead,
+} from "../../../../../src/site/format.ts";
+import {
+  choose,
+  langParam,
+  languageFromParam,
+  pick,
+  textOf,
+  ui,
+} from "../../../../../src/site/i18n.ts";
 import { breadcrumbJsonLd, eventJsonLd } from "../../../../../src/site/jsonld.ts";
 import { buildWhyWeKnow } from "../../../../../src/site/laboratory.ts";
 import { eventDescription } from "../../../../../src/site/page-metadata.ts";
@@ -40,6 +52,8 @@ const { event } = Astro.props as { event: Event };
 const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
+const story = pick(event.description, lang);
+const [storyLead, storyRest] = splitLead(story.value, story.fallback ? "it" : lang);
 const actors = releaseActors(event);
 const countries = atlasCountries(event.places);
 const linked = model.relationshipsOf(event.id).filter(isParticipation);
@@ -116,7 +130,8 @@ const jsonLd = [
   <div class="event-top">
     <div class="event-main">
       <section class="card event-story" aria-label={c("Che cosa è successo", "What happened")}>
-        <p class="lede"><T text={event.description} lang={lang} /></p>
+        <p class="lede" lang={story.fallback ? "it" : undefined}>{storyLead}</p>
+        {storyRest && <p class="lede" lang={story.fallback ? "it" : undefined}>{storyRest}</p>}
       </section>
       {
         (event.evidence_level || event.evidence_note) && (
@@ -298,6 +313,9 @@ const jsonLd = [
   .event-story .lede {
     margin: 0;
     color: var(--ink);
+  }
+  .event-story .lede + .lede {
+    margin-top: var(--space-3);
   }
   .event-evidence,
   .event-facts {

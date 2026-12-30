@@ -209,7 +209,7 @@
           "type": "null"
         }
       ],
-      "description": "End of validity when stated by a source; null when unknown or ongoing."
+      "description": "End of validity when stated by a source; null when unknown or ongoing. Null never proves that the link still holds today."
     },
     "primary_url": {
       "anyOf": [

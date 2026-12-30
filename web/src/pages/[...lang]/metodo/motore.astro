@@ -35,8 +35,14 @@ const STATUS_LABELS: Record<string, { it: string; en: string }> = {
   <h1>{c("Trasparenza del motore", "Engine transparency")}</h1>
   <p class="lede max-w-3xl">
     {c(
-      `Versione attiva del motore: ${manifest.engine_version} (aggiornamento manifest: ${manifest.updated_at}). Questa pagina è generata dalla proiezione pubblica del manifest del motore: espone metodi, ruoli, cadenze e criteri probatori, escludendo soglie operative di sicurezza, dettagli delle protezioni, query investigative e meccaniche interne di rilevamento.`,
-      `Active engine version: ${manifest.engine_version} (manifest updated: ${manifest.updated_at}). This page is generated from the public projection of the engine manifest: it publishes methods, roles, cadences, and evidentiary criteria, while stripping security thresholds, protection details, investigative queries, and exact detection mechanics.`,
+      `Versione attiva del motore: ${manifest.engine_version} (aggiornamento manifest: ${manifest.updated_at}). La pagina espone metodi, ruoli, cadenze e criteri probatori del motore, dalla sua proiezione pubblica.`,
+      `Active engine version: ${manifest.engine_version} (manifest updated: ${manifest.updated_at}). The page shows the methods, roles, cadences and evidentiary criteria of the engine, from its public projection.`,
+    )}
+  </p>
+  <p class="meta max-w-3xl">
+    {c(
+      "Restano escluse le soglie operative di sicurezza, i dettagli delle protezioni, le query investigative e le meccaniche interne di rilevamento.",
+      "Security thresholds, protection details, investigative queries and exact detection mechanics are left out.",
     )}
   </p>
 

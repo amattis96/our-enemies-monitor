@@ -1271,6 +1271,13 @@
     margin-bottom: 1rem;
     font-family: var(--font-sans);
   }
+  /* On a narrow screen the table scrolls sideways instead of breaking words. */
+  .article-body :is(th, td) {
+    overflow-wrap: normal;
+  }
+  .article-body :is(th, td):first-child {
+    min-width: 11rem;
+  }
 }
 
 /* Reveal on scroll (progressive enhancement, no JavaScript). */
