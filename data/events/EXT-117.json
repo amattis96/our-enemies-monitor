@@ -1,0 +1,44 @@
+{
+  "id": "EXT-117",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-11-25",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Regolamento (UE) 2026/2632: 15 nuove entità aggiunte all’Allegato IV del Regolamento 833/2014"
+  },
+  "description": {
+    "it": "Il 25 novembre 2026 il Consiglio dell’Unione europea ha adottato il Regolamento (UE) 2026/2632 (GU L 2026/2632 del 26 novembre 2026), che modifica il Regolamento (UE) n. 833/2014 aggiungendo 15 entità all’Allegato IV soggette a restrizioni rafforzate sulle esportazioni dual-use."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea / Federazione Russa"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Atto primario pubblicato nella Gazzetta ufficiale dell’Unione europea (CELEX 32026R2632), verificato tramite Publications Office Cellar."
+  },
+  "evidence_level": "E1",
+  "publisher": "Official Journal of the European Union (EUR-Lex)",
+  "url": "https://eur-lex.europa.eu/eli/reg/2026/2632/oj",
+  "sources": [
+    "WEB-EXT-471",
+    "WEB-EXT-103",
+    "WEB-EXT-104"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme N5] 2026-12-30: Q4 2026 Reg. 833/2014 pilot (act 1 of 2 in Cellar)."
+    ]
+  },
+  "provenance": []
+}

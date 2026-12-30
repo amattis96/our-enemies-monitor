@@ -1,0 +1,35 @@
+{
+  "id": "G-0502",
+  "subject": "EU",
+  "predicate": "HA_ESTESO_DESIGNAZIONI_NAVI_ALLEGATO_XLII_REG_833_2014_SU",
+  "object": "SHADOW",
+  "predicate_mapping": {
+    "canonical_predicate": "SANCTIONED_BY",
+    "inverted": true,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-118"
+  ],
+  "valid_from": "2026-12-17",
+  "valid_to": null,
+  "primary_url": "https://eur-lex.europa.eu/eli/reg/2026/2846/oj",
+  "caveat": {
+    "it": "Regolamento (UE) 2026/2846 (GU L del 17 dicembre 2026): estensione delle designazioni di navi e dei criteri nell’Allegato XLII del Reg. 833/2014; riguarda solo navi ed entità, escluse le persone fisiche."
+  },
+  "sources": [
+    "WEB-EXT-472",
+    "WEB-EXT-169"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme N5] 2026-12-30: typed sanctions relationship from OJ L 2026/2846 (Annex XLII vessels)."
+    ]
+  },
+  "provenance": []
+}

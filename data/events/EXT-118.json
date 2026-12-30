@@ -1,0 +1,44 @@
+{
+  "id": "EXT-118",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-17",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Regolamento (UE) 2026/2846: 19 entità in Allegato IV e nuove designazioni di navi in Allegato XLII del Regolamento 833/2014"
+  },
+  "description": {
+    "it": "Il 17 dicembre 2026 il Consiglio dell’Unione europea ha adottato il Regolamento (UE) 2026/2846 (GU L 2026/2846 del 17 dicembre 2026), che modifica il Regolamento (UE) n. 833/2014 nell’ambito del 22º pacchetto aggiungendo 19 entità all’Allegato IV ed estendendo le designazioni di navi nell’Allegato XLII."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea / Federazione Russa"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Atto primario pubblicato nella Gazzetta ufficiale dell’Unione europea (CELEX 32026R2846), verificato tramite Publications Office Cellar."
+  },
+  "evidence_level": "E1",
+  "publisher": "Official Journal of the European Union (EUR-Lex)",
+  "url": "https://eur-lex.europa.eu/eli/reg/2026/2846/oj",
+  "sources": [
+    "WEB-EXT-472",
+    "WEB-EXT-168",
+    "WEB-EXT-169"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme N5] 2026-12-30: Q4 2026 Reg. 833/2014 pilot (act 2 of 2 in Cellar)."
+    ]
+  },
+  "provenance": []
+}
