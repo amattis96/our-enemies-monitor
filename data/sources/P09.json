@@ -10,9 +10,20 @@
   "urls": [
     "https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "df82a9913ce702b91a4599539d96fcb2378c0231de401d30ea71182bf356f161",
+      "size_bytes": 512469,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S08"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "White House official PDF reopened on whitehouse.gov: \"2025 National Security Strategy\" (December 2025, 2025-National-Security-Strategy.pdf).",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

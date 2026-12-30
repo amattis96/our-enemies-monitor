@@ -12,8 +12,8 @@
     "en": "Elon Musk's acquisition of Twitter"
   },
   "description": {
-    "it": "L’operazione coinvolge impegni finanziari internazionali, inclusi soggetti statunitensi, cinesi e del Golfo; ciò non prova controllo politico dei finanziatori.",
-    "en": "The operation involves international financial commitments, including US, Chinese and Gulf parties; this does not prove political control by the funders."
+    "it": "L’operazione coinvolge impegni finanziari internazionali, inclusi soggetti statunitensi e del Golfo; ciò non prova controllo politico dei finanziatori.",
+    "en": "The operation involves international financial commitments, including US and Gulf parties; this does not prove political control by the funders."
   },
   "category": {
     "it": "Investimenti / tecnologia",
@@ -46,12 +46,14 @@
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-30 (AI-assisted, pending human review): the mention of Chinese funders was removed: the filings linked to this event do not name any."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "4e65d21344934bc9",
-        "target_hash": "b011a241b0d069e3"
+        "source_hash": "c69ca44de704f385",
+        "target_hash": "0997fb3869cd531f"
       }
     }
   },

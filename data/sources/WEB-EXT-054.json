@@ -10,9 +10,20 @@
   "urls": [
     "https://www.gov.uk/government/news/joint-statement-on-iran-12-october"
   ],
+  "receipts": [
+    {
+      "url": "https://www.gov.uk/government/news/joint-statement-on-iran-12-october",
+      "acquired_on": "2026-12-30",
+      "sha256": "958edf25695fc476098972d3d89187b19393788c5c79be24420abd51d3366ea1",
+      "size_bytes": 69610,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S09"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on gov.uk ('Joint Statement on Iran, 12 October - GOV.UK').",
   "review": {
     "status": "needs_review",
     "notes": [

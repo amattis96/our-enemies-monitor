@@ -12,8 +12,8 @@
     "en": "Damage to Estlink 2 and cables"
   },
   "description": {
-    "it": "Nave Eagle S associata alla shadow fleet russa; responsabilità di un ordine del Cremlino non accertata, procedimento finlandese con problemi di giurisdizione.",
-    "en": "The ship Eagle S, associated with the Russian shadow fleet; responsibility of a Kremlin order not established, Finnish proceedings with jurisdictional problems."
+    "it": "Nave Eagle S associata alla shadow fleet russa; un ordine del Cremlino non è accertato. Il 27 agosto 2026 la Corte d’appello di Helsinki ha riconosciuto la competenza finlandese e rinviato il caso al tribunale: non è una condanna e la decisione non è definitiva.",
+    "en": "The ship Eagle S is associated with the Russian shadow fleet; an order from the Kremlin is not established. On 27 August 2026 the Helsinki Court of Appeal recognised Finnish jurisdiction and sent the case back to the District Court: this is not a conviction and the decision is not final."
   },
   "category": {
     "it": "Infrastrutture sottomarine",
@@ -45,12 +45,14 @@
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Correction 2026-12-30 (AI-assisted, pending human review): the appeal ruling of 27 August 2026 was added (WEB-EXT-378)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "532681af23dff85a",
-        "target_hash": "ee75d29027fb08d6"
+        "source_hash": "994f0ac14e4076e0",
+        "target_hash": "d57eeb85f6bfd87f"
       }
     }
   },

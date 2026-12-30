@@ -367,5 +367,8 @@ export function findPublicPaths(
       truncated,
     },
     b15_forbidden_for_pair: pairForbiddenIds,
+    not_public: [...new Set([params.from, params.to])].filter(
+      (id) => model.nodeKind(id) === undefined,
+    ),
   };
 }

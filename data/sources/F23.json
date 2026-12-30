@@ -10,9 +10,20 @@
   "urls": [
     "https://citizenlab.ca/research/blackcores-influence-operations-for-hire/"
   ],
+  "receipts": [
+    {
+      "url": "https://citizenlab.ca/research/blackcores-influence-operations-for-hire/",
+      "acquired_on": "2026-12-30",
+      "sha256": "02cd847e17cf77f5a7eb39f17e8893d695d4a5fe183311c99cdf72bc502becea",
+      "size_bytes": 207456,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S00"
   ],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Original forensic research report reopened on citizenlab.ca ('BlackCore’s Influence Operations for Hire - The Citizen Lab').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

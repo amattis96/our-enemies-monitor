@@ -24,6 +24,7 @@ import {
 import { isParticipation } from "../../../../../src/site/read-model.ts";
 import { roleMatrix } from "../../../../../src/site/roles.ts";
 import { KIND_ICON, RELATION_GROUP_ICON } from "../../../../../src/site/visual.ts";
+import AiNotice from "../../../components/AiNotice.astro";
 import ArticleBacklinks from "../../../components/ArticleBacklinks.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
@@ -153,6 +154,7 @@ const checks = profileChecks(model, entity.id);
     </div>
   </header>
   <TranslationNotice review={entity.review} lang={lang} />
+  <AiNotice status={entity.review.status} record={entity} lang={lang} />
 
   {
     isPerson && (

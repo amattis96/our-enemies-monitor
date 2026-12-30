@@ -9,7 +9,18 @@
   "urls": [
     "https://www.eeas.europa.eu/sites/default/files/documents/2024/Report%20to%20EP%20European%20elections%2024.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://www.eeas.europa.eu/sites/default/files/documents/2024/Report%20to%20EP%20European%20elections%2024.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "a89c9b7451b0b148ff4b44330c66ea6d7be424c2e72c9e14003c122ee8230b4c",
+      "size_bytes": 515769,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "EEAS official report PDF reopened on eeas.europa.eu: \"EEAS Communication Activities Related to the European Elections 2024\" (Report to European Parliament, 2024).",
   "review": {
     "status": "needs_review",
     "notes": [

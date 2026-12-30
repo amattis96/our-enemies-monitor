@@ -10,9 +10,20 @@
   "urls": [
     "https://nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
   ],
+  "receipts": [
+    {
+      "url": "https://nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration",
+      "acquired_on": "2026-12-30",
+      "sha256": "49bc8e92c5580b5f45d998b4552833d9ab718117567efc996810e3b8b017352c",
+      "size_bytes": 403510,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S00"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on nato.int ('Washington Summit Declaration | NATO Official text').",
   "review": {
     "status": "imported_unreviewed",
     "notes": [],

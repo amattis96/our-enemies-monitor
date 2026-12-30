@@ -1,0 +1,29 @@
+{
+  "id": "G-0493",
+  "subject": "EC",
+  "predicate": "HA_AUTORIZZATO_AIUTI_NUCLEARI_PER",
+  "object": "CZ",
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-088"
+  ],
+  "valid_from": "2026-12-22",
+  "valid_to": null,
+  "primary_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2891/IP_26_2891_EN.pdf",
+  "caveat": {
+    "it": "Decisione della Commissione europea sugli aiuti di Stato per due nuove unità nucleari a Dukovany (976 MW ciascuna); atto autorizzativo distinto dalla costruzione operativa."
+  },
+  "sources": [
+    "WEB-EXT-242",
+    "WEB-EXT-243"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[programme L2] 2026-12-30: candidate relationship linking EXT-088 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

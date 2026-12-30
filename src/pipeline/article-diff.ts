@@ -98,8 +98,12 @@ export function diffArticles(
     }
 
     // Reviewed article edited, in any language.
-    if (was.it?.front.review.status === "reviewed") {
-      err(id, "modifies an article already marked as reviewed");
+    // It may be corrected by withdrawing the human status: the text is then a draft again.
+    if (
+      was.it?.front.review.status === "reviewed" &&
+      is.it?.front.review.status !== "needs_review"
+    ) {
+      err(id, "modifies a reviewed article: it must return to needs_review first");
     }
 
     if (is.it) {
@@ -215,8 +219,9 @@ export function requiredArticleApprovals(before: ArticleFile[], after: ArticleFi
     const changed = ["it", "en"].some((lang) => was.files.get(lang) !== current.files.get(lang));
     if (!changed) continue;
     if (
-      was.it?.front.review.status === "reviewed" ||
-      current.it?.front.review.status === "reviewed"
+      current.it?.front.review.status === "reviewed" ||
+      (was.it?.front.review.status === "reviewed" &&
+        current.it?.front.review.status !== "needs_review")
     )
       publication.push(id);
     if (

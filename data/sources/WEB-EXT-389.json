@@ -9,7 +9,18 @@
   "urls": [
     "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/"
   ],
+  "receipts": [
+    {
+      "url": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+      "acquired_on": "2026-12-30",
+      "sha256": "a902446eb3d092be06054cf0f0fafae57e00990782a8b14144ac7ce2d977dd59",
+      "size_bytes": 283157,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on whitehouse.gov ('The Inaugural Address &#8211; The White House').",
   "review": {
     "status": "needs_review",
     "notes": [

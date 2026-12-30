@@ -9,9 +9,20 @@
   "urls": [
     "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2720/IP_26_2720_EN.pdf"
   ],
+  "receipts": [
+    {
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2720/IP_26_2720_EN.pdf",
+      "acquired_on": "2026-12-30",
+      "sha256": "e61306357dbdf782dc1e69b79f7b066c4f9910f5106e4b09698ebba6421e04a8",
+      "size_bytes": 95925,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [
     "S36"
   ],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission Presscorner press release PDF (IP/26/2720, ec.europa.eu).",
   "review": {
     "status": "needs_review",
     "notes": [

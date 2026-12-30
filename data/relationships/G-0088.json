@@ -16,6 +16,28 @@
     "it": "Accertamento OFAC 2025",
     "en": "OFAC finding 2025"
   },
+  "person_claims": [
+    {
+      "id": "KERIMOV",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "U.S. Department of the Treasury — Office of Foreign Assets Control (OFAC)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-06-12",
+      "act_wording": "OFAC Penalty Notice (12 giugno 2025): sanzione civile amministrativa di 215.988.868 USD a GVA Capital Ltd. per aver gestito consapevolmente un investimento per l'oligarca russo sanzionato Suleiman Kerimov (designato SDN il 6 aprile 2018, tuttora attivo) e per inottemperanza a una citazione OFAC",
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

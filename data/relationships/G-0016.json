@@ -11,13 +11,56 @@
   ],
   "valid_from": null,
   "valid_to": null,
-  "primary_url": "https://it.euronews.com/2025/11/22/la-condanna-a-nathan-gill-solleva-nuovi-interrogativi-sui-legami-tra-europarlamentari-e-cr",
+  "primary_url": "https://www.judiciary.uk/wp-content/uploads/2025/11/R-v-Nathan-Gill.pdf",
   "caveat": {
-    "it": "Interlocutore dell’ambiente di Medvedchuk; secondo reportage Medvedchuk fonte economica dello schema Gill",
-    "en": "Contact from Medvedchuk's circle; according to reporting, Medvedchuk was the funding source of the Gill scheme"
+    "it": "Le motivazioni della sentenza contro Nathan Gill (21 novembre 2025) descrivono Voloshyn come tramite delle richieste e Medvedchuk come loro fonte ultima. Medvedchuk non era imputato in quel processo. Secondo procura e polizia britanniche Voloshyn è accusato di associazione finalizzata alla corruzione e si trova fuori dalla loro giurisdizione: al 30 dicembre 2026 non risultano un processo né una condanna, e la sentenza riguarda solo Gill.",
+    "en": "The sentencing remarks on Nathan Gill (21 November 2025) describe Voloshyn as the channel of the requests and Medvedchuk as their ultimate source. Medvedchuk was not a defendant in that trial. According to British prosecutors and police, Voloshyn is accused of conspiracy to commit bribery and is outside their jurisdiction: as of 30 December 2026 no trial or conviction is recorded, and the sentence concerns Gill only."
   },
+  "person_claims": [
+    {
+      "id": "VOL",
+      "role": "judicial_subject",
+      "legal_status": "charged",
+      "asserted_by": "Crown Prosecution Service e Counter Terrorism Policing; motivazioni della sentenza R v Nathan Gill (Central Criminal Court, 21 novembre 2025)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "Associazione finalizzata alla corruzione (conspiracy to commit bribery), come comunicato da Counter Terrorism Policing il 21 novembre 2025. Non processato e non condannato",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "anthropic/claude-opus-5-6",
+      "verifier": null,
+      "objection": "none"
+    },
+    {
+      "id": "MED",
+      "role": "institutionally_attributed",
+      "legal_status": "not_applicable",
+      "asserted_by": "Central Criminal Court, motivazioni della sentenza R v Nathan Gill, 21 novembre 2025",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "Fonte ultima delle richieste e del denaro ricevuti da Gill (R v Nathan Gill, sentencing remarks). Non era imputato",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
-    "S01"
+    "S01",
+    "WEB-EXT-312"
   ],
   "review": {
     "status": "imported_unreviewed",
@@ -25,8 +68,8 @@
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "de22dd655b9c4bc3",
-        "target_hash": "e7d50059fcb5136e"
+        "source_hash": "1c1fd02692b1dea3",
+        "target_hash": "8264eef33e239719"
       }
     }
   },

@@ -16,6 +16,28 @@
     "it": "OFAC/Consiglio UE attribuiscono azioni finanziate dalla Russia",
     "en": "OFAC/EU Council attribute Russian-funded actions"
   },
+  "person_claims": [
+    {
+      "id": "SHOR",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "Consiglio dell'Unione europea",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2026-06-15",
+      "act_wording": "Decisione (PESC) 2023/891 consolidata al 15 giugno 2026 (Allegato A, voce 1, prorogata al 29 aprile 2027 da Decisione 2026/897): Ilan Shor facilita l'influenza russa sulla scena politica moldava tramite finanziamento illecito di partiti, compravendita di voti e disinformazione attraverso Evrazia e il blocco Victory/Pobeda",
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "S00"

@@ -511,6 +511,15 @@ const EPISODE_PHASE_ENTRIES = {
   },
 } satisfies Record<(typeof EPISODE_PHASES)[number], Entry>;
 
+type EpisodePhaseId = (typeof EPISODE_PHASES)[number];
+const phaseText = (key: "label" | "definition") =>
+  Object.fromEntries(
+    Object.entries(EPISODE_PHASE_ENTRIES).map(([id, entry]) => [id, entry[key]]),
+  ) as Record<EpisodePhaseId, Label>;
+/** Name of a phase, and what it does and does not establish. */
+export const EPISODE_PHASE_LABELS = phaseText("label");
+export const EPISODE_PHASE_LIMITS = phaseText("definition");
+
 const TECHNIQUE_FRAMEWORK_ENTRIES = {
   disarm: {
     label: { it: "DISARM", en: "DISARM" },
@@ -553,7 +562,7 @@ const TECHNIQUE_BASIS_ENTRIES = {
   },
 } satisfies Record<(typeof TECHNIQUE_BASES)[number], Entry>;
 
-const VALID_FROM_ABSENCE_ENTRIES = {
+export const VALID_FROM_ABSENCE_ENTRIES = {
   not_stated_by_source: {
     label: { it: "Data non indicata dalla fonte", en: "Date not stated by the source" },
     definition: {
@@ -636,8 +645,28 @@ const CANONICAL_PREDICATE_ENTRIES = {
   OWNED: { label: { it: "Ha posseduto", en: "Owned" } },
   COLLABORATED_WITH: { label: { it: "Ha collaborato con", en: "Collaborated with" } },
   ACCUSED_OF: {
-    label: { it: "Accusa", en: "Accusation" },
+    label: { it: "È accusato di", en: "Is accused of" },
+    definition: {
+      it: "Il soggetto è l'accusato e l'oggetto è l'atto contestato; chi accusa non compare qui.",
+      en: "The subject is the accused and the object is the alleged act; the accuser is not stated here.",
+    },
+    must_not_read_as: ["formal_charge", "conviction", "proven_fact"],
+  },
+  CHARGED_WITH: {
+    label: { it: "È formalmente imputato per", en: "Is formally charged with" },
+    definition: {
+      it: "Accusa formale di un'autorità giudiziaria al soggetto. Non è una condanna.",
+      en: "Formal charge of a judicial authority against the subject. It is not a conviction.",
+    },
     must_not_read_as: ["conviction", "proven_fact"],
+  },
+  CONVICTED_OF: {
+    label: { it: "È stato condannato per", en: "Was convicted of" },
+    definition: {
+      it: "Condanna di un tribunale (E1); grado e impugnazioni sono indicati nel limite della relazione.",
+      en: "Conviction by a court (E1); instance and appeals are stated in the caveat of the relationship.",
+    },
+    must_not_read_as: ["final_judgment"],
   },
   COMMISSIONED: { label: { it: "Ha commissionato", en: "Commissioned" } },
   POLITICALLY_SUPPORTED: {
@@ -647,9 +676,49 @@ const CANONICAL_PREDICATE_ENTRIES = {
   COORDINATED_WITH: { label: { it: "Si è coordinato con", en: "Coordinated with" } },
   ATTRIBUTED_BY_AUTHORITY: {
     label: { it: "Attribuzione di un'autorità", en: "Attribution by an authority" },
+    definition: {
+      it: "Il soggetto è l'autorità che attribuisce, non l'attore indicato.",
+      en: "The subject is the authority that attributes, not the actor it names.",
+    },
     must_not_read_as: ["conviction", "proven_fact"],
   },
+  ATTRIBUTED_TO: {
+    label: { it: "È attribuito a", en: "Is attributed to" },
+    definition: {
+      it: "L'oggetto è l'attore che un'autorità ritiene responsabile dell'atto.",
+      en: "The object is the actor an authority holds responsible for the act.",
+    },
+    must_not_read_as: ["formal_charge", "conviction", "proven_fact"],
+  },
   SUPPLIED: { label: { it: "Ha fornito", en: "Supplied" } },
+  TARGETED: {
+    label: { it: "Ha avuto come bersaglio", en: "Targeted" },
+    definition: {
+      it: "Bersaglio indicato dalla fonte: non dice se ci siano stati danni.",
+      en: "Target stated by the source: it does not say whether there was damage.",
+    },
+    must_not_read_as: ["participation", "damage"],
+  },
+  ABOUT: {
+    label: { it: "Riguarda", en: "Is about" },
+    must_not_read_as: ["participation", "responsibility"],
+  },
+  ISSUED_BY: {
+    label: { it: "È emesso da", en: "Is issued by" },
+    must_not_read_as: ["independent_confirmation"],
+  },
+  LOCATED_IN: {
+    label: { it: "Si trova o è avvenuto in", en: "Is or took place in" },
+    must_not_read_as: ["responsibility"],
+  },
+  SANCTIONED_BY: {
+    label: { it: "È sanzionato da", en: "Is sanctioned by" },
+    definition: {
+      it: "Misura restrittiva o designazione amministrativa adottata dall'oggetto.",
+      en: "Restrictive measure or administrative designation adopted by the object.",
+    },
+    must_not_read_as: ["conviction", "proven_fact"],
+  },
 } satisfies Record<CanonicalPredicateId, Entry>;
 
 const REVIEW_DEFINITIONS = {
@@ -666,8 +735,8 @@ const REVIEW_DEFINITIONS = {
     en: "Reviewed by a human editor.",
   },
   ai_verified: {
-    it: "Verificato da sistemi di IA, senza approvazione umana. Fra i record del grafo sono pubblicati solo gli eventi incrementali e le relazioni idonei al rispettivo protocollo; le relazioni che riguardano persone e le entità con questo stato restano escluse dal portale e dagli export.",
-    en: "Verified by AI systems, without human approval. Among graph records only incremental events and relationships that meet their own protocol are published; relationships concerning persons and entities with this status stay excluded from the portal and the exports.",
+    it: "Verificato da sistemi di IA, senza approvazione umana. Un record del grafo è pubblicato solo se rispetta il protocollo del suo tipo; quelli che riguardano persone restano esclusi da questa via.",
+    en: "Verified by AI systems, without human approval. A graph record is published only if it meets the protocol of its type; those concerning persons stay excluded from this route.",
   },
 } satisfies Record<(typeof AI_REVIEW_STATUSES)[number], Label>;
 

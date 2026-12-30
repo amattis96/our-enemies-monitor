@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import type { Dataset } from "../model/index.ts";
+import { type Dataset, releaseNote } from "../model/index.ts";
 import type { M5References } from "../pipeline/evidence-policy.ts";
 import { repoPath } from "../pipeline/paths.ts";
 
@@ -107,6 +107,22 @@ function checkDuplicates<T extends { id: string }>(name: string, records: T[], e
   }
 }
 
+/** Decisions that make the candidate an event of its own. The others merge it, split it or keep it as a source. */
+const OWN_EVENT: ReadonlySet<string> = new Set([
+  "standalone_event",
+  "procedural_event",
+  "ongoing_update",
+]);
+
+/**
+ * Two AI providers may release a Fonte_09 candidate (owner decision, 30 December
+ * 2026). `human_approved` stays false: it only records what a person signed.
+ */
+const releasedByTwo = (e: Dataset["events"][number]) =>
+  e.review.status === "ai_verified" &&
+  e.timeline_status === "integrated" &&
+  releaseNote(e) !== null;
+
 /** Structural integrity and publication safeguards, NOT final source authentication. */
 export function validateM5Audit(report: M5Audit, dataset: Dataset): string[] {
   const errors: string[] = [];
@@ -162,9 +178,11 @@ export function validateM5Audit(report: M5Audit, dataset: Dataset): string[] {
       errors.push("missing candidate: " + decision.id);
     } else if (
       !decision.human_approved &&
-      (record.review.status !== "needs_review" || record.timeline_status !== "pending_integration")
+      (record.review.status !== "needs_review" ||
+        record.timeline_status !== "pending_integration") &&
+      !(OWN_EVENT.has(decision.action) && releasedByTwo(record))
     ) {
-      errors.push("unapproved candidate published: " + decision.id);
+      errors.push("unverified candidate published: " + decision.id);
     }
     if (decision.human_approved && record?.review.status !== "reviewed") {
       errors.push("unreviewed human approval: " + decision.id);
