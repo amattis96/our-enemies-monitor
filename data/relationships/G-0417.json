@@ -3,6 +3,12 @@
   "subject": "GUGI",
   "predicate": "CAPACITA_SUBACQUEA_ESERCITATA",
   "object": "CABLES",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "security",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,6 +16,7 @@
     "TL-0096"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": {

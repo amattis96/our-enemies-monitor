@@ -3,6 +3,12 @@
   "subject": "HAL9001",
   "predicate": "LP_INVESTE_FONDO",
   "object": "TOMALES",
+  "predicate_mapping": {
+    "canonical_predicate": "FUNDED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "financial",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,6 +16,7 @@
     "TL-0116"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.propublica.org/article/spacex-elon-musk-ipo-foreign-investors-china",
   "caveat": {

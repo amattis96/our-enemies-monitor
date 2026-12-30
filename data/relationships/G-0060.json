@@ -3,6 +3,12 @@
   "subject": "BY",
   "predicate": "STRUMENTALIZZA_MIGRAZIONE_CONFINE",
   "object": "EU",
+  "predicate_mapping": {
+    "canonical_predicate": "TARGETED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "hybrid",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
@@ -10,6 +16,7 @@
     "TL-0028"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2021/12/02/belarus-eu-adopts-5th-package-of-sanctions-over-continued-human-rights-abuses-and-the-instrumentalisation-of-migrants/",
   "caveat": {

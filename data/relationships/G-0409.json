@@ -3,6 +3,12 @@
   "subject": "STARLINK",
   "predicate": "INFRASTRUTTURA_PRESENTE_IN_LOGISTICA_UCRAINA",
   "object": "UKRLOG",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "supply",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,6 +16,7 @@
     "TL-0058"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": null,
   "caveat": {
