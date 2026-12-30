@@ -155,11 +155,6 @@ const eventFile = (e: Event) => ({
   collection: "events" as const,
   text: JSON.stringify(e),
 });
-const sourceFile = (s: Source) => ({
-  path: `sources/${s.id}.json`,
-  collection: "sources" as const,
-  text: JSON.stringify(s),
-});
 const person = {
   id: "ZZPERSON",
   kind: "person",
@@ -186,7 +181,8 @@ describe("events", () => {
       branch,
       after.map((e) => `data/events/${e.id}.json`),
       before.map(eventFile),
-      [...after.map(eventFile), ...cited.map(sourceFile)],
+      after.map(eventFile),
+      cited,
       (sha, path) => {
         const found = examined.find((e) => path === `data/events/${e.id}.json`);
         return sha === HEAD && found ? JSON.stringify(found) : null;
@@ -353,7 +349,8 @@ describe("relationships", () => {
       branch,
       rs.map((r) => `data/relationships/${r.id}.json`),
       rs.map(file),
-      [...rs.map((r) => file(edit(r))), ...sources.map(sourceFile)],
+      rs.map((r) => file(edit(r))),
+      sources,
       (_sha, path) => rs.map(file).find((f) => `data/${f.path}` === path)?.text ?? null,
       () => [],
     );

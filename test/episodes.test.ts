@@ -4,7 +4,7 @@ import {
   readEpisodeRegistry,
   validateEpisodeRegistry,
 } from "../src/editorial/episodes.ts";
-import type { Dataset } from "../src/model/index.ts";
+import type { Dataset, Source } from "../src/model/index.ts";
 import { hiddenPersons, namesAny } from "../src/persons/gate.ts";
 import {
   acquisitionDay,
@@ -102,7 +102,17 @@ describe("public dossiers", () => {
       ["2026-12-25", 2, 0],
     ]);
     const event = dossier.phases[0]?.event;
-    if (event) expect(acquisitionDay({ ...event, sources: ["WEB-EXT-075"] }, model)).toBeNull();
+    if (!event) throw new Error("missing phase");
+    // The answer comes from the receipt only: a source without one has no day.
+    const day = (receipts: Source["receipts"]) => {
+      const source = model.source("WEB-EXT-075");
+      if (!source) throw new Error("missing source");
+      const only = { ...model, source: () => ({ ...source, receipts }) };
+      return acquisitionDay({ ...event, sources: [source.id] }, only);
+    };
+    expect(day(undefined)).toBeNull();
+    const receipt = { url: "https://example.org/a", acquired_on: "2026-12-30" };
+    expect(day([receipt] as Source["receipts"])).toBe("2026-12-30");
   });
 
   it("has no page with fewer than two public phases and drops what rests on a withheld source", () => {

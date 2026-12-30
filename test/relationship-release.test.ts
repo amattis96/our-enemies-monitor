@@ -465,10 +465,8 @@ describe("transition", () => {
       o.branch ?? branch,
       o.touched ?? [`data/${path}`],
       before ? [file(before)] : [],
-      [
-        ...(after ? [file(after)] : []),
-        ...(o.sources ?? grouped).map((s) => file(s, `sources/${s.id}.json`, "sources")),
-      ],
+      after ? [file(after)] : [],
+      o.sources ?? grouped,
       () => (o.blob === undefined ? (before ? file(before).text : null) : o.blob),
       () => o.withheld ?? [],
     );
@@ -533,6 +531,7 @@ describe("transition", () => {
       [],
       [],
       [file(verified, "entities/ZZORG.json", "entities")],
+      [],
       () => null,
       () => [],
     );

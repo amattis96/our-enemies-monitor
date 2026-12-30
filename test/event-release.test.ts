@@ -121,15 +121,10 @@ const file = (e: Event) => ({
   collection: "events" as const,
   text: JSON.stringify(e),
 });
-const sourceFile = (s: Source) => ({
-  path: `sources/${s.id}.json`,
-  collection: "sources" as const,
-  text: JSON.stringify(s),
-});
 describe("event-only release", () => {
   it("requires a bound single-record transition", () => {
     const check = (e: Event, ref = branch, blob = file(original).text, cited = sources) =>
-      releaseFlags(ref, [path], [file(original)], [file(e), ...cited.map(sourceFile)], () => blob);
+      releaseFlags(ref, [path], [file(original)], [file(e)], cited, () => blob);
     expect(check(next)).toEqual([]);
     const flag = (id: string, publisher: string) =>
       check(
@@ -159,7 +154,7 @@ describe("event-only release", () => {
       return copy;
     };
     const check = (from: Event, to: Event | null) =>
-      releaseFlags("agent/x", [path], [file(from)], to ? [file(to)] : [], () => null);
+      releaseFlags("agent/x", [path], [file(from)], to ? [file(to)] : [], [], () => null);
     const english = translate(next);
     expect(check(next, english)).toEqual([]);
     expect(check(next, null)).toHaveLength(1);

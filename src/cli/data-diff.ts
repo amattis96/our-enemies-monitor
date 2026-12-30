@@ -129,11 +129,19 @@ function run(): { markdown: string; failed: boolean } {
     ...controlPlaneFlags(changes),
     ...report.flags,
     ...batchFlags(branch, touched, released),
-    ...releaseFlags(branch, touched, before, after, atAncestor, {
+    ...releaseFlags(branch, touched, before, after, dataset.sources, atAncestor, {
       persons: personIndex(dataset),
       withheld,
     }),
-    ...relationshipReleaseFlags(branch, touched, before, after, atAncestor, withheld),
+    ...relationshipReleaseFlags(
+      branch,
+      touched,
+      before,
+      after,
+      dataset.sources,
+      atAncestor,
+      withheld,
+    ),
     ...diffArticles(articlesBefore, articlesAfter, { reviewedRecords }),
     ...articleReleaseFlags(
       branch,

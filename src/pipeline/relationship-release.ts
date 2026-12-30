@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { type Dataset, Relationship, releaseNote, Source } from "../model/index.ts";
+import { type Dataset, Relationship, releaseNote, type Source } from "../model/index.ts";
 import { type PersonIndex, personIndex } from "../persons/signals.ts";
 import { releaseBatch } from "./batch-release.ts";
 import type { Flag } from "./diff.ts";
@@ -121,6 +121,7 @@ const statusOf = (file: DataFile): unknown => JSON.parse(file.text).review?.stat
 
 /**
  * Transition rules, checked on the diff. None can be waived.
+ * `before` and `after` hold changed records only; `allSources` is the whole register.
  * `withheld` returns the reasons why the released record is still not public.
  */
 export function relationshipReleaseFlags(
@@ -128,6 +129,7 @@ export function relationshipReleaseFlags(
   touched: readonly string[],
   before: readonly DataFile[],
   after: readonly DataFile[],
+  allSources: readonly Source[],
   at: (sha: string, path: string) => string | null,
   withheld: (id: string) => readonly string[],
 ): Flag[] {
@@ -151,12 +153,7 @@ export function relationshipReleaseFlags(
     );
   }
 
-  const sources = new Map(
-    after
-      .filter((f) => f.collection === "sources")
-      .map((f) => Source.parse(JSON.parse(f.text)))
-      .map((s) => [s.id, s]),
-  );
+  const sources = new Map(allSources.map((s) => [s.id, s]));
   let released = false;
   for (const file of after) {
     if (settled.has(file.path) || statusOf(file) !== "ai_verified") continue;

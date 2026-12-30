@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { Event, type Relationship, releaseNote, Source } from "../model/index.ts";
+import { Event, type Relationship, releaseNote, type Source } from "../model/index.ts";
 import { type PersonIndex, possibleNames } from "../persons/signals.ts";
 import { releaseBatch } from "./batch-release.ts";
 import type { Flag } from "./diff.ts";
@@ -138,12 +138,16 @@ export type EventReleaseContext = {
   withheld: (id: string) => readonly string[];
 };
 
-/** Transition rules, checked on the diff. A batch branch needs `context`. */
+/**
+ * Transition rules, checked on the diff. A batch branch needs `context`.
+ * `before` and `after` hold changed records only; `allSources` is the whole register.
+ */
 export function releaseFlags(
   branch: string,
   touched: string[],
   before: DataFile[],
   after: DataFile[],
+  allSources: readonly Source[],
   at: (sha: string, path: string) => string | null,
   context?: EventReleaseContext,
 ): Flag[] {
@@ -203,12 +207,7 @@ export function releaseFlags(
       : null;
   };
 
-  const sources = new Map(
-    after
-      .filter((f) => f.collection === "sources")
-      .map((f) => Source.parse(JSON.parse(f.text)))
-      .map((s) => [s.id, s]),
-  );
+  const sources = new Map(allSources.map((s) => [s.id, s]));
   const flags: Flag[] = [];
   let released = false;
   for (const file of after) {
