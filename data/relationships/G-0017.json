@@ -4,10 +4,10 @@
   "predicate": "FINANZIA_SCHEMA_GILL_SECONDO_REPORTAGE",
   "object": "VOL",
   "predicate_mapping": {
-    "canonical_predicate": "FUNDED",
+    "canonical_predicate": null,
     "inverted": false,
     "mapping_version": "1.1.0",
-    "unmapped_reason": null
+    "unmapped_reason": "no_faithful_predicate"
   },
   "relation_class": "financial",
   "evidence_level": "E3",

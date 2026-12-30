@@ -3,12 +3,6 @@
   "subject": "EU",
   "predicate": "HA_RISTRETTO_ESPORTAZIONI_VERSO",
   "object": "RUMIC",
-  "predicate_mapping": {
-    "canonical_predicate": null,
-    "inverted": false,
-    "mapping_version": "1.1.0",
-    "unmapped_reason": "no_faithful_predicate"
-  },
   "relation_class": "trade",
   "evidence_level": "E1",
   "evidence_status": "documented",

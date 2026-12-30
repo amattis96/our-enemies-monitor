@@ -4,10 +4,10 @@
   "predicate": "LOBBYING_A_FAVORE",
   "object": "YANUKOVYCH",
   "predicate_mapping": {
-    "canonical_predicate": "POLITICALLY_SUPPORTED",
+    "canonical_predicate": null,
     "inverted": false,
     "mapping_version": "1.1.0",
-    "unmapped_reason": null
+    "unmapped_reason": "no_faithful_predicate"
   },
   "relation_class": "influence",
   "evidence_level": "E1",

@@ -4,10 +4,10 @@
   "predicate": "CAPO_ESECUTIVO_2025_2026",
   "object": "US",
   "predicate_mapping": {
-    "canonical_predicate": "CONTROLLED",
+    "canonical_predicate": null,
     "inverted": false,
     "mapping_version": "1.1.0",
-    "unmapped_reason": null
+    "unmapped_reason": "no_faithful_predicate"
   },
   "relation_class": "governance",
   "evidence_level": "E1",
