@@ -137,7 +137,8 @@ src/
   statistics/          Observational pilot, adapters, sequential/spatial/experimental methods, Data Readiness Gate, backtesting & scenarios (PK-33..PK-38)
   cli/                 Entry points used by package scripts
 packages/
-  mcp/                 Read-only MCP server exposing public projection tools (PK-22)
+  mcp/                 Read-only MCP server exposing public projection tools (PK-22): 14 tools,
+                       stdio or loopback HTTP; same IDs as site and exports (programme-mcp.test.ts)
 test/                  Vitest suites; fixtures/ holds hand-authored test inputs
                        (Fonte_10.proposals.json, a faithful subset of PR #3)
 web/                   Astro portal

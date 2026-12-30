@@ -221,6 +221,8 @@ describe("an ai_verified relationship or entity stays withheld", () => {
       get_relations: [{ node_id: entityId }, { limit: 50 }],
       get_evidence: [{ id: relationshipId }, { id: entityId }],
       find_paths: [{ from: entityId, to: "RU" }],
+      get_counterevidence: [{ id: relationshipId }, { id: entityId }, { id: "RU" }],
+      compare_dates: [{ from: "2026-01-01", to: "2026-12-31", limit: 100 }],
     };
     for (const tool of MCP_TOOLS) {
       for (const args of byId[tool.name] ?? [{}]) {
