@@ -210,3 +210,19 @@ export function formatMeasure(measure: Measure, lang: Language): string {
 export function countryName(code: string, lang: Language): string {
   return new Intl.DisplayNames([lang], { type: "region" }).of(code) ?? code;
 }
+
+/**
+ * The whole sentences that fit the 40-word lead of AGENTS.md (Item 92), and what follows.
+ * Nothing is cut or reworded: a longer first sentence stays whole.
+ */
+export function splitLead(text: string, lang: Language, maxWords = 40): [string, string] {
+  const sentences = [...new Intl.Segmenter(lang, { granularity: "sentence" }).segment(text)];
+  let end = 0;
+  for (const { segment, index } of sentences) {
+    const next = index + segment.length;
+    const words = text.slice(0, next).split(/\s+/).filter(Boolean).length;
+    if (end > 0 && words > maxWords) break;
+    end = next;
+  }
+  return [text.slice(0, end).trim(), text.slice(end).trim()];
+}

@@ -192,7 +192,7 @@ export function buildArticlesIndex(
 ) {
   return {
     export_version: exportVersion,
-    note: "Editorial analyses, not canonical records. Only articles that pass the publication gate (human-reviewed, every linked record and source public, not a demo fixture) are listed. Paths are relative to the site root.",
+    note: "Editorial analyses, not canonical records. Only articles that pass the publication gate (human-reviewed or AI-verified, every linked record and source public, not a demo fixture) are listed: `review_status` says which, and `ai_verified` means that no person reviewed the article. Paths are relative to the site root.",
     articles: publicArticles(articles, published).map((article) => ({
       id: article.id,
       title: article.title,
