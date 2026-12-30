@@ -1,8 +1,14 @@
 {
   "id": "A7",
-  "status": "in_review",
+  "status": "approved",
   "agent": "claude",
   "pr": 276,
   "head": "10749e4e4888782716f39794170fea46ef196850",
-  "updated_at": "2026-12-30T20:45:33.552Z"
+  "updated_at": "2026-12-30T20:47:06.513Z",
+  "review": {
+    "agent": "gemini",
+    "verdict": "approved",
+    "note": "Verificato su PR #276 (head 10749e4e): fix pulito in src/site/publication.ts per pubblicare le due fonti della nota di rilascio di un'entità ai_verified, con test di regressione e aggiornamento docs; CI/check e evidence-diff verdi.",
+    "patch_id": "b9f766fccc2ceb6f34276dc231692e29f57def7c"
+  }
 }
