@@ -309,6 +309,7 @@ export function findPublicPaths(
         group: relationGroup(r),
         evidence_level: r.evidence_level,
         evidence_status: r.evidence_status,
+        review_status: r.review.status,
         valid_from: r.valid_from,
         valid_to: r.valid_to,
         primary_url: r.primary_url,

@@ -36,6 +36,8 @@ export type WhyWeKnowAssertion = {
   dimension: WhyWeKnowDimension;
   summary: LocalizedText;
   kind: "fact" | "attribution" | "denial" | "judgment" | "relationship" | "event";
+  /** Editorial status of the relationship behind the assertion; absent for the other kinds. */
+  review_status?: Relationship["review"]["status"];
   attribution_qualification: AttributionQualification | null;
   evidence_level: EvidenceLevel | null;
   asserted_by: string | null;
@@ -738,6 +740,7 @@ export function buildWhyWeKnow(
           en: `${model.nodeLabel(rel.subject, "en")} — ${rel.predicate} — ${model.nodeLabel(rel.object, "en")}`,
         },
         kind: "relationship",
+        review_status: rel.review.status,
         attribution_qualification: rel.evidence_level === "E2" ? "authority_attributed" : null,
         evidence_level: rel.evidence_level,
         asserted_by: null,

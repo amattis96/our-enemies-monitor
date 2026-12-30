@@ -8,6 +8,7 @@ import {
   type PublicForbiddenInference,
 } from "../../../src/site/inferences.ts";
 import { assetHref } from "../lib/links.ts";
+import AiNotice from "./AiNotice.astro";
 import NodeLink from "./NodeLink.astro";
 import T from "./T.astro";
 
@@ -57,7 +58,8 @@ const pending =
                 <NodeLink id={step.subject} lang={lang} />{" "}
                 <span class="mono text-xs text-muted">{step.relationship}</span>{" "}
                 <span lang="it">{formatPredicate(step.predicate)}</span>{" "}
-                <NodeLink id={step.object} lang={lang} />
+                <NodeLink id={step.object} lang={lang} />{" "}
+                <AiNotice status={step.review_status} lang={lang} />
                 {step.interrupts_composition && (
                   <>
                     {" "}

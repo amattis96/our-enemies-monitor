@@ -7,6 +7,7 @@ import type {
   Review,
   Source,
 } from "../model/index.ts";
+import { REVIEW_STATUS_LABELS } from "./format.ts";
 import type { ReadModel } from "./read-model.ts";
 
 export type MarkdownCollection = "events" | "entities" | "hypotheses" | "sources" | "exposures";
@@ -50,6 +51,9 @@ function reviewCaveat(review: Review): string {
   }
   if (review.status === "reviewed") {
     return "Human-reviewed record (`reviewed`).";
+  }
+  if (review.status === "ai_verified") {
+    return `${REVIEW_STATUS_LABELS.ai_verified.en} (\`ai_verified\`).`;
   }
   return `Review status: \`${review.status}\`.`;
 }
@@ -171,9 +175,10 @@ export function entityMarkdown(entity: Entity, model: ReadModel): string {
   if (unrestricted.length > 0) {
     lines.push("## Unrestricted Relationships", "");
     for (const r of unrestricted) {
+      const reviewSuffix = r.review.status === "ai_verified" ? ` — ${reviewCaveat(r.review)}` : "";
       const caveatSuffix = r.caveat ? ` — Caveat: ${r.caveat.it}` : "";
       lines.push(
-        `- \`${r.id}\`: \`${r.subject}\` ${r.predicate} \`${r.object}\` (${r.evidence_level}/${r.evidence_status})${caveatSuffix}`,
+        `- \`${r.id}\`: \`${r.subject}\` ${r.predicate} \`${r.object}\` (${r.evidence_level}/${r.evidence_status})${reviewSuffix}${caveatSuffix}`,
       );
     }
     lines.push("");
