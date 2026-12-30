@@ -32,6 +32,25 @@ describe("committed data", () => {
 });
 
 describe("validator", () => {
+  it("lists the released records that have no English yet", () => {
+    const released = readDataFiles().find(
+      (f) => f.path.startsWith("events/") && f.text.includes('"status": "ai_verified"'),
+    );
+    if (!released) throw new Error("no released event");
+    const record = JSON.parse(released.text);
+    for (const text of [record.title, record.description, record.geography, record.evidence_note])
+      if (text) delete text.en;
+    delete record.review.translations;
+    const files = readDataFiles().map((f) =>
+      f.path === released.path ? { ...f, text: serializeRecord(record) } : f,
+    );
+    const listed = validateDataFiles(files).issues.find((i) =>
+      i.message.includes("released record(s) without English"),
+    );
+    expect(listed?.severity).toBe("warning");
+    expect(listed?.message).toContain(record.id);
+  });
+
   it("rejects dangling references", () => {
     const errors = errorsAfter("relationships/G-0001.json", (r) => {
       r.object = "NOPE";
