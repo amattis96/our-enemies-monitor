@@ -10,6 +10,15 @@
   "urls": [
     "https://transport.ec.europa.eu/node/4454?prefLang=en"
   ],
+  "receipts": [
+    {
+      "url": "https://transport.ec.europa.eu/node/4454?prefLang=en",
+      "acquired_on": "2026-12-30",
+      "sha256": "4e74cf5a6dd134480a237009fbb94d108b5bbc2511d0a5217e7013cfafb69f20",
+      "size_bytes": 101115,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
   "review": {
     "status": "needs_review",

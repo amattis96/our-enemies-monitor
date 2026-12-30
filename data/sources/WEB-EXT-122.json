@@ -10,7 +10,18 @@
   "urls": [
     "https://home.treasury.gov/news/press-releases/jy0941"
   ],
+  "receipts": [
+    {
+      "url": "https://home.treasury.gov/news/press-releases/jy0941",
+      "acquired_on": "2026-12-30",
+      "sha256": "408e3b2e031a38ff3a92e0c1441d474a86984ea38bfeeed104ba10ff0ebe6894",
+      "size_bytes": 69915,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on home.treasury.gov ('Treasury Sanctions Iranian Ministry of Intelligence and Minister for Malign Cyber Activities | U.S. Department of the Tr').",
   "review": {
     "status": "needs_review",
     "notes": [

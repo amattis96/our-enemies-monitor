@@ -9,7 +9,18 @@
   "urls": [
     "https://www.ema.europa.eu/en/news/cyberattack-european-medicines-agency"
   ],
+  "receipts": [
+    {
+      "url": "https://www.ema.europa.eu/en/news/cyberattack-european-medicines-agency",
+      "acquired_on": "2026-12-30",
+      "sha256": "494ecf668a861567536cecdec6bf810906d5d074957a7221ba2d49c4bfd4c665",
+      "size_bytes": 52850,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official institutional publication reopened on ema.europa.eu ('Cyberattack on the European Medicines Agency | European Medicines Agency (EMA)').",
   "review": {
     "status": "needs_review",
     "notes": [

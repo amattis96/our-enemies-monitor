@@ -10,7 +10,18 @@
   "urls": [
     "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/"
   ],
+  "receipts": [
+    {
+      "url": "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/",
+      "acquired_on": "2026-12-30",
+      "sha256": "95588e8ddd98cd85e745854e8fd43e1d487e2218088c7a97fba0a56bae06e262",
+      "size_bytes": 169321,
+      "last_checked": "2026-12-30"
+    }
+  ],
   "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Original forensic research report reopened on citizenlab.ca ('Espionage Against the European Parliament: Member of Committee Investigating Spyware Hacked with Pegasus - The Citizen L').",
   "review": {
     "status": "needs_review",
     "notes": [
