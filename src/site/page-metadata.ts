@@ -1,6 +1,7 @@
 import type { Entity, Event, Hypothesis, Language, Source } from "../model/index.ts";
 import { ENTITY_KIND_LABELS, formatPartialDate, SOURCE_TYPE_LABELS } from "./format.ts";
 import { choose, textOf } from "./i18n.ts";
+import type { ReadModel } from "./read-model.ts";
 import { EVIDENCE_SHORT } from "./visual.ts";
 
 /**
@@ -34,19 +35,25 @@ export function documentTitle(title: string, siteName: string = SITE_NAME): stri
 }
 
 /**
- * Person profiles stay public but out of search engines (owner decision): the
- * page carries `noindex` and is left out of the sitemap. `pnpm check:seo`
- * verifies the result on the built site.
+ * A person profile stays out of search engines (`noindex`, no sitemap entry)
+ * until every public statement on the person has passed the person guard and
+ * is indexable: one open, favourable or unchecked status is enough to exclude
+ * the page. `pnpm check:seo` verifies the result on the built site.
  */
-export function isSearchExcluded(entity: Pick<Entity, "kind">): boolean {
-  return entity.kind === "person";
+export function isSearchExcluded(
+  entity: Pick<Entity, "id" | "kind">,
+  model: Pick<ReadModel, "personIndexable">,
+): boolean {
+  return entity.kind === "person" && !model.personIndexable(entity.id);
 }
 
 /** Whether a page path inside the site (language prefix allowed) is an excluded profile. */
 export function searchExcludedPages(
-  entities: readonly Pick<Entity, "id" | "kind">[],
+  model: Pick<ReadModel, "dataset" | "personIndexable">,
 ): (sitePath: string) => boolean {
-  const ids = new Set(entities.filter(isSearchExcluded).map((entity) => entity.id));
+  const ids = new Set(
+    model.dataset.entities.filter((e) => isSearchExcluded(e, model)).map((entity) => entity.id),
+  );
   return (sitePath) => {
     const segments = sitePath.split("/").filter(Boolean);
     if (segments[0] === "en") segments.shift();
