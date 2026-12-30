@@ -1,0 +1,47 @@
+{
+  "id": "EXT-120",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-29",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Finlandia: autorizzato l'acquisto di radar anti-drone da circa 80 milioni di euro"
+  },
+  "description": {
+    "it": "Il 29 dicembre il ministro della Difesa finlandese Antti Häkkänen ha autorizzato le Forze di difesa ad acquisire un sistema radar per il contrasto ai velivoli senza pilota, fornito dall'olandese Robin Radar Systems B.V., per un valore contrattuale di circa 80 milioni di euro IVA esclusa."
+  },
+  "category": null,
+  "themes": [
+    "eu_nato_response",
+    "armed_conflict"
+  ],
+  "geography": {
+    "it": "Finlandia, Paesi Bassi"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato del Ministero della Difesa finlandese (pubblicato il 29 dicembre, in inglese il 30 dicembre) e resoconto di Yle (29 dicembre)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Finnish Ministry of Defence",
+  "url": "https://www.defmin.fi/en/-/minister-of-defence-hakkanen-finland-will-procure-counter-drone-radars",
+  "sources": [
+    "S50",
+    "WEB-EXT-484",
+    "WEB-EXT-485"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S50 OEM-20261230-003] OEM-20261230-003 (S50). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-29; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il comunicato non collega l'acquisto a un singolo episodio e non indica tempi di consegna; il nesso con il missile del 23 dicembre non è dichiarato dal Ministero.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
