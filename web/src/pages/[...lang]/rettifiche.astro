@@ -3,6 +3,8 @@ import {
   type CorrectionKind,
   readRetractionRegister,
 } from "../../../../src/retractions/register.ts";
+import { formatPartialDate } from "../../../../src/site/format.ts";
+import { CORRECTION_KIND_LABELS } from "../../../../src/site/home-questions.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/links.ts";
@@ -14,11 +16,6 @@ const c = (it: string, en: string) => choose(lang, it, en);
 const register = readRetractionRegister();
 const activeNotices = register.entries.filter((entry) => entry.public_notice !== null);
 
-const KIND: Record<CorrectionKind, string> = {
-  oem_error: c("Errore nostro", "Our mistake"),
-  external_update: c("Aggiornamento esterno", "Outside update"),
-  method_change: c("Cambio di metodo", "Change of method"),
-};
 const formatDay = (day: string) =>
   new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", {
     dateStyle: "long",
@@ -66,12 +63,12 @@ const GITHUB_ISSUE_URL =
         <div class="grid gap-4 mt-4 max-w-4xl">
           {activeNotices.map((entry) => (
             <article class="card" id={entry.id}>
-              <h3>{KIND[entry.kind]}</h3>
+              <h3>{CORRECTION_KIND_LABELS[entry.kind][lang]}</h3>
               {entry.public_notice && <p class="mt-2">{entry.public_notice[lang] ?? entry.public_notice.it}</p>}
               <p class="meta mt-3">
-                {c("Aperta il", "Opened on")} {formatDay(entry.recorded_at)} ·{" "}
+                {c("Aperta il", "Opened on")} {formatPartialDate(entry.recorded_at.slice(0, 10), lang)} ·{" "}
                 {entry.resolved_at
-                  ? `${c("chiusa il", "closed on")} ${formatDay(entry.resolved_at)}`
+                  ? `${c("chiusa il", "closed on")} ${formatPartialDate(entry.resolved_at.slice(0, 10), lang)}`
                   : c("ancora aperta", "still open")}
               </p>
             </article>
