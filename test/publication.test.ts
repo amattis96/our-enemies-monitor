@@ -165,7 +165,7 @@ describe("B05 hypothesis projection and withheld registry", () => {
         report.dataset.hypotheses.some((h) => h.id === id),
       ),
     ).toBe(true);
-    expect(report.dataset.hypotheses).toHaveLength(22);
+    expect(report.dataset.hypotheses).toHaveLength(20);
     expect(report.dataset.hypotheses.find((h) => h.id === "H19")?.events).toEqual([]);
     expect(report.dataset.hypotheses.find((h) => h.id === "H20")?.events).toEqual([]);
     // Counts derive from the actual withheld records. Subsequent M6 ingests

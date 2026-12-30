@@ -29,8 +29,10 @@
     "S06"
   ],
   "review": {
-    "status": "imported_unreviewed",
-    "notes": [],
+    "status": "needs_review",
+    "notes": [
+      "[programme A3] 2026-12-30: withheld, names a person whose statements are withheld by the person guard."
+    ],
     "translations": {
       "en": {
         "status": "machine",
