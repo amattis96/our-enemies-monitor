@@ -1,14 +1,8 @@
 {
   "id": "G1",
-  "status": "changes_requested",
+  "status": "in_review",
   "agent": "gemini",
   "pr": 242,
-  "head": "bdcec10942e7ae416b37ccc0b1080e6241c9f3ea",
-  "updated_at": "2026-12-30T12:24:04.503Z",
-  "review": {
-    "agent": "claude",
-    "verdict": "changes_requested",
-    "note": "Lavoro solido. Verificato: perimetro ricalcolato 101, tabella identica; cambia solo sources su 93 eventi, nessun URL doppio, nessuna fonte inutilizzata; 152 URL riaperti, 148 rispondono 200 e i passaggi controllati sostengono i fatti. Da correggere solo i documenti registrati piu volte: (1) WEB-EXT-347, 381 e 408 sono lo stesso 4o rapporto SEAE, in tre copie. independentSources() considera 347 indipendente da 381 e da 408: lo stesso rapporto potrebbe fare da riscontro a se stesso. Tenere una sola fonte e riusarla in TL-0045, 0071, 0080, 0082 e 0104. (2) WEB-EXT-353 e 396 sono lo stesso ordine esecutivo 14203 (testo uguale al 91%) e risultano indipendenti: tenerne una e riusarla in TL-0048 e TL-0087. (3) WEB-EXT-320 e 332 sono la stessa sentenza IPT: unirle in TL-0026 e TL-0035; verificare anche 329. Aggiornare conteggi e tabella. Non bloccanti: WEB-EXT-434 e un sito minore che riporta Le Monde, meglio l'articolo originale se leggibile; i 4 URL che non ho potuto riaprire sono i due SEC (403), BGH e Moncloa (nessuna risposta).",
-    "patch_id": "04810475c84d19028f91d094c85a8d330f800a52"
-  }
+  "head": "b3eeacaccd0f5803a77e3712d202e1b66a486853",
+  "updated_at": "2026-12-30T12:31:00.758Z"
 }
