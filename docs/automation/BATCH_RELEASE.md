@@ -53,4 +53,4 @@ AI-Release: lane=A; record=<ID>; proposer=<provider>/<model>; verifier=<provider
 
 After the release a record is frozen, except for a first complete `machine` English translation in a later PR. To withdraw it use the retraction register.
 
-This route ends with the delegation: when Z1 closes, or on 31 January 2027.
+This route closed on 30 December 2026 with the delegation (job Z1). The code still recognises the branches so that past releases stay verifiable; a new batch needs a new owner decision.
