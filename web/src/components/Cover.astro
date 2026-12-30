@@ -9,7 +9,9 @@ interface Props {
 }
 const { article, class: className } = Astro.props;
 const { ground, shapes } = buildCover(article);
-const paint = (accent?: boolean) => (accent ? "var(--cover-accent)" : "currentColor");
+type Shape = (typeof shapes)[number];
+const paint = ({ accent, ground: paper }: Shape) =>
+  paper ? "var(--cover-ground)" : accent ? "var(--cover-accent)" : "currentColor";
 ---
 
 <svg class:list={["cover", `cover-${ground}`, className]} viewBox={`0 0 ${COVER_SIZE.width} ${COVER_SIZE.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -18,8 +20,8 @@ const paint = (accent?: boolean) => (accent ? "var(--cover-accent)" : "currentCo
       <path
         d={s.d}
         opacity={Math.round(s.opacity * 100) / 100}
-        fill={s.stroke ? "none" : paint(s.accent)}
-        stroke={s.stroke ? paint(s.accent) : undefined}
+        fill={s.stroke ? "none" : paint(s)}
+        stroke={s.stroke ? paint(s) : undefined}
         stroke-width={s.stroke}
         stroke-linejoin={s.stroke ? "round" : undefined}
       />
