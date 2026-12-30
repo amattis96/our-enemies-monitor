@@ -3,6 +3,12 @@
   "subject": "AP",
   "predicate": "PROIETTA_CONTROLLO",
   "object": "EXT-020",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "political",
   "evidence_level": "E3",
   "evidence_status": "corroborated",

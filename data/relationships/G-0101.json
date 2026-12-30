@@ -3,6 +3,12 @@
   "subject": "CN",
   "predicate": "COERCIZIONE_COMMERCIALE_CONTESTATA_UE",
   "object": "LITHCOERCION",
+  "predicate_mapping": {
+    "canonical_predicate": "TARGETED",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "trade",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
@@ -10,6 +16,7 @@
     "TL-0027"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://policy.trade.ec.europa.eu/enforcement-and-protection/dispute-settlement/wto-dispute-settlement/wto-disputes-cases-involving-eu/wtds610-china-measures-concerning-trade-goods-and-services_en",
   "caveat": null,

@@ -3,6 +3,12 @@
   "subject": "EXT-035",
   "predicate": "RIGUARDA_VULNERABILITA_DI_SISTEMI_IN",
   "object": "COLDCHAIN",
+  "predicate_mapping": {
+    "canonical_predicate": "ABOUT",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "technical",
   "evidence_level": "E1",
   "evidence_status": "documented",
