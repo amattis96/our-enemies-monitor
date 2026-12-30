@@ -1,6 +1,7 @@
 import { readInferenceRegistry } from "../../../src/editorial/inferences.ts";
 import type { Article } from "../../../src/model/index.ts";
 import { articleBacklinks, loadPublishedArticles } from "../../../src/site/articles.ts";
+import { type CountryPage, countryPages } from "../../../src/site/countries.ts";
 import {
   buildManifest,
   type ExportFile,
@@ -53,6 +54,14 @@ export function getInferenceAudit(): CounterInferenceAudit {
 export function getTraces(): Trace[] {
   traces ??= buildTraces(readInferenceRegistry(), getModel(), getInferenceAudit());
   return traces;
+}
+
+let countries: CountryPage[] | undefined;
+
+/** Pages of the 27 EU member states, computed once per build. */
+export function getCountries(): CountryPage[] {
+  countries ??= countryPages(getModel());
+  return countries;
 }
 
 let exported: { files: ExportFile[]; manifest: Manifest } | undefined;

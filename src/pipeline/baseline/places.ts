@@ -75,6 +75,38 @@ export const GEOGRAPHY_TOKEN_PLACES: Record<string, string[]> = {
   web: [],
 };
 
+/** The 27 EU member states, with the same ISO codes as `places` (Greece is GR, not EL). */
+export const EU_MEMBER_STATES = [
+  "AT",
+  "BE",
+  "BG",
+  "CY",
+  "CZ",
+  "DE",
+  "DK",
+  "EE",
+  "ES",
+  "FI",
+  "FR",
+  "GR",
+  "HR",
+  "HU",
+  "IE",
+  "IT",
+  "LT",
+  "LU",
+  "LV",
+  "MT",
+  "NL",
+  "PL",
+  "PT",
+  "RO",
+  "SE",
+  "SI",
+  "SK",
+] as const;
+export type EuMemberState = (typeof EU_MEMBER_STATES)[number];
+
 export function placesOf(geography: string | null, id: string): string[] {
   if (!geography) return [];
   const codes = geography.split("/").flatMap((token) => {
