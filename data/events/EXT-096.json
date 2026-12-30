@@ -1,7 +1,7 @@
 {
   "id": "EXT-096",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-14",
     "end": null,
@@ -36,12 +36,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S39 OEM-20261227-393] OEM-20261227-393 (S39). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-14; the date is that of the conduct.",
       "Contrary evidence and uncertainty: È la prosecuzione di un fermo, non una seconda intercettazione o una confisca. Le prime due fonti riportano lo stesso atto. Le stime governative sulle perdite economiche non sono incluse.",
-      "Sidecar note: DEC26-EVT-032. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-032. Targeted recovery only. No cutoff advancement.",
+      "AI-Release: record=EXT-096; proposer=google/gemini-4-neon-medium; verifier=anthropic/claude-opus-5-6; reviewed_head=c674523350fffada81f74701c93ce2aab6891688; date=2026-12-30; primary=WEB-EXT-259; crosscheck=WEB-EXT-261; risk=ordinary; basis=Reopened UK Parliament Hansard statement (WEB-EXT-259), DfT release (WEB-EXT-260) and PortNews report (WEB-EXT-261), all HTTP 200, confirming continued detention of tanker Smyrtos; limits=Administrative maritime detention confirmed to Parliament without published judicial adjudication on cargo ownership or final forfeiture"
     ]
   },
   "provenance": []
