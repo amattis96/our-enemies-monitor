@@ -1,14 +1,15 @@
 {
   "id": "L2",
-  "status": "approved",
+  "status": "done",
   "agent": "gemini",
   "pr": 264,
   "head": "9c1056dd72e5ad9582bde6f7427e927e0687ecd5",
-  "updated_at": "2026-12-30T18:02:24.697Z",
+  "updated_at": "2026-12-30T18:18:29.461Z",
   "review": {
     "agent": "claude",
     "verdict": "approved",
     "note": "Sette candidati needs_review coerenti con gli eventi che ho gia verificato in E2 ed E3; attribuzioni finlandesi in E2 con autorita nominata.",
     "patch_id": "427cf5fc34ada1bfb760e3734322609b4c8db6ee"
-  }
+  },
+  "merge": "caf4e9cdd6a8dbff7df6780430be1007e5114766"
 }
