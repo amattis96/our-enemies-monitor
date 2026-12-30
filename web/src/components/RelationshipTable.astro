@@ -7,13 +7,13 @@ import {
 } from "../../../src/site/format.ts";
 import { ui } from "../../../src/site/i18n.ts";
 import { relationGroup } from "../../../src/site/read-model.ts";
-import { RELATION_GROUP_COLOR, RELATION_GROUP_ICON } from "../../../src/site/visual.ts";
 import { getModel } from "../lib/model.ts";
 import AiNotice from "./AiNotice.astro";
 import EvidenceStamp from "./EvidenceStamp.astro";
 import Icon from "./Icon.astro";
 import NodeLink from "./NodeLink.astro";
 import PersonNotices from "./PersonNotices.astro";
+import RelationMark from "./RelationMark.astro";
 import SourceRefs from "./SourceRefs.astro";
 import StatusLabel from "./StatusLabel.astro";
 import T from "./T.astro";
@@ -64,8 +64,7 @@ const t = ui(lang);
                     <span class="rel-predicate" lang="it">{formatPredicate(r.predicate)}</span>
                   </span>
                   <span class="rel-group">
-                    <span class="dot" style={`background:${RELATION_GROUP_COLOR[group]}`} />
-                    <Icon name={RELATION_GROUP_ICON[group]} />
+                    <RelationMark group={group} />
                     {RELATION_GROUP_LABELS[group][lang]} · {EVIDENCE_STATUS_LABELS[r.evidence_status][lang]}
                   </span>
                   <AiNotice status={r.review.status} lang={lang} record={r} />

@@ -9,27 +9,35 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid var(--caution);
-  border-radius: var(--radius-1);
-  background: var(--caution-wash);
-  color: var(--caution);
+  color: var(--ink-2);
   font: 600 var(--text-micro) / 1.2 var(--font-mono);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
 }
 
-.lab-subnav,
-.lab-tabs {
-  display: flex;
-  gap: var(--space-2);
-  margin: var(--space-4) calc(-1 * var(--gutter)) 0;
-  padding: 3px var(--gutter);
-  overflow-x: auto;
-  scrollbar-width: none;
+/* Same segmented control as the archive tabs; the views wrap on a phone. */
+.lab-subnav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  width: fit-content;
+  margin-top: var(--space-5);
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  background: var(--paper-sunken);
+}
+
+@media (min-width: 640px) {
+  .lab-subnav {
+    display: flex;
+  }
 }
 
 .lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-top: var(--space-5);
 }
 
@@ -38,6 +46,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
+  justify-content: center;
   min-height: 2.5rem;
   padding: 0 1rem;
   border: 1px solid var(--rule);
@@ -55,11 +64,22 @@
   color: var(--ink);
 }
 
-.lab-subnav a[aria-current="page"],
+.lab-subnav a {
+  border-color: transparent;
+  border-radius: var(--radius-2);
+  background: none;
+}
+
+.lab-subnav a[aria-current="page"] {
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .lab-tab[aria-selected="true"] {
   border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper-sunken);
+  color: var(--ink);
 }
 
 .lab-panel {
@@ -100,6 +120,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
+}
+
+.lab-card > .lab-card-header:last-child {
+  margin-top: auto;
 }
 
 .lab-code {

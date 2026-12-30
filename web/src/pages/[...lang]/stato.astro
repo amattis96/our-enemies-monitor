@@ -83,7 +83,7 @@ const runLabel = (task: string) => {
     )}
   </p>
 
-  <section class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 max-w-4xl">
+  <section class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
     <div class="card">
       <p class="meta">{c("Lacune di ricerca", "Research gaps")}</p>
       <p class="figure-number">{register ? gaps.length : c("n.d.", "n/a")}</p>
@@ -112,7 +112,7 @@ const runLabel = (task: string) => {
             "Outcome of the Task A search for each day, Rome time. A gap stays a gap: later searches may still find the events of that day, but its own search was not completed.",
           )}
         </p>
-        <div class="table-wrap mt-4 max-w-4xl">
+        <div class="table-wrap mt-4">
           <table>
             <thead>
               <tr>
@@ -142,7 +142,7 @@ const runLabel = (task: string) => {
         </p>
       </>
     ) : (
-      <div class="notice max-w-3xl mt-4">
+      <div class="notice mt-4">
         {c(
           "Registro della consegna non disponibile in questa versione del sito: le lacune non sono state contate.",
           "Delivery register not available in this build of the site: gaps were not counted.",
@@ -201,7 +201,7 @@ const runLabel = (task: string) => {
       <a href={href("privacy/", lang)}>{c("Come funzionano i controlli", "How the checks work")}</a>.
     </p>
     {queue.items.length > 0 && (
-      <div class="table-wrap mt-4 max-w-4xl">
+      <div class="table-wrap mt-4">
         <table>
           <thead>
             <tr>

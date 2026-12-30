@@ -104,18 +104,24 @@ body {
 }
 .primary-nav a {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.55rem 0.6rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  min-width: 4.25rem;
+  padding: 0.4rem 0.5rem 0.45rem;
   border-radius: var(--radius-2);
   color: var(--ink-2);
-  font: 500 var(--text-sm) / 1 var(--font-sans);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
   transition:
     background-color var(--dur-fast) var(--ease-standard),
     color var(--dur-fast) var(--ease-standard);
+}
+.primary-nav a .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--tone);
 }
 .primary-nav a:hover {
   color: var(--ink);
@@ -221,12 +227,6 @@ body {
     display: block;
   }
   .menu-button {
-    display: none;
-  }
-}
-/* The longer English labels need the icons' room until the header is wide enough. */
-@media (min-width: 73.75rem) and (max-width: 85.9375rem) {
-  .primary-nav a svg {
     display: none;
   }
 }
@@ -607,6 +607,13 @@ dialog.palette[open] {
   .hero-text {
     max-width: min(36rem, 56%);
   }
+  /* Smaller on tablets, so that no word runs over the dial. */
+  @media (max-width: 63.99rem) {
+    .hero-art {
+      right: -8.5rem;
+      width: 30rem;
+    }
+  }
   .hero-facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-grid);
@@ -686,10 +693,6 @@ dialog.palette[open] {
 .footer-group a:hover .icon,
 .footer-group a:focus-visible .icon {
   color: var(--accent);
-}
-.footer-group a:hover span {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .footer-bar {
   max-width: var(--page-wide);

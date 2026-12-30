@@ -30,7 +30,7 @@ const LOOK = {
           <ul class={q.id === "recent" ? "rows" : `answers answers-${q.id}`}>
             {q.answers.map((a) => (
               <li>
-                <a href={href(a.path, lang)}>
+                <a class="answer" href={href(a.path, lang)}>
                   {q.id === "recent" ? (
                     <>
                       <Icon name={a.icon ?? "nav-timeline"} />
@@ -113,7 +113,7 @@ const LOOK = {
     text-decoration: none;
   }
   .answers a:hover .answer-text {
-    text-decoration: underline;
+    color: var(--accent);
   }
   .answers-dependencies {
     gap: var(--space-5);
