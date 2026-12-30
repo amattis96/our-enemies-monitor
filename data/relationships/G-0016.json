@@ -3,6 +3,12 @@
   "subject": "VOL",
   "predicate": "COLLEGAMENTO_POLITICO_MEDIATICO",
   "object": "MED",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "political",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
@@ -10,6 +16,7 @@
     "TL-0015"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.judiciary.uk/wp-content/uploads/2025/11/R-v-Nathan-Gill.pdf",
   "caveat": {
@@ -34,7 +41,7 @@
       "minor_or_relative": false,
       "checked_at": "2026-12-30",
       "proposer": "anthropic/claude-opus-5-6",
-      "verifier": null,
+      "verifier": "google/gemini-4-neon-medium",
       "objection": "none"
     },
     {

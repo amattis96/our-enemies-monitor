@@ -3,6 +3,12 @@
   "subject": "GRU",
   "predicate": "E_INDICATO_DALLA_SICUREZZA_ESTONE_COME_MANDANTE_DI",
   "object": "EXT-041",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_TO",
+    "inverted": true,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
   "relation_class": "intelligence",
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
@@ -10,6 +16,7 @@
     "EXT-041"
   ],
   "valid_from": null,
+  "valid_from_absence": "dated_by_event",
   "valid_to": null,
   "primary_url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-estonias-rapid-and-decisive-action-makes-it-increasingly-difficult",
   "caveat": {

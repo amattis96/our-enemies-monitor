@@ -3,11 +3,18 @@
   "subject": "US",
   "predicate": "USO_MILITARE_BASI",
   "object": "RAFFAIR",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
   "relation_class": "infrastructure",
   "evidence_level": "E3",
   "evidence_status": "corroborated",
   "events": [],
   "valid_from": null,
+  "valid_from_absence": "not_stated_by_source",
   "valid_to": null,
   "primary_url": "https://www.reuters.com/world/uk/uk-police-re-arrest-pair-suspicion-helping-iranian-intelligence-over-raf-2026-10-20/",
   "caveat": {
