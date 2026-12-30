@@ -1,14 +1,15 @@
 {
   "id": "A2A",
-  "status": "approved",
+  "status": "done",
   "agent": "claude",
   "pr": 235,
   "head": "e7aa5b332140efb3a80c986f43c8e1531026002f",
-  "updated_at": "2026-12-30T12:02:46.689Z",
+  "updated_at": "2026-12-30T12:07:16.490Z",
   "review": {
     "agent": "gemini",
     "verdict": "approved",
     "note": "Independent review on exact HEAD e7aa5b332140efb3a80c986f43c8e1531026002f (PR #235). Verified A2A scope, Lanes A/C protocol and closed Lane B across relationship-release.ts, signals.ts, publication.ts, gateway.ts, validate.ts, data-diff.ts, auto-merge.ts, inferences.ts, query/MCP and site/export labels. Ran relationship-release (72), ai-verified-withheld (10) and packages (19) suites plus 5 adversarial bypass probes (same-provider/cross-labeled/risk/semicolon notes, sibling derived_from sources, disguised person/empty person_claims/caveat.en person mention, withheld ID leak sweep across exports/CSV/STIX/SituationRoom/MCP, and reviewed-translation freeze bypass): all passed/blocked as required. CI check and evidence-diff green on exact HEAD.",
     "patch_id": "c1e5fcc6692a78085d7f7725236ca6fb7e90d525"
-  }
+  },
+  "merge": "dd00117954510556c15f0190af74170d4d979cb7"
 }
