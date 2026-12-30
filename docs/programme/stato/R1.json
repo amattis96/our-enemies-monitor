@@ -1,8 +1,14 @@
 {
   "id": "R1",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 260,
   "head": "2bc30f152480feb70986f92b8d1a76a90a5f1a59",
-  "updated_at": "2026-12-30T17:45:48.911Z"
+  "updated_at": "2026-12-30T17:59:15.446Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Allineamento degli otto Paesi confermato su Brussels Times (dichiarazione del 23 dicembre) e AdriaDefense. Solo archivio e candidato needs_review.",
+    "patch_id": "639487a498f0607eab199664c96c75897e01a112"
+  }
 }
