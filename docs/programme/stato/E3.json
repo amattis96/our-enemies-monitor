@@ -1,8 +1,14 @@
 {
   "id": "E3",
-  "status": "in_review",
+  "status": "approved",
   "agent": "gemini",
   "pr": 256,
   "head": "13d256dc9b2c9b69e12215745320c8157cea8263",
-  "updated_at": "2026-12-30T17:40:49.102Z"
+  "updated_at": "2026-12-30T17:55:55.270Z",
+  "review": {
+    "agent": "claude",
+    "verdict": "approved",
+    "note": "Fonti riaperte per EXT-100, 102, 115 e comunicato TP-UTVA per 113: confermati. Washington Post, DFAE e AP rifiutano il mio client: 113 e 114 riscontrati su altre testate con la ricerca (AP ripubblicata, Euronews, CNN).",
+    "patch_id": "5817f8f175620a062d0da424a61764ff9b921825"
+  }
 }
