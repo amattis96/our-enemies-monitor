@@ -53,6 +53,15 @@ export function readsAsPersonName(name: string): boolean {
   );
 }
 
+/**
+ * Runs of capitalised words that may be personal names, for a reviewer to read.
+ * Many are places or bodies: a prompt, never a reason to refuse or to accept.
+ */
+export function possibleNames(text: string): string[] {
+  const runs = text.match(/\p{Lu}[\p{L}\p{M}'’-]+(?:\s+\p{Lu}[\p{L}\p{M}'’-]+)+/gu) ?? [];
+  return [...new Set(runs)].filter(readsAsPersonName);
+}
+
 const fold = (text: string) => text.normalize("NFKD").replace(/\p{M}/gu, "");
 
 /** Full names and surnames of the persons already in the graph. */

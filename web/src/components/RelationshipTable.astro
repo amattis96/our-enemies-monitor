@@ -67,7 +67,7 @@ const t = ui(lang);
                     <Icon name={RELATION_GROUP_ICON[group]} />
                     {RELATION_GROUP_LABELS[group][lang]} · {EVIDENCE_STATUS_LABELS[r.evidence_status][lang]}
                   </span>
-                  <AiNotice status={r.review.status} lang={lang} />
+                  <AiNotice status={r.review.status} lang={lang} record={r} />
                   {r.caveat && <span class="meta italic"><T text={r.caveat} lang={lang} /></span>}
                   {r.primary_url && (
                     <a class="meta" href={r.primary_url} rel="noopener"><Icon name="st-primary" /> {t.primarySource}</a>

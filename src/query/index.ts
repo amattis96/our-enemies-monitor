@@ -23,7 +23,7 @@ import {
 } from "../retractions/policy.ts";
 import { canonicalCounts } from "../site/counts.ts";
 import { exportCommit } from "../site/exports.ts";
-import { REVIEW_STATUS_LABELS } from "../site/format.ts";
+import { REVIEW_STATUS_LABELS, releaseActors } from "../site/format.ts";
 import { EVIDENCE_PLAIN_LABELS, GLOSSARY } from "../site/glossary.ts";
 import { type DataCommit, dataHistory } from "../site/history.ts";
 import {
@@ -124,7 +124,7 @@ export class QueryEngine {
   readonly snapshot: SnapshotInfo;
   readonly maxStalenessSeconds: number;
   private readonly publicIds: Set<string>;
-  private readonly aiVerifiedRelationships: ReadonlySet<string>;
+  private readonly aiVerifiedRelationships: ReadonlyMap<string, string>;
   private readonly pathGrammar: PathGrammar | undefined;
   private readonly casePilot: CasePilot | undefined;
   private readonly discoveryQueue: DiscoveryQueue | undefined;
@@ -143,10 +143,15 @@ export class QueryEngine {
 
     this.model = options.model ?? buildReadModel(this.report.dataset);
     this.publicIds = collectPublicRecordIds(this.report.dataset);
-    this.aiVerifiedRelationships = new Set(
+    this.aiVerifiedRelationships = new Map(
       this.model.dataset.relationships
         .filter((r) => r.review.status === "ai_verified")
-        .map((r) => r.id),
+        .map((r) => {
+          const [label, actors] = [REVIEW_STATUS_LABELS.ai_verified, releaseActors(r)];
+          const text = (lang: "it" | "en") =>
+            actors ? `${label[lang]}. ${actors[lang]}` : label[lang];
+          return [r.id, `${text("it")} / ${text("en")}`];
+        }),
     );
     this.audit = options.audit ?? counterInferenceAudit(readInferenceRegistry(), this.model);
     this.snapshot = options.snapshot ?? loadDefaultSnapshotInfo();
@@ -209,13 +214,10 @@ export class QueryEngine {
     const staleness = this.checkStaleness();
     const caveats: QueryCaveat[] = [
       STANDARD_CORPUS_CAVEAT,
-      ...[...new Set(canonicalIds)]
-        .filter((id) => this.aiVerifiedRelationships.has(id))
-        .map((id) => ({
-          code: "ai_verified",
-          text: `${REVIEW_STATUS_LABELS.ai_verified.it} / ${REVIEW_STATUS_LABELS.ai_verified.en}`,
-          record_id: id,
-        })),
+      ...[...new Set(canonicalIds)].flatMap((id) => {
+        const text = this.aiVerifiedRelationships.get(id);
+        return text ? [{ code: "ai_verified", text, record_id: id }] : [];
+      }),
       ...extraCaveats,
     ];
     if (staleness.stale && staleness.warning) {

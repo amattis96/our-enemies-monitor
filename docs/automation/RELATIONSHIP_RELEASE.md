@@ -36,10 +36,10 @@ A kind and name that match the original baseline row are trusted. Doubt counts a
 
 ## Note
 
-One line, added last to `review.notes`:
+One line, added last to `review.notes`. It is the [note shared by all AI releases](BATCH_RELEASE.md#note):
 
 ```text
-AI-Relationship: lane=A; record=G-NNNN; proposer=<provider>/<model>; verifier=<provider>/<model>; reviewed_head=<40 lowercase hex>; date=YYYY-MM-DD; primary=<source ID>; crosscheck=<source ID>; authority=<E2 only>; risk=ordinary; basis=<at least 30 characters>; limits=<at least 20 characters>
+AI-Release: lane=A; record=G-NNNN; proposer=<provider>/<model>; verifier=<provider>/<model>; reviewed_head=<40 lowercase hex>; date=YYYY-MM-DD; primary=<source ID>; crosscheck=<source ID>; authority=<E2 only>; risk=ordinary; basis=<at least 30 characters>; limits=<at least 20 characters>
 ```
 
 - Omit `authority=...; ` for E1.
@@ -50,7 +50,7 @@ AI-Relationship: lane=A; record=G-NNNN; proposer=<provider>/<model>; verifier=<p
 
 ## Steps
 
-1. **Propose:** on `agent/publish-G-NNNN`, change only `data/relationships/G-NNNN.json`: `needs_review` becomes `ai_verified` and the note is added. A missing second source or a wrong text needs its own earlier PR.
+1. **Propose:** on `agent/publish-G-NNNN`, or up to 25 records on a [batch branch](BATCH_RELEASE.md), change only `data/relationships/G-NNNN.json`: `needs_review` becomes `ai_verified` and the note is added. A missing second source or a wrong text needs its own earlier PR.
 2. **Verify:** the second provider, in a separate execution, reopens both sources and looks for contrary evidence. Contested responsibility is not ordinary risk: stop.
 3. **Merge:** `auto-merge.yml` takes it under the [usual conditions](AUTO_MERGE.md), Task C handoff included.
 4. **Check** the label on the entity page, in the export and through MCP.
