@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "KOUL",
+      "role": "victim_or_target",
+      "legal_status": "not_applicable",
+      "asserted_by": "The Citizen Lab (University of Toronto, Report #194)",
+      "link_origin": "source_stated",
+      "basis": "independent_reporting",
+      "independent_origins": 0,
+      "act_date": "2026-07-03",
+      "act_wording": null,
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S00",

@@ -16,6 +16,48 @@
     "it": "Lo afferma il Consiglio dell'Unione europea nel regolamento di esecuzione (UE) 2024/1493 del 27 maggio 2024: attribuisce a Viktor Medvedchuk la direzione e il controllo delle attività di Artem Marchevskyi e di Voice of Europe. È una sanzione amministrativa, non una condanna penale, e non dimostra un controllo su Marchevskyi al di fuori di quelle attività. Entrambi risultano ancora nell'elenco UE, prorogato fino al 22 settembre 2029. Al 29 dicembre 2026 non abbiamo trovato smentite specifiche né sentenze di annullamento.",
     "en": "This is stated by the Council of the European Union in Implementing Regulation (EU) 2024/1493 of 27 May 2024, which attributes to Viktor Medvedchuk the direction and control of the activities of Artem Marchevskyi and Voice of Europe. It is an administrative sanction, not a criminal conviction, and does not show control over Marchevskyi outside those activities. Both are still on the EU list, extended until 22 September 2029. As of 29 December 2026 we found no specific denial and no annulment ruling."
   },
+  "person_claims": [
+    {
+      "id": "MED",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "Consiglio dell'Unione europea",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2024-05-27",
+      "act_wording": "Regolamento di esecuzione (UE) 2024/1493 del Consiglio: direzione e controllo delle attività nocive di Marchevskyi e Voice of Europe e controllo di organi di informazione ucraini tramite associati, tra cui Artem Marchevskyi",
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    },
+    {
+      "id": "MAR",
+      "role": "designated",
+      "legal_status": "designation_active",
+      "asserted_by": "Consiglio dell'Unione europea",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2024-05-27",
+      "act_wording": "Regolamento di esecuzione (UE) 2024/1493 del Consiglio: direzione e controllo delle attività nocive di Marchevskyi e Voice of Europe e controllo di organi di informazione ucraini tramite associati, tra cui Artem Marchevskyi",
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "S00"

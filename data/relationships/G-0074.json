@@ -14,6 +14,28 @@
     "it": "Controllo di voto documentato dal prospetto di SpaceX depositato presso la SEC l'11 giugno 2026, circa l'82,4% dei diritti di voto: non dimostra un controllo sugli altri investitori o su singole operazioni, né condotte illecite.",
     "en": "Voting control documented in SpaceX's prospectus filed with the SEC on 11 June 2026, about 82.4% of voting rights: it does not show control over other investors or individual operations, or unlawful conduct."
   },
+  "person_claims": [
+    {
+      "id": "MUSK",
+      "role": "public_function",
+      "legal_status": "not_applicable",
+      "asserted_by": "Space Exploration Technologies Corp. (prospetto SEC Form 424(b)(4), 11 giugno 2026)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2026-06-11",
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "S04"

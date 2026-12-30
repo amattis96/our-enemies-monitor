@@ -16,6 +16,28 @@
     "it": "Relazione di presenza/ruolo rispetto al record cronologico. Non inferisce di per sé coordinamento con altri attori.",
     "en": "Presence/role relationship with respect to the chronological record. It does not by itself infer coordination with other actors."
   },
+  "person_claims": [
+    {
+      "id": "JIANG",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Oberlandesgericht Dresden (Az. 4 St 1/25) / Bundesgerichtshof (Az. 3 StR 210/26)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2026-10-14",
+      "act_wording": "Geheimdienstliche Agententätigkeit in einem besonders schweren Fall (§ 99 StGB) — 4 anni e 9 mesi di reclusione, sentenza definitiva (rechtskräftig) dopo rigetto della Revision (BGH 3 StR 210/26)",
+      "jurisdiction": "DE",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S06",
     "S01"

@@ -13,28 +13,28 @@
     "non_media_policy": "Think tank, ONG, laboratori accademici, riviste scientifiche, basi dati civiche e comunicati aziendali primari ricevono type='sconosciuto' con qualificazione esplicita in notes."
   },
   "summary": {
-    "total_source_files": 528,
-    "sources_with_publisher": 481,
+    "total_source_files": 529,
+    "sources_with_publisher": 482,
     "sources_without_publisher": 47,
-    "unique_raw_publishers": 295,
-    "registered_raw_publishers": 233,
-    "unregistered_raw_publishers": 62,
-    "sources_with_unregistered_publisher": 71,
-    "normalized_entries": 147,
+    "unique_raw_publishers": 296,
+    "registered_raw_publishers": 235,
+    "unregistered_raw_publishers": 61,
+    "sources_with_unregistered_publisher": 70,
+    "normalized_entries": 148,
     "entries_by_ownership_status": {
-      "verified": 72,
+      "verified": 73,
       "institutional": 73,
       "unknown": 2
     },
-    "known_owner_entries": 145,
+    "known_owner_entries": 146,
     "unknown_owner_entries": 2,
     "entries_with_ownership_date": 28,
-    "entries_without_ownership_date": 119,
+    "entries_without_ownership_date": 120,
     "entries_by_type": {
       "testata": 55,
       "agenzia": 9,
       "istituzione": 73,
-      "sconosciuto": 10
+      "sconosciuto": 11
     },
     "shared_owner_groups_count": 12,
     "reprise_sources_count": 31,
@@ -561,6 +561,19 @@
       "checked_at": "2026-12-29",
       "source_ids": ["WEB-EXT-289", "WEB-EXT-296"],
       "notes": "Agenzia di stampa statale turca (Anadolu Ajansı T.A.Ş.): Ministero del Tesoro e delle Finanze turco detiene ~47,75% e diritti di usufrutto legali sulle quote proprie (~50,07%); finanziata tramite la Direzione delle Comunicazioni della Presidenza turca."
+    },
+    {
+      "id": "afd",
+      "normalized_name": "Alternative für Deutschland (AfD)",
+      "raw_publishers": ["Alternative für Deutschland (AfD)"],
+      "owner_group": "Alternative für Deutschland",
+      "ownership_status": "verified",
+      "type": "sconosciuto",
+      "ownership_source": "https://www.afd.de/impressum/",
+      "ownership_date": null,
+      "checked_at": "2026-12-30",
+      "source_ids": ["WEB-EXT-390"],
+      "notes": "Partito politico tedesco: pubblica in proprio. Vale come fonte su sé stesso."
     },
     {
       "id": "ansa",
@@ -2159,7 +2172,8 @@
         "Reuters via Euronext",
         "Reuters via Internazionale",
         "Reuters via Investing.com",
-        "Reuters via MarineLink"
+        "Reuters via MarineLink",
+        "Reuters via The Star"
       ],
       "owner_group": "Thomson Reuters",
       "ownership_status": "verified",

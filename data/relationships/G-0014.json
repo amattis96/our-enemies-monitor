@@ -17,6 +17,48 @@
     "it": "~£40.000, attività 2018-19, condanna 2025",
     "en": "~£40,000, activity 2018-19, conviction 2025"
   },
+  "person_claims": [
+    {
+      "id": "VOL",
+      "role": "institutionally_attributed",
+      "legal_status": "not_applicable",
+      "asserted_by": "Central Criminal Court (Old Bailey — R v Nathan Gill, 21 novembre 2025)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": null,
+      "act_wording": null,
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": null,
+      "objection": "none"
+    },
+    {
+      "id": "GILL",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "Central Criminal Court (Old Bailey — R v Nathan Gill, 21 novembre 2025)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": "R v Nathan Gill (sentencing remarks, 21 novembre 2025): condanna definitiva di Nathan Gill per otto capi di corruzione (Bribery Act 2010, s. 2) su fatti non contestati che indicano Oleg Voloshyn come 'architect of these bribes'; Oleg Voloshyn non è imputato né condannato in questo processo britannico",
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

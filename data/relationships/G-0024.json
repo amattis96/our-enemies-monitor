@@ -16,6 +16,28 @@
     "it": "Mandante Yanukovych; nessuna catena Cremlino documentata",
     "en": "Yanukovych as principal; no Kremlin chain documented"
   },
+  "person_claims": [
+    {
+      "id": "MANAFORT",
+      "role": "judicial_subject",
+      "legal_status": "convicted_final",
+      "asserted_by": "U.S. District Court for the District of Columbia (U.S. v. Manafort, Case 1:17-cr-00201-ABJ, Doc. 423)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2018-09-14",
+      "act_wording": "Statement of the Offenses and Other Acts (Case 1:17-cr-00201-ABJ, Doc. 423, 14 settembre 2018): ammissione di colpevolezza per cospirazione contro gli Stati Uniti (FARA/riciclaggio) con organizzazione segreta dell'Hapsburg Group (2011–2014) a favore dell'Ucraina; grazia presidenziale piena e incondizionata concessa il 23 dicembre 2020",
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "recorded",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01"
   ],

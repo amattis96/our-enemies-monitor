@@ -16,6 +16,48 @@
     "it": "Reporting Euronews su atti processuali: distinguere questo schema dalla rete VoE",
     "en": "Euronews reporting on court records: distinguish this scheme from the VoE network"
   },
+  "person_claims": [
+    {
+      "id": "MED",
+      "role": "institutionally_attributed",
+      "legal_status": "not_applicable",
+      "asserted_by": "Central Criminal Court (Old Bailey — motivi della sentenza R v Nathan Gill, 21 novembre 2025; attualmente il record cita Euronews, HTTP 406)",
+      "link_origin": "source_stated",
+      "basis": "press_only",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": null,
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    },
+    {
+      "id": "VOL",
+      "role": "institutionally_attributed",
+      "legal_status": "not_applicable",
+      "asserted_by": "Central Criminal Court (Old Bailey — motivi della sentenza R v Nathan Gill, 21 novembre 2025; attualmente il record cita Euronews, HTTP 406)",
+      "link_origin": "source_stated",
+      "basis": "press_only",
+      "independent_origins": 1,
+      "act_date": "2025-11-21",
+      "act_wording": null,
+      "jurisdiction": "GB",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "WEB"

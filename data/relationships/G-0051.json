@@ -16,6 +16,28 @@
     "it": "Operatore mandante non identificato",
     "en": "Instructing operator not identified"
   },
+  "person_claims": [
+    {
+      "id": "KOUL",
+      "role": "victim_or_target",
+      "legal_status": "not_applicable",
+      "asserted_by": "The Citizen Lab (University of Toronto, Report #194)",
+      "link_origin": "source_stated",
+      "basis": "independent_reporting",
+      "independent_origins": 0,
+      "act_date": "2026-07-03",
+      "act_wording": null,
+      "jurisdiction": "EU",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S00",
     "S04",

@@ -16,6 +16,28 @@
     "it": "Controllo indiretto documentato dai depositi di SpaceX presso la SEC (prospetto dell'11 giugno 2026 e relazione trimestrale firmata il 22 ottobre 2026): Musk controlla SpaceX, che dal 2 febbraio 2026 possiede xAI, che dal 28 marzo 2025 possiede X Holdings. Non è una proprietà diretta rimasta invariata dal 2022 e non dimostra un controllo politico né condotte illecite.",
     "en": "Indirect control documented in SpaceX's SEC filings (prospectus of 11 June 2026 and quarterly report signed on 22 October 2026): Musk controls SpaceX, which has owned xAI since 2 February 2026, which has owned X Holdings since 28 March 2025. This is not direct ownership unchanged since 2022, and it does not show political control or unlawful conduct."
   },
+  "person_claims": [
+    {
+      "id": "MUSK",
+      "role": "public_function",
+      "legal_status": "not_applicable",
+      "asserted_by": "Space Exploration Technologies Corp. (Form 10-Q SEC, 22 ottobre 2026; Form 424(b)(4) SEC, 11 giugno 2026)",
+      "link_origin": "source_stated",
+      "basis": "official_act",
+      "independent_origins": 1,
+      "act_date": "2026-10-22",
+      "act_wording": null,
+      "jurisdiction": "US",
+      "identity": "confirmed",
+      "name_as_published": true,
+      "denial": "none_found",
+      "minor_or_relative": false,
+      "checked_at": "2026-12-30",
+      "proposer": "google/gemini-4-neon-medium",
+      "verifier": "anthropic/claude-opus-5-6",
+      "objection": "none"
+    }
+  ],
   "sources": [
     "S01",
     "S04"
