@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Romania: annuncio di nuovi tentativi di sabotaggio sventati"
+    "it": "Romania: annuncio di nuovi tentativi di sabotaggio sventati",
+    "en": "Romania: announcement of new foiled sabotage attempts"
   },
   "description": {
-    "it": "Il 17 dicembre le autorità rumene hanno annunciato nuovi tentativi di sabotaggio prevenuti contro obiettivi militari, industriali ed energetici, attribuendone il coordinamento a soggetti operanti dalla Russia."
+    "it": "Il 17 dicembre le autorità rumene hanno annunciato nuovi tentativi di sabotaggio prevenuti contro obiettivi militari, industriali ed energetici, attribuendone il coordinamento a soggetti operanti dalla Russia.",
+    "en": "On 17 December, Romanian authorities announced new prevented sabotage attempts against military, industrial and energy targets, attributing their coordination to actors operating from Russia."
   },
   "category": null,
   "themes": [
@@ -20,11 +22,13 @@
     "energy"
   ],
   "geography": {
-    "it": "Romania"
+    "it": "Romania",
+    "en": "Romania"
   },
   "places": [],
   "evidence_note": {
-    "it": "Comunicato congiunto SRI e riscontro AP del 17 dicembre."
+    "it": "Comunicato congiunto SRI e riscontro AP del 17 dicembre.",
+    "en": "Joint SRI statement and AP corroboration of 17 December."
   },
   "evidence_level": "E2",
   "publisher": "Serviciul Român de Informații",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: AP conferma la dichiarazione, non autonomamente le responsabilità. Indagini in corso. Secondo AP, Mosca ha negato il proprio coinvolgimento nell’incendio di Brașov e ha più volte respinto le accuse di sabotaggio in Europa; nessuna replica specifica individuata.",
       "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-177; crosscheck=WEB-EXT-178; risk=ordinary; basis=Verified 17 Dec 2026 Romanian SRI announcement of foiled sabotage plots against defense and energy sectors corroborated by Associated Press (ABC News), distinct owner groups in publishers.v1.json; limits=AP confirms the official statement rather than independent attribution; investigations remain ongoing and Moscow generally denies sabotage allegations."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "42b6875f153158f5",
+        "target_hash": "ec91fc03c173f549"
+      }
+    }
   },
   "provenance": []
 }
