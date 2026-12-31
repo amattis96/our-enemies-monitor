@@ -1,0 +1,49 @@
+{
+  "id": "EXT-121",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-30",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Italia: vertice a Palazzo Chigi sull'aumento degli attacchi cyber (1.422 incidenti tra ottobre e dicembre 2026)"
+  },
+  "description": {
+    "it": "Il 30 dicembre 2026 si è tenuta a Palazzo Chigi una riunione presieduta dal Sottosegretario Alfredo Mantovano con i vertici di ACN, DIS e delle Agenzie di intelligence. Il comunicato governativo segnala 1.422 incidenti cyber con impatto confermato tra il 1º ottobre e il 28 dicembre 2026 (contro 137 nello stesso periodo del 2025) e 101 tra il 23 e il 28 dicembre (contro 6 nel 2025). Lo sfruttamento di vulnerabilità è salito dal 7,1% al 60,6% dei casi, con un contributo attribuito all'uso di intelligenza artificiale, anche «agentica». Tra i settori più esposti figurano banche, assicurazioni, energia, telecomunicazioni e fornitori IT del comparto finanziario."
+  },
+  "category": null,
+  "themes": [
+    "cyber",
+    "infrastructure_space",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Italia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato ufficiale del Governo italiano (governo.it, 30 dicembre 2026), resoconto ANSA/Teleborsa (30 dicembre 2026) e articolo Decode39 (30 dicembre 2026), tutti riaperti HTTP 200 il 31 dicembre 2026."
+  },
+  "evidence_level": "E2",
+  "publisher": "Governo italiano",
+  "url": "https://www.governo.it/it/articolo/attacchi-cyber-ai-danni-di-soggetti-pubblici-e-privati-riunione-palazzo-chigi/33382",
+  "sources": [
+    "S51",
+    "WEB-EXT-486",
+    "WEB-EXT-487",
+    "WEB-EXT-488"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S51 OEM-20261231-001] OEM-20261231-001 (S51). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-30; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il comunicato non attribuisce gli attacchi a uno Stato o a un gruppo specifico, non pubblica l'elenco dei singoli incidenti né distingue tra criminalità informatica e operazioni ostili di matrice statale.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
