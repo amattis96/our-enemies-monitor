@@ -162,6 +162,7 @@ describe("article covers: the subject", () => {
     expect(subject("Attacchi alle infrastrutture energetiche", "Finestre di tregua")).toBe(
       "energy",
     );
+    expect(subject("Resilienza cibernetica e divario nell'attribuzione")).toBe("maze");
     // A vote in a parliament is not an election.
     expect(subject("Dazi", "Il voto del Congresso e il voto in aula")).toBe("trade");
     // The title weighs more.

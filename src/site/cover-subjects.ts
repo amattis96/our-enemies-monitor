@@ -78,7 +78,7 @@ const SUBJECTS = {
   },
   maze: {
     names:
-      "cyber|ransomware|malware|hacker|(?:attacc[oh]i?|intrusion[ei]|campagna) informatic|apt\\d+|ddos|intrusioni\\b",
+      "cyber|cibernetic|nis2|enisa|ransomware|malware|hacker|(?:attacc[oh]i?|intrusion[ei]|campagna) informatic|apt\\d+|ddos|intrusioni\\b",
     suggests: "informatic",
     themes: ["cyber"],
   },
