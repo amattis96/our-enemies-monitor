@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Il governo israeliano approva una commissione statale d’inchiesta sul 7 ottobre"
+    "it": "Il governo israeliano approva una commissione statale d’inchiesta sul 7 ottobre",
+    "en": "Israeli government approves state commission of inquiry into 7 October"
   },
   "description": {
-    "it": "Il 14 dicembre il governo israeliano ha approvato all’unanimità l’istituzione di una commissione statale d’inchiesta sugli attacchi del 7 ottobre 2023."
+    "it": "Il 14 dicembre il governo israeliano ha approvato all’unanimità l’istituzione di una commissione statale d’inchiesta sugli attacchi del 7 ottobre 2023.",
+    "en": "On 14 December, the Israeli government unanimously approved the establishment of a state commission of inquiry into the 7 October 2023 attacks."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "armed_conflict"
   ],
   "geography": {
-    "it": "Israele"
+    "it": "Israele",
+    "en": "Israel"
   },
   "places": [],
   "evidence_note": {
-    "it": "R01, estratto indicizzato del comunicato del 14 dicembre, e R02, cronaca delle 11:37 consultata nel testo, concordano sul voto."
+    "it": "R01, estratto indicizzato del comunicato del 14 dicembre, e R02, cronaca delle 11:37 consultata nel testo, concordano sul voto.",
+    "en": "R01, indexed excerpt of the 14 December statement, and R02, 11:37 news report consulted in full text, concur on the vote."
   },
   "evidence_level": "E1",
   "publisher": "Ministero degli Esteri israeliano",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: La decisione riguarda l’istituzione della commissione. Non documenta l’avvio delle audizioni o conclusioni sulle responsabilità.",
       "Sidecar note: DEC26-EVT-030. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=3f8cc6f27c9955ba88c233b5da7add8caaedcd91; date=2026-12-31; primary=WEB-EXT-280; crosscheck=WEB-EXT-281; risk=ordinary; basis=Verified official Israeli government release on gov.il (HTTP 200 SPA shell, content confirmed via web search) and corroborated by The Times of Israel (web search, direct curl 403), distinct owner groups in publishers.v1.json; limits=Documents only the cabinet decision approving establishment of the commission; does not establish hearings, findings or responsibility."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "bde48d86e67e0661",
+        "target_hash": "a3baa9142f2abbe0"
+      }
+    }
   },
   "provenance": []
 }

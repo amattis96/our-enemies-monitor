@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Il Consiglio dell’UE annuncia l’adozione del regolamento sui medicinali critici"
+    "it": "Il Consiglio dell’UE annuncia l’adozione del regolamento sui medicinali critici",
+    "en": "Council of the EU announces adoption of the Critical Medicines Act"
   },
   "description": {
-    "it": "In un comunicato dell’11 dicembre il Consiglio dell’UE ha annunciato l’adozione del regolamento sui medicinali critici. Le misure puntano a diversificare le forniture, facilitare gli acquisti comuni e rafforzare la capacità produttiva europea."
+    "it": "In un comunicato dell’11 dicembre il Consiglio dell’UE ha annunciato l’adozione del regolamento sui medicinali critici. Le misure puntano a diversificare le forniture, facilitare gli acquisti comuni e rafforzare la capacità produttiva europea.",
+    "en": "In a press release of 11 December, the Council of the EU announced the adoption of the Critical Medicines Act. The measures aim to diversify supplies, facilitate joint procurement and strengthen European manufacturing capacity."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "R05, data, obiettivi e prossimi passi. R06, corrispondenza dell’11 nel bollettino del 12. R07, data e apertura della nota della Commissione."
+    "it": "R05, data, obiettivi e prossimi passi. R06, corrispondenza dell’11 nel bollettino del 12. R07, data e apertura della nota della Commissione.",
+    "en": "R05, date, objectives and next steps. R06, dispatch of 11 December in the 12 December bulletin. R07, date and opening of the Commission note."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell’Unione europea",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: La data della scheda riguarda il comunicato del Consiglio. Agence Europe colloca l’adozione l’11 dicembre, mentre la nota della Commissione datata 10 la presenta già come avvenuta. Non si fissa il giorno esatto del voto né si afferma l’entrata in vigore.",
       "Sidecar note: DEC26-EVT-021. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=e5b5cc231f4c9483384cbb21e617614012cc904e; date=2026-12-30; primary=WEB-EXT-239; crosscheck=WEB-EXT-240; risk=ordinary; basis=Agence Europe Bulletin no. 14002 (WEB-EXT-240, 2026-12-12, HTTP 200) reports the Council of the EU adopted the Critical Medicines Act on 2026-12-11, corroborated by the European Commission DG SANTE note (WEB-EXT-241, 2026-12-10, HTTP 200) and the Council press release URL (WEB-EXT-239, indexed; direct HTTP 403 WAF). Measures cover supply diversification, joint procurement and EU manufacturing capacity.; limits=Record date is the Council announcement date (2026-12-11); Commission DG SANTE note dated 2026-12-10 already refers to adoption as having occurred. Exact vote day and entry into force are not fixed here. No natural-person claim is made."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "05480e9993c8e7b6",
+        "target_hash": "97afdaef2dce930b"
+      }
+    }
   },
   "provenance": []
 }
