@@ -1,7 +1,7 @@
 {
   "id": "EXT-043",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-14",
     "end": null,
@@ -42,14 +42,15 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S15 OEM-20261116-003] OEM-20261116-003 (S15). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-15; the date is that of the conduct.",
       "Impact claim (E2; WEB-EXT-076, WEB-EXT-077): Il primo ministro rumeno ha qualificato l'episodio come pericolo per la sicurezza della navigazione nel Mar Nero; i danni materiali e l'origine dei droni richiedono accertamenti ulteriori.",
       "Contrary evidence and uncertainty: Nessuna identificazione pubblica conclusiva di chi abbia lanciato i droni; non inferire responsabilità russe dalla sola prossimità al conflitto ucraino.",
       "Sidecar note: Tre navi distinte colpite nell'episodio notturno del 14 novembre; non moltiplicare l'evento in tre attacchi attribuiti a un unico autore.",
-      "Sidecar note: Nessuna attribuzione forense certa dei droni da parte delle autorità rumene nelle fonti consultate."
+      "Sidecar note: Nessuna attribuzione forense certa dei droni da parte delle autorità rumene nelle fonti consultate.",
+      "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-076; crosscheck=WEB-EXT-077; risk=ordinary; basis=Verified 14 Nov 2026 drone strikes on three commercial ships near Sulina canal via Reuters reference and Romanian coverage (Euronews Romania, Digi24, Antena3), distinct owner groups in publishers.v1.json; limits=Documents the incident and official Romanian response only; drone origin and perpetrator attribution are not established."
     ],
     "translations": {
       "en": {
