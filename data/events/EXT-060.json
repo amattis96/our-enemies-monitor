@@ -1,7 +1,7 @@
 {
   "id": "EXT-060",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-17",
     "end": null,
@@ -36,12 +36,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S28 OEM-20261222-001] OEM-20261222-001 (S28). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-17; the date is that of the conduct.",
       "Contrary evidence and uncertainty: AP conferma la dichiarazione, non autonomamente le responsabilità. Indagini in corso. Secondo AP, Mosca ha negato il proprio coinvolgimento nell’incendio di Brașov e ha più volte respinto le accuse di sabotaggio in Europa; nessuna replica specifica individuata.",
-      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-177; crosscheck=WEB-EXT-178; risk=ordinary; basis=Verified 17 Dec 2026 Romanian SRI announcement of foiled sabotage plots against defense and energy sectors corroborated by Associated Press (ABC News), distinct owner groups in publishers.v1.json; limits=AP confirms the official statement rather than independent attribution; investigations remain ongoing and Moscow generally denies sabotage allegations."
     ]
   },
   "provenance": []
