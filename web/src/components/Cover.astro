@@ -1,14 +1,15 @@
 ---
 import { buildCover, COVER_SIZE } from "../../../src/site/cover.ts";
+import { getCovers } from "../lib/model.ts";
 
 // Decorative cover of an article, drawn at build time by src/site/cover.ts
-// from its title and ID. Hidden from assistive technology.
+// from its title, its ID and the covers before it. Hidden from assistive technology.
 interface Props {
   article: Parameters<typeof buildCover>[0];
   class?: string;
 }
 const { article, class: className } = Astro.props;
-const { ground, shapes } = buildCover(article);
+const { ground, shapes, mirrored } = getCovers().get(article.id) ?? buildCover(article);
 type Shape = (typeof shapes)[number];
 const paint = ({ accent, ground: paper }: Shape) =>
   paper ? "var(--cover-ground)" : accent ? "var(--cover-accent)" : "currentColor";
@@ -16,6 +17,7 @@ const paint = ({ accent, ground: paper }: Shape) =>
 
 <svg class:list={["cover", `cover-${ground}`, className]} viewBox={`0 0 ${COVER_SIZE.width} ${COVER_SIZE.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <g class="cover-art">
+    <g transform={mirrored ? `matrix(-1 0 0 1 ${COVER_SIZE.width} 0)` : undefined}>
     {shapes.map((s) => (
       <path
         d={s.d}
@@ -26,5 +28,6 @@ const paint = ({ accent, ground: paper }: Shape) =>
         stroke-linejoin={s.stroke ? "round" : undefined}
       />
     ))}
+    </g>
   </g>
 </svg>
