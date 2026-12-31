@@ -1,0 +1,41 @@
+{
+  "run_id": "C-EXT-20261231T162849Z",
+  "task": "C-EXT",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2026-12-31T16:30:00Z",
+  "started_at": "2026-12-31T16:28:49Z",
+  "finished_at": "2026-12-31T16:32:26Z",
+  "input_commit_sha": "8ef062825f6f21737b1c68215f7d2b4f593304d8",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "December 2026 Russian Foreign Ministry summons of UK and French ambassadors and official dates",
+    "8 December 2026 OFAC Salute Legend and Hao Fan independent corroboration",
+    "23 December 2026 Council statement on third-country alignment with cyber sanctions"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320",
+    "https://apnews.com/article/c606fcae1792b753814ccee4c27555ee",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://bulletin.observer/documents/4082",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://shipanalytics.com/sanctioned-vessels/insights/ofac-2026-12-08",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "The PBS copy and the original Russian MFA URL could not be opened directly. The AP dispatch and the reproduced Russian MFA text were retrieved.",
+      "sensitive": false,
+      "stage": "evidence"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "Rechecked both open release PRs. Exact single-file transitions, original blobs and required checks verified. PR 318 revised evidence block recorded and read back at comment 8259664398. PR 320 retains its evidence block. No event release or correction proposal. GitHub CI and Pages deploy succeeded on input main. Local checks not run. log_delivery: not_configured."
+}
