@@ -6,7 +6,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^ART-(\\d{4}|DEMO-\\d{3})$"
+      "pattern": "^(?:ART-(?:\\d{4}|DEMO-\\d{3})|POL-\\d{4})$"
     },
     "lang": {
       "type": "string",
@@ -19,6 +19,94 @@
     "summary": {
       "type": "string",
       "minLength": 1
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refutation": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "measures": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "measure": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The single measure judged, not the whole policy."
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The goal it is judged against."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why, in one or two sentences, with the decisive figure."
+              },
+              "objection": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The strongest objection and the answer to it."
+              },
+              "alternative": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "measure",
+              "goal",
+              "reason",
+              "objection",
+              "alternative"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "foreign_gain": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "request",
+        "question",
+        "refutation",
+        "measures",
+        "foreign_gain"
+      ],
+      "additionalProperties": false
     },
     "translation": {
       "type": "object",

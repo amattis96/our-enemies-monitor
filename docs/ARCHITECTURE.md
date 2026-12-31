@@ -630,6 +630,15 @@ Markdown natively. `data/` keeps its one-JSON-record-per-file contract, and
   body]))` of the Italian texts, first 16 hex digits (the record convention of
   `src/pipeline/translations.ts`); `target_hash` hashes the English title, summary and trimmed body in the same way. `pnpm articles:hash [ID ...]` prints both; `--write ID ...` updates selected machine translations only. Stale reviewed translations require human review. Hashes detect changes, not semantic fidelity or reviewer identity.
 
+- **Policy dossiers** (`POL-NNNN`, [protocol](POLICY_DOSSIERS.md)): same files, pages and
+  gate, plus the `policy` block of `src/model/policy.ts` (request, question, refutation,
+  one verdict per measure, verification). `src/pipeline/policy-dossier.ts` binds the
+  verification to a SHA-256 fingerprint of both languages and works out its level from
+  the two model names. The policy texts enter both translation hashes.
+- **Figures:** `chart`, `flow` and `numbers` blocks with YAML data in the body, read by
+  `src/pipeline/figures.ts` and drawn as SVG at build time by `src/site/figures.ts` in
+  three widths, with a table and a CSV. Dossiers only.
+
 ### Not yet modeled (by design)
 
 Claims, evidence documents with snapshots/hashes, assessments and
@@ -921,12 +930,13 @@ index per language from `<html lang>`.
 | `/data/` | Open-data downloads with size and SHA-256, format notes, rebuild instructions |
 | `/changes/`, `/changes/<YYYY-MM>/` | Known anomalies, review notes and the latest 20 data commits; one page per month holds the whole Git history |
 | `/search/` | Pagefind UI over pages marked `data-pagefind-body`, per language; every page also has a ⌘K / Ctrl K palette on the Pagefind JS API (the header hint shows ⌘ on Apple platforms and Ctrl elsewhere, from `data-platform` set on `<html>` before paint) |
-| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, public records that cite the same documents (`sharedDocumentRecords`), downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them |
+| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, public records that cite the same documents (`sharedDocumentRecords`), downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them. A policy dossier has its own opening beside the cover, the question with one expandable verdict per measure, an index, figures and, at the end, how it was made; once one is public the list has a filter (`?kind=investigation` or `public_policy`) |
+| `/metodo/politiche/` | Method of the public policy dossiers: steps, verdicts, verification levels and limits |
 
 Language-neutral article downloads: `/articles/<ID>.it.md` and, when
 translated, `/articles/<ID>.en.md` (front matter with ID, language, dates,
 fixture flag, review and translation status and canonical URL; notices; body;
-references and linked records with absolute URLs).
+references and linked records with absolute URLs). Figures of a dossier: `/articles/<ID>-figure-<n>.<lang>.csv`.
 
 Language-neutral endpoints under `/data/v1/`: `graph.json`,
 `hypotheses-graph.json`, `withheld.json`, `index.json` (catalog), `vocabulary.json`
@@ -1093,7 +1103,8 @@ two passes are not separate GitHub approvals or cryptographic signatures.
   when `data/` is unchanged.
   - **Path policy by branch prefix** (`--branch`, from `head_ref`; errors, never
     waivable): `research/**` may only add under `sources/incremental/` and
-    `sources/thematic/` and add or edit (not delete) under `content/articles/`;
+    `sources/thematic/` and add or edit (not delete) `content/articles/ART-*`;
+    `policy/*` only `content/articles/POL-*`, which no other branch may change;
     `agent/ingest-*` only `data/`; `dependabot/github_actions/**` only the
     workflows and `dependabot.yml`; every other branch (other `agent/**`,
     maintainer branches, forks) is unrestricted but gets the strict diff. On

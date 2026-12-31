@@ -137,7 +137,7 @@ const SUBJECTS = {
   },
   money: {
     names:
-      "a7\\b|pagament|prestit|finanziament|fondi\\b|crypto|criptovalut|stablecoin|token|miliard[oi] (?:di euro )?(?:per|all)|corruzion",
+      "a7\\b|pagament|prestit|finanziament|fondi\\b|crypto|criptovalut|stablecoin|token|miliard[oi] (?:di euro )?(?:per|all)|corruzion|pension|cuneo fiscale|legge di bilancio|manovra di bilancio|spesa pubblica|sussid",
     suggests: "miliard|milion[ei]",
     themes: ["finance_sanctions"],
   },
@@ -175,7 +175,7 @@ const SUBJECTS = {
   cloud: { names: "cloud|data cent|centri dati|server\\b|gatekeeper|\\baws\\b|azure" },
   defence: {
     names:
-      "difesa (?!aerea civile|sull|dell.imputat)|interoperabil|riarmo|elicotter|safe\\b|schieramento|awacs|formatori",
+      "difesa (?!aerea civile|sull|dell.imputat)|interoperabil|riarmo|spes[ae] (?:militar|(?:per|in|di) (?:la )?difesa)|elicotter|safe\\b|schieramento|awacs|formatori",
     suggests: "\\bnato\\b|militar|componenti",
   },
   runway: {

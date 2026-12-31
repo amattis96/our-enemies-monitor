@@ -13,6 +13,7 @@ Our Enemies Monitor is an independent, open-source and open-data OSINT (open-sou
 | Section | Content |
 | --- | --- |
 | [Investigations](https://amattis96.github.io/our-enemies-monitor/en/articles/) | Articles in Italian and English, with sources, limits and links to the records |
+| [Public policy](https://amattis96.github.io/our-enemies-monitor/en/metodo/politiche/) | Commissioned dossiers, listed among the investigations, that judge European and national policies measure by measure |
 | [Timeline](https://amattis96.github.io/our-enemies-monitor/en/timeline/) | Events by date, category and evidence level |
 | [Case files](https://amattis96.github.io/our-enemies-monitor/en/fascicoli/) | Events of one episode read together |
 | [Network](https://amattis96.github.io/our-enemies-monitor/en/network/) | Typed and sourced relationships between people, organizations, states and events |
@@ -78,6 +79,12 @@ AI does the research, the writing and the checks, and the site says so. **No rec
 4. **Merge.** Every change is a pull request with an evidence diff and mandatory checks. The [`auto-merge.yml` workflow](docs/automation/AUTO_MERGE.md) merges ordinary research after the review. The owner decides on code, rules and automation.
 5. **Publication.** The [publication gate](docs/ARCHITECTURE.md) applies the same rules to pages, graphs and downloads.
 
+### Public policy dossiers
+
+Europe is also harmed by its own choices. These longer articles (`POL-NNNN`) judge single measures against a stated goal, compare case studies and propose alternatives with their costs. The owner commissions each one: no scheduled task touches them. The request is published with its opinions, next to the neutral question and to what would have disproved it. A separate AI run tries to refute the text, and the page says which model did it. Rules and planned topics: [docs/POLICY_DOSSIERS.md](docs/POLICY_DOSSIERS.md).
+
+### Statuses
+
 `ai_verified` is never a human approval: the site labels it. `reviewed` is kept for what a person has read. The records of the initial corpus appear as provisional until they are checked. Statements about named people need a specific primary source and an exact legal status: the [person guard](docs/automation/PERSON_GUARD.md) decides what is public.
 
 <!-- generated:tasks -->
@@ -108,7 +115,7 @@ Everything published can be downloaded from the [data page](https://amattis96.gi
 | `changes.feed.json` | JSON Feed of the changes |
 | `withheld.json` | Records held back, by ID and generic reason only |
 
-A local read-only [MCP server](packages/mcp/README.md) answers AI tools with the same public data. Four [skills](.claude/skills/) guide AI agents: `oem-data` to read and cite the data, `oem-article` to write an investigation, `oem-event-review` to check an event, `oem-covers` to manage the article covers.
+A local read-only [MCP server](packages/mcp/README.md) answers AI tools with the same public data. Five [skills](.claude/skills/) guide AI agents: `oem-data` to read and cite the data, `oem-article` to write an investigation, `oem-policy` to write a public policy dossier, `oem-event-review` to check an event, `oem-covers` to manage the article covers.
 
 ## Architecture
 

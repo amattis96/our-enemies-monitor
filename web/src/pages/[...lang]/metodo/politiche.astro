@@ -1,0 +1,188 @@
+---
+import { POLICY_VERDICTS, VERIFICATION_METHODS } from "../../../../../src/model/policy.ts";
+import {
+  POLICY_VERDICT_LABELS,
+  VERIFICATION_METHOD_LABELS,
+} from "../../../../../src/site/format.ts";
+import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
+import { POLICY_VERDICT_DEFINITIONS } from "../../../../../src/site/vocabulary.ts";
+import Icon from "../../../components/Icon.astro";
+import Base from "../../../layouts/Base.astro";
+import { href } from "../../../lib/links.ts";
+import "../../../styles/policy.css";
+
+// How the public policy dossiers are commissioned, researched, judged and verified.
+export const getStaticPaths = () => languagePaths();
+const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
+
+const steps = [
+  [
+    c("La richiesta", "The request"),
+    c(
+      "Chi gestisce il progetto sceglie il tema. Può avere un'opinione: resta scritta nel dossier, così il lettore la conosce.",
+      "The project owner chooses the topic. The owner may hold an opinion: it stays written in the dossier, so the reader knows it.",
+    ),
+  ],
+  [
+    c("La domanda", "The question"),
+    c(
+      "La richiesta diventa una domanda neutra. Prima di cercare, si scrive quali risultati smentirebbero la tesi di partenza.",
+      "The request becomes a neutral question. Before the research, the findings that would disprove the starting thesis are written down.",
+    ),
+  ],
+  [
+    c("Le prove", "The evidence"),
+    c(
+      "Prima i dati ufficiali e gli studi pubblicati, poi le analisi di parte, indicate come tali. Le prove contrarie si cercano con lo stesso impegno.",
+      "Official data and published studies come first, then interested analyses, marked as such. Contrary evidence is sought with the same effort.",
+    ),
+  ],
+  [
+    c("Il confronto", "The comparison"),
+    c(
+      "Casi riusciti e falliti in altri paesi, e alternative con costi, coperture e chi ci perde.",
+      "Cases that worked and failed in other countries, and alternatives with costs, funding and who loses.",
+    ),
+  ],
+  [
+    c("Il verdetto", "The verdict"),
+    c(
+      "Uno per ogni misura, rispetto a un obiettivo dichiarato. Se le prove sono nette, il testo lo dice senza attenuarlo.",
+      "One for each measure, against a stated goal. When the evidence is clear, the text says so without softening it.",
+    ),
+  ],
+  [
+    c("La verifica", "The verification"),
+    c(
+      "Una seconda istanza di IA, che non ha scritto il testo, riapre le fonti e prova a smontarlo. Se poi cambia una parola o un numero, la verifica decade.",
+      "A second AI instance, which did not write the text, reopens the sources and tries to disprove it. If a word or a figure changes later, the verification no longer holds.",
+    ),
+  ],
+];
+
+const limits = [
+  c(
+    "I dati dicono quanto costa una scelta, chi la paga e se raggiunge il suo obiettivo. Quale obiettivo conti di più resta una scelta politica: per questo ogni verdetto dichiara il proprio.",
+    "Data say what a choice costs, who pays and whether it reaches its goal. Which goal matters most remains a political choice: this is why every verdict states its own.",
+  ),
+  c(
+    "I motivi di chi decide sono un'affermazione a parte. Parole come «ideologico» o «favore a una lobby» richiedono atti, dichiarazioni o documenti, non solo un cattivo risultato.",
+    "The motives of decision-makers are a separate claim. Words such as “ideological” or “a favour to a lobby” need acts, statements or documents, not just a bad result.",
+  ),
+  c(
+    "Due modelli di IA possono sbagliare allo stesso modo, perché hanno letto in gran parte gli stessi testi. Il loro accordo non è una prova, e nessuna persona approva il testo.",
+    "Two AI models can make the same mistake, because they have largely read the same texts. Their agreement is not evidence, and no person approves the text.",
+  ),
+  c(
+    "Si giudicano le politiche, non le persone. Chi ha deciso è citato solo per atti pubblici e non entra nella rete delle relazioni.",
+    "Policies are judged, not people. Decision-makers are named only for public acts and do not enter the relationship network.",
+  ),
+  c(
+    "Una stima resta una stima: il testo ne indica le ipotesi e l'intervallo.",
+    "An estimate remains an estimate: the text gives its assumptions and range.",
+  ),
+];
+---
+
+<Base
+  title={c("Metodo delle politiche pubbliche", "Public policy method")}
+  lang={lang}
+  description={c(
+    "Come nascono i dossier sulle politiche pubbliche: richiesta, domanda, prove contrarie, verdetti rispetto a un obiettivo e verifica dichiarata.",
+    "How the public policy dossiers are made: request, question, contrary evidence, verdicts against a goal and a declared verification.",
+  )}
+  searchable
+>
+  <header class="page-head">
+    <p class="kicker">{ui(lang).navMethod}</p>
+    <h1>{c("Come nascono i dossier sulle politiche pubbliche", "How the public policy dossiers are made")}</h1>
+    <p class="lede">
+      {c(
+        "Non tutti i danni vengono da fuori. Questi dossier giudicano le scelte dell'Europa e dei suoi Stati con lo stesso metodo delle indagini: fonti, prove contrarie e limiti dichiarati.",
+        "Not all harm comes from outside. These dossiers judge the choices of Europe and its states with the same method as the investigations: sources, contrary evidence and stated limits.",
+      )}
+    </p>
+  </header>
+
+  <section class="band" aria-labelledby="steps">
+    <h2 id="steps" class="section-title">{c("Sei passi", "Six steps")}</h2>
+    <ol class="policy-grid">
+      {steps.map(([title, text], i) => (
+        <li class="card policy-card">
+          <span class="policy-number" aria-hidden="true">{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band" aria-labelledby="verdicts">
+    <h2 id="verdicts" class="section-title">{c("I sei verdetti", "The six verdicts")}</h2>
+    <ul class="policy-grid">
+      {POLICY_VERDICTS.map((verdict) => (
+        <li class="card policy-card">
+          <span class="verdict-mark" data-verdict={verdict}>{POLICY_VERDICT_LABELS[verdict][lang]}</span>
+          <p>{POLICY_VERDICT_DEFINITIONS[verdict][lang]}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="who">
+    <h2 id="who" class="section-title">{c("Chi scrive e chi verifica", "Who writes and who verifies")}</h2>
+    <p class="max-w-3xl">
+      {c(
+        "Ogni dossier è commissionato uno per uno: nessuna attività programmata lo scrive, lo controlla o lo pubblica. La pagina indica i modelli usati e uno di questi tre livelli di verifica:",
+        "Each dossier is commissioned one by one: no scheduled task writes, checks or publishes it. The page names the models used and one of these three levels of verification:",
+      )}
+    </p>
+    <ul class="policy-grid">
+      {VERIFICATION_METHODS.map((method) => (
+        <li class="card policy-card"><p>{VERIFICATION_METHOD_LABELS[method][lang]}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="limits">
+    <h2 id="limits" class="section-title">{c("Che cosa non promettono", "What they do not promise")}</h2>
+    <ul class="policy-grid">
+      {limits.map((text) => <li class="card policy-card"><p>{text}</p></li>)}
+    </ul>
+    <p class="mt-4 flex flex-wrap gap-2">
+      <a class="btn btn-soft" href={href("methodology/", lang)}>{ui(lang).navMethodology} <Icon name="ui-arrow-right" /></a>
+      <a class="btn btn-soft" href={href("rettifiche/", lang)}>{c("Segnala un errore", "Report an error")} <Icon name="ui-arrow-right" /></a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-grid);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .policy-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+  .policy-card > :is(h3, p) {
+    margin: 0;
+  }
+  .policy-card > p {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+  }
+  .policy-number {
+    color: var(--ink-3);
+    font: 600 var(--text-2xl) / 1 var(--font-serif);
+    font-variant-numeric: lining-nums;
+  }
+</style>

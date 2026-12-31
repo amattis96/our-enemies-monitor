@@ -6,7 +6,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^ART-(\\d{4}|DEMO-\\d{3})$"
+      "pattern": "^(?:ART-(?:\\d{4}|DEMO-\\d{3})|POL-\\d{4})$"
     },
     "fixture": {
       "type": "boolean"
@@ -247,6 +247,311 @@
           }
         ]
       }
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "commissioned": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "request": {
+          "type": "object",
+          "properties": {
+            "it": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Canonical Italian text. On divergence the Italian text prevails."
+            },
+            "en": {
+              "description": "English translation; its status is in review.translations.en.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "it"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "object",
+          "properties": {
+            "it": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Canonical Italian text. On divergence the Italian text prevails."
+            },
+            "en": {
+              "description": "English translation; its status is in review.translations.en.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "it"
+          ],
+          "additionalProperties": false
+        },
+        "refutation": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "it": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Canonical Italian text. On divergence the Italian text prevails."
+              },
+              "en": {
+                "description": "English translation; its status is in review.translations.en.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "it"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "measures": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "measure": {
+                "type": "object",
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Canonical Italian text. On divergence the Italian text prevails."
+                  },
+                  "en": {
+                    "description": "English translation; its status is in review.translations.en.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "it"
+                ],
+                "additionalProperties": false,
+                "description": "The single measure judged, not the whole policy."
+              },
+              "goal": {
+                "type": "object",
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Canonical Italian text. On divergence the Italian text prevails."
+                  },
+                  "en": {
+                    "description": "English translation; its status is in review.translations.en.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "it"
+                ],
+                "additionalProperties": false,
+                "description": "The goal it is judged against."
+              },
+              "reason": {
+                "type": "object",
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Canonical Italian text. On divergence the Italian text prevails."
+                  },
+                  "en": {
+                    "description": "English translation; its status is in review.translations.en.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "it"
+                ],
+                "additionalProperties": false,
+                "description": "Why, in one or two sentences, with the decisive figure."
+              },
+              "objection": {
+                "type": "object",
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Canonical Italian text. On divergence the Italian text prevails."
+                  },
+                  "en": {
+                    "description": "English translation; its status is in review.translations.en.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "it"
+                ],
+                "additionalProperties": false,
+                "description": "The strongest objection and the answer to it."
+              },
+              "alternative": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "it": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Canonical Italian text. On divergence the Italian text prevails."
+                      },
+                      "en": {
+                        "description": "English translation; its status is in review.translations.en.",
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "it"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "proven_harm",
+                  "likely_harm",
+                  "mixed",
+                  "likely_benefit",
+                  "proven_benefit",
+                  "not_demonstrable"
+                ],
+                "description": "Judgment against the stated goal. Definitions: vocabulary.json#/policy_verdicts."
+              },
+              "evidence": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^R[1-9]\\d?$"
+                },
+                "description": "References that support the verdict, by position: R1 is the first."
+              }
+            },
+            "required": [
+              "measure",
+              "goal",
+              "reason",
+              "objection",
+              "alternative",
+              "verdict",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "foreign_gain": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "it": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Canonical Italian text. On divergence the Italian text prevails."
+                },
+                "en": {
+                  "description": "English translation; its status is in review.translations.en.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "it"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Provider and model that wrote the dossier, e.g. anthropic/claude-opus-5-6."
+                },
+                "verifier": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Provider and model of the separate run that tried to disprove it."
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                  "description": "Day of the verification."
+                },
+                "fingerprint": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "description": "SHA-256 of the exact text, figures and references verified. Any change voids it."
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 30,
+                  "description": "What the verifier reopened and checked."
+                },
+                "limits": {
+                  "type": "string",
+                  "minLength": 20,
+                  "description": "What the verifier could not check or did not settle."
+                }
+              },
+              "required": [
+                "author",
+                "verifier",
+                "date",
+                "fingerprint",
+                "basis",
+                "limits"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "commissioned",
+        "request",
+        "question",
+        "refutation",
+        "measures",
+        "foreign_gain",
+        "verification"
+      ],
+      "additionalProperties": false
     },
     "review": {
       "type": "object",

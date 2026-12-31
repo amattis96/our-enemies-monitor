@@ -1,0 +1,742 @@
+/* Public policy dossiers: the showpiece of the site. Tokens only.
+   Opening, answer, long text with figures that leave its column, how it was made. */
+
+/* Opening */
+.dossier-hero {
+  display: grid;
+  padding: 0;
+  overflow: hidden;
+}
+.dossier-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+.dossier-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.dossier-top > * {
+  margin: 0;
+}
+.dossier-verified a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.dossier-hero .kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+.dossier-hero h1 {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: var(--text-3xl);
+  font-variation-settings: "opsz" 72;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+.dossier-dek {
+  max-width: 34ch;
+  margin: 0 0 var(--space-5);
+  color: var(--ink-2);
+  font: 400 var(--text-lg) / 1.45 var(--font-serif);
+  text-wrap: pretty;
+}
+.dossier-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-4);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+.dossier-hero .dossier-cover {
+  order: -1;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+}
+.dossier-verified {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.dossier-verified svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ok);
+}
+@media (min-width: 860px) {
+  .dossier-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .dossier-hero-text {
+    justify-content: center;
+    min-height: 32rem;
+    padding: var(--space-7);
+  }
+  .dossier-hero .dossier-cover {
+    order: 0;
+    aspect-ratio: auto;
+  }
+  .dossier-verified {
+    grid-column: 1 / -1;
+    padding: var(--space-3) var(--space-7);
+  }
+}
+
+/* The question and one verdict per measure */
+.verdicts {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  margin: var(--space-section) 0 var(--space-6);
+}
+.verdicts-question {
+  margin: var(--space-3) 0 0;
+  font: 500 var(--text-2xl) / 1.18 var(--font-serif);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.verdicts .kicker,
+.foreign-gain .kicker {
+  margin: 0;
+}
+.verdict-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 960px) {
+  .verdicts {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  }
+  .verdicts-head {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+.verdict {
+  --tone: var(--ink-3);
+  padding: 0;
+}
+.verdict[data-verdict$="_harm"] {
+  --tone: var(--signal);
+}
+.verdict[data-verdict$="_benefit"] {
+  --tone: var(--ok);
+}
+.verdict[data-verdict="mixed"] {
+  --tone: var(--caution);
+}
+.verdict > summary {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-7) var(--space-5) var(--space-5);
+  cursor: pointer;
+  list-style: none;
+}
+.verdict > summary::before,
+.verdict > summary::-webkit-details-marker {
+  display: none;
+}
+.verdict-open {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ink-3);
+  transition: rotate var(--dur-base) var(--ease-standard);
+}
+.verdict[open] .verdict-open {
+  rotate: 180deg;
+}
+.verdict-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--tone);
+  font-size: var(--text-sm);
+}
+/* Five steps from harm to benefit: the word beside it always says the same. */
+.verdict-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.verdict-scale i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--rule);
+}
+.verdict-scale .on {
+  width: 1.75rem;
+  background: var(--tone);
+}
+.verdict-measure {
+  font: 600 var(--text-xl) / 1.2 var(--font-serif);
+  text-wrap: balance;
+}
+.verdict-reason {
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.verdict dl {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  margin: 0 var(--space-5);
+  padding: var(--space-4) 0 var(--space-5);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+@media (min-width: 700px) {
+  .verdict dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.verdict dt {
+  margin-bottom: var(--space-1);
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.verdict dd {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.foreign-gain {
+  display: grid;
+  gap: var(--space-3) var(--space-7);
+  margin: 0 0 var(--space-section);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+}
+.foreign-gain .kicker {
+  color: inherit;
+}
+.foreign-gain p {
+  margin: 0;
+  font: 500 var(--text-xl) / 1.35 var(--font-serif);
+  text-wrap: pretty;
+}
+@media (min-width: 960px) {
+  .foreign-gain {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    padding: var(--space-6);
+  }
+}
+
+/* The mark used where verdicts are explained, on the method page */
+.verdict-mark {
+  display: inline-flex;
+  padding: 0.35em 0.8em;
+  border-radius: var(--radius-pill);
+  background: var(--paper-sunken);
+  color: var(--ink-2);
+  font: 600 var(--text-sm) / 1.2 var(--font-sans);
+}
+.verdict-mark[data-verdict$="_harm"] {
+  background: var(--signal-wash);
+  color: var(--signal);
+}
+.verdict-mark[data-verdict$="_benefit"] {
+  background: var(--ok-wash);
+  color: var(--ok);
+}
+.verdict-mark[data-verdict="mixed"] {
+  background: var(--caution-wash);
+  color: var(--caution);
+}
+.verdict-mark[data-verdict^="likely"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* Long text: contents on the left, figures as wide as the column allows */
+.dossier-page > article.article {
+  max-width: none;
+  margin: 0;
+}
+.dossier-page .article-body {
+  max-width: none;
+}
+.dossier-page .article-body > :not(.figure, .dossier-table),
+.dossier-page .article > ol {
+  max-width: 42rem;
+}
+.dossier-page .article-body {
+  counter-reset: section;
+}
+.dossier-page .article-body h2 {
+  counter-increment: section;
+  max-width: 48rem;
+  margin: var(--space-section) 0 var(--space-4);
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.dossier-page .article-body h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--signal);
+  font: 500 var(--text-sm) / 1 var(--font-mono);
+}
+.dossier-page .article-body > h2:first-child {
+  margin-top: 0;
+}
+.dossier-page .article-body p {
+  margin-bottom: 1.1em;
+}
+/* A quotation in a dossier is the sentence to remember. */
+.dossier-page .article-body blockquote {
+  max-width: 48rem;
+  margin: var(--space-6) 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font: 500 var(--text-2xl) / 1.25 var(--font-serif);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.dossier-page .article-body blockquote p {
+  margin: 0;
+  line-height: inherit;
+}
+.dossier-page .article-body blockquote::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--signal);
+}
+.dossier-table {
+  margin: var(--space-5) 0;
+  padding: var(--space-3) var(--space-5);
+}
+.article-body .dossier-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+.dossier-table tr:last-child td {
+  border-bottom: 0;
+}
+.toc {
+  position: sticky;
+  top: 4.25rem;
+  z-index: 5;
+  margin: 0 0 var(--space-5);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--paper-raised);
+  font-size: var(--text-sm);
+}
+.toc > summary {
+  padding: var(--space-3) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toc ol {
+  max-height: 60vh;
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  overflow-y: auto;
+  list-style: none;
+}
+.toc a {
+  display: block;
+  padding: 0.45rem var(--space-3);
+  border-radius: var(--radius-1);
+  background: none;
+  color: var(--ink-3);
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.toc a:hover {
+  color: var(--ink);
+}
+.toc a[aria-current] {
+  background: var(--paper-sunken);
+  color: var(--ink);
+}
+@media (min-width: 1000px) {
+  .dossier-page {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  .toc {
+    top: 5.5rem;
+    align-self: start;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .toc > summary {
+    padding: 0 var(--space-3) var(--space-3);
+    pointer-events: none;
+    list-style: none;
+  }
+  .toc > summary::before {
+    display: none;
+  }
+  .toc ol {
+    max-height: calc(100vh - 10rem);
+  }
+}
+.dossier-page :is(h2, h3, li, figure)[id],
+#verdicts {
+  scroll-margin-top: 8rem;
+}
+
+/* How it was made */
+.mandate {
+  margin-top: var(--space-section);
+}
+.mandate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-grid);
+  margin: var(--space-4) 0;
+}
+.mandate .card {
+  padding: var(--space-5);
+}
+.mandate h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-3);
+  font: 600 var(--text-sm) / 1.3 var(--font-sans);
+}
+.mandate .card :is(p, blockquote, ul) {
+  margin: 0;
+}
+.mandate blockquote {
+  font: 500 var(--text-lg) / 1.4 var(--font-serif);
+}
+.mandate ul {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.cite {
+  color: var(--accent);
+  font: 600 0.72em var(--font-mono);
+  text-decoration: none;
+  vertical-align: 0.25em;
+  white-space: nowrap;
+}
+
+/* Numbers to remember */
+.fig-numbers.figure {
+  padding: 0;
+}
+.article-body .fig-numbers ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-grid);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fig-numbers li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-5);
+}
+.fig-numbers li b {
+  font: 500 var(--text-3xl) / 1 var(--font-serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: var(--tracking-display);
+}
+/* On a phone the number stands beside its meaning. */
+@media (max-width: 599px) {
+  .fig-numbers li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+  }
+}
+.fig-numbers li small {
+  margin-left: 0.15em;
+  color: var(--ink-3);
+  font-size: 0.45em;
+}
+.fig-numbers li span {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+/* Figures */
+.figure {
+  container-type: inline-size;
+  margin: var(--space-6) 0;
+  padding: var(--space-4);
+  font-family: var(--font-sans);
+}
+@media (min-width: 640px) {
+  .figure {
+    padding: var(--space-6);
+  }
+}
+.figure figcaption {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+.figure figcaption b {
+  font: 600 var(--text-xl) / 1.2 var(--font-serif);
+}
+.figure figcaption span,
+.article-body .fig-source {
+  color: var(--ink-3);
+  font: 400 var(--text-sm) / 1.45 var(--font-sans);
+}
+.article-body .fig-source {
+  margin: var(--space-3) 0 var(--space-2);
+}
+.article-body .fig-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  list-style: none;
+}
+.fig-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0;
+}
+.fig-legend i,
+.fig-tooltip i {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: var(--radius-1);
+}
+.fig-tooltip i {
+  height: 3px;
+}
+.fig-plot {
+  position: relative;
+}
+.fig-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fig-plot :is(.fig-medium, .fig-wide) {
+  display: none;
+}
+@container (min-width: 560px) {
+  .fig-plot .fig-medium {
+    display: block;
+  }
+  .fig-plot .fig-narrow {
+    display: none;
+  }
+}
+@container (min-width: 780px) {
+  .fig-plot .fig-wide {
+    display: block;
+  }
+  .fig-plot .fig-medium {
+    display: none;
+  }
+}
+.fig-plot text {
+  fill: var(--ink-2);
+  font: 400 13px var(--font-sans);
+}
+.fig-plot .fig-name {
+  fill: var(--ink);
+  font-weight: 500;
+}
+.fig-plot .fig-value {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.fig-plot .fig-tick {
+  fill: var(--ink-3);
+  font-size: 12px;
+}
+.fig-axis,
+.fig-grid {
+  fill: none;
+  stroke: var(--rule);
+}
+.fig-axis {
+  stroke: var(--ink-3);
+}
+.fig-box {
+  fill: var(--paper-sunken);
+  stroke: var(--rule);
+}
+.fig-link {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+.fig-band {
+  fill: var(--series-1);
+  opacity: 0.45;
+}
+.fig-tip {
+  fill: var(--ink-3);
+}
+.fig-s1 {
+  fill: var(--series-1);
+}
+.fig-s2 {
+  fill: var(--series-2);
+}
+.fig-s3 {
+  fill: var(--series-3);
+}
+.fig-s4 {
+  fill: var(--series-4);
+}
+.fig-s5 {
+  fill: var(--series-5);
+}
+.fig-s6 {
+  fill: var(--series-6);
+}
+.fig-dot,
+.fig-area {
+  stroke: var(--paper-raised);
+  stroke-width: 2;
+}
+:is(.fig-l1, .fig-l2, .fig-l3, .fig-l4, .fig-l5, .fig-l6) {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fig-l2 {
+  stroke: var(--series-2);
+}
+.fig-l3 {
+  stroke: var(--series-3);
+}
+.fig-l4 {
+  stroke: var(--series-4);
+}
+.fig-l5 {
+  stroke: var(--series-5);
+}
+.fig-l6 {
+  stroke: var(--series-6);
+}
+.fig-k1 {
+  background: var(--series-1);
+}
+.fig-k2 {
+  background: var(--series-2);
+}
+.fig-k3 {
+  background: var(--series-3);
+}
+.fig-k4 {
+  background: var(--series-4);
+}
+.fig-k5 {
+  background: var(--series-5);
+}
+.fig-k6 {
+  background: var(--series-6);
+}
+.fig-hit rect {
+  fill: transparent;
+}
+.fig-cross {
+  stroke: var(--ink-3);
+  opacity: 0;
+}
+.fig-hit:hover .fig-cross {
+  opacity: 1;
+}
+.fig-tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  min-width: 8rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-2);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+.fig-tooltip p {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  color: var(--ink-2);
+}
+.fig-tooltip b {
+  color: var(--ink);
+}
+.fig-data summary {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.fig-data .table-wrap {
+  margin: var(--space-3) 0;
+}
+.fig-data td.num {
+  font-variant-numeric: tabular-nums;
+}
+@media print {
+  .toc,
+  .fig-data {
+    display: none;
+  }
+  .dossier-page {
+    display: block;
+  }
+  .verdict-open {
+    display: none;
+  }
+  .figure,
+  .verdict {
+    break-inside: avoid;
+  }
+}

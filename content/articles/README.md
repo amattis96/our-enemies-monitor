@@ -7,6 +7,8 @@ canonical records themselves.
   field (links, references, review).
 - `<ID>.en.md` — optional English translation (title, summary, body and
   `translation: { status, source_hash, target_hash }`).
+- `POL-NNNN` — public policy dossiers, commissioned by the maintainer, with a
+  `policy` block and their own verification: [protocol](../../docs/POLICY_DOSSIERS.md).
 - `ART-NNNN` — real editorial articles. `ART-DEMO-NNN` is reserved for testing;
   demonstration fixtures were removed from the published collection when real
   articles were approved (2026-11-13).
