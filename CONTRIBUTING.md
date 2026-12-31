@@ -43,7 +43,7 @@ when, and what remains unknown**.
    change to `sources/original/`); research branches (`research/*`) may only
    touch `sources/incremental/`, `sources/thematic/` and `content/articles/`.
    Only the maintainer can waive a waivable error, with the `evidence-waiver`
-   label; maintainers review the diff before merging.
+   label. The diff is reviewed before merging.
 
 Changing the Italian text of a translated record makes its English
 translation stale: re-translate it (see AGENTS.md › Translations).
