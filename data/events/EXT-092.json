@@ -8,21 +8,25 @@
     "precision": "day"
   },
   "title": {
-    "it": "Tulcea, allerta alla popolazione dopo una possibile traccia radar"
+    "it": "Tulcea, allerta alla popolazione dopo una possibile traccia radar",
+    "en": "Tulcea, public alert issued after a possible radar track"
   },
   "description": {
-    "it": "Il ministero della Difesa rumeno ha riferito una possibile traccia aerea presso Sulina. Dopo la scomparsa del segnale, le autorità hanno revocato l’allerta alla popolazione nella parte orientale del distretto di Tulcea."
+    "it": "Il ministero della Difesa rumeno ha riferito una possibile traccia aerea presso Sulina. Dopo la scomparsa del segnale, le autorità hanno revocato l’allerta alla popolazione nella parte orientale del distretto di Tulcea.",
+    "en": "The Romanian Ministry of Defence reported a possible aerial track near Sulina. After the signal disappeared, authorities lifted the public alert in the eastern part of Tulcea county."
   },
   "category": null,
   "themes": [
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Sulina, Romania"
+    "it": "Sulina, Romania",
+    "en": "Sulina, Romania"
   },
   "places": [],
   "evidence_note": {
-    "it": "R07, comunicato n. 403, apertura e chiusura. R08, ripresa del comunicato nazionale."
+    "it": "R07, comunicato n. 403, apertura e chiusura. R08, ripresa del comunicato nazionale.",
+    "en": "R07, press release no. 403, opening and closing. R08, follow-up report on the national statement."
   },
   "evidence_level": "E1",
   "publisher": "Ministero della Difesa nazionale della Romania",
@@ -42,7 +46,14 @@
       "Context only, not a duplicate or causal link: EXT-043.",
       "Sidecar note: DEC26-EVT-013. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=e5b5cc231f4c9483384cbb21e617614012cc904e; date=2026-12-30; primary=WEB-EXT-250; crosscheck=WEB-EXT-251; risk=ordinary; basis=Romanian Ministry of National Defence press release no. 403 of 2026-12-06 (WEB-EXT-250, HTTP 200) and Radio Romania report of 2026-12-06 (WEB-EXT-251, HTTP 200) confirm radar detection of a possible aerial target about 30 km from Sulina, scramble of two Romanian F-16 aircraft from Fetesti, RO-Alert issuance for eastern Tulcea county at 06:59, and termination at 07:54 after the radar signal disappeared.; limits=Records only the radar detection and public alert. Object type, origin, airspace violation, or attack are not established. EXT-043 is geographic context only with no causal link. No natural-person claim is made."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "d7a29c6c53bb45f2",
+        "target_hash": "f7392bc0b665ba67"
+      }
+    }
   },
   "provenance": []
 }
