@@ -372,11 +372,18 @@ def evidence(packet):
     return packet
 
 
+# Sent with the order, so the scheduled prompt stays the same.
+SUMMARY_RULE = dict(sintesi="Max 40 parole (50 in inglese), chiara da sola, senza codici EXT/TL/G o apici inversi")
+
+
 def manuscript(raw, count, lang, original=None):
     raw = raw.replace("\r\n", "\n").strip()
     title, summary, body = re.split(r"\n\s*\n", raw, maxsplit=2)
     check(title.startswith("# ") and title[2:].strip() and "\n" not in title and "\n" not in summary,
           "# titolo, riga vuota, sintesi, riga vuota, corpo")
+    most = 40 if lang == "it" else 50
+    check(len(summary.split()) <= most and not re.search(r"`|\b(EXT|TL|G)-\d", summary),
+          f"sintesi: max {most} parole, senza codici")
     check(len(body) >= 900 and body.startswith("## ") and len(re.findall(r"(?m)^## ", body)) >= 3,
           "body >=900 chars and >=3 sections")
     check(("## Limiti" if lang == "it" else "## Limits") in body, "limits section")
@@ -420,11 +427,11 @@ def article(key, sha, packet):
     evidence(packet)
     brief = {k: packet[k] for k in ("topic", "limits", "references", "checked")}
     raw = request("B", "it", key + "-it-" + sha, dict(evidence=brief),
-                  lambda s: manuscript(s, len(packet["references"]), "it"), 3300)
+                  lambda s: manuscript(s, len(packet["references"]), "it"), 3300, hints=SUMMARY_RULE)
     if not raw:
         return
     en = request("B", "en", key + "-en-" + sha, dict(italian="# " + "\n\n".join(raw)),
-                 lambda s: manuscript(s, len(packet["references"]), "en", raw), 4000)
+                 lambda s: manuscript(s, len(packet["references"]), "en", raw), 4000, hints=SUMMARY_RULE)
     if not en:
         return
     files = pair(packet, raw, en)

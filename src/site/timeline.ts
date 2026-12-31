@@ -1,4 +1,5 @@
 import type { TimelineItem } from "./read-model.ts";
+import { matchesWords, queryWords } from "./text-match.ts";
 
 /**
  * Timeline presentation rules (Dossier, docs/design/PAGES.md): newest first
@@ -59,15 +60,13 @@ export function yearCounts(items: TimelineItem[]): { year: number; count: number
 
 export function matches(item: TimelineItem, f: TimelineFilters): boolean {
   const year = yearOf(item.start);
-  const needle = f.query.trim().toLowerCase();
   return (
     (f.theme === "" || item.themes.includes(f.theme as TimelineItem["themes"][number])) &&
     (f.from === null || year >= f.from) &&
     (f.to === null || year <= f.to) &&
     (f.pending || !item.pending) &&
     (f.metadata || !item.metadata) &&
-    (needle === "" ||
-      `${item.id} ${item.title} ${item.geography ?? ""}`.toLowerCase().includes(needle))
+    matchesWords(`${item.id} ${item.title} ${item.geography ?? ""}`, queryWords(f.query))
   );
 }
 

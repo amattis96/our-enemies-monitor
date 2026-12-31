@@ -1,9 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
 import {
-  type Entity,
+  Entity,
   Event,
-  type Hypothesis,
-  type Relationship,
+  Hypothesis,
+  Relationship,
   releaseNote,
   type Source,
 } from "../model/index.ts";
@@ -114,6 +114,35 @@ export function onlyAddsMachineEnglish(
   for (const text of localizedTexts(stripped)) delete text.en;
   delete stripped.review.translations;
   return isDeepStrictEqual(stripped, old);
+}
+
+const TRANSLATED = {
+  events: Event,
+  entities: Entity,
+  relationships: Relationship,
+  hypotheses: Hypothesis,
+} as const;
+
+/** A translation branch adds first machine English texts to existing records and nothing else. */
+export function translationFlags(
+  branch: string,
+  before: readonly DataFile[],
+  after: readonly DataFile[],
+): Flag[] {
+  if (!branch.startsWith("agent/translate-")) return [];
+  return after.flatMap((file) => {
+    const old = before.find((f) => f.path === file.path);
+    const schema = TRANSLATED[file.collection as keyof typeof TRANSLATED];
+    if (old && schema && onlyAddsMachineEnglish(old.text, file.text, schema)) return [];
+    return [
+      {
+        id: file.path,
+        message: "A translation branch may only add a first, complete machine English text",
+        severity: "error" as const,
+        waivable: false,
+      },
+    ];
+  });
 }
 
 /** Any natural person in an event: linked by a relationship, or named in its texts. */
