@@ -34,6 +34,8 @@ const installers = jobs.flatMap((j) => j.steps.filter((s) => s.name === NAME));
 const CALLS_GH =
   /\bgh (api|pr|run|workflow)\b|"gh"|ops\/(supervisor|precheck|steps|acquisition)\.py|cli\/auto-merge\.ts|check:(pr|article-review)/;
 
+const HAS_TIMEOUT = spawnSync("timeout", ["1", "true"]).status === 0;
+
 /** Install the wrapper around a fake gh that fails `failures` times, then run one call. */
 function call(
   args: string[],
@@ -57,6 +59,11 @@ echo "ok:$body"
 `,
   );
   chmodSync(path.join(bin, "gh"), 0o755);
+  // macOS has no `timeout`: without it every call looked like a timeout and was retried for minutes.
+  if (!HAS_TIMEOUT) {
+    writeFileSync(path.join(bin, "timeout"), '#!/usr/bin/env bash\nshift\nexec "$@"\n');
+    chmodSync(path.join(bin, "timeout"), 0o755);
+  }
   const env = {
     ...process.env,
     PATH: `${bin}:${process.env.PATH}`,

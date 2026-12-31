@@ -23,9 +23,13 @@ const shown = publishedArticles(articles, before.dataset, before.hidden_persons)
 
 /** A public event with an external source, told by a relationship and an article. */
 const subject = (() => {
+  // The graph omits some relationships: an event told only by those proves nothing here.
+  const graph = JSON.stringify(
+    evidenceGraph(buildReadModel(before.dataset, undefined, before.evaluated_on)),
+  );
   for (const event of before.dataset.events) {
     const source = event.sources.find((id) => id.startsWith("WEB-EXT-"));
-    const linked = before.dataset.relationships.some((r) => r.events.includes(event.id));
+    const linked = new RegExp(`\\b${event.id}\\b`).test(graph);
     const article = shown.find((a) => a.links.events.includes(event.id));
     if (source && linked && article && event.title.en) return { event, source, article };
   }
