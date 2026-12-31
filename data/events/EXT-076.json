@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Kyiv riferisce nuovi attacchi dopo la prima tregua natalizia"
+    "it": "Kyiv riferisce nuovi attacchi dopo la prima tregua natalizia",
+    "en": "Kyiv reports new attacks after the first Christmas truce"
   },
   "description": {
-    "it": "Il 26 dicembre la presidenza ucraina ha attribuito alla Russia nuovi attacchi contro una centrale e infrastrutture idriche a Kyiv. Secondo Associated Press, il sindaco ha segnalato l’attacco circa un’ora dopo la fine prevista della prima pausa."
+    "it": "Il 26 dicembre la presidenza ucraina ha attribuito alla Russia nuovi attacchi contro una centrale e infrastrutture idriche a Kyiv. Secondo Associated Press, il sindaco ha segnalato l’attacco circa un’ora dopo la fine prevista della prima pausa.",
+    "en": "On 26 December, the Ukrainian presidency attributed to Russia new attacks against a power plant and water infrastructure in Kyiv. According to the Associated Press, the mayor reported the attack about an hour after the scheduled end of the first pause."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "energy"
   ],
   "geography": {
-    "it": "Kyiv, Ucraina"
+    "it": "Kyiv, Ucraina",
+    "en": "Kyiv, Ukraine"
   },
   "places": [],
   "evidence_note": {
-    "it": "R06, discorso del 26 dicembre alle 16:35, passaggio sulla centrale. R07, cronologia della segnalazione del sindaco e versione del ministero della Difesa russo."
+    "it": "R06, discorso del 26 dicembre alle 16:35, passaggio sulla centrale. R07, cronologia della segnalazione del sindaco e versione del ministero della Difesa russo.",
+    "en": "R06, speech of 26 December at 16:35, passage on the power plant. R07, timeline of the mayor's report and account of the Russian Ministry of Defence."
   },
   "evidence_level": "E2",
   "publisher": "Presidenza ucraina",
@@ -43,7 +47,14 @@
       "Contrary evidence and uncertainty: Si data la comunicazione ucraina. L’orario della segnalazione non determina quello di ogni impatto. Secondo AP, Mosca afferma di aver colpito una centrale al servizio dei militari. Non si presume una violazione della tregua né si dà per verificata la provenienza dei missili.",
       "Sidecar note: DEC26-EVT-064. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=73dadd3c6a4b9daa9b34948be5a23ba638918736; date=2026-12-31; primary=WEB-EXT-217; crosscheck=WEB-EXT-218; risk=ordinary; basis=Verified 26 Dec 2026 Kyiv strikes following end of first Christmas ceasefire via official Ukrainian presidential statement (WEB-EXT-217) and AP/NY1 reporting (WEB-EXT-218), distinct owner groups in publishers.v1.json; limits=Dates the Ukrainian statement and reported attack timing; includes Russian MoD claim limited to power plant targeting; does not establish treaty violation or independently verify every impact site"
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "121437baadc9727e",
+        "target_hash": "14c658fef3abad6c"
+      }
+    }
   },
   "provenance": []
 }
