@@ -44,26 +44,19 @@ A: daily 00:30 Europe/Rome OSINT       B: Mon/Wed/Fri 02:00 investigation
     |
  data/ needs_review candidates
     |
- Human evidence review / publication gate
+ Evidence review / publication gate
 ```
 
 **Important:** merging an MD source does **not** update `data/`.
 The `pnpm ingest` command is deterministic and can be executed by Task A
 in a checkout after a sidecar is archived, but it is never triggered by
 CI or a merge hook. A merged article is public only after separate
-human editorial approval and M5 publication eligibility.
+review (`ai_verified` or `reviewed`) and M5 publication eligibility.
 
-### Task D: serial backlog drain without weakening strict protection
+### Merging
 
-See [AGENTS.md](../AGENTS.md), **Content-invariant synchronization of
-stale PRs**. Only when a C-reviewed `research/*` PR introduces **new
-regular files exclusively**, D can rebase its factual assessment onto
-new `main` without changing a single reviewed Git blob: native
-`update-branch` or a narrowly scoped two-parent Git merge commit,
-followed by a full inventory equality check and new required statuses.
-D must NOT reuse an earlier check, refresh `agent/ingest-*` data edits
-with this fallback, resolve conflicts by force, or silently change
-content. If the invariant fails, request C's new review.
+Task D is retired. `auto-merge.yml` merges and refreshes branches under
+[AUTO_MERGE.md](automation/AUTO_MERGE.md). Roles: [ROLES.md](automation/ROLES.md).
 
 ### Waiver cleanup
 
@@ -125,14 +118,14 @@ A note alone is **not** independently authenticated. Task C must actually
 recheck the original reporting, authoritative sources, contrary evidence,
 procedural status, full IT/EN meaning, hash integrity and all public
 references. It then leaves its `OEM Task C | Review & Fix` handoff
-on the PR's **final HEAD**. D independently checks the handoff,
-original manuscript, note and current-HEAD CI before a normal squash merge.
+on the PR's **final HEAD**. `auto-merge.yml` checks the handoff and the
+current-HEAD CI before a normal squash merge.
 
 For an older manuscript already merged with `needs_review`, C may create
 one `agent/publish-ART-NNNN-*` PR modifying **only Italian review.status
 and notes**, never the article text, dates, sources, links or translation.
-The evidence diff rejects content changes during promotion. D treats this
-as a publication PR and checks it exactly like a new AI-verified article.
+The evidence diff rejects content changes during promotion. It is
+reviewed and merged exactly like a new AI-verified article.
 After the merge, the normal site build makes it visible in both languages,
 labelled **verificato da IA / AI-verified**, with a separate unreviewed
 machine-translation warning. Human `reviewed` and translation
