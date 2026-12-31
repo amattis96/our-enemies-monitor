@@ -657,6 +657,12 @@ mapped explicitly in `src/pipeline/baseline/places.ts` to ISO country codes
 nothing (supranational areas, seas, institutions, platforms). The importer
 fails on an unmapped token; the validator checks codes against ISO.
 
+Collected events reach `data/` without codes, and released ones are frozen. The
+publication projection (`src/site/event-places.ts`) reads the countries from
+their geography, only when it names one in full words. `data/` keeps the empty
+list, and the report lists these records as transformed. A sea, a city alone or
+a contested area adds nothing.
+
 **Atlas projection (21 December 2026):** Incremental records can include the
 regional code EU alongside a country. The country atlas omits EU without
 expanding it to member states. For EXT-048, UA remains mapped. Canonical
@@ -915,7 +921,7 @@ index per language from `<html lang>`.
 | `/data/` | Open-data downloads with size and SHA-256, format notes, rebuild instructions |
 | `/changes/`, `/changes/<YYYY-MM>/` | Known anomalies, review notes and the latest 20 data commits; one page per month holds the whole Git history |
 | `/search/` | Pagefind UI over pages marked `data-pagefind-body`, per language; every page also has a ⌘K / Ctrl K palette on the Pagefind JS API (the header hint shows ⌘ on Apple platforms and Ctrl elsewhere, from `data-platform` set on `<html>` before paint) |
-| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them |
+| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, public records that cite the same documents (`sharedDocumentRecords`), downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them |
 
 Language-neutral article downloads: `/articles/<ID>.it.md` and, when
 translated, `/articles/<ID>.en.md` (front matter with ID, language, dates,

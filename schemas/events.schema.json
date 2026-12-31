@@ -196,7 +196,7 @@
         "type": "string",
         "pattern": "^[A-Z]{2}$"
       },
-      "description": "ISO 3166-1 alpha-2 codes of countries named by the geography; areas without a country stay out, no coordinates."
+      "description": "ISO 3166-1 alpha-2 codes of countries named by the geography; areas without a country stay out, no coordinates. In the public data, a collected event without codes gets them from its geography."
     },
     "evidence_note": {
       "anyOf": [
