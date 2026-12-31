@@ -19,6 +19,7 @@ export type BranchClass =
   | "ingest"
   | "runs"
   | "discovery"
+  | "translate"
   | "dependabot-actions"
   | "free";
 
@@ -27,6 +28,7 @@ export function branchClass(headRef: string): BranchClass {
   if (headRef.startsWith("agent/ingest-")) return "ingest";
   if (headRef.startsWith("agent/runs-")) return "runs";
   if (headRef.startsWith("agent/discovery-")) return "discovery";
+  if (headRef.startsWith("agent/translate-")) return "translate";
   if (headRef.startsWith("dependabot/github_actions/")) return "dependabot-actions";
   return "free"; // other agent/**, maintainer branches, forks: no path restriction
 }
@@ -62,6 +64,14 @@ const RULES: Record<Exclude<BranchClass, "free">, { allowed: Allowed[]; label: s
   discovery: {
     allowed: [{ prefix: "docs/discovery/", statuses: ["A", "M"] }],
     label: "agent/discovery-* branches (docs/discovery: add or edit, never delete)",
+  },
+  // Only a first machine English text enters here: see `translationFlags`.
+  translate: {
+    allowed: ["events", "entities", "relationships", "hypotheses"].map((collection) => ({
+      prefix: `data/${collection}/`,
+      statuses: ["M"],
+    })),
+    label: "agent/translate-* branches (first machine English of existing records)",
   },
   "dependabot-actions": {
     allowed: [

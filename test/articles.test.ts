@@ -8,6 +8,7 @@ import {
   bodyProblems,
   readArticleFiles,
   splitFrontMatter,
+  summaryProblem,
   validateArticleFiles,
 } from "../src/pipeline/articles.ts";
 import { readDataFiles } from "../src/pipeline/load.ts";
@@ -17,6 +18,7 @@ import {
   articleLanguages,
   articleMarkdown,
   loadPublishedArticles,
+  plainSummary,
   publicationIssues,
   publishedArticles,
   renderArticleHtml,
@@ -329,6 +331,23 @@ describe("article publication gate", () => {
     expect(links.get("TL-0001")).toEqual([visible]);
     expect(links.get("RU")).toEqual([visible]);
     expect(links.has("GRU")).toBe(false);
+  });
+});
+
+describe("article introductions", () => {
+  it("shows plain text: no codes in brackets, no Markdown marks", () => {
+    expect(plainSummary("La firma (`EXT-105`) e i casi (`EXT-049`, `TL-0070`), poi.")).toBe(
+      "La firma e i casi, poi.",
+    );
+    expect(plainSummary("Il testo *enrolled* di `S. 6088` (`H.R. 8170`).")).toBe(
+      "Il testo enrolled di S. 6088 (H.R. 8170).",
+    );
+  });
+
+  it("warns about codes and length", () => {
+    expect(summaryProblem("Una sintesi chiara.")).toBeNull();
+    expect(summaryProblem("La firma (`EXT-105`).")).toContain("codes");
+    expect(summaryProblem("parola ".repeat(41))).toContain("41 words");
   });
 });
 

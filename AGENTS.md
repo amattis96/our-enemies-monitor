@@ -408,7 +408,7 @@ human-reviewed content may be touched. If a C-reviewed AI draft remains
 ChatGPT connector cannot read push/Pages runs of `main`, so its gate never
 opened. A GitHub workflow now merges, using main's own code: eligible
 branch and path policy (`research/*`, `agent/ingest-*`, `agent/publish-ART-*`,
-`agent/runs-*`, `agent/discovery-*`; never the control plane), no `evidence-waiver` /
+`agent/runs-*`, `agent/discovery-*`, `agent/translate-*`; never the control plane), no `evidence-waiver` /
 `automerge:hold` label, latest maintainer-account C handoff `READY_FOR_D`
 naming a PR commit (a moved HEAD needs an identical path/status/blob
 inventory), `check` + `evidence-diff` green on the HEAD, green CI on the
@@ -547,7 +547,8 @@ under `sources/incremental/` or `sources/thematic/` and add/edit articles,
 but may not modify an already merged incremental source.
 `agent/ingest-*` changes only `data/`. `agent/runs-*` only adds files under
 `docs/runs/manifests/` and `docs/audit/ai-benchmarks/runs/` (run manifests
-and benchmark runs, never inside other PRs). `agent/discovery-*` adds or
+and benchmark runs, never inside other PRs). `agent/translate-*` only adds
+a first, complete `machine` English text to existing records. `agent/discovery-*` adds or
 edits files under `docs/discovery/`, never deletes. Strict `pnpm data:diff` and
 `evidence-diff` apply to every branch; modifying `sources/original/`,
 `provenance`, or adding prohibited links is never acceptable. The

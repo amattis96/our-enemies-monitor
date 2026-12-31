@@ -260,7 +260,10 @@ describe("article covers: the choice", () => {
     }
   });
 
-  it("gives the articles of the archive covers that are all different", async () => {
+  // Grows with the archive.
+  it("gives the articles of the archive covers that are all different", {
+    timeout: 60_000,
+  }, async () => {
     const { dataset } = validateDataFiles(readDataFiles());
     const { articles } = validateArticleFiles(readArticleFiles(), dataset);
     const real = articles.filter((a) => !a.fixture);
