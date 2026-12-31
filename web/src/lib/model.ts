@@ -3,7 +3,7 @@ import { readInferenceRegistry } from "../../../src/editorial/inferences.ts";
 import type { Article } from "../../../src/model/index.ts";
 import { articleBacklinks, loadPublishedArticles } from "../../../src/site/articles.ts";
 import { type CountryPage, countryPages } from "../../../src/site/countries.ts";
-import { buildCovers, type Cover } from "../../../src/site/cover.ts";
+import { type ArticleCover, articleCovers } from "../../../src/site/cover-choice.ts";
 import { buildDossiers, type Dossier } from "../../../src/site/episodes.ts";
 import {
   buildManifest,
@@ -19,7 +19,7 @@ import { buildTraces, type Trace } from "../../../src/site/trace.ts";
 let publication: PublicationReport | undefined;
 let model: ReadModel | undefined;
 let articles: Article[] | undefined;
-let covers: Map<string, Cover> | undefined;
+let covers: Promise<Map<string, ArticleCover>> | undefined;
 let backlinks: Map<string, Article[]> | undefined;
 let inferences: CounterInferenceAudit | undefined;
 let traces: Trace[] | undefined;
@@ -44,8 +44,8 @@ export function getArticles(): Article[] {
 }
 
 /** Covers of the public articles, chosen together so that none looks like another. */
-export function getCovers(): Map<string, Cover> {
-  covers ??= buildCovers(getArticles());
+export function getCovers(): Promise<Map<string, ArticleCover>> {
+  covers ??= articleCovers(getArticles(), getPublication().dataset.events);
   return covers;
 }
 
