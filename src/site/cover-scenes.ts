@@ -1,3 +1,4 @@
+import { Vector3 } from "three";
 import { levels, mosaic, noise, plume } from "./cover-backdrops.ts";
 import {
   box,
@@ -80,8 +81,140 @@ const circle = (at: Vec, r: number, view: Camera, axis: "x" | "y" | "z" = "y", s
   );
 const pick = (random: Random, count: number) => Math.min(count - 1, Math.floor(random(0, count)));
 
+/** Coins piled one on the other, each a little out of line. */
+const coins = (random: Random, [x, z]: Point, count: number, r = 0.5, accent = false): Piece[] =>
+  range(count).map((i) =>
+    drum(
+      [x + random(-0.04, 0.04), 0.09 + i * 0.18, z + random(-0.04, 0.04)],
+      [r, r, 0.15],
+      { tone: i % 2 ? 0.3 : 0.55, accent },
+      undefined,
+      22,
+    ),
+  );
+
 /** Scenes of the new subjects. */
 export const NEW_SCENES = {
+  /** An hourglass among piles of coins. */
+  pensions: (random, behind) => {
+    const view = camera([random(-1.6, 1.6), 3.7, 11.5], [0, 1.75, 0], 27);
+    const left = random(0.35, 0.6);
+    // Half of the outline of the glass, from the neck to a plate.
+    const radius = (h: number) =>
+      0.09 + 1.02 * Math.sin((Math.min(1, h / 1.2) * Math.PI) / 2) ** 1.5;
+    const side = new Vector3(view.at.z, 0, -view.at.x).normalize();
+    const at = (r: number, y: number): Vec => [side.x * r, y, side.z * r];
+    const middle = 2;
+    const bulb = (from: number, to: number): Vec[] => {
+      const steps = range(33).map((i) => from + ((to - from) * i) / 32);
+      return [
+        ...steps.map((y) => at(-radius(Math.abs(y - middle)), y)),
+        ...steps.reverse().map((y) => at(radius(Math.abs(y - middle)), y)),
+      ];
+    };
+    const posts = range(3).map((i) => {
+      const a = 0.5 + (i * TURN) / 3;
+      const [x, z] = [1.32 * Math.cos(a), 1.32 * Math.sin(a)];
+      return { z, piece: rod([x, 0.3, z], [x, 3.7, z], 0.085, { tone: 0.7 }) };
+    });
+    const heap = range(15).map((i): Vec => {
+      const r = -1 + i / 7;
+      return at(r * 1.05, 0.42 + (1.25 - left) * (1 - Math.abs(r) ** 1.4) * 0.95);
+    });
+    const piles: [Point, number][] = [
+      [[-3.5, -0.7], 9],
+      [[-2.45, -1.2], 6],
+      [[-2.65, 0.7], 4],
+      [[2.6, -1.1], 3],
+      [[3.6, -0.4], 5],
+      [[2.7, 0.8], 2],
+    ];
+    const spare = pick(random, 2);
+    return [
+      ...(behind ?? ruled),
+      ...solids([block([0, -0.12, 0], [9.6, 0.2, 4.4], { tone: 0.15 })], view),
+      ...solids(
+        [
+          ...piles.flatMap(([spot, count], i) => coins(random, spot, count + ((i + spare) % 2))),
+          drum([0, 0.2, 0], [1.6, 1.6, 0.26], { tone: 0.75, bold: true }, undefined, 36),
+          ...posts.filter(({ z }) => z <= 0).map(({ piece }) => piece),
+        ],
+        view,
+      ),
+      { d: patch(bulb(0.38, 3.62), view), opacity: 1, ground: true },
+      { d: patch(bulb(0.38, 3.62), view), opacity: 0.1 },
+      { d: patch(bulb(2, 2 + 1.5 * left), view), opacity: 0.9, accent: true },
+      { d: patch([...heap, at(1.05, 0.38), at(-1.05, 0.38)], view), opacity: 0.9, accent: true },
+      { d: trace([at(0, middle), at(0, 0.6)], view), opacity: 1, stroke: LINE, accent: true },
+      { d: patch(bulb(0.38, 3.62), view), opacity: 1, stroke: LINE },
+      // The light on the glass.
+      hair(
+        [0.72, 0.84]
+          .map((k) =>
+            trace(
+              range(9).map((i) => {
+                const y = 2.5 + i * 0.12;
+                return at(-radius(y - middle) * k, y);
+              }),
+              view,
+            ),
+          )
+          .join(""),
+        0.7,
+      ),
+      ...solids(
+        [
+          ...posts.filter(({ z }) => z > 0).map(({ piece }) => piece),
+          drum([0, 3.8, 0], [1.6, 1.6, 0.26], { tone: 0.6, bold: true }, undefined, 36),
+        ],
+        view,
+      ),
+    ];
+  },
+  /** The case that carries the accounts, and the coins there are to share out. */
+  budget: (random, behind) => {
+    const view = camera([random(2.2, 3.8), 4.2, 10.5], [0, 1.15, 0], 28);
+    const more = pick(random, 3);
+    const piles: [Point, number][] = [
+      [[2.75, 0.9], 6],
+      [[3.75, 0.1], 4],
+      [[2.9, -0.7], 8],
+    ];
+    return [
+      ...(behind ?? ruled),
+      ...solids([block([0, -0.12, 0], [10, 0.2, 4.6], { tone: 0.15 })], view),
+      ...solids([block([-1, 1.35, 0], [4.7, 2.7, 1.25], { tone: 0.5, bold: true })], view),
+      ...solids(
+        [
+          ...pipe(
+            [
+              [-1.85, 2.7, 0],
+              [-1.8, 3.2, 0],
+              [-1.55, 3.42, 0],
+              [-0.45, 3.42, 0],
+              [-0.2, 3.2, 0],
+              [-0.15, 2.7, 0],
+            ],
+            0.12,
+            { tone: 0.85 },
+          ),
+        ],
+        view,
+      ),
+      // The flap, its two straps and their buckles, each in front of the one before.
+      ...solids([block([-1, 2.1, 0.66], [4.7, 1.2, 0.08], { tone: 0.3, bold: true })], view),
+      ...[-2.35, 0.35].flatMap((x) => [
+        ...solids([block([x, 1.75, 0.74], [0.34, 1.9, 0.07], { tone: 0.8 })], view),
+        ...solids([block([x, 1.35, 0.82], [0.56, 0.4, 0.08], { tone: 0.15, bold: true })], view),
+      ]),
+      ...solids(
+        piles.flatMap(([spot, count], i) =>
+          coins(random, spot, count + (i === more ? 1 : 0), 0.48, i === 0),
+        ),
+        view,
+      ),
+    ];
+  },
   /** A machine with four rotors above the relief. */
   drone: (random, behind) => {
     const view = camera([random(-4, 4), 5.2, 9], [0, 0.1, 0], 31);
@@ -999,6 +1132,95 @@ export const NEW_SCENES = {
 
 /** Second scenes of the subjects that had only one. */
 export const OTHER_SCENES = {
+  /** An abacus: the sums before the choices. */
+  budget: (random, behind) => {
+    const view = camera([random(-3, -1.8), 3.3, 10.5], [0, 1.9, 0], 28);
+    const wires = range(5).map((i) => 0.85 + i * 0.58);
+    const marked = 1 + pick(random, 3);
+    return [
+      ...(behind ?? ruled),
+      ...solids([block([0, -0.12, 0], [9.5, 0.2, 4], { tone: 0.15 })], view),
+      ...solids(
+        wires.map((y) => rod([-2.7, y, 0], [2.7, y, 0], 0.045, { tone: 0.9 })),
+        view,
+      ),
+      ...wires.flatMap((y, wire) => {
+        // Nine beads, some moved to the other side.
+        const moved = 2 + pick(random, 6);
+        return solids(
+          range(9).map((i) => {
+            const x = i < moved ? -2.36 + i * 0.43 : 2.36 - (8 - i) * 0.43;
+            const accent = wire === marked && i < moved;
+            return rod([x - 0.18, y, 0], [x + 0.18, y, 0], 0.25, { tone: 0.4, accent }, 18);
+          }),
+          view,
+        );
+      }),
+      ...solids(
+        [
+          block([0, 0.3, 0], [6, 0.34, 0.6], { tone: 0.6, bold: true }),
+          block([0, 3.75, 0], [6, 0.34, 0.6], { tone: 0.5, bold: true }),
+          block([-2.83, 2.02, 0], [0.34, 3.1, 0.6], { tone: 0.6, bold: true }),
+          block([2.83, 2.02, 0], [0.34, 3.1, 0.6], { tone: 0.6, bold: true }),
+        ],
+        view,
+      ),
+    ];
+  },
+  /** An empty bench under a tree, and the stick left on it. */
+  pensions: (random, behind) => {
+    const view = camera([random(-2.4, -1.2), 2.9, 11], [0.3, 1.75, 0], 29);
+    const slats = (y: number, z: number, count: number, up: boolean) =>
+      range(count).map((i) =>
+        block(
+          up ? [0, y + i * 0.34, z - i * 0.06] : [0, y, z + i * 0.3],
+          [4.6, up ? 0.24 : 0.1, up ? 0.09 : 0.24],
+          {
+            tone: 0.35,
+          },
+        ),
+      );
+    const crown = range(13).map((i) => {
+      const a = i * 2.4 + random(-0.25, 0.25);
+      const out = 1.35 * Math.sqrt(i / 13);
+      const at: Vec = [3.5 + out * Math.cos(a), 3.75 + 0.72 * out * Math.sin(a), -1.4 - out * 0.3];
+      return ball(at, random(0.6, 0.85), { tone: 0.35 });
+    });
+    const foot = random(1.0, 1.35);
+    return [
+      ...(behind ?? ruled),
+      ...solids([block([0, -0.12, 0], [12, 0.2, 5], { tone: 0.15 })], view),
+      ...solids([rod([3.6, 0, -1.4], [3.5, 3.6, -1.4], 0.2, { tone: 0.8 })], view),
+      ...solids(crown, view),
+      ...solids(
+        [
+          ...[-1.9, 1.9].flatMap((x) => [
+            rod([x, 0, -0.45], [x, 2.5, -0.75], 0.09, { tone: 0.9 }),
+            rod([x, 0, 0.55], [x, 1.05, 0.45], 0.09, { tone: 0.9 }),
+            rod([x, 1.62, -0.6], [x, 1.62, 0.5], 0.08, { tone: 0.9 }),
+          ]),
+          ...slats(1.1, -0.45, 4, false),
+          ...slats(1.55, -0.62, 3, true),
+        ],
+        view,
+      ),
+      ...solids(
+        pipe(
+          [
+            [foot, 0.02, 1.1],
+            [foot - 0.35, 1.95, 0.62],
+            [foot - 0.42, 2.2, 0.56],
+            [foot - 0.62, 2.3, 0.54],
+            [foot - 0.82, 2.18, 0.56],
+            [foot - 0.86, 2, 0.6],
+          ],
+          0.09,
+          { accent: true, tone: 0.6, bold: true },
+        ),
+        view,
+      ),
+    ];
+  },
   /** A transformer: tank, cooling fins and three bushings. */
   energy: (random, behind) => {
     const view = camera([random(3.6, 5), 3.6, 9.6], [0, 1.75, 0], 32);
