@@ -459,7 +459,7 @@ export const Event = z.strictObject({
   places: z
     .array(CountryCode)
     .describe(
-      "ISO 3166-1 alpha-2 codes of countries named by the geography; areas without a country stay out, no coordinates.",
+      "ISO 3166-1 alpha-2 codes of countries named by the geography; areas without a country stay out, no coordinates. In the public data, a collected event without codes gets them from its geography.",
     ),
   /** Original free-text evidence assessment of the timeline record. */
   evidence_note: LocalizedText.nullable().describe(
