@@ -68,6 +68,21 @@ export function compareArticles(a: Article, b: Article): number {
   return b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
 }
 
+const CODE = "`?(?:WEB-EXT-\\d+|EXT-\\d+|TL-\\d+|G-\\d+|H\\d{2,})`?";
+const CODES_ASIDE = new RegExp(`\\s*\\(${CODE}(?:(?:, | e | and |/)${CODE})*\\)`, "g");
+
+/**
+ * An introduction is shown as plain text on cards, link previews and feeds:
+ * record codes in brackets and Markdown marks are noise there. The archived
+ * text and its hashes stay as they are.
+ */
+export function plainSummary(text: string): string {
+  return text
+    .replace(CODES_ASIDE, "")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*?([^*]+)\*\*?/g, "$1");
+}
+
 export function publishedArticles(
   articles: Article[],
   published: Dataset,
@@ -75,6 +90,13 @@ export function publishedArticles(
 ): Article[] {
   return articles
     .filter((article) => withheldReasons(article, published, hidden).length === 0)
+    .map((article) => ({
+      ...article,
+      summary: {
+        it: plainSummary(article.summary.it),
+        ...(article.summary.en !== undefined && { en: plainSummary(article.summary.en) }),
+      },
+    }))
     .sort(compareArticles);
 }
 

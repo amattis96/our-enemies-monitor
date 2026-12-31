@@ -61,6 +61,14 @@ describe("path policy", () => {
     expect(pathViolation("feature/x", source)).toMatch(/not an automated/);
     expect(pathViolation("research/x", [])).toBe("empty diff");
   });
+  it("lets a translation branch edit records only", () => {
+    const at = (path: string, status = "modified") =>
+      pathViolation("agent/translate-released", [{ path, status, blob: "" }]);
+    expect(at("data/events/EXT-068.json")).toBeNull();
+    expect(at("data/events/EXT-999.json", "added")).not.toBeNull();
+    expect(at("data/sources/S01.json")).not.toBeNull();
+    expect(at("content/articles/ART-0006.it.md")).not.toBeNull();
+  });
   it("lets ingest change data/ and publish change articles only", () => {
     expect(
       pathViolation("agent/ingest-fonte-12", [

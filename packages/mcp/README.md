@@ -15,7 +15,7 @@ Read-only Model Context Protocol (MCP) server over the Our Enemies Monitor publi
 
 ## Tools
 
-- `search_records` — Search public records with domain, relation class/group, period, evidence level, theme, and place filters.
+- `search_records` — Search public records with domain, relation class/group, period, evidence level, theme, and place filters. Words match in any order and without accents. If no record has them all, the closest ones come back with a `partial_match` caveat.
 - `get_entity` — Retrieve a public entity with unrestricted relationships and hypotheses.
 - `get_event` — Retrieve a public event with citing relationships.
 - `get_case` — Retrieve a published editorial case and its claims. Cases still to be reviewed are not published, so today none is returned.
