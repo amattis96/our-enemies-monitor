@@ -1,7 +1,7 @@
 {
   "id": "EXT-046",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-16",
     "end": "2026-11-17",
@@ -45,7 +45,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S17 OEM-20261118-001] OEM-20261118-001 (S17). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-17; the date is that of the conduct.",
@@ -54,7 +54,8 @@
       "Impact claim (E2; WEB-EXT-083, WEB-EXT-084, WEB-EXT-085): Il governo ucraino riferisce il crollo della sezione stradale e danni ferroviari; fonti russe confermano l'interruzione del traffico ma non tutti i dettagli tecnici. Il ponte è un collegamento logistico strategico.",
       "Contrary evidence and uncertainty: La Russia ha inizialmente minimizzato alcuni danni; la ferrovia sarebbe tornata operativa nel corso del 17 novembre. AP e Reuters non hanno verificato indipendentemente ogni video e stima. Nessuna conclusione definitiva sulla durata dell'interruzione o sul blocco della navigazione.",
       "Sidecar note: La fase decisiva è riferita alla notte 16–17 novembre; la durata complessiva di sette fasi è un'affermazione delle autorità ucraine.",
-      "Sidecar note: Le dimensioni del danno e la navigabilità non sono state verificate indipendentemente in tutti i dettagli. Non moltiplicare le sette fasi in sette nuovi eventi."
+      "Sidecar note: Le dimensioni del danno e la navigabilità non sono state verificate indipendentemente in tutti i dettagli. Non moltiplicare le sette fasi in sette nuovi eventi.",
+      "AI-Event: Task C; reviewed_head=73dadd3c6a4b9daa9b34948be5a23ba638918736; date=2026-12-31; primary=WEB-EXT-083; crosscheck=WEB-EXT-084; risk=ordinary; basis=Verified 16-17 Nov 2026 drone and missile strikes on the Kerch Bridge via SSU official statement (WEB-EXT-083), AP (WEB-EXT-084), and Reuters (WEB-EXT-085, WEB-EXT-086), with distinct owner groups in publishers.v1.json; limits=Reflects official SSU claim, Russian acknowledgement of attack and traffic suspension, and wire reporting; exact structural damage, rail repair timing, and seven-phase campaign duration remain unverified independently"
     ],
     "translations": {
       "en": {
