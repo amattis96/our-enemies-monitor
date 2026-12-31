@@ -142,6 +142,7 @@ src/
 packages/
   mcp/                 Read-only MCP server exposing public projection tools (PK-22): 14 tools,
                        stdio or loopback HTTP; same IDs as site and exports (programme-mcp.test.ts)
+.agents/skills/        Project skills for AI agents; .claude/skills links here (skills.test.ts)
 test/                  Vitest suites; fixtures/ holds hand-authored test inputs
                        (Fonte_10.proposals.json, a faithful subset of PR #3)
 web/                   Astro portal

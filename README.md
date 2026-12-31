@@ -108,7 +108,7 @@ Everything published can be downloaded from the [data page](https://amattis96.gi
 | `changes.feed.json` | JSON Feed of the changes |
 | `withheld.json` | Records held back, by ID and generic reason only |
 
-A local read-only [MCP server](packages/mcp/README.md) answers AI tools with the same public data.
+A local read-only [MCP server](packages/mcp/README.md) answers AI tools with the same public data. Two [skills](.agents/skills/) go with it: `oem-data` explains how to read and cite the data, `oem-covers` how to manage the article covers.
 
 ## Architecture
 
