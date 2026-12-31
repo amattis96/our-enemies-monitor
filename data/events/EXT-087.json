@@ -1,7 +1,7 @@
 {
   "id": "EXT-087",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-11",
     "end": null,
@@ -36,12 +36,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S37 OEM-20261226-373] OEM-20261226-373 (S37). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-11; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La data della scheda riguarda il comunicato del Consiglio. Agence Europe colloca l’adozione l’11 dicembre, mentre la nota della Commissione datata 10 la presenta già come avvenuta. Non si fissa il giorno esatto del voto né si afferma l’entrata in vigore.",
-      "Sidecar note: DEC26-EVT-021. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-021. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=e5b5cc231f4c9483384cbb21e617614012cc904e; date=2026-12-30; primary=WEB-EXT-239; crosscheck=WEB-EXT-240; risk=ordinary; basis=Agence Europe Bulletin no. 14002 (WEB-EXT-240, 2026-12-12, HTTP 200) reports the Council of the EU adopted the Critical Medicines Act on 2026-12-11, corroborated by the European Commission DG SANTE note (WEB-EXT-241, 2026-12-10, HTTP 200) and the Council press release URL (WEB-EXT-239, indexed; direct HTTP 403 WAF). Measures cover supply diversification, joint procurement and EU manufacturing capacity.; limits=Record date is the Council announcement date (2026-12-11); Commission DG SANTE note dated 2026-12-10 already refers to adoption as having occurred. Exact vote day and entry into force are not fixed here. No natural-person claim is made."
     ]
   },
   "provenance": []
