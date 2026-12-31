@@ -83,6 +83,16 @@ export function articleTargetHash(en: { title: string; summary: string; body: st
 
 export type ArticleValidation = { articles: Article[]; issues: Issue[] };
 
+/** An introduction opens the page and stands alone on the card (AGENTS.md, Item 92). */
+export const SUMMARY_WORDS = 40;
+
+/** What makes an introduction unfit for a card, or null. */
+export function summaryProblem(summary: string): string | null {
+  if (/`|\b(?:EXT|TL|G)-\d{2,}/.test(summary)) return "the summary contains codes or backticks";
+  const words = summary.trim().split(/\s+/).length;
+  return words > SUMMARY_WORDS ? `the summary has ${words} words (max ${SUMMARY_WORDS})` : null;
+}
+
 /**
  * Parse and validate article files against the schema and the canonical
  * dataset: every linked event, entity, relationship, hypothesis and source
@@ -231,11 +241,15 @@ export function validateArticleFiles(files: ArticleFile[], dataset: Dataset): Ar
   }
   const publicData = publishedDataset(dataset);
   for (const article of articles) {
+    const file = `content/articles/${article.id}.it.md`;
+    // Released articles are frozen: the advice is for drafts that can still change.
+    const problem = article.review.status === "needs_review" && summaryProblem(article.summary.it);
+    if (problem) issues.push({ severity: "warning", file, message: `Editorial check: ${problem}` });
     const mentions = articleMentionWarnings(article, publicData);
     if (mentions.length)
       issues.push({
         severity: "warning",
-        file: `content/articles/${article.id}.it.md`,
+        file,
         message: `Editorial check: mentions ${mentions.join(", ")} but has no event, relationship or hypothesis links`,
       });
   }

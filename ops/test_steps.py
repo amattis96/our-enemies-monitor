@@ -65,6 +65,9 @@ class Steps(unittest.TestCase):
         en = it.replace("Limiti", "Limits")
         with self.assertRaises(ValueError):
             s.manuscript(en.replace("[R1]", "[R3]"), 2, "en", orig)
+        for bad in ("parola "*41, "Attacco (EXT-105)", "Testo `S. 6088`"):
+            with self.assertRaisesRegex(ValueError, "sintesi"):
+                s.manuscript(it.replace("Sintesi", bad), 2, "it")
         with self.assertRaisesRegex(ValueError, "order"):
             s.manuscript(en.replace("[R1]", "[R2][R1]"), 2, "en", orig)
         target = s.manuscript(en, 2, "en", orig)
@@ -338,7 +341,7 @@ class Steps(unittest.TestCase):
         refs = [dict(url="https://" + x + ".org", title=x, publisher=x,
                      claim="Test", locator="Page 1") for x in "ab"]
         packet = dict(id=key, topic="Test", checked=s.TODAY, references=refs, limits=["scope"])
-        def run(kind, step, key, payload, validate, limit):
+        def run(kind, step, key, payload, validate, limit, hints=None):
             title = "Limiti" if step == "it" else "Limits"
             return validate("# Title\n\nAbstract\n\n## One\n" + "Evidence "*105 +
                             "[R1]\n\n## Two\n[R2]\n\n## " + title + "\nScope")
