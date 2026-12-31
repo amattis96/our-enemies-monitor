@@ -177,6 +177,7 @@ export const CONTROL_PLANE: readonly string[] = [
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "AGENTS.md",
+  "docs/automation/ROLES.md",
   "CLAUDE.md",
 ];
 
