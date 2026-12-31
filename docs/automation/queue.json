@@ -1891,7 +1891,7 @@
       "status": "closed"
     },
     "pr:306": {
-      "head": "3225c4895445738d9a29a70135234282f5643d70",
+      "head": "da2a324d82e01771c339b210c68274705a67ba69",
       "severity": "pending",
       "since": 1798675620,
       "status": "review_or_merge"
@@ -3835,12 +3835,14 @@
       "status": "superseded"
     },
     "sync:293:3bcdcd47f495b5f7c93c560c1f23b77d84d70fa4:394227f0d93b7194d4d3f5c46b324396d8ea39a3": {
+      "attempts": 1,
       "behind": 1,
       "head": "394227f0d93b7194d4d3f5c46b324396d8ea39a3",
+      "next": 1798680367,
       "pr": 293,
       "severity": "pending",
       "since": 1798678487,
-      "status": "behind"
+      "status": "reserved"
     },
     "sync:293:3f8cc6f27c9955ba88c233b5da7add8caaedcd91:d6016187e63af666ecf2f9880f78dc8704404382": {
       "severity": "ok",
@@ -4203,14 +4205,9 @@
       "status": "superseded"
     },
     "sync:306:3bcdcd47f495b5f7c93c560c1f23b77d84d70fa4:3225c4895445738d9a29a70135234282f5643d70": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "3225c4895445738d9a29a70135234282f5643d70",
-      "next": 1798680287,
-      "pr": 306,
-      "severity": "pending",
-      "since": 1798678487,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798678567,
+      "status": "superseded"
     },
     "sync:306:4a6dbdf992dde484020b063905b199bf046bfafe:9acdd20a4f5313ca9e3ee51125c32e181c81e9fb": {
       "severity": "ok",
@@ -4323,12 +4320,6 @@
       },
       {
         "hours": 0,
-        "item": "sync:306:3bcdcd47f495b5f7c93c560c1f23b77d84d70fa4:3225c4895445738d9a29a70135234282f5643d70",
-        "reason": "",
-        "status": "reserved"
-      },
-      {
-        "hours": 0,
         "item": "pr:306",
         "reason": "",
         "status": "review_or_merge"
@@ -4337,7 +4328,7 @@
         "hours": 0,
         "item": "sync:293:3bcdcd47f495b5f7c93c560c1f23b77d84d70fa4:394227f0d93b7194d4d3f5c46b324396d8ea39a3",
         "reason": "",
-        "status": "behind"
+        "status": "reserved"
       }
     ],
     "candidates_waiting": 74,
