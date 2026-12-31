@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { Event, Source } from "../src/model/index.ts";
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
-import { aiEventEligible, GROUP_PROBLEMS, releaseFlags } from "../src/pipeline/event-release.ts";
+import {
+  aiEventEligible,
+  GROUP_PROBLEMS,
+  releaseFlags,
+  translationFlags,
+} from "../src/pipeline/event-release.ts";
 import { localizedTexts, sourceHash, targetHash } from "../src/pipeline/translations.ts";
 import { publicationReport } from "../src/site/publication.ts";
 
@@ -176,6 +181,15 @@ describe("event-only release", () => {
     again.title.en = "Second version";
     if (again.review.translations?.en) again.review.translations.en.target_hash = targetHash(again);
     expect(check(english, again)).toHaveLength(1);
+    // A translation branch is confined to that edit, whatever the status of the record.
+    const only = (from: Event | null, to: Event, name = "agent/translate-x") =>
+      translationFlags(name, from ? [file(from)] : [], [file(to)]);
+    expect(only(next, english)).toEqual([]);
+    expect(only(original, translate(original))).toEqual([]);
+    expect(only(original, next)).toHaveLength(1);
+    expect(only(original, english)).toHaveLength(1);
+    expect(only(null, english)).toHaveLength(1);
+    expect(only(original, next, "agent/ingest-x")).toEqual([]);
     // Promoting a pending event with a translation is still not a release.
     expect(check(original, english)).toHaveLength(1);
   });

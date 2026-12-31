@@ -129,6 +129,16 @@ describe("PK-22 Query Library (src/query/)", () => {
     }
   });
 
+  it("answers several words and says when only some of them match", () => {
+    const partial = (query: string) =>
+      engine.searchRecords({ query }).caveats.some((c) => c.code === "partial_match");
+    expect(engine.searchRecords({ query: "cavi Baltico" }).data.length).toBeGreaterThan(0);
+    expect(partial("cavi Baltico")).toBe(false);
+    expect(engine.searchRecords({ query: "cavi qwertyzx" }).data.length).toBeGreaterThan(0);
+    expect(partial("cavi qwertyzx")).toBe(true);
+    expect(engine.searchRecords({ query: "qwertyzx" }).data).toEqual([]);
+  });
+
   it("enforces pagination and complexity limits", () => {
     const page1 = engine.searchRecords({ collections: ["events"], offset: 0, limit: 5 });
     const page2 = engine.searchRecords({ collections: ["events"], offset: 5, limit: 5 });
