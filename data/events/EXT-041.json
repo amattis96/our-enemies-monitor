@@ -1,7 +1,7 @@
 {
   "id": "EXT-041",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-14",
     "end": null,
@@ -44,7 +44,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S15 OEM-20261116-001] OEM-20261116-001 (S15). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-11-15; the date is that of the conduct.",
@@ -52,7 +52,8 @@
       "Impact claim (E2; WEB-EXT-075, WEB-EXT-073): Secondo il governo estone il tentativo è stato neutralizzato senza danni estesi; la minaccia ha contribuito alla decisione annunciata di chiudere i valichi stradali con la Russia.",
       "Contrary evidence and uncertainty: La Russia nega generalmente il coinvolgimento in operazioni di sabotaggio; non risulta una sentenza sui fermati. Le fonti disponibili non pubblicano gli elementi forensi che collegherebbero i singoli fermati al GRU.",
       "Sidecar note: Il 14 novembre è la data dell'episodio; il 15 novembre è la data dell'attribuzione istituzionale e della comunicazione pubblica.",
-      "Sidecar note: L'attribuzione GRU è istituzionale E2, non una condanna giudiziaria. Otto fermati non equivalgono a otto condannati."
+      "Sidecar note: L'attribuzione GRU è istituzionale E2, non una condanna giudiziaria. Otto fermati non equivalgono a otto condannati.",
+      "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-072; crosscheck=WEB-EXT-074; risk=ordinary; basis=Verified 14 Nov 2026 foiled arson attempt at Threod Systems in Estonia via official Estonian government/MFA releases and Reuters/international corroboration, distinct owner groups in publishers.v1.json; limits=GRU attribution is institutional E2, not a judicial conviction; full forensic evidence is not public and suspects are unnamed."
     ],
     "translations": {
       "en": {
