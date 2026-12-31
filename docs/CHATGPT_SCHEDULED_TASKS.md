@@ -121,7 +121,7 @@ up-to-date checks. A code owner review or ruleset is **not** enforced.
 The prompt and `AGENTS.md` therefore expressly prohibit Task D from
 autonomously merging policy, workflow, validator, security-gate or other
 control-plane changes. Separate machine accounts and hardened rulesets
-remain deferred. See [AGENTS.md](../AGENTS.md), Governance.
+remain deferred. See [ROLES.md](automation/ROLES.md#merge-and-delivery).
 
 **Editorial boundary:** a source merge archives documentation but does
 not ingest its sidecar; an ingest merge creates unreviewed candidates.

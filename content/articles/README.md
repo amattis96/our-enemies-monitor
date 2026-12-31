@@ -19,20 +19,19 @@ Publication distinguishes three article statuses:
 - `ai_verified`: **AI-only editorial verification**, by Task C or by two
   different AI providers on a programme branch
   ([batch route](../../docs/automation/BATCH_RELEASE.md)). The Task C route has a
-  structured `AI-Verification` note, independently rechecked by Task D
-  before merge and published with a prominent AI-only disclaimer.
+  structured `AI-Verification` note, and is published with a prominent AI-only disclaimer.
 - `reviewed`: independent **human** editorial authorization.
 
 Task C may release an evidence-complete new B article by changing its
 status to `ai_verified` on the existing PR, or produce an
 `agent/publish-ART-NNNN-*` PR for a previously merged draft. For an existing
-draft, only review status and notes may change. D performs the final
-current-HEAD merge checks. The note must have this exact structure:
+draft, only review status and notes may change. `auto-merge.yml` checks
+the current HEAD before merging. The note must have this exact structure:
 `AI-Verification: Task C; reviewed_head=<40-hex>; date=YYYY-MM-DD; basis=<20+ chars>`.
 On `agent/prog-i1` to `agent/prog-i8` the note is `AI-Release`: it names both
 providers and two independent references as `R<n>`, and the text must equal the
 examined commit.
-A note can be spoofed and does not replace the independent C/D steps.
+A note can be spoofed and does not replace the review.
 AI-produced English translations retain `translation.status: machine`
 and a separate warning until a human reviews them.
 

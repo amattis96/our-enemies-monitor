@@ -1,33 +1,26 @@
 ---
-import type { CollectionName } from "../../../../src/model/index.ts";
-import { neutralHistory } from "../../../../src/site/exports.ts";
-import { dataHistory, type RecordTouch } from "../../../../src/site/history.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
-import DateRange from "../../components/DateRange.astro";
+import ChangeList from "../../components/ChangeList.astro";
 import NodeLink from "../../components/NodeLink.astro";
 import T from "../../components/T.astro";
 import Base from "../../layouts/Base.astro";
+import {
+  COLLECTION_LABELS,
+  getHistory,
+  historyMonths,
+  monthName,
+  recordHref,
+  repo,
+} from "../../lib/changes.ts";
 import { assetHref, href } from "../../lib/links.ts";
-import { getModel, getPublication } from "../../lib/model.ts";
+import { getModel } from "../../lib/model.ts";
 
 export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
-const publishedIds = new Set(
-  (["events", "entities", "relationships", "hypotheses", "sources", "exposures"] as const).flatMap(
-    (name) => model.dataset[name].map((record) => `${name}/${record.id}`),
-  ),
-);
-const history = neutralHistory(dataHistory(), getPublication())
-  .map((commit) => ({
-    ...commit,
-    records: commit.records.filter((record) =>
-      publishedIds.has(`${record.collection}/${record.id}`),
-    ),
-  }))
-  .filter((commit) => commit.records.length > 0);
-const repo = "https://github.com/amattis96/our-enemies-monitor";
+const history = getHistory();
+const latest = history.slice(0, 20);
 
 const withIssues = model.events.filter((e) => e.known_issues.length > 0);
 const noted = (
@@ -42,42 +35,6 @@ const NOTED_GROUPS = [...new Set(noted.map((r) => r.collection))].map((collectio
   collection,
   records: noted.filter((r) => r.collection === collection),
 }));
-
-const COLLECTION_LABELS: Record<CollectionName, { it: string; en: string }> = {
-  events: { it: "eventi", en: "events" },
-  entities: { it: "entità", en: "entities" },
-  relationships: { it: "relazioni", en: "relationships" },
-  hypotheses: { it: "ipotesi", en: "hypotheses" },
-  sources: { it: "fonti", en: "sources" },
-  exposures: { it: "esposizioni", en: "exposures" },
-};
-const STATUS_LABELS = {
-  added: { it: "aggiunti", en: "added" },
-  modified: { it: "modificati", en: "modified" },
-  removed: { it: "rimossi", en: "removed" },
-};
-/** Page of a record, when it has one. */
-const recordHref = (touch: RecordTouch): string | null => {
-  if (touch.status === "removed") return null;
-  if (
-    touch.collection === "events" ||
-    touch.collection === "entities" ||
-    touch.collection === "hypotheses" ||
-    touch.collection === "sources"
-  ) {
-    return href(`${touch.collection}/${touch.id}/`, lang);
-  }
-  if (touch.collection === "exposures") return `${href("dependencies/", lang)}#${touch.id}`;
-  return `${repo}/blob/main/data/${touch.collection}/${touch.id}.json`;
-};
-const summary = (records: RecordTouch[]) => {
-  const parts = new Map<string, number>();
-  for (const r of records) {
-    const key = `${STATUS_LABELS[r.status][lang]} ${COLLECTION_LABELS[r.collection][lang]}`;
-    parts.set(key, (parts.get(key) ?? 0) + 1);
-  }
-  return [...parts].map(([key, n]) => `${n} ${key}`).join(" · ");
-};
 ---
 
 <Base title={c("Modifiche e correzioni", "Changes and corrections")} lang={lang} description={c("Storia delle modifiche ai dati, anomalie note e correzioni.", "History of data changes, known anomalies and corrections.")} alternates={[{ href: assetHref("data/v1/changes.feed.json"), type: "application/feed+json", title: c("Modifiche ai dati (JSON Feed)", "Data changes (JSON Feed)") }]}>
@@ -119,7 +76,7 @@ const summary = (records: RecordTouch[]) => {
           <ul class="note-list">
             {group.records.map((r) => (
               <li>
-                <a class="badge" href={recordHref({ collection: r.collection, id: r.id, status: "modified" })}>{r.id}</a>
+                <a class="badge" href={recordHref({ collection: r.collection, id: r.id, status: "modified" }, lang)}>{r.id}</a>
                 <p>{r.notes.join(" ")}</p>
               </li>
             ))}
@@ -131,34 +88,19 @@ const summary = (records: RecordTouch[]) => {
 
   <h2>{c("Storia delle modifiche ai dati", "History of data changes")} ({history.length})</h2>
   {history.length === 0 && <p class="meta">{c("Storia Git non disponibile in questa build.", "Git history not available in this build.")}</p>}
-  <ol class="grid gap-3">
-    {
-      history.map((commit) => (
-        <li class="card">
-          <p class="meta mb-0">
-            <DateRange start={commit.date.slice(0, 10)} lang={lang} /> ·{" "}
-            <a class="font-mono" href={`${repo}/commit/${commit.sha}`}>{commit.sha.slice(0, 7)}</a>
-          </p>
-          <p class="font-semibold mb-0" lang="en">{commit.subject}</p>
-          <p class="meta mb-0">{summary(commit.records)}</p>
-          <details>
-            <summary class="cursor-pointer text-sm py-1.5">{c("Record interessati", "Records affected")} ({commit.records.length})</summary>
-            <ul class="mt-1 text-sm columns-2 sm:columns-4">
-              {commit.records.map((touch) => {
-                const link = recordHref(touch);
-                return (
-                  <li>
-                    {link ? <a class="font-mono" href={link}>{touch.id}</a> : <span class="font-mono">{touch.id}</span>}
-                    {touch.status !== "modified" && <span class="meta"> ({STATUS_LABELS[touch.status][lang]})</span>}
-                  </li>
-                );
-              })}
-            </ul>
-          </details>
-        </li>
-      ))
-    }
-  </ol>
+  <ChangeList commits={latest} lang={lang} />
+  {history.length > latest.length && (
+    <>
+      <h3>{c("Tutte le modifiche, mese per mese", "All changes, month by month")}</h3>
+      <p class="flex flex-wrap gap-2">
+        {historyMonths().map((month) => (
+          <a class="btn btn-soft" href={href(`changes/${month}/`, lang)}>
+            {monthName(month, lang)} <span class="meta">{history.filter((h) => h.date.startsWith(month)).length}</span>
+          </a>
+        ))}
+      </p>
+    </>
+  )}
   <p class="meta mt-6">
     <a href={`${repo}/commits/main/data`}>{c("Storia completa su GitHub", "Full history on GitHub")}</a> · {ui(lang).navData}:{" "}
     <a href={href("data/", lang)}>{c("download e manifest", "downloads and manifest")}</a> ·{" "}
