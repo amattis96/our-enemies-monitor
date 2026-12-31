@@ -1,0 +1,46 @@
+{
+  "id": "EXT-122",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-29",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Slovacchia: l'Ufficio del Governo conferma un attacco informatico ai propri sistemi"
+  },
+  "description": {
+    "it": "Nella serata di martedì 29 dicembre 2026 l'Ufficio del Governo della Repubblica Slovacca ha comunicato di aver subito un attacco informatico e di aver messo offline alcuni servizi in via precauzionale. Secondo la dichiarazione ufficiale, i servizi pubblici essenziali non sono stati colpiti e hanno continuato a funzionare normalmente; le tecniche e gli strumenti osservati risultano simili a quelli di campagne note dirette contro amministrazioni pubbliche e infrastrutture critiche."
+  },
+  "category": null,
+  "themes": [
+    "cyber",
+    "hybrid_sabotage"
+  ],
+  "geography": {
+    "it": "Slovacchia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Resoconto di The Record (30 dicembre 2026), riaperto HTTP 200 il 31 dicembre 2026, che cita la dichiarazione ufficiale dell'Ufficio del Governo slovacco del 29 dicembre."
+  },
+  "evidence_level": "E2",
+  "publisher": "The Record",
+  "url": "https://therecord.media/slovakia-cyberattack-government-office",
+  "sources": [
+    "S51",
+    "WEB-EXT-489"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S51 OEM-20261231-002] OEM-20261231-002 (S51). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-30; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Fonte giornalistica unica riaperta HTTP 200; il sito governativo slovacco risultava offline per manutenzione. Non sono resi noti i sistemi coinvolti, la portata dei danni né l'autore dell'attacco; assenza di prove pubbliche dell'uso di IA in questo episodio.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
