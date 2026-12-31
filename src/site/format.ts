@@ -1,7 +1,14 @@
 /** Display formatting and labels per language. Pure functions shared by pages and islands. */
-import type { Language, LocalizedText, Measure } from "../model/index.ts";
+import type {
+  Language,
+  LocalizedText,
+  Measure,
+  PolicyVerdict,
+  PolicyVerification,
+  VerificationMethod,
+} from "../model/index.ts";
 // Not from the index: islands import this file and must not load the schemas.
-import { actorLabel, releaseNote } from "../model/release-note.ts";
+import { actorLabel, parseActor, releaseNote } from "../model/release-note.ts";
 
 type Labels = { it: string; en: string };
 
@@ -153,6 +160,18 @@ export function releaseActors(record: {
   };
 }
 
+/** Who wrote and who verified a policy dossier, by their real names. */
+export function verificationActors({ author, verifier }: PolicyVerification): Labels {
+  const name = (text: string) => {
+    const actor = parseActor(text);
+    return actor ? actorLabel(actor) : text;
+  };
+  return {
+    it: `Scritto da ${name(author)}. Verificato da ${name(verifier)}.`,
+    en: `Written by ${name(author)}. Verified by ${name(verifier)}.`,
+  };
+}
+
 export const TRANSLATION_STATUS_LABELS = {
   machine: { it: "traduzione automatica non rivista", en: "unreviewed machine translation" },
   reviewed: { it: "traduzione rivista", en: "reviewed translation" },
@@ -163,6 +182,39 @@ export const ARTICLE_GENERATOR_LABELS = {
   ai: { it: "Bozza prodotta con IA", en: "AI-produced draft" },
   fixture: { it: "Contenuto di prova", en: "Test content" },
 } satisfies Record<string, Labels>;
+
+/** Two families of articles: they share pages and gate, not purpose. */
+export const ARTICLE_KIND_LABELS = {
+  investigation: { it: "Indagine", en: "Investigation" },
+  public_policy: { it: "Politiche pubbliche", en: "Public policy" },
+} satisfies Record<string, Labels>;
+export type ArticleKind = keyof typeof ARTICLE_KIND_LABELS;
+export const articleKind = (article: { policy?: unknown }): ArticleKind =>
+  article.policy ? "public_policy" : "investigation";
+
+export const POLICY_VERDICT_LABELS = {
+  proven_harm: { it: "Danno dimostrato", en: "Proven harm" },
+  likely_harm: { it: "Danno probabile", en: "Likely harm" },
+  mixed: { it: "Effetto misto", en: "Mixed effect" },
+  likely_benefit: { it: "Beneficio probabile", en: "Likely benefit" },
+  proven_benefit: { it: "Beneficio dimostrato", en: "Proven benefit" },
+  not_demonstrable: { it: "Non dimostrabile", en: "Not demonstrable" },
+} satisfies Record<PolicyVerdict, Labels>;
+
+export const VERIFICATION_METHOD_LABELS = {
+  same_model: {
+    it: "Verificato da una seconda istanza dello stesso modello",
+    en: "Verified by a second instance of the same model",
+  },
+  same_provider: {
+    it: "Verificato da un altro modello dello stesso fornitore",
+    en: "Verified by another model of the same provider",
+  },
+  other_provider: {
+    it: "Verificato da un modello di un altro fornitore",
+    en: "Verified by a model of another provider",
+  },
+} satisfies Record<VerificationMethod, Labels>;
 
 export const SOURCE_TYPE_LABELS = {
   corpus_document: { it: "Documento del corpus", en: "Corpus document" },

@@ -4,6 +4,7 @@ import {
   ArticleFrontMatterIt,
   FIXTURE_ARTICLE_ID,
   hasAiVerificationNote,
+  isPolicyId,
   releaseNote,
 } from "../model/index.ts";
 import { type ArticleFile, splitFrontMatter } from "./articles.ts";
@@ -117,6 +118,7 @@ export function diffArticles(
       }
       if (
         status === "ai_verified" &&
+        !isPolicyId(id) &&
         !hasAiVerificationNote(front.review.notes) &&
         !releaseNote(front)
       ) {
@@ -145,7 +147,21 @@ export function diffArticles(
     const b = is.it.front;
     // AI promotion of a merged draft may change only status and review notes.
     // Every substantive edit must first revert to needs_review for new scrutiny.
-    if (a.review.status !== "ai_verified" && b.review.status === "ai_verified") {
+    // A dossier is held by its fingerprint instead: see src/pipeline/policy-dossier.ts.
+    if (isPolicyId(id)) {
+      const text = (side: ArticleSide) => {
+        const { review: _review, policy, updated: _updated, ...rest } = side.it?.front ?? {};
+        const { verification: _verification, ...block } = policy ?? {};
+        return [rest, block, side.it?.body, side.en?.text];
+      };
+      if (
+        a.review.status === "ai_verified" &&
+        b.review.status === "ai_verified" &&
+        !isDeepStrictEqual(text(was), text(is)) &&
+        (b.updated === null || b.updated === a.updated)
+      )
+        err(id, "a published dossier that changes needs a new updated date", false);
+    } else if (a.review.status !== "ai_verified" && b.review.status === "ai_verified") {
       const { review: _oldReview, ...oldContent } = a;
       const { review: _newReview, ...newContent } = b;
       if (
@@ -156,7 +172,7 @@ export function diffArticles(
         err(id, "ai_verified promotion must preserve all article content and translation", false);
       }
     }
-    if (a.review.status === "ai_verified" && b.review.status === "ai_verified") {
+    if (!isPolicyId(id) && a.review.status === "ai_verified" && b.review.status === "ai_verified") {
       if (
         was.it.body !== is.it.body ||
         was.en?.text !== is.en?.text ||

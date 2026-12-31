@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { hasAiVerificationNote, releaseNote } from "../model/index.ts";
+import { hasAiVerificationNote, isPolicyId, releaseNote } from "../model/index.ts";
 import { type ArticleSide, articleIdOf, articleSide } from "./article-diff.ts";
 import type { ArticleFile } from "./articles.ts";
 import { releaseBatch } from "./batch-release.ts";
@@ -32,6 +32,13 @@ export function articleReleaseFlags(
       flags.push({ id, message, severity: "error", waivable: false });
     const front = articleSide(after, id).it?.front;
     if (!front) continue;
+    // The validator binds a dossier to its verification; here only the outcome matters.
+    if (isPolicyId(id)) {
+      const reasons = withheld(id);
+      if (reasons.length > 0)
+        block(`The released dossier would stay withheld: ${reasons.join(", ")}`);
+      continue;
+    }
     const taskC = hasAiVerificationNote(front.review.notes);
     if (!batch) {
       // The Task C route keeps its own rules, in diffArticles.

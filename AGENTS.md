@@ -206,7 +206,7 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   per run or item, validated in `pnpm check`. Their README files define the
   authorized persistence path the scheduled tasks use.
 - `.claude/skills/` — project skills (`SKILL.md` format), one folder each:
-  `oem-article` (writing an investigation), `oem-event-review` (checking an
+  `oem-article` (writing an investigation), `oem-policy` (public policy dossiers), `oem-event-review` (checking an
   event against its sources), `oem-covers` (article covers), `oem-data`
   (reading and citing the public data) and `oem-newsroom` (coordinating
   multi-agent editorial waves). Claude Code loads them by itself; any other agent opens the `SKILL.md`
@@ -231,7 +231,8 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   changed page at 402 px and 1280 px. It never hides evidence or caveats.
 - `content/articles/` — editorial articles (Markdown + YAML front matter),
   not canonical records. Model in `src/model/article.ts`, loading and checks
-  in `src/pipeline/articles.ts`, publication gate and rendering in
+  in `src/pipeline/articles.ts`, policy dossiers in `src/pipeline/policy-dossier.ts`
+  and their figures in `src/pipeline/figures.ts` and `src/site/figures.ts`, publication gate and rendering in
   `src/site/articles.ts`. `ART-DEMO-*` files are test fixtures: `fixture:
   true`, `DEMO / TEST` titles, never reviewed, linked only to public records.
 
@@ -273,6 +274,7 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 | `agent/translate-*` | First complete `machine` English text of records | `auto-merge.yml` |
 | `agent/runs-*` | Add under `docs/runs/manifests/` and `docs/audit/ai-benchmarks/runs/` | `auto-merge.yml` |
 | `agent/discovery-*` | Add or edit under `docs/discovery/`, never delete | `auto-merge.yml` |
+| `policy/*` | Add or edit `content/articles/POL-*` | The maintainer, or an agent on the maintainer's explicit request |
 | Any other | Code, docs, control plane | The maintainer, or an agent on the maintainer's explicit request |
 
 - **`auto-merge.yml` does the ordinary squash merges**, only after Task C's
@@ -318,6 +320,7 @@ signature. A `reviewed` record or article may return to `needs_review` to be cor
 | Record | Route to `ai_verified` | State |
 | --- | --- | --- |
 | Article | Task C, with an `AI-Verification` note ([ROLES.md](docs/automation/ROLES.md#article-release)) | Open |
+| Policy dossier `POL-*` | Commissioned by the maintainer, verified by a separate AI run ([protocol](docs/POLICY_DOSSIERS.md)) | Open |
 | Incremental event after EXT-034 | Task C proposes, a separate C run verifies ([protocol](docs/automation/EVENT_RELEASE.md)) | Open |
 | Relationship without natural persons | Two different providers ([protocol](docs/automation/RELATIONSHIP_RELEASE.md)) | Open |
 | Entity, hypothesis, Fonte_09 candidate, batches | Two different providers ([protocol](docs/automation/BATCH_RELEASE.md)) | Closed with the programme on 30 December 2026: a new batch needs an owner decision |
@@ -328,7 +331,7 @@ signature. A `reviewed` record or article may return to `needs_review` to be cor
 - **A release PR changes the status and adds the note, nothing else.** Fix text,
   sources or evidence first, in a PR of their own.
 - **Released records are frozen**, except for a first complete `machine` English
-  translation. Withdraw one with the retraction register.
+  translation and policy dossiers, which need a new date and verification. Withdraw one with the retraction register.
 - **Never released by AI:** a relationship that may concern a natural person or
   one deduced from the graph. Doubt counts as a person.
 - **Merged is not published.** A source merge archives a document, an ingest
@@ -405,6 +408,9 @@ An enabled schedule does not prove that a run happened or was accepted.
 - **C, review:** checks and fixes PRs, then writes a verdict. C-EXT does it for events.
 - **D, merge:** retired on 21 November 2026, replaced by `auto-merge.yml`.
 - **E, discovery:** paused. **F, benchmark:** weekly, changes no record.
+
+**Policy dossiers (`POL-*`, `policy/*`) belong to no task:** never write, review,
+translate or merge one without the maintainer's explicit request.
 
 Do not touch the branches of a running task. The retired paid Anthropic API
 workflow must not be reactivated.

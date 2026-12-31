@@ -6,7 +6,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^ART-(\\d{4}|DEMO-\\d{3})$"
+      "pattern": "^(?:ART-(?:\\d{4}|DEMO-\\d{3})|POL-\\d{4})$"
     },
     "lang": {
       "type": "string",
@@ -202,6 +202,182 @@
           }
         ]
       }
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "commissioned": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+          "description": "Day the maintainer asked for the dossier."
+        },
+        "request": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The request as the maintainer put it, opinions included."
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The neutral question it was turned into."
+        },
+        "refutation": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Findings, written before the research, that would have reversed the thesis."
+        },
+        "measures": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "measure": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The single measure judged, not the whole policy."
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The goal it is judged against."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why, in one or two sentences, with the decisive figure."
+              },
+              "objection": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The strongest objection and the answer to it."
+              },
+              "alternative": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A better option with its cost, or null."
+              },
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "proven_harm",
+                  "likely_harm",
+                  "mixed",
+                  "likely_benefit",
+                  "proven_benefit",
+                  "not_demonstrable"
+                ],
+                "description": "Judgment against the stated goal. Definitions: vocabulary.json#/policy_verdicts."
+              },
+              "evidence": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^R[1-9]\\d?$"
+                },
+                "description": "References that support the verdict, by position: R1 is the first."
+              }
+            },
+            "required": [
+              "measure",
+              "goal",
+              "reason",
+              "objection",
+              "alternative",
+              "verdict",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "foreign_gain": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who outside Europe gains, or null when no source shows it."
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Provider and model that wrote the dossier, e.g. anthropic/claude-opus-5-6."
+                },
+                "verifier": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Provider and model of the separate run that tried to disprove it."
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                  "description": "Day of the verification."
+                },
+                "fingerprint": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "description": "SHA-256 of the exact text, figures and references verified. Any change voids it."
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 30,
+                  "description": "What the verifier reopened and checked."
+                },
+                "limits": {
+                  "type": "string",
+                  "minLength": 20,
+                  "description": "What the verifier could not check or did not settle."
+                }
+              },
+              "required": [
+                "author",
+                "verifier",
+                "date",
+                "fingerprint",
+                "basis",
+                "limits"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "commissioned",
+        "request",
+        "question",
+        "refutation",
+        "measures",
+        "foreign_gain",
+        "verification"
+      ],
+      "additionalProperties": false
     },
     "review": {
       "type": "object",

@@ -1,0 +1,41 @@
+---
+import type { Language, Policy } from "../../../src/model/index.ts";
+import { POLICY_TEXT } from "../../../src/site/articles.ts";
+import { href } from "../lib/links.ts";
+import Icon from "./Icon.astro";
+import T from "./T.astro";
+
+// How this dossier was made: the request as given, what would have disproved it, the check.
+interface Props {
+  policy: Policy;
+  lang: Language;
+}
+const { policy, lang } = Astro.props;
+const t = POLICY_TEXT[lang];
+const { verification } = policy;
+---
+
+<section class="mandate" aria-labelledby="mandate">
+  <h2 id="mandate">{t.mandate}</h2>
+  <div class="mandate-grid">
+    <div class="card">
+      <h3>{t.request}</h3>
+      <blockquote><T text={policy.request} lang={lang} /></blockquote>
+    </div>
+    <div class="card">
+      <h3>{t.refutation}</h3>
+      <ul>{policy.refutation.map((item) => <li><T text={item} lang={lang} /></li>)}</ul>
+    </div>
+    {verification && (<>
+      <div class="card">
+        <h3>{t.basis}</h3>
+        <p lang="it">{verification.basis}</p>
+      </div>
+      <div class="card">
+        <h3>{t.limits}</h3>
+        <p lang="it">{verification.limits}</p>
+      </div>
+    </>)}
+  </div>
+  <a class="btn btn-soft" href={href("metodo/politiche/", lang)}>{t.howTo} <Icon name="ui-arrow-right" /></a>
+</section>
