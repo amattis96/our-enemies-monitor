@@ -73,6 +73,11 @@ const { kind, tool, run_date } = article.generated_by;
 const siteUrl = new URL(assetHref(""), Astro.site ?? "http://localhost").href.replace(/\/$/, "");
 const pageUrl = new URL(href(`articles/${article.id}/`, lang), Astro.site ?? "http://localhost")
   .href;
+const image = {
+  src: assetHref(`og/${article.id}.jpg`),
+  type: "image/jpeg",
+  alt: c("Copertina illustrata dell'indagine", "Illustrated cover of the investigation"),
+};
 const jsonLd = articleJsonLd({
   siteUrl,
   lang,
@@ -93,7 +98,7 @@ const generation = [
   .join("");
 ---
 
-<Base title={textOf(article.title, lang)} lang={lang} description={textOf(article.summary, lang)} alternates={markdownAlternates} jsonLd={jsonLd} searchable>
+<Base title={textOf(article.title, lang)} lang={lang} description={textOf(article.summary, lang)} alternates={markdownAlternates} jsonLd={jsonLd} image={image} searchable>
   {article.fixture && <FixtureBanner lang={lang} />}
   <article class="article">
     <Cover article={article} class="article-cover" />

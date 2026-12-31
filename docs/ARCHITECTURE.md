@@ -195,7 +195,8 @@ data are minimized everywhere (`src/runs/minimize.ts`, gateway leak scan).
 
 **Branches.** Run manifests and benchmark runs reach `main` on
 `agent/runs-*` (additions only), queue changes on `agent/discovery-*` (add or
-edit under `docs/discovery/`); both are in the CI path policy and in
+edit under `docs/discovery/`), first machine English texts on
+`agent/translate-*` (`evidence-diff` refuses any other change); all are in the CI path policy and in
 `auto-merge.yml` eligibility, after Task C's `READY_FOR_D`. Source, ingest and
 article PR contracts are unchanged.
 
@@ -912,7 +913,7 @@ index per language from `<html lang>`.
 | `/methodology/` | Evidence levels, principles, relation groups, person rule, dates, classifications, languages, limits |
 | `/privacy/` | Published and excluded data on people, checks and due dates, search engines, objections, use of AI, visitors |
 | `/data/` | Open-data downloads with size and SHA-256, format notes, rebuild instructions |
-| `/changes/` | Known anomalies, review notes and the Git history of data changes |
+| `/changes/`, `/changes/<YYYY-MM>/` | Known anomalies, review notes and the latest 20 data commits; one page per month holds the whole Git history |
 | `/search/` | Pagefind UI over pages marked `data-pagefind-body`, per language; every page also has a ⌘K / Ctrl K palette on the Pagefind JS API (the header hint shows ⌘ on Apple platforms and Ctrl elsewhere, from `data-platform` set on `<html>` before paint) |
 | `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them |
 
@@ -998,8 +999,7 @@ human `reviewed` status.
 alter the checks that examine that same PR. The tripwire reports those
 paths, but this is **attention, not an enforcement boundary**. In
 single-account mode there is no enforced code-owner review and no
-ruleset, so Task D's explicit policy **forbids automatic merge of
-control-plane changes** pending a maintainer decision. Identity
+ruleset, so `auto-merge.yml` **refuses control-plane changes** pending a maintainer decision. Identity
 separation and base-branch enforcement remain future hardening work.
 `evidence-diff` runs with read-only repository permissions; the
 separate `expire-waiver` job removes the label after new commits.
@@ -1037,17 +1037,10 @@ follows dispatched main CI too, because merges made with `GITHUB_TOKEN` do
 not emit push events. See [AUTO_MERGE.md](automation/AUTO_MERGE.md).
 
 **Stale branch handling:** on a strict-protected `main`, each merge can
-make other PRs stale. Task D may synchronize only **additions-only
-research PRs** by preserving exactly the blob SHA of each C-reviewed
-new regular file and using a content-preserving Git merge commit
-against the current main tree (or native GitHub update-branch).
-It must verify no path/ID/cross-PR collisions, recheck changed files
-and CI for the new HEAD, then use expected_head_sha for the ordinary
-squash merge. C's factual review of the original blobs is not
-misrepresented as review of the technical merge commit. Mutating
-existing data, editing articles, changing control-plane code,
-deletions and unverifiable dependencies return to C. `strict: true`
-is retained. See AGENTS.md.
+make other PRs stale. Only auto-merge and Delivery refresh branches. A
+verdict still counts after a refresh only when path, status and blob SHA of
+every changed file are identical, with green checks on the new HEAD. Anything
+else returns to Task C. `strict: true` stays.
 
 **Waiver cleanup:** the optional nonrequired `expire-waiver` job runs
 on synchronize only when an actual evidence-waiver label is present,
@@ -1105,11 +1098,11 @@ two passes are not separate GitHub approvals or cryptographic signatures.
     only): one flag per changed file under `CONTROL_PLANE` (workflows,
     CODEOWNERS, check/diff/validate CLIs, policy, diff, article gate,
     validation, publication gate, leak guard, `package.json`, lockfile,
-    `AGENTS.md`). It takes no branch name, so renaming a branch cannot avoid
+    `AGENTS.md`, `ROLES.md`). It takes no branch name, so renaming a branch cannot avoid
     it, but the job runs the PR head's own code: it makes the change visible,
     it is not a barrier. No such ruleset or code-owner review is currently
-    enforced; Task D's prompt-level prohibition on merging control-plane
-    changes is an operational policy, not a technical access restriction.
+    enforced; `auto-merge.yml` refuses these paths, but the ban on merging them by
+    hand is an operational policy, not a technical access restriction.
   - **Maintainer waiver:** the label `evidence-waiver` lowers the *waivable*
     errors to attention flags that stay listed under "Waived by the
     maintainer". `pnpm check:pr` (`src/cli/pr-policy.ts`) decides in CI, from
@@ -1143,18 +1136,19 @@ two passes are not separate GitHub approvals or cryptographic signatures.
   count is zero, code-owner and last-push approval are disabled.
   Repository rulesets were absent in the API snapshot. ChatGPT and local
   agents use `amattis96`, so separate task roles are not separate
-  identities. Task D may merge ordinary compliant research/data PRs
+  identities. `auto-merge.yml` merges ordinary compliant research/data PRs
   after Task C verification; no agent may admin-bypass, waive checks,
   directly push main or merge changes to the control plane.
-  Humans retain publication approvals and governance changes.
+  Governance changes stay with the maintainer; no record waits for a person.
 - **Protection, deferred hardening:** a separate machine identity and
   ruleset-backed owner approval/base-branch check for control-plane
   paths are still advisable. Earlier B01 settings proposals are
   historical, not the live configuration. See
   [B01 analysis](audit/fable-2026-11/blocks/B01_ANALYSIS.md).
 - **Changes page:** `/changes/` lists the known baseline anomalies, every
-  record's review notes and the history of data commits read from Git at
-  build time (`src/site/history.ts`); each record page links to its own Git
+  record's review notes and the latest data commits read from Git at
+  build time (`src/site/history.ts`, `web/src/lib/changes.ts`). Monthly pages hold
+  them all. A card lists up to 48 records and links the commit for the rest; each record page links to its own Git
   history.
 
 ## Milestones

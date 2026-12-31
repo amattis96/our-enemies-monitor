@@ -82,6 +82,7 @@ export function articleJsonLd({ siteUrl, lang, pageUrl, article }: ArticleInput)
     "@type": "Article",
     headline: textOf(article.title, lang),
     description: textOf(article.summary, lang),
+    image: `${siteUrl}/og/${article.id}.jpg`,
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     inLanguage: body.fallback ? "it" : lang,

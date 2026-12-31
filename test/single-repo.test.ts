@@ -27,7 +27,7 @@ import {
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
 import type { PathChange } from "../src/pipeline/changes.ts";
 import { REPO_ROOT } from "../src/pipeline/paths.ts";
-import { checkPolicy } from "../src/pipeline/policy.ts";
+import { checkPolicy, isControlPlane } from "../src/pipeline/policy.ts";
 import { minimizeRunManifest } from "../src/runs/minimize.ts";
 import type { RunManifest } from "../src/runs/schema.ts";
 import { loadRunManifests, recordRunManifest } from "../src/runs/store.ts";
@@ -431,6 +431,14 @@ describe("11. Documentation matches the code", () => {
     const used = [...block.matchAll(/^pnpm ([a-z0-9:-]+)/gm)].map((m) => m[1] as string);
     const builtins = new Set(["install"]);
     expect(used.filter((c) => !builtins.has(c) && !scripts.includes(c))).toEqual([]);
+  });
+
+  it("AGENTS.md stays short enough to be read whole and names the task rules", () => {
+    const agents = readFileSync(path.join(REPO_ROOT, "AGENTS.md"), "utf8");
+    // Some agents read only the first 32 KiB of project instructions.
+    expect(Buffer.byteLength(agents)).toBeLessThan(32 * 1024);
+    expect(agents).toContain("docs/automation/ROLES.md");
+    expect(isControlPlane("docs/automation/ROLES.md")).toBe(true);
   });
 
   it("the security and runs docs describe the single repository, not a private one", () => {

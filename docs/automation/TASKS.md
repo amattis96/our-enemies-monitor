@@ -102,3 +102,19 @@ For future OEM tasks that can reconstruct their state from GitHub, prefer `new_c
 ## Secondary discrepancies, 26 December 2026
 
 C narrows unsupported incidental details in editable candidates and articles. C-EXT proposes corrections to already imported candidates under the [event protocol](EVENT_RELEASE.md#secondary-discrepancies). C reviews those corrections as ingest PRs. Release remains a separate decision. Schedules and review priorities are unchanged.
+
+## Skills in the C prompts, proposed 31 December 2026
+
+Not in ChatGPT until the maintainer pastes it. ChatGPT does not load the project skills by itself, and A and B read only their prepared step. Add one sentence at the end of the first paragraph of each prompt. Schedules, evidence rules and permissions do not change. AGENTS.md already points to ROLES.md, so nothing breaks before the change.
+
+**C Review & Fix:**
+
+~~~text
+Leggi anche docs/automation/ROLES.md e, per gli articoli, .claude/skills/oem-article/SKILL.md, sullo stesso commit di main.
+~~~
+
+**C-EXT Eventi:**
+
+~~~text
+Leggi anche docs/automation/ROLES.md e .claude/skills/oem-event-review/SKILL.md, sullo stesso commit di main.
+~~~
