@@ -1,7 +1,7 @@
 {
   "id": "EXT-073",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-23",
     "end": null,
@@ -36,13 +36,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S34 OEM-20261226-341] OEM-20261226-341 (S34). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-23; the date is that of the conduct.",
       "Perpetrator claim (E2; WEB-EXT-212, WEB-EXT-213): La presidenza ucraina e i firmatari europei attribuiscono gli attacchi alla Russia.",
       "Contrary evidence and uncertainty: Secondo AP, Mosca ha indicato obiettivi militari. Le dichiarazioni non provano autonomamente la destinazione di ciascun sito o l’intenzione di colpire civili. Esclusi bilanci provvisori.",
-      "Sidecar note: DEC26-EVT-059. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-059. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-212; crosscheck=WEB-EXT-214; risk=ordinary; basis=Verified 23 Dec 2026 infrastructure strikes in Ukraine ahead of holiday ceasefire via Ukrainian Presidency release (WEB-EXT-212), European Council joint statement (24 Dec 2026, WEB-EXT-213) and Associated Press via ITV News (23 Dec 2026, WEB-EXT-214), three distinct owner groups in publishers.v1.json; limits=Attributions of target type and intent remain E2 institutional statements; Moscow stated military targets per AP and casualty counts are excluded."
     ]
   },
   "provenance": []
