@@ -192,7 +192,7 @@ by type and recent searches.
 | `Kicker` | Mono 11 px uppercase, `--ink-3`; signal red only for the article section kicker |
 | `SectionHeader` | Kicker + serif H2 + optional "see all" link with `ui-arrow-right` |
 | `ArticleCard` (Press) | Cover, serif title, summary, date and review status; the whole card opens the article. Variant `featured`: display title, wide cover |
-| `Cover` | Abstract drawing made at build time by `src/site/cover.ts` (drawings also in `cover-drawings.ts`, shared shapes in `cover-shapes.ts`): the Italian title picks one of 31 subjects (first matching word, then the summary, then `threads`), the article ID varies the composition and one of six muted grounds. The public articles are covered together, by date: a subject that returns takes its next scene, then the same scenes mirrored, so a new article never repeats a cover and never changes an earlier one. An article without a known subject takes one of five abstract scenes and `pnpm validate:articles` says so. Style: engravings, charts and technical drawings (fine dense lines, sharp edges, depth, one source of light), never pictorial or playful. Decorative: hidden from assistive technology, no words, places, flags, people or evidence glyphs, nothing that reads as data, blame or damage. New subject = one drawing and one line of words; new scene = one entry in `SECOND_DRAWINGS` |
+| `Cover` | Abstract drawing made at build time, see [Article covers](#article-covers) |
 | `.rows` | Grouped list in one panel: optional code, text, arrow; the whole row is the target (menu, start page, latest events, sources) |
 | `.card-link`, `.card-cta` | The single link of a clickable card, stretched over it; other links in the card stay reachable above it |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
@@ -228,3 +228,15 @@ by type and recent searches.
 All charts follow the dataviz rules in [FOUNDATIONS.md](FOUNDATIONS.md#data-palettes):
 text in ink tokens (never series colours), legends always, a table or list
 twin always.
+
+## Article covers
+
+Every article gets its own drawing at build time, from its Italian title and introduction. No image service, no stored file, no external AI.
+
+1. **Subject** (`src/site/cover-subjects.ts`): each of the 51 subjects has words that name it and words that only suggest it. The title weighs more than the introduction. The article body is not read, because it names everything the article touches. The best score is the main subject, the next one is what lies behind. The themes of the cited events only settle a doubt. Without a subject the cover is an abstract drawing (`threads`), and `pnpm validate:articles` says so.
+2. **Scene** (`cover.ts`, `cover-drawings.ts`, `cover-scenes.ts`): the main subject has one or more scenes, the article ID varies the composition and picks one of six muted grounds. Solids come from three.js geometry (`cover-solid.ts`). The second subject chooses a faint backdrop (`cover-backdrops.ts`) where the scene has an open ground.
+3. **Choice** (`cover-choice.ts`): articles choose by date, so a new one never changes the earlier covers. Each takes the next scene of its subject. If that image looks too much like one already chosen, or its subject or accent does not show, it takes another scene, or a mirrored one. When the main subject has no unused drawing left and the text names a second subject, that one steps in front. SVGO shortens the paths.
+
+**Rules:** decorative and `aria-hidden`; no words, real places, flags or people; nothing that reads as data, blame or damage; engraving style, one light, one accent; colours from the tokens. The subject stays in the middle, which every crop keeps.
+
+**New subject:** a word list, a scene, a backdrop and a word in `test/cover.test.ts`. The tests ask for at least nine right subjects out of ten on sixty events read by hand, legible scenes under 120 KB and no two alike covers among the published articles.

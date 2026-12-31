@@ -3,7 +3,7 @@ import { readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts"
 import { readDataFiles } from "../pipeline/load.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
 import { publicationIssues, withheldReasons } from "../site/articles.ts";
-import { coverSubject } from "../site/cover.ts";
+import { coverSubjects } from "../site/cover-subjects.ts";
 import { publishedDataset } from "../site/publication.ts";
 
 // Validate content/articles/ against the article schema and the canonical
@@ -25,7 +25,7 @@ for (const article of articles) {
     `${state} ${article.id}${kind}${reasons.length > 0 ? `: ${reasons.join("; ")}` : ""}`,
   );
   // Not an error: the cover is still one of its own, only not about the topic.
-  if (coverSubject(article.title.it, article.summary.it) === "threads")
+  if (coverSubjects(article.title.it, article.summary.it).subject === "threads")
     console.log(`note     ${article.id}: no cover subject in the title or summary, abstract cover`);
 }
 console.log(

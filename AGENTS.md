@@ -123,7 +123,7 @@ pnpm cadence:measure --prs <f> --runs <f> [--since/--until <ISO>]  # read-only K
 pnpm audit:mentions [--format md|json] [--out <f>]  # read-only text–graph mention queue (B14); never writes data/
 pnpm check:roadmap      # validate docs/roadmap/plan.v1.json and progress/ (PK-00)
 pnpm check:engine-manifest [--write]  # verify engine manifest and run-log contracts; --write regenerates cadences and changelog
-pnpm check:readme [--write]  # generated blocks of README.md: record counts and task table
+pnpm check:readme [--write]  # generated blocks of README.md: record counts, task table and libraries
 pnpm check:missed-runs  # scheduled runs without a recorded outcome
 pnpm check:i18n-budget  # check multilingual build & Pagefind index budget (PK-31)
 pnpm check:seo          # verify Item 92 GEO/SEO contracts on web/dist (after pnpm build)
@@ -228,6 +228,9 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 
 - **Latest releases only.** New dependencies at their latest version, pinned
   exactly (no `^`/`~`). Upgrade rather than work around old versions.
+- **Every library is credited.** A new dependency must be open source and needs a
+  line in `src/audit/libraries.ts`; `pnpm check:readme --write` then updates the
+  README table, and `pnpm check` fails without it.
 - TypeScript runs directly on Node 26 (type stripping): use only erasable
   syntax (no `enum`, `namespace`, parameter properties) and import local
   files with the `.ts` extension. Use `import type` for types.

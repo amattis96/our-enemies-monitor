@@ -9,7 +9,8 @@ import type { TaskCadence } from "../runs/cadences.ts";
  * Generated blocks of README.md. The counts belong to a stated revision of
  * main and are recomputed from that revision, so an ingest PR, which may change
  * only `data/`, never makes the README false or the check red. The task table
- * comes from docs/automation/TASKS.md and must always be current.
+ * comes from docs/automation/TASKS.md, the libraries from package.json: both must
+ * always be current.
  */
 const REPO_URL = "https://github.com/amattis96/our-enemies-monitor";
 
@@ -106,6 +107,7 @@ export function checkReadme(
   text: string,
   root: string,
   tasks: string,
+  libraries: string,
 ): { errors: string[]; revision: string | null } {
   const errors: string[] = [];
   let revision: string | null = null;
@@ -124,6 +126,9 @@ export function checkReadme(
   try {
     if (readBlock(text, "tasks").body !== tasks) {
       errors.push("task table differs from docs/automation/TASKS.md");
+    }
+    if (readBlock(text, "libraries").body !== libraries) {
+      errors.push("library table differs from package.json");
     }
   } catch (error) {
     errors.push((error as Error).message);
