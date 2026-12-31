@@ -78,6 +78,35 @@ function wrap(text: string, width: number): string[] {
 
 type Drawing = { height: number; body: string };
 
+/**
+ * Heights of labels that must not overlap, as near as possible to where they belong.
+ * Crowded labels move apart around their middle and stay between `top` and `bottom`.
+ */
+export function spreadLabels(wanted: readonly number[], gap: number, top: number, bottom: number) {
+  const order = wanted.map((_, i) => i).sort((a, b) => (wanted[a] ?? 0) - (wanted[b] ?? 0));
+  const groups: { items: number[]; middle: number }[] = [];
+  const half = (g: { items: number[] }) => ((g.items.length - 1) * gap) / 2;
+  const fit = (items: number[]) => {
+    const mean = items.reduce((n, i) => n + (wanted[i] ?? 0), 0) / items.length;
+    const room = half({ items });
+    return { items, middle: Math.max(top + room, Math.min(bottom - room, mean)) };
+  };
+  for (const i of order) {
+    let group = fit([i]);
+    // Joins every group above that it would touch.
+    for (let last = groups.at(-1); last; last = groups.at(-1)) {
+      if (group.middle - half(group) - (last.middle + half(last)) >= gap) break;
+      groups.pop();
+      group = fit([...last.items, ...group.items]);
+    }
+    groups.push(group);
+  }
+  const placed = [...wanted];
+  for (const g of groups)
+    for (const [k, i] of g.items.entries()) placed[i] = g.middle - half(g) + k * gap;
+  return placed;
+}
+
 /** Horizontal bars under their name, so that long names fit a phone. */
 function drawBars(chart: Chart, width: number, show: (n: number) => string): Drawing {
   const values = chart.series.flatMap((s) => s.values.filter((v) => v !== null));
@@ -140,7 +169,7 @@ function drawLines(chart: Chart, width: number, show: (n: number) => string): Dr
   const height = width > 800 ? 400 : width > 500 ? 320 : 250;
   // Room at the end of the lines for their last value.
   const ends = stacked ? [] : chart.series.map((s) => s.values.at(-1) ?? null);
-  const room = Math.max(0, ...ends.map((v) => (v === null ? 0 : textWidth(show(v)) + 10)));
+  const room = Math.max(0, ...ends.map((v) => (v === null ? 0 : textWidth(show(v)) + 20)));
   const [top, bottom, right] = [10, height - 24, width - 14 - room];
   const [first, last] = [xs[0] ?? 0, xs.at(-1) ?? 1];
   const px_ = (x: number) => left + ((x - first) / (last - first)) * (right - left);
@@ -190,11 +219,18 @@ function drawLines(chart: Chart, width: number, show: (n: number) => string): Dr
     for (const [x, v] of lone)
       body += `<circle class="fig-s${k + 1} fig-dot" cx="${px(px_(x))}" cy="${px(py(v))}" r="4.5"/>`;
   }
-  // The last value of each line, unless two would overlap: the table has them all.
-  const at = ends.map((v) => (v === null ? null : py(v)));
-  for (const [k, y] of at.entries()) {
-    if (y === null || at.some((o, i) => i !== k && o !== null && Math.abs(o - y) < 16)) continue;
-    body += label(right + 11, y + 4.5, show(ends[k] ?? 0), "fig-value");
+  // The last value of each line. Close ones move apart, each tied to its line by its colour.
+  const last_ = ends.flatMap((value, k) => (value === null ? [] : [{ k, value, y: py(value) }]));
+  const spread = spreadLabels(
+    last_.map((e) => e.y),
+    16,
+    top,
+    bottom,
+  );
+  for (const [i, { k, value, y }] of last_.entries()) {
+    const to = spread[i] ?? y;
+    body += `<path class="fig-l${k + 1} fig-lead" d="M${px(right + 7)} ${px(y)}L${px(right + 17)} ${px(to)}"/>`;
+    body += label(right + 21, to + 4.5, show(value), "fig-value");
   }
   // One invisible band per x: the pointer aims at a year, never at a thin line.
   for (const [i, x] of xs.entries()) {

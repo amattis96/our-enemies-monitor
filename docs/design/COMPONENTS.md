@@ -197,8 +197,11 @@ by type and recent searches.
 | `.card-link`, `.card-cta` | The single link of a clickable card, stretched over it; other links in the card stay reachable above it |
 | `KindBadge` | «Politiche pubbliche» on a policy dossier; an investigation is the ordinary case and has no badge |
 | `DossierHero` | Opening of a dossier: title beside the cover, date, reading time and, always in view, who verified the text |
-| `PolicyBrief` | The question and one `.verdict` card per measure: five steps from harm to benefit, always with the word beside them; it opens on goal, objection, alternative and sources. Then who gains abroad |
-| `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not |
+| `.answer` | After the opening: the question beside the first section of the text, the answer in short |
+| `Verdict` | Five steps from harm to benefit, always with the word beside them |
+| `PolicyBrief` | How many measures have each verdict, then one compact row per measure in a `.rows` panel: name and verdict. It opens on reason, effects judged one by one, goal with its source, objection, alternative and sources. Then who gains abroad |
+| `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not, who did what, when to check the figures again |
+| `.detail` | A `####` part of a dossier, closed on screen and open on paper |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
 | `RelationshipCards` | Same content as the relationship table, one `.card` per relationship; for the few links of a single record, while long lists stay tables. A restricted relationship shows only its subject, level, codes and the restriction label |
 | `KpiTile` | Serif tabular figure, mono uppercase caption, optional sparkline; separate `.card` boxes with a gap |
@@ -235,13 +238,15 @@ twin always.
 
 ### Dossier figures (`web/src/styles/policy.css`)
 
-`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure.
+`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure. The last value of every line is always shown: close ones move apart, each tied to its line by a short stroke in its colour.
+
+`.dossier-table`: on a phone a table of prose with three or more columns becomes a list of cards (`table.stack`, each value under its heading). Any other wide table scrolls, with a shade on the side that has more.
 
 ## Article covers
 
 Every article gets its own drawing at build time, from its Italian title and introduction. No image service, no stored file, no external AI.
 
-1. **Subject** (`src/site/cover-subjects.ts`): each of the 51 subjects has words that name it and words that only suggest it. The title weighs more than the introduction. The article body is not read, because it names everything the article touches. The best score is the main subject, the next one is what lies behind. The themes of the cited events only settle a doubt. Without a subject the cover is an abstract drawing (`threads`), and `pnpm validate:articles` says so.
+1. **Subject** (`src/site/cover-subjects.ts`): each of the 53 subjects has words that name it and words that only suggest it. The title weighs more than the introduction. The article body is not read, because it names everything the article touches. The best score is the main subject, the next one is what lies behind. The themes of the cited events only settle a doubt. Without a subject the cover is an abstract drawing (`threads`), and `pnpm validate:articles` says so.
 2. **Scene** (`cover.ts`, `cover-drawings.ts`, `cover-scenes.ts`): the main subject has one or more scenes, the article ID varies the composition and picks one of six muted grounds. Solids come from three.js geometry (`cover-solid.ts`). The second subject chooses a faint backdrop (`cover-backdrops.ts`) where the scene has an open ground.
 3. **Choice** (`cover-choice.ts`): articles choose by date, so a new one never changes the earlier covers. Each takes the next scene of its subject. If that image looks too much like one already chosen, or its subject or accent does not show, it takes another scene, or a mirrored one. When the main subject has no unused drawing left and a second subject is at least half as strong, that one steps in front. SVGO shortens the paths.
 

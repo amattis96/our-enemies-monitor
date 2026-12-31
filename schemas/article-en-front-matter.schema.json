@@ -75,6 +75,32 @@
                     "type": "null"
                   }
                 ]
+              },
+              "effects": {
+                "description": "Effects judged one by one: a cost for the budget does not prove harm to people.",
+                "minItems": 1,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "effect": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What is judged: public accounts, wages and work, one group, fairness."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Why, in one sentence, with the figure that decides."
+                    }
+                  },
+                  "required": [
+                    "effect",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
@@ -97,6 +123,20 @@
               "type": "null"
             }
           ]
+        },
+        "contributors": {
+          "description": "The `part` of each contributor, in the same order.",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "recheck": {
+          "description": "The `event` of the Italian block.",
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [

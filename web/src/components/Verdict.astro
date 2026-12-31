@@ -1,0 +1,30 @@
+---
+import type { Language, PolicyVerdict } from "../../../src/model/index.ts";
+import { POLICY_VERDICT_LABELS } from "../../../src/site/format.ts";
+
+// A verdict: its place on five steps from harm to benefit, always with the word beside it.
+interface Props {
+  verdict: PolicyVerdict;
+  lang: Language;
+  /** How many measures have it, in the summary above the list. */
+  count?: number;
+}
+const { verdict, lang, count } = Astro.props;
+// Null when nothing can be shown: no step is lit.
+const SCALE = {
+  proven_harm: 0,
+  likely_harm: 1,
+  mixed: 2,
+  likely_benefit: 3,
+  proven_benefit: 4,
+  not_demonstrable: null,
+} as const satisfies Record<PolicyVerdict, number | null>;
+---
+
+<span class="verdict-name" data-verdict={verdict}>
+  {count !== undefined && <span class="verdict-count">{count}</span>}
+  <span class="verdict-scale" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((step) => <i class:list={[SCALE[verdict] === step && "on"]} />)}
+  </span>
+  <b>{POLICY_VERDICT_LABELS[verdict][lang]}</b>
+</span>
