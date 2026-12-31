@@ -1,11 +1,11 @@
-import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { MCP_TOOLS } from "../packages/mcp/src/tools.ts";
 import { repoPath } from "../src/pipeline/paths.ts";
 
-const folder = repoPath(".agents/skills");
+const folder = repoPath(".claude/skills");
 const skills = readdirSync(folder).map((name) => {
   const text = readFileSync(path.join(folder, name, "SKILL.md"), "utf8");
   const [, head = "", body = ""] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
@@ -14,11 +14,6 @@ const skills = readdirSync(folder).map((name) => {
 const { scripts } = JSON.parse(readFileSync(repoPath("package.json"), "utf8"));
 
 describe("project skills", () => {
-  it("are the same files for Claude Code and the other agents", () => {
-    expect(lstatSync(repoPath(".claude/skills")).isSymbolicLink()).toBe(true);
-    expect(realpathSync(repoPath(".claude/skills"))).toBe(realpathSync(folder));
-  });
-
   it.each(skills)("$name has a valid header and a short body", ({ name, head, body }) => {
     expect(head.name).toBe(name);
     expect(name).toMatch(/^oem-[a-z-]{1,60}$/);

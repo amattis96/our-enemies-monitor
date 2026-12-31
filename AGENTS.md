@@ -203,10 +203,10 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   `src/runs/store.ts` and `src/discovery/queue/store.ts`: append-only, one file
   per run or item, validated in `pnpm check`. Their README files define the
   authorized persistence path the scheduled tasks use.
-- `.agents/skills/` — project skills (`SKILL.md` format), one folder each:
+- `.claude/skills/` — project skills (`SKILL.md` format), one folder each:
   `oem-covers` (article covers) and `oem-data` (reading and citing the public
-  data). `.claude/skills` is a link to the same folder: edit only
-  `.agents/skills/`. A skill explains how to do one job and links to the docs; it never
+  data). Claude Code loads them by itself; any other agent opens the `SKILL.md`
+  before that job. A skill explains how to do one job and links to the docs; it never
   adds or relaxes a rule of this file. `test/skills.test.ts` checks that the files,
   commands and tools it names exist.
 - `src/cli/` — script entry points. `test/` — Vitest suites.
