@@ -263,6 +263,18 @@ export function readSubjects(
     .sort((a, b) => b.score - a.score);
 }
 
+/** What a reviewer should know about the cover before the article is merged. */
+export function coverNote(title: string, summary: string): { sure: boolean; text: string } {
+  const [first, second] = readSubjects(title, summary);
+  if (!first) return { sure: false, text: "cover without a subject: abstract drawing" };
+  const show = ({ subject, score }: Reading) => `${subject} (${score.toFixed(1)})`;
+  const close = second !== undefined && second.score > first.score * 0.8;
+  const sure = first.score >= NAMED && !close;
+  const behind = second ? `, behind it ${show(second)}` : "";
+  const doubt = close ? ": two subjects almost equal" : ": only a hint, no word names it";
+  return { sure, text: `cover subject ${show(first)}${behind}${sure ? "" : doubt}` };
+}
+
 /** The subject of the cover, and the second one, which draws what lies behind. */
 export function coverSubjects(
   title: string,

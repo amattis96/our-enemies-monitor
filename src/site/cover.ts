@@ -2,6 +2,7 @@ import type { LocalizedText, Theme } from "../model/index.ts";
 import { backdrop } from "./cover-backdrops.ts";
 import { MORE_DRAWINGS, SECOND_DRAWINGS } from "./cover-drawings.ts";
 import { NEW_SCENES, OTHER_SCENES, type Scene } from "./cover-scenes.ts";
+import { SECOND_SCENES } from "./cover-second-scenes.ts";
 import {
   box,
   type CoverShape,
@@ -680,7 +681,9 @@ export const coverScenes = (subject: CoverSubject): Scene[] => [
   ...((SECOND_DRAWINGS as Record<string, Drawing[]>)[subject] ?? []).map(
     OPEN_SECONDS.includes(subject) ? open : classic,
   ),
-  ...((extra) => (extra ? [extra] : []))((OTHER_SCENES as Record<string, Scene>)[subject]),
+  ...[OTHER_SCENES, SECOND_SCENES].flatMap(
+    (scenes) => (scenes as Record<string, Scene>)[subject] ?? [],
+  ),
 ];
 
 /** Small seeded generator (mulberry32): the same ID always gives the same numbers. */
