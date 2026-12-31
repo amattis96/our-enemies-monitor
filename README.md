@@ -25,20 +25,20 @@ The research covers military aggression, sabotage, cyber operations, espionage, 
 
 ## Records
 
-<!-- generated:counts revision=dd0b12ca10e5c337625c5d16fe6012045ef347ac -->
-Records in `data/` at revision [`dd0b12c`](https://github.com/amattis96/our-enemies-monitor/commit/dd0b12ca10e5c337625c5d16fe6012045ef347ac) (31 December 2026), including those withheld from the site:
+<!-- generated:counts revision=bd38de5bbdce5dd393edada015c40858657bdc44 -->
+Records in `data/` at revision [`bd38de5`](https://github.com/amattis96/our-enemies-monitor/commit/bd38de5bbdce5dd393edada015c40858657bdc44) (31 December 2026), including those withheld from the site:
 
 | Collection | Records |
 | --- | ---: |
-| Events | 271 |
-| Events in the timeline | 203 |
-| Events waiting for integration | 68 |
+| Events | 274 |
+| Events in the timeline | 205 |
+| Events waiting for integration | 69 |
 | Entities | 220 |
 | Relationships | 499 |
 | Relationships of event participation | 291 |
 | Direct relationships between entities | 208 |
 | Hypotheses | 32 |
-| Sources | 553 |
+| Sources | 560 |
 | Exposures | 14 |
 <!-- /generated:counts -->
 

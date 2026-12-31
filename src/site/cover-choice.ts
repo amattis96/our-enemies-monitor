@@ -147,10 +147,12 @@ export async function buildCovers(articles: readonly (CoverArticle & { date: str
       const least = Math.min(...all.map((turn) => uses(subject, turn)));
       return all.filter((turn) => uses(subject, turn) === least).map((turn) => ({ subject, turn }));
     };
-    // The second subject steps in when the text names it and the main one has nothing new.
+    // The second subject steps in when it is nearly as strong and the main one has nothing new.
     const options = [
       ...turnsOf(main),
-      ...(second && second.score >= NAMED ? turnsOf(second.subject) : []),
+      ...(first && second && second.score >= Math.max(NAMED, first.score / 2)
+        ? turnsOf(second.subject)
+        : []),
     ];
     let best: { cover: Cover; look: Look; turn: number; cost: number } | undefined;
     for (const { subject, turn } of options) {

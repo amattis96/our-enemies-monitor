@@ -38,7 +38,7 @@ const SUBJECTS = {
   },
   energy: {
     names:
-      "gas\\b|gnl\\b|lng\\b|gasdott|oleodott|metano|energi|elettric[aiho]+\\b|blackout|nord stream|rete elettrica",
+      "gas\\b|gnl\\b|lng\\b|gasdott|oleodott|metano|energ(?:i|etic)|elettric[aiho]+\\b|blackout|nord stream|rete elettrica",
     themes: ["energy"],
   },
   shipping: {

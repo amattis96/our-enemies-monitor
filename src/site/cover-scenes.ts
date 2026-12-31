@@ -999,6 +999,48 @@ export const NEW_SCENES = {
 
 /** Second scenes of the subjects that had only one. */
 export const OTHER_SCENES = {
+  /** A transformer: tank, cooling fins and three bushings. */
+  energy: (random, behind) => {
+    const view = camera([random(3.6, 5), 3.6, 9.6], [0, 1.75, 0], 32);
+    const marked = pick(random, 3);
+    const fins = range(11).map((i) =>
+      block([-1.75 + i * 0.35, 1.05, 1.2], [0.1, 1.35, 0.6], { tone: 0.45 }),
+    );
+    const bushing = (i: number): Piece[] => {
+      const x = (i - 1) * 1.35;
+      const accent = i === marked;
+      return [
+        rod([x, 2.1, 0], [x, 3.75, 0], 0.09, { accent, tone: 0.8 }),
+        ...range(6).map((k) =>
+          drum([x, 2.32 + k * 0.21, 0], [0.2, 0.36 - k * 0.02, 0.13], { accent, tone: 0.4 }),
+        ),
+        ball([x, 3.78, 0], 0.14, { accent, tone: 0.8 }),
+      ];
+    };
+    // Wires leave the picture on both sides.
+    const wires = range(3).map((i) => {
+      const x = (i - 1) * 1.35;
+      return range(13).map((k): Vec => {
+        const t = k / 12;
+        return [x + 9 * t, 3.85 + 1.6 * t * t - 0.9 * t, -5 * t];
+      });
+    });
+    return [
+      ...(behind ?? ruled),
+      shadow(view, 0, 0.2, 3.5),
+      ...wires.map((w, i) => ({
+        d: trace(w, view),
+        opacity: 0.8,
+        stroke: LINE,
+        accent: i === marked,
+      })),
+      ...solids([block([0, 0.16, 0], [4.7, 0.32, 2.3], { tone: 0.85, bold: true })], view),
+      ...solids([block([0, 1.15, 0], [4.2, 1.7, 1.7], { tone: 0.5, bold: true })], view),
+      ...fins.flatMap((fin) => solids([fin], view)),
+      ...solids([block([0, 2.06, 0], [4.4, 0.14, 1.9], { tone: 0.3, bold: true })], view),
+      ...range(3).flatMap((i) => bushing(i).flatMap((piece) => solids([piece], view))),
+    ];
+  },
   /** A lorry with its container. */
   trade: (random, behind) => {
     const view = camera([random(5.4, 6.8), 3, 11.4], [0, 1.2, 0], 26);

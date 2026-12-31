@@ -673,20 +673,14 @@ const FIRST = {
 } satisfies Record<CoverSubject, Scene>;
 /** These second scenes stand on an open ground too. */
 const OPEN_SECONDS = ["cables", "shipping", "money"];
-const OTHERS: Partial<Record<string, Scene[]>> = {
-  ...Object.fromEntries(
-    Object.entries(SECOND_DRAWINGS).map(([key, list]) => [
-      key,
-      list.map(OPEN_SECONDS.includes(key) ? open : classic),
-    ]),
-  ),
-  ...Object.fromEntries(Object.entries(OTHER_SCENES).map(([key, scene]) => [key, [scene]])),
-};
 
 /** The scenes of a subject, in the order in which articles take them. */
 export const coverScenes = (subject: CoverSubject): Scene[] => [
   FIRST[subject],
-  ...(OTHERS[subject] ?? []),
+  ...((SECOND_DRAWINGS as Record<string, Drawing[]>)[subject] ?? []).map(
+    OPEN_SECONDS.includes(subject) ? open : classic,
+  ),
+  ...((extra) => (extra ? [extra] : []))((OTHER_SCENES as Record<string, Scene>)[subject]),
 ];
 
 /** Small seeded generator (mulberry32): the same ID always gives the same numbers. */
