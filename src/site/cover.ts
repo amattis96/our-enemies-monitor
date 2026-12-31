@@ -1,5 +1,7 @@
-import type { LocalizedText } from "../model/index.ts";
+import type { LocalizedText, Theme } from "../model/index.ts";
+import { backdrop } from "./cover-backdrops.ts";
 import { MORE_DRAWINGS, SECOND_DRAWINGS } from "./cover-drawings.ts";
+import { NEW_SCENES, OTHER_SCENES, type Scene } from "./cover-scenes.ts";
 import {
   box,
   type CoverShape,
@@ -16,15 +18,17 @@ import {
   range,
   ring,
 } from "./cover-shapes.ts";
+import { type CoverSubject, coverSubjects } from "./cover-subjects.ts";
 
 /**
- * Article covers, drawn at build time. The Italian title picks a subject and
- * the article ID varies its composition. `buildCovers` looks at all the
- * articles: a subject that returns takes another scene, then a mirrored one, so
+ * Article covers, drawn at build time. The Italian title and introduction give
+ * a main subject, which chooses the scene, and a second one, which draws what
+ * lies behind it (`cover-subjects.ts`). The article ID varies the composition.
+ * `buildCovers` in `cover-choice.ts` looks at all the articles together, so that
  * no two covers are alike. No image service, no stored file, nothing to approve.
  *
  * The style is that of engravings, charts and technical drawings: fine dense
- * lines, sharp edges, muted grounds, depth and one source of light. Never pictorial or playful.
+ * lines, muted grounds, depth and one source of light. Never playful.
  *
  * A cover is decorative: no words, no real places, no flags or people, and
  * nothing that reads as data, blame or damage. Colours come from the tokens.
@@ -36,6 +40,8 @@ export type CoverGround = (typeof COVER_GROUNDS)[number];
 
 export type Cover = {
   subject: CoverSubject;
+  /** The second subject, drawn behind when the scene has room for it. */
+  behind: CoverSubject | null;
   /** Which scene of the subject, from 0. */
   scene: number;
   /** Drawn from right to left. */
@@ -146,8 +152,9 @@ const FIRST_DRAWINGS = {
         stroke: HAIR,
         accent: true,
       },
-      { d: ring(a, 180, 5), opacity: 1 },
-      { d: ring(b, y, 5), opacity: 1, accent: true },
+      { d: ring(a, 180, 8), opacity: 1 },
+      { d: ring(b, y, 8), opacity: 1, accent: true },
+      { d: ring(b, y, 23) + ring(b, y, 49), opacity: 1, stroke: LINE, accent: true },
     ];
   },
   /** A circuit as a city plain, lit from one tower. */
@@ -200,13 +207,15 @@ const FIRST_DRAWINGS = {
         return a && b && c && d ? [polygon([a, b, c]), polygon([b, d, c])] : [];
       }),
     );
-    const vein = Math.floor(random(14, 34));
+    // A pair of facets near the middle, where every crop shows it.
+    const at = Math.floor(random(0, 6));
+    const vein = 14 * (1 + (at % 2)) + 2 * (2 + Math.floor(at / 2));
     return [
-      ...facets.map((d, i) => ({
-        d,
-        opacity: random(0.06, 0.52),
-        accent: i === vein || i === vein + 1,
-      })),
+      ...facets.map((d, i) => {
+        const accent = i === vein || i === vein + 1;
+        const opacity = random(0.06, 0.52);
+        return { d, opacity: accent ? 0.6 + opacity / 2 : opacity, accent };
+      }),
       { d: facets.join(""), opacity: 0.5, stroke: HAIR },
     ];
   },
@@ -637,64 +646,42 @@ const FIRST_DRAWINGS = {
     );
     const from = Math.floor(random(2, 6));
     return [
-      { d: pairs.join(""), opacity: 0.5, stroke: HAIR },
-      { d: p.map(([x, y]) => ring(x, y, 5)).join(""), opacity: 0.85 },
-      { d: line(p.slice(from, from + 4)), opacity: 1, stroke: LINE, accent: true },
+      { d: pairs.join(""), opacity: 0.6, stroke: LINE },
+      { d: p.map(([x, y]) => ring(x, y, 7)).join(""), opacity: 0.85 },
+      { d: line(p.slice(from, from + 4)), opacity: 1, stroke: MARK, accent: true },
     ];
   },
 } satisfies Record<string, (random: Random) => CoverShape[]>;
 
-const DRAWINGS = { ...FIRST_DRAWINGS, ...MORE_DRAWINGS };
-export type CoverSubject = keyof typeof DRAWINGS;
-export const COVER_SUBJECTS = Object.keys(DRAWINGS) as CoverSubject[];
+type Drawing = (random: Random) => CoverShape[];
+const classic = (drawing: Drawing): Scene => drawing;
+/** A classic scene whose first shape is only an ambient texture: the backdrop takes its place. */
+const open =
+  (drawing: Drawing): Scene =>
+  (random, behind) =>
+    behind ? [...behind, ...drawing(random).slice(1)] : drawing(random);
+
+const FIRST = {
+  ...FIRST_DRAWINGS,
+  ...MORE_DRAWINGS,
+  ...NEW_SCENES,
+  pharma: open(MORE_DRAWINGS.pharma),
+  defence: open(MORE_DRAWINGS.defence),
+  bearings: open(MORE_DRAWINGS.bearings),
+  mast: open(MORE_DRAWINGS.mast),
+  factory: open(MORE_DRAWINGS.factory),
+} satisfies Record<CoverSubject, Scene>;
+/** These second scenes stand on an open ground too. */
+const OPEN_SECONDS = ["cables", "shipping", "money"];
 
 /** The scenes of a subject, in the order in which articles take them. */
-export const coverScenes = (subject: CoverSubject): ((random: Random) => CoverShape[])[] => [
-  DRAWINGS[subject],
-  ...((SECOND_DRAWINGS as Partial<Record<CoverSubject, typeof SECOND_DRAWINGS.cables>>)[subject] ??
-    []),
+export const coverScenes = (subject: CoverSubject): Scene[] => [
+  FIRST[subject],
+  ...((SECOND_DRAWINGS as Record<string, Drawing[]>)[subject] ?? []).map(
+    OPEN_SECONDS.includes(subject) ? open : classic,
+  ),
+  ...((extra) => (extra ? [extra] : []))((OTHER_SCENES as Record<string, Scene>)[subject]),
 ];
-
-/** Beginnings of Italian words. The first subject found in the title wins, then in the summary. */
-const WORDS: [CoverSubject, string][] = [
-  ["cables", "cav[oi]\\b|sottomarin"],
-  ["signal", "gnss|gps|interferenze gnss|radio|jamming|dron[ei]|spazio aereo"],
-  ["orbit", "satellit|starshield|starlink|iris|orbit"],
-  ["chip", "chip|semicondutt|nexperia|microchip"],
-  ["minerals", "terre rare|magnet|litio|gallio|germanio|miner"],
-  ["nuclear", "nuclear|uranio|reattor|vver"],
-  ["energy", "gas\\b|gnl|gasdott|petrolio raffinat|energi|elettric|oleodott"],
-  ["shipping", "flotta|petrolier|nav[ei]\\b|maritt"],
-  ["port", "port[oi]\\b|pireo|amburgo|container|cosco|dogan"],
-  ["parcels", "pacch[io] incendiar|pacco|logistic|spedizion|corrier"],
-  ["depots", "deposit|magazzin|munizion|arsenal"],
-  ["border", "confin|frontier|migra|valic"],
-  ["lens", "spyware|graphite|paragon|pegasus|sorveglian|intercett"],
-  ["money", "vot[oi]\\b|elezion|pagament|banc[ah]|crypto|token|finanziament|fondi\\b|prestit"],
-  ["voice", "influenza|propagand|disinform|media\\b|doppelg|narrativ"],
-  ["papers", "spion|intelligence|agent[ei]\\b|dossier"],
-  ["sanctions", "sanzion|designazion"],
-  ["law", "wto|controversi|giustizia|tribunal|sentenz|cort[ei]\\b|process"],
-  ["pharma", "farmac|medicin|insulin|antibiotic|vaccin|sanitari"],
-  ["solar", "inverter|solar[ei]\\b|fotovolt|eolic|rinnovabil"],
-  ["cloud", "cloud|data cent|centri dati|server|gatekeeper|intelligenza artificiale"],
-  ["maze", "cyber|ransomware|malware|hacker|attacc[oh]i? informatic"],
-  ["defence", "difesa|armament|militar|elicotter|carr[oi] armat|missil"],
-  ["runway", "aeroport|aviazion|aere[io]\\b|vol[oi]\\b"],
-  ["rail", "ferrovi|tren[oi]\\b|binari"],
-  ["mast", "5g|telecom|antenn|ret[ei] mobil"],
-  ["field", "gran[oi]\\b|cereal|fertilizz|agricol|aliment"],
-  ["bearings", "attribuzion|depist"],
-  ["assembly", "lobb|parlament|partit[oi]\\b|registr[oi]\\b|mandato|trasparenza"],
-  ["factory", "industri|fabbric|acciai|stabiliment|automobil|batteri"],
-];
-
-export function coverSubject(title: string, summary = ""): CoverSubject {
-  for (const text of [title, summary])
-    for (const [subject, words] of WORDS)
-      if (new RegExp(`(?<!\\p{L})(?:${words})`, "iu").test(text)) return subject;
-  return "threads";
-}
 
 /** Small seeded generator (mulberry32): the same ID always gives the same numbers. */
 function seeded(id: string): Random {
@@ -708,39 +695,33 @@ function seeded(id: string): Random {
   };
 }
 
-type CoverArticle = { id: string; title: LocalizedText; summary: LocalizedText };
+export type CoverArticle = {
+  id: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  /** Themes of the public events it cites: a hint when the text leaves a doubt. */
+  themes?: readonly Theme[];
+};
 
-/** The cover of one article. `turn`: how many earlier articles have its subject. */
-export function buildCover(article: CoverArticle, turn = 0): Cover {
-  const subject = coverSubject(article.title.it, article.summary.it);
+/** The cover of one article. `turn`: 0 is the first scene of its subject, then the others, then all of them mirrored. */
+export function buildCover(article: CoverArticle, turn = 0, instead?: CoverSubject): Cover {
+  const read = coverSubjects(article.title.it, article.summary.it, article.themes);
+  // `instead` draws the second subject in front, and the main one lies behind it.
+  const subject = instead ?? read.subject;
+  const behind = instead ? read.subject : read.behind;
   // Neighbours in the list have consecutive numbers: the ground never repeats side by side.
   const number = Number(article.id.replace(/\D/g, "")) || 0;
   const ground = COVER_GROUNDS[number % COVER_GROUNDS.length] ?? "blue";
   const scenes = coverScenes(subject);
   const scene = turn % scenes.length;
-  const shapes = scenes[scene]?.(seeded(article.id)) ?? [];
+  const shapes =
+    scenes[scene]?.(seeded(article.id), backdrop(behind, seeded(`${article.id} behind`))) ?? [];
   return {
     subject,
+    behind,
     scene,
     mirrored: Math.floor(turn / scenes.length) % 2 === 1,
     ground,
     shapes: shapes.filter((shape) => shape.opacity > 0),
   };
-}
-
-/**
- * The covers of all the articles, by ID. Articles take their turn by date, then
- * by ID: a new article does not change the covers of the earlier ones.
- */
-export function buildCovers(articles: readonly (CoverArticle & { date: string })[]) {
-  const turns = new Map<CoverSubject, number>();
-  const covers = new Map<string, Cover>();
-  const key = (a: { date: string; id: string }) => `${a.date} ${a.id}`;
-  for (const article of [...articles].sort((a, b) => (key(a) < key(b) ? -1 : 1))) {
-    const subject = coverSubject(article.title.it, article.summary.it);
-    const turn = turns.get(subject) ?? 0;
-    turns.set(subject, turn + 1);
-    covers.set(article.id, buildCover(article, turn));
-  }
-  return covers;
 }

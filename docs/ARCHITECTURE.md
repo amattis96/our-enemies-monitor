@@ -142,6 +142,7 @@ src/
 packages/
   mcp/                 Read-only MCP server exposing public projection tools (PK-22): 14 tools,
                        stdio or loopback HTTP; same IDs as site and exports (programme-mcp.test.ts)
+.claude/skills/        Project skills for AI agents (skills.test.ts)
 test/                  Vitest suites; fixtures/ holds hand-authored test inputs
                        (Fonte_10.proposals.json, a faithful subset of PR #3)
 web/                   Astro portal
@@ -1164,10 +1165,9 @@ two passes are not separate GitHub approvals or cryptographic signatures.
 | **M2** Italian MVP portal | Astro site: timeline, event/entity pages, network, hypotheses, sources, methodology, Pagefind search, GitHub Pages; theme classification | Done |
 | **M3** English, atlas, dependencies | EN translations with review status, country atlas, exposure dataset, a11y/mobile pass, downloadable data and schemas, link checking | Done |
 | **M4** Editorial workflow and agents | Contribution templates, PR evidence diff, CODEOWNERS/branch protection, scheduled research agent PRs, changes/corrections page | Done |
-| **Fonte_09** Incremental update | First incremental source (cut-off 2026-11-11): 30 candidate events, 50 references, 18 entities, 14 relationships, hypotheses H23–H32; English machine-translated, editorial review pending | Imported (needs review) |
-
+| **Fonte_09** Incremental update | First incremental source (cut-off 2026-11-11): 30 candidate events, 50 references, 18 entities, 14 relationships, hypotheses H23–H32; English machine-translated | Imported; candidates are released one by one after an AI verification |
 | **M5** Evidence gate | Publication projection, evidence/source matching, Fonte_09 reconciliation, audit checks | Technically complete; outstanding evidence review tracked |
-| **M6** ChatGPT source and article workflow | Four ChatGPT tasks, deterministic ingest and bilingual pages | A/B/C/D configured 15 November 2026; active prompts archived, ingest PR generation authorized for Task A when executable, first autonomous D merge not yet verified; human editorial approval retained |
+| **M6** ChatGPT source and article workflow | Scheduled ChatGPT tasks, deterministic ingest and bilingual pages | In production: tasks and schedules in `docs/automation/TASKS.md`, merges by `auto-merge.yml` since 21 November 2026 (Task D retired). No record waits for a person since 30 December 2026 |
 | **M7** Dossier design system | Concept, foundations, icon set, logo, illustrations, motion, component and page specs, UI/UX audit (`docs/design/`); implementation in the portal | Done (2026-11-12): themes, shell, evidence stamps, newest-first timeline, evidence board, interactive atlas; deferred items listed in `docs/design/IMPLEMENTATION_PLAN.md` |
 | **M8–M13** Investigative engine | Implementation plan v1.2 (frozen scope: 140 items, 39 packages PK-00…PK-38): foundations, investigative cycle, public clarity, interoperability, knowledge expansion, validated statistics. See `docs/roadmap/ENGINE_PLAN.md` | Code delivered in Waves 1–5 (2026-11-25); single-repository decision D1/D12/D14 recorded 2026-11-26. Completed: PK-00, 03, 04, 05, 15A, 21. Awaiting acceptance (blocking packages, open owner decisions D2–D11 and D13, or live acceptance runs): PK-01, 02, 06A–D, 07–14, 16–20, 22–31, 33, 37, 38. Blocked: PK-15B, 34–36. Deferred: PK-32 (D8). Status is read from `docs/roadmap/progress/` and enforced by `pnpm check:roadmap` |
 

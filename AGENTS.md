@@ -123,7 +123,8 @@ pnpm cadence:measure --prs <f> --runs <f> [--since/--until <ISO>]  # read-only K
 pnpm audit:mentions [--format md|json] [--out <f>]  # read-only text–graph mention queue (B14); never writes data/
 pnpm check:roadmap      # validate docs/roadmap/plan.v1.json and progress/ (PK-00)
 pnpm check:engine-manifest [--write]  # verify engine manifest and run-log contracts; --write regenerates cadences and changelog
-pnpm check:readme [--write]  # generated blocks of README.md: record counts and task table
+pnpm covers [--out <f>] [--scenes <subject,...>] [--read "title" "intro"]  # look at the article covers without a build
+pnpm check:readme [--write]  # generated blocks of README.md: record counts, task table and libraries
 pnpm check:missed-runs  # scheduled runs without a recorded outcome
 pnpm check:i18n-budget  # check multilingual build & Pagefind index budget (PK-31)
 pnpm check:seo          # verify Item 92 GEO/SEO contracts on web/dist (after pnpm build)
@@ -202,6 +203,12 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   `src/runs/store.ts` and `src/discovery/queue/store.ts`: append-only, one file
   per run or item, validated in `pnpm check`. Their README files define the
   authorized persistence path the scheduled tasks use.
+- `.claude/skills/` — project skills (`SKILL.md` format), one folder each:
+  `oem-covers` (article covers) and `oem-data` (reading and citing the public
+  data). Claude Code loads them by itself; any other agent opens the `SKILL.md`
+  before that job. A skill explains how to do one job and links to the docs; it never
+  adds or relaxes a rule of this file. `test/skills.test.ts` checks that the files,
+  commands and tools it names exist.
 - `src/cli/` — script entry points. `test/` — Vitest suites.
 - `data/` — canonical records. `schemas/` — generated, never hand-edited.
 - `docs/design/` — Dossier design system v1: the single source of the
@@ -228,6 +235,9 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 
 - **Latest releases only.** New dependencies at their latest version, pinned
   exactly (no `^`/`~`). Upgrade rather than work around old versions.
+- **Every library is credited.** A new dependency must be open source and needs a
+  line in `src/audit/libraries.ts`; `pnpm check:readme --write` then updates the
+  README table, and `pnpm check` fails without it.
 - TypeScript runs directly on Node 26 (type stripping): use only erasable
   syntax (no `enum`, `namespace`, parameter properties) and import local
   files with the `.ts` extension. Use `import type` for types.
