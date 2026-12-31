@@ -1,7 +1,7 @@
 {
   "id": "EXT-068",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-12",
     "end": null,
@@ -39,7 +39,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S32 OEM-20261225-321] OEM-20261225-321 (S32). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-23; the date is that of the conduct.",
@@ -47,7 +47,8 @@
       "Contrary evidence and uncertainty: Le autorità serbe non hanno comunicato la causa e non hanno escluso il sabotaggio. Il New York Times, citando funzionari statunitensi e alleati anonimi, riferisce di droni e di un ruolo del GRU, con elementi definiti preliminari. Mosca nega. Eurojust precisa di sostenere la cooperazione giudiziaria e di non esaminare le prove. Il bilancio è passato da 16 a 20 morti.",
       "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
       "Sidecar note: The press attribution to the GRU rests on anonymous officials: it stays in contrary_evidence and is not a claim.",
-      "Sidecar note: The factory explosion must not be labelled as sabotage until the investigation establishes a cause."
+      "Sidecar note: The factory explosion must not be labelled as sabotage until the investigation establishes a cause.",
+      "AI-Event: Task C; reviewed_head=e5b5cc231f4c9483384cbb21e617614012cc904e; date=2026-12-30; primary=WEB-EXT-197; crosscheck=WEB-EXT-198; risk=ordinary; basis=RTE (WEB-EXT-198, 2026-12-19, HTTP 200), Euronews (WEB-EXT-197, 2026-12-23, HTTP 200), Al Jazeera (WEB-EXT-199, 2026-12-21, HTTP 200) and Vreme (WEB-EXT-200, 2026-12-23, HTTP 200) independently confirm the 2026-12-12 explosions at the state-owned Prva Iskra explosives factory in Baric near Belgrade, at least 20 dead and more than 1,700 injured (over 1,800 reported by Al Jazeera), and the investigation led by the Prosecutor's Office for Organised Crime.; limits=Cause is not officially established by Serbian authorities. Press reports attributing the blast to drones and Russia's GRU rely on anonymous officials and remain unconfirmed; Moscow denies involvement. Eurojust clarifies it does not examine evidence or conduct investigations. No natural-person claim is made."
     ]
   },
   "provenance": []
