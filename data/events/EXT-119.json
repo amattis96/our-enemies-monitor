@@ -1,0 +1,45 @@
+{
+  "id": "EXT-119",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-28",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Russia designa la Società Finlandia-Russia come organizzazione «indesiderabile»"
+  },
+  "description": {
+    "it": "Il 28 dicembre la società civile finlandese Suomi–Venäjä-seura (Società Finlandia-Russia) ha annunciato che il ministero della Giustizia russo l'ha designata «organizzazione indesiderabile», status che in Russia può comportare multe o pene detentive per chi partecipa alle sue attività."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Finlandia, Russia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Yle (28 dicembre) riporta l'annuncio della stessa Società e le dichiarazioni del suo direttore esecutivo. Il sito della Società non è stato raggiungibile; il provvedimento russo non è stato letto direttamente."
+  },
+  "evidence_level": "E2",
+  "publisher": "Yle News",
+  "url": "https://yle.fi/a/74-20264236",
+  "sources": [
+    "S50",
+    "WEB-EXT-483"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S50 OEM-20261230-002] OEM-20261230-002 (S50). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-28; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Fonte unica riaperta; provvedimento primario russo non verificato. Secondo la Società l'impatto sulle sue attività è limitato (nessuna attività in Russia dall'inizio degli anni 2020). Movente e intento della designazione non sono accertati.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

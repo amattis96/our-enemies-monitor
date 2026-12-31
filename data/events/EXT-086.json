@@ -1,7 +1,7 @@
 {
   "id": "EXT-086",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-10",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S37 OEM-20261226-372] OEM-20261226-372 (S37). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-10; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Si registra l’approvazione finale, distinta dall’accordo negoziale di novembre. Il rinvio non riguarda l’intero regolamento e non prova un effetto sui flussi di importazione.",
-      "Sidecar note: DEC26-EVT-019. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-019. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=4f7427128a3492f8c979bff3be276eadbfc6050b; date=2026-12-30; primary=WEB-EXT-237; crosscheck=WEB-EXT-238; risk=ordinary; basis=Agence Europe bulletin 14001 of 2026-12-11 (WEB-EXT-238, datelined Brussels 2026-12-10), read directly (HTTP 200), confirms the Council of the EU formally approved on 2026-12-10 the agreement with Parliament postponing specific methane-regulation import obligations for crude oil, natural gas and coal by two years until January 2029, noting Spain voted against and Belgium and Luxembourg abstained; search-engine records of the Council press release of 2026-12-10 (WEB-EXT-237) corroborate the same final approval.; limits=The Council press release page (WEB-EXT-237) returned HTTP 403 and was corroborated via search-engine records rather than direct reading. The postponement covers specific importer obligations, not the entire methane regulation, and does not prove an effect on import flows. No natural-person claim is made."
     ]
   },
   "provenance": []
