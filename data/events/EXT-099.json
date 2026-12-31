@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Oslo sceglie gli AW101 per le nuove fregate"
+    "it": "Oslo sceglie gli AW101 per le nuove fregate",
+    "en": "Oslo selects AW101 helicopters for new frigates"
   },
   "description": {
-    "it": "La Norvegia ha annunciato la scelta degli elicotteri antisommergibile AW101 per le nuove fregate. Londra indica la variante AW101-600, da costruire a Yeovil per operare con le Type 26."
+    "it": "La Norvegia ha annunciato la scelta degli elicotteri antisommergibile AW101 per le nuove fregate. Londra indica la variante AW101-600, da costruire a Yeovil per operare con le Type 26.",
+    "en": "Norway has announced the selection of AW101 anti-submarine helicopters for its new frigates. London specifies the AW101-600 variant, to be built in Yeovil to operate with the Type 26 frigates."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Norvegia e Regno Unito"
+    "it": "Norvegia e Regno Unito",
+    "en": "Norway and United Kingdom"
   },
   "places": [],
   "evidence_note": {
-    "it": "R03, sezione sulla cooperazione antisommergibile, conferma la scelta. R04 specifica modello e luogo di produzione."
+    "it": "R03, sezione sulla cooperazione antisommergibile, conferma la scelta. R04 specifica modello e luogo di produzione.",
+    "en": "R03, section on anti-submarine cooperation, confirms the selection. R04 specifies the model and production site."
   },
   "evidence_level": "E1",
   "publisher": "Ministero della Difesa norvegese",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: La scelta degli elicotteri è distinta dalla precedente commessa per le fregate. Non si attestano consegne.",
       "Sidecar note: DEC26-EVT-007. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=16e3e5a81829c02ef67c2207fc81e878cc214b3e; date=2026-12-30; primary=WEB-EXT-266; crosscheck=WEB-EXT-267; risk=ordinary; basis=The UK Ministry of Defence release of 2026-12-03 (WEB-EXT-267), read directly, confirms Norway chose UK-built AW101-600 helicopters built at Yeovil to operate with its Type 26 frigates, and search-engine records of the Norwegian ministry release of the same day (WEB-EXT-266) confirm the same choice at the Lunna House meeting; limits=The Norwegian ministry page (WEB-EXT-266) returned HTTP 403 and was verified only through search-engine records rather than direct reading. The UK release states no contract signature, value or delivery date, press reports describe the choice as subject to final contract negotiations, and no delivery is attested."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "31ef7150b9bc28d9",
+        "target_hash": "83a19f85a28d909e"
+      }
+    }
   },
   "provenance": []
 }
