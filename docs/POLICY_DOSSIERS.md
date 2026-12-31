@@ -110,11 +110,13 @@ thesis. A source is not right because it is listed, nor wrong because it is not.
   of trade unions and employers. Read at least two that disagree.
 - **Leads to follow back to the original,** never the source of a verdict: the press and
   popular sites such as economia-italia.com, dovevannoinostrisoldi.com and
-  economia-italia.it. The last two block automatic reading, so only one page of each was
-  read, supplied by the maintainer: the first restates INPS and Istat data with perimeters
-  and links, the second is a short comment from 2021, too old for a current figure. Neither
-  reading vouches for the whole site. Do not bypass a block: look for the original elsewhere,
-  or ask the maintainer for the page. A file received this way stays out of the repository.
+  economia-italia.it.
+
+The maintainer may also hand over files: a saved page, an explainer, a data sheet. They are
+examples and ideas like the rest of this list. Say what kind of source each one is, check its
+date, follow its figures back to the original and cite that. The files stay out of the
+repository. If a site blocks automatic reading, do not bypass the block: look for the
+original elsewhere, or ask the maintainer for the page.
 
 ## Format
 
