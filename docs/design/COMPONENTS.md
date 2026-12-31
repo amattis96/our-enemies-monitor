@@ -197,8 +197,11 @@ by type and recent searches.
 | `.card-link`, `.card-cta` | The single link of a clickable card, stretched over it; other links in the card stay reachable above it |
 | `KindBadge` | «Politiche pubbliche» on a policy dossier; an investigation is the ordinary case and has no badge |
 | `DossierHero` | Opening of a dossier: title beside the cover, date, reading time and, always in view, who verified the text |
-| `PolicyBrief` | The question and one `.verdict` card per measure: five steps from harm to benefit, always with the word beside them; it opens on goal, objection, alternative and sources. Then who gains abroad |
-| `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not |
+| `.answer` | After the opening: the question beside the first section of the text, the answer in short |
+| `Verdict` | Five steps from harm to benefit, always with the word beside them |
+| `PolicyBrief` | How many measures have each verdict, then one compact row per measure in a `.rows` panel: name and verdict. It opens on reason, effects judged one by one, goal with its source, objection, alternative and sources. Then who gains abroad |
+| `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not, who did what, when to check the figures again |
+| `.detail` | A `####` part of a dossier, closed on screen and open on paper |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
 | `RelationshipCards` | Same content as the relationship table, one `.card` per relationship; for the few links of a single record, while long lists stay tables. A restricted relationship shows only its subject, level, codes and the restriction label |
 | `KpiTile` | Serif tabular figure, mono uppercase caption, optional sparkline; separate `.card` boxes with a gap |
@@ -235,7 +238,9 @@ twin always.
 
 ### Dossier figures (`web/src/styles/policy.css`)
 
-`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure.
+`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure. The last value of every line is always shown: close ones move apart, each tied to its line by a short stroke in its colour.
+
+`.dossier-table`: on a phone a table of prose with three or more columns becomes a list of cards (`table.stack`, each value under its heading). Any other wide table scrolls, with a shade on the side that has more.
 
 ## Article covers
 

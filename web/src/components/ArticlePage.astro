@@ -1,0 +1,469 @@
+---
+import type { Article, Language } from "../../../src/model/index.ts";
+import { dossierFigures } from "../../../src/pipeline/figures.ts";
+import {
+  articleLanguages,
+  figureCsv,
+  figureCsvPath,
+  linkedRecords,
+  POLICY_TEXT,
+  renderArticleHtml,
+  renderDossier,
+  sharedDocumentRecords,
+} from "../../../src/site/articles.ts";
+import type { ArticleCover } from "../../../src/site/cover-choice.ts";
+import {
+  ARTICLE_GENERATOR_LABELS,
+  formatPartialDate,
+  REVIEW_STATUS_LABELS,
+  releaseActors,
+  TRANSLATION_STATUS_LABELS,
+} from "../../../src/site/format.ts";
+import { choose, pick, textOf, ui } from "../../../src/site/i18n.ts";
+import { articleJsonLd } from "../../../src/site/jsonld.ts";
+import Base from "../layouts/Base.astro";
+import { assetHref, href } from "../lib/links.ts";
+import { getModel } from "../lib/model.ts";
+import CiteThisPage from "./CiteThisPage.astro";
+import Cover from "./Cover.astro";
+import DateRange from "./DateRange.astro";
+import DossierHero from "./DossierHero.astro";
+import ExportMenu from "./ExportMenu.astro";
+import FixtureBanner from "./FixtureBanner.astro";
+import PolicyBrief from "./PolicyBrief.astro";
+import PolicyMandate from "./PolicyMandate.astro";
+import T from "./T.astro";
+import TranslationNotice from "./TranslationNotice.astro";
+import "../styles/policy.css";
+
+// Page of an article. The preview of a draft (src/preview/) uses it too, without
+// what only a public article has: downloads, link preview, citation, search.
+interface Props {
+  article: Article;
+  lang: Language;
+  preview?: { problems: string[]; cover: ArticleCover | undefined };
+}
+const { article, lang, preview } = Astro.props;
+const c = (it: string, en: string) => choose(lang, it, en);
+const model = getModel();
+const body = pick(article.body, lang);
+const actors = releaseActors(article);
+const { policy } = article;
+const p = POLICY_TEXT[lang];
+// A dossier not yet translated keeps its Italian figures and their files.
+const bodyLang = body.fallback ? "it" : lang;
+const figures = preview && policy ? dossierFigures(body.value) : [];
+const csvHref = (i: number) => {
+  const figure = figures[i];
+  // The files exist only for public articles: a preview carries its data in the link.
+  return figure
+    ? `data:text/csv;charset=utf-8,${encodeURIComponent(figureCsv(figure, bodyLang))}`
+    : assetHref(figureCsvPath(article.id, i, bodyLang));
+};
+const dossier = policy ? renderDossier(body.value, bodyLang, csvHref) : null;
+const linked = linkedRecords(article, model, lang);
+const shared = sharedDocumentRecords(article, model, lang);
+const linkedEntities = linked.filter((r) => r.collection === "entities");
+const evidenceCounts: Record<string, number> = {
+  E1: 0,
+  E2: 0,
+  E3: 0,
+  E4: 0,
+  E5: article.links.hypotheses.length,
+};
+for (const relId of article.links.relationships) {
+  const rel = model.dataset.relationships.find((r) => r.id === relId);
+  if (rel) evidenceCounts[rel.evidence_level] = (evidenceCounts[rel.evidence_level] ?? 0) + 1;
+}
+const groups = [
+  ["events", c("Eventi", "Events")],
+  ["entities", c("Entità", "Entities")],
+  ["relationships", c("Relazioni", "Relationships")],
+  ["hypotheses", c("Ipotesi aperte (non accertate)", "Open hypotheses (not established)")],
+] as const;
+const downloads = preview ? [] : articleLanguages(article);
+const repo = "https://github.com/amattis96/our-enemies-monitor";
+const translation = article.review.translations?.en;
+const { kind, tool, run_date } = article.generated_by;
+const siteUrl = new URL(assetHref(""), Astro.site ?? "http://localhost").href.replace(/\/$/, "");
+const pageUrl = new URL(href(`articles/${article.id}/`, lang), Astro.site ?? "http://localhost")
+  .href;
+const image = {
+  src: assetHref(`og/${article.id}.jpg`),
+  type: "image/jpeg",
+  alt: c("Copertina illustrata dell'indagine", "Illustrated cover of the investigation"),
+};
+const jsonLd = articleJsonLd({
+  siteUrl,
+  lang,
+  pageUrl,
+  article,
+});
+const markdownAlternates = downloads.map((code) => ({
+  href: assetHref(`articles/${article.id}.${code}.md`),
+  type: "text/markdown",
+  title: `${article.id} (Markdown, ${code})`,
+}));
+const generation = [
+  ARTICLE_GENERATOR_LABELS[kind][lang],
+  tool && `: ${tool}`,
+  run_date && ` (${formatPartialDate(run_date, lang)})`,
+]
+  .filter(Boolean)
+  .join("");
+const exportGroups = [
+  {
+    title: c("Testo e fonti", "Text and sources"),
+    items: downloads.map((code) => ({
+      format: "MD",
+      label: `Markdown, ${code === "it" ? c("italiano", "Italian") : c("inglese", "English")}`,
+      detail: c(
+        "Testo, riferimenti e record collegati; si apre in qualsiasi editor",
+        "Text, references and linked records; opens in any editor",
+      ),
+      href: assetHref(`articles/${article.id}.${code}.md`),
+      name: `${article.id}.${code}.md`,
+    })),
+  },
+  {
+    title: c("Documento", "Document"),
+    items: [
+      {
+        format: "PDF",
+        label: c("Stampa o salva in PDF", "Print or save as PDF"),
+        detail: c(
+          "Impaginazione di stampa, URL delle fonti in chiaro",
+          "Print layout, source URLs spelled out",
+        ),
+        print: true,
+      },
+    ],
+  },
+];
+---
+
+<Base title={textOf(article.title, lang)} lang={lang} description={textOf(article.summary, lang)} alternates={markdownAlternates} jsonLd={preview ? undefined : jsonLd} image={preview ? undefined : image} searchable={!preview} noindex={!!preview}>
+  {preview && (
+    <aside class="notice no-print" aria-label={c("Anteprima locale", "Local preview")}>
+      <p><b>{c("Anteprima locale: questo testo non è pubblico.", "Local preview: this text is not public.")}</b></p>
+      <ul class="list-disc pl-5">{preview.problems.map((problem) => <li>{problem}</li>)}</ul>
+    </aside>
+  )}
+  {article.fixture && <FixtureBanner lang={lang} />}
+  {dossier && policy && (
+    <DossierHero article={article} lang={lang} minutes={dossier.minutes} detailMinutes={dossier.detailMinutes} cover={preview?.cover}>
+      <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups.filter((g) => g.items.length > 0)} />
+    </DossierHero>
+    <section class="answer">
+      <div class="answer-question">
+        <p class="kicker">{p.question}</p>
+        <p class="verdicts-question"><T text={policy.question} lang={lang} /></p>
+      </div>
+      {dossier.lead && <div class="article-body" lang={body.fallback ? "it" : undefined} set:html={dossier.lead} />}
+    </section>
+    <PolicyBrief policy={policy} lang={lang} />
+  )}
+  <div class:list={[dossier && "dossier-page"]}>
+  {dossier && (
+    <details class="toc" open data-toc data-pagefind-ignore>
+      <summary>{p.toc}</summary>
+      <ol>
+        {dossier.sections.map((s, i) => (
+          <Fragment>
+            <li><a href={`#${s.id}`}>{s.title}</a></li>
+            {i === 0 && dossier.lead && <li><a href="#verdicts">{p.summary}</a></li>}
+          </Fragment>
+        ))}
+        <li><a href="#mandate">{p.mandate}</a></li>
+        <li><a href="#references">{c("Riferimenti", "References")}</a></li>
+      </ol>
+    </details>
+  )}
+  <article class="article">
+    {!policy && <Fragment>
+    <Cover article={article} class="article-cover" cover={preview?.cover} />
+    <p class="kicker kicker-signal">
+      <a href={href("articles/", lang)} class="text-inherit no-underline">{ui(lang).navArticles}</a> · {article.id}
+    </p>
+    <h1 class="article-title"><T text={article.title} lang={lang} /></h1>
+    <p class="article-dek"><T text={article.summary} lang={lang} /></p>
+    </Fragment>}
+    {linked.length > 0 && (
+      <aside class="dossier-rail card" aria-label={c("Nel fascicolo", "In the dossier")} data-pagefind-ignore>
+        <p class="kicker" style="margin:0;">{c("Nel fascicolo", "In the dossier")}</p>
+        <p class="meta" style="margin:0.35rem 0;">
+          {c("Entità citate:", "Cited entities:")} <b>{linkedEntities.length}</b> ·{" "}
+          {c("Record collegati:", "Linked records:")} <b>{linked.length}</b>
+        </p>
+        <p class="mono text-xs" style="margin:0.35rem 0;">
+          E1:{evidenceCounts.E1} · E2:{evidenceCounts.E2} · E3:{evidenceCounts.E3} · E4:{evidenceCounts.E4} · E5:{evidenceCounts.E5}
+        </p>
+        {linkedEntities.length > 0 && (
+          <p class="dossier-entities">
+            {linkedEntities.slice(0, 5).map((ent) => (
+              <a class="node-link" href={href(ent.path, lang)}>{ent.label}</a>
+            ))}
+          </p>
+        )}
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-soft" href={href("network/", lang)}>{c("Apri sulla bacheca", "Open on the board")}</a>
+          <a class="btn btn-soft" href={href("timeline/", lang)}>{c("Eventi in cronologia", "Events on timeline")}</a>
+        </div>
+      </aside>
+    )}
+    {!policy && <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups} />}
+    {!policy && <p class="article-byline mono">
+      <span><DateRange start={article.date} lang={lang} /></span>
+      {article.updated && <span>{c("aggiornato il", "updated")} <DateRange start={article.updated} lang={lang} /></span>}
+      <span>{ARTICLE_GENERATOR_LABELS[article.generated_by.kind][lang]}</span>
+      <span>{REVIEW_STATUS_LABELS[article.review.status][lang]}</span>
+    </p>}
+    {
+      article.review.status === "ai_verified" && !policy && (
+        <div class="notice" role="note">
+          {actors ? c(
+            `Analisi verificata da IA di due fornitori diversi, non approvata da un revisore umano. ${actors.it} I fatti, le attribuzioni e le ipotesi sono distinti nel testo; fonti e correzioni sono consultabili nel repository.`,
+            `Analysis verified by AI from two different providers, not approved by a human editor. ${actors.en} Facts, attributions and hypotheses are distinguished in the text; sources and corrections are available in the repository.`,
+          ) : c(
+            "Analisi verificata da agenti IA (Task C e D), non approvata da un revisore umano. I fatti, le attribuzioni e le ipotesi sono distinti nel testo; fonti e correzioni sono consultabili nel repository.",
+            "AI-verified analysis (Tasks C and D), not approved by a human editor. Facts, attributions and hypotheses are distinguished in the text; sources and corrections are available in the repository.",
+          )}
+        </div>
+      )
+    }
+    {
+      article.review.status === "needs_review" && !article.fixture && (
+        <div class="notice">{c("Bozza in attesa di revisione editoriale.", "Draft awaiting editorial review.")}</div>
+      )
+    }
+    <TranslationNotice review={article.review} lang={lang} />
+    {
+      body.fallback && (
+        <p class="meta italic" data-pagefind-ignore>
+          No English translation yet: the Italian original is shown.
+        </p>
+      )
+    }
+    {dossier && dossier.detailMinutes > 0 && (
+      <button type="button" class="btn btn-soft no-print open-details" data-open-details data-close={p.closeAll} data-pagefind-ignore hidden>{p.openAll}</button>
+    )}
+    <div class:list={["article-body", dossier?.lead && "after-lead"]} lang={body.fallback ? "it" : undefined} set:html={dossier?.html ?? renderArticleHtml(body.value)} />
+
+    {policy && <PolicyMandate policy={policy} lang={lang} />}
+
+    <h2 id="references" class="section-title">{c("Riferimenti", "References")}</h2>
+    <ol class="list-decimal pl-6 space-y-1 wrap-anywhere">
+      {
+        article.references.map((reference, i) =>
+          "source" in reference ? (
+            <li id={`ref-${i + 1}`}>
+              <a class="badge font-mono" href={href(`sources/${reference.source}/`, lang)}>{reference.source}</a>{" "}
+              {model.source(reference.source) ? <T text={model.source(reference.source)!.title} lang={lang} /> : reference.source}
+              {reference.note && <> — <span lang="it">{reference.note}</span></>}
+            </li>
+          ) : (
+            <li id={`ref-${i + 1}`}>
+              <a href={reference.url} rel="noopener">{reference.title}</a>
+              {reference.publisher && <>. {reference.publisher}</>}
+              {reference.published && <>, {formatPartialDate(reference.published, lang)}</>}.{" "}
+              <span class="meta">{c("Consultato il", "Accessed")} {formatPartialDate(reference.accessed, lang)}</span>
+            </li>
+          ),
+        )
+      }
+    </ol>
+  </article>
+  </div>
+
+  {
+    linked.length > 0 && (
+      <section data-pagefind-ignore>
+        <h2 id="linked" class="section-title">{c("Record collegati", "Linked records")}</h2>
+        <p class="meta max-w-3xl">
+          {c(
+            "Record canonici discussi dall'articolo. Le evidenze, i livelli e lo stato di revisione sono quelli delle rispettive pagine.",
+            "Canonical records discussed by the article. Evidence, levels and review status are those of their own pages.",
+          )}
+        </p>
+        {groups.map(([collection, label]) => {
+          const items = linked.filter((record) => record.collection === collection);
+          return items.length > 0 && (
+            <>
+              <h3>{label}</h3>
+              <ul class="list-disc pl-5">
+                {items.map((record) => (
+                  <li><a href={href(record.path, lang)}><span class="font-mono">{record.id}</span></a>: {record.label}</li>
+                ))}
+              </ul>
+            </>
+          );
+        })}
+      </section>
+    )
+  }
+
+  {
+    shared.length > 0 && (
+      <section data-pagefind-ignore>
+        <h2 id="same-documents" class="section-title">{c("Record che citano gli stessi documenti", "Records citing the same documents")}</h2>
+        <p class="meta max-w-3xl">
+          {c(
+            "Trovati confrontando gli indirizzi delle fonti. L'articolo non li discute, e un documento in comune non prova un legame tra i fatti.",
+            "Found by comparing source addresses. The article does not discuss them, and a shared document does not prove a link between the facts.",
+          )}
+        </p>
+        <ul class="list-disc pl-5">
+          {shared.map((record) => (
+            <li><a href={href(record.path, lang)}><span class="font-mono">{record.id}</span></a>: {record.label}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {!preview && <section class="record-footer" data-pagefind-ignore>
+    <h2>{c("Download e provenienza", "Download and provenance")}</h2>
+    <ul class="list-disc pl-5 wrap-anywhere space-y-1">
+      {
+        downloads.map((code) => (
+          <li>
+            <a href={assetHref(`articles/${article.id}.${code}.md`)} download hreflang={code}>
+              Markdown ({code === "it" ? "italiano" : "English"})
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={`${repo}/blob/main/content/articles/${article.id}.it.md`}>{c("File canonico", "Canonical file")} {article.id}.it.md</a>{" "}
+        (<a href={`${repo}/commits/main/content/articles/${article.id}.it.md`}>{ui(lang).recordHistory}</a>)
+      </li>
+    </ul>
+    <p>
+      {generation}.{" "}
+      {ui(lang).reviewStatus}: {REVIEW_STATUS_LABELS[article.review.status][lang]}
+      {translation && <> · English: {TRANSLATION_STATUS_LABELS[translation.status][lang]}</>}.
+      {article.review.notes.map((note) => <span class="block" lang="it">{note}</span>)}
+    </p>
+  </section>}
+  {!preview && <CiteThisPage
+    title={textOf(article.title, lang)}
+    url={pageUrl}
+    lang={lang}
+    id={article.id}
+    generatedAt={article.generated_by.run_date ?? article.date}
+  />}
+</Base>
+
+{dossier && (
+  <script is:inline>
+    (() => {
+      const toc = document.querySelector("[data-toc]");
+      const wide = matchMedia("(min-width: 1000px)");
+      const fit = () => { if (toc) toc.open = wide.matches; };
+      fit();
+      wide.addEventListener("change", fit);
+      toc?.addEventListener("click", (e) => { if (e.target.closest("a")) fit(); });
+      // Marks the section being read.
+      const links = new Map([...(toc?.querySelectorAll("a") ?? [])].map((a) => [a.hash.slice(1), a]));
+      const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+      const mark = () => {
+        const now = heads.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.35);
+        for (const [id, a] of links) a.toggleAttribute("aria-current", id === now?.id);
+      };
+      addEventListener("scroll", mark, { passive: true });
+      mark();
+      // Paper cannot be opened: print everything and restore the page afterwards.
+      const closed = () => document.querySelectorAll("details:is(.verdict, .detail):not([open])");
+      let opened = [];
+      addEventListener("beforeprint", () => { opened = [...closed()]; for (const d of opened) d.open = true; });
+      addEventListener("afterprint", () => { for (const d of opened) d.open = false; });
+      const all = document.querySelector("[data-open-details]");
+      if (all) {
+        const words = [all.textContent, all.dataset.close];
+        all.hidden = false;
+        all.addEventListener("click", () => {
+          const open = all.textContent === words[0];
+          for (const d of document.querySelectorAll("details.detail")) d.open = open;
+          all.textContent = words[open ? 1 : 0];
+        });
+      }
+      // A link or a search result that points inside a detail opens it.
+      const reveal = () => {
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const box = target && target.closest("details:is(.verdict, .detail):not([open])");
+        if (box) { box.open = true; target.scrollIntoView(); }
+      };
+      addEventListener("hashchange", reveal);
+      reveal();
+      for (const plot of document.querySelectorAll(".fig-plot")) {
+        const tip = plot.querySelector(".fig-tooltip");
+        const show = (e) => {
+          const hit = e.target.closest?.(".fig-hit");
+          tip.hidden = !hit;
+          if (!hit) return;
+          const head = document.createElement("b");
+          head.textContent = hit.dataset.x;
+          const rows = JSON.parse(hit.dataset.tip).map(([k, name, value]) => {
+            const row = document.createElement("p");
+            const key = document.createElement("i");
+            const number = document.createElement("b");
+            key.className = `fig-k${k}`;
+            number.textContent = value;
+            row.append(key, number, name);
+            return row;
+          });
+          tip.replaceChildren(head, ...rows);
+          const box = plot.getBoundingClientRect();
+          const cross = hit.querySelector(".fig-cross").getBoundingClientRect().left - box.left;
+          const right = cross + 12 + tip.offsetWidth <= box.width;
+          tip.style.left = `${Math.max(0, right ? cross + 12 : cross - 12 - tip.offsetWidth)}px`;
+        };
+        plot.addEventListener("pointermove", show);
+        plot.addEventListener("pointerdown", show);
+        plot.addEventListener("pointerleave", () => { tip.hidden = true; });
+      }
+    })();
+  </script>
+)}
+
+<style>
+  .article {
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  .article > :global(.article-cover) {
+    aspect-ratio: 16 / 6;
+    margin-bottom: var(--space-5);
+    border-radius: var(--radius-panel);
+  }
+  .article-title {
+    margin-top: 0.5rem;
+    font-size: var(--text-3xl);
+    font-variation-settings: "opsz" 72;
+  }
+  .article-dek {
+    font: italic 400 var(--text-xl) / 1.35 var(--font-serif);
+    color: var(--ink-2);
+  }
+  .dossier-rail {
+    margin: var(--space-4) 0;
+  }
+  .dossier-entities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0;
+    font-size: var(--text-sm);
+  }
+  .article-byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    padding: var(--space-3) 0;
+    margin: var(--space-4) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+  }
+</style>

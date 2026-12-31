@@ -20,7 +20,7 @@ import { publishedDataset } from "../site/publication.ts";
 import { articleMentionWarnings } from "./article-links.ts";
 import { aiArticleVerified } from "./article-verification.ts";
 import { repoPath } from "./paths.ts";
-import { dossierProblems } from "./policy-dossier.ts";
+import { dossierProblems, readingProblem } from "./policy-dossier.ts";
 import { sourceHash, targetHash, translationProblem } from "./translations.ts";
 import type { Issue } from "./validate.ts";
 
@@ -294,6 +294,9 @@ export function validateArticleFiles(files: ArticleFile[], dataset: Dataset): Ar
     // Released articles are frozen: the advice is for drafts that can still change.
     const problem = article.review.status === "needs_review" && summaryProblem(article.summary.it);
     if (problem) issues.push({ severity: "warning", file, message: `Editorial check: ${problem}` });
+    const long =
+      article.policy && article.review.status === "needs_review" && readingProblem(article.body.it);
+    if (long) issues.push({ severity: "warning", file, message: `Editorial check: ${long}` });
     const mentions = articleMentionWarnings(article, publicData);
     if (mentions.length)
       issues.push({

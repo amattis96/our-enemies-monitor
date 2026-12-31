@@ -95,11 +95,15 @@
   }
 }
 
-/* The question and one verdict per measure */
-.verdicts {
+/* The question and the answer in short, before anything else */
+.answer {
   display: grid;
   gap: var(--space-5) var(--space-7);
-  margin: var(--space-section) 0 var(--space-6);
+  margin: var(--space-section) 0 0;
+}
+.answer .kicker,
+.foreign-gain .kicker {
+  margin: 0;
 }
 .verdicts-question {
   margin: var(--space-3) 0 0;
@@ -107,56 +111,82 @@
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
-.verdicts .kicker,
-.foreign-gain .kicker {
-  margin: 0;
+.answer .article-body {
+  max-width: none;
 }
-.verdict-list {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.answer .article-body > :not(.figure, .dossier-table) {
+  max-width: 42rem;
+}
+.answer .article-body h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+}
+.answer .article-body > :last-child {
+  margin-bottom: 0;
 }
 @media (min-width: 960px) {
-  .verdicts {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  .answer {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
   }
-  .verdicts-head {
+  .answer-question {
     position: sticky;
     top: 6rem;
     align-self: start;
   }
 }
-.verdict {
-  --tone: var(--ink-3);
+
+/* One row per measure: name and verdict to scan, the reasons below */
+.verdicts {
+  margin: var(--space-section) 0 var(--space-6);
+}
+.verdicts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+.verdicts .verdicts-head h2 {
+  margin: 0;
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+}
+.verdict-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
-.verdict[data-verdict$="_harm"] {
-  --tone: var(--signal);
-}
-.verdict[data-verdict$="_benefit"] {
-  --tone: var(--ok);
-}
-.verdict[data-verdict="mixed"] {
-  --tone: var(--caution);
+.verdict-count {
+  font: 600 var(--text-lg) / 1 var(--font-serif);
+  font-variant-numeric: lining-nums;
 }
 .verdict > summary {
-  position: relative;
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-5) var(--space-7) var(--space-5) var(--space-5);
+  grid-template-columns: minmax(0, 1fr) 1.25rem;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-2);
   cursor: pointer;
   list-style: none;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+@media (hover: hover) {
+  .verdict > summary:hover {
+    background: color-mix(in srgb, var(--paper-sunken) 60%, transparent);
+  }
 }
 .verdict > summary::before,
 .verdict > summary::-webkit-details-marker {
   display: none;
 }
 .verdict-open {
-  position: absolute;
-  top: var(--space-5);
-  right: var(--space-5);
+  grid-area: 1 / 2 / span 2;
   width: 1.25rem;
   height: 1.25rem;
   color: var(--ink-3);
@@ -166,18 +196,29 @@
   rotate: 180deg;
 }
 .verdict-name {
-  display: flex;
-  flex-wrap: wrap;
+  --tone: var(--ink-3);
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2) var(--space-3);
   color: var(--tone);
   font-size: var(--text-sm);
 }
+.verdict-name[data-verdict$="_harm"] {
+  --tone: var(--signal);
+}
+.verdict-name[data-verdict$="_benefit"] {
+  --tone: var(--ok);
+}
+.verdict-name[data-verdict="mixed"] {
+  --tone: var(--caution);
+}
 /* Five steps from harm to benefit: the word beside it always says the same. */
 .verdict-scale {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 4px;
+  width: 4.75rem;
 }
 .verdict-scale i {
   width: 0.5rem;
@@ -189,20 +230,71 @@
   width: 1.75rem;
   background: var(--tone);
 }
+.verdict-tally .verdict-scale {
+  display: none;
+}
 .verdict-measure {
-  font: 600 var(--text-xl) / 1.2 var(--font-serif);
-  text-wrap: balance;
+  font: 600 var(--text-lg) / 1.25 var(--font-serif);
+  text-wrap: pretty;
+}
+@media (min-width: 760px) {
+  .verdict > summary {
+    grid-template-columns: minmax(0, 1fr) 16rem 1.25rem;
+    gap: var(--space-5);
+  }
+  .verdict-open {
+    grid-area: 1 / 3;
+  }
+}
+.verdict-body {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-2) var(--space-3) var(--space-5);
 }
 .verdict-reason {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+.effects {
+  padding: var(--space-4);
+  border-radius: var(--radius-2);
+  background: var(--paper-sunken);
+}
+.effects h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-3);
+  font: 600 var(--text-sm) / 1.3 var(--font-sans);
+}
+.effects ul {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.effects li {
+  display: grid;
+  gap: var(--space-1) var(--space-5);
+  font-size: var(--text-sm);
+}
+.effects p {
+  margin: 0;
   color: var(--ink-2);
   line-height: 1.5;
+}
+@media (min-width: 760px) {
+  .effects li {
+    grid-template-columns: 12rem 14rem minmax(0, 1fr);
+    align-items: baseline;
+  }
 }
 .verdict dl {
   display: grid;
   gap: var(--space-4) var(--space-6);
-  margin: 0 var(--space-5);
-  padding: var(--space-4) 0 var(--space-5);
-  border-top: 1px solid var(--rule);
+  margin: 0;
   font-size: var(--text-sm);
 }
 @media (min-width: 700px) {
@@ -303,6 +395,10 @@
 .dossier-page .article-body > h2:first-child {
   margin-top: 0;
 }
+/* The answer in short, above the verdicts, is the first section. */
+.dossier-page .after-lead {
+  counter-reset: section 1;
+}
 .dossier-page .article-body p {
   margin-bottom: 1.1em;
 }
@@ -330,9 +426,66 @@
   border-radius: var(--radius-pill);
   background: var(--signal);
 }
+/* A detail: closed for who decides, open for who checks */
+.detail {
+  margin: var(--space-4) 0;
+  padding: 0;
+}
+.detail > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+}
+.article-body .detail > summary :is(h3, h4) {
+  margin: 0;
+  font: 600 var(--text-lg) / 1.3 var(--font-serif);
+}
+.detail-body {
+  padding: 0 var(--space-5) var(--space-4);
+}
+.detail-body > :first-child {
+  margin-top: 0;
+}
+/* One surface is enough: figures and tables of a detail have no frame of their own. */
+.detail-body > :is(.figure.card, .dossier-table) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.open-details {
+  margin-bottom: var(--space-5);
+}
+.open-details[hidden] {
+  display: none;
+}
 .dossier-table {
   margin: var(--space-5) 0;
   padding: var(--space-3) var(--space-5);
+}
+/* Shades at the sides while there is more to see: they scroll away with the content. */
+@media (max-width: 759px) {
+  .dossier-table:not(:has(.stack)) {
+    background:
+      linear-gradient(to right, var(--paper-raised) 40%, transparent) left / 3rem 100% local,
+      linear-gradient(to left, var(--paper-raised) 40%, transparent) right / 3rem 100% local,
+      linear-gradient(to right, var(--rule), transparent) left / 1rem 100% scroll,
+      linear-gradient(to left, var(--rule), transparent) right / 1rem 100% scroll,
+      var(--paper-raised);
+    background-repeat: no-repeat;
+  }
+  .article-body .dossier-table :is(th, td):first-child {
+    min-width: 0;
+  }
+  .article-body .dossier-table .stack th[scope="row"] {
+    font: 600 var(--text-base) / 1.3 var(--font-sans);
+  }
+  .article-body .dossier-table .stack td {
+    text-align: left;
+  }
 }
 .article-body .dossier-table table {
   display: table;
@@ -408,7 +561,8 @@
     max-height: calc(100vh - 10rem);
   }
 }
-.dossier-page :is(h2, h3, li, figure)[id],
+.dossier-page :is(h2, h3, li, figure, details)[id],
+.answer h2[id],
 #verdicts {
   scroll-margin-top: 8rem;
 }
@@ -437,9 +591,22 @@
 .mandate blockquote {
   font: 500 var(--text-lg) / 1.4 var(--font-serif);
 }
-.mandate ul {
+.mandate ul:not(.contributors) {
   padding-left: 1.1rem;
   list-style: disc;
+}
+.mandate .contributors {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.contributors li > * {
+  display: block;
+}
+.contribution-check {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
 }
 .cite {
   color: var(--accent);
@@ -661,6 +828,10 @@
 .fig-l6 {
   stroke: var(--series-6);
 }
+/* From the end of a line to its value. */
+.fig-plot .fig-lead {
+  stroke-width: 1.5;
+}
 .fig-k1 {
   background: var(--series-1);
 }
@@ -732,8 +903,18 @@
   .dossier-page {
     display: block;
   }
-  .verdict-open {
+  .verdict-open,
+  .detail > summary::before {
     display: none;
+  }
+  .answer {
+    display: block;
+  }
+  /* Everything open on paper, also where the script does not run. */
+  :is(.verdict, .detail)::details-content {
+    display: block;
+    height: auto;
+    content-visibility: visible;
   }
   .figure,
   .verdict {
