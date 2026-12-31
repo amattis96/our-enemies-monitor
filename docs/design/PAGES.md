@@ -319,7 +319,7 @@ RecordFooter (ID copy, review status, provenance, report a correction)
 
 ## Data, changes
 
-- Changes: cards for anomalies and commits; review notes folded in one
+- Changes: cards for anomalies and the latest 20 commits, then a button per month; review notes folded in one
   `<details>` per collection. *Deferred:* download cards.
 
 ## Search
