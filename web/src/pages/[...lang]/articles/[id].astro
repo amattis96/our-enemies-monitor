@@ -4,6 +4,7 @@ import {
   articleLanguages,
   linkedRecords,
   renderArticleHtml,
+  sharedDocumentRecords,
 } from "../../../../../src/site/articles.ts";
 import {
   ARTICLE_GENERATOR_LABELS,
@@ -48,6 +49,7 @@ const model = getModel();
 const body = pick(article.body, lang);
 const actors = releaseActors(article);
 const linked = linkedRecords(article, model, lang);
+const shared = sharedDocumentRecords(article, model, lang);
 const linkedEntities = linked.filter((r) => r.collection === "entities");
 const evidenceCounts: Record<string, number> = {
   E1: 0,
@@ -230,6 +232,25 @@ const generation = [
             </>
           );
         })}
+      </section>
+    )
+  }
+
+  {
+    shared.length > 0 && (
+      <section data-pagefind-ignore>
+        <h2 id="same-documents" class="section-title">{c("Record che citano gli stessi documenti", "Records citing the same documents")}</h2>
+        <p class="meta max-w-3xl">
+          {c(
+            "Trovati confrontando gli indirizzi delle fonti. L'articolo non li discute, e un documento in comune non prova un legame tra i fatti.",
+            "Found by comparing source addresses. The article does not discuss them, and a shared document does not prove a link between the facts.",
+          )}
+        </p>
+        <ul class="list-disc pl-5">
+          {shared.map((record) => (
+            <li><a href={href(record.path, lang)}><span class="font-mono">{record.id}</span></a>: {record.label}</li>
+          ))}
+        </ul>
       </section>
     )
   }
