@@ -52,6 +52,7 @@
     "validate:runs": "node src/cli/validate-runs.ts",
     "validate:discovery": "node src/cli/validate-discovery.ts",
     "check:engine-manifest": "node src/cli/check-engine-manifest.ts",
+    "covers": "node src/cli/covers.ts",
     "check:readme": "node src/cli/check-readme.ts",
     "check:seo": "node src/cli/check-seo.ts",
     "backtest": "node src/cli/backtest.ts",

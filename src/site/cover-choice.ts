@@ -180,18 +180,21 @@ export async function buildCovers(articles: readonly (CoverArticle & { date: str
 
 export type ArticleCover = { ground: Cover["ground"]; markup: string };
 
-/** The finished covers of the site. The events an article cites give their themes as a hint. */
+/** The articles with the themes of the events they cite, a hint for the subject. */
+export function articleThemes(articles: readonly Article[], events: readonly Event[]) {
+  const themes = new Map(events.map((event) => [event.id, event.themes]));
+  return articles.map((article) => ({
+    ...article,
+    themes: article.links.events.flatMap((id) => themes.get(id) ?? []),
+  }));
+}
+
+/** The finished covers of the site. */
 export async function articleCovers(
   articles: readonly Article[],
   events: readonly Event[],
 ): Promise<Map<string, ArticleCover>> {
-  const themes = new Map(events.map((event) => [event.id, event.themes]));
-  const covers = await buildCovers(
-    articles.map((article) => ({
-      ...article,
-      themes: article.links.events.flatMap((id) => themes.get(id) ?? []),
-    })),
-  );
+  const covers = await buildCovers(articleThemes(articles, events));
   return new Map(
     [...covers].map(([id, cover]) => [id, { ground: cover.ground, markup: coverMarkup(cover) }]),
   );
