@@ -1,7 +1,7 @@
 {
   "id": "EXT-109",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-21",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S42 OEM-20261227-423] OEM-20261227-423 (S42). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-21; the date is that of the conduct.",
       "Contrary evidence and uncertainty: È una previsione condizionata. La scadenza del mandato non coincide con la partenza di tutto il personale.",
-      "Sidecar note: DEC26-EVT-051. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-051. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-283; crosscheck=WEB-EXT-284; risk=ordinary; basis=The 21 December UN briefing transcript and independently written Reuters dispatch confirm the warning about a possible security vacuum in southern Lebanon during the phased UNIFIL withdrawal; limits=This records the UN risk assessment only. Limited residual tasks continue during phased withdrawal and no actual vacuum or successor mission is established."
     ]
   },
   "provenance": []
