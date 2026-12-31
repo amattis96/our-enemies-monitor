@@ -18,14 +18,13 @@ export function articleMentionWarnings(article: Article, publicData: Dataset): s
     if (eventIds.has(relation.subject)) linked.add(relation.object);
     if (eventIds.has(relation.object)) linked.add(relation.subject);
   }
-  const text = [
-    article.title.it,
-    article.title.en,
-    article.summary.it,
-    article.summary.en,
-    article.body.it,
-    article.body.en,
-  ]
+  // A dossier judges a law and need not link events. Only its claim about who
+  // gains abroad speaks of the actors and dependencies this project records.
+  const texts = article.policy
+    ? [article.policy.foreign_gain]
+    : [article.title, article.summary, article.body];
+  const text = texts
+    .flatMap((t) => [t?.it, t?.en])
     .filter(Boolean)
     .join("\n");
   const matches = (term: string, sensitive: boolean) => {
@@ -41,7 +40,8 @@ export function articleMentionWarnings(article: Article, publicData: Dataset): s
         linked.has(entity.id) &&
         ((entity.id.length >= 3 && matches(entity.id, true)) ||
           [entity.name.it, entity.name.en].some(
-            (name) => name && name.length >= 4 && matches(name, false),
+            // An acronym is matched as written: "nato" is also Italian for "born".
+            (name) => name && name.length >= 4 && matches(name, name === name.toUpperCase()),
           )),
     )
     .map((e) => e.id)

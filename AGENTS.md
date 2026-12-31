@@ -192,6 +192,8 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   `assetHref()` for language-neutral files. Astro drops whitespace between a
   line break and a tag: write `{" "}` where a space is needed around inline
   links.
+- `web/src/preview/` — local preview of drafts at `/preview/<ID>/` under `pnpm dev`,
+  never in a build. Nothing else may import it (tested).
 - `src/audit/` — read-only measurement baseline and benchmark scorer;
   dated outputs and the B1–B20 case file live in `docs/audit/baseline/`.
   Agents never run external models for the benchmark and never edit an
