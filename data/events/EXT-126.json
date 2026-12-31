@@ -1,0 +1,47 @@
+{
+  "id": "EXT-126",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-27",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Belgio: incidente informatico grave alla Federazione Vallonia-Bruxelles, spenti circa 1.800 server"
+  },
+  "description": {
+    "it": "Domenica 27 dicembre 2026 la Federazione Vallonia-Bruxelles (governo della Comunità francofona del Belgio) ha rilevato un incidente di cybersicurezza definito grave dall'ufficio della ministra-presidente Elisabeth Degryse. In via precauzionale sono stati spenti circa 1.800 server, rendendo temporaneamente inaccessibili il sito ufficiale e portali per cittadini, scuole e cultura (tra cui enseignement.be). L'ente pubblico IT ETNIC ha attivato una cellula di crisi e notificato l'incidente a CCB e FCCU."
+  },
+  "category": null,
+  "themes": [
+    "cyber",
+    "infrastructure_space"
+  ],
+  "geography": {
+    "it": "Belgio"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Due resoconti indipendenti riaperti HTTP 200 il 31 dicembre 2026: Hacked.com (28 dicembre 2026) e Haberler (29 dicembre 2026)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Haberler",
+  "url": "https://en.haberler.com/cyber-attacks-are-relentless-this-time-the-belgian-2368084/",
+  "sources": [
+    "S52",
+    "WEB-EXT-499",
+    "WEB-EXT-500"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S52 OEM-20261231-522] OEM-20261231-522 (S52). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-29; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Le autorità riferiscono che non vi sono al momento prove di furto o diffusione di dati e che gli stipendi di dipendenti pubblici e insegnanti non sono a rischio. Nessuna attribuzione a uno Stato o gruppo specifico è stata formulata. La fonte belga primaria (bx1.be) ha restituito HTTP 403.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
