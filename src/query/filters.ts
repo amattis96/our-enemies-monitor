@@ -10,8 +10,10 @@ import type {
   Relationship,
   Source,
 } from "../model/index.ts";
+import { countryName } from "../site/format.ts";
 import { textOf } from "../site/i18n.ts";
 import { type ReadModel, relationGroup, timelineItems } from "../site/read-model.ts";
+import { countWords, queryWords } from "../site/text-match.ts";
 import {
   orderTimeline,
   type TimelineFilters,
@@ -63,7 +65,7 @@ export function validateQueryString(query?: string): string {
       `query length ${trimmed.length} exceeds maximum allowed (${QUERY_COMPLEXITY_LIMITS.maxQueryLength}).`,
     );
   }
-  return trimmed.toLowerCase();
+  return trimmed;
 }
 
 export function paginate<T>(
@@ -223,12 +225,17 @@ function exposureToHit(ex: Exposure, lang: Language): SearchHit {
   };
 }
 
+/** Country names in both languages, so a country is found by name and not only by code. */
+function countryNames(codes: readonly string[]): string {
+  return codes.map((c) => `${countryName(c, "it")} ${countryName(c, "en")}`).join(" ");
+}
+
 export function searchPublicRecords(
   model: ReadModel,
   params: SearchRecordsParams = {},
-): { hits: SearchHit[]; pagination: PaginationMeta } {
+): { hits: SearchHit[]; pagination: PaginationMeta; partial: boolean } {
   const lang = params.lang ?? "it";
-  const needle = validateQueryString(params.query);
+  const words = queryWords(validateQueryString(params.query));
   const { offset, limit } = validatePagination(params.offset, params.limit);
   const collections = new Set<QueryCollection>(
     params.collections && params.collections.length > 0
@@ -237,6 +244,13 @@ export function searchPublicRecords(
   );
 
   const hits: SearchHit[] = [];
+  /** How many words of the query each hit answers. */
+  const answered = new Map<SearchHit, number>();
+  const found = (hit: SearchHit, hay: string): boolean => {
+    const count = countWords(hay, words);
+    answered.set(hit, count);
+    return count > 0;
+  };
 
   if (collections.has("events")) {
     for (const e of model.events) {
@@ -246,10 +260,9 @@ export function searchPublicRecords(
       if (params.place && !e.places.includes(params.place)) continue;
       if (!matchesPeriod(e.date.start, e.date.end, params.from, params.to)) continue;
       const hit = eventToHit(e, lang);
-      if (needle) {
-        const hay =
-          `${e.id} ${e.title.it} ${e.title.en ?? ""} ${e.description.it} ${e.description.en ?? ""} ${e.geography?.it ?? ""} ${e.geography?.en ?? ""}`.toLowerCase();
-        if (!hay.includes(needle)) continue;
+      if (words.length > 0) {
+        const hay = `${e.id} ${e.title.it} ${e.title.en ?? ""} ${e.description.it} ${e.description.en ?? ""} ${e.geography?.it ?? ""} ${e.geography?.en ?? ""} ${countryNames(e.places)}`;
+        if (!found(hit, hay)) continue;
       }
       hits.push(hit);
     }
@@ -263,11 +276,10 @@ export function searchPublicRecords(
       if (params.domain && e.domain !== params.domain) continue;
       if (params.place && e.country !== params.place) continue;
       const hit = entityToHit(e, lang);
-      if (needle) {
+      if (words.length > 0) {
         const aliases = (e.aliases ?? []).map((a) => a.name).join(" ");
-        const hay =
-          `${e.id} ${e.name.it} ${e.name.en ?? ""} ${e.domain} ${e.country ?? ""} ${aliases}`.toLowerCase();
-        if (!hay.includes(needle)) continue;
+        const hay = `${e.id} ${e.name.it} ${e.name.en ?? ""} ${e.domain} ${e.country ?? ""} ${countryNames(e.country ? [e.country] : [])} ${aliases}`;
+        if (!found(hit, hay)) continue;
       }
       hits.push(hit);
     }
@@ -282,10 +294,9 @@ export function searchPublicRecords(
       if (params.evidence_level && r.evidence_level !== params.evidence_level) continue;
       if (!matchesPeriod(r.valid_from, r.valid_to, params.from, params.to)) continue;
       const hit = relationshipToHit(r, model, lang);
-      if (needle) {
-        const hay =
-          `${r.id} ${r.subject} ${r.predicate} ${r.object} ${hit.label} ${r.caveat?.it ?? ""} ${r.caveat?.en ?? ""}`.toLowerCase();
-        if (!hay.includes(needle)) continue;
+      if (words.length > 0) {
+        const hay = `${r.id} ${r.subject} ${r.predicate} ${r.object} ${hit.label} ${r.caveat?.it ?? ""} ${r.caveat?.en ?? ""}`;
+        if (!found(hit, hay)) continue;
       }
       hits.push(hit);
     }
@@ -304,10 +315,9 @@ export function searchPublicRecords(
       if (params.from !== undefined || params.to !== undefined) continue;
       if (params.evidence_level && params.evidence_level !== "E5") continue;
       const hit = hypothesisToHit(h, lang);
-      if (needle) {
-        const hay =
-          `${h.id} ${h.subject} ${h.object} ${h.hypothesis_type} ${h.question.it} ${h.question.en ?? ""} ${h.current_limit.it}`.toLowerCase();
-        if (!hay.includes(needle)) continue;
+      if (words.length > 0) {
+        const hay = `${h.id} ${h.subject} ${h.object} ${h.hypothesis_type} ${h.question.it} ${h.question.en ?? ""} ${h.current_limit.it}`;
+        if (!found(hit, hay)) continue;
       }
       hits.push(hit);
     }
@@ -326,10 +336,9 @@ export function searchPublicRecords(
         continue;
       if (params.from !== undefined || params.to !== undefined) continue;
       const hit = sourceToHit(s, lang);
-      if (needle) {
-        const hay =
-          `${s.id} ${s.title.it} ${s.title.en ?? ""} ${s.publisher ?? ""} ${s.type}`.toLowerCase();
-        if (!hay.includes(needle)) continue;
+      if (words.length > 0) {
+        const hay = `${s.id} ${s.title.it} ${s.title.en ?? ""} ${s.publisher ?? ""} ${s.type}`;
+        if (!found(hit, hay)) continue;
       }
       hits.push(hit);
     }
@@ -348,17 +357,23 @@ export function searchPublicRecords(
         continue;
       if (params.from !== undefined || params.to !== undefined) continue;
       const hit = exposureToHit(ex, lang);
-      if (needle) {
-        const hay =
-          `${ex.id} ${ex.sector.it} ${ex.sector.en ?? ""} ${ex.indicator.it} ${ex.indicator.en ?? ""} ${ex.consequence.it} ${ex.scope.it}`.toLowerCase();
-        if (!hay.includes(needle)) continue;
+      if (words.length > 0) {
+        const hay = `${ex.id} ${ex.sector.it} ${ex.sector.en ?? ""} ${ex.indicator.it} ${ex.indicator.en ?? ""} ${ex.consequence.it} ${ex.scope.it}`;
+        if (!found(hit, hay)) continue;
       }
       hits.push(hit);
     }
   }
 
-  const { items, pagination } = paginate(hits, offset, limit);
-  return { hits: items, pagination };
+  // Every word if possible; otherwise the records closest to the question, and the answer says so.
+  const best = Math.max(0, ...answered.values());
+  const close = words.length === 0 ? hits : hits.filter((hit) => answered.get(hit) === best);
+  if (words.length > 0) {
+    const inLabel = new Map(close.map((hit) => [hit, countWords(hit.label, words)]));
+    close.sort((a, b) => (inLabel.get(b) ?? 0) - (inLabel.get(a) ?? 0));
+  }
+  const { items, pagination } = paginate(close, offset, limit);
+  return { hits: items, pagination, partial: best > 0 && best < words.length };
 }
 
 export function filterPublicRelationships(

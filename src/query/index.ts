@@ -317,12 +317,17 @@ export class QueryEngine {
   }
 
   searchRecords(params: SearchRecordsParams = {}) {
-    const { hits, pagination } = searchPublicRecords(this.model, params);
+    const { hits, pagination, partial } = searchPublicRecords(this.model, params);
     const canonicalIds = hits.map((h) => h.id);
     const sourceIds = hits.flatMap((h) => h.sources);
     const caveats: QueryCaveat[] = hits
       .filter((h) => h.caveat !== null)
       .map((h) => ({ code: "record_caveat", text: h.caveat ?? "", record_id: h.id }));
+    if (partial)
+      caveats.unshift({
+        code: "partial_match",
+        text: "No public record contains every word of the query. These contain most of them: check that they answer the question.",
+      });
     return this.envelope(hits, canonicalIds, sourceIds, caveats, pagination);
   }
 
