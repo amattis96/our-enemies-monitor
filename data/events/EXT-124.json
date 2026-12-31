@@ -1,0 +1,48 @@
+{
+  "id": "EXT-124",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-29",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Ucraina-UE: approvato lo stanziamento di 1 miliardo di euro dal prestito UE 2027 per la produzione di armamenti"
+  },
+  "description": {
+    "it": "Il 29 dicembre 2026 il Gabinetto dei ministri dell'Ucraina ha approvato la bozza di accordo con la Commissione europea per destinare 1 miliardo di euro dei fondi 2027 del Ukraine Support Loan allo sviluppo della produzione di difesa tramite lo Ukraine Support Instrument dell'European Defence Industry Programme (EDIP). I fondi, gestiti dal Ministero della Difesa ucraino e dalla DG DEFIS della Commissione europea, finanzieranno capacità produttive in Ucraina e nell'UE in tre aree prioritarie: difesa aerea e missilistica, missili e munizioni, sistemi senza pilota e anti-drone."
+  },
+  "category": null,
+  "themes": [
+    "eu_nato_response",
+    "armed_conflict"
+  ],
+  "geography": {
+    "it": "Ucraina, Unione europea"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Comunicato ufficiale del Ministero della Difesa ucraino (29 dicembre 2026), ripreso da Hromadske e The Defense Post (30 dicembre 2026), tutti riaperti HTTP 200 il 31 dicembre 2026."
+  },
+  "evidence_level": "E2",
+  "publisher": "Ministry of Defence of Ukraine",
+  "url": "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces",
+  "sources": [
+    "S51",
+    "WEB-EXT-493",
+    "WEB-EXT-494",
+    "WEB-EXT-495"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S51 OEM-20261231-004] OEM-20261231-004 (S51). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-29; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Si tratta dell'approvazione della bozza di accordo da parte del governo ucraino; l'erogazione effettiva e l'avvio operativo restano subordinati alla firma formale con la Commissione europea e all'attuazione del quadro 2027.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
