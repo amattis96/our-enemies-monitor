@@ -120,6 +120,9 @@ original elsewhere, or ask the maintainer for the page.
 
 ## Format
 
+The cover must show the topic. If `pnpm covers --read` finds none, or only the generic
+`money`, add a subject with a recognisable object ([covers skill](../.claude/skills/oem-covers/SKILL.md)).
+
 The [article contract](M6_CHATGPT_OSINT_WORKFLOW.md#article-contract-what-task-b-must-output)
 applies, plus a `policy` block in both languages (`src/model/policy.ts`):
 

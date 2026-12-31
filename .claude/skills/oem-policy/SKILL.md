@@ -94,7 +94,7 @@ goes down one step. Write only names of models that really ran.
 ```bash
 pnpm articles:hash POL-0001 --write   # both hashes; also prints the fingerprint
 pnpm validate:articles                # format, figures, verdict requirements, verification
-pnpm covers --read "title" "introduction"
+pnpm covers --read "title" "introduction"  # the subject must be the topic, not `threads` or `money`
 pnpm build && pnpm check:links && pnpm check:seo
 ```
 

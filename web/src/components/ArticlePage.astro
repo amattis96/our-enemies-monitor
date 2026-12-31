@@ -375,8 +375,20 @@ const exportGroups = [
       // Paper cannot be opened: print everything and restore the page afterwards.
       const closed = () => document.querySelectorAll("details:is(.verdict, .detail):not([open])");
       let opened = [];
-      addEventListener("beforeprint", () => { opened = [...closed()]; for (const d of opened) d.open = true; });
-      addEventListener("afterprint", () => { for (const d of opened) d.open = false; });
+      // Paper is white: the dark theme would print pale ink on it.
+      const page = document.documentElement;
+      let theme;
+      addEventListener("beforeprint", () => {
+        opened = [...closed()];
+        for (const d of opened) d.open = true;
+        theme = page.dataset.theme;
+        page.dataset.theme = "light";
+      });
+      addEventListener("afterprint", () => {
+        for (const d of opened) d.open = false;
+        if (theme === undefined) delete page.dataset.theme;
+        else page.dataset.theme = theme;
+      });
       const all = document.querySelector("[data-open-details]");
       if (all) {
         const words = [all.textContent, all.dataset.close];

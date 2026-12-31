@@ -362,6 +362,16 @@
   box-shadow: inset 0 0 0 1px currentColor;
 }
 
+/* The answer has the initial already: the text after it goes on without a second one. */
+.article-body.after-lead > p:first-of-type::first-letter {
+  float: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 /* Long text: contents on the left, figures as wide as the column allows */
 .dossier-page > article.article {
   max-width: none;
@@ -627,6 +637,12 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+/* Four numbers stand two by two: three and one would leave a hole. */
+@media (min-width: 600px) {
+  .article-body .fig-numbers ul:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .fig-numbers li {
   display: flex;
