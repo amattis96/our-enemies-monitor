@@ -1310,10 +1310,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "838429460ad6d0317bb0b6078a82a20ae00d232b",
       "pr": 323,
       "severity": "pending",
-      "since": 1798704112,
-      "status": "behind"
+      "since": 1798704199,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -1581,9 +1582,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-52-d4d8798ad1b9bb4116ced29413b5b237f8e80af3:open": {
-      "severity": "ok",
-      "since": 1798704112,
-      "status": "superseded"
+      "pr": 323,
+      "severity": "pending",
+      "since": 1798704199,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-52-d4d8798ad1b9bb4116ced29413b5b237f8e80af3:stage": {
       "severity": "ok",
@@ -2054,13 +2056,13 @@
       "status": "closed"
     },
     "pr:322": {
-      "head": "f55c6b89e358fc2b022a7fc1467e2be1a06b357e",
+      "head": "bb5203ce55c05d6d51dabec67cc2919b96842655",
       "severity": "pending",
       "since": 1798701603,
       "status": "review_or_merge"
     },
     "pr:323": {
-      "head": "03358b68d5f5b0ab049d849ff422b7111b85fef9",
+      "head": "838429460ad6d0317bb0b6078a82a20ae00d232b",
       "severity": "pending",
       "since": 1798701753,
       "status": "review_or_merge"
@@ -4906,12 +4908,9 @@
       "status": "superseded"
     },
     "sync:322:a9be9cc2798fff3f6c0921d471a90e79e5d68ffd:f55c6b89e358fc2b022a7fc1467e2be1a06b357e": {
-      "behind": 1,
-      "head": "f55c6b89e358fc2b022a7fc1467e2be1a06b357e",
-      "pr": 322,
-      "severity": "pending",
-      "since": 1798704112,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798704199,
+      "status": "superseded"
     },
     "sync:322:c2c2264cc807594ebe70ed312f713a26bea71c9d:06f1b2451bf1a7cce5d1eed682db2124efbca57f": {
       "severity": "ok",
@@ -4949,14 +4948,9 @@
       "status": "superseded"
     },
     "sync:323:a9be9cc2798fff3f6c0921d471a90e79e5d68ffd:03358b68d5f5b0ab049d849ff422b7111b85fef9": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "03358b68d5f5b0ab049d849ff422b7111b85fef9",
-      "next": 1798705912,
-      "pr": 323,
-      "severity": "pending",
-      "since": 1798704112,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798704199,
+      "status": "superseded"
     },
     "sync:323:c2c2264cc807594ebe70ed312f713a26bea71c9d:e51f6b9fe3a476c053009ae01149db3d19867fca": {
       "severity": "ok",
@@ -5045,12 +5039,14 @@
       "status": "superseded"
     },
     "sync:326:a9be9cc2798fff3f6c0921d471a90e79e5d68ffd:c3b8cf6b83f738397f40f6de13c94de7ca3e4e8e": {
+      "attempts": 1,
       "behind": 1,
       "head": "c3b8cf6b83f738397f40f6de13c94de7ca3e4e8e",
+      "next": 1798705999,
       "pr": 326,
       "severity": "pending",
       "since": 1798704112,
-      "status": "behind"
+      "status": "reserved"
     },
     "sync:326:d886a7b689227d163e4e3188772aac9da428086b:3ce7dceddf13274b35a48420a586c939eab0eae6": {
       "severity": "ok",
@@ -5135,19 +5131,19 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "behind"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:323:a9be9cc2798fff3f6c0921d471a90e79e5d68ffd:03358b68d5f5b0ab049d849ff422b7111b85fef9",
+        "item": "ingest:agent/ingest-fonte-52-d4d8798ad1b9bb4116ced29413b5b237f8e80af3:open",
         "reason": "",
-        "status": "reserved"
+        "status": "pr_open"
       },
       {
         "hours": 0,
         "item": "sync:326:a9be9cc2798fff3f6c0921d471a90e79e5d68ffd:c3b8cf6b83f738397f40f6de13c94de7ca3e4e8e",
         "reason": "",
-        "status": "behind"
+        "status": "reserved"
       },
       {
         "hours": 0,
@@ -5184,12 +5180,6 @@
         "item": "pr:323",
         "reason": "",
         "status": "review_or_merge"
-      },
-      {
-        "hours": 0,
-        "item": "sync:322:a9be9cc2798fff3f6c0921d471a90e79e5d68ffd:f55c6b89e358fc2b022a7fc1467e2be1a06b357e",
-        "reason": "",
-        "status": "behind"
       },
       {
         "hours": 0,
