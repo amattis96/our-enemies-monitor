@@ -1,7 +1,7 @@
 {
   "id": "EXT-078",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-13",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S35 OEM-20261226-352] OEM-20261226-352 (S35). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-14; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La dichiarazione sul mancato nulla osta all’ingresso è la versione del coordinatore. R04 riprende la stessa fonte. Non si presume che gli aiuti richiesti siano stati consegnati.",
-      "Sidecar note: DEC26-EVT-023. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-023. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=3f8cc6f27c9955ba88c233b5da7add8caaedcd91; date=2026-12-31; primary=WEB-EXT-221; crosscheck=WEB-EXT-222; risk=ordinary; basis=Verified directly on OCHA official statement (HTTP 200) and corroborated by Arab News (HTTP 200), distinct owner groups in publishers.v1.json; limits=WEB-EXT-222 reports the same UN statement; clearance denial is the coordinator account and aid delivery is not established."
     ]
   },
   "provenance": []
