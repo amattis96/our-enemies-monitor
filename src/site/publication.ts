@@ -28,6 +28,7 @@ import {
 import { recordReleaseCheck } from "../pipeline/record-release.ts";
 import { relationshipReleaseCheck } from "../pipeline/relationship-release.ts";
 import { DEFAULT_REGISTER_PATH, suspendedRecordIds } from "../retractions/register.ts";
+import { withCountries } from "./event-places.ts";
 
 function defaultSuspendedRecordIds(): ReadonlySet<string> {
   return existsSync(DEFAULT_REGISTER_PATH) ? suspendedRecordIds() : new Set();
@@ -364,7 +365,14 @@ function project(
       ? { ...s, title: OMITTED_TITLE, cited_in }
       : { ...s, cited_in };
   });
-  const visible: Dataset = { events, entities, relationships, hypotheses, sources, exposures };
+  const visible: Dataset = {
+    events: events.map(withCountries),
+    entities,
+    relationships,
+    hypotheses,
+    sources,
+    exposures,
+  };
   const withheld: Withheld[] = COLLECTION_NAMES.flatMap((collection) => {
     const ids = new Set(visible[collection].map((r) => r.id));
     return dataset[collection]
