@@ -8,7 +8,7 @@ import { type ArticleFile, readArticleFiles, validateArticleFiles } from "../pip
 import { batchFlags } from "../pipeline/batch-release.ts";
 import { collectChanges, git, mergeBase, showAt } from "../pipeline/changes.ts";
 import { diffData, diffMarkdown, type Flag, relaxFlags } from "../pipeline/diff.ts";
-import { releaseFlags } from "../pipeline/event-release.ts";
+import { releaseFlags, translationFlags } from "../pipeline/event-release.ts";
 import { type DataFile, readDataFiles } from "../pipeline/load.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
 import { checkPolicy, controlPlaneFlags } from "../pipeline/policy.ts";
@@ -130,6 +130,7 @@ function run(): { markdown: string; failed: boolean } {
     ...controlPlaneFlags(changes),
     ...report.flags,
     ...batchFlags(branch, touched, released),
+    ...translationFlags(branch, before, after),
     ...releaseFlags(branch, touched, before, after, dataset.sources, atAncestor, {
       persons: personIndex(dataset),
       withheld,

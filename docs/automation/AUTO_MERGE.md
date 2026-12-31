@@ -26,6 +26,8 @@ Implemented and tested in `src/pipeline/auto-merge.ts`:
    (add or edit `data/`), `agent/publish-ART-*` (edit `content/articles/`),
    `agent/publish-EXT-NNN` and `agent/publish-G-NNNN` (exactly one modified file, the
    event or [relationship](RELATIONSHIP_RELEASE.md) in the branch name).
+   `agent/translate-*` (edit events, entities, relationships and hypotheses; `evidence-diff`
+   accepts only a first, complete `machine` English text).
    Anything else, including the control plane and the [batch branches](BATCH_RELEASE.md), is never auto-merged.
 3. No `evidence-waiver` or `automerge:hold` label.
 4. The **latest** comment starting `OEM Task C | Review & Fix` written by the

@@ -195,7 +195,8 @@ data are minimized everywhere (`src/runs/minimize.ts`, gateway leak scan).
 
 **Branches.** Run manifests and benchmark runs reach `main` on
 `agent/runs-*` (additions only), queue changes on `agent/discovery-*` (add or
-edit under `docs/discovery/`); both are in the CI path policy and in
+edit under `docs/discovery/`), first machine English texts on
+`agent/translate-*` (`evidence-diff` refuses any other change); all are in the CI path policy and in
 `auto-merge.yml` eligibility, after Task C's `READY_FOR_D`. Source, ingest and
 article PR contracts are unchanged.
 
