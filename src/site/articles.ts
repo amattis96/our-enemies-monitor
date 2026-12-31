@@ -201,6 +201,48 @@ export function linkedRecords(article: Article, model: ReadModel, lang: Language
   ];
 }
 
+/** One address for the same document: scheme, www, page anchor and final slash do not count. */
+const documentKey = (url: string) =>
+  url
+    .replace(/^https?:\/\/(?:www\.)?/, "")
+    .replace(/#.*$/, "")
+    .replace(/\/$/, "");
+
+/**
+ * Public records that cite a document of the article and are not linked by it.
+ * A shared document is a fact about sources, not a relationship between facts.
+ */
+export function sharedDocumentRecords(
+  article: Article,
+  model: ReadModel,
+  lang: Language,
+): LinkedRecord[] {
+  const documents = new Set(
+    article.references.flatMap((r) => ("url" in r ? [documentKey(r.url)] : [])),
+  );
+  const cites = (url: string | null | undefined) => !!url && documents.has(documentKey(url));
+  const sources = new Set(model.dataset.sources.filter((s) => s.urls.some(cites)).map((s) => s.id));
+  const found = (
+    records: readonly { id: string; sources: string[]; [url: string]: unknown }[],
+    key: "url" | "primary_url" | null,
+    own: readonly string[],
+  ) =>
+    records
+      .filter((r) => !own.includes(r.id))
+      .filter(
+        (r) => r.sources.some((id) => sources.has(id)) || (key && cites(r[key] as string | null)),
+      )
+      .map((r) => r.id);
+  const { events, relationships, hypotheses } = model.dataset;
+  const links = {
+    events: found(events, "url", article.links.events),
+    entities: [],
+    relationships: found(relationships, "primary_url", article.links.relationships),
+    hypotheses: found(hypotheses, null, article.links.hypotheses),
+  };
+  return linkedRecords({ ...article, links }, model, lang);
+}
+
 /** One line of the reference list, as Markdown. */
 export function referenceMarkdown(
   reference: ArticleReference,
