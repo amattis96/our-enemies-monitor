@@ -4,11 +4,10 @@ import { linkCitations, POLICY_TEXT } from "../../../src/site/articles.ts";
 import { escapeHtml } from "../../../src/site/figures.ts";
 import { POLICY_VERDICT_LABELS } from "../../../src/site/format.ts";
 import { textOf } from "../../../src/site/i18n.ts";
-import { href } from "../lib/links.ts";
 import Icon from "./Icon.astro";
 import T from "./T.astro";
 
-// Opening of a policy dossier: one verdict per measure, the brief, who gains abroad.
+// The answer before the text: the question, one verdict per measure, who gains abroad.
 interface Props {
   policy: Policy;
   lang: Language;
@@ -16,43 +15,52 @@ interface Props {
 const { policy, lang } = Astro.props;
 const t = POLICY_TEXT[lang];
 const cited = (text: LocalizedText) => linkCitations(escapeHtml(textOf(text, lang)));
+// Position on the scale from harm to benefit; null when nothing can be shown.
+const SCALE = {
+  proven_harm: 0,
+  likely_harm: 1,
+  mixed: 2,
+  likely_benefit: 3,
+  proven_benefit: 4,
+  not_demonstrable: null,
+} as const satisfies Record<Policy["measures"][number]["verdict"], number | null>;
 ---
 
 <section class="verdicts" aria-labelledby="verdicts">
-  <h2 id="verdicts">{t.summary}</h2>
-  <ul>
+  <div class="verdicts-head">
+    <h2 id="verdicts" class="kicker">{t.question}</h2>
+    <p class="verdicts-question"><T text={policy.question} lang={lang} /></p>
+  </div>
+  <ul class="verdict-list">
     {policy.measures.map((m) => (
-      <li class="card verdict">
-        <span class="verdict-mark" data-verdict={m.verdict}>{POLICY_VERDICT_LABELS[m.verdict][lang]}</span>
-        <h3><T text={m.measure} lang={lang} /></h3>
-        <p set:html={cited(m.reason)} />
-        <dl>
-          <div><dt>{t.goal}</dt><dd set:html={cited(m.goal)} /></div>
-          <div><dt>{t.objection}</dt><dd set:html={cited(m.objection)} /></div>
-          {m.alternative && <div><dt>{t.alternative}</dt><dd set:html={cited(m.alternative)} /></div>}
-          <div><dt>{t.evidence}</dt><dd set:html={linkCitations(m.evidence.map((code) => `[${code}]`).join(" "))} /></div>
-        </dl>
+      <li>
+        <details class="card verdict" data-verdict={m.verdict}>
+          <summary>
+            <span class="verdict-name">
+              <span class="verdict-scale" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((step) => <i class:list={[SCALE[m.verdict] === step && "on"]} />)}
+              </span>
+              <b>{POLICY_VERDICT_LABELS[m.verdict][lang]}</b>
+            </span>
+            <span class="verdict-measure"><T text={m.measure} lang={lang} /></span>
+            <span class="verdict-reason" set:html={cited(m.reason)} />
+            <Icon name="ui-chevron-down" class="verdict-open" />
+          </summary>
+          <dl>
+            <div><dt>{t.goal}</dt><dd set:html={cited(m.goal)} /></div>
+            <div><dt>{t.objection}</dt><dd set:html={cited(m.objection)} /></div>
+            {m.alternative && <div><dt>{t.alternative}</dt><dd set:html={cited(m.alternative)} /></div>}
+            <div><dt>{t.evidence}</dt><dd set:html={linkCitations(m.evidence.map((code) => `[${code}]`).join(" "))} /></div>
+          </dl>
+        </details>
       </li>
     ))}
   </ul>
-  <a class="btn btn-soft" href={href("metodo/politiche/", lang)}>{t.howTo} <Icon name="ui-arrow-right" /></a>
 </section>
 
 {policy.foreign_gain && (
-  <section class="card foreign-gain" aria-labelledby="foreign-gain">
-    <h2 id="foreign-gain">{t.foreign}</h2>
+  <aside class="foreign-gain" aria-labelledby="foreign-gain">
+    <h2 id="foreign-gain" class="kicker">{t.foreign}</h2>
     <p set:html={cited(policy.foreign_gain)} />
-  </section>
+  </aside>
 )}
-
-<section class="card mandate" aria-labelledby="mandate">
-  <h2 id="mandate">{t.mandate}</h2>
-  <p class="mandate-question"><T text={policy.question} lang={lang} /></p>
-  <details>
-    <summary>{t.mandateMore}</summary>
-    <h3>{t.request}</h3>
-    <blockquote><T text={policy.request} lang={lang} /></blockquote>
-    <h3>{t.refutation}</h3>
-    <ul>{policy.refutation.map((item) => <li><T text={item} lang={lang} /></li>)}</ul>
-  </details>
-</section>

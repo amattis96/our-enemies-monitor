@@ -50,8 +50,11 @@ policy · 7. Alternatives, with costs and losers · 8. What to do first · 9. Li
   choice** (which goal matters more).
 - Explain each technical term once. Short sentences.
 - **Figures:** one message each, said in the title. Choose a table for exact values, `bar`
-  to compare, `line` for time, `area` for parts of a total over time, `flow` for money or steps.
+  to compare, `line` for time, `area` for parts of a total over time, `flow` for money or steps,
+  `numbers` for the two to four figures to remember.
   Never two different units in one chart.
+- **Rhythm:** a figure, a table or a quotation every few paragraphs, never two charts with the
+  same message. One quotation (`>`) for each main section at most.
 - The summary stays within 40 words and states the main verdict.
 
 ## 4. Verify, in another run

@@ -184,7 +184,6 @@ export function renderDossier(
   });
   const sections: ArticleSection[] = [];
   const html = renderArticleHtml(text)
-    .replace(/<p>OEMFIGURE(\d+)<\/p>/g, (_, i) => figures[Number(i)] ?? "")
     .replace(/<h2>(.*?)<\/h2>/g, (_, title: string) => {
       const id = `section-${sections.length + 1}`;
       // Shown through a template, which escapes it again.
@@ -198,7 +197,11 @@ export function renderDossier(
           ),
       });
       return `<h2 id="${id}">${title}</h2>`;
-    });
+    })
+    // Wide tables scroll on their own and may leave the text column.
+    .replace(/<table>/g, '<div class="table-wrap card dossier-table"><table>')
+    .replace(/<\/table>/g, "</table></div>")
+    .replace(/<p>OEMFIGURE(\d+)<\/p>/g, (_, i) => figures[Number(i)] ?? "");
   const minutes = Math.max(1, Math.round(text.split(/\s+/).length / 220));
   return { html: linkCitations(html), sections, minutes };
 }
@@ -382,15 +385,16 @@ export const POLICY_TEXT = {
     alternative: "Alternativa",
     objection: "Obiezione più forte",
     evidence: "Fonti",
-    mandate: "Il mandato",
-    request: "La richiesta",
+    mandate: "Come è nato questo dossier",
+    request: "La richiesta, così come è stata fatta",
     question: "La domanda",
     refutation: "Che cosa avrebbe smentito la tesi",
     foreign: "Chi ci guadagna fuori",
     limits: "Limiti della verifica",
     basis: "Che cosa è stato controllato",
-    mandateMore: "La richiesta originale e che cosa l'avrebbe smentita",
-    howTo: "Come nascono questi dossier",
+    how: "Come è stato verificato",
+    updated: "aggiornato il",
+    howTo: "Il metodo dei dossier",
     toc: "Indice",
     minutes: "min di lettura",
   },
@@ -401,15 +405,16 @@ export const POLICY_TEXT = {
     alternative: "Alternative",
     objection: "Strongest objection",
     evidence: "Sources",
-    mandate: "The brief",
-    request: "The request",
+    mandate: "How this dossier was made",
+    request: "The request, as it was made",
     question: "The question",
     refutation: "What would have disproved the thesis",
     foreign: "Who gains abroad",
     limits: "Limits of the verification",
     basis: "What was checked",
-    mandateMore: "The original request and what would have disproved it",
-    howTo: "How these dossiers are made",
+    how: "How it was verified",
+    updated: "updated",
+    howTo: "The method of the dossiers",
     toc: "Contents",
     minutes: "min read",
   },

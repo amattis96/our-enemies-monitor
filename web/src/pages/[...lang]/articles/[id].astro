@@ -1,12 +1,10 @@
 ---
 import type { Article } from "../../../../../src/model/index.ts";
-import { verificationMethod } from "../../../../../src/pipeline/policy-dossier.ts";
 import {
   articleLanguages,
   figureCsvPath,
   linkedRecords,
   POLICY_TEXT,
-  policyNotice,
   renderArticleHtml,
   renderDossier,
   sharedDocumentRecords,
@@ -17,7 +15,6 @@ import {
   REVIEW_STATUS_LABELS,
   releaseActors,
   TRANSLATION_STATUS_LABELS,
-  VERIFICATION_METHOD_LABELS,
 } from "../../../../../src/site/format.ts";
 import {
   choose,
@@ -31,10 +28,11 @@ import { articleJsonLd } from "../../../../../src/site/jsonld.ts";
 import CiteThisPage from "../../../components/CiteThisPage.astro";
 import Cover from "../../../components/Cover.astro";
 import DateRange from "../../../components/DateRange.astro";
+import DossierHero from "../../../components/DossierHero.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import FixtureBanner from "../../../components/FixtureBanner.astro";
-import KindBadge from "../../../components/KindBadge.astro";
 import PolicyBrief from "../../../components/PolicyBrief.astro";
+import PolicyMandate from "../../../components/PolicyMandate.astro";
 import T from "../../../components/T.astro";
 import TranslationNotice from "../../../components/TranslationNotice.astro";
 import Base from "../../../layouts/Base.astro";
@@ -59,7 +57,6 @@ const body = pick(article.body, lang);
 const actors = releaseActors(article);
 const { policy } = article;
 const p = POLICY_TEXT[lang];
-const method = verificationMethod(article);
 // A dossier not yet translated keeps its Italian figures and their files.
 const bodyLang = body.fallback ? "it" : lang;
 const dossier = policy
@@ -115,34 +112,65 @@ const generation = [
 ]
   .filter(Boolean)
   .join("");
+const exportGroups = [
+  {
+    title: c("Testo e fonti", "Text and sources"),
+    items: downloads.map((code) => ({
+      format: "MD",
+      label: `Markdown, ${code === "it" ? c("italiano", "Italian") : c("inglese", "English")}`,
+      detail: c(
+        "Testo, riferimenti e record collegati; si apre in qualsiasi editor",
+        "Text, references and linked records; opens in any editor",
+      ),
+      href: assetHref(`articles/${article.id}.${code}.md`),
+      name: `${article.id}.${code}.md`,
+    })),
+  },
+  {
+    title: c("Documento", "Document"),
+    items: [
+      {
+        format: "PDF",
+        label: c("Stampa o salva in PDF", "Print or save as PDF"),
+        detail: c(
+          "Impaginazione di stampa, URL delle fonti in chiaro",
+          "Print layout, source URLs spelled out",
+        ),
+        print: true,
+      },
+    ],
+  },
+];
 ---
 
 <Base title={textOf(article.title, lang)} lang={lang} description={textOf(article.summary, lang)} alternates={markdownAlternates} jsonLd={jsonLd} image={image} searchable>
   {article.fixture && <FixtureBanner lang={lang} />}
+  {dossier && policy && (
+    <DossierHero article={article} lang={lang} minutes={dossier.minutes}>
+      <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups} />
+    </DossierHero>
+    <PolicyBrief policy={policy} lang={lang} />
+  )}
   <div class:list={[dossier && "dossier-page"]}>
   {dossier && (
-    <details class="toc card" open data-toc data-pagefind-ignore>
+    <details class="toc" open data-toc data-pagefind-ignore>
       <summary>{p.toc}</summary>
       <ol>
-        <li><a href="#verdicts">{p.summary}</a></li>
         {dossier.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+        <li><a href="#mandate">{p.mandate}</a></li>
         <li><a href="#references">{c("Riferimenti", "References")}</a></li>
       </ol>
     </details>
   )}
   <article class="article">
+    {!policy && <Fragment>
     <Cover article={article} class="article-cover" />
     <p class="kicker kicker-signal">
       <a href={href("articles/", lang)} class="text-inherit no-underline">{ui(lang).navArticles}</a> · {article.id}
     </p>
-    {policy && (
-      <p class="dossier-badges">
-        <KindBadge article={article} lang={lang} />
-        {method && <span class="kind-badge verification">{VERIFICATION_METHOD_LABELS[method][lang]}</span>}
-      </p>
-    )}
     <h1 class="article-title"><T text={article.title} lang={lang} /></h1>
     <p class="article-dek"><T text={article.summary} lang={lang} /></p>
+    </Fragment>}
     {linked.length > 0 && (
       <aside class="dossier-rail card" aria-label={c("Nel fascicolo", "In the dossier")} data-pagefind-ignore>
         <p class="kicker" style="margin:0;">{c("Nel fascicolo", "In the dossier")}</p>
@@ -166,44 +194,17 @@ const generation = [
         </div>
       </aside>
     )}
-    <ExportMenu
-      class="export-start article-export"
-      label={ui(lang).exportLabel}
-      groups={[
-        {
-          title: c("Testo e fonti", "Text and sources"),
-          items: downloads.map((code) => ({
-            format: "MD",
-            label: `Markdown, ${code === "it" ? c("italiano", "Italian") : c("inglese", "English")}`,
-            detail: c("Testo, riferimenti e record collegati; si apre in qualsiasi editor", "Text, references and linked records; opens in any editor"),
-            href: assetHref(`articles/${article.id}.${code}.md`),
-            name: `${article.id}.${code}.md`,
-          })),
-        },
-        {
-          title: c("Documento", "Document"),
-          items: [{ format: "PDF", label: c("Stampa o salva in PDF", "Print or save as PDF"), detail: c("Impaginazione di stampa, URL delle fonti in chiaro", "Print layout, source URLs spelled out"), print: true }],
-        },
-      ]}
-    />
-    <p class="article-byline mono">
+    {!policy && <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups} />}
+    {!policy && <p class="article-byline mono">
       <span><DateRange start={article.date} lang={lang} /></span>
       {article.updated && <span>{c("aggiornato il", "updated")} <DateRange start={article.updated} lang={lang} /></span>}
       <span>{ARTICLE_GENERATOR_LABELS[article.generated_by.kind][lang]}</span>
       <span>{REVIEW_STATUS_LABELS[article.review.status][lang]}</span>
-      {dossier && <span>{dossier.minutes} {p.minutes}</span>}
-    </p>
+    </p>}
     {
-      article.review.status === "ai_verified" && (
+      article.review.status === "ai_verified" && !policy && (
         <div class="notice" role="note">
-          {policy ? <Fragment>
-            <p>{policyNotice(article, lang)}</p>
-            <details>
-              <summary>{p.basis}</summary>
-              <p lang="it">{policy.verification?.basis}</p>
-              <p lang="it">{p.limits}: {policy.verification?.limits}</p>
-            </details>
-          </Fragment> : actors ? c(
+          {actors ? c(
             `Analisi verificata da IA di due fornitori diversi, non approvata da un revisore umano. ${actors.it} I fatti, le attribuzioni e le ipotesi sono distinti nel testo; fonti e correzioni sono consultabili nel repository.`,
             `Analysis verified by AI from two different providers, not approved by a human editor. ${actors.en} Facts, attributions and hypotheses are distinguished in the text; sources and corrections are available in the repository.`,
           ) : c(
@@ -226,8 +227,9 @@ const generation = [
         </p>
       )
     }
-    {policy && <PolicyBrief policy={policy} lang={lang} />}
     <div class="article-body" lang={body.fallback ? "it" : undefined} set:html={dossier?.html ?? renderArticleHtml(body.value)} />
+
+    {policy && <PolicyMandate policy={policy} lang={lang} />}
 
     <h2 id="references" class="section-title">{c("Riferimenti", "References")}</h2>
     <ol class="list-decimal pl-6 space-y-1 wrap-anywhere">
@@ -341,6 +343,20 @@ const generation = [
       fit();
       wide.addEventListener("change", fit);
       toc?.addEventListener("click", (e) => { if (e.target.closest("a")) fit(); });
+      // Marks the section being read.
+      const links = new Map([...(toc?.querySelectorAll("a") ?? [])].map((a) => [a.hash.slice(1), a]));
+      const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+      const mark = () => {
+        const now = heads.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.35);
+        for (const [id, a] of links) a.toggleAttribute("aria-current", id === now?.id);
+      };
+      addEventListener("scroll", mark, { passive: true });
+      mark();
+      // Paper cannot be opened: print every verdict and restore the page afterwards.
+      const closed = () => document.querySelectorAll("details.verdict:not([open])");
+      let opened = [];
+      addEventListener("beforeprint", () => { opened = [...closed()]; for (const d of opened) d.open = true; });
+      addEventListener("afterprint", () => { for (const d of opened) d.open = false; });
       for (const plot of document.querySelectorAll(".fig-plot")) {
         const tip = plot.querySelector(".fig-tooltip");
         const show = (e) => {

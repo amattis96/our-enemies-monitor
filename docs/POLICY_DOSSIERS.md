@@ -95,10 +95,20 @@ links:
   - { from: "Contributi", to: "Pensioni", value: 1 }
 sources: [R2]
 ```
+
+```numbers
+title: "Tre cifre per capire"
+items:                # two to four, in large type
+  - { value: 1.4, before: "", after: "", label: "Che cosa conta il numero, con l'anno" }
+  - { value: 33, after: "%", label: "Un'altra misura" }
+sources: [R1]
+```
 ````
 
 `line` and `area` need increasing numbers in `x`. A flow without `value` shows the
 steps of a process. Both languages carry the same numbers. Ordinary Markdown tables work too.
+A quotation (`>`) is shown in large type: use it for the one sentence to remember, never
+for a claim without its evidence nearby.
 
 ## Verification and release
 

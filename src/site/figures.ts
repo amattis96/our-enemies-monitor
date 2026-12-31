@@ -3,12 +3,13 @@ import { type Chart, type Figure, type Flow, figureRows, flowRows } from "../pip
 
 /**
  * Charts and flows of an article, drawn as SVG at build time: readers receive no
- * chart library. Each figure is drawn twice, for a phone and for a wide column,
+ * chart library. Each figure is drawn three times, from a phone to a wide column,
  * so its text keeps its size. Colours come from the tokens through CSS classes.
  */
 const WIDTHS = [
   ["narrow", 340],
-  ["wide", 680],
+  ["medium", 620],
+  ["wide", 880],
 ] as const;
 
 export const escapeHtml = (text: string) =>
@@ -136,8 +137,11 @@ function drawLines(chart: Chart, width: number, show: (n: number) => string): Dr
   );
   const [low, high] = [ticks[0] ?? 0, ticks.at(-1) ?? 1];
   const left = Math.max(...ticks.map((t) => textWidth(show(t)))) + 8;
-  const height = width > 500 ? 320 : 250;
-  const [top, bottom, right] = [10, height - 24, width - 14];
+  const height = width > 800 ? 400 : width > 500 ? 320 : 250;
+  // Room at the end of the lines for their last value.
+  const ends = stacked ? [] : chart.series.map((s) => s.values.at(-1) ?? null);
+  const room = Math.max(0, ...ends.map((v) => (v === null ? 0 : textWidth(show(v)) + 10)));
+  const [top, bottom, right] = [10, height - 24, width - 14 - room];
   const [first, last] = [xs[0] ?? 0, xs.at(-1) ?? 1];
   const px_ = (x: number) => left + ((x - first) / (last - first)) * (right - left);
   const py = (v: number) => bottom - ((v - low) / (high - low)) * (bottom - top);
@@ -185,6 +189,12 @@ function drawLines(chart: Chart, width: number, show: (n: number) => string): Dr
     });
     for (const [x, v] of lone)
       body += `<circle class="fig-s${k + 1} fig-dot" cx="${px(px_(x))}" cy="${px(py(v))}" r="4.5"/>`;
+  }
+  // The last value of each line, unless two would overlap: the table has them all.
+  const at = ends.map((v) => (v === null ? null : py(v)));
+  for (const [k, y] of at.entries()) {
+    if (y === null || at.some((o, i) => i !== k && o !== null && Math.abs(o - y) < 16)) continue;
+    body += label(right + 11, y + 4.5, show(ends[k] ?? 0), "fig-value");
   }
   // One invisible band per x: the pointer aims at a year, never at a thin line.
   for (const [i, x] of xs.entries()) {
@@ -331,7 +341,7 @@ function drawFlow(flow: Flow, width: number, show: (n: number) => string): Drawi
   return { height: y - LEG + 1, body: links + boxes };
 }
 
-const draw = (figure: Figure, width: number, show: (n: number) => string): Drawing =>
+const draw = (figure: Chart | Flow, width: number, show: (n: number) => string): Drawing =>
   figure.kind === "flow"
     ? drawFlow(figure, width, show)
     : figure.type === "bar"
@@ -347,6 +357,16 @@ export function figureHtml(figure: Figure, index: number, lang: Language, csvHre
     figure.kind === "chart" && figure.series.length > 1
       ? `<ul class="fig-legend">${figure.series.map((s, k) => `<li><i class="fig-k${k + 1}"></i>${escapeHtml(s.name)}</li>`).join("")}</ul>`
       : "";
+  const source = `<p class="fig-source">${figure.note ? `${escapeHtml(figure.note)} ` : ""}${words.source}: ${figure.sources.map((code) => `[${code}]`).join(" ")}</p>`;
+  if (figure.kind === "numbers")
+    return [
+      `<figure class="figure fig-numbers" id="${id}"><figcaption><b>${escapeHtml(figure.title)}</b>${figure.unit ? `<span>${escapeHtml(figure.unit)}</span>` : ""}</figcaption><ul>`,
+      ...figure.items.map(
+        (n) =>
+          `<li class="card"><b>${escapeHtml(n.before)}${show(n.value)}<small>${escapeHtml(n.after)}</small></b><span>${escapeHtml(n.label)}</span></li>`,
+      ),
+      `</ul>${source}</figure>`,
+    ].join("");
   const drawings = WIDTHS.map(([name, width]) => {
     const { height, body } = draw(figure, width, show);
     return `<svg class="fig-${name}" viewBox="0 0 ${width} ${px(height)}" role="img" aria-labelledby="${id}-title">${body}</svg>`;
@@ -365,7 +385,7 @@ export function figureHtml(figure: Figure, index: number, lang: Language, csvHre
     `<figcaption><b id="${id}-title">${escapeHtml(figure.title)}</b>${figure.unit ? `<span>${escapeHtml(figure.unit)}</span>` : ""}</figcaption>`,
     legend,
     `<div class="fig-plot">${drawings}<div class="fig-tooltip" hidden></div></div>`,
-    `<p class="fig-source">${figure.note ? `${escapeHtml(figure.note)} ` : ""}${words.source}: ${figure.sources.map((code) => `[${code}]`).join(" ")}</p>`,
+    source,
     `<details class="fig-data"><summary>${words.data}</summary><div class="table-wrap">${table}</div><p><a class="btn btn-soft" href="${escapeHtml(csvHref)}" download>${words.csv}</a></p></details>`,
     "</figure>",
   ].join("");

@@ -9,7 +9,7 @@ import {
   validateArticleFiles,
 } from "../src/pipeline/articles.ts";
 import { pathViolation } from "../src/pipeline/auto-merge.ts";
-import { dossierFigures, figureProblems } from "../src/pipeline/figures.ts";
+import { dossierFigures, figureProblems, sameFigures } from "../src/pipeline/figures.ts";
 import { readDataFiles } from "../src/pipeline/load.ts";
 import { checkPolicy } from "../src/pipeline/policy.ts";
 import { dossierFingerprint, verificationMethod } from "../src/pipeline/policy-dossier.ts";
@@ -203,6 +203,21 @@ describe("figures", () => {
     expect(figures).toHaveLength(4);
     for (const [i, figure] of figures.entries())
       expect(figureHtml(figure, i, "it", "/x.csv")).not.toMatch(/NaN|Infinity|undefined/);
+  });
+
+  it("shows numbers to remember, the same in both languages", () => {
+    const numbers = (value: number, label: string) =>
+      block(
+        `title: T\nsources: [R1]\nitems: [{ value: ${value}, after: "%", label: "${label}" }, { value: 2, label: b }]`,
+        "numbers",
+      );
+    expect(problems(numbers(16.2, "a"))).toBe("");
+    const [figure] = dossierFigures(numbers(16.2, "<b>"));
+    if (!figure) throw new Error("no figure");
+    expect(figureHtml(figure, 0, "it", "/x.csv")).toContain("16,2<small>%</small>");
+    expect(figureHtml(figure, 0, "en", "/x.csv")).toContain("&lt;b&gt;");
+    expect(sameFigures([figure], dossierFigures(numbers(16.2, "z")))).toBe(true);
+    expect(sameFigures([figure], dossierFigures(numbers(16.3, "a")))).toBe(false);
   });
 
   it("chooses round ticks that cover the data", () => {

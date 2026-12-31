@@ -3,7 +3,7 @@ import { z } from "zod";
 import { ReferenceCode } from "../model/index.ts";
 
 /**
- * Figures of an article: a fenced `chart` or `flow` block that holds its own data
+ * Figures of an article: a fenced `chart`, `flow` or `numbers` block that holds its own data
  * as YAML. The data sit in the text, so the hashes, the evidence diff and the
  * verification cover them. Drawing is in src/site/figures.ts.
  */
@@ -35,11 +35,29 @@ const Flow = z.strictObject({
     .max(24),
 });
 
+/** Two to four figures the reader should remember, in large type. */
+const Numbers = z.strictObject({
+  ...common,
+  items: z
+    .array(
+      z.strictObject({
+        value: z.number(),
+        before: z.string().max(4).default(""),
+        after: z.string().max(12).default(""),
+        label: text,
+      }),
+    )
+    .min(2)
+    .max(4),
+});
+
 export type Chart = z.infer<typeof Chart> & { kind: "chart" };
 export type Flow = z.infer<typeof Flow> & { kind: "flow" };
-export type Figure = Chart | Flow;
+export type Numbers = z.infer<typeof Numbers> & { kind: "numbers" };
+export type Figure = Chart | Flow | Numbers;
+const SCHEMAS = { chart: Chart, flow: Flow, numbers: Numbers };
 
-const FENCE = /^```(chart|flow)[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm;
+const FENCE = /^```(chart|flow|numbers)[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm;
 /** Boxes side by side that a phone can still show. */
 export const FLOW_ROW = 4;
 
@@ -50,7 +68,7 @@ function parseFigure(kind: string, yaml: string): { figure: Figure } | { problem
   } catch (cause) {
     return { problem: `invalid YAML (${(cause as Error).message.split("\n")[0]})` };
   }
-  const parsed = (kind === "chart" ? Chart : Flow).safeParse(data);
+  const parsed = SCHEMAS[kind as keyof typeof SCHEMAS].safeParse(data);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
     return { problem: `${issue?.path.join(".") || "block"}: ${issue?.message}` };
@@ -141,12 +159,17 @@ export function figureProblems(body: string, knownReference: (code: string) => b
       continue;
     }
     const { figure } = parsed;
-    const problem = figure.kind === "chart" ? chartProblem(figure) : flowProblem(figure);
+    const problem =
+      figure.kind === "chart"
+        ? chartProblem(figure)
+        : figure.kind === "flow"
+          ? flowProblem(figure)
+          : null;
     if (problem) problems.push(`${name}: ${problem}`);
     const unknown = figure.sources.filter((code) => !knownReference(code));
     if (unknown.length) problems.push(`${name}: unknown reference ${unknown.join(", ")}`);
   }
-  if ((body.match(/^\s*```\s*(?:chart|flow)\b/gm) ?? []).length !== count)
+  if ((body.match(/^\s*```\s*(?:chart|flow|numbers)\b/gm) ?? []).length !== count)
     problems.push("a figure block is not closed or not at the start of the line");
   return problems;
 }
@@ -160,6 +183,7 @@ function skeleton(figure: Figure): unknown {
       figure.type === "bar" ? figure.x.length : figure.x,
       figure.series.map((s) => s.values),
     ];
+  if (figure.kind === "numbers") return [figure.sources, figure.items.map((n) => n.value)];
   const names = [...new Set(figure.links.flatMap((l) => [l.from, l.to]))];
   return [
     figure.sources,
@@ -178,6 +202,14 @@ export function figureRows(
     return [
       ["", ...figure.series.map((s) => s.name)],
       ...figure.x.map((x, i) => [String(x), ...figure.series.map((s) => s.values[i] ?? null)]),
+    ];
+  if (figure.kind === "numbers")
+    return [
+      ["", figure.unit ?? ""],
+      ...figure.items.map((n) => [
+        `${n.label} (${`${n.before}${n.after}`.trim()})`.replace(" ()", ""),
+        n.value,
+      ]),
     ];
   const valued = figure.links.some((l) => l.value !== undefined);
   return [
