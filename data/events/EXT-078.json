@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Gaza, appello delle Nazioni Unite per aumentare gli aiuti invernali"
+    "it": "Gaza, appello delle Nazioni Unite per aumentare gli aiuti invernali",
+    "en": "Gaza, United Nations appeal to increase winter aid"
   },
   "description": {
-    "it": "In una dichiarazione datata 13 dicembre il coordinatore degli aiuti umanitari delle Nazioni Unite ha chiesto di aprire più valichi e aumentare le forniture di tende e materiali per i ripari a Gaza."
+    "it": "In una dichiarazione datata 13 dicembre il coordinatore degli aiuti umanitari delle Nazioni Unite ha chiesto di aprire più valichi e aumentare le forniture di tende e materiali per i ripari a Gaza.",
+    "en": "In a statement dated 13 December, the United Nations humanitarian aid coordinator called for more crossings to be opened and for increased deliveries of tents and shelter materials to Gaza."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "geopolitics_diplomacy"
   ],
   "geography": {
-    "it": "Striscia di Gaza"
+    "it": "Striscia di Gaza",
+    "en": "Gaza Strip"
   },
   "places": [],
   "evidence_note": {
-    "it": "R03, dichiarazione del 13 pubblicata il 14, paragrafo sulle necessità. R04 riferisce lo stesso appello."
+    "it": "R03, dichiarazione del 13 pubblicata il 14, paragrafo sulle necessità. R04 riferisce lo stesso appello.",
+    "en": "R03, statement of 13 December published on 14 December, paragraph on needs. R04 reports the same appeal."
   },
   "evidence_level": "E1",
   "publisher": "OCHA",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: La dichiarazione sul mancato nulla osta all’ingresso è la versione del coordinatore. R04 riprende la stessa fonte. Non si presume che gli aiuti richiesti siano stati consegnati.",
       "Sidecar note: DEC26-EVT-023. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=3f8cc6f27c9955ba88c233b5da7add8caaedcd91; date=2026-12-31; primary=WEB-EXT-221; crosscheck=WEB-EXT-222; risk=ordinary; basis=Verified directly on OCHA official statement (HTTP 200) and corroborated by Arab News (HTTP 200), distinct owner groups in publishers.v1.json; limits=WEB-EXT-222 reports the same UN statement; clearance denial is the coordinator account and aid delivery is not established."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "d5bab416f978d4c9",
+        "target_hash": "3c937d18981dcd25"
+      }
+    }
   },
   "provenance": []
 }

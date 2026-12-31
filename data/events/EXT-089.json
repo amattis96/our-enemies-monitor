@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Il Consiglio definisce la sua posizione sulla trasparenza del lobbying estero"
+    "it": "Il Consiglio definisce la sua posizione sulla trasparenza del lobbying estero",
+    "en": "Council sets its position on transparency of foreign lobbying"
   },
   "description": {
-    "it": "Il Consiglio dell’UE ha concordato il mandato negoziale sulla proposta di direttiva che mira ad armonizzare gli obblighi di trasparenza per le attività di rappresentanza di interessi svolte per conto di governi di paesi terzi."
+    "it": "Il Consiglio dell’UE ha concordato il mandato negoziale sulla proposta di direttiva che mira ad armonizzare gli obblighi di trasparenza per le attività di rappresentanza di interessi svolte per conto di governi di paesi terzi.",
+    "en": "The Council of the EU agreed its negotiating mandate on the proposed directive aiming to harmonise transparency obligations for interest representation activities carried out on behalf of third-country governments."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "eu_nato_response"
   ],
   "geography": {
-    "it": "Unione europea"
+    "it": "Unione europea",
+    "en": "European Union"
   },
   "places": [],
   "evidence_note": {
-    "it": "R01, apertura e obiettivi, aggiornamento del 4 dicembre con il testo del mandato. R02, corrispondenza del 2 nel bollettino del 3."
+    "it": "R01, apertura e obiettivi, aggiornamento del 4 dicembre con il testo del mandato. R02, corrispondenza del 2 nel bollettino del 3.",
+    "en": "R01, opening and objectives, 4 December update with the mandate text. R02, 2 December dispatch in the 3 December bulletin."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell’Unione europea",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: Il mandato non equivale all’adozione definitiva della direttiva. La rappresentanza di interessi non dimostra interferenze illecite.",
       "Sidecar note: DEC26-EVT-004. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=4f7427128a3492f8c979bff3be276eadbfc6050b; date=2026-12-30; primary=WEB-EXT-244; crosscheck=WEB-EXT-245; risk=ordinary; basis=Agence Europe bulletin 13995 of 2026-12-03 (WEB-EXT-245, datelined Brussels 2026-12-02), read directly (HTTP 200), confirms the Council of the EU agreed on 2026-12-02 its negotiating position on the proposed directive harmonising transparency rules for interest representation activities carried out on behalf of third countries, using minimum harmonisation and interconnected national registers; search-engine records of the Council press release of 2026-12-02 (WEB-EXT-244) corroborate the same negotiating mandate.; limits=The Council press release page (WEB-EXT-244) returned HTTP 403 and was corroborated via search-engine records rather than direct reading. A negotiating mandate is not final adoption of the directive, and interest representation does not demonstrate unlawful interference. No natural-person claim is made."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "b5dd36a07c9650fc",
+        "target_hash": "9ccaa79ff3539093"
+      }
+    }
   },
   "provenance": []
 }
