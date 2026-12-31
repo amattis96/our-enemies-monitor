@@ -1,0 +1,46 @@
+{
+  "id": "EXT-127",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-29",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Russia: l'FSB annuncia l'arresto del dirigente di un'azienda di cybersicurezza per presunto alto tradimento"
+  },
+  "description": {
+    "it": "Il 29 dicembre 2026 il Servizio federale di sicurezza russo (FSB) ha annunciato l'arresto del dirigente di una società russa di cybersicurezza (cittadino russo di 45 anni, identità e ragione sociale non divulgate), accusato di alto tradimento per presunto spionaggio a favore dell'Ucraina. Secondo il comunicato diffuso dai media statali russi, avrebbe sfruttato l'accesso professionale alle reti informatiche di clienti tra il 2025 e il 2026 per favorire l'infiltrazione in sistemi governativi e privati russi."
+  },
+  "category": null,
+  "themes": [
+    "cyber",
+    "justice"
+  ],
+  "geography": {
+    "it": "Russia, Ucraina"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Resoconto di The Record (29 dicembre 2026), riaperto HTTP 200 il 31 dicembre 2026."
+  },
+  "evidence_level": "E2",
+  "publisher": "The Record",
+  "url": "https://therecord.media/russia-ukraine-cyber-arrest-fsb",
+  "sources": [
+    "S52",
+    "WEB-EXT-501"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S52 OEM-20261231-523] OEM-20261231-523 (S52). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-29; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Fonte giornalistica unica riaperta, basata sul comunicato dell'FSB diffuso dai media statali russi. Nome dell'arrestato, ragione sociale e data effettiva dell'arresto non sono noti; l'FSB non conferma se i dati siano stati effettivamente acquisiti o usati. Le accuse e la presunta confessione non risultano verificate in modo indipendente.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
