@@ -1297,10 +1297,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "5fe51c3beebc9df14cb6c6c84f7d4c1e82309486",
       "pr": 323,
       "severity": "pending",
-      "since": 1798703473,
-      "status": "behind"
+      "since": 1798703567,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-dc404e9799904dacabcb19ff27f2c664e0322946:open": {
       "severity": "ok",
@@ -1568,9 +1569,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-52-d4d8798ad1b9bb4116ced29413b5b237f8e80af3:open": {
-      "severity": "ok",
-      "since": 1798703473,
-      "status": "superseded"
+      "pr": 323,
+      "severity": "pending",
+      "since": 1798703567,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-52-d4d8798ad1b9bb4116ced29413b5b237f8e80af3:stage": {
       "severity": "ok",
@@ -2025,7 +2027,7 @@
       "status": "review_or_merge"
     },
     "pr:319": {
-      "head": "6f329c47eb901a41fd73db4c963a08f595d7aac4",
+      "head": "91f99a86d9a75019b52cb3f6d5ab7fb9e8e67850",
       "severity": "pending",
       "since": 1798701317,
       "status": "review_or_merge"
@@ -2049,7 +2051,7 @@
       "status": "review_or_merge"
     },
     "pr:323": {
-      "head": "230ca2c13342e255f63705939c3fc753aea462c8",
+      "head": "5fe51c3beebc9df14cb6c6c84f7d4c1e82309486",
       "severity": "pending",
       "since": 1798701753,
       "status": "review_or_merge"
@@ -4757,12 +4759,9 @@
       "status": "superseded"
     },
     "sync:319:dd0b12ca10e5c337625c5d16fe6012045ef347ac:6f329c47eb901a41fd73db4c963a08f595d7aac4": {
-      "behind": 1,
-      "head": "6f329c47eb901a41fd73db4c963a08f595d7aac4",
-      "pr": 319,
-      "severity": "pending",
-      "since": 1798703473,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798703567,
+      "status": "superseded"
     },
     "sync:320:26c792d41b482da89edb04e4c9404a1a905ef76a:e11e81e668094afaf1cf67ea375e624da18ee6e3": {
       "severity": "ok",
@@ -4899,14 +4898,9 @@
       "status": "superseded"
     },
     "sync:323:dd0b12ca10e5c337625c5d16fe6012045ef347ac:230ca2c13342e255f63705939c3fc753aea462c8": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "230ca2c13342e255f63705939c3fc753aea462c8",
-      "next": 1798705273,
-      "pr": 323,
-      "severity": "pending",
-      "since": 1798703473,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798703567,
+      "status": "superseded"
     },
     "sync:324:26c792d41b482da89edb04e4c9404a1a905ef76a:6bcc6af474414fd5fd667983028bd546676d6a5f": {
       "severity": "ok",
@@ -4955,12 +4949,14 @@
       "status": "superseded"
     },
     "sync:326:dd0b12ca10e5c337625c5d16fe6012045ef347ac:09cb2be5196b79d3b35e05c8c5dbb7b51f712238": {
+      "attempts": 1,
       "behind": 3,
       "head": "09cb2be5196b79d3b35e05c8c5dbb7b51f712238",
+      "next": 1798705367,
       "pr": 326,
       "severity": "pending",
       "since": 1798703473,
-      "status": "behind"
+      "status": "reserved"
     },
     "sync:97:15b24a45163a2d94b40655f4176cfb9d8c401ec5:9f1e7b3b25459dcd31feaa56205bcc39012047b1": {
       "severity": "ok",
@@ -5035,19 +5031,19 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "behind"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:323:dd0b12ca10e5c337625c5d16fe6012045ef347ac:230ca2c13342e255f63705939c3fc753aea462c8",
+        "item": "ingest:agent/ingest-fonte-52-d4d8798ad1b9bb4116ced29413b5b237f8e80af3:open",
         "reason": "",
-        "status": "reserved"
+        "status": "pr_open"
       },
       {
         "hours": 0,
         "item": "sync:326:dd0b12ca10e5c337625c5d16fe6012045ef347ac:09cb2be5196b79d3b35e05c8c5dbb7b51f712238",
         "reason": "",
-        "status": "behind"
+        "status": "reserved"
       },
       {
         "hours": 0,
@@ -5120,12 +5116,6 @@
         "item": "pr:320",
         "reason": "",
         "status": "review_or_merge"
-      },
-      {
-        "hours": 0,
-        "item": "sync:319:dd0b12ca10e5c337625c5d16fe6012045ef347ac:6f329c47eb901a41fd73db4c963a08f595d7aac4",
-        "reason": "",
-        "status": "behind"
       },
       {
         "hours": 0,
