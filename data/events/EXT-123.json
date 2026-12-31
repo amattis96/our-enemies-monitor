@@ -1,0 +1,49 @@
+{
+  "id": "EXT-123",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-29",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Polonia: il premier Tusk respinge la smentita russa sul drone precipitato il 26 dicembre"
+  },
+  "description": {
+    "it": "Il 29 dicembre 2026, durante una riunione di governo, il primo ministro polacco Donald Tusk ha respinto la smentita del presidente russo Vladimir Putin del giorno precedente sul drone precipitato la sera del 26 dicembre nel sud-est della Polonia (presso Miętkie-Kolonia, secondo la procura polacca con ogni probabilità un drone d'attacco russo Geran-5 a turbogetto). Tusk ha diffuso pubblicamente fotografie di componenti del relitto e una data di fabbricazione recente, annunciando l'intenzione di trasmettere le prove al Cremlino e avvertendo del rischio di una strategia volta a dividere la NATO."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Polonia, Russia, Ucraina"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Tre testate indipendenti riaperte HTTP 200 il 31 dicembre 2026: Notes from Poland, Interfax-Ukraine e Ukrainska Pravda (29 dicembre 2026)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Notes from Poland",
+  "url": "https://notesfrompoland.com/2026/12/29/downed-drone-unequivocally-russian-and-ill-send-evidence-to-kremlin-says-polish-pm-after-putin-denial/",
+  "sources": [
+    "S51",
+    "WEB-EXT-490",
+    "WEB-EXT-491",
+    "WEB-EXT-492"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S51 OEM-20261231-003] OEM-20261231-003 (S51). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-29; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: La posizione russa citata nega l'appartenenza del drone alla Russia e sostiene che l'attacco fosse diretto verso la regione ucraina di Rivne. Le indagini tecniche polacche sono ancora aperte e non è riportato alcun comunicato NATO di risposta.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
