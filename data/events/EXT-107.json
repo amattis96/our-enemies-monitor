@@ -1,7 +1,7 @@
 {
   "id": "EXT-107",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-14",
     "end": null,
@@ -35,12 +35,13 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S42 OEM-20261227-421] OEM-20261227-421 (S42). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-14; the date is that of the conduct.",
       "Contrary evidence and uncertainty: La decisione riguarda l’istituzione della commissione. Non documenta l’avvio delle audizioni o conclusioni sulle responsabilità.",
-      "Sidecar note: DEC26-EVT-030. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-030. Targeted recovery only. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=3f8cc6f27c9955ba88c233b5da7add8caaedcd91; date=2026-12-31; primary=WEB-EXT-280; crosscheck=WEB-EXT-281; risk=ordinary; basis=Verified official Israeli government release on gov.il (HTTP 200 SPA shell, content confirmed via web search) and corroborated by The Times of Israel (web search, direct curl 403), distinct owner groups in publishers.v1.json; limits=Documents only the cabinet decision approving establishment of the commission; does not establish hearings, findings or responsibility."
     ]
   },
   "provenance": []
