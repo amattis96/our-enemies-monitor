@@ -39,6 +39,8 @@ interface Props {
   wide?: boolean;
   /** Machine-readable alternates of the page (record package, feed): `<link rel="alternate">`. */
   alternates?: { href: string; type: string; title: string }[];
+  /** Picture for link previews, 1200 x 630 pixels, instead of the general one. */
+  image?: { src: string; type: string; alt: string };
   /** schema.org JSON-LD objects (`null` entries are ignored). */
   jsonLd?: unknown;
 }
@@ -53,6 +55,7 @@ const {
   translated = true,
   wide = false,
   alternates = [],
+  image,
   jsonLd,
 } = Astro.props;
 const ldObjects = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean);
@@ -62,11 +65,12 @@ const current = Astro.url.pathname;
 const site = Astro.site?.origin ?? "";
 const pageDescription = clampText(description ?? t.siteTagline, DESCRIPTION_MAX);
 // Raster on purpose: the main social platforms do not render SVG previews.
-const previewImage = `${site}${assetHref("og-default.png")}`;
+const previewImage = `${site}${image?.src ?? assetHref("og-default.png")}`;
 const previewAlt =
-  lang === "it"
+  image?.alt ??
+  (lang === "it"
     ? "Our Enemies Monitor, le pressioni sull'Europa fonte per fonte: l'Unione europea sotto una lente"
-    : "Our Enemies Monitor, the pressures on Europe source by source: the European Union under a lens";
+    : "Our Enemies Monitor, the pressures on Europe source by source: the European Union under a lens");
 ---
 
 <!doctype html>
@@ -86,7 +90,7 @@ const previewAlt =
     <meta property="og:site_name" content={siteName} />
     <meta property="og:url" content={`${site}${current}`} />
     <meta property="og:image" content={previewImage} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content={image?.type ?? "image/png"} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={previewAlt} />

@@ -239,6 +239,10 @@ Every article gets its own drawing at build time, from its Italian title and int
 
 **Rules:** decorative and `aria-hidden`; no words, real places, flags or people; nothing that reads as data, blame or damage; engraving style, one light, one accent; colours from the tokens. The subject stays in the middle, which every crop keeps.
 
+**Link previews** (`cover-social.ts`, `/og/<ID>.jpg`): the same drawing at 1200 × 630 in the light colours, without words. The blends repeat `.cover-*` of `global.css`: change both.
+
+**Notice:** the evidence diff of a PR lists the subject and score of each new or retitled article. ⚠️ marks a cover without a subject, with only a hint, or with two subjects almost equal. It never blocks.
+
 `pnpm covers --out <file>` shows all the covers without a build. The skill [`oem-covers`](../../.claude/skills/oem-covers/SKILL.md) explains how to correct one.
 
 **New subject:** a word list, a scene, a backdrop and a word in `test/cover.test.ts`. The tests ask for at least nine right subjects out of ten on sixty events read by hand, legible scenes under 120 KB and no two alike covers among the published articles.

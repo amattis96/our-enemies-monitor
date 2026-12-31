@@ -19,6 +19,8 @@ pnpm covers --read "title" "introduction"          # scores of the subjects a te
 pnpm covers --scenes energy,drone --out /tmp/s.html  # every scene of a subject, three variations each
 ```
 
+The evidence diff of a PR also names the subject of each new article and marks the unsure ones.
+
 Open the page in a browser and look at the drawings. Numbers alone do not show a
 cover that is ugly or misleading. Keep the first page as the "before".
 

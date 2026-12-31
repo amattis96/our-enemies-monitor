@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import type { Event } from "../src/model/index.ts";
 import { readArticleFiles, validateArticleFiles } from "../src/pipeline/articles.ts";
@@ -14,7 +15,8 @@ import {
   lookAt,
   TOO_ALIKE,
 } from "../src/site/cover-choice.ts";
-import { COVER_SUBJECTS, coverSubjects } from "../src/site/cover-subjects.ts";
+import { mix, SOCIAL_SIZE, socialImage } from "../src/site/cover-social.ts";
+import { COVER_SUBJECTS, coverNote, coverSubjects } from "../src/site/cover-subjects.ts";
 
 const article = (id: string, title: string, summary = "") => ({
   id,
@@ -286,5 +288,43 @@ describe("article covers: the choice", () => {
       expect(markup.replace(/<\/?(?:path|g)\b[^<>]*>/g, "")).toBe("");
       expect(markup).not.toMatch(/\b(?:on\w+|href|style)=/i);
     }
+  });
+});
+
+describe("article covers: notice and link preview", () => {
+  it("warns a reviewer when the subject is missing or unsure", () => {
+    expect(coverNote("Droni sugli aeroporti", "").sure).toBe(true);
+    expect(coverNote("Una frase qualunque", "Senza argomenti.")).toEqual({
+      sure: false,
+      text: "cover without a subject: abstract drawing",
+    });
+    const close = coverNote(
+      "Una prova",
+      "Un testo che solo alla fine nomina insieme droni e banche.",
+    );
+    expect(close.sure).toBe(false);
+    expect(close.text).toContain("two subjects almost equal");
+  });
+
+  it("blends colours like color-mix in oklab", () => {
+    expect(mix(1, "#1f4e8f", "#eee9df")).toBe("#1f4e8f");
+    expect(mix(0, "#1f4e8f", "#eee9df")).toBe("#eee9df");
+    expect(mix(0.5, "#ffffff", "#000000")).toBe("#636363");
+  });
+
+  it("draws every ground as a light picture of the right size, with no colour left out", async () => {
+    for (const ground of COVER_GROUNDS) {
+      const markup =
+        '<path d="M300 100h40v160h-40z" fill="var(--cover-accent)" stroke="currentColor"/>';
+      const file = await socialImage({ ground, markup });
+      const { width, height, format } = await sharp(file).metadata();
+      expect({ width, height, format }).toEqual({ ...SOCIAL_SIZE, format: "jpeg" });
+      expect(file.length).toBeLessThan(200_000);
+    }
+  });
+
+  it("gives every subject at least two scenes", () => {
+    for (const subject of COVER_SUBJECTS)
+      expect(coverScenes(subject).length, subject).toBeGreaterThan(1);
   });
 });
