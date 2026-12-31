@@ -207,8 +207,9 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   authorized persistence path the scheduled tasks use.
 - `.claude/skills/` — project skills (`SKILL.md` format), one folder each:
   `oem-article` (writing an investigation), `oem-event-review` (checking an
-  event against its sources), `oem-covers` (article covers) and `oem-data`
-  (reading and citing the public data). Claude Code loads them by itself; any other agent opens the `SKILL.md`
+  event against its sources), `oem-covers` (article covers), `oem-data`
+  (reading and citing the public data) and `oem-newsroom` (coordinating
+  multi-agent editorial waves). Claude Code loads them by itself; any other agent opens the `SKILL.md`
   before that job. A skill explains how to do one job and links to the docs; it never
   adds or relaxes a rule of this file. `test/skills.test.ts` checks that the files,
   commands and tools it names exist.
