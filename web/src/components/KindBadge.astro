@@ -1,0 +1,14 @@
+---
+import type { Article, Language } from "../../../src/model/index.ts";
+import { ARTICLE_KIND_LABELS, articleKind } from "../../../src/site/format.ts";
+
+// Marks a public policy dossier. An investigation is the ordinary case and has no badge.
+interface Props {
+  article: Pick<Article, "policy">;
+  lang: Language;
+}
+const { article, lang } = Astro.props;
+const kind = articleKind(article);
+---
+
+{kind === "public_policy" && <span class="kind-badge">{ARTICLE_KIND_LABELS[kind][lang]}</span>}

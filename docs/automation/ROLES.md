@@ -11,6 +11,9 @@ ChatGPT with `log_delivery: not_configured` and never create an issue. A, B, C, 
 and F emit a run manifest under the current schema, stored only through the
 authorised path of `docs/runs/README.md`.
 
+**Policy dossiers are out of scope for every task:** files `POL-*` and branches
+`policy/*` are commissioned by the maintainer ([protocol](../POLICY_DOSSIERS.md)).
+
 ## A and B: one prepared step per run
 
 A and B read only the prepared input and write only the designated output of the

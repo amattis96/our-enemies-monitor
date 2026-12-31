@@ -1,9 +1,5 @@
 ---
-import {
-  ARTICLE_GENERATOR_LABELS,
-  formatPartialDate,
-  REVIEW_STATUS_LABELS,
-} from "../../../../../src/site/format.ts";
+import { ARTICLE_KIND_LABELS, articleKind } from "../../../../../src/site/format.ts";
 import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
 import ArticleCard from "../../../components/ArticleCard.astro";
 import CollectionMark from "../../../components/CollectionMark.astro";
@@ -19,8 +15,18 @@ const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const articles = getArticles();
 const fixtures = articles.some((article) => article.fixture);
-const statuses = [...new Set(articles.map((a) => a.review.status))];
-const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
+const kinds = (
+  [
+    ["investigation", c("Indagini", "Investigations")],
+    ["public_policy", ARTICLE_KIND_LABELS.public_policy[lang]],
+  ] as const
+)
+  .map(([kind, label]) => ({
+    kind,
+    label,
+    count: articles.filter((article) => articleKind(article) === kind).length,
+  }))
+  .filter(({ count }) => count > 0);
 ---
 
 <Base
@@ -46,18 +52,12 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
     )}
   </p>
 
-  {articles.length > 0 && (
-    <div class="flex flex-wrap gap-2 my-4" role="group" aria-label={c("Filtra indagini", "Filter investigations")} data-article-filters>
-      <button type="button" class="chip" data-filter-status="" aria-pressed="true">{c("Tutti", "All")} ({articles.length})</button>
-      {statuses.map((st) => (
-        <button type="button" class="chip" data-filter-status={st} aria-pressed="false">
-          {REVIEW_STATUS_LABELS[st][lang]}
-        </button>
-      ))}
-      {generatorKinds.map((gk) => (
-        <button type="button" class="chip" data-filter-kind={gk} aria-pressed="false">
-          {ARTICLE_GENERATOR_LABELS[gk][lang]}
-        </button>
+  {/* Shown once both kinds exist; without JavaScript every article stays listed. */}
+  {kinds.length > 1 && (
+    <div class="seg my-4" role="group" aria-label={c("Filtra per tipo", "Filter by type")} data-article-filters hidden>
+      <button type="button" data-filter-kind="" aria-pressed="true">{c("Tutti", "All")} ({articles.length})</button>
+      {kinds.map(({ kind, label, count }) => (
+        <button type="button" data-filter-kind={kind} aria-pressed="false">{label} ({count})</button>
       ))}
     </div>
   )}
@@ -81,8 +81,7 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
         {articles.map((article, index) => (
           <li
             class:list={[index === 0 && "article-lead"]}
-            data-status={article.review.status}
-            data-kind={article.generated_by.kind}
+            data-kind={articleKind(article)}
           >
             <ArticleCard article={article} lang={lang} heading="h2" featured={index === 0} />
           </li>
@@ -97,33 +96,22 @@ const generatorKinds = [...new Set(articles.map((a) => a.generated_by.kind))];
     const bar = document.querySelector("[data-article-filters]");
     const list = document.querySelector("[data-article-list]");
     if (!bar || !list) return;
-    let activeStatus = "";
-    let activeKind = "";
-    const apply = () => {
-      for (const li of Array.from(list.children)) {
-        const st = li.getAttribute("data-status") || "";
-        const kd = li.getAttribute("data-kind") || "";
-        li.hidden = (activeStatus && st !== activeStatus) || (activeKind && kd !== activeKind);
-      }
+    const buttons = [...bar.querySelectorAll("[data-filter-kind]")];
+    const apply = (kind) => {
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.filterKind === kind));
+      for (const li of list.children) li.hidden = Boolean(kind) && li.dataset.kind !== kind;
     };
-    for (const btn of Array.from(bar.querySelectorAll("button"))) {
-      btn.addEventListener("click", () => {
-        if (btn.hasAttribute("data-filter-status")) {
-          activeStatus = btn.getAttribute("data-filter-status") || "";
-          for (const b of Array.from(bar.querySelectorAll("[data-filter-status]"))) {
-            b.setAttribute("aria-pressed", String(b === btn));
-          }
-        }
-        if (btn.hasAttribute("data-filter-kind")) {
-          const val = btn.getAttribute("data-filter-kind") || "";
-          activeKind = activeKind === val ? "" : val;
-          for (const b of Array.from(bar.querySelectorAll("[data-filter-kind]"))) {
-            b.setAttribute("aria-pressed", String((b.getAttribute("data-filter-kind") || "") === activeKind));
-          }
-        }
-        apply();
-      });
-    }
+    // The choice stays in the address, so a filtered list can be shared.
+    const asked = new URLSearchParams(location.search).get("kind") ?? "";
+    apply(buttons.some((b) => b.dataset.filterKind === asked) ? asked : "");
+    bar.hidden = false;
+    bar.addEventListener("click", (e) => {
+      const button = e.target.closest("[data-filter-kind]");
+      if (!button) return;
+      const kind = button.dataset.filterKind;
+      apply(kind);
+      history.replaceState(null, "", kind ? `?kind=${kind}` : location.pathname);
+    });
   })();
 </script>
 

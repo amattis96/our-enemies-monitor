@@ -33,6 +33,8 @@ import {
   ORIGIN_TYPES,
   type PERSON_CLAIM_BASES,
   type PERSON_ROLES,
+  POLICY_VERDICTS,
+  type PolicyVerdict,
   type PREDICATE_UNMAPPED_REASONS,
   PROCEDURAL_STATUSES,
   RELATION_CLASS_GROUP,
@@ -48,6 +50,7 @@ import {
   type TIMELINE_STATUSES,
   TRANSLATION_STATUSES,
   type VALID_FROM_ABSENCE_REASONS,
+  VERIFICATION_METHODS,
 } from "../model/index.ts";
 import {
   EXPOSURE_GROUP_KIND_DEFINITIONS,
@@ -55,16 +58,20 @@ import {
   EXPOSURE_GROUP_LABELS,
 } from "./dependencies.ts";
 import {
+  ARTICLE_KIND_LABELS,
+  type ArticleKind,
   ENTITY_KIND_LABELS,
   EVIDENCE_STATUS_LABELS,
   HYPOTHESIS_STATUS_LABELS,
   ORIGIN_TYPE_LABELS,
+  POLICY_VERDICT_LABELS,
   PRECISION_LABELS,
   PRIORITY_LABELS,
   RELATION_GROUP_LABELS,
   REVIEW_STATUS_LABELS,
   SOURCE_TYPE_LABELS,
   TRANSLATION_STATUS_LABELS,
+  VERIFICATION_METHOD_LABELS,
 } from "./format.ts";
 import type { WithheldReason } from "./publication.ts";
 
@@ -854,6 +861,50 @@ export const GLOSSARY_IT_EN: Record<string, string[]> = {
   "stato del procedimento": ["procedural status"],
 };
 
+const ARTICLE_KIND_ENTRIES = {
+  investigation: {
+    label: ARTICLE_KIND_LABELS.investigation,
+    definition: {
+      it: "Analisi di un fatto o di un fenomeno a partire dalle fonti, senza giudizio su una politica.",
+      en: "Analysis of a fact or phenomenon from its sources, with no judgment on a policy.",
+    },
+  },
+  public_policy: {
+    label: ARTICLE_KIND_LABELS.public_policy,
+    definition: {
+      it: "Dossier commissionato che giudica le singole misure di una politica rispetto a un obiettivo dichiarato e propone alternative con i loro costi.",
+      en: "Commissioned dossier that judges the single measures of a policy against a stated goal and proposes alternatives with their costs.",
+    },
+  },
+} satisfies Record<ArticleKind, Entry>;
+
+export const POLICY_VERDICT_DEFINITIONS = {
+  proven_harm: {
+    it: "La misura peggiora l'obiettivo dichiarato: lo mostrano almeno due fonti indipendenti, il confronto con un'alternativa e una risposta all'obiezione più forte.",
+    en: "The measure worsens the stated goal: at least two independent sources, a compared alternative and an answer to the strongest objection show it.",
+  },
+  likely_harm: {
+    it: "Le prove indicano un danno, ma manca uno dei requisiti del danno dimostrato.",
+    en: "The evidence points to harm, but one of the requirements of proven harm is missing.",
+  },
+  mixed: {
+    it: "La misura aiuta un obiettivo o un gruppo e ne danneggia un altro in modo documentato.",
+    en: "The measure helps one goal or group and harms another, as documented.",
+  },
+  likely_benefit: {
+    it: "Le prove indicano un beneficio, ma manca uno dei requisiti del beneficio dimostrato.",
+    en: "The evidence points to a benefit, but one of the requirements of proven benefit is missing.",
+  },
+  proven_benefit: {
+    it: "La misura avvicina l'obiettivo dichiarato, con gli stessi requisiti del danno dimostrato.",
+    en: "The measure brings the stated goal closer, with the same requirements as proven harm.",
+  },
+  not_demonstrable: {
+    it: "I dati disponibili non permettono di attribuire un effetto alla misura.",
+    en: "The available data do not allow an effect to be attributed to the measure.",
+  },
+} satisfies Record<PolicyVerdict, Label>;
+
 export function buildVocabulary() {
   return {
     vocabulary_version: 1,
@@ -921,6 +972,15 @@ export function buildVocabulary() {
       label: REVIEW_STATUS_LABELS[status],
       definition: REVIEW_DEFINITIONS[status],
       ...(status === "ai_verified" ? { must_not_read_as: ["human_approval"] } : {}),
+    })),
+    article_kinds: ARTICLE_KIND_ENTRIES,
+    policy_verdicts: pick(POLICY_VERDICTS, (verdict) => ({
+      label: POLICY_VERDICT_LABELS[verdict],
+      definition: POLICY_VERDICT_DEFINITIONS[verdict],
+    })),
+    verification_methods: pick(VERIFICATION_METHODS, (method) => ({
+      label: VERIFICATION_METHOD_LABELS[method],
+      must_not_read_as: ["human_approval"],
     })),
     translation_statuses: pick(TRANSLATION_STATUSES, (status) => ({
       label: TRANSLATION_STATUS_LABELS[status],

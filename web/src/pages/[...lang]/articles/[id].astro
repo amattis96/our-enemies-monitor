@@ -1,9 +1,14 @@
 ---
 import type { Article } from "../../../../../src/model/index.ts";
+import { verificationMethod } from "../../../../../src/pipeline/policy-dossier.ts";
 import {
   articleLanguages,
+  figureCsvPath,
   linkedRecords,
+  POLICY_TEXT,
+  policyNotice,
   renderArticleHtml,
+  renderDossier,
   sharedDocumentRecords,
 } from "../../../../../src/site/articles.ts";
 import {
@@ -12,6 +17,7 @@ import {
   REVIEW_STATUS_LABELS,
   releaseActors,
   TRANSLATION_STATUS_LABELS,
+  VERIFICATION_METHOD_LABELS,
 } from "../../../../../src/site/format.ts";
 import {
   choose,
@@ -27,11 +33,14 @@ import Cover from "../../../components/Cover.astro";
 import DateRange from "../../../components/DateRange.astro";
 import ExportMenu from "../../../components/ExportMenu.astro";
 import FixtureBanner from "../../../components/FixtureBanner.astro";
+import KindBadge from "../../../components/KindBadge.astro";
+import PolicyBrief from "../../../components/PolicyBrief.astro";
 import T from "../../../components/T.astro";
 import TranslationNotice from "../../../components/TranslationNotice.astro";
 import Base from "../../../layouts/Base.astro";
 import { assetHref, href } from "../../../lib/links.ts";
 import { getArticles, getModel } from "../../../lib/model.ts";
+import "../../../styles/policy.css";
 
 export function getStaticPaths() {
   return (["it", "en"] as const).flatMap((lang) =>
@@ -48,6 +57,14 @@ const c = (it: string, en: string) => choose(lang, it, en);
 const model = getModel();
 const body = pick(article.body, lang);
 const actors = releaseActors(article);
+const { policy } = article;
+const p = POLICY_TEXT[lang];
+const method = verificationMethod(article);
+// A dossier not yet translated keeps its Italian figures and their files.
+const bodyLang = body.fallback ? "it" : lang;
+const dossier = policy
+  ? renderDossier(body.value, bodyLang, (i) => assetHref(figureCsvPath(article.id, i, bodyLang)))
+  : null;
 const linked = linkedRecords(article, model, lang);
 const shared = sharedDocumentRecords(article, model, lang);
 const linkedEntities = linked.filter((r) => r.collection === "entities");
@@ -102,11 +119,28 @@ const generation = [
 
 <Base title={textOf(article.title, lang)} lang={lang} description={textOf(article.summary, lang)} alternates={markdownAlternates} jsonLd={jsonLd} image={image} searchable>
   {article.fixture && <FixtureBanner lang={lang} />}
+  <div class:list={[dossier && "dossier-page"]}>
+  {dossier && (
+    <details class="toc card" open data-toc data-pagefind-ignore>
+      <summary>{p.toc}</summary>
+      <ol>
+        <li><a href="#verdicts">{p.summary}</a></li>
+        {dossier.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+        <li><a href="#references">{c("Riferimenti", "References")}</a></li>
+      </ol>
+    </details>
+  )}
   <article class="article">
     <Cover article={article} class="article-cover" />
     <p class="kicker kicker-signal">
       <a href={href("articles/", lang)} class="text-inherit no-underline">{ui(lang).navArticles}</a> · {article.id}
     </p>
+    {policy && (
+      <p class="dossier-badges">
+        <KindBadge article={article} lang={lang} />
+        {method && <span class="kind-badge verification">{VERIFICATION_METHOD_LABELS[method][lang]}</span>}
+      </p>
+    )}
     <h1 class="article-title"><T text={article.title} lang={lang} /></h1>
     <p class="article-dek"><T text={article.summary} lang={lang} /></p>
     {linked.length > 0 && (
@@ -157,11 +191,19 @@ const generation = [
       {article.updated && <span>{c("aggiornato il", "updated")} <DateRange start={article.updated} lang={lang} /></span>}
       <span>{ARTICLE_GENERATOR_LABELS[article.generated_by.kind][lang]}</span>
       <span>{REVIEW_STATUS_LABELS[article.review.status][lang]}</span>
+      {dossier && <span>{dossier.minutes} {p.minutes}</span>}
     </p>
     {
       article.review.status === "ai_verified" && (
         <div class="notice" role="note">
-          {actors ? c(
+          {policy ? <Fragment>
+            <p>{policyNotice(article, lang)}</p>
+            <details>
+              <summary>{p.basis}</summary>
+              <p lang="it">{policy.verification?.basis}</p>
+              <p lang="it">{p.limits}: {policy.verification?.limits}</p>
+            </details>
+          </Fragment> : actors ? c(
             `Analisi verificata da IA di due fornitori diversi, non approvata da un revisore umano. ${actors.it} I fatti, le attribuzioni e le ipotesi sono distinti nel testo; fonti e correzioni sono consultabili nel repository.`,
             `Analysis verified by AI from two different providers, not approved by a human editor. ${actors.en} Facts, attributions and hypotheses are distinguished in the text; sources and corrections are available in the repository.`,
           ) : c(
@@ -184,20 +226,21 @@ const generation = [
         </p>
       )
     }
-    <div class="article-body" lang={body.fallback ? "it" : undefined} set:html={renderArticleHtml(body.value)} />
+    {policy && <PolicyBrief policy={policy} lang={lang} />}
+    <div class="article-body" lang={body.fallback ? "it" : undefined} set:html={dossier?.html ?? renderArticleHtml(body.value)} />
 
     <h2 id="references" class="section-title">{c("Riferimenti", "References")}</h2>
     <ol class="list-decimal pl-6 space-y-1 wrap-anywhere">
       {
-        article.references.map((reference) =>
+        article.references.map((reference, i) =>
           "source" in reference ? (
-            <li>
+            <li id={`ref-${i + 1}`}>
               <a class="badge font-mono" href={href(`sources/${reference.source}/`, lang)}>{reference.source}</a>{" "}
               {model.source(reference.source) ? <T text={model.source(reference.source)!.title} lang={lang} /> : reference.source}
               {reference.note && <> — <span lang="it">{reference.note}</span></>}
             </li>
           ) : (
-            <li>
+            <li id={`ref-${i + 1}`}>
               <a href={reference.url} rel="noopener">{reference.title}</a>
               {reference.publisher && <>. {reference.publisher}</>}
               {reference.published && <>, {formatPartialDate(reference.published, lang)}</>}.{" "}
@@ -208,6 +251,7 @@ const generation = [
       }
     </ol>
   </article>
+  </div>
 
   {
     linked.length > 0 && (
@@ -287,6 +331,46 @@ const generation = [
     generatedAt={article.generated_by.run_date ?? article.date}
   />
 </Base>
+
+{dossier && (
+  <script is:inline>
+    (() => {
+      const toc = document.querySelector("[data-toc]");
+      const wide = matchMedia("(min-width: 1100px)");
+      const fit = () => { if (toc) toc.open = wide.matches; };
+      fit();
+      wide.addEventListener("change", fit);
+      toc?.addEventListener("click", (e) => { if (e.target.closest("a")) fit(); });
+      for (const plot of document.querySelectorAll(".fig-plot")) {
+        const tip = plot.querySelector(".fig-tooltip");
+        const show = (e) => {
+          const hit = e.target.closest?.(".fig-hit");
+          tip.hidden = !hit;
+          if (!hit) return;
+          const head = document.createElement("b");
+          head.textContent = hit.dataset.x;
+          const rows = JSON.parse(hit.dataset.tip).map(([k, name, value]) => {
+            const row = document.createElement("p");
+            const key = document.createElement("i");
+            const number = document.createElement("b");
+            key.className = `fig-k${k}`;
+            number.textContent = value;
+            row.append(key, number, name);
+            return row;
+          });
+          tip.replaceChildren(head, ...rows);
+          const box = plot.getBoundingClientRect();
+          const cross = hit.querySelector(".fig-cross").getBoundingClientRect().left - box.left;
+          const right = cross + 12 + tip.offsetWidth <= box.width;
+          tip.style.left = `${Math.max(0, right ? cross + 12 : cross - 12 - tip.offsetWidth)}px`;
+        };
+        plot.addEventListener("pointermove", show);
+        plot.addEventListener("pointerdown", show);
+        plot.addEventListener("pointerleave", () => { tip.hidden = true; });
+      }
+    })();
+  </script>
+)}
 
 <style>
   .article {

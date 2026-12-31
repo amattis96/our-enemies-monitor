@@ -4,8 +4,19 @@ import type { Article, ArticleReference, Dataset, Entity, Language } from "../mo
 import { hiddenPersons, namesAny } from "../persons/gate.ts";
 import { aiArticleVerified } from "../pipeline/article-verification.ts";
 import { type ArticleFile, readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts";
+import { replaceFigures } from "../pipeline/figures.ts";
+import { dossierProblems, verificationMethod } from "../pipeline/policy-dossier.ts";
 import type { Issue } from "../pipeline/validate.ts";
-import { formatPredicate, REVIEW_STATUS_LABELS, releaseActors } from "./format.ts";
+import { figureHtml, figureMarkdown } from "./figures.ts";
+import {
+  articleKind,
+  formatPredicate,
+  POLICY_VERDICT_LABELS,
+  REVIEW_STATUS_LABELS,
+  releaseActors,
+  VERIFICATION_METHOD_LABELS,
+  verificationActors,
+} from "./format.ts";
 import { pick, textOf } from "./i18n.ts";
 import { publishedDataset } from "./publication.ts";
 import type { ReadModel } from "./read-model.ts";
@@ -32,7 +43,13 @@ export function withheldReasons(
   if (!article.fixture && !["reviewed", "ai_verified"].includes(article.review.status)) {
     reasons.push(`review status ${article.review.status}`);
   }
-  if (article.review.status === "ai_verified" && !aiArticleVerified(article, published.sources)) {
+  if (article.policy) {
+    const problems = dossierProblems(article, published.sources);
+    if (problems.length > 0) reasons.push(`dossier: ${problems.join(", ")}`);
+  } else if (
+    article.review.status === "ai_verified" &&
+    !aiArticleVerified(article, published.sources)
+  ) {
     reasons.push("missing structured AI verification provenance");
   }
   for (const collection of LINK_COLLECTIONS) {
@@ -142,6 +159,48 @@ export function articleLanguages(article: Article): Language[] {
  */
 export function renderArticleHtml(markdown: string): string {
   return micromark(markdown, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
+}
+
+/** `[R3]` as a link to the third reference of the page. For HTML that is already escaped. */
+export const linkCitations = (html: string) =>
+  html.replace(/\[R([1-9]\d?)\]/g, '<a class="cite" href="#ref-$1">R$1</a>');
+
+/** Path of the CSV of a figure, without the site base. */
+export const figureCsvPath = (id: string, index: number, lang: Language) =>
+  `articles/${id}-figure-${index + 1}.${lang}.csv`;
+
+export type ArticleSection = { id: string; title: string };
+
+/** Body of a policy dossier: figures drawn, citations linked, sections with an anchor. */
+export function renderDossier(
+  markdown: string,
+  lang: Language,
+  csvHref: (index: number) => string,
+): { html: string; sections: ArticleSection[]; minutes: number } {
+  const figures: string[] = [];
+  const text = replaceFigures(markdown, (figure, i) => {
+    figures.push(figureHtml(figure, i, lang, csvHref(i)));
+    return `\n\nOEMFIGURE${i}\n\n`;
+  });
+  const sections: ArticleSection[] = [];
+  const html = renderArticleHtml(text)
+    .replace(/<p>OEMFIGURE(\d+)<\/p>/g, (_, i) => figures[Number(i)] ?? "")
+    .replace(/<h2>(.*?)<\/h2>/g, (_, title: string) => {
+      const id = `section-${sections.length + 1}`;
+      // Shown through a template, which escapes it again.
+      sections.push({
+        id,
+        title: title
+          .replace(/<[^>]+>/g, "")
+          .replace(
+            /&(amp|lt|gt|quot);/g,
+            (_e, n) => ({ amp: "&", lt: "<", gt: ">", quot: '"' })[n as "amp"],
+          ),
+      });
+      return `<h2 id="${id}">${title}</h2>`;
+    });
+  const minutes = Math.max(1, Math.round(text.split(/\s+/).length / 220));
+  return { html: linkCitations(html), sections, minutes };
 }
 
 // ---------------------------------------------------------------------------
@@ -307,6 +366,75 @@ const STRINGS = {
   },
 } as const;
 
+/** The notice of a published dossier: what the second reading was and who did it. */
+export function policyNotice(article: Article, lang: Language): string {
+  const method = verificationMethod(article);
+  const verification = article.policy?.verification;
+  if (!method || !verification) return "";
+  return `${VERIFICATION_METHOD_LABELS[method][lang]}. ${verificationActors(verification)[lang]} ${POLICY_TEXT[lang].notHuman}`;
+}
+
+export const POLICY_TEXT = {
+  it: {
+    notHuman: "Nessuna persona ha approvato il testo.",
+    summary: "Verdetti in sintesi",
+    goal: "Obiettivo",
+    alternative: "Alternativa",
+    objection: "Obiezione più forte",
+    evidence: "Fonti",
+    mandate: "Il mandato",
+    request: "La richiesta",
+    question: "La domanda",
+    refutation: "Che cosa avrebbe smentito la tesi",
+    foreign: "Chi ci guadagna fuori",
+    limits: "Limiti della verifica",
+    basis: "Che cosa è stato controllato",
+    mandateMore: "La richiesta originale e che cosa l'avrebbe smentita",
+    howTo: "Come nascono questi dossier",
+    toc: "Indice",
+    minutes: "min di lettura",
+  },
+  en: {
+    notHuman: "No person has approved the text.",
+    summary: "Verdicts at a glance",
+    goal: "Goal",
+    alternative: "Alternative",
+    objection: "Strongest objection",
+    evidence: "Sources",
+    mandate: "The brief",
+    request: "The request",
+    question: "The question",
+    refutation: "What would have disproved the thesis",
+    foreign: "Who gains abroad",
+    limits: "Limits of the verification",
+    basis: "What was checked",
+    mandateMore: "The original request and what would have disproved it",
+    howTo: "How these dossiers are made",
+    toc: "Contents",
+    minutes: "min read",
+  },
+} as const;
+
+function policySections(policy: NonNullable<Article["policy"]>, lang: Language): string[] {
+  const t = POLICY_TEXT[lang];
+  return [
+    `## ${t.summary}\n\n${policy.measures
+      .map((m) =>
+        [
+          `- **${POLICY_VERDICT_LABELS[m.verdict][lang]}: ${textOf(m.measure, lang)}**`,
+          `${t.goal}: ${textOf(m.goal, lang)}`,
+          textOf(m.reason, lang),
+          `${t.objection}: ${textOf(m.objection, lang)}`,
+          ...(m.alternative ? [`${t.alternative}: ${textOf(m.alternative, lang)}`] : []),
+          `${t.evidence}: ${m.evidence.map((code) => `[${code}]`).join(" ")}`,
+        ].join("\n  "),
+      )
+      .join("\n")}`,
+    `## ${t.mandate}\n\n${t.request}: ${textOf(policy.request, lang)}\n\n${t.question}: ${textOf(policy.question, lang)}\n\n${t.refutation}:\n\n${policy.refutation.map((r) => `- ${textOf(r, lang)}`).join("\n")}`,
+    ...(policy.foreign_gain ? [`## ${t.foreign}\n\n${textOf(policy.foreign_gain, lang)}`] : []),
+  ];
+}
+
 /**
  * Standalone Markdown of an article in one language: front matter, notices,
  * body, references and linked records with absolute URLs. Language must be
@@ -329,6 +457,7 @@ export function articleMarkdown(
     `id: ${article.id}`,
     `lang: ${lang}`,
     `title: ${JSON.stringify(text(article.title))}`,
+    `kind: ${articleKind(article)}`,
     `date: ${article.date}`,
     `updated: ${article.updated ?? "null"}`,
     `fixture: ${article.fixture}`,
@@ -340,9 +469,11 @@ export function articleMarkdown(
   const notices = [
     article.fixture ? t.fixture : null,
     article.review.status === "ai_verified"
-      ? actors
-        ? `${t.ai_two_providers} ${actors[lang]}`
-        : t.ai_verified
+      ? article.policy
+        ? policyNotice(article, lang)
+        : actors
+          ? `${t.ai_two_providers} ${actors[lang]}`
+          : t.ai_verified
       : article.review.status === "reviewed" || article.fixture
         ? null
         : t.review,
@@ -360,7 +491,10 @@ export function articleMarkdown(
     ...notices.map((notice) => `> **${notice}**`),
     `# ${text(article.title)}`,
     `*${text(article.summary)}*`,
-    text(article.body),
+    ...(article.policy ? policySections(article.policy, lang) : []),
+    article.policy
+      ? replaceFigures(text(article.body), (figure) => figureMarkdown(figure, lang))
+      : text(article.body),
     `## ${t.references}\n\n${references.join("\n")}`,
     ...(linked.length > 0 ? [`## ${t.linked}\n\n${linked.join("\n")}`] : []),
   ];

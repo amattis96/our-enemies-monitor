@@ -1,0 +1,438 @@
+/* Public policy dossiers: long page, verdicts and figures. Tokens only. */
+.dossier-page {
+  --toc-width: 14rem;
+}
+.toc {
+  position: sticky;
+  top: 4.25rem;
+  z-index: 5;
+  margin: var(--space-4) 0;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+.toc > summary {
+  padding: var(--space-3) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toc ol {
+  max-height: 60vh;
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  overflow-y: auto;
+  list-style: none;
+}
+.toc a {
+  display: block;
+  padding: 0.4rem var(--space-2);
+  border-radius: var(--radius-1);
+  background: none;
+  color: var(--ink-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+.toc a:hover {
+  background: var(--paper-sunken);
+  color: var(--ink);
+}
+@media (min-width: 1100px) {
+  .dossier-page {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) var(--toc-width);
+    justify-content: center;
+    gap: var(--space-6);
+  }
+  .dossier-page > .article {
+    margin: 0;
+  }
+  .dossier-page > .toc {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    top: 5rem;
+    margin: 0;
+  }
+  .toc ol {
+    max-height: calc(100vh - 9rem);
+  }
+}
+.dossier-page .article-body {
+  max-width: none;
+}
+.dossier-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+.dossier-badges .kind-badge {
+  margin: 0;
+}
+.dossier-badges .verification {
+  background: var(--ok-wash);
+  color: var(--ok);
+}
+.dossier-page :is(h2, h3, li, figure)[id] {
+  scroll-margin-top: 8rem;
+}
+@media (min-width: 1100px) {
+  .dossier-page :is(h2, h3, li, figure)[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Verdicts */
+.verdicts {
+  margin: var(--space-6) 0 var(--space-grid);
+}
+.verdicts > ul {
+  display: grid;
+  gap: var(--space-grid);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.verdict,
+.foreign-gain,
+.mandate {
+  padding: var(--space-5);
+}
+.verdict h3 {
+  margin: var(--space-3) 0 var(--space-2);
+}
+.verdict > p,
+.foreign-gain > p {
+  margin-bottom: 0;
+}
+.verdict dl {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+}
+@media (min-width: 700px) {
+  .verdict dl {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4) var(--space-5);
+  }
+}
+.verdict dt {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.verdict dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+.verdict-mark {
+  display: inline-flex;
+  padding: 0.35em 0.8em;
+  border-radius: var(--radius-pill);
+  background: var(--paper-sunken);
+  color: var(--ink-2);
+  font: 600 var(--text-sm) / 1.2 var(--font-sans);
+}
+.verdict-mark::before {
+  content: "•";
+  margin-right: 0.45em;
+}
+.verdict-mark[data-verdict$="_harm"] {
+  background: var(--signal-wash);
+  color: var(--signal);
+}
+.verdict-mark[data-verdict$="_harm"]::before {
+  content: "▼";
+}
+.verdict-mark[data-verdict$="_benefit"] {
+  background: var(--ok-wash);
+  color: var(--ok);
+}
+.verdict-mark[data-verdict$="_benefit"]::before {
+  content: "▲";
+}
+.verdict-mark[data-verdict="mixed"] {
+  background: var(--caution-wash);
+  color: var(--caution);
+}
+.verdict-mark[data-verdict="mixed"]::before {
+  content: "◆";
+}
+/* A likely verdict keeps the colour and the outline, not the full fill. */
+.verdict-mark[data-verdict^="likely"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.foreign-gain,
+.mandate {
+  margin: 0 0 var(--space-grid);
+}
+.foreign-gain h2,
+.mandate h2 {
+  margin-top: 0;
+  font-size: var(--text-lg);
+}
+.mandate-question {
+  font: 500 var(--text-lg) / 1.4 var(--font-serif);
+}
+.mandate summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mandate h3 {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+}
+.mandate blockquote {
+  margin: 0;
+  color: var(--ink-2);
+  font-style: italic;
+}
+.mandate ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.cite {
+  color: var(--accent);
+  font: 600 0.8em var(--font-mono);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Figures */
+.figure {
+  container-type: inline-size;
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  font-family: var(--font-sans);
+}
+@media (min-width: 640px) {
+  .figure {
+    padding: var(--space-5);
+  }
+}
+.figure figcaption {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+.figure figcaption b {
+  font: 600 var(--text-lg) / 1.25 var(--font-serif);
+}
+.figure figcaption span,
+.article-body .fig-source {
+  color: var(--ink-3);
+  font: 400 var(--text-sm) / 1.45 var(--font-sans);
+}
+.article-body .fig-source {
+  margin: var(--space-3) 0 var(--space-2);
+}
+.article-body .fig-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  list-style: none;
+}
+.fig-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0;
+}
+.fig-legend i,
+.fig-tooltip i {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: var(--radius-1);
+}
+.fig-tooltip i {
+  height: 3px;
+}
+.fig-plot {
+  position: relative;
+}
+.fig-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fig-plot .fig-wide {
+  display: none;
+}
+@container (min-width: 560px) {
+  .fig-plot .fig-wide {
+    display: block;
+  }
+  .fig-plot .fig-narrow {
+    display: none;
+  }
+}
+.fig-plot text {
+  fill: var(--ink-2);
+  font: 400 13px var(--font-sans);
+}
+.fig-plot .fig-name {
+  fill: var(--ink);
+  font-weight: 500;
+}
+.fig-plot .fig-value {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.fig-plot .fig-tick {
+  fill: var(--ink-3);
+  font-size: 12px;
+}
+.fig-axis,
+.fig-grid {
+  fill: none;
+  stroke: var(--rule);
+}
+.fig-axis {
+  stroke: var(--ink-3);
+}
+.fig-box {
+  fill: var(--paper-sunken);
+  stroke: var(--rule);
+}
+.fig-link {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+.fig-band {
+  fill: var(--series-1);
+  opacity: 0.45;
+}
+.fig-tip {
+  fill: var(--ink-3);
+}
+.fig-s1 {
+  fill: var(--series-1);
+}
+.fig-s2 {
+  fill: var(--series-2);
+}
+.fig-s3 {
+  fill: var(--series-3);
+}
+.fig-s4 {
+  fill: var(--series-4);
+}
+.fig-s5 {
+  fill: var(--series-5);
+}
+.fig-s6 {
+  fill: var(--series-6);
+}
+.fig-dot,
+.fig-area {
+  stroke: var(--paper-raised);
+  stroke-width: 2;
+}
+:is(.fig-l1, .fig-l2, .fig-l3, .fig-l4, .fig-l5, .fig-l6) {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fig-l2 {
+  stroke: var(--series-2);
+}
+.fig-l3 {
+  stroke: var(--series-3);
+}
+.fig-l4 {
+  stroke: var(--series-4);
+}
+.fig-l5 {
+  stroke: var(--series-5);
+}
+.fig-l6 {
+  stroke: var(--series-6);
+}
+.fig-k1 {
+  background: var(--series-1);
+}
+.fig-k2 {
+  background: var(--series-2);
+}
+.fig-k3 {
+  background: var(--series-3);
+}
+.fig-k4 {
+  background: var(--series-4);
+}
+.fig-k5 {
+  background: var(--series-5);
+}
+.fig-k6 {
+  background: var(--series-6);
+}
+.fig-hit rect {
+  fill: transparent;
+}
+.fig-cross {
+  stroke: var(--ink-3);
+  opacity: 0;
+}
+.fig-hit:hover .fig-cross {
+  opacity: 1;
+}
+.fig-tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  min-width: 8rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-2);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+.fig-tooltip p {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  color: var(--ink-2);
+}
+.fig-tooltip b {
+  color: var(--ink);
+}
+.fig-data summary {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.fig-data .table-wrap {
+  margin: var(--space-3) 0;
+}
+.fig-data td.num {
+  font-variant-numeric: tabular-nums;
+}
+@media print {
+  .toc,
+  .fig-data {
+    display: none;
+  }
+  /* Paper cannot be opened: print the request and what was checked. */
+  .dossier-page details::details-content {
+    block-size: auto;
+    content-visibility: visible;
+  }
+  .figure,
+  .verdict {
+    break-inside: avoid;
+  }
+}

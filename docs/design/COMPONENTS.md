@@ -195,6 +195,8 @@ by type and recent searches.
 | `Cover` | Abstract drawing made at build time, see [Article covers](#article-covers) |
 | `.rows` | Grouped list in one panel: optional code, text, arrow; the whole row is the target (menu, start page, latest events, sources) |
 | `.card-link`, `.card-cta` | The single link of a clickable card, stretched over it; other links in the card stay reachable above it |
+| `KindBadge` | «Politiche pubbliche» on a policy dossier; an investigation is the ordinary case and has no badge |
+| `PolicyBrief` | Opening of a dossier: one `.verdict` card per measure (mark with sign, word and colour; outline for a likely verdict), who gains abroad, the brief with the original request |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
 | `RelationshipCards` | Same content as the relationship table, one `.card` per relationship; for the few links of a single record, while long lists stay tables. A restricted relationship shows only its subject, level, codes and the restriction label |
 | `KpiTile` | Serif tabular figure, mono uppercase caption, optional sparkline; separate `.card` boxes with a gap |
@@ -228,6 +230,10 @@ by type and recent searches.
 All charts follow the dataviz rules in [FOUNDATIONS.md](FOUNDATIONS.md#data-palettes):
 text in ink tokens (never series colours), legends always, a table or list
 twin always.
+
+### Dossier figures (`web/src/styles/policy.css`)
+
+`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Two drawings, for narrow and wide columns; tooltip on lines and areas; table and CSV under every figure.
 
 ## Article covers
 

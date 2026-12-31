@@ -56,7 +56,8 @@ export type Decision = { pr: number; action: Action; reason: string; headSha: st
 type Rule = { prefix: string; statuses: readonly string[] };
 type BranchRules = { match: (ref: string) => boolean; allowed: Rule[] };
 
-const ARTICLES = "content/articles/";
+/** Policy dossiers (`POL-*`) are never merged automatically. */
+const ARTICLES = "content/articles/ART-";
 const BRANCHES: BranchRules[] = [
   {
     match: (ref) => ref.startsWith("research/"),

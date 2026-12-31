@@ -1,0 +1,58 @@
+---
+import type { Language, LocalizedText, Policy } from "../../../src/model/index.ts";
+import { linkCitations, POLICY_TEXT } from "../../../src/site/articles.ts";
+import { escapeHtml } from "../../../src/site/figures.ts";
+import { POLICY_VERDICT_LABELS } from "../../../src/site/format.ts";
+import { textOf } from "../../../src/site/i18n.ts";
+import { href } from "../lib/links.ts";
+import Icon from "./Icon.astro";
+import T from "./T.astro";
+
+// Opening of a policy dossier: one verdict per measure, the brief, who gains abroad.
+interface Props {
+  policy: Policy;
+  lang: Language;
+}
+const { policy, lang } = Astro.props;
+const t = POLICY_TEXT[lang];
+const cited = (text: LocalizedText) => linkCitations(escapeHtml(textOf(text, lang)));
+---
+
+<section class="verdicts" aria-labelledby="verdicts">
+  <h2 id="verdicts">{t.summary}</h2>
+  <ul>
+    {policy.measures.map((m) => (
+      <li class="card verdict">
+        <span class="verdict-mark" data-verdict={m.verdict}>{POLICY_VERDICT_LABELS[m.verdict][lang]}</span>
+        <h3><T text={m.measure} lang={lang} /></h3>
+        <p set:html={cited(m.reason)} />
+        <dl>
+          <div><dt>{t.goal}</dt><dd set:html={cited(m.goal)} /></div>
+          <div><dt>{t.objection}</dt><dd set:html={cited(m.objection)} /></div>
+          {m.alternative && <div><dt>{t.alternative}</dt><dd set:html={cited(m.alternative)} /></div>}
+          <div><dt>{t.evidence}</dt><dd set:html={linkCitations(m.evidence.map((code) => `[${code}]`).join(" "))} /></div>
+        </dl>
+      </li>
+    ))}
+  </ul>
+  <a class="btn btn-soft" href={href("metodo/politiche/", lang)}>{t.howTo} <Icon name="ui-arrow-right" /></a>
+</section>
+
+{policy.foreign_gain && (
+  <section class="card foreign-gain" aria-labelledby="foreign-gain">
+    <h2 id="foreign-gain">{t.foreign}</h2>
+    <p set:html={cited(policy.foreign_gain)} />
+  </section>
+)}
+
+<section class="card mandate" aria-labelledby="mandate">
+  <h2 id="mandate">{t.mandate}</h2>
+  <p class="mandate-question"><T text={policy.question} lang={lang} /></p>
+  <details>
+    <summary>{t.mandateMore}</summary>
+    <h3>{t.request}</h3>
+    <blockquote><T text={policy.request} lang={lang} /></blockquote>
+    <h3>{t.refutation}</h3>
+    <ul>{policy.refutation.map((item) => <li><T text={item} lang={lang} /></li>)}</ul>
+  </details>
+</section>
