@@ -26,8 +26,8 @@ The research covers military aggression, sabotage, cyber operations, espionage, 
 
 ## Records
 
-<!-- generated:counts revision=491299a57023eccb8f44200fba4e9a360269c4ae -->
-Records in `data/` at revision [`491299a`](https://github.com/amattis96/our-enemies-monitor/commit/491299a57023eccb8f44200fba4e9a360269c4ae) (1 January 2027), including those withheld from the site:
+<!-- generated:counts revision=d8ff7196074088d3fccebe148a8e43322811899c -->
+Records in `data/` at revision [`d8ff719`](https://github.com/amattis96/our-enemies-monitor/commit/d8ff7196074088d3fccebe148a8e43322811899c) (1 January 2027), including those withheld from the site:
 
 | Collection | Records |
 | --- | ---: |
