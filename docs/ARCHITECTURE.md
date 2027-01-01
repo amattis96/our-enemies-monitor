@@ -850,7 +850,11 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
 - `pnpm check:commit-identity` refuses new commits that carry the maintainer's
   name with an address other than GitHub noreply, as author or committer. It
   prints commits, never addresses, and ignores agents and other contributors.
-  It runs in `evidence-diff`.
+  It runs in `evidence-diff`; a branch older than the check runs it once updated
+  from `main`.
+- **Commit SHAs quoted before 1 January 2027** belong to the previous history:
+  commit metadata was normalized on that day, file contents and dates did not
+  change. Archived documents keep the SHAs they were written with.
 - `pnpm ingest <Fonte_XX.proposals.json> [--write] [--json] [--report f]
   [--compare f] [--skip-pending S<NN>]` plans (dry run) or writes the candidates of an M6 sidecar
   (see Incremental ingest).
