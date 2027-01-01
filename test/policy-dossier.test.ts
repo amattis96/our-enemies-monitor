@@ -21,6 +21,7 @@ import {
 import { validateDataFiles } from "../src/pipeline/validate.ts";
 import {
   articleMarkdown,
+  linkCitations,
   policyNotice,
   renderDossier,
   withheldReasons,
@@ -276,6 +277,36 @@ describe("reading levels", () => {
     expect(table(prose)).toContain('<table class="stack">');
     expect(table(prose)).toContain('data-label="B &amp; C">1</td>');
     expect(table("2")).not.toContain("stack");
+    // A long name with short values stays a table.
+    const named = `| A | B | C |\n| --- | --- | --- |\n| ${prose} | 1 | 2 |`;
+    expect(renderDossier(named, "it", () => "").html).not.toContain("stack");
+  });
+
+  it("keeps the first code of a group on the line of the word it supports", () => {
+    const link = (n: number) => `<a class="cite" href="#ref-${n}">R${n}</a>`;
+    expect(linkCitations("nel 2050 [R4] [R59].")).toBe(`nel 2050\u00a0${link(4)} ${link(59)}.`);
+    expect(linkCitations("[R4] testo")).toBe(`${link(4)} testo`);
+  });
+
+  it("stops the zero line around the names of a chart with negative bars", () => {
+    const bars = (value: number) =>
+      figureHtml(
+        {
+          kind: "chart",
+          type: "bar",
+          title: "T",
+          note: null,
+          unit: "%",
+          x: ["Un nome"],
+          series: [{ name: "S", values: [value] }],
+          sources: ["R1"],
+        },
+        0,
+        "it",
+        "",
+      );
+    expect(bars(-2)).toContain("fig-over");
+    expect(bars(2)).not.toContain("fig-over");
   });
 });
 
