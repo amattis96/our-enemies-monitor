@@ -10,10 +10,7 @@
   "input_commit_sha": "8ef062825f6f21737b1c68215f7d2b4f593304d8",
   "output_commit_sha": null,
   "engine_version": "0.1.0",
-  "queries": [
-    "is:open base:main",
-    "Salute Legend"
-  ],
+  "queries": ["is:open base:main", "Salute Legend"],
   "sources_consulted": [
     "https://github.com/amattis96/our-enemies-monitor/pull/350#issuecomment-8263592099",
     "https://apnews.com/article/c606fcae1792b753814ccee4c27555ee",
