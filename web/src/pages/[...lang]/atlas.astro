@@ -787,16 +787,19 @@ const labels = {
     font-size: var(--text-2xl);
     line-height: 1.15;
   }
-  /* The flag is as tall as the code and the name together. */
+  /* The flag goes from the top of the code to the baseline of the name. */
   .atlas-panel-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-3);
     margin-bottom: var(--space-4);
   }
   .atlas-panel-head .flag {
-    width: 3.25rem;
-    height: 3.25rem;
+    --flag: calc(1cap + 1.16rem);
+    width: var(--flag);
+    height: var(--flag);
+    margin-top: 0.1rem;
+    font: 600 var(--text-2xl) var(--font-serif);
   }
   .atlas-panel .atlas-kpis {
     grid-template-columns: 1fr 1fr;
