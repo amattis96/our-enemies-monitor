@@ -6,8 +6,11 @@ import { assetHref } from "../lib/links.ts";
 // A place without a flag of its own shows nothing.
 interface Props {
   code: string;
+  /** As the picture of a card or a heading, not beside a word. */
+  large?: boolean;
 }
-const { code } = Astro.props;
+const { code, large = false } = Astro.props;
+const size = large ? 40 : 20;
 ---
 
-{flagCodes().has(code) && <img class="flag" src={assetHref(`flags/${code.toLowerCase()}.svg`)} alt="" width="20" height="20" loading="lazy" decoding="async" />}
+{flagCodes().has(code) && <img class:list={["flag", large && "flag-lg"]} src={assetHref(`flags/${code.toLowerCase()}.svg`)} alt="" width={size} height={size} loading="lazy" decoding="async" />}

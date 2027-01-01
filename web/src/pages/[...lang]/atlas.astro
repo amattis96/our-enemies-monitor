@@ -229,8 +229,8 @@ const labels = {
     </div>
     <p class="meta prose-measure">
       {c(
-        "Il colore è quello della mappa e conta gli eventi avvenuti nel paese: non è una misura di ostilità. Le relazioni dirette sono quelle dello Stato, che può esservi anche bersaglio o autorità che sanziona.",
-        "The colour is the map's and counts the events that took place in the country: it is not a measure of hostility. Direct relationships are those of the state, which may also be a target or a sanctioning authority.",
+        "Il puntino ha il colore della mappa e conta gli eventi avvenuti nel paese: non è una misura di ostilità. Le relazioni dirette sono quelle dello Stato, che può esservi anche bersaglio o autorità che sanziona.",
+        "The dot has the colour of the map and counts the events that took place in the country: it is not a measure of hostility. Direct relationships are those of the state, which may also be a target or a sanctioning authority.",
       )}
     </p>
     <ul class="tiles atlas-countries" data-countries>
@@ -328,15 +328,17 @@ const labels = {
         board.href = d.state.board;
         actions.append(profile, board);
       }
-      const title = el("h2", "atlas-panel-title country-name");
+      const head = el("div", "atlas-panel-head");
       if (d.flag) {
-        const flag = el("img", "flag") as HTMLImageElement;
+        const flag = el("img", "flag flag-lg") as HTMLImageElement;
         flag.src = d.flag;
         flag.alt = "";
-        title.append(flag);
+        head.append(flag);
       }
-      title.append(d.name);
-      panelCountry.replaceChildren(el("p", "kicker", code ?? ""), title, kpis, actions, roles, events);
+      const names = el("div", "");
+      names.append(el("p", "kicker", code ?? ""), el("h2", "atlas-panel-title", d.name));
+      head.append(names);
+      panelCountry.replaceChildren(head, kpis, actions, roles, events);
     };
 
     // Map extent toggle.
@@ -781,8 +783,20 @@ const labels = {
     }
   }
   .atlas-panel-title {
-    margin: 0.2rem 0 0.75rem;
+    margin: 0;
     font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+  /* The flag is as tall as the code and the name together. */
+  .atlas-panel-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .atlas-panel-head .flag {
+    width: 3.25rem;
+    height: 3.25rem;
   }
   .atlas-panel .atlas-kpis {
     grid-template-columns: 1fr 1fr;
@@ -793,6 +807,10 @@ const labels = {
   }
   .atlas-panel .atlas-kpis .kicker {
     margin: 0;
+  }
+  .atlas-panel .atlas-panel-head .kicker {
+    margin: 0 0 0.3rem;
+    line-height: 1;
   }
   .atlas-roles li,
   .atlas-events li {

@@ -242,7 +242,8 @@ Goal: one navigable, beautiful map instead of two static ones.
   tiles below are the full twin and open the page of the country or its state.
 - **Labels:** ISO codes at the projected centroid of countries with events
   (World: only 4+ events), mono 11 px with paper halo, under a
-  14 px flag. Tiles and the country panel show the flag too.
+  14 px flag. Tiles show it large; in the country panel it is as tall as
+  the code and the name together.
   *Deferred:* animated projection interpolation, collision avoidance.
 - **Outside the map tray** lists supranational/maritime/generic geographies
   as chips with counts (no invented coordinates); clicking filters the
