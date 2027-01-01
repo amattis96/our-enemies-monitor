@@ -634,7 +634,19 @@ Markdown natively. `data/` keeps its one-JSON-record-per-file contract, and
   gate, plus the `policy` block of `src/model/policy.ts` (request, question, refutation,
   one verdict per measure, verification). `src/pipeline/policy-dossier.ts` binds the
   verification to a SHA-256 fingerprint of both languages and works out its level from
-  the two model names. The policy texts enter both translation hashes.
+  the two model names. The policy texts enter both translation hashes. Optional fields:
+  `effects` and `goal_source` of a measure, `contributors`, `recheck`.
+- **Dossier register:** `pnpm policy:check` (`src/pipeline/policy-ledger.ts`) is a read-only
+  help, not part of `pnpm check`. With `--ledger` it compares a local evidence register with
+  the figures of the text and redoes its sums; it always lists differences between the
+  languages and absolute claims; with `--since` it prints the parts changed after a commit
+  and those that repeat their figures. It does not judge sources and releases nothing.
+- **Reading levels of a dossier:** `renderDossier` returns the first section apart, so the
+  page shows the answer before the verdicts, and folds each `####` part in a `<details>`.
+- **Draft preview:** `/preview/<ID>/`, injected by `web/src/preview/integration.ts` in
+  `astro dev` only, never in a build or in CI. `ArticlePage.astro` draws both the public page
+  and the preview. `pnpm check:seo` fails with `withheld_article` if a build holds a file of a
+  withheld article or a list that names it.
 - **Figures:** `chart`, `flow` and `numbers` blocks with YAML data in the body, read by
   `src/pipeline/figures.ts` and drawn as SVG at build time by `src/site/figures.ts` in
   three widths, with a table and a CSV. Dossiers only.
@@ -835,6 +847,14 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
 - `pnpm data:diff` writes the strict evidence and path-policy diff of a branch
   against its merge base with a Git ref (see Editorial workflow); `pnpm check:pr`
   is its CI companion that decides the maintainer waiver.
+- `pnpm check:commit-identity` refuses new commits that carry the maintainer's
+  name with an address other than GitHub noreply, as author or committer. It
+  prints commits, never addresses, and ignores agents and other contributors.
+  It runs in `evidence-diff`; a branch older than the check runs it once updated
+  from `main`.
+- **Commit SHAs quoted before 1 January 2027** belong to the previous history:
+  commit metadata was normalized on that day, file contents and dates did not
+  change. Archived documents keep the SHAs they were written with.
 - `pnpm ingest <Fonte_XX.proposals.json> [--write] [--json] [--report f]
   [--compare f] [--skip-pending S<NN>]` plans (dry run) or writes the candidates of an M6 sidecar
   (see Incremental ingest).
@@ -930,7 +950,7 @@ index per language from `<html lang>`.
 | `/data/` | Open-data downloads with size and SHA-256, format notes, rebuild instructions |
 | `/changes/`, `/changes/<YYYY-MM>/` | Known anomalies, review notes and the latest 20 data commits; one page per month holds the whole Git history |
 | `/search/` | Pagefind UI over pages marked `data-pagefind-body`, per language; every page also has a ⌘K / Ctrl K palette on the Pagefind JS API (the header hint shows ⌘ on Apple platforms and Ctrl elsewhere, from `data-platform` set on `<html>` before paint) |
-| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, public records that cite the same documents (`sharedDocumentRecords`), downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them. A policy dossier has its own opening beside the cover, the question with one expandable verdict per measure, an index, figures and, at the end, how it was made; once one is public the list has a filter (`?kind=investigation` or `public_policy`) |
+| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, public records that cite the same documents (`sharedDocumentRecords`), downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them. A policy dossier has its own opening beside the cover, the question beside the answer in short, one compact expandable verdict per measure, an index, figures, details to open and, at the end, how it was made; once one is public the list has a filter (`?kind=investigation` or `public_policy`) |
 | `/metodo/politiche/` | Method of the public policy dossiers: steps, verdicts, verification levels and limits |
 
 Language-neutral article downloads: `/articles/<ID>.it.md` and, when
@@ -952,6 +972,8 @@ commit, commit date, counts, size and SHA-256 of every file; no build
 timestamp, so a mirror built from the same commit publishes identical files). Both graphs are generated by the same export catalog and generic JSON route as the collection files; their manifest hashes cover the exact served bytes. Each evidence edge carries the relationship’s complete bilingual `caveat` or `null`; hypothesis edges remain separate and do not gain this field. The additive graph field retains export version `v1`. Visual group overrides place only `G-0419`, `G-0420` and `G-0421` in neutral `context`, without changing their canonical `infrastructure` class.
 
 Export menus: pages with data offer an «Esporta / Export» disclosure (`web/src/components/ExportMenu.astro` for static pages, `web/src/islands/ExportMenu.tsx` inside islands, same markup and classes, styles in `global.css`). Items either link to a published file under `/data/v1/` (collection CSV/JSON, record package, graph, articles index) or build a file in the browser from what is on screen: the timeline exports the visible entries (current filters and order) and the boards the visible cards and threads, as CSV or JSON, with `src/site/csv.ts` (literal predicates, hypotheses marked E5); an entity page exports its relationships and event participations as listed on the page, generated at build time from the public projection. Article pages offer the existing Markdown files (IT/EN, with references and linked records) and print/save as PDF through the print stylesheet. File names follow `oem-<view>-<lang>.<ext>`. The `pnpm check:links` leak guard also reads every CSV under `data/v1/` (`leakedInCsv` in `src/site/surface.ts`).
+
+Reading tools (`ReadingTools.astro`, `src/site/reading.ts`, `web/src/lib/reading-tools.ts`): reading time at build time; progress, text size, share and listening in the browser, with no request to other servers. Listening uses only voices the browser declares local (`localService`); Chromium on Android never marks a voice as remote, so there the engine chosen in the system settings decides. Country flags come from `circle-flags` and are copied to `/flags/` (`web/src/lib/flags.ts`).
 
 Timeline sticky offsets: `TimelineExplorer` measures the site header and the filter bar with a `ResizeObserver` and sets `--tl-top` and `--tl-filters`, so the sticky filter bar and year labels never slide under each other whatever the wrapping, font or platform.
 

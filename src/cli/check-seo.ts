@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { readArticleFiles } from "../pipeline/articles.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
+import { loadPublishedArticles } from "../site/articles.ts";
 import { publicationReport } from "../site/publication.ts";
 import { loadReadModel } from "../site/read-model.ts";
 import { auditSeoDist, type PublishedUrlRedirectRule } from "../site/seo.ts";
@@ -33,6 +35,13 @@ if (publishedUrlsPath && existsSync(publishedUrlsPath)) {
   redirects = parsed.redirects ?? [];
 }
 
+const { dataset } = loadReadModel();
+const publicIds = new Set(loadPublishedArticles(dataset).map((article) => article.id));
+const withheldArticles = readArticleFiles().flatMap(({ path: file }) => {
+  const id = path.basename(file).replace(/\.(?:it|en)\.md$/, "");
+  return file.endsWith(".it.md") && !publicIds.has(id) ? [id] : [];
+});
+
 const report = auditSeoDist({
   distDir,
   siteUrl,
@@ -40,7 +49,8 @@ const report = auditSeoDist({
   previouslyPublishedUrls,
   redirects,
   requireXDefault: strictHreflang,
-  hiddenPersons: publicationReport(loadReadModel().dataset).hidden_persons,
+  hiddenPersons: publicationReport(dataset).hidden_persons,
+  withheldArticles,
 });
 
 for (const err of report.errors) {
