@@ -281,7 +281,7 @@ Goal: one navigable, beautiful map instead of two static ones.
 ```
 kicker: Archive / kind icon + kind · ID · domain · country (→ atlas)
 H1 serif name
-KPI strip: direct relationships · events · open on the board · hypotheses
+KPI strip: direct relationships · event participations · open on the board · hypotheses
 person notice (real person: literal reading, restricted links)
 Role matrix with relation medallions
 Direct relationships (cards, stamps, family medallion, sources)
