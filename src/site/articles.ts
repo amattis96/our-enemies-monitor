@@ -174,9 +174,14 @@ export function renderArticleHtml(markdown: string): string {
   return micromark(markdown, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
 }
 
-/** `[R3]` as a link to the third reference of the page. For HTML that is already escaped. */
+/**
+ * `[R3]` as a link to the third reference of the page. For HTML that is already escaped.
+ * The first code of a group never starts a line: it stays with the word it supports.
+ */
 export const linkCitations = (html: string) =>
-  html.replace(/\[R([1-9]\d?)\]/g, '<a class="cite" href="#ref-$1">R$1</a>');
+  html
+    .replace(/(?<=[^\s\]])\s(?=\[R[1-9]\d?\])/g, "\u00a0")
+    .replace(/\[R([1-9]\d?)\]/g, '<a class="cite" href="#ref-$1">R$1</a>');
 
 /** Path of the CSV of a figure, without the site base. */
 export const figureCsvPath = (id: string, index: number, lang: Language) =>
@@ -222,7 +227,12 @@ function dossierTable(table: string): string {
     );
   const [head = "", ...rows] = table.match(/<tr>[\s\S]*?<\/tr>/g) ?? [];
   const names = cells(head).map((cell) => plainText(cell.html));
-  const long = rows.some((row) => cells(row).some((c) => plainText(c.html).length > LONG_CELL));
+  // A long name in the first column wraps: only the values decide.
+  const long = rows.some((row) =>
+    cells(row)
+      .slice(1)
+      .some((c) => plainText(c.html).length > LONG_CELL),
+  );
   if (names.length < 3 || !long) return `<div class="table-wrap card dossier-table">${table}</div>`;
   const body = rows
     .map((row) => {

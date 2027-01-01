@@ -453,12 +453,20 @@
   font: 600 var(--text-lg) / 1.3 var(--font-serif);
 }
 .detail-body {
-  padding: 0 var(--space-5) var(--space-4);
+  padding: 0 var(--space-5) var(--space-5);
 }
 .detail-body > :first-child {
   margin-top: 0;
 }
-/* One surface is enough: figures and tables of a detail have no frame of their own. */
+.article-body .detail-body > :last-child {
+  margin-bottom: 0;
+}
+/* Below the title of its detail, never larger than it. */
+.detail-body .figure figcaption b {
+  font-size: var(--text-base);
+}
+/* One surface is enough: figures and tables of a detail have no frame of their own.
+   corners.css removes their painted layers too. */
 .detail-body > :is(.figure.card, .dossier-table) {
   padding: 0;
   border: 0;
@@ -478,7 +486,8 @@
 }
 /* Shades at the sides while there is more to see: they scroll away with the content. */
 @media (max-width: 759px) {
-  .dossier-table:not(:has(.stack)) {
+  .dossier-table:not(:has(.stack)),
+  .fig-data .table-wrap {
     background:
       linear-gradient(to right, var(--paper-raised) 40%, transparent) left / 3rem 100% local,
       linear-gradient(to left, var(--paper-raised) 40%, transparent) right / 3rem 100% local,
@@ -487,7 +496,7 @@
       var(--paper-raised);
     background-repeat: no-repeat;
   }
-  .article-body .dossier-table :is(th, td):first-child {
+  .article-body :is(.dossier-table, .fig-data) :is(th, td):first-child {
     min-width: 0;
   }
   .article-body .dossier-table .stack th[scope="row"] {
@@ -582,7 +591,8 @@
 .dossier-page :is(h2, h3, li, figure, details)[id],
 .answer h2[id],
 #verdicts {
-  scroll-margin-top: 5.5rem;
+  /* The page already leaves room for the header (scroll-padding in global.css). */
+  scroll-margin-top: var(--space-3);
 }
 
 /* How it was made */
@@ -775,6 +785,13 @@
   fill: var(--ink);
   font-weight: 500;
 }
+/* A name may cross the zero line: the line stops around it. */
+.fig-plot .fig-over {
+  stroke: var(--paper-raised);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
 .fig-plot .fig-value {
   fill: var(--ink);
   font-weight: 600;
@@ -897,12 +914,13 @@
   font-size: var(--text-sm);
   pointer-events: none;
 }
-.fig-tooltip p {
+.article-body .fig-tooltip p {
   display: flex;
   align-items: center;
   gap: 0.5em;
   margin: 0;
   color: var(--ink-2);
+  line-height: 1.5;
 }
 .fig-tooltip b {
   color: var(--ink);
@@ -916,10 +934,16 @@
 .fig-data .table-wrap {
   margin: var(--space-3) 0;
 }
+.article-body .fig-data p {
+  margin: 0;
+}
 .fig-data td.num {
   font-variant-numeric: tabular-nums;
 }
 @media print {
+  html {
+    background: #fff;
+  }
   .toc,
   .fig-data {
     display: none;
@@ -931,6 +955,20 @@
   .detail > summary::before {
     display: none;
   }
+  /* Without the arrow the verdict has the second column, as wide as its words. */
+  .verdict > summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  /* A title never stays alone at the foot of a page. */
+  .dossier-page :is(h2, h3, h4),
+  .answer :is(.kicker, .verdicts-question, h2),
+  .verdicts-head,
+  .verdict > summary,
+  .effects h3,
+  .detail > summary,
+  .figure figcaption {
+    break-after: avoid;
+  }
   .answer {
     display: block;
   }
@@ -940,8 +978,13 @@
     height: auto;
     content-visibility: visible;
   }
+  /* A long verdict may go on to the next page, its parts stay whole. */
   .figure,
-  .verdict {
+  .effects li,
+  .verdict-reason,
+  .verdict dl > div,
+  .verdicts-head,
+  .dossier-page h2 {
     break-inside: avoid;
   }
 }
