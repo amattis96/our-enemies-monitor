@@ -1,5 +1,6 @@
 ---
 import { BUCKETS } from "../lib/map.ts";
+import Flag from "./Flag.astro";
 
 // A country as one tile: ISO code on the colour the map gives to its events.
 interface Props {
@@ -18,5 +19,5 @@ const ink = step >= 2 ? "var(--paper-raised)" : "var(--ink)";
 
 <a class="card tile" href={href}>
   <span class="medal medal-code" style={`--medal:${fill};--medal-ink:${ink}`} aria-hidden="true">{code}</span>
-  <span class="tile-text">{name}<span class="tile-meta">{meta}</span></span>
+  <span class="tile-text"><span class="country-name"><Flag code={code} />{name}</span><span class="tile-meta">{meta}</span></span>
 </a>

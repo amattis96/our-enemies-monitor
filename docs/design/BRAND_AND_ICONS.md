@@ -63,7 +63,7 @@ this project in one grammar:
 | `st-` | Record status | reviewed, needs-review, unreviewed, pending, primary (primary source), machine (machine translation), fixture (DEMO/TEST), restricted (person link withheld) |
 | `th-` | Editorial themes (map 1:1 to `THEME_LABELS` keys) | all 18 themes |
 | `dep-` | Exposures of the dependencies page (map in `EXPOSURE_ICON`, `src/site/visual.ts`) | one symbol per material, product or supply |
-| `ui-` | Interface | sun, moon, system, language, menu, close, chevron-down, arrow-right, external, download, filter, board, list, pin, fit, zoom-in, zoom-out, no-location, copy, command |
+| `ui-` | Interface | sun, moon, system, language, menu, close, chevron-down, arrow-right, external, download, filter, board, list, pin, fit, zoom-in, zoom-out, no-location, copy, command, listen, play, pause, stop, share |
 
 Mapping rule for the implementation: icon IDs are derived from the model
 vocabularies (`th-${theme}`, `kind-${kind}`, `rel-${group}` with the short

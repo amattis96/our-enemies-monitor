@@ -167,6 +167,36 @@ click and after a choice; hidden in print and ignored by Pagefind. Static
 pages use `ExportMenu.astro`, islands `ExportMenu.tsx` with the same
 classes.
 
+### `ReadingTools`
+
+One row above the text of an article or dossier, with the export menu in its
+slot: «Ascolta / Listen», text size (A, A), «Condividi / Share». Rules in
+`src/site/reading.ts` (tested), browser side in `web/src/lib/reading-tools.ts`,
+styles in `web/src/styles/reading.css`. Without JavaScript only the export menu
+and the reading time show.
+
+- **Time:** 220 words a minute, from the rendered text, at build time. Source
+  codes `[R3]` do not count. Closed details of a dossier are counted apart.
+- **Progress:** a 3 px line on the lower edge of the site header and a number
+  beside the search button (line only below 383 px). Never a floating box. It
+  measures the text, so sources and linked records do not count.
+- **Listening:** speech synthesis of the browser, in the language of the text,
+  **only through voices declared `localService`**: a remote voice would send
+  what is being read to its provider. No local voice, no button. Codes, tables,
+  charts and closed details stay silent. The paragraph being read is
+  highlighted; a small bar with pause and stop shows only while listening, when
+  the row is out of sight. Esc stops.
+- **Text size:** 100, 115, 130, 150 %, kept in `localStorage` (`oem-text-size`).
+  It scales the type tokens inside the text; titles grow by half.
+- **Share:** `navigator.share` (the sheet of iOS and Android), else «Copia link».
+  No third-party script.
+
+### `Flag`
+
+Round flag of `circle-flags`, 20 px, self-hosted at `/flags/<code>.svg`, beside
+a country name that is always in the text (`alt=""`). Only states and the
+European Union have one: a sea, a strait or a mixed area shows none.
+
 ### `SearchTrigger` and `CommandPalette`
 
 Button styled as a search field ("Cerca nel monitor", `⌘K` on Apple

@@ -1,0 +1,13 @@
+---
+import { flagCodes } from "../lib/flags.ts";
+import { assetHref } from "../lib/links.ts";
+
+// A small flag beside a country name. Always decorative: the name is in the text.
+// A place without a flag of its own shows nothing.
+interface Props {
+  code: string;
+}
+const { code } = Astro.props;
+---
+
+{flagCodes().has(code) && <img class="flag" src={assetHref(`flags/${code.toLowerCase()}.svg`)} alt="" width="20" height="20" loading="lazy" decoding="async" />}

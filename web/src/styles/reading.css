@@ -1,0 +1,156 @@
+/* Reading tools of articles and policy dossiers: text size, progress, listening,
+   and the end of an article on the same column as its text. */
+
+:root {
+  --reading-scale: 1;
+  /* Titles are large already: they grow by half, or long words would not fit a phone. */
+  --reading-scale-title: calc(1 + (var(--reading-scale) - 1) / 2);
+  --read-xs: var(--text-xs);
+  --read-sm: var(--text-sm);
+  --read-base: var(--text-base);
+  --read-read: var(--text-read);
+  --read-lg: var(--text-lg);
+  --read-xl: var(--text-xl);
+  --read-2xl: var(--text-2xl);
+}
+/* The same parts that are measured and read aloud, plus the opening and the sources. */
+:is(
+  .article-dek,
+  .dossier-dek,
+  .answer,
+  .verdicts,
+  .foreign-gain,
+  .article > .article-body,
+  .article > ol
+) {
+  --text-xs: calc(var(--read-xs) * var(--reading-scale));
+  --text-sm: calc(var(--read-sm) * var(--reading-scale));
+  --text-base: calc(var(--read-base) * var(--reading-scale));
+  --text-read: calc(var(--read-read) * var(--reading-scale));
+  --text-lg: calc(var(--read-lg) * var(--reading-scale-title));
+  --text-xl: calc(var(--read-xl) * var(--reading-scale-title));
+  --text-2xl: calc(var(--read-2xl) * var(--reading-scale-title));
+}
+:is(.verdicts, .foreign-gain, .article > ol) {
+  font-size: var(--text-base);
+}
+:root[style*="--reading-scale"] .article-body {
+  hyphens: auto;
+}
+@media print {
+  :root {
+    --reading-scale: 1 !important;
+  }
+}
+
+/* Tools */
+.reading-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+.reading-tools .btn {
+  padding-inline: 0.85rem;
+}
+.reading-tools .btn-icon {
+  padding: 0;
+}
+.text-size > button {
+  min-width: 2.75rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+}
+.text-size > button:last-child {
+  font-size: 1.25rem;
+}
+
+/* Progress: the lower edge of the site header */
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.reading-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
+}
+/* Beside the tools without taking room: the navigation does not move when it appears. */
+.site-tools:has(.reading-percent) {
+  position: relative;
+}
+.reading-percent {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.6rem);
+  translate: 0 -50%;
+  color: var(--ink-2);
+  font: 600 var(--text-xs) / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* No room beside the name of the site: the line is enough. */
+@media (max-width: 23.9rem) {
+  .reading-percent {
+    display: none;
+  }
+}
+
+/* Listening: the paragraph being read, and the controls once the tools are out of sight */
+[data-speaking] {
+  border-radius: var(--radius-1);
+  background: var(--accent-wash);
+  box-shadow: 0 0 0 0.3rem var(--accent-wash);
+}
+.listen-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  translate: -50% 0;
+  box-shadow: var(--shadow-2);
+}
+
+/* End of the page: same column as the text */
+.article-end {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.article-end > .record-footer + .cite-this-page {
+  margin-top: var(--space-grid);
+}
+.article-end .rows {
+  font-size: var(--text-sm);
+}
+@media (min-width: 1000px) {
+  /* A dossier has its index on the left: 13rem and a gap, as in policy.css. */
+  .article-end-dossier {
+    max-width: none;
+    margin-left: calc(13rem + var(--space-7));
+  }
+}
+
+/* The opening of a dossier cuts what leaves its card: there the export panel opens upwards. */
+@media (min-width: 640px) {
+  .dossier-hero .export-menu .export-panel {
+    top: auto;
+    bottom: calc(100% + 0.4rem);
+  }
+}
+/* Here the button sits near the right edge: its panel grows towards the left. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .reading-tools .export-menu.export-start .export-panel {
+    right: 0;
+    left: auto;
+  }
+}
