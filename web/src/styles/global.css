@@ -1050,6 +1050,16 @@
     width: 2.5rem;
     height: 2.5rem;
   }
+  /* The title of a country page: the flag is as tall as one line of the name. */
+  .flag-title {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+  }
+  .flag-title .flag {
+    width: 1em;
+    height: 1em;
+  }
   /* The step of the map, as in its legend; the number is in the text beside it. */
   .map-dot {
     display: inline-block;
