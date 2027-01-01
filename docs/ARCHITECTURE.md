@@ -855,6 +855,7 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
 - **Commit SHAs quoted before 1 January 2027** belong to the previous history:
   commit metadata was normalized on that day, file contents and dates did not
   change. Archived documents keep the SHAs they were written with.
+  [COMMIT_MAP.md](COMMIT_MAP.md) gives the current commit for each of them.
 - `pnpm ingest <Fonte_XX.proposals.json> [--write] [--json] [--report f]
   [--compare f] [--skip-pending S<NN>]` plans (dry run) or writes the candidates of an M6 sidecar
   (see Incremental ingest).
