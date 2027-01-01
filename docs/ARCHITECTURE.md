@@ -636,6 +636,11 @@ Markdown natively. `data/` keeps its one-JSON-record-per-file contract, and
   verification to a SHA-256 fingerprint of both languages and works out its level from
   the two model names. The policy texts enter both translation hashes. Optional fields:
   `effects` and `goal_source` of a measure, `contributors`, `recheck`.
+- **Dossier register:** `pnpm policy:check` (`src/pipeline/policy-ledger.ts`) is a read-only
+  help, not part of `pnpm check`. With `--ledger` it compares a local evidence register with
+  the figures of the text and redoes its sums; it always lists differences between the
+  languages and absolute claims; with `--since` it prints the parts changed after a commit
+  and those that repeat their figures. It does not judge sources and releases nothing.
 - **Reading levels of a dossier:** `renderDossier` returns the first section apart, so the
   page shows the answer before the verdicts, and folds each `####` part in a `<details>`.
 - **Draft preview:** `/preview/<ID>/`, injected by `web/src/preview/integration.ts` in

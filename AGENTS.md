@@ -104,6 +104,7 @@ pnpm validate           # data validation only (errors fail, warnings print)
 pnpm validate:sidecars  # archived sources/incremental/*.proposals.json + ingest queue
 pnpm validate:articles  # content/articles/ validation + publication gate report
 pnpm articles:hash [ID ...] [--write]  # both hashes; --write requires explicit IDs
+pnpm policy:check POL-NNNN [--ledger <f> [--verified]] [--since <commit>]  # read-only help for a policy dossier: register, languages, perimeter of a recheck
 pnpm test               # Vitest
 pnpm format:data        # rewrite data/ in canonical form
 pnpm schemas            # regenerate schemas/*.schema.json after model changes

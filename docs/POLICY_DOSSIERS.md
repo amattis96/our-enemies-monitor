@@ -76,25 +76,48 @@ how the first dossier lost a whole round.
 
 ### Evidence register
 
-While working, keep one row per claim **in the scratchpad**, never in the repository:
+One row per claim, written **when the page is open**, in the scratchpad and never in the
+repository. The verifier receives the file, so that no check starts from zero.
 
-`claim | source | page or table | year | calculation | opened in full, summary only, or not reopened`
+```yaml
+- ref: R58                # null for a calculation or an assumption of our own
+  claim: "Fine dei freni: deficit 2050"
+  values: [3.77]          # every form used in the text; rounding is accepted
+  unit: "punti di PIL"
+  period: "2050"          # the year of the figure, not of the document
+  scope: "Solo questa misura; modello FEDEA; rispetto alle regole del 2013"
+  where: "PDF p. 41, tabella 5"
+  passage: "Le parole o la riga della tabella"
+  read: full              # full, summary or blocked
+  against: "P. 2 e 43: il ministero stima meno di 1 punto per l'intera riforma"
+  calc: null              # for example "1476 - 153"
+  check: null             # only the verifier: held, failed or blocked
+```
 
-The reviewer receives the file, so that no check starts from zero. The PR body carries only
-the compact part: the rows behind the verdicts, the dossier's own calculations and what was
-not opened in full. Repeating the whole register there would be a second copy that ages.
+- **`scope` says what the figure counts:** one measure or the whole reform, one year or
+  every year, gross or net, due or paid, which fund, which workers, who made the estimate.
+- **`against` is what the same document says that limits or contradicts the claim.** Read the
+  pages around the figure and search the document for the name of the measure. Write "nothing
+  found" only after doing it.
+
+`pnpm policy:check POL-0001 --ledger <file>` finds the figures without a row, redoes the
+calculations and lists the verdicts without evidence read in full. It cannot tell whether a
+source is well read. The PR body carries only the rows behind the verdicts, the dossier's own
+calculations and what was not opened in full.
 
 ### Mistakes already made
 
 | Mistake | Check |
 | --- | --- |
-| Different years in one calculation | Every term of a sum or share has the same year, or the text says why not |
+| Different years in one calculation | Every term has the same `period`, or the text says why not |
 | A forecast shown as a final figure | "Estimated", "planned" and "final" appear beside the number |
-| An abstract read as the paper | The register says "summary only", and a verdict does not rest on it alone |
 | A foreign result applied here | The text names the country and why the result may not transfer |
 | A study on the opposite reform read with its sign reversed | State what the study changed and in which direction. A rise and a cut need not mirror each other |
 | One model behind a whole verdict | Look for a second method. Otherwise say so and lower the verdict |
 | A frequency or a legal privilege shown as abuse | Abuse needs a finding of abuse: many cases, or a generous law, are not one |
+| The right figure with the wrong label: the whole reform for one measure, one window for every year | `scope` and `period` stand beside the figure in the text, not only in the register |
+| A step beyond the source: "it does not reduce the deficit", "workers would have paid" | Write what the source says. An inference of ours is marked as ours, or goes |
+| "Nobody has measured", "the only estimate" | "We did not find", unless a source says it |
 
 ### Sources: starting points, not blinkers
 
@@ -227,20 +250,55 @@ for a claim without its evidence nearby.
 
 ## Verification and release
 
-The path is research, **one review, one final check**. Another round only for a serious
-error: a wrong verdict, a wrong key figure, a missing aspect that changes the answer.
+The path is research, **one full check, one recheck of what changed**. The verifier is a
+**separate run** that does not write the text. A second instance of the author's model is the
+minimum and needs no further decision; another model or provider is stronger and is the
+maintainer's choice. The page shows which one it was. It stays the same to the end: a
+different one starts again from the full check.
 
-1. **First step, before the text:** a **separate run** that will not write the text reads the
-   coverage map and the evidence register, and says what is missing or does not hold. The
-   maintainer chooses it: a second instance of the same model is the minimum, another model
-   or provider is stronger. The page shows which one it was.
-2. The author run finishes both languages and `pnpm articles:hash POL-0001 --write`.
-3. **Second step, on the text:** the same reviewer reopens the sources and tries to disprove
-   it. It sends **one list** of findings by severity (serious, to fix, minor), each with the
-   place, the problem and the source, and rewrites as little as possible.
-4. The author answers every finding once. After the last fix, `pnpm articles:hash POL-0001`
-   prints the fingerprint of the exact content. The verifier checks the changed parts, fills
-   in the block and sets `review.status: ai_verified`:
+1. **Register first, before the text.** The verifier reads the coverage map and the register,
+   says what is missing, reopens the rows behind verdicts, key figures and totals, and fills
+   in `check`. An error costs one row here, and every sentence that repeats it later.
+2. **Self-check.** The author finishes both languages, runs `pnpm articles:hash POL-0001 --write`
+   and `pnpm policy:check POL-0001 --ledger <file>`, and settles every line it prints.
+3. **Full check, once, on all the text.** The verifier compares every sentence with its row,
+   reopens the rows still without `check` and tries to disprove the verdicts. It sends **one
+   list**. With `--verified` the script refuses a register with rows nobody checked: the limits
+   name those that were `blocked`.
+4. **Answer, once.** For each finding the author opens the page before accepting or refusing it,
+   writes the correction in its own words and brings it to every place that repeats the claim.
+   Whoever passes the list on does not decide the findings.
+5. **Recheck only what changed.** `pnpm policy:check POL-0001 --since <commit checked>` lists
+   the changed parts and the unchanged ones that repeat their figures. The verifier reads
+   those, the parts that state the same conclusion in words, and the sources they rest on. A new
+   measure, or a verdict on new evidence, is checked in full with everything that cites it.
+6. **Sign.** `pnpm articles:hash POL-0001` prints the fingerprint. The verifier fills in the
+   block, with the commits of the full check and of the recheck in `basis`, and sets
+   `review.status: ai_verified`.
+
+### What blocks
+
+| Blocks the release | Does not block |
+| --- | --- |
+| A verdict the evidence does not support | A clearer wording |
+| A false or unsupported statement, or a figure with the wrong value, year or scope, wherever it is | More context that changes no reading |
+| Contrary evidence known and left out | A reference to add where the source is already in the same card |
+| A missing aspect that changes the answer | A different editorial choice, equally supported |
+
+Each finding gives the place, what the text says, what the source says with page and passage,
+and whether it blocks. It does **not** propose the new sentence: the verifier would be checking
+its own words. What does not block is answered in the same pass and never opens another one.
+
+### When the recheck still fails
+
+There is no third rewrite. **The failed claim is cut** in both languages wherever it appears, or
+reduced to what the source literally says, and the verifier confirms the cut in the same run.
+The verifier may delete the sentence itself, because deleting adds no text, but never a caveat.
+If a verdict does not stand on what remains, its measure goes back to research or leaves the
+dossier, and the limits say so. If the main answer falls, the dossier stays a draft. A cap on
+rounds never makes a doubtful claim publishable, and no step waits for a human signature.
+
+### The block
 
 ```yaml
   verification:
@@ -248,14 +306,15 @@ error: a wrong verdict, a wrong key figure, a missing aspect that changes the an
     verifier: "<provider>/<model>"          # anthropic, google or openai
     date: "2027-01-03"
     fingerprint: "<64 hex characters>"
-    basis: "Fonti riaperte e controlli fatti"
+    basis: "Fonti riaperte e controlli fatti, con i commit letti"
     limits: "Che cosa non è stato possibile verificare"
 ```
 
 Any later change of a word, a figure or a reference changes the fingerprint and
 withdraws the dossier until a new verification. An update of a published dossier also
-needs a new `updated` date. The fingerprint proves which text was verified, not that
-the verifier was right or really ran: never write a verification that did not happen.
+needs a new `updated` date, and follows steps 4 to 6 from the last commit verified. The
+fingerprint proves which text was verified, not that the verifier was right or really ran:
+never write a verification that did not happen.
 
 ### Who wrote what
 
@@ -271,7 +330,9 @@ checked the part. This comes on top of the verification above, which stays requi
 ### Where to spend effort
 
 High effort for research, verdicts and the review of both. Lower effort, or a smaller model,
-for translation, formatting, hashes and mechanical checks.
+for translation, formatting, hashes and mechanical checks. The full `pnpm check`, the build and
+the look at the pages run before the full check and after the signature. In between, a
+correction of words needs only `pnpm validate:articles` and `pnpm policy:check`.
 
 ## Topics the maintainer has in mind
 
