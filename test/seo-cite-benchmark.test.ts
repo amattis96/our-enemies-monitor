@@ -227,6 +227,28 @@ describe("PK-20: check-seo & SEO helpers", () => {
     );
   });
 
+  it("blocks a build that holds a withheld article or announces it", () => {
+    const found = (rel: string, text = "") => {
+      const dist = makeTempDist();
+      setupBaselineDist(dist);
+      writeDistFile(dist, rel, text);
+      return auditSeoDist({ distDir: dist, withheldArticles: ["POL-0001"] })
+        .errors.filter((e) => e.code === "withheld_article")
+        .map((e) => e.location);
+    };
+    for (const rel of [
+      "articles/POL-0001/index.html",
+      "en/preview/POL-0001/index.html",
+      "articles/POL-0001.en.md",
+      "articles/POL-0001-figure-1.it.csv",
+      "og/POL-0001.jpg",
+    ])
+      expect(found(rel)).toEqual([rel]);
+    expect(found("sitemap-9.xml", "<loc>https://x/articles/POL-0001/</loc>")).toHaveLength(1);
+    expect(found("articles/POL-00012.it.md")).toEqual([]);
+    expect(found("notes.txt", "POL-0001")).toEqual([]);
+  });
+
   it("checks the decompressed search index, not its compressed bytes", () => {
     const pagefind = (payload: string) => gzipSync(`pagefind_dcd${payload}`);
     const fragment = (url: string, content: string) =>

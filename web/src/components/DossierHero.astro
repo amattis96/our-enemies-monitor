@@ -1,6 +1,7 @@
 ---
 import type { Article, Language } from "../../../src/model/index.ts";
 import { POLICY_TEXT, policyNotice } from "../../../src/site/articles.ts";
+import type { ArticleCover } from "../../../src/site/cover-choice.ts";
 import { ui } from "../../../src/site/i18n.ts";
 import { href } from "../lib/links.ts";
 import Cover from "./Cover.astro";
@@ -14,8 +15,10 @@ interface Props {
   article: Article;
   lang: Language;
   minutes: number;
+  detailMinutes: number;
+  cover?: ArticleCover | undefined;
 }
-const { article, lang, minutes } = Astro.props;
+const { article, lang, minutes, detailMinutes, cover } = Astro.props;
 const t = POLICY_TEXT[lang];
 const notice = article.review.status === "ai_verified" ? policyNotice(article, lang) : "";
 ---
@@ -34,10 +37,11 @@ const notice = article.review.status === "ai_verified" ? policyNotice(article, l
       <span><DateRange start={article.date} lang={lang} /></span>
       {article.updated && <span>{t.updated} <DateRange start={article.updated} lang={lang} /></span>}
       <span>{minutes} {t.minutes}</span>
+      {detailMinutes > 0 && <span>+ {detailMinutes} {t.details}</span>}
     </p>
     <slot />
   </div>
-  <Cover article={article} class="dossier-cover" />
+  <Cover article={article} class="dossier-cover" cover={cover} />
   {notice && (
     <p class="dossier-verified" role="note">
       <Icon name="nav-methodology" />

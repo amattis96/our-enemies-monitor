@@ -198,7 +198,7 @@ describe("PK-19 disposition audit & page contracts", () => {
     expect(entitiesIndex).toContain("data-alpha");
 
     const articlePage = readFileSync(
-      resolve(root, "web/src/pages/[...lang]/articles/[id].astro"),
+      resolve(root, "web/src/components/ArticlePage.astro"),
       "utf-8",
     );
     expect(articlePage).toContain("dossier-rail");

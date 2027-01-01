@@ -187,6 +187,9 @@ importers:
       astro:
         specifier: 7.4.2
         version: 7.4.2(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
+      circle-flags:
+        specifier: 2.9.0
+        version: 2.9.0
       csv-parse:
         specifier: 7.0.3
         version: 7.0.3
@@ -1361,6 +1364,9 @@ packages:
   ci-info@4.4.0:
     resolution: {integrity: sha512-77PSwercCZU2Fc4sX94eF8k8Pxte6JAwL4/ICZLFjJLqegs7kCuAsqqj/70NQF6TvDpgFjkubQB2FW2ZZddvQg==}
     engines: {node: '>=8'}
+
+  circle-flags@2.9.0:
+    resolution: {integrity: sha512-DkZHdC/sckHkshIjSFgoTY8Rqv9BcS8ix4pdFKv4mSzIJlhdqFaNieNTskuD8JDv5KH3edO4XVg2XrWab/QtQQ==}
 
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
@@ -3306,6 +3312,8 @@ snapshots:
       readdirp: 5.1.1
 
   ci-info@4.4.0: {}
+
+  circle-flags@2.9.0: {}
 
   clsx@2.1.1: {}
 
