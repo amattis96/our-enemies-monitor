@@ -803,7 +803,7 @@ const labels = {
   .atlas-events li {
     padding: 0;
   }
-  .atlas-panel :global(.atlas-event) {
+  .atlas-panel .atlas-event {
     display: grid;
     gap: 0.1rem;
     margin: 0 calc(-1 * var(--space-2));
@@ -811,7 +811,7 @@ const labels = {
     border-radius: var(--radius-1);
     line-height: 1.4;
   }
-  .atlas-panel :global(.atlas-event:hover) {
+  .atlas-panel .atlas-event:hover {
     background: var(--paper-sunken);
   }
   .atlas-place {
@@ -822,7 +822,7 @@ const labels = {
     margin-top: var(--space-4);
   }
   /* The address of a country (#IT) opens the panel; the tile only marks itself. */
-  .atlas-countries li:target :global(.card) {
+  .atlas-countries li:target .card {
     border-color: var(--ink);
   }
 </style>
