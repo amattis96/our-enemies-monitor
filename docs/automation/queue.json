@@ -471,7 +471,7 @@
         "timeline/": "verified"
       },
       "severity": "ok",
-      "sha": "921af0ecfda73a7bd018863110ea5831a2aa8653",
+      "sha": "2e2f258cecdf9b6432864451768100e2e6579329",
       "since": 1798824803,
       "status": "public_verified"
     },
@@ -634,6 +634,12 @@
       "severity": "ok",
       "since": 1798677538,
       "status": "superseded"
+    },
+    "deploy:2e2f258cecdf9b6432864451768100e2e6579329": {
+      "run": 53210161796,
+      "severity": "ok",
+      "since": 1798843063,
+      "status": "deployed"
     },
     "deploy:2e30e302a3cbc69eae90418506397a89ec18374d": {
       "severity": "ok",
@@ -1016,10 +1022,9 @@
       "status": "superseded"
     },
     "deploy:921af0ecfda73a7bd018863110ea5831a2aa8653": {
-      "run": 53197002317,
       "severity": "ok",
-      "since": 1798836436,
-      "status": "deployed"
+      "since": 1798843063,
+      "status": "superseded"
     },
     "deploy:924fb22acab0310f9bf3d23041acbe29b925cba9": {
       "severity": "ok",
@@ -2476,6 +2481,11 @@
       "since": 1798677538,
       "status": "superseded"
     },
+    "proof:2e2f258cecdf9b6432864451768100e2e6579329": {
+      "severity": "ok",
+      "since": 1798843063,
+      "status": "available"
+    },
     "proof:2e30e302a3cbc69eae90418506397a89ec18374d": {
       "severity": "ok",
       "since": 1798371331,
@@ -2858,8 +2868,8 @@
     },
     "proof:921af0ecfda73a7bd018863110ea5831a2aa8653": {
       "severity": "ok",
-      "since": 1798836436,
-      "status": "available"
+      "since": 1798843063,
+      "status": "superseded"
     },
     "proof:924fb22acab0310f9bf3d23041acbe29b925cba9": {
       "severity": "ok",
@@ -5161,6 +5171,14 @@
       "since": 1798703179,
       "status": "superseded"
     },
+    "sync:318:2e2f258cecdf9b6432864451768100e2e6579329:91ced6840253dc50f0888f14f56954cdfcc644d7": {
+      "behind": 46,
+      "head": "91ced6840253dc50f0888f14f56954cdfcc644d7",
+      "pr": 318,
+      "severity": "pending",
+      "since": 1798843063,
+      "status": "behind"
+    },
     "sync:318:3b5d23bd4f81a50523a80398b820791eaa5e79ae:91ced6840253dc50f0888f14f56954cdfcc644d7": {
       "severity": "ok",
       "since": 1798836436,
@@ -5237,12 +5255,9 @@
       "status": "superseded"
     },
     "sync:318:921af0ecfda73a7bd018863110ea5831a2aa8653:91ced6840253dc50f0888f14f56954cdfcc644d7": {
-      "behind": 45,
-      "head": "91ced6840253dc50f0888f14f56954cdfcc644d7",
-      "pr": 318,
-      "severity": "pending",
-      "since": 1798836436,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798843063,
+      "status": "superseded"
     },
     "sync:318:929a9fc25b908375e019e67565bb4554d1bee6c8:91ced6840253dc50f0888f14f56954cdfcc644d7": {
       "severity": "ok",
@@ -5394,6 +5409,14 @@
       "since": 1798703179,
       "status": "superseded"
     },
+    "sync:320:2e2f258cecdf9b6432864451768100e2e6579329:e11e81e668094afaf1cf67ea375e624da18ee6e3": {
+      "behind": 46,
+      "head": "e11e81e668094afaf1cf67ea375e624da18ee6e3",
+      "pr": 320,
+      "severity": "pending",
+      "since": 1798843063,
+      "status": "behind"
+    },
     "sync:320:3b5d23bd4f81a50523a80398b820791eaa5e79ae:e11e81e668094afaf1cf67ea375e624da18ee6e3": {
       "severity": "ok",
       "since": 1798836436,
@@ -5470,12 +5493,9 @@
       "status": "superseded"
     },
     "sync:320:921af0ecfda73a7bd018863110ea5831a2aa8653:e11e81e668094afaf1cf67ea375e624da18ee6e3": {
-      "behind": 45,
-      "head": "e11e81e668094afaf1cf67ea375e624da18ee6e3",
-      "pr": 320,
-      "severity": "pending",
-      "since": 1798836436,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798843063,
+      "status": "superseded"
     },
     "sync:320:929a9fc25b908375e019e67565bb4554d1bee6c8:e11e81e668094afaf1cf67ea375e624da18ee6e3": {
       "severity": "ok",
@@ -5921,68 +5941,68 @@
   "status": {
     "blocks": [
       {
-        "hours": 209,
+        "hours": 211,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 186,
+        "hours": 187,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 45,
+        "hours": 47,
         "item": "A:2026-12-30",
         "reason": "",
         "status": "partial"
       },
       {
-        "hours": 45,
+        "hours": 47,
         "item": "ART-0016",
         "reason": "",
         "status": "B2_missing_PR"
       },
       {
-        "hours": 37,
+        "hours": 39,
         "item": "pr:320",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 37,
+        "hours": 39,
         "item": "pr:318",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 17,
+        "hours": 18,
         "item": "A:2026-12-31",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 17,
+        "hours": 18,
         "item": "A:2027-01-01",
         "reason": "",
         "status": "ready"
       },
       {
-        "hours": 8,
+        "hours": 10,
         "item": "ART-0127",
         "reason": "",
         "status": "B2_missing_branch"
       },
       {
         "hours": 0,
-        "item": "sync:320:921af0ecfda73a7bd018863110ea5831a2aa8653:e11e81e668094afaf1cf67ea375e624da18ee6e3",
+        "item": "sync:320:2e2f258cecdf9b6432864451768100e2e6579329:e11e81e668094afaf1cf67ea375e624da18ee6e3",
         "reason": "",
         "status": "behind"
       },
       {
         "hours": 0,
-        "item": "sync:318:921af0ecfda73a7bd018863110ea5831a2aa8653:91ced6840253dc50f0888f14f56954cdfcc644d7",
+        "item": "sync:318:2e2f258cecdf9b6432864451768100e2e6579329:91ced6840253dc50f0888f14f56954cdfcc644d7",
         "reason": "",
         "status": "behind"
       }
@@ -6106,7 +6126,7 @@
     "last_source_imported": "S52",
     "published_events": 58,
     "site": {
-      "commit": "921af0ecfda73a7bd018863110ea5831a2aa8653",
+      "commit": "2e2f258cecdf9b6432864451768100e2e6579329",
       "status": "public_verified"
     },
     "sources_waiting": [],
