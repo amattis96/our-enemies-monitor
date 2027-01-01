@@ -137,9 +137,14 @@ const SUBJECTS = {
   },
   money: {
     names:
-      "a7\\b|pagament|prestit|finanziament|fondi\\b|crypto|criptovalut|stablecoin|token|miliard[oi] (?:di euro )?(?:per|all)|corruzion|pension|cuneo fiscale|legge di bilancio|manovra di bilancio|spesa pubblica|sussid",
+      "a7\\b|pagament|prestit|finanziament|fondi\\b|crypto|criptovalut|stablecoin|token|miliard[oi] (?:di euro )?(?:per|all)|corruzion",
     suggests: "miliard|milion[ei]",
     themes: ["finance_sanctions"],
+  },
+  pensions: { names: "pension|previdenz(?:a|ial)|quota 10[0-4]\\b", suggests: "contributiv" },
+  budget: {
+    names:
+      "legge di bilancio|manovra (?:di bilancio|economica|finanziaria|italiana)|cuneo fiscale|spesa pubblica|conti pubblici|sussid|debito pubblico",
   },
   banks: {
     names: "banc(?:a|he)\\b|bancari|euro digitale|rublo|swift\\b|inflazion|contant[ei]\\b|bce\\b",

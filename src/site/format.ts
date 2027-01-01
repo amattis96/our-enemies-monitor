@@ -1,5 +1,6 @@
 /** Display formatting and labels per language. Pure functions shared by pages and islands. */
 import type {
+  ContributionRole,
   Language,
   LocalizedText,
   Measure,
@@ -160,17 +161,25 @@ export function releaseActors(record: {
   };
 }
 
+/** "Provider (model)" of a name such as `openai/gpt-5`, or the name as it is. */
+export function modelLabel(text: string): string {
+  const actor = parseActor(text);
+  return actor ? actorLabel(actor) : text;
+}
+
 /** Who wrote and who verified a policy dossier, by their real names. */
 export function verificationActors({ author, verifier }: PolicyVerification): Labels {
-  const name = (text: string) => {
-    const actor = parseActor(text);
-    return actor ? actorLabel(actor) : text;
-  };
   return {
-    it: `Scritto da ${name(author)}. Verificato da ${name(verifier)}.`,
-    en: `Written by ${name(author)}. Verified by ${name(verifier)}.`,
+    it: `Scritto da ${modelLabel(author)}. Verificato da ${modelLabel(verifier)}.`,
+    en: `Written by ${modelLabel(author)}. Verified by ${modelLabel(verifier)}.`,
   };
 }
+
+export const CONTRIBUTION_ROLE_LABELS = {
+  wrote: { it: "Ha scritto", en: "Wrote" },
+  reviewed: { it: "Ha controllato", en: "Reviewed" },
+  added: { it: "Ha aggiunto in revisione", en: "Added in review" },
+} satisfies Record<ContributionRole, Labels>;
 
 export const TRANSLATION_STATUS_LABELS = {
   machine: { it: "traduzione automatica non rivista", en: "unreviewed machine translation" },

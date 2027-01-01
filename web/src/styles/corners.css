@@ -24,7 +24,7 @@
     .btn,
     dialog.palette,
     .seg,
-    .card:not(pre, .card-test),
+    .card:not(pre, .card-test, .table-wrap),
     .tl-item:not(.is-pending),
     .limits,
     .lab-card,
@@ -68,7 +68,7 @@
     .atlas-zoom button,
     .btn,
     .seg,
-    .card:not(pre, .card-test),
+    .card:not(pre, .card-test, .table-wrap),
     .tl-item:not(.is-pending),
     .limits,
     .lab-card,
@@ -108,7 +108,7 @@
     .btn,
     dialog.palette,
     .seg,
-    .card:not(pre, .card-test),
+    .card:not(pre, .card-test, .table-wrap),
     .tl-item:not(.is-pending),
     .limits,
     .lab-card,
@@ -141,7 +141,7 @@
     .btn,
     dialog.palette,
     .seg,
-    .card:not(pre, .card-test),
+    .card:not(pre, .card-test, .table-wrap),
     .tl-item:not(.is-pending),
     .limits,
     .lab-card,
@@ -172,7 +172,7 @@
     .btn,
     dialog.palette,
     .seg,
-    .card:not(pre, .card-test),
+    .card:not(pre, .card-test, .table-wrap),
     .tl-item:not(.is-pending),
     .limits,
     .lab-card,
@@ -219,7 +219,7 @@
     .btn,
     dialog.palette,
     .seg,
-    .card:not(pre, .card-test),
+    .card:not(pre, .card-test, .table-wrap),
     .tl-item:not(.is-pending),
     .limits,
     .lab-card,
@@ -255,7 +255,7 @@
     .btn,
     dialog.palette,
     .seg,
-    .card:not(pre, .card-test),
+    .card:not(pre, .card-test, .table-wrap),
     .tl-item:not(.is-pending),
     .limits,
     .lab-card,
@@ -299,7 +299,7 @@
   .why-status {
     --sq-r: 6px;
   }
-  .card:not(pre, .card-test),
+  .card:not(pre, .card-test, .table-wrap),
   .tl-item:not(.is-pending),
   .limits,
   .lab-card,
@@ -368,8 +368,16 @@
     -webkit-mask-box-image-repeat: stretch;
     -webkit-mask-box-image-width: 16px;
   }
+  /* The opening of a dossier clips its cover: a second mask would cut the corners. */
+  .dossier-hero .dossier-cover {
+    -webkit-mask-box-image-source: none;
+  }
+  /* A box without its own frame has no layers. With `border: 0` the border colour
+     falls back to the ink, and ::before would draw it as a thick dark ring. */
   .card .rows::before,
-  .card .rows::after {
+  .card .rows::after,
+  .detail-body > .card::before,
+  .detail-body > .card::after {
     content: none;
   }
   /* Inputs have no pseudo-elements: the whole frame is an image. */
