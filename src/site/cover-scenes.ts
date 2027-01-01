@@ -22,14 +22,20 @@ import {
   type Camera,
   camera,
   cone,
+  drawn,
   drum,
+  laid,
+  lathe,
   type Piece,
   patch,
   pipe,
   rod,
+  sheet,
   solids,
+  strip,
   trace,
   type Vec,
+  weld,
 } from "./cover-solid.ts";
 
 /**
@@ -69,16 +75,12 @@ const shadow = (view: Camera, x: number, z: number, r: number, y = 0): CoverShap
   ),
   opacity: 0.13,
 });
-const circle = (at: Vec, r: number, view: Camera, axis: "x" | "y" | "z" = "y", sides = 40) =>
-  patch(
-    range(sides).map((i): Vec => {
-      const [c, s] = [r * Math.cos((i * TURN) / sides), r * Math.sin((i * TURN) / sides)];
-      if (axis === "x") return [at[0], at[1] + c, at[2] + s];
-      if (axis === "y") return [at[0] + c, at[1], at[2] + s];
-      return [at[0] + c, at[1] + s, at[2]];
-    }),
-    view,
-  );
+/** A closed circle in space, or a part of it. */
+const circle = (at: Vec, r: number, from = 0, to = TURN, sides = 40): Vec[] =>
+  range(sides + 1).map((i) => {
+    const t = from + ((to - from) * i) / sides;
+    return [at[0] + r * Math.cos(t), at[1], at[2] + r * Math.sin(t)];
+  });
 const pick = (random: Random, count: number) => Math.min(count - 1, Math.floor(random(0, count)));
 
 /** Coins piled one on the other, each a little out of line. */
@@ -86,7 +88,7 @@ const coins = (random: Random, [x, z]: Point, count: number, r = 0.5, accent = f
   range(count).map((i) =>
     drum(
       [x + random(-0.04, 0.04), 0.09 + i * 0.18, z + random(-0.04, 0.04)],
-      [r, r, 0.15],
+      [r, r, 0.18],
       { tone: i % 2 ? 0.3 : 0.55, accent },
       undefined,
       22,
@@ -99,28 +101,27 @@ export const NEW_SCENES = {
   pensions: (random, behind) => {
     const view = camera([random(-1.6, 1.6), 3.7, 11.5], [0, 1.75, 0], 27);
     const left = random(0.35, 0.6);
-    // Half of the outline of the glass, from the neck to a plate.
+    const middle = 2;
     const radius = (h: number) =>
       0.09 + 1.02 * Math.sin((Math.min(1, h / 1.2) * Math.PI) / 2) ** 1.5;
+    /** The outline of the glass between two heights, or a little inside it. */
+    const bulb = (from: number, to: number, gap = 0): Point[] =>
+      range(33).map((i) => {
+        const y = from + ((to - from) * i) / 32;
+        return [radius(Math.abs(y - middle)) - gap, y];
+      });
+    const posts = [
+      [-1.05, -0.82],
+      [1.05, -0.82],
+      [-1.24, 0.5],
+      [1.24, 0.5],
+    ].map(([x = 0, z = 0]) => rod([x, 0.3, z], [x, 3.7, z], 0.085, { tone: 0.7 }));
+    const peak = 0.42 + (1.25 - left) * 0.95;
+    const heap = range(8).map((i): Point => {
+      const r = 1 - i / 7;
+      return [r * 1.05, 0.42 + (peak - 0.42) * (1 - r ** 1.4)];
+    });
     const side = new Vector3(view.at.z, 0, -view.at.x).normalize();
-    const at = (r: number, y: number): Vec => [side.x * r, y, side.z * r];
-    const middle = 2;
-    const bulb = (from: number, to: number): Vec[] => {
-      const steps = range(33).map((i) => from + ((to - from) * i) / 32);
-      return [
-        ...steps.map((y) => at(-radius(Math.abs(y - middle)), y)),
-        ...steps.reverse().map((y) => at(radius(Math.abs(y - middle)), y)),
-      ];
-    };
-    const posts = range(3).map((i) => {
-      const a = 0.5 + (i * TURN) / 3;
-      const [x, z] = [1.32 * Math.cos(a), 1.32 * Math.sin(a)];
-      return { z, piece: rod([x, 0.3, z], [x, 3.7, z], 0.085, { tone: 0.7 }) };
-    });
-    const heap = range(15).map((i): Vec => {
-      const r = -1 + i / 7;
-      return at(r * 1.05, 0.42 + (1.25 - left) * (1 - Math.abs(r) ** 1.4) * 0.95);
-    });
     const piles: [Point, number][] = [
       [[-3.5, -0.7], 9],
       [[-2.45, -1.2], 6],
@@ -132,40 +133,43 @@ export const NEW_SCENES = {
     const spare = pick(random, 2);
     return [
       ...(behind ?? ruled),
-      ...solids([block([0, -0.12, 0], [9.6, 0.2, 4.4], { tone: 0.15 })], view),
       ...solids(
         [
+          block([0, -0.1, 0], [9.6, 0.2, 4.4], { tone: 0.15 }),
           ...piles.flatMap(([spot, count], i) => coins(random, spot, count + ((i + spare) % 2))),
-          drum([0, 0.2, 0], [1.6, 1.6, 0.26], { tone: 0.75, bold: true }, undefined, 36),
-          ...posts.filter(({ z }) => z <= 0).map(({ piece }) => piece),
-        ],
-        view,
-      ),
-      { d: patch(bulb(0.38, 3.62), view), opacity: 1, ground: true },
-      { d: patch(bulb(0.38, 3.62), view), opacity: 0.1 },
-      { d: patch(bulb(2, 2 + 1.5 * left), view), opacity: 0.9, accent: true },
-      { d: patch([...heap, at(1.05, 0.38), at(-1.05, 0.38)], view), opacity: 0.9, accent: true },
-      { d: trace([at(0, middle), at(0, 0.6)], view), opacity: 1, stroke: LINE, accent: true },
-      { d: patch(bulb(0.38, 3.62), view), opacity: 1, stroke: LINE },
-      // The light on the glass.
-      hair(
-        [0.72, 0.84]
-          .map((k) =>
-            trace(
-              range(9).map((i) => {
-                const y = 2.5 + i * 0.12;
-                return at(-radius(y - middle) * k, y);
-              }),
-              view,
-            ),
-          )
-          .join(""),
-        0.7,
-      ),
-      ...solids(
-        [
-          ...posts.filter(({ z }) => z > 0).map(({ piece }) => piece),
+          drum([0, 0.165, 0], [1.6, 1.6, 0.33], { tone: 0.75, bold: true }, undefined, 36),
+          ...posts,
           drum([0, 3.8, 0], [1.6, 1.6, 0.26], { tone: 0.6, bold: true }, undefined, 36),
+          ...lathe([0, 0], bulb(0.33, 3.67), { clear: true, bold: true }, 36),
+          ...lathe(
+            [0, 0],
+            bulb(middle, middle + 1.5 * left, 0.05),
+            { accent: true, tone: 0.6 },
+            36,
+          ),
+          ...lathe([0, 0], [[1.05, 0.33], ...heap], { accent: true, tone: 0.6 }, 36),
+          drawn(
+            [
+              [
+                [0, middle, 0],
+                [0, peak, 0],
+              ],
+            ],
+            1,
+            { stroke: LINE, accent: true },
+          ),
+          // The light on the glass.
+          drawn(
+            [0.72, 0.84].map((k) =>
+              range(9).map((i): Vec => {
+                const y = 2.5 + i * 0.12;
+                const r = -radius(y - middle) * k;
+                return [side.x * r, y, side.z * r];
+              }),
+            ),
+            0.7,
+            { clear: true },
+          ),
         ],
         view,
       ),
@@ -182,35 +186,32 @@ export const NEW_SCENES = {
     ];
     return [
       ...(behind ?? ruled),
-      ...solids([block([0, -0.12, 0], [10, 0.2, 4.6], { tone: 0.15 })], view),
-      ...solids([block([-1, 1.35, 0], [4.7, 2.7, 1.25], { tone: 0.5, bold: true })], view),
       ...solids(
         [
+          block([0, -0.1, 0], [10, 0.2, 4.6], { tone: 0.15 }),
+          block([-1, 1.35, 0], [4.7, 2.7, 1.25], { tone: 0.5, bold: true }),
           ...pipe(
             [
-              [-1.85, 2.7, 0],
+              [-1.85, 2.6, 0],
               [-1.8, 3.2, 0],
               [-1.55, 3.42, 0],
               [-0.45, 3.42, 0],
               [-0.2, 3.2, 0],
-              [-0.15, 2.7, 0],
+              [-0.15, 2.6, 0],
             ],
             0.12,
             { tone: 0.85 },
           ),
+          // The flap, its two straps and their buckles, each in front of the one before.
+          block([-1, 2.1, 0.66], [4.7, 1.2, 0.08], { tone: 0.3, bold: true }),
+          ...[-2.35, 0.35].flatMap((x) => [
+            block([x, 1.75, 0.73], [0.34, 1.9, 0.07], { tone: 0.8 }),
+            block([x, 1.35, 0.8], [0.56, 0.4, 0.08], { tone: 0.15, bold: true }),
+          ]),
+          ...piles.flatMap(([spot, count], i) =>
+            coins(random, spot, count + (i === more ? 1 : 0), 0.48, i === 0),
+          ),
         ],
-        view,
-      ),
-      // The flap, its two straps and their buckles, each in front of the one before.
-      ...solids([block([-1, 2.1, 0.66], [4.7, 1.2, 0.08], { tone: 0.3, bold: true })], view),
-      ...[-2.35, 0.35].flatMap((x) => [
-        ...solids([block([x, 1.75, 0.74], [0.34, 1.9, 0.07], { tone: 0.8 })], view),
-        ...solids([block([x, 1.35, 0.82], [0.56, 0.4, 0.08], { tone: 0.15, bold: true })], view),
-      ]),
-      ...solids(
-        piles.flatMap(([spot, count], i) =>
-          coins(random, spot, count + (i === more ? 1 : 0), 0.48, i === 0),
-        ),
         view,
       ),
     ];
@@ -232,6 +233,7 @@ export const NEW_SCENES = {
       ...arms.flatMap(([x, z]) => [
         rod([x * 0.4, 0.05, z * 0.6], [x * 2.1, 0.15, z * 1.6], 0.09, { tone: 0.5 }),
         drum([x * 2.1, 0.22, z * 1.6], [0.2, 0.24, 0.42], { tone: 0.75 }),
+        drum([x * 2.1, 0.47, z * 1.6], [0.06, 0.06, 0.1], { tone: 0.9 }),
       ]),
     ];
     return [
@@ -245,27 +247,34 @@ export const NEW_SCENES = {
           0.36,
         ),
       ]),
-      ...solids(pieces, view),
-      ...arms.flatMap(([x, z], i): CoverShape[] => {
-        const at: Vec = [x * 2.1, 0.5, z * 1.6];
-        const accent = i === marked;
-        return [
-          { d: circle(at, 1.28, view), opacity: accent ? 0.4 : 0.14, accent },
-          hair([1.28, 1.2, 0.86, 0.5].map((r) => circle(at, r, view)).join(""), 0.85, accent),
-          {
-            d: trace(
-              [
-                [at[0] - 1.18 * Math.cos(i), at[1], at[2] - 1.18 * Math.sin(i)],
-                [at[0] + 1.18 * Math.cos(i), at[1], at[2] + 1.18 * Math.sin(i)],
-              ],
-              view,
-            ),
-            opacity: 1,
-            stroke: MARK,
-            accent,
-          },
-        ];
-      }),
+      ...solids(
+        [
+          ...pieces,
+          ...arms.flatMap(([x, z], i) => {
+            const at: Vec = [x * 2.1, 0.5, z * 1.6];
+            const accent = i === marked;
+            return [
+              laid([circle(at, 1.28)], accent ? 0.4 : 0.14, { accent, clear: true }),
+              drawn(
+                [1.28, 1.2, 0.86, 0.5].map((r) => circle(at, r)),
+                0.85,
+                { accent, clear: true },
+              ),
+              drawn(
+                [
+                  [
+                    [at[0] - 1.18 * Math.cos(i), at[1], at[2] - 1.18 * Math.sin(i)],
+                    [at[0] + 1.18 * Math.cos(i), at[1], at[2] + 1.18 * Math.sin(i)],
+                  ],
+                ],
+                1,
+                { stroke: MARK, accent, clear: true },
+              ),
+            ];
+          }),
+        ],
+        view,
+      ),
     ];
   },
   /** Shells in a tray, one apart. */
@@ -277,6 +286,8 @@ export const NEW_SCENES = {
       const accent = i === marked;
       const y = accent ? 0.55 : 0;
       return [
+        // The one apart stands on a foot of its own.
+        ...(accent ? [drum([x, y / 2, z], [0.46, 0.46, y], { tone: 0.6 }, undefined, 16)] : []),
         drum([x, y + 0.5, z], [0.4, 0.4, 1], { accent, tone: 0.45 }, undefined, 16),
         drum([x, y + 1.05, z], [0.43, 0.43, 0.1], { accent, tone: 0.8 }, undefined, 16),
         drum([x, y + 1.32, z], [0.36, 0.4, 0.44], { accent, tone: 0.3 }, undefined, 16),
@@ -286,8 +297,7 @@ export const NEW_SCENES = {
     });
     return [
       ...(behind ?? ruled),
-      ...solids([block([0, -0.22, 0], [7.4, 0.3, 4.2], { tone: 0.2 })], view),
-      ...solids(pieces, view),
+      ...solids([block([0, -0.15, 0], [7.4, 0.3, 4.2], { tone: 0.2 }), ...pieces], view),
     ];
   },
   /** A column that rises and thins out. */
@@ -429,6 +439,20 @@ export const NEW_SCENES = {
         out,
       };
     });
+    // Those that left never run into another one: each takes the nearest free place beside its own.
+    const still = cells.filter(({ out }) => !out);
+    for (const cell of cells.filter(({ out }) => out)) {
+      const [x, y, z] = cell.at;
+      const places = range(90).map((i): Vec => {
+        const r = 0.02 * i;
+        return [x + r / 3, y + r * Math.cos(i * 2.4), z + r * Math.sin(i * 2.4)];
+      });
+      const free = ([px, py, pz]: Vec) =>
+        Math.abs(py) < 1.75 &&
+        !still.some(({ at }) => Math.hypot(at[0] - px, at[1] - py, at[2] - pz) < 0.88);
+      cell.at = places.find(free) ?? cell.at;
+      still.push(cell);
+    }
     return [
       ...(behind ?? ruled),
       ...solids(
@@ -570,15 +594,22 @@ export const NEW_SCENES = {
   /** A pile of printed sheets. */
   press: (random, behind) => {
     const view = camera([random(-3, -1), 5.6, 7.4], [0, 0.7, 0], 29);
-    const pile = range(13).map((i) => ({ y: i * 0.135, a: i === 12 ? 0.12 : random(-0.2, 0.2) }));
-    const top = 13 * 0.135 - 0.06;
+    const pile = range(13).map((i) => ({
+      y: (i + 0.5) * 0.135,
+      a: i === 12 ? 0.12 : random(-0.2, 0.2),
+    }));
+    const top = 13 * 0.135;
     const on = (u: number, v: number): Vec => {
       const a = 0.12;
       return [u * Math.cos(a) + v * Math.sin(a), top, -u * Math.sin(a) + v * Math.cos(a)];
     };
     const marked = pick(random, 3);
-    const cut = (u: number, v: number, w: number, h: number) =>
-      patch([on(u, v), on(u + w, v), on(u + w, v + h), on(u, v + h)], view);
+    const cut = (u: number, v: number, w: number, h: number) => [
+      on(u, v),
+      on(u + w, v),
+      on(u + w, v + h),
+      on(u, v + h),
+    ];
     const columns = range(4).flatMap((c) =>
       range(17).map((r) => cut(-1.9 + c * 0.98, -0.42 + r * 0.115, r % 6 === 5 ? 0.5 : 0.84, 0.04)),
     );
@@ -586,20 +617,22 @@ export const NEW_SCENES = {
       ...(behind ?? ruled),
       shadow(view, 0.1, 0.1, 3.1),
       ...solids(
-        pile.map(({ y, a }, i) =>
-          block(
-            [0, y, 0],
-            [4.3, 0.115, 3.2],
-            { tone: i === 5 + marked ? 0.6 : 0.2, accent: i === 5 + marked },
-            [0, a, 0],
+        [
+          ...pile.map(({ y, a }, i) =>
+            block(
+              [0, y, 0],
+              [4.3, 0.135, 3.2],
+              { tone: i === 5 + marked ? 0.6 : 0.2, accent: i === 5 + marked },
+              [0, a, 0],
+            ),
           ),
-        ),
+          laid([cut(-1.9, -1.4, 3.78, 0.3)], 0.92),
+          laid([cut(-1.9, -0.98, 1.82, 0.42)], 0.45),
+          laid([cut(0.06, -0.98, 1.82, 0.14), cut(0.06, -0.74, 1.5, 0.14)], 0.8),
+          laid(columns, 0.55),
+        ],
         view,
       ),
-      { d: cut(-1.9, -1.4, 3.78, 0.3), opacity: 0.92 },
-      { d: cut(-1.9, -0.98, 1.82, 0.42), opacity: 0.45 },
-      { d: cut(0.06, -0.98, 1.82, 0.14) + cut(0.06, -0.74, 1.5, 0.14), opacity: 0.8 },
-      { d: columns.join(""), opacity: 0.55 },
     ];
   },
   /** A box with a slot and the sheet that goes in. */
@@ -613,60 +646,40 @@ export const NEW_SCENES = {
         [
           block([0, 0.95, 0], [3.4, 1.9, 2.3], { tone: 0.5, bold: true }),
           block([0, 1.98, 0], [3.7, 0.2, 2.6], { tone: 0.3, bold: true }),
-        ],
-        view,
-      ),
-      {
-        d: patch(
-          [
-            [-1, 2.09, -0.1],
-            [1, 2.09, -0.1],
-            [1, 2.09, 0.1],
-            [-1, 2.09, 0.1],
-          ],
-          view,
-        ),
-        opacity: 0.95,
-      },
-      ...solids(
-        [
-          block([0, 2.78, 0], [1.6, 1.4, 0.05], { accent: true, tone: 0.2, bold: true }, [
+          laid(
+            [
+              [
+                [-1, 2.082, -0.1],
+                [1, 2.082, -0.1],
+                [1, 2.082, 0.1],
+                [-1, 2.082, 0.1],
+              ],
+            ],
+            0.95,
+          ),
+          // The sheet goes on below the slot, inside the box.
+          block([0, 2.6, 0], [1.6, 1.4, 0.05], { accent: true, tone: 0.2, bold: true }, [
             0,
             0,
             lean,
           ]),
+          drawn(
+            range(4).map((k): Vec[] => [
+              [-0.52 - lean * (0.9 - k * 0.27), 3.02 - k * 0.27, 0.026],
+              [0.5 - lean * (0.9 - k * 0.27) - (k % 2) * 0.3, 3.02 - k * 0.27, 0.026],
+            ]),
+            0.9,
+            { stroke: MARK, ground: true },
+          ),
+          drawn(
+            range(9).map((i): Vec[] => [
+              [-1.6, 0.2 + i * 0.18, 1.152],
+              [1.6, 0.2 + i * 0.18, 1.152],
+            ]),
+            0.4,
+          ),
         ],
         view,
-      ),
-      {
-        d: range(4)
-          .map((k) =>
-            trace(
-              [
-                [-0.52 - lean * (0.9 - k * 0.27), 3.2 - k * 0.27, 0.04],
-                [0.5 - lean * (0.9 - k * 0.27) - (k % 2) * 0.3, 3.2 - k * 0.27, 0.04],
-              ],
-              view,
-            ),
-          )
-          .join(""),
-        opacity: 0.9,
-        stroke: MARK,
-        ground: true,
-      },
-      hair(
-        range(9)
-          .map((i) =>
-            trace(
-              [
-                [-1.6, 0.2 + i * 0.18, 1.16],
-                [1.6, 0.2 + i * 0.18, 1.16],
-              ],
-              view,
-            ),
-          )
-          .join(""),
-        0.4,
       ),
     ];
   },
@@ -724,9 +737,16 @@ export const NEW_SCENES = {
   /** A gavel on its block. */
   court: (random, behind) => {
     const view = camera([random(2.4, 4), 3.9, 8], [0.35, 0.85, 0], 28);
-    const flat: Vec = [0, 0, Math.PI / 2];
-    const head = (x: number, [a, b, h]: Vec, look = {}) =>
-      drum([x - 0.75, 1.62, 0], [a, b, h], { tone: 0.5, ...look }, flat);
+    // The handle leaves the head at a right angle.
+    const turn = 0.85;
+    const [c, s] = [Math.cos(turn), Math.sin(turn)];
+    const head = (along: number, [a, b, h]: Vec, look = {}) =>
+      drum([-0.75 + along * c, 1.22, -along * s], [a, b, h], { tone: 0.5, ...look }, [
+        0,
+        turn,
+        Math.PI / 2,
+      ]);
+    const on = (out: number): Vec => [-0.75 + out * s, 1.22 - out * 0.2, out * c];
     return [
       ...(behind ?? ruled),
       shadow(view, 0.4, 0.2, 3),
@@ -734,18 +754,8 @@ export const NEW_SCENES = {
         [
           drum([-0.75, 0.16, 0], [1.42, 1.55, 0.32], { tone: 0.55, bold: true }),
           drum([-0.75, 0.42, 0], [1.2, 1.3, 0.2], { tone: 0.3 }),
-        ],
-        view,
-      ),
-      ...solids(
-        [
-          rod([-0.4, 1.62, 0.3], [2.5, 0.9, 2.6], 0.13, { tone: 0.6, bold: true }),
-          rod([1.7, 1.1, 1.97], [2.6, 0.87, 2.68], 0.19, { tone: 0.75 }),
-        ],
-        view,
-      ),
-      ...solids(
-        [
+          rod(on(0), on(2.9), 0.13, { tone: 0.6, bold: true }),
+          rod(on(2.7), on(3.9), 0.19, { tone: 0.75 }),
           head(-1.02, [0.7, 0.7, 0.34], { bold: true }),
           head(-0.72, [0.66, 0.56, 0.26]),
           head(0, [0.6, 0.6, 1.2], { bold: true }),
@@ -771,94 +781,62 @@ export const NEW_SCENES = {
       [1.6, 1],
     ] as const;
     const marked = 4 + pick(random, 3);
-    const coins = piles.flatMap(([x, z], p) => {
-      const count = Math.floor(random(4, p < 4 ? 14 : 8));
-      return range(count).map((i) =>
-        drum(
-          [x + random(-0.05, 0.05), 0.09 + i * 0.18, z + random(-0.05, 0.05)],
-          [0.72, 0.72, 0.17],
-          {
-            tone: 0.35 + (i % 2) * 0.2,
-            accent: p === marked && i === count - 1,
-            bold: i === count - 1,
-          },
-        ),
-      );
-    });
-    const tops = piles.map(([x, z], p) => {
-      const pile = coins.filter(
-        (c) =>
-          Math.abs(c.matrix.elements[12] - x) < 0.06 && Math.abs(c.matrix.elements[14] - z) < 0.06,
-      );
-      const y = 0.18 * pile.length + 0.005;
-      return hair(
-        [0.6, 0.5, 0.22].map((r) => circle([x, y, z], r, view)).join(""),
-        0.75,
-        p === marked,
-      );
-    });
-    // Back to front, each pile complete.
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0.1, 3.9),
-      ...piles.flatMap(([x, z], p) => [
-        ...solids(
-          coins.filter(
-            (c) =>
-              Math.abs(c.matrix.elements[12] - x) < 0.06 &&
-              Math.abs(c.matrix.elements[14] - z) < 0.06,
-          ),
-          view,
-        ),
-        ...(tops[p] ? [tops[p]] : []),
-      ]),
+      ...solids(
+        piles.flatMap(([x, z], p) => {
+          const count = Math.floor(random(4, p < 4 ? 14 : 8));
+          const pile = range(count).map((i) =>
+            drum(
+              [x + random(-0.05, 0.05), 0.09 + i * 0.18, z + random(-0.05, 0.05)],
+              [0.72, 0.72, 0.18],
+              {
+                tone: 0.35 + (i % 2) * 0.2,
+                accent: p === marked && i === count - 1,
+                bold: i === count - 1,
+              },
+            ),
+          );
+          const rings = [0.6, 0.5, 0.22].map((r) => circle([x, 0.18 * count + 0.002, z], r));
+          return [...pile, drawn(rings, 0.75, { accent: p === marked })];
+        }),
+        view,
+      ),
     ];
   },
   /** Boxes inside boxes, and what the last one holds. */
   shells: (random, behind) => {
     const view = camera([random(3.4, 5), 3.8, 8], [0, -0.15, 0], 35);
     const twist = random(0.05, 0.12);
-    const corners = range(8).map((i): Vec => [i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]);
-    const sides = corners.flatMap((_, i) =>
-      [1, 2, 4].filter((b) => !(i & b)).map((b) => [i, i | b] as const),
-    );
-    const frame = (size: number, a: number) => {
-      const at = corners.map(
-        ([x, y, z]): Vec => [
-          size * (x * Math.cos(a) + z * Math.sin(a)),
-          size * y * 0.82,
-          size * (z * Math.cos(a) - x * Math.sin(a)),
-        ],
+    /** The twelve bars of a box, joined at the corners. */
+    const frame = (size: number, a: number, k: number): Piece[] => {
+      const thick = 0.088 - k * 0.01;
+      const look = { tone: 0.55 - k * 0.08 };
+      const [w, h] = [size, size * 0.82];
+      const at = (x: number, y: number, z: number): Vec => [
+        x * Math.cos(a) + z * Math.sin(a),
+        y,
+        z * Math.cos(a) - x * Math.sin(a),
+      ];
+      const ends = [-1, 1].flatMap((p) => [-1, 1].map((q) => [p, q] as const));
+      return weld(
+        ends.flatMap(([p, q]) => [
+          block(at(p * w, 0, q * w), [thick, 2 * h + thick, thick], look, [0, a, 0]),
+          block(at(0, p * h, q * w), [2 * w - thick, thick, thick], look, [0, a, 0]),
+          block(at(p * w, q * h, 0), [thick, thick, 2 * w - thick], look, [0, a, 0]),
+        ]),
       );
-      return sides.map(([i, j]) => [at[i], at[j]] as [Vec, Vec]);
     };
-    const sizes = [1.95, 1.56, 1.2, 0.86];
-    const far = ([a, b]: [Vec, Vec]) =>
-      view.at.distanceTo({
-        x: (a[0] + b[0]) / 2,
-        y: (a[1] + b[1]) / 2,
-        z: (a[2] + b[2]) / 2,
-      } as typeof view.at);
-    const bars = sizes.map((s, k) => frame(s, k * twist * 2));
-    const middle = view.at.length();
-    const draw = (front: boolean) =>
-      (front ? [...bars].reverse() : bars).flatMap((edges, k) => {
-        const size = front ? sizes.length - 1 - k : k;
-        return solids(
-          edges
-            .filter((e) => far(e) < middle === front)
-            .map(([a, b]) => rod(a, b, 0.055 - size * 0.006, { tone: 0.55 - size * 0.08 }, 4)),
-          view,
-        );
-      });
     return [
       ...(behind ?? ruled),
-      ...draw(false),
       ...solids(
-        [block([0, 0, 0], [0.8, 0.66, 0.8], { accent: true, tone: 0.5, bold: true }, [0, 0.5, 0])],
+        [
+          ...[1.95, 1.56, 1.2, 0.86].flatMap((size, k) => frame(size, k * twist * 2, k)),
+          block([0, 0, 0], [0.8, 0.66, 0.8], { accent: true, tone: 0.5, bold: true }, [0, 0.5, 0]),
+        ],
         view,
       ),
-      ...draw(true),
     ];
   },
   /** Containers, stacked and ribbed. */
@@ -868,7 +846,7 @@ export const NEW_SCENES = {
     const boxes = range(3).flatMap((z) =>
       range(2).flatMap((x) =>
         range(3 - (z === 2 ? 1 : 0)).map((y) => ({
-          at: [(x - 0.5) * 3.35 + (y % 2) * 0.12, 0.5 + y * 1.02, (z - 1) * 1.2] as Vec,
+          at: [(x - 0.5) * 3.35 + (y % 2) * 0.12, 0.51 + y * 1.02, (z - 1) * 1.2] as Vec,
           accent: z === 2 && y === marked % 2 && x === (marked > 0 ? 1 : 0),
           tone: random(0.2, 0.7),
         })),
@@ -888,44 +866,31 @@ export const NEW_SCENES = {
         ),
         opacity: 0.13,
       },
-      ...boxes
-        .sort((a, b) => a.at[2] - b.at[2] || a.at[0] - b.at[0] || a.at[1] - b.at[1])
-        .flatMap(({ at, accent, tone }) => {
+      ...solids(
+        boxes.flatMap(({ at, accent, tone }) => {
           const [x, y, z] = at;
           return [
-            ...solids([block(at, [3.2, 0.98, 1.1], { accent, tone, bold: true })], view),
-            hair(
-              range(17)
-                .map((i) =>
-                  trace(
-                    [
-                      [x - 1.45 + i * 0.18, y - 0.4, z + 0.55],
-                      [x - 1.45 + i * 0.18, y + 0.4, z + 0.55],
-                    ],
-                    view,
-                  ),
-                )
-                .join(""),
+            block(at, [3.2, 1.02, 1.1], { accent, tone, bold: true }),
+            drawn(
+              range(17).map((i): Vec[] => [
+                [x - 1.45 + i * 0.18, y - 0.4, z + 0.552],
+                [x - 1.45 + i * 0.18, y + 0.4, z + 0.552],
+              ]),
               0.6,
-              accent,
+              { accent },
             ),
-            hair(
-              [-0.28, 0.28]
-                .map((o) =>
-                  trace(
-                    [
-                      [x + 1.6, y - 0.42, z + o],
-                      [x + 1.6, y + 0.42, z + o],
-                    ],
-                    view,
-                  ),
-                )
-                .join(""),
+            drawn(
+              [-0.28, 0.28].map((o): Vec[] => [
+                [x + 1.602, y - 0.42, z + o],
+                [x + 1.602, y + 0.42, z + o],
+              ]),
               0.8,
-              accent,
+              { accent },
             ),
           ];
         }),
+        view,
+      ),
     ];
   },
   /** A round table and its seats. */
@@ -938,35 +903,37 @@ export const NEW_SCENES = {
       const [x, z] = [Math.cos(a), Math.sin(a)];
       const accent = i === marked;
       return [
-        block([x * 3.15, 0.3, z * 3.15], [0.62, 0.55, 0.66], { accent, tone: 0.4 }, [0, -a, 0]),
+        block([x * 3.15, 0.275, z * 3.15], [0.62, 0.55, 0.66], { accent, tone: 0.4 }, [0, -a, 0]),
         block([x * 3.5, 0.72, z * 3.5], [0.12, 0.72, 0.66], { accent, tone: 0.6 }, [0, -a, 0]),
       ];
     };
-    const seats = range(count).flatMap(seat);
-    const behindTable = seats.filter((p) => p.matrix.elements[14] < 0);
     const papers = range(count).map((i) => {
       const a = (i * TURN) / count + 0.2;
       const p = (r: number, o: number): Vec => [
         r * Math.cos(a) - o * Math.sin(a),
-        1.02,
+        1.012,
         r * Math.sin(a) + o * Math.cos(a),
       ];
-      return patch([p(1.75, -0.24), p(2.35, -0.24), p(2.35, 0.24), p(1.75, 0.24)], view);
+      return [p(1.75, -0.24), p(2.35, -0.24), p(2.35, 0.24), p(1.75, 0.24)];
     });
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0, 4.2),
-      ...solids(behindTable, view),
-      ...solids([drum([0, 0.5, 0], [0.8, 1.2, 1], { tone: 0.7 })], view),
       ...solids(
-        [drum([0, 0.92, 0], [2.6, 2.55, 0.18], { tone: 0.35, bold: true }, undefined, 56)],
-        view,
-      ),
-      hair([1.5, 1.42, 0.7].map((r) => circle([0, 1.02, 0], r, view)).join(""), 0.6),
-      { d: papers.join(""), opacity: 1, ground: true },
-      hair(papers.join(""), 0.8),
-      ...solids(
-        seats.filter((p) => p.matrix.elements[14] >= 0),
+        [
+          ...range(count).flatMap(seat),
+          drum([0, 0.5, 0], [0.8, 1.2, 1], { tone: 0.7 }),
+          drum([0, 0.92, 0], [2.6, 2.55, 0.18], { tone: 0.35, bold: true }, undefined, 56),
+          drawn(
+            [1.5, 1.42, 0.7].map((r) => circle([0, 1.012, 0], r)),
+            0.6,
+          ),
+          laid(papers, 1, { ground: true }),
+          drawn(
+            papers.map((p) => [...p, p[0] ?? [0, 0, 0]]),
+            0.8,
+          ),
+        ],
         view,
       ),
     ];
@@ -983,48 +950,20 @@ export const NEW_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0.2, 0, 4.4),
-      ...barrels
-        .sort((a, b) => a.z * 2 + a.x * 0.8 - b.z * 2 - b.x * 0.8)
-        .flatMap(({ x, z, accent }): CoverShape[] => {
-          const facing = Math.atan2(view.at.z - z, view.at.x - x);
-          return [
-            ...solids(
-              [drum([x, 0.9, z], [0.62, 0.62, 1.8], { accent, tone: 0.45 }, undefined, 20)],
-              view,
-            ),
-            {
-              d: [0.6, 1.2]
-                .flatMap((y) => [y - 0.05, y + 0.05])
-                .map((y) =>
-                  trace(
-                    range(15).map((k): Vec => {
-                      const a = facing - Math.PI / 2 + (k * Math.PI) / 14;
-                      return [x + 0.63 * Math.cos(a), y, z + 0.63 * Math.sin(a)];
-                    }),
-                    view,
-                  ),
-                )
-                .join(""),
-              opacity: 0.8,
-              stroke: LINE,
-              accent,
-            },
-            ...solids(
-              [
-                drum(
-                  [x, 1.84, z],
-                  [0.66, 0.66, 0.1],
-                  { accent, tone: 0.3, bold: true },
-                  undefined,
-                  26,
-                ),
-              ],
-              view,
-            ),
-            { d: circle([x, 1.9, z], 0.52, view), opacity: 0.25, accent },
-            { d: circle([x + 0.26, 1.9, z + 0.12], 0.1, view), opacity: 0.9 },
-          ];
-        }),
+      ...solids(
+        barrels.flatMap(({ x, z, accent }) => [
+          drum([x, 0.9, z], [0.62, 0.62, 1.8], { accent, tone: 0.45 }, undefined, 20),
+          drum([x, 1.84, z], [0.66, 0.66, 0.1], { accent, tone: 0.3, bold: true }),
+          drawn(
+            [0.55, 0.65, 1.15, 1.25].map((y) => circle([x, y, z], 0.625)),
+            0.8,
+            { stroke: LINE, accent },
+          ),
+          laid([circle([x, 1.892, z], 0.52)], 0.25, { accent }),
+          laid([circle([x + 0.26, 1.892, z + 0.12], 0.1, 0, TURN, 16)], 0.9),
+        ]),
+        view,
+      ),
     ];
   },
   /** Balls and rods, as in a chemistry room. */
@@ -1115,17 +1054,16 @@ export const NEW_SCENES = {
     }));
     return [
       ...(behind ?? ruled),
-      ...solids([block([0.2, 0.1, 0], [8.5, 0.5, 5.1], { tone: 0.6, bold: true })], view),
-      ...items.flatMap(({ x, z, accent }) => [
-        ...solids(
-          [drum([x, 0.72, z], [0.37, 0.37, 0.95], { accent, tone: 0.4 }, undefined, 14)],
-          view,
-        ),
-        ...solids(
-          [drum([x, 1.24, z], [0.15, 0.17, 0.1], { accent, tone: 0.85 }, undefined, 10)],
-          view,
-        ),
-      ]),
+      ...solids(
+        [
+          block([0.2, 0.1, 0], [8.5, 0.5, 5.1], { tone: 0.6, bold: true }),
+          ...items.flatMap(({ x, z, accent }) => [
+            drum([x, 0.72, z], [0.37, 0.37, 0.95], { accent, tone: 0.4 }, undefined, 14),
+            drum([x, 1.24, z], [0.15, 0.17, 0.1], { accent, tone: 0.85 }, undefined, 10),
+          ]),
+        ],
+        view,
+      ),
     ];
   },
 } satisfies Record<string, Scene>;
@@ -1139,29 +1077,23 @@ export const OTHER_SCENES = {
     const marked = 1 + pick(random, 3);
     return [
       ...(behind ?? ruled),
-      ...solids([block([0, -0.12, 0], [9.5, 0.2, 4], { tone: 0.15 })], view),
-      ...solids(
-        wires.map((y) => rod([-2.7, y, 0], [2.7, y, 0], 0.045, { tone: 0.9 })),
-        view,
-      ),
-      ...wires.flatMap((y, wire) => {
-        // Nine beads, some moved to the other side.
-        const moved = 2 + pick(random, 6);
-        return solids(
-          range(9).map((i) => {
-            const x = i < moved ? -2.36 + i * 0.43 : 2.36 - (8 - i) * 0.43;
-            const accent = wire === marked && i < moved;
-            return rod([x - 0.18, y, 0], [x + 0.18, y, 0], 0.25, { tone: 0.4, accent }, 18);
-          }),
-          view,
-        );
-      }),
       ...solids(
         [
-          block([0, 0.3, 0], [6, 0.34, 0.6], { tone: 0.6, bold: true }),
+          block([0, -0.1, 0], [9.5, 0.2, 4], { tone: 0.15 }),
+          ...wires.map((y) => rod([-2.7, y, 0], [2.7, y, 0], 0.045, { tone: 0.9 })),
+          ...wires.flatMap((y, wire) => {
+            // Nine beads, some moved to the other side.
+            const moved = 2 + pick(random, 6);
+            return range(9).map((i) => {
+              const x = i < moved ? -2.36 + i * 0.43 : 2.36 - (8 - i) * 0.43;
+              const accent = wire === marked && i < moved;
+              return rod([x - 0.18, y, 0], [x + 0.18, y, 0], 0.25, { tone: 0.4, accent }, 18);
+            });
+          }),
+          block([0, 0.17, 0], [6, 0.34, 0.6], { tone: 0.6, bold: true }),
           block([0, 3.75, 0], [6, 0.34, 0.6], { tone: 0.5, bold: true }),
-          block([-2.83, 2.02, 0], [0.34, 3.1, 0.6], { tone: 0.6, bold: true }),
-          block([2.83, 2.02, 0], [0.34, 3.1, 0.6], { tone: 0.6, bold: true }),
+          block([-2.83, 1.96, 0], [0.34, 3.24, 0.6], { tone: 0.6, bold: true }),
+          block([2.83, 1.96, 0], [0.34, 3.24, 0.6], { tone: 0.6, bold: true }),
         ],
         view,
       ),
@@ -1170,16 +1102,15 @@ export const OTHER_SCENES = {
   /** An empty bench under a tree, and the stick left on it. */
   pensions: (random, behind) => {
     const view = camera([random(-2.4, -1.2), 2.9, 11], [0.3, 1.75, 0], 29);
-    const slats = (y: number, z: number, count: number, up: boolean) =>
-      range(count).map((i) =>
-        block(
-          up ? [0, y + i * 0.34, z - i * 0.06] : [0, y, z + i * 0.3],
-          [4.6, up ? 0.24 : 0.1, up ? 0.09 : 0.24],
-          {
-            tone: 0.35,
-          },
-        ),
-      );
+    // The back leans; its boards are fixed in front of the two posts.
+    const lean = (y: number) => -0.45 - 0.12 * y;
+    const slats = [
+      ...range(4).map((i) => block([0, 1.1, -0.45 + i * 0.3], [4.6, 0.1, 0.24], { tone: 0.35 })),
+      ...range(3).map((i) => {
+        const y = 1.55 + i * 0.34;
+        return block([0, y, lean(y) + 0.12], [4.6, 0.24, 0.09], { tone: 0.35 });
+      }),
+    ];
     const crown = range(13).map((i) => {
       const a = i * 2.4 + random(-0.25, 0.25);
       const out = 1.35 * Math.sqrt(i / 13);
@@ -1189,34 +1120,32 @@ export const OTHER_SCENES = {
     const foot = random(1.0, 1.35);
     return [
       ...(behind ?? ruled),
-      ...solids([block([0, -0.12, 0], [12, 0.2, 5], { tone: 0.15 })], view),
-      ...solids([rod([3.6, 0, -1.4], [3.5, 3.6, -1.4], 0.2, { tone: 0.8 })], view),
-      ...solids(crown, view),
       ...solids(
         [
+          block([0, -0.1, 0], [12, 0.2, 5], { tone: 0.15 }),
+          rod([3.6, 0, -1.4], [3.5, 3.6, -1.4], 0.2, { tone: 0.8 }),
+          ...crown,
           ...[-1.9, 1.9].flatMap((x) => [
-            rod([x, 0, -0.45], [x, 2.5, -0.75], 0.09, { tone: 0.9 }),
-            rod([x, 0, 0.55], [x, 1.05, 0.45], 0.09, { tone: 0.9 }),
-            rod([x, 1.62, -0.6], [x, 1.62, 0.5], 0.08, { tone: 0.9 }),
+            rod([x, 0, lean(0)], [x, 2.5, lean(2.5)], 0.09, { tone: 0.9 }),
+            rod([x, 0, 0.55], [x, 1.62, 0.43], 0.09, { tone: 0.9 }),
+            rod([x, 1, lean(1)], [x, 1, 0.49], 0.06, { tone: 0.9 }),
+            rod([x, 1.62, lean(1.62)], [x, 1.62, 0.56], 0.1, { tone: 0.9 }),
           ]),
-          ...slats(1.1, -0.45, 4, false),
-          ...slats(1.55, -0.62, 3, true),
+          ...slats,
+          // The stick rests on the edge of the seat.
+          ...pipe(
+            [
+              [foot, 0.03, 1.1],
+              [foot - 0.35, 1.95, 0.36],
+              [foot - 0.42, 2.2, 0.28],
+              [foot - 0.62, 2.3, 0.25],
+              [foot - 0.82, 2.18, 0.28],
+              [foot - 0.86, 2, 0.33],
+            ],
+            0.09,
+            { accent: true, tone: 0.6, bold: true },
+          ),
         ],
-        view,
-      ),
-      ...solids(
-        pipe(
-          [
-            [foot, 0.02, 1.1],
-            [foot - 0.35, 1.95, 0.62],
-            [foot - 0.42, 2.2, 0.56],
-            [foot - 0.62, 2.3, 0.54],
-            [foot - 0.82, 2.18, 0.56],
-            [foot - 0.86, 2, 0.6],
-          ],
-          0.09,
-          { accent: true, tone: 0.6, bold: true },
-        ),
         view,
       ),
     ];
@@ -1226,7 +1155,7 @@ export const OTHER_SCENES = {
     const view = camera([random(3.6, 5), 3.6, 9.6], [0, 1.75, 0], 32);
     const marked = pick(random, 3);
     const fins = range(11).map((i) =>
-      block([-1.75 + i * 0.35, 1.05, 1.2], [0.1, 1.35, 0.6], { tone: 0.45 }),
+      block([-1.75 + i * 0.35, 1.05, 1.14], [0.1, 1.35, 0.6], { tone: 0.45 }),
     );
     const bushing = (i: number): Piece[] => {
       const x = (i - 1) * 1.35;
@@ -1250,70 +1179,70 @@ export const OTHER_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0.2, 3.5),
-      ...wires.map((w, i) => ({
-        d: trace(w, view),
-        opacity: 0.8,
-        stroke: LINE,
-        accent: i === marked,
-      })),
-      ...solids([block([0, 0.16, 0], [4.7, 0.32, 2.3], { tone: 0.85, bold: true })], view),
-      ...solids([block([0, 1.15, 0], [4.2, 1.7, 1.7], { tone: 0.5, bold: true })], view),
-      ...fins.flatMap((fin) => solids([fin], view)),
-      ...solids([block([0, 2.06, 0], [4.4, 0.14, 1.9], { tone: 0.3, bold: true })], view),
-      ...range(3).flatMap((i) => bushing(i).flatMap((piece) => solids([piece], view))),
+      ...solids(
+        [
+          ...wires.map((w, i) => drawn([w], 0.8, { stroke: LINE, accent: i === marked })),
+          block([0, 0.16, 0], [4.7, 0.32, 2.3], { tone: 0.85, bold: true }),
+          block([0, 1.15, 0], [4.2, 1.7, 1.7], { tone: 0.5, bold: true }),
+          ...fins,
+          block([0, 2.06, 0], [4.4, 0.14, 1.9], { tone: 0.3, bold: true }),
+          ...range(3).flatMap(bushing),
+        ],
+        view,
+      ),
     ];
   },
   /** A lorry with its container. */
   trade: (random, behind) => {
     const view = camera([random(5.4, 6.8), 3, 11.4], [0, 1.2, 0], 26);
-    const ribs = (z: number) =>
-      range(24).map((i) =>
-        trace(
-          [
-            [-3.3 + i * 0.2, 0.95, z],
-            [-3.3 + i * 0.2, 2.55, z],
-          ],
-          view,
-        ),
-      );
-    const wheels = [-2.9, -2.05, -1.2, 1.3, 2.62].flatMap((x) => [
-      drum([x, 0.37, 0.62], [0.37, 0.37, 0.3], { tone: 1, bold: true }, [Math.PI / 2, 0, 0], 26),
-      drum([x, 0.37, 0.78], [0.13, 0.13, 0.03], { tone: 0.3 }, [Math.PI / 2, 0, 0], 18),
-    ]);
+    const wheels = [-2.9, -2.05, -1.2, 1.3, 2.62].flatMap((x) =>
+      [-1, 1].flatMap((side) => [
+        drum([x, 0.37, side * 0.66], [0.37, 0.37, 0.3], { tone: 1, bold: true }, [
+          Math.PI / 2,
+          0,
+          0,
+        ]),
+        drum([x, 0.37, side * 0.82], [0.13, 0.13, 0.03], { tone: 0.3 }, [Math.PI / 2, 0, 0], 18),
+      ]),
+    );
     return [
       ...(behind ?? ruled),
       shadow(view, -0.2, 0.1, 4),
-      ...solids([block([-0.1, 0.66, 0], [6.9, 0.16, 1.1], { tone: 0.9 })], view),
-      ...solids([block([-1, 1.75, 0], [4.8, 1.9, 1.6], { accent: true, tone: 0.45 })], view),
-      hair(ribs(0.8).join(""), 0.65, true),
-      ...solids([block([2.55, 1.45, 0], [1.5, 1.6, 1.55], { tone: 0.35, bold: true })], view),
-      {
-        d: patch(
-          [
-            [2.35, 1.5, 0.79],
-            [3.12, 1.5, 0.79],
-            [3.12, 2.08, 0.79],
-            [2.35, 2.08, 0.79],
-          ],
-          view,
-        ),
-        opacity: 0.95,
-        ground: true,
-      },
-      {
-        d: patch(
-          [
-            [3.31, 1.45, -0.65],
-            [3.31, 1.45, 0.65],
-            [3.31, 2.1, 0.65],
-            [3.31, 2.1, -0.65],
-          ],
-          view,
-        ),
-        opacity: 0.95,
-        ground: true,
-      },
-      ...wheels.flatMap((wheel) => solids([wheel], view)),
+      ...solids(
+        [
+          block([-0.1, 0.66, 0], [6.9, 0.16, 1.1], { tone: 0.9 }),
+          block([-1, 1.69, 0], [4.8, 1.9, 1.6], { accent: true, tone: 0.45 }),
+          drawn(
+            range(24).map((i): Vec[] => [
+              [-3.3 + i * 0.2, 0.89, 0.802],
+              [-3.3 + i * 0.2, 2.49, 0.802],
+            ]),
+            0.65,
+            { accent: true },
+          ),
+          block([2.55, 1.45, 0], [1.5, 1.6, 1.55], { tone: 0.35, bold: true }),
+          laid(
+            [
+              [
+                [2.35, 1.5, 0.777],
+                [3.12, 1.5, 0.777],
+                [3.12, 2.08, 0.777],
+                [2.35, 2.08, 0.777],
+              ],
+              [
+                [3.302, 1.45, -0.65],
+                [3.302, 1.45, 0.65],
+                [3.302, 2.1, 0.65],
+                [3.302, 2.1, -0.65],
+              ],
+            ],
+            0.95,
+            { ground: true },
+          ),
+          ...wheels,
+        ],
+        view,
+      ),
     ];
   },
   /** An agreement: a sheet, its seal and a pen. */
@@ -1325,7 +1254,7 @@ export const OTHER_SCENES = {
         y,
         u * Math.sin(turn) + v * Math.cos(turn),
       ];
-      return { p, edge: patch([p(-1.5, -2), p(1.5, -2), p(1.5, 2), p(-1.5, 2)], view) };
+      return { p, edge: [p(-1.5, -2), p(1.5, -2), p(1.5, 2), p(-1.5, 2)] };
     };
     const papers = [sheet(-1.75, 0, -0.1), sheet(1.75, 0.02, 0.08)];
     const right = papers[1] as (typeof papers)[0];
@@ -1333,27 +1262,26 @@ export const OTHER_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0.1, 4.1),
-      ...papers.flatMap(({ p, edge }): CoverShape[] => [
-        { d: edge, opacity: 1, ground: true },
-        { d: edge, opacity: 0.14 },
-        { d: edge, opacity: 0.9, stroke: LINE },
-        hair(
-          range(11)
-            .map((i) => {
-              const v = -1.5 + i * 0.22;
-              return trace([p(-1.1, v), p(i % 4 === 3 ? 0.2 : 1.1, v)], view);
-            })
-            .join(""),
-          0.8,
-        ),
-        hair(trace([p(-1.1, 1.45), p(0.1, 1.45)], view), 0.9),
-      ]),
-      ...solids([drum([sx, 0.08, sz], [0.42, 0.45, 0.14], { accent: true, tone: 0.5 })], view),
-      hair(circle([sx, 0.16, sz], 0.28, view), 0.9),
       ...solids(
         [
-          rod([-2.3, 0.14, 1.45], [-0.1, 0.62, 0.1], 0.1, { tone: 0.6, bold: true }),
-          cone([-2.42, 0.1, 1.53], [0.09, 0.3], { tone: 0.9 }, [Math.PI / 2, -0.98, 0]),
+          ...papers.flatMap(({ p, edge }) => [
+            laid([edge], 1, { ground: true }),
+            laid([edge], 0.14),
+            drawn([[...edge, edge[0] ?? [0, 0, 0]]], 0.9, { stroke: LINE }),
+            drawn(
+              range(11).map((i) => {
+                const v = -1.5 + i * 0.22;
+                return [p(-1.1, v), p(i % 4 === 3 ? 0.2 : 1.1, v)];
+              }),
+              0.8,
+            ),
+            drawn([[p(-1.1, 1.45), p(0.1, 1.45)]], 0.9),
+          ]),
+          drum([sx, 0.09, sz], [0.42, 0.45, 0.14], { accent: true, tone: 0.5 }),
+          drawn([circle([sx, 0.162, sz], 0.28)], 0.9),
+          // The pen lies on the sheet.
+          rod([-2.3, 0.1, 1.45], [-0.3, 0.1, 0.22], 0.1, { tone: 0.6, bold: true }),
+          rod([-2.56, 0.06, 1.61], [-2.3, 0.1, 1.45], [0.01, 0.1], { tone: 0.9 }),
         ],
         view,
       ),
@@ -1399,10 +1327,10 @@ export const OTHER_SCENES = {
     const view = camera([random(-3.4, -2.2), 7.4, 6.6], [-0.7, 0, 0.35], 40);
     const land = noise(random);
     const wing = (s: number): Vec[] => [
-      [0.75, 0.06, s * 0.25],
+      [0.8, 0.055, s * 0.1],
       [-0.35, 0.16, s * 3.5],
       [-0.85, 0.16, s * 3.5],
-      [-0.6, 0.06, s * 0.25],
+      [-0.59, 0.055, s * 0.1],
     ];
     const tail = (s: number): Vec[] => [
       [-2.3, 0.1, 0],
@@ -1410,25 +1338,15 @@ export const OTHER_SCENES = {
       [-3.1, 0.75, s * 0.95],
       [-2.95, 0.1, 0],
     ];
-    const plate = (points: Vec[], opacity: number, accent = false): CoverShape[] => [
-      { d: patch(points, view), opacity: 1, ground: true },
-      { d: patch(points, view), opacity, accent },
-      { d: patch(points, view), opacity: 0.95, stroke: LINE, accent },
-    ];
     const spars = (s: number) =>
-      range(12)
-        .map((i) => {
-          const t = (i + 1) / 13;
-          const z = s * (0.25 + 3.25 * t);
-          return trace(
-            [
-              [0.75 - 1.1 * t, 0.06 + 0.1 * t, z],
-              [-0.6 - 0.25 * t, 0.06 + 0.1 * t, z],
-            ],
-            view,
-          );
-        })
-        .join("");
+      range(12).map((i): Vec[] => {
+        const t = (i + 1) / 13;
+        const [y, z] = [0.1 + 0.1 * t, s * (0.25 + 3.25 * t)];
+        return [
+          [0.75 - 1.1 * t, y, z],
+          [-0.6 - 0.25 * t, y, z],
+        ];
+      });
     return [
       ...(behind ?? [
         hair(
@@ -1440,29 +1358,30 @@ export const OTHER_SCENES = {
           0.36,
         ),
       ]),
-      ...plate(tail(-1), 0.6),
-      ...plate(wing(-1), 0.55),
-      hair(spars(-1), 0.7),
       ...solids(
         [
+          ...[-1, 1].flatMap((s) => [
+            sheet(tail(s), 0.06, { tone: 0.6, bold: true }),
+            sheet(wing(s), 0.07, { tone: 0.5, bold: true }),
+            drawn(spars(s), 0.7),
+          ]),
           rod([-3, 0.1, 0], [1.1, 0.1, 0], 0.2, { tone: 0.5, bold: true }, 18),
           ball([1.15, 0.12, 0], 0.32, { tone: 0.35, bold: true }),
           ball([0.95, -0.22, 0.05], 0.2, { accent: true, tone: 0.6 }),
+          laid(
+            [
+              [
+                [-0.13, 0.175, 2.75],
+                [-0.35, 0.198, 3.5],
+                [-0.85, 0.198, 3.5],
+                [-0.79, 0.175, 2.75],
+              ],
+            ],
+            0.95,
+            { accent: true },
+          ),
         ],
         view,
-      ),
-      ...plate(tail(1), 0.45),
-      ...plate(wing(1), 0.4),
-      hair(spars(1), 0.7),
-      ...plate(
-        [
-          [-0.13, 0.13, 2.75],
-          [-0.35, 0.16, 3.5],
-          [-0.85, 0.16, 3.5],
-          [-0.79, 0.15, 2.75],
-        ],
-        0.95,
-        true,
       ),
     ];
   },
@@ -1473,61 +1392,51 @@ export const OTHER_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0, 3.4),
-      ...range(5).flatMap((i): CoverShape[] => {
-        const [w, h] = [random(3.5, 4.2), 0.52];
-        const [y, turn] = [0.27 + i * 0.55, random(-0.16, 0.16)];
-        const accent = i === marked;
-        const at = (x: number, up: number, z: number): Vec => [
-          x * Math.cos(turn) + z * Math.sin(turn),
-          y + up,
-          -x * Math.sin(turn) + z * Math.cos(turn),
-        ];
-        const front = 1.31;
-        return [
-          ...solids(
-            [block([0, y, 0], [w, h, 2.6], { accent, tone: 0.5, bold: true }, [0, turn, 0])],
-            view,
-          ),
-          // The spine, with its raised bands, and the edge of the pages.
-          {
-            d: [-0.36, -0.3, 0.3, 0.36]
-              .map((u) =>
-                patch(
-                  [
-                    at(w * u, -h / 2, front),
-                    at(w * u + 0.07, -h / 2, front),
-                    at(w * u + 0.07, h / 2, front),
-                    at(w * u, h / 2, front),
-                  ],
-                  view,
-                ),
-              )
-              .join(""),
-            opacity: 0.9,
-            ground: true,
-          },
-          {
-            d: patch(
-              [
-                at(w / 2 + 0.01, -0.19, -1.25),
-                at(w / 2 + 0.01, -0.19, 1.15),
-                at(w / 2 + 0.01, 0.19, 1.15),
-                at(w / 2 + 0.01, 0.19, -1.25),
-              ],
-              view,
+      ...solids(
+        range(5).flatMap((i) => {
+          const [w, h] = [random(3.5, 4.2), 0.55];
+          const [y, turn] = [(i + 0.5) * h, random(-0.16, 0.16)];
+          const accent = i === marked;
+          const at = (x: number, up: number, z: number): Vec => [
+            x * Math.cos(turn) + z * Math.sin(turn),
+            y + up,
+            -x * Math.sin(turn) + z * Math.cos(turn),
+          ];
+          const [front, side] = [1.302, w / 2 + 0.002];
+          return [
+            block([0, y, 0], [w, h, 2.6], { accent, tone: 0.5, bold: true }, [0, turn, 0]),
+            // The spine, with its raised bands, and the edge of the pages.
+            laid(
+              [-0.36, -0.3, 0.3, 0.36].map((u) => [
+                at(w * u, -h / 2, front),
+                at(w * u + 0.07, -h / 2, front),
+                at(w * u + 0.07, h / 2, front),
+                at(w * u, h / 2, front),
+              ]),
+              0.9,
+              { ground: true },
             ),
-            opacity: 0.92,
-            ground: true,
-          },
-          hair(
-            [-0.12, -0.06, 0, 0.06, 0.12]
-              .map((u) => trace([at(w / 2 + 0.01, u, -1.25), at(w / 2 + 0.01, u, 1.15)], view))
-              .join(""),
-            0.8,
-            accent,
-          ),
-        ];
-      }),
+            laid(
+              [
+                [
+                  at(side, -0.2, -1.25),
+                  at(side, -0.2, 1.15),
+                  at(side, 0.2, 1.15),
+                  at(side, 0.2, -1.25),
+                ],
+              ],
+              0.92,
+              { ground: true },
+            ),
+            drawn(
+              [-0.12, -0.06, 0, 0.06, 0.12].map((u) => [at(side, u, -1.25), at(side, u, 1.15)]),
+              0.8,
+              { accent },
+            ),
+          ];
+        }),
+        view,
+      ),
     ];
   },
   /** A satellite with its wings open. */
@@ -1536,7 +1445,8 @@ export const OTHER_SCENES = {
     const wing = (s: number) =>
       range(3).map((i) =>
         block(
-          [s * (1.45 + i * 1.3), 0, 0],
+          // On the boom, not through it.
+          [s * (1.45 + i * 1.3), 0.075 * Math.cos(0.55), 0.075 * Math.sin(0.55)],
           [1.2, 0.05, 1.7],
           { tone: 0.75, bold: true },
           [0.55, 0, 0],
@@ -1546,16 +1456,12 @@ export const OTHER_SCENES = {
       range(3).flatMap((i) => {
         const at = (u: number, v: number): Vec => [
           s * (1.45 + i * 1.3) + u,
-          0.03 - v * Math.sin(0.55),
-          v * Math.cos(0.55),
+          0.101 * Math.cos(0.55) - v * Math.sin(0.55),
+          0.101 * Math.sin(0.55) + v * Math.cos(0.55),
         ];
         return [
-          ...range(5).map((k) =>
-            trace([at(-0.4 + k * 0.2, -0.82), at(-0.4 + k * 0.2, 0.82)], view),
-          ),
-          ...range(5).map((k) =>
-            trace([at(-0.58, -0.55 + k * 0.275), at(0.58, -0.55 + k * 0.275)], view),
-          ),
+          ...range(5).map((k) => [at(-0.4 + k * 0.2, -0.82), at(-0.4 + k * 0.2, 0.82)]),
+          ...range(5).map((k) => [at(-0.58, -0.55 + k * 0.275), at(0.58, -0.55 + k * 0.275)]),
         ];
       }),
     );
@@ -1570,19 +1476,15 @@ export const OTHER_SCENES = {
           0.35,
         ),
       ]),
-      ...solids([rod([-4.4, 0, 0], [4.4, 0, 0], 0.05, { tone: 0.6 })], view),
-      ...solids([...wing(-1), ...wing(1)], view),
-      { d: cells.join(""), opacity: 0.8, stroke: HAIR, ground: true },
       ...solids(
         [
+          rod([-4.4, 0, 0], [4.4, 0, 0], 0.05, { tone: 0.6 }),
+          ...wing(-1),
+          ...wing(1),
+          drawn(cells, 0.8, { ground: true }),
           block([0, 0, 0], [1.15, 1.35, 1.15], { accent: true, tone: 0.35, bold: true }),
-          drum([0, 1, 0], [0.75, 0.18, 0.5], { tone: 0.3, bold: true }),
-        ],
-        view,
-      ),
-      ...solids(
-        [
-          rod([0, 1.2, 0], [0, 1.85, 0], 0.03, { tone: 0.9 }),
+          drum([0, 0.92, 0], [0.75, 0.18, 0.5], { tone: 0.3, bold: true }),
+          rod([0, 1, 0], [0, 1.85, 0], 0.03, { tone: 0.9 }),
           ball([0, 1.9, 0], 0.09, { accent: true }),
         ],
         view,
@@ -1609,88 +1511,71 @@ export const OTHER_SCENES = {
     });
     const marked = pick(random, 48);
     const track = (p: (typeof pins)[number]) =>
-      trace(
-        [p.at, p.out, p.on, p.end].map(([x, z]): Vec => [x, -0.2, z]),
-        view,
-      );
+      [p.at, p.out, p.on, p.end].map(([x, z]): Vec => [x, -0.16, z]);
     return [
       ...(behind ?? []),
       { d: "M-10 -10H650V380H-10z", opacity: 0.08 },
-      {
-        d: pins
-          .filter((_, i) => i !== marked)
-          .map(track)
-          .join(""),
-        opacity: 0.55,
-        stroke: LINE,
-      },
-      { d: pins[marked] ? track(pins[marked]) : "", opacity: 1, stroke: MARK, accent: true },
       ...solids(
-        pins.map((p, i) =>
-          block(
-            [p.at[0], -0.08, p.at[1]],
-            [0.13, 0.16, 0.5],
-            { tone: 0.25, accent: i === marked },
-            [0, p.a, 0],
+        [
+          drawn(pins.filter((_, i) => i !== marked).map(track), 0.55, { stroke: LINE }),
+          drawn(pins.filter((_, i) => i === marked).map(track), 1, { stroke: MARK, accent: true }),
+          ...pins.map((p, i) =>
+            block(
+              [p.at[0], -0.08, p.at[1]],
+              [0.13, 0.16, 0.5],
+              { tone: 0.25, accent: i === marked },
+              [0, p.a, 0],
+            ),
           ),
-        ),
-        view,
-      ),
-      ...solids([block([0, 0.14, 0], [3.6, 0.5, 3.6], { tone: 0.95, bold: true })], view),
-      ...solids([block([0, 0.42, 0], [2.3, 0.08, 2.3], { tone: 0.35 })], view),
-      ...solids(
-        [block([0, 0.5, 0], [1.25, 0.1, 1.25], { accent: true, tone: 0.5, bold: true })],
-        view,
-      ),
-      hair(
-        range(5)
-          .flatMap((i) => [
-            trace(
+          block([0, 0.14, 0], [3.6, 0.5, 3.6], { tone: 0.95, bold: true }),
+          block([0, 0.42, 0], [2.3, 0.08, 2.3], { tone: 0.35 }),
+          block([0, 0.5, 0], [1.25, 0.1, 1.25], { accent: true, tone: 0.5, bold: true }),
+          drawn(
+            range(5).flatMap((i): Vec[][] => [
               [
-                [-0.5 + i * 0.25, 0.56, -0.62],
-                [-0.5 + i * 0.25, 0.56, 0.62],
+                [-0.5 + i * 0.25, 0.552, -0.62],
+                [-0.5 + i * 0.25, 0.552, 0.62],
               ],
-              view,
-            ),
-            trace(
               [
-                [-0.62, 0.56, -0.5 + i * 0.25],
-                [0.62, 0.56, -0.5 + i * 0.25],
+                [-0.62, 0.552, -0.5 + i * 0.25],
+                [0.62, 0.552, -0.5 + i * 0.25],
               ],
-              view,
-            ),
-          ])
-          .join(""),
-        0.7,
+            ]),
+            0.7,
+          ),
+        ],
+        view,
       ),
     ];
   },
   /** Cooling towers over the plain. */
   nuclear: (random, behind) => {
     const view = camera([0, 1.4, 10], [0, 1.7, 0], 31);
-    const tower = (x: number, z: number, size: number, accent: boolean): CoverShape[] => {
-      const radius = (t: number) => size * (0.62 + 1.5 * (t - 0.72) ** 2);
-      const rib = (s: number) =>
-        range(15).map((k): Vec => [x + s * radius(k / 14), (k / 14) * 3.1 * size, z]);
-      const [left, right] = [rib(-1), rib(1)];
-      const body = patch([...left, ...[...right].reverse()], view);
-      const top = 3.1 * size;
-      const lines = range(23).map((i) =>
-        trace(rib(Math.sin(-Math.PI / 2 + ((i + 1) * Math.PI) / 24)), view),
-      );
+    // Seen from below the rim: the mouth is hidden, a collar marks the top.
+    const tower = (x: number, z: number, size: number, accent: boolean) => {
+      const at = (t: number, more = 0): Point => [
+        size * (0.62 + 1.5 * (t - 0.72) ** 2) + more,
+        t * 3.1 * size,
+      ];
+      const ribs = range(44).map((i) => {
+        const a = (i * TURN) / 44;
+        return range(15).map((k): Vec => {
+          const [r, y] = at((k / 14) * 0.93, 0.01);
+          return [x + r * Math.cos(a), y, z + r * Math.sin(a)];
+        });
+      });
       return [
-        { d: body, opacity: 1, ground: true },
-        { d: body, opacity: 0.26 },
-        ...range(5).map((k) => ({
-          d: patch([...rib(-0.1 + k * 0.2), ...[...right].reverse()], view),
-          opacity: 0.17,
-        })),
-        hair(lines.join(""), 0.55),
-        { d: circle([x, top, z], radius(1), view), opacity: 1, ground: true },
-        { d: circle([x, top, z], radius(1), view), opacity: 0.6, accent },
-        { d: `${body}${circle([x, top, z], radius(1), view)}`, opacity: 0.95, stroke: LINE },
+        ...lathe(
+          [x, z],
+          range(15).map((k) => at(k / 14)),
+          { tone: 0.45, bold: true },
+          44,
+        ),
+        ...lathe([x, z], [at(0.93, 0.05), at(1, 0.05)], { tone: 0.8, accent, bold: true }, 44),
+        drawn(ribs, 0.55),
       ];
     };
+    const ground = `M-10 ${n(view.project([0, 0, 0.9])[1])}H650V380H-10z`;
     const wind = plume(random, random(330, 380), 90, 22, 30).join("");
     return [
       ...(behind ?? [
@@ -1702,10 +1587,16 @@ export const OTHER_SCENES = {
         ),
       ]),
       hair(wind, 0.34),
-      ...tower(random(2.4, 3), -3, 0.8, false),
-      ...tower(random(-3.2, -2.6), -1.4, 0.95, false),
-      ...tower(random(-0.2, 0.4), 0.6, 1.08, true),
-      { d: `M-10 ${n(view.project([0, 0, 0.9])[1])}H650V380H-10z`, opacity: 0.85 },
+      ...solids(
+        [
+          ...tower(random(2.4, 3), -3, 0.8, false),
+          ...tower(random(-3.2, -2.6), -1.4, 0.95, false),
+          ...tower(random(-0.2, 0.4), 0.6, 1.08, true),
+        ],
+        view,
+      ),
+      { d: ground, opacity: 1, ground: true },
+      { d: ground, opacity: 0.85 },
     ];
   },
   /** Piers and hulls from above. */
@@ -1786,63 +1677,50 @@ export const OTHER_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0.2, 0.3, 3.9),
-      ...plan.flatMap(([x, y, z, w, h, d], i): CoverShape[] => {
-        const a = random(-0.13, 0.13);
-        const at = (u: number, v: number, t: number): Vec => [
-          x + u * Math.cos(a) + t * Math.sin(a),
-          y + v,
-          z - u * Math.sin(a) + t * Math.cos(a),
-        ];
-        const accent = i === marked;
-        return [
-          ...solids(
-            [
-              block(
-                [x, y + h / 2, z],
-                [w, h, d],
-                { accent, tone: random(0.25, 0.55), bold: true },
-                [0, a, 0],
-              ),
-            ],
-            view,
-          ),
-          {
-            d:
-              patch(
+      ...solids(
+        plan.flatMap(([x, y, z, w, h, d], i) => {
+          const a = random(-0.13, 0.13);
+          const at = (u: number, v: number, t: number): Vec => [
+            x + u * Math.cos(a) + t * Math.sin(a),
+            y + v,
+            z - u * Math.sin(a) + t * Math.cos(a),
+          ];
+          const look = { accent: i === marked, tone: random(0.25, 0.55), bold: true };
+          return [
+            block([x, y + h / 2, z], [w, h, d], look, [0, a, 0]),
+            laid(
+              [
                 [
                   at(-0.12, h, -d / 2),
                   at(0.12, h, -d / 2),
                   at(0.12, h, d / 2),
                   at(-0.12, h, d / 2),
                 ],
-                view,
-              ) +
-              patch(
                 [
                   at(-0.12, h, d / 2),
                   at(0.12, h, d / 2),
                   at(0.12, h * 0.68, d / 2),
                   at(-0.12, h * 0.68, d / 2),
                 ],
-                view,
-              ),
-            opacity: 0.55,
-          },
-          {
-            d: patch(
-              [
-                at(w * 0.12, h * 0.2, d / 2),
-                at(w * 0.4, h * 0.2, d / 2),
-                at(w * 0.4, h * 0.48, d / 2),
-                at(w * 0.12, h * 0.48, d / 2),
               ],
-              view,
+              0.55,
             ),
-            opacity: 0.9,
-            ground: true,
-          },
-        ];
-      }),
+            laid(
+              [
+                [
+                  at(w * 0.12, h * 0.2, d / 2),
+                  at(w * 0.4, h * 0.2, d / 2),
+                  at(w * 0.4, h * 0.48, d / 2),
+                  at(w * 0.12, h * 0.48, d / 2),
+                ],
+              ],
+              0.9,
+              { ground: true },
+            ),
+          ];
+        }),
+        view,
+      ),
     ];
   },
   /** Shelves of crates in a store. */
@@ -1865,50 +1743,34 @@ export const OTHER_SCENES = {
         opacity: 0.12,
       },
       ...solids(
-        range(6).map((i) =>
-          rod([-5 + i * 2, 0, -0.7], [-5 + i * 2, 4, -0.7], 0.06, { tone: 0.6 }, 4),
-        ),
-        view,
-      ),
-      ...levelsAt.flatMap((y, l) => [
-        ...solids([block([0, y + 0.06, 0], [10.2, 0.12, 1.5], { tone: 0.6 })], view),
-        ...range(5).flatMap((i) => {
-          const accent = l * 5 + i === marked;
-          const [w, h] = [random(1.1, 1.6), random(0.6, 1)];
-          return random(0, 1) > 0.1 || accent
-            ? [
-                ...solids(
-                  [
-                    block([-4 + i * 2, y + 0.12 + h / 2, 0], [w, h, 1.1], {
-                      accent,
-                      tone: random(0.2, 0.55),
-                      bold: accent,
-                    }),
-                  ],
-                  view,
-                ),
-                hair(
-                  [0.33, 0.66]
-                    .map((t) =>
-                      trace(
-                        [
-                          [-4 + i * 2 - w / 2, y + 0.12 + h * t, 0.55],
-                          [-4 + i * 2 + w / 2, y + 0.12 + h * t, 0.55],
-                        ],
-                        view,
-                      ),
-                    )
-                    .join(""),
+        [
+          ...range(6).flatMap((i) => [
+            rod([-5 + i * 2, 0, -0.7], [-5 + i * 2, 4, -0.7], 0.06, { tone: 0.6 }, 4),
+            rod([-5 + i * 2, 0, 0.75], [-5 + i * 2, 4, 0.75], 0.07, { tone: 0.8 }, 4),
+          ]),
+          ...levelsAt.flatMap((y, l) => [
+            block([0, y + 0.06, 0], [10.2, 0.12, 1.5], { tone: 0.6 }),
+            ...range(5).flatMap((i) => {
+              const accent = l * 5 + i === marked;
+              const [w, h] = [random(1.1, 1.6), random(0.6, 1)];
+              if (random(0, 1) <= 0.1 && !accent) return [];
+              return [
+                block([-4 + i * 2, y + 0.12 + h / 2, 0], [w, h, 1.1], {
+                  accent,
+                  tone: random(0.2, 0.55),
+                  bold: accent,
+                }),
+                drawn(
+                  [0.33, 0.66].map((t): Vec[] => [
+                    [-4 + i * 2 - w / 2, y + 0.12 + h * t, 0.552],
+                    [-4 + i * 2 + w / 2, y + 0.12 + h * t, 0.552],
+                  ]),
                   0.7,
                 ),
-              ]
-            : [];
-        }),
-      ]),
-      ...solids(
-        range(6).map((i) =>
-          rod([-5 + i * 2, 0, 0.75], [-5 + i * 2, 4, 0.75], 0.07, { tone: 0.8 }, 4),
-        ),
+              ];
+            }),
+          ]),
+        ],
         view,
       ),
     ];
@@ -1979,18 +1841,16 @@ export const OTHER_SCENES = {
     const end = (s: number): Vec => [s * 2.5, 3.6 + s * tilt * 2.5, 0];
     const pan = (s: number): Vec => [s * 2.5, 1.55 + s * tilt * 2.5, 0];
     const strings = [-1, 1].flatMap((s) =>
-      range(3).map((k) =>
-        trace(
+      range(3).map(
+        (k) =>
           [
             end(s),
             [
               pan(s)[0] + 0.95 * Math.cos(k * 2.1 + 0.5),
-              pan(s)[1] + 0.1,
+              pan(s)[1] + 0.13,
               0.95 * Math.sin(k * 2.1 + 0.5),
             ],
-          ],
-          view,
-        ),
+          ] as Vec[],
       ),
     );
     const side = random(0, 1) > 0.5 ? 1 : -1;
@@ -2002,31 +1862,25 @@ export const OTHER_SCENES = {
           drum([0, 0.12, 0], [1.3, 1.45, 0.24], { tone: 0.55, bold: true }),
           drum([0, 0.36, 0], [0.8, 1, 0.24], { tone: 0.35 }),
           drum([0, 2, 0], [0.1, 0.2, 3.1], { tone: 0.6, bold: true }, undefined, 20),
-        ],
-        view,
-      ),
-      ...solids([rod(end(-1), end(1), 0.09, { tone: 0.6, bold: true })], view),
-      ...solids(
-        [
+          rod(end(-1), end(1), 0.09, { tone: 0.6, bold: true }),
           ball([0, 3.62, 0], 0.24, { tone: 0.8 }),
           ball(end(-1), 0.13, { tone: 0.7 }),
           ball(end(1), 0.13, { tone: 0.7 }),
+          drawn(strings, 0.9),
+          ...[-1, 1].flatMap((s) => {
+            const [x, y, z] = pan(s);
+            const accent = s === side;
+            return [
+              drum([x, y, z], [1, 0.55, 0.26], { accent, tone: 0.4, bold: true }),
+              drawn(
+                [0.86, 0.6].map((r) => circle([x, y + 0.132, z], r)),
+                0.6,
+                { accent },
+              ),
+            ];
+          }),
         ],
         view,
-      ),
-      hair(strings.join(""), 0.9),
-      ...solids(
-        [-1, 1].map((s) =>
-          drum(pan(s), [1, 0.55, 0.26], { accent: s === side, tone: 0.4, bold: true }),
-        ),
-        view,
-      ),
-      ...[-1, 1].map((s) =>
-        hair(
-          [0.86, 0.6].map((r) => circle([pan(s)[0], pan(s)[1] + 0.135, 0], r, view)).join(""),
-          0.6,
-          s === side,
-        ),
       ),
     ];
   },
@@ -2036,32 +1890,24 @@ export const OTHER_SCENES = {
     const view = camera([flip * 4.6, 2.3, 7.4], [flip * -1.6, 1.15, -2], 36);
     const posts = range(16).map((i) => 5 - i * 1.7);
     const gate = 3 + pick(random, 2);
-    const mesh = posts.slice(0, -1).map((z, i) => {
-      if (i === gate) return "";
+    const mesh = posts.slice(0, -1).flatMap((z, i): Vec[][] => {
+      if (i === gate) return [];
       const to = z - 1.7;
       const step = i < 5 ? 9 : 5;
-      return range(step)
-        .flatMap((k) => {
-          const t = k / step;
-          const [a, b] = [z + (to - z) * t, z + (to - z) * (t + 1 / step)];
-          return range(6).flatMap((r) => [
-            trace(
-              [
-                [0, 0.1 + r * 0.38, a],
-                [0, 0.48 + r * 0.38, b],
-              ],
-              view,
-            ),
-            trace(
-              [
-                [0, 0.48 + r * 0.38, a],
-                [0, 0.1 + r * 0.38, b],
-              ],
-              view,
-            ),
-          ]);
-        })
-        .join("");
+      return range(step).flatMap((k) => {
+        const t = k / step;
+        const [a, b] = [z + (to - z) * t, z + (to - z) * (t + 1 / step)];
+        return range(6).flatMap((r): Vec[][] => [
+          [
+            [0, 0.1 + r * 0.38, a],
+            [0, 0.48 + r * 0.38, b],
+          ],
+          [
+            [0, 0.48 + r * 0.38, a],
+            [0, 0.1 + r * 0.38, b],
+          ],
+        ]);
+      });
     });
     const [near, far] = [posts[gate] ?? 0, (posts[gate] ?? 0) - 1.7];
     const swing: Vec[] = [
@@ -2081,35 +1927,33 @@ export const OTHER_SCENES = {
           .join(""),
         0.35,
       ),
-      hair(mesh.join(""), 0.62),
-      { d: patch(swing, view), opacity: 0.4, accent: true },
-      {
-        d:
-          patch(swing, view) +
-          trace(
-            [
-              [0, 0.1, near],
-              [flip * 1.3, 2.38, near - 1.05],
-            ],
-            view,
-          ),
-        opacity: 1,
-        stroke: MARK,
-        accent: true,
-      },
-      hair(
-        trace(
-          [
-            [0, 0.02, near],
-            [0, 0.02, far],
-          ],
-          view,
-        ),
-        0.8,
-        true,
-      ),
       ...solids(
-        posts.map((z) => block([0, 1.3, z], [0.12, 2.6, 0.12], { tone: 0.7 })),
+        [
+          drawn(mesh, 0.62),
+          laid([swing], 0.4, { accent: true, clear: true }),
+          drawn(
+            [
+              [...swing, swing[0] ?? [0, 0, 0]],
+              [
+                [0, 0.1, near],
+                [flip * 1.3, 2.38, near - 1.05],
+              ],
+            ],
+            1,
+            { stroke: MARK, accent: true, clear: true },
+          ),
+          drawn(
+            [
+              [
+                [0, 0.02, near],
+                [0, 0.02, far],
+              ],
+            ],
+            0.8,
+            { accent: true },
+          ),
+          ...posts.map((z) => block([0, 1.3, z], [0.12, 2.6, 0.12], { tone: 0.7 })),
+        ],
         view,
       ),
     ];
@@ -2117,20 +1961,15 @@ export const OTHER_SCENES = {
   /** Cameras on a mast, one of them turned to the reader. */
   lens: (random, behind) => {
     const view = camera([random(-1.5, 1.5), 0.6, 9], [0, 0.5, 0], 30);
-    const eye = (at: Vec, a: number, accent: boolean): CoverShape[] => {
+    const eye = (at: Vec, a: number, accent: boolean): Piece[] => {
       const go = (d: number): Vec => [at[0] + d * Math.sin(a), at[1], at[2] + d * Math.cos(a)];
       const turn: Vec = [Math.PI / 2, a, 0];
       return [
-        ...solids(
-          [rod([0, at[1] + 0.1, 0], [at[0], at[1] + 0.1, at[2] - 0.2], 0.09, { tone: 0.6 })],
-          view,
-        ),
-        ...solids([block(at, [0.92, 0.82, 1.7], { tone: 0.4, bold: true }, [0, a, 0])], view),
-        ...solids([drum(go(0.98), [0.36, 0.36, 0.3], { tone: 0.8, bold: true }, turn)], view),
-        ...solids(
-          [drum(go(1.16), [0.27, 0.27, 0.06], { accent, tone: accent ? 0.5 : 0.95 }, turn)],
-          view,
-        ),
+        // The arm goes round and holds the camera from the back.
+        ...pipe([[0, at[1], 0], go(-1.3), go(-0.8)], 0.09, { tone: 0.6 }),
+        block(at, [0.92, 0.82, 1.7], { tone: 0.4, bold: true }, [0, a, 0]),
+        drum(go(0.98), [0.36, 0.36, 0.3], { tone: 0.8, bold: true }, turn),
+        drum(go(1.16), [0.27, 0.27, 0.06], { accent, tone: accent ? 0.5 : 0.95 }, turn),
       ];
     };
     const facing = random(-0.12, 0.12);
@@ -2143,11 +1982,16 @@ export const OTHER_SCENES = {
           0.3,
         ),
       ]),
-      ...solids([rod([0, -4, 0], [0, 3.4, 0], 0.16, { tone: 0.6, bold: true })], view),
-      ...eye([-2.3, 1.55, 0.1], -0.85 + facing, false),
-      ...eye([2.4, 1.15, 0.1], 0.8 + facing, false),
-      ...eye([-1.7, -0.75, 0.2], -0.5 + facing, false),
-      ...eye([1.35, -0.55, 0.7], facing, true),
+      ...solids(
+        [
+          rod([0, -4, 0], [0, 3.4, 0], 0.16, { tone: 0.6, bold: true }),
+          ...eye([-2.3, 1.55, 0.1], -0.85 + facing, false),
+          ...eye([2.4, 1.15, 0.1], 0.8 + facing, false),
+          ...eye([-1.7, -0.75, 0.2], -0.5 + facing, false),
+          ...eye([1.35, -0.55, 0.7], facing, true),
+        ],
+        view,
+      ),
     ];
   },
   /** Turbines on a ridge. */
@@ -2215,16 +2059,13 @@ export const OTHER_SCENES = {
         on: random(0, 1) < (i === 3 ? 0.9 : 0.12),
       })),
     );
-    const spot = (x: number, y: number, w: number) =>
-      patch(
-        [
-          [x, y, 0.71],
-          [x + w, y, 0.71],
-          [x + w, y + 0.06, 0.71],
-          [x, y + 0.06, 0.71],
-        ],
-        view,
-      );
+    /** A flat area on the front of the cabinets. */
+    const on = (x: number, y: number, w: number, h: number): Vec[] => [
+      [x, y, 0.702],
+      [x + w, y, 0.702],
+      [x + w, y + h, 0.702],
+      [x, y + h, 0.702],
+    ];
     return [
       ...ruled,
       {
@@ -2264,53 +2105,36 @@ export const OTHER_SCENES = {
             .join(""),
         0.35,
       ),
-      ...[...racks].reverse().flatMap((x): CoverShape[] => [
-        ...solids([block([x, 1.5, 0], [1.2, 3, 1.4], { tone: 0.7, bold: true })], view),
-        {
-          d: patch(
-            [
-              [x - 0.5, 0.2, 0.71],
-              [x + 0.5, 0.2, 0.71],
-              [x + 0.5, 2.9, 0.71],
-              [x - 0.5, 2.9, 0.71],
-            ],
-            view,
+      ...solids(
+        [
+          ...racks.map((x) => block([x, 1.5, 0], [1.2, 3, 1.4], { tone: 0.7, bold: true })),
+          laid(
+            racks.map((x) => on(x - 0.5, 0.2, 1, 2.7)),
+            0.55,
           ),
-          opacity: 0.55,
-        },
-        {
-          d: range(14)
-            .map((k) =>
-              trace(
-                [
-                  [x - 0.48, 0.28 + k * 0.2, 0.71],
-                  [x + 0.48, 0.28 + k * 0.2, 0.71],
-                ],
-                view,
-              ),
-            )
-            .join(""),
-          opacity: 0.8,
-          stroke: HAIR,
-          ground: true,
-        },
-      ]),
-      {
-        d: lights
-          .filter((l) => !l.on)
-          .map((l) => spot(l.x, l.y, 0.14))
-          .join(""),
-        opacity: 0.8,
-        ground: true,
-      },
-      {
-        d: lights
-          .filter((l) => l.on)
-          .map((l) => spot(l.x, l.y, 0.34))
-          .join(""),
-        opacity: 1,
-        accent: true,
-      },
+          drawn(
+            racks.flatMap((x) =>
+              range(14).map((k): Vec[] => [
+                [x - 0.48, 0.28 + k * 0.2, 0.702],
+                [x + 0.48, 0.28 + k * 0.2, 0.702],
+              ]),
+            ),
+            0.8,
+            { ground: true },
+          ),
+          laid(
+            lights.filter((l) => !l.on).map((l) => on(l.x, l.y, 0.14, 0.06)),
+            0.8,
+            { ground: true },
+          ),
+          laid(
+            lights.filter((l) => l.on).map((l) => on(l.x, l.y, 0.34, 0.06)),
+            1,
+            { accent: true },
+          ),
+        ],
+        view,
+      ),
     ];
   },
   /** Vials in a row. */
@@ -2336,34 +2160,29 @@ export const OTHER_SCENES = {
         ),
         opacity: 0.12,
       },
-      ...vials
-        .sort((a, b) => a.z - b.z)
-        .flatMap(({ x, z, accent }): CoverShape[] => {
-          const label = range(13).map((k): Vec => {
-            const a = -0.5 + (k * 1.7) / 12;
-            return [x + 0.605 * Math.sin(a), 0, z + 0.605 * Math.cos(a)];
-          });
-          const band = (y: number) => label.map(([lx, , lz]): Vec => [lx, y, lz]);
+      ...vials.map(({ x, z }) => shadow(view, x + 0.1, z + 0.1, 0.8)),
+      ...solids(
+        vials.flatMap(({ x, z, accent }) => {
+          const band = (y: number): Vec[] =>
+            range(13).map((k) => {
+              const a = -0.5 + (k * 1.7) / 12;
+              return [x + 0.603 * Math.sin(a), y, z + 0.603 * Math.cos(a)];
+            });
           return [
-            shadow(view, x + 0.1, z + 0.1, 0.8),
-            ...solids([drum([x, 0.8, z], [0.6, 0.6, 1.6], { tone: 0.25, bold: true })], view),
-            ...solids([drum([x, 1.72, z], [0.27, 0.6, 0.26], { tone: 0.25 })], view),
-            ...solids([drum([x, 1.96, z], [0.27, 0.27, 0.24], { tone: 0.3 })], view),
-            ...solids(
-              [drum([x, 2.22, z], [0.37, 0.37, 0.32], { accent, tone: 0.75, bold: true })],
-              view,
+            drum([x, 0.8, z], [0.6, 0.6, 1.6], { tone: 0.25, bold: true }),
+            drum([x, 1.72, z], [0.27, 0.6, 0.26], { tone: 0.25 }),
+            drum([x, 1.96, z], [0.27, 0.27, 0.24], { tone: 0.3 }),
+            drum([x, 2.22, z], [0.37, 0.37, 0.32], { accent, tone: 0.75, bold: true }),
+            laid(strip(band(0.42), band(1.2)), 1, { ground: true }),
+            drawn(
+              [0.6, 0.76, 0.92, 1.08].map((y) => band(y).slice(1, y > 1 ? 7 : 11)),
+              0.7,
+              { stroke: LINE, accent },
             ),
-            { d: patch([...band(0.42), ...band(1.2).reverse()], view), opacity: 1, ground: true },
-            {
-              d: [0.6, 0.76, 0.92, 1.08]
-                .map((y) => trace(band(y).slice(1, y > 1 ? 7 : 11), view))
-                .join(""),
-              opacity: 0.7,
-              stroke: LINE,
-              accent,
-            },
           ];
         }),
+        view,
+      ),
     ];
   },
   /** Plates that close into a shield. */
@@ -2403,17 +2222,10 @@ export const OTHER_SCENES = {
       2.7 * Math.cos(t) * Math.cos(a),
     ];
     const top = Math.PI / 2 - 0.16;
-    const arc = (a: number) =>
-      trace(
-        range(16).map((k) => on(a, (k * top) / 15)),
-        view,
-      );
+    const arc = (a: number) => range(16).map((k) => on(a, (k * top) / 15));
     const hoop = (t: number, half: "front" | "back") =>
-      trace(
-        range(33).map((k) =>
-          on((half === "front" ? -Math.PI / 2 : Math.PI / 2) + (k * Math.PI) / 32, t),
-        ),
-        view,
+      range(33).map((k) =>
+        on((half === "front" ? -Math.PI / 2 : Math.PI / 2) + (k * Math.PI) / 32, t),
       );
     const steps = range(8).map((k) => (k * top) / 7);
     const ribs = range(24).map((i) => (i * TURN) / 24 + 0.06);
@@ -2428,51 +2240,46 @@ export const OTHER_SCENES = {
     ]);
     return [
       ...(behind ?? ruled),
-      ...solids(
-        [
-          drum([0, 0.12, 0], [3.7, 3.8, 0.24], { tone: 0.5, bold: true }),
-          drum([0, 0.36, 0], [3.3, 3.4, 0.24], { tone: 0.35 }),
-        ],
-        view,
-      ),
-      ...solids([drum([0, 0.62, 0], [2.85, 2.95, 0.28], { tone: 0.6, bold: true })], view),
       { d: skin, opacity: 1, ground: true },
       { d: skin, opacity: 0.14 },
-      hair(
-        [
-          ...ribs.filter((r) => Math.cos(r) < 0).map(arc),
-          ...steps.map((t) => hoop(t, "back")),
-        ].join(""),
-        0.32,
-      ),
-      ...range(4).map((k) => ({
-        d: patch(
-          [
-            ...range(16).map((j) => on(0.35 + k * 0.3, (j * top) / 15)),
-            ...range(16).map((j) => on(Math.PI / 2, top - (j * top) / 15)),
-          ],
-          view,
-        ),
-        opacity: 0.13,
-      })),
-      {
-        d: patch(
-          [on(a, steps[2] ?? 0), on(b, steps[2] ?? 0), on(b, steps[4] ?? 0), on(a, steps[4] ?? 0)],
-          view,
-        ),
-        opacity: 0.95,
-        accent: true,
-      },
-      {
-        d: [
-          ...ribs.filter((r) => Math.cos(r) >= 0).map(arc),
-          ...steps.map((t) => hoop(t, "front")),
-        ].join(""),
-        opacity: 0.9,
-        stroke: LINE,
-      },
       ...solids(
         [
+          drum([0, 0.12, 0], [3.7, 3.8, 0.24], { tone: 0.5, bold: true }, undefined, 40),
+          drum([0, 0.36, 0], [3.3, 3.4, 0.24], { tone: 0.35 }, undefined, 40),
+          drum([0, 0.62, 0], [2.85, 2.95, 0.28], { tone: 0.6, bold: true }, undefined, 40),
+          drawn(
+            [...ribs.filter((r) => Math.cos(r) < 0).map(arc), ...steps.map((t) => hoop(t, "back"))],
+            0.32,
+          ),
+          ...lathe(
+            [0, 0],
+            range(12).map((k): Point => {
+              const t = (k * top) / 11;
+              return [2.7 * Math.cos(t), 0.75 + 2.8 * Math.sin(t)];
+            }),
+            { clear: true, bold: true },
+            48,
+          ),
+          laid(
+            [
+              [
+                on(a, steps[2] ?? 0),
+                on(b, steps[2] ?? 0),
+                on(b, steps[4] ?? 0),
+                on(a, steps[4] ?? 0),
+              ],
+            ],
+            0.95,
+            { accent: true, clear: true },
+          ),
+          drawn(
+            [
+              ...ribs.filter((r) => Math.cos(r) >= 0).map(arc),
+              ...steps.map((t) => hoop(t, "front")),
+            ],
+            0.9,
+            { stroke: LINE, clear: true },
+          ),
           drum([0, 3.62, 0], [0.42, 0.46, 0.3], { tone: 0.7 }),
           cone([0, 3.98, 0], [0.4, 0.42], { tone: 0.5 }),
         ],
@@ -2536,7 +2343,7 @@ export const OTHER_SCENES = {
       const a = Math.PI - (i * Math.PI) / 14;
       return [0.95 * Math.cos(a), 1.75 + 0.95 * Math.sin(a), 0];
     });
-    const face = (px: number, py: number): Vec => [px, py, 0.56];
+    const face = (px: number, py: number): Vec => [px, py, 0.552];
     const plate = range(40).map((k) =>
       face(0.62 * Math.cos((k * TURN) / 40), -0.35 + 0.62 * Math.sin((k * TURN) / 40)),
     );
@@ -2560,19 +2367,19 @@ export const OTHER_SCENES = {
         ),
       ]),
       ...solids(
-        [...pipe([[-0.95, 0.6, 0], ...shackle, [0.95, 0.6, 0]], 0.2, { tone: 0.35 })],
+        [
+          ...pipe([[-0.95, 0.6, 0], ...shackle, [0.95, 0.6, 0]], 0.2, { tone: 0.35, bold: true }),
+          block([0, -0.35, 0], [3, 2.3, 1.1], { tone: 0.55, bold: true }),
+          drawn(
+            range(12).map((i) => [face(-1.4, -1.36 + i * 0.185), face(1.4, -1.36 + i * 0.185)]),
+            0.5,
+          ),
+          laid([plate], 1, { ground: true, clear: true }),
+          laid([plate], 0.95, { accent: true, clear: true }),
+          laid([hole], 1, { ground: true, clear: true }),
+        ],
         view,
       ),
-      ...solids([block([0, -0.35, 0], [3, 2.3, 1.1], { tone: 0.55, bold: true })], view),
-      hair(
-        range(12)
-          .map((i) => trace([face(-1.4, -1.36 + i * 0.185), face(1.4, -1.36 + i * 0.185)], view))
-          .join(""),
-        0.5,
-      ),
-      { d: patch(plate, view), opacity: 1, ground: true },
-      { d: patch(plate, view), opacity: 0.95, accent: true },
-      { d: patch(hole, view), opacity: 1, ground: true },
     ];
   },
   /** A control tower and the routes around it. */
@@ -2608,20 +2415,24 @@ export const OTHER_SCENES = {
       [ax - 8, ay + 26],
       [ax + 6, ay + 4],
     ]);
-    const glass = range(9).map((i): [number, number] => [-1.2 + i * 0.3, -1.2 + (i + 1) * 0.3]);
+    /** Lines up the shaft, on its surface. */
+    const flutes = range(9).map((i) => {
+      const a = Math.PI / 2 + (i - 4) * 0.17;
+      return [0.8, 3].map((y): Vec => {
+        const r = 0.727 - 0.06875 * y;
+        return [r * Math.cos(a), y, r * Math.sin(a)];
+      });
+    });
     return [
       ...(behind ?? ruled),
       { d: routes.filter((_, i) => i !== marked).join(""), opacity: 0.5, stroke: LINE },
       { d: routes[marked] ?? "", opacity: 1, stroke: LINE, accent: true },
       { d: plane, opacity: 0.95 },
-      ...solids([block([0.9, 0.35, 0], [5.4, 0.7, 1.6], { tone: 0.5 })], view),
-      ...solids([drum([0, 1.6, 0], [0.5, 0.72, 3.2], { tone: 0.35, bold: true })], view),
-      ...solids(
-        [drum([0, 3.3, 0], [1.05, 0.52, 0.42], { tone: 0.6, bold: true }, undefined, 12)],
-        view,
-      ),
       ...solids(
         [
+          block([0.9, 0.35, 0], [5.4, 0.7, 1.6], { tone: 0.5 }),
+          drum([0, 1.6, 0], [0.5, 0.72, 3.2], { tone: 0.35, bold: true }),
+          drum([0, 3.3, 0], [1.05, 0.52, 0.42], { tone: 0.6, bold: true }, undefined, 12),
           drum(
             [0, 3.82, 0],
             [1.28, 1.02, 0.62],
@@ -2629,33 +2440,12 @@ export const OTHER_SCENES = {
             undefined,
             12,
           ),
-        ],
-        view,
-      ),
-      ...solids(
-        [drum([0, 4.22, 0], [1.1, 1.36, 0.18], { tone: 0.5, bold: true }, undefined, 12)],
-        view,
-      ),
-      ...solids(
-        [
+          drum([0, 4.22, 0], [1.1, 1.36, 0.18], { tone: 0.5, bold: true }, undefined, 12),
           rod([0.2, 4.3, 0], [0.2, 5.2, 0], 0.04, { tone: 0.8 }),
           rod([-0.3, 4.3, 0], [-0.3, 4.8, 0], 0.03, { tone: 0.8 }),
+          drawn(flutes, 0.35),
         ],
         view,
-      ),
-      hair(
-        glass
-          .map(([a]) =>
-            trace(
-              [
-                [a * 0.35, 0.8, 0.7],
-                [a * 0.28, 3, 0.55],
-              ],
-              view,
-            ),
-          )
-          .join(""),
-        0.35,
       ),
     ];
   },
@@ -2846,51 +2636,33 @@ export const OTHER_SCENES = {
           .join(""),
         0.5,
       ),
-      ...silos.flatMap(([x, z, r, h], i) => [
-        shadow(view, x + 0.15, z + 0.2, r * 1.25),
-        ...solids(
-          range(6).map((k) => drum([x, (h / 6) * (k + 0.5), z], [r, r, h / 6], { tone: 0.4 })),
-          view,
-        ),
-        ...solids(
-          [
+      ...silos.map(([x, z, r]) => shadow(view, x + 0.15, z + 0.2, r * 1.25)),
+      ...solids(
+        silos.flatMap(([x, z, r, h], i) => {
+          /** A point of the ladder, which follows the wall. */
+          const on = (o: number, y: number): Vec => {
+            const a = 0.36 + o / r;
+            return [x + 1.01 * r * Math.sin(a), y, z + 1.01 * r * Math.cos(a)];
+          };
+          return [
+            ...range(6).map((k) => drum([x, (h / 6) * (k + 0.5), z], [r, r, h / 6], { tone: 0.4 })),
             cone([x, h + 0.34, z], [r * 1.06, 0.68], {
               accent: i === marked,
               tone: 0.55,
               bold: true,
             }),
-          ],
-          view,
-        ),
-        ...solids([drum([x, h + 0.7, z], [0.13, 0.13, 0.16], { tone: 0.9 })], view),
-        {
-          d:
-            [-0.1, 0.1]
-              .map((o) =>
-                trace(
-                  [
-                    [x + o + r * 0.35, 0.05, z + r * 0.94],
-                    [x + o + r * 0.35, h, z + r * 0.94],
-                  ],
-                  view,
-                ),
-              )
-              .join("") +
-            range(12)
-              .map((k) =>
-                trace(
-                  [
-                    [x - 0.1 + r * 0.35, (h / 12) * k, z + r * 0.94],
-                    [x + 0.1 + r * 0.35, (h / 12) * k, z + r * 0.94],
-                  ],
-                  view,
-                ),
-              )
-              .join(""),
-          opacity: 0.8,
-          stroke: HAIR,
-        },
-      ]),
+            drum([x, h + 0.7, z], [0.13, 0.13, 0.16], { tone: 0.9 }),
+            drawn(
+              [
+                ...[-0.1, 0.1].map((o) => [on(o, 0.05), on(o, h)]),
+                ...range(12).map((k) => [on(-0.1, (h / 12) * k), on(0.1, (h / 12) * k)]),
+              ],
+              0.8,
+            ),
+          ];
+        }),
+        view,
+      ),
     ];
   },
   /** Wheels that turn one another. */
