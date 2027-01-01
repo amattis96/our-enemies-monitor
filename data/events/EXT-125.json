@@ -1,0 +1,49 @@
+{
+  "id": "EXT-125",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-29",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Francia: il capo di Stato maggiore dell'Aeronautica militare evoca lo studio di intercettazioni di missili russi sopra l'Ucraina"
+  },
+  "description": {
+    "it": "In un'intervista a Le Figaro pubblicata il 29 dicembre 2026 (ripresa il 30 dicembre), il generale Jérôme Bellanger, capo di Stato maggiore dell'Aeronautica e dello Spazio francese, ha dichiarato che modalità operative e regole d'ingaggio sono allo studio per valutare l'intercettazione di missili russi ancora nello spazio aereo ucraino quando la traiettoria converge verso paesi NATO come la Polonia. Il 30 dicembre il portavoce del Cremlino Dmitri Peskov ha definito la dichiarazione «piuttosto escalatoria»."
+  },
+  "category": null,
+  "themes": [
+    "eu_nato_response",
+    "geopolitics_diplomacy",
+    "armed_conflict"
+  ],
+  "geography": {
+    "it": "Francia, Ucraina, Polonia, Russia"
+  },
+  "places": [],
+  "evidence_note": {
+    "it": "Tre testate indipendenti riaperte HTTP 200 il 31 dicembre 2026: Anadolu Agency (versione francese), Meduza e Ukrainska Pravda (30 dicembre 2026)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Anadolu Agency",
+  "url": "https://www.aa.com.tr/fr/monde/la-france-%C3%A9tudie-la-possibilit%C3%A9-d-intercepter-des-missiles-russes-au-dessus-de-l-ukraine/4175817",
+  "sources": [
+    "S52",
+    "WEB-EXT-496",
+    "WEB-EXT-497",
+    "WEB-EXT-498"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S52 OEM-20261231-521] OEM-20261231-521 (S52). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-30; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Si tratta di dichiarazioni su scenari e regole d'ingaggio allo studio, non di una decisione operativa o di una politica approvata dalla Francia o dalla NATO; il segretario generale della NATO Mark Rutte ha rilevato l'assenza di consenso nell'Alleanza. La fonte primaria (Le Figaro) non è stata letta direttamente.",
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

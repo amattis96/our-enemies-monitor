@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "UE e India confermano la firma dell’accordo di libero scambio"
+    "it": "UE e India confermano la firma dell’accordo di libero scambio",
+    "en": "EU and India confirm signature of free trade agreement"
   },
   "description": {
-    "it": "A Bruxelles i vertici dell’UE e il primo ministro indiano hanno dato conto della firma dell’accordo di libero scambio. I negoziati si erano conclusi a Nuova Delhi il 27 gennaio 2026."
+    "it": "A Bruxelles i vertici dell’UE e il primo ministro indiano hanno dato conto della firma dell’accordo di libero scambio. I negoziati si erano conclusi a Nuova Delhi il 27 gennaio 2026.",
+    "en": "In Brussels, EU leaders and the Indian Prime Minister confirmed the signature of the free trade agreement. Negotiations had concluded in New Delhi on 27 January 2026."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Bruxelles, Belgio"
+    "it": "Bruxelles, Belgio",
+    "en": "Brussels, Belgium"
   },
   "places": [],
   "evidence_note": {
-    "it": "R03 e R04, primi due paragrafi, pubblicano lo stesso testo congiunto. La data della scheda è quella dell’incontro."
+    "it": "R03 e R04, primi due paragrafi, pubblicano lo stesso testo congiunto. La data della scheda è quella dell’incontro.",
+    "en": "R03 and R04, first two paragraphs, publish the same joint text. The record date is that of the meeting."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio dell’UE",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: La firma è distinta dalla conclusione del negoziato. Dal comunicato non si deducono entrata in vigore o riduzioni tariffarie già applicate.",
       "Sidecar note: DEC26-EVT-035. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=e5b5cc231f4c9483384cbb21e617614012cc904e; date=2026-12-30; primary=WEB-EXT-276; crosscheck=WEB-EXT-277; risk=ordinary; basis=The EU-India Leaders' Meeting joint press release of 2026-12-16 issued by the Council of the EU (WEB-EXT-276, indexed; direct HTTP 403 WAF) and the identical joint press release published by the Prime Minister's Office of India (WEB-EXT-277, HTTP 200 read directly) confirm that EU and Indian leaders met in Brussels on 2026-12-16 and commended the signature of the EU-India Free Trade Agreement following the conclusion of negotiations in New Delhi on 2026-01-27.; limits=Signature is distinct from the conclusion of negotiations and does not establish entry into force or tariff reductions already applied. Direct fetch of consilium.europa.eu returned HTTP 403 WAF; text corroborated verbatim via pmindia.gov.in (HTTP 200) and web index. No natural-person claim is made."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "03f6b5fed855260a",
+        "target_hash": "fc43c215870e3719"
+      }
+    }
   },
   "provenance": []
 }

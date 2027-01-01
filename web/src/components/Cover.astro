@@ -1,30 +1,24 @@
 ---
-import { buildCover, COVER_SIZE } from "../../../src/site/cover.ts";
+import type { Article } from "../../../src/model/index.ts";
+import { COVER_SIZE } from "../../../src/site/cover.ts";
+import type { ArticleCover } from "../../../src/site/cover-choice.ts";
+import { getCovers } from "../lib/model.ts";
 
-// Decorative cover of an article, drawn at build time by src/site/cover.ts
-// from its title and ID. Hidden from assistive technology.
+// Decorative cover of an article, drawn at build time by src/site/cover.ts from
+// its title, its introduction, its ID and the covers before it. The markup holds
+// only the paths drawn there, no text of the article. Hidden from assistive technology.
 interface Props {
-  article: Parameters<typeof buildCover>[0];
+  article: Pick<Article, "id">;
   class?: string;
+  /** Already chosen, for an article that is not among the public ones. */
+  cover?: ArticleCover | undefined;
 }
-const { article, class: className } = Astro.props;
-const { ground, shapes } = buildCover(article);
-type Shape = (typeof shapes)[number];
-const paint = ({ accent, ground: paper }: Shape) =>
-  paper ? "var(--cover-ground)" : accent ? "var(--cover-accent)" : "currentColor";
+const { article, class: className, cover: given } = Astro.props;
+const cover = given ?? (await getCovers()).get(article.id);
 ---
 
-<svg class:list={["cover", `cover-${ground}`, className]} viewBox={`0 0 ${COVER_SIZE.width} ${COVER_SIZE.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <g class="cover-art">
-    {shapes.map((s) => (
-      <path
-        d={s.d}
-        opacity={Math.round(s.opacity * 100) / 100}
-        fill={s.stroke ? "none" : paint(s)}
-        stroke={s.stroke ? paint(s) : undefined}
-        stroke-width={s.stroke}
-        stroke-linejoin={s.stroke ? "round" : undefined}
-      />
-    ))}
-  </g>
-</svg>
+{cover && (
+  <svg class:list={["cover", `cover-${cover.ground}`, className]} viewBox={`0 0 ${COVER_SIZE.width} ${COVER_SIZE.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g class="cover-art" set:html={cover.markup} />
+  </svg>
+)}

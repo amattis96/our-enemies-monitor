@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "L’ONU segnala un rischio per la sicurezza durante il ritiro di UNIFIL"
+    "it": "L’ONU segnala un rischio per la sicurezza durante il ritiro di UNIFIL",
+    "en": "UN warns of a security risk during the UNIFIL withdrawal"
   },
   "description": {
-    "it": "Il responsabile delle operazioni di pace delle Nazioni Unite ha avvertito che il ritiro graduale dei caschi blu dopo la scadenza del mandato di UNIFIL potrebbe lasciare un vuoto di sicurezza nel sud del Libano."
+    "it": "Il responsabile delle operazioni di pace delle Nazioni Unite ha avvertito che il ritiro graduale dei caschi blu dopo la scadenza del mandato di UNIFIL potrebbe lasciare un vuoto di sicurezza nel sud del Libano.",
+    "en": "The UN peacekeeping chief warned that the phased withdrawal of peacekeepers after the expiration of the UNIFIL mandate could leave a security vacuum in southern Lebanon."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "armed_conflict"
   ],
   "geography": {
-    "it": "Libano meridionale"
+    "it": "Libano meridionale",
+    "en": "Southern Lebanon"
   },
   "places": [],
   "evidence_note": {
-    "it": "R04, estratto indicizzato dell’ONU, e R05, primi due paragrafi del dispaccio Reuters letto nel testo, riferiscono la valutazione del 21 dicembre."
+    "it": "R04, estratto indicizzato dell’ONU, e R05, primi due paragrafi del dispaccio Reuters letto nel testo, riferiscono la valutazione del 21 dicembre.",
+    "en": "R04, an indexed UN excerpt, and R05, the first two paragraphs of the Reuters dispatch read in text, report the 21 December assessment."
   },
   "evidence_level": "E2",
   "publisher": "ONU, operazioni di pace",
@@ -42,7 +46,14 @@
       "Contrary evidence and uncertainty: È una previsione condizionata. La scadenza del mandato non coincide con la partenza di tutto il personale.",
       "Sidecar note: DEC26-EVT-051. Targeted recovery only. No cutoff advancement.",
       "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-283; crosscheck=WEB-EXT-284; risk=ordinary; basis=The 21 December UN briefing transcript and independently written Reuters dispatch confirm the warning about a possible security vacuum in southern Lebanon during the phased UNIFIL withdrawal; limits=This records the UN risk assessment only. Limited residual tasks continue during phased withdrawal and no actual vacuum or successor mission is established."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "9e29ed4544cc524c",
+        "target_hash": "2d803c62c6c1b65b"
+      }
+    }
   },
   "provenance": []
 }

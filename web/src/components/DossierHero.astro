@@ -1,0 +1,51 @@
+---
+import type { Article, Language } from "../../../src/model/index.ts";
+import { POLICY_TEXT, policyNotice } from "../../../src/site/articles.ts";
+import type { ArticleCover } from "../../../src/site/cover-choice.ts";
+import { ui } from "../../../src/site/i18n.ts";
+import { href } from "../lib/links.ts";
+import Cover from "./Cover.astro";
+import DateRange from "./DateRange.astro";
+import Icon from "./Icon.astro";
+import KindBadge from "./KindBadge.astro";
+import T from "./T.astro";
+
+// Opening of a policy dossier: title beside the cover, then who verified the text.
+interface Props {
+  article: Article;
+  lang: Language;
+  minutes: number;
+  detailMinutes: number;
+  cover?: ArticleCover | undefined;
+}
+const { article, lang, minutes, detailMinutes, cover } = Astro.props;
+const t = POLICY_TEXT[lang];
+const notice = article.review.status === "ai_verified" ? policyNotice(article, lang) : "";
+---
+
+<header class="dossier-hero card">
+  <div class="dossier-hero-text">
+    <div class="dossier-top">
+      <p class="kicker kicker-signal">
+        <a href={href("articles/", lang)}>{ui(lang).navArticles}</a> · {article.id}
+      </p>
+      <KindBadge article={article} lang={lang} />
+    </div>
+    <h1><T text={article.title} lang={lang} /></h1>
+    <p class="dossier-dek"><T text={article.summary} lang={lang} /></p>
+    <p class="dossier-meta">
+      <span><DateRange start={article.date} lang={lang} /></span>
+      {article.updated && <span>{t.updated} <DateRange start={article.updated} lang={lang} /></span>}
+      <span>{minutes} {t.minutes}</span>
+      {detailMinutes > 0 && <span>+ {detailMinutes} {t.details}</span>}
+    </p>
+    <slot />
+  </div>
+  <Cover article={article} class="dossier-cover" cover={cover} />
+  {notice && (
+    <p class="dossier-verified" role="note">
+      <Icon name="nav-methodology" />
+      <span>{notice} <a href="#mandate">{t.how}</a></span>
+    </p>
+  )}
+</header>

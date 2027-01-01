@@ -1,0 +1,32 @@
+---
+import { choose, languageFromParam, languagePaths, ui } from "../../../../../src/site/i18n.ts";
+import ChangeList from "../../../components/ChangeList.astro";
+import Base from "../../../layouts/Base.astro";
+import { getHistory, historyMonths, monthName } from "../../../lib/changes.ts";
+import { href } from "../../../lib/links.ts";
+
+export const getStaticPaths = () =>
+  languagePaths().flatMap(({ params }) =>
+    historyMonths().map((month) => ({ params: { ...params, month } })),
+  );
+const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
+const month = Astro.params.month as string;
+const commits = getHistory().filter((commit) => commit.date.startsWith(month));
+const title = c(
+  `Modifiche ai dati, ${monthName(month, "it")}`,
+  `Data changes, ${monthName(month, "en")}`,
+);
+---
+
+<Base title={title} lang={lang} description={c(`Le ${commits.length} modifiche ai dati pubblicati nel mese: ${monthName(month, "it")}.`, `The ${commits.length} changes to the published data in ${monthName(month, "en")}.`)}>
+  <p class="kicker"><a href={href("changes/", lang)} class="text-inherit no-underline">{ui(lang).navChanges}</a></p>
+  <h1>{title}</h1>
+  <p class="max-w-3xl">
+    {c(
+      "Una scheda per ogni commit che ha cambiato record pubblici, dal più recente.",
+      "One card for every commit that changed public records, newest first.",
+    )}
+  </p>
+  <ChangeList commits={commits} lang={lang} />
+</Base>

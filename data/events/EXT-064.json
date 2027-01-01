@@ -1,17 +1,19 @@
 {
   "id": "EXT-064",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-11-19",
     "end": null,
     "precision": "day"
   },
   "title": {
-    "it": "Polonia: quattro arresti per un incendio pianificato a Danzica e uno compiuto a Riga"
+    "it": "Polonia: quattro arresti per un incendio pianificato a Danzica e uno compiuto a Riga",
+    "en": "Poland: four arrests over a planned arson in Gdansk and one carried out in Riga"
   },
   "description": {
-    "it": "Il 21 dicembre 2026 le autorità polacche hanno reso noto l'arresto, avvenuto il 19 novembre, di quattro cittadini polacchi. La procura contesta loro, a vario titolo, l'incendio del 19 luglio a Riga di una struttura di un'organizzazione che aiuta gli ucraini e la preparazione di un incendio in un magazzino di Danzica con pneumatici destinati all'esercito ucraino. I quattro sono in custodia cautelare per tre mesi."
+    "it": "Il 21 dicembre 2026 le autorità polacche hanno reso noto l'arresto, avvenuto il 19 novembre, di quattro cittadini polacchi. La procura contesta loro, a vario titolo, l'incendio del 19 luglio a Riga di una struttura di un'organizzazione che aiuta gli ucraini e la preparazione di un incendio in un magazzino di Danzica con pneumatici destinati all'esercito ucraino. I quattro sono in custodia cautelare per tre mesi.",
+    "en": "On 21 December 2026, Polish authorities disclosed the arrest on 19 November of four Polish nationals. Prosecutors accuse them, on various counts, of the 19 July arson in Riga of a facility belonging to an organization assisting Ukrainians and of preparing an arson at a Gdansk warehouse storing tyres destined for the Ukrainian army. The four are in pre-trial detention for three months."
   },
   "category": null,
   "themes": [
@@ -19,14 +21,16 @@
     "justice"
   ],
   "geography": {
-    "it": "Danzica, Polonia, e Riga, Lettonia"
+    "it": "Danzica, Polonia, e Riga, Lettonia",
+    "en": "Gdansk, Poland, and Riga, Latvia"
   },
   "places": [
     "PL",
     "LV"
   ],
   "evidence_note": {
-    "it": "E2: dichiarazioni del ministro coordinatore dei servizi e della procura nazionale polacca, riportate da PAP, TVN24 e Al Jazeera. Il comunicato originale dell'ABW non è stato consultato. Sono accuse, non condanne."
+    "it": "E2: dichiarazioni del ministro coordinatore dei servizi e della procura nazionale polacca, riportate da PAP, TVN24 e Al Jazeera. Il comunicato originale dell'ABW non è stato consultato. Sono accuse, non condanne.",
+    "en": "E2: statements by the minister coordinating the security services and the Polish National Prosecutor's Office, reported by PAP, TVN24 and Al Jazeera. The original ABW statement was not consulted. These are allegations, not convictions."
   },
   "evidence_level": "E2",
   "publisher": "PAP, via Bankier.pl",
@@ -39,7 +43,7 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S30 OEM-20261225-303] OEM-20261225-303 (S30). Update type NEW_JUDICIAL; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-21; the date is that of the conduct.",
@@ -48,8 +52,16 @@
       "Contrary evidence and uncertainty: Le fonti non riportano la versione degli indagati. Il collegamento con il GRU poggia sulle indagini dell'ABW e del servizio lettone VDD e non è stato valutato da un tribunale. L'incendio di Danzica non è avvenuto.",
       "Sidecar note: Recovery search, 4-21 December 2026. No cutoff advancement.",
       "Sidecar note: Suspects are not named, although the press publishes first names and initials.",
-      "Sidecar note: The date is the day of the arrests; the announcement is dated 21 December."
-    ]
+      "Sidecar note: The date is the day of the arrests; the announcement is dated 21 December.",
+      "AI-Event: Task C; reviewed_head=2197510b2e1020160c058d1d1da6264c07347db4; date=2026-12-31; primary=WEB-EXT-188; crosscheck=WEB-EXT-190; risk=ordinary; basis=Verified 19 Nov 2026 Polish arrest of four suspects (announced 21 Dec 2026) over Gdansk warehouse plot and Riga arson via PAP, TVN24 and Al Jazeera, three distinct owner groups in publishers.v1.json; limits=Suspects are unnamed; pre-trial charges and alleged GRU link via ABW/VDD are institutional E2 claims, not court convictions."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "8cc59f1f2a338a08",
+        "target_hash": "792c581aaf31c4fd"
+      }
+    }
   },
   "provenance": []
 }

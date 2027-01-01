@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Il presidente del Consiglio europeo contesta i controlli extraterritoriali del MATCH Act"
+    "it": "Il presidente del Consiglio europeo contesta i controlli extraterritoriali del MATCH Act",
+    "en": "European Council President contests extraterritorial controls of the MATCH Act"
   },
   "description": {
-    "it": "Il 21 dicembre 2026 il presidente del Consiglio europeo ha criticato il ricorso a controlli extraterritoriali sulle esportazioni previsti dal MATCH Act. Anche il governo olandese ha difeso la propria autonomia nel definire tali controlli."
+    "it": "Il 21 dicembre 2026 il presidente del Consiglio europeo ha criticato il ricorso a controlli extraterritoriali sulle esportazioni previsti dal MATCH Act. Anche il governo olandese ha difeso la propria autonomia nel definire tali controlli.",
+    "en": "On 21 December 2026, the President of the European Council criticised the use of extraterritorial export controls provided for by the MATCH Act. The Dutch government also defended its autonomy in defining such controls."
   },
   "category": null,
   "themes": [
@@ -19,11 +21,13 @@
     "industry_dependencies"
   ],
   "geography": {
-    "it": "Unione europea, Paesi Bassi e Stati Uniti"
+    "it": "Unione europea, Paesi Bassi e Stati Uniti",
+    "en": "European Union, Netherlands and United States"
   },
   "places": [],
   "evidence_note": {
-    "it": "R07, primi due paragrafi. R08, dichiarazione diplomatica olandese del 21 dicembre, paragrafi 1–3. Entrambe qualificano il voto come approvazione del MATCH Act. Reuters riferisce che il testo votato incorporava disposizioni del MATCH Act in un pacchetto legislativo più ampio."
+    "it": "R07, primi due paragrafi. R08, dichiarazione diplomatica olandese del 21 dicembre, paragrafi 1–3. Entrambe qualificano il voto come approvazione del MATCH Act. Reuters riferisce che il testo votato incorporava disposizioni del MATCH Act in un pacchetto legislativo più ampio.",
+    "en": "R07, first two paragraphs. R08, Dutch diplomatic statement of 21 December, paragraphs 1–3. Both describe the vote as approval of the MATCH Act. Reuters reports that the text voted on incorporated provisions of the MATCH Act into a broader legislative package."
   },
   "evidence_level": "E1",
   "publisher": "Consiglio europeo",
@@ -43,7 +47,14 @@
       "Sidecar note: DEC26-EVT-050. Targeted recovery only. No cutoff advancement.",
       "2026-12-30 C-EXT secondary discrepancy: WEB-EXT-233 (https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/, opening paragraphs) and WEB-EXT-234 (https://www.government.nl/documents/2026/12/21/statement-by-the-netherlands-on-the-passage-of-the-match-act, paragraphs 1–3) document the European and Dutch reactions. Reuters (https://www.reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/, paragraph on the bills incorporated) reports that the US congressional vote concerned a wider bill incorporating MATCH Act provisions. The description retains the two institutional positions dated 21 December and omits the suggestion of a standalone vote. The record establishes neither enactment nor trade effects.",
       "AI-Event: Task C; reviewed_head=3f8cc6f27c9955ba88c233b5da7add8caaedcd91; date=2026-12-31; primary=WEB-EXT-233; crosscheck=WEB-EXT-234; risk=ordinary; basis=Verified European Council statement (web search, direct curl 403 WAF) and Dutch diplomatic statement (HTTP 200), distinct owner groups in publishers.v1.json; limits=Dates the two European institutional reactions only; US congressional vote concerned a wider bill incorporating MATCH Act provisions; enactment and trade effects not established."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "988699a88a7715e5",
+        "target_hash": "eca782810cf8de57"
+      }
+    }
   },
   "provenance": []
 }

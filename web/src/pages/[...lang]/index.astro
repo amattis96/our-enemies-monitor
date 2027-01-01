@@ -150,7 +150,7 @@ const facts = [
     <h2 id="now-title" class="section-title">{c("Cosa succede adesso", "What's happening now")}</h2>
     <div class="front">
       {leadArticle ? (
-        <ArticleCard article={leadArticle} lang={lang} featured kicker={c("In primo piano · indagine", "Featured · investigation")} />
+        <ArticleCard article={leadArticle} lang={lang} featured kicker={leadArticle.policy ? c("In primo piano", "Featured") : c("In primo piano · indagine", "Featured · investigation")} />
       ) : lead && (
         <article class="card front-event">
           <p class="kicker kicker-signal">{c("Dalla cronologia · ultimo evento integrato", "From the timeline · latest integrated event")}</p>

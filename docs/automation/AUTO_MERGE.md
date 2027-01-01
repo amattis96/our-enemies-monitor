@@ -26,6 +26,8 @@ Implemented and tested in `src/pipeline/auto-merge.ts`:
    (add or edit `data/`), `agent/publish-ART-*` (edit `content/articles/`),
    `agent/publish-EXT-NNN` and `agent/publish-G-NNNN` (exactly one modified file, the
    event or [relationship](RELATIONSHIP_RELEASE.md) in the branch name).
+   `agent/translate-*` (edit events, entities, relationships and hypotheses; `evidence-diff`
+   accepts only a first, complete `machine` English text).
    Anything else, including the control plane and the [batch branches](BATCH_RELEASE.md), is never auto-merged.
 3. No `evidence-waiver` or `automerge:hold` label.
 4. The **latest** comment starting `OEM Task C | Review & Fix` written by the
@@ -41,6 +43,9 @@ One action per run, oldest PR first: a merge moves `main`, and the next merge
 waits for its CI. Evidence, publication (`ai_verified` vs human `reviewed`)
 and article-review rules are unchanged: they are enforced by Task C and by
 the required checks.
+
+Policy dossiers (`POL-*`, branches `policy/*`) are never merged by this workflow:
+see [POLICY_DOSSIERS.md](../POLICY_DOSSIERS.md).
 
 ## Daily rebuild
 

@@ -8,10 +8,12 @@
     "precision": "day"
   },
   "title": {
-    "it": "Serbia: esplosioni nella fabbrica di esplosivi Prva Iskra a Barič"
+    "it": "Serbia: esplosioni nella fabbrica di esplosivi Prva Iskra a Barič",
+    "en": "Serbia: explosions at the Prva Iskra explosives factory in Barič"
   },
   "description": {
-    "it": "Il 12 dicembre 2026 una serie di esplosioni ha distrutto la fabbrica statale di esplosivi Prva Iskra a Barič, vicino a Belgrado. Al 22 dicembre i morti accertati erano almeno 20 e i feriti più di 1.700. L'indagine è affidata alla procura per la criminalità organizzata."
+    "it": "Il 12 dicembre 2026 una serie di esplosioni ha distrutto la fabbrica statale di esplosivi Prva Iskra a Barič, vicino a Belgrado. Al 22 dicembre i morti accertati erano almeno 20 e i feriti più di 1.700. L'indagine è affidata alla procura per la criminalità organizzata.",
+    "en": "On 12 December 2026 a series of explosions destroyed the state-owned Prva Iskra explosives factory in Barič, near Belgrade. As of 22 December, at least 20 deaths had been confirmed and more than 1,700 people were injured. The investigation is led by the Prosecutor's Office for Organised Crime."
   },
   "category": null,
   "themes": [
@@ -19,13 +21,15 @@
     "justice"
   ],
   "geography": {
-    "it": "Barič, Serbia"
+    "it": "Barič, Serbia",
+    "en": "Barič, Serbia"
   },
   "places": [
     "RS"
   ],
   "evidence_note": {
-    "it": "E2: fatti e bilancio riportati da RTÉ, Al Jazeera ed Euronews, che citano le autorità serbe. Nessun comunicato originale serbo è stato consultato. La causa non è stata accertata."
+    "it": "E2: fatti e bilancio riportati da RTÉ, Al Jazeera ed Euronews, che citano le autorità serbe. Nessun comunicato originale serbo è stato consultato. La causa non è stata accertata.",
+    "en": "E2: facts and casualty toll reported by RTÉ, Al Jazeera and Euronews, citing Serbian authorities. No original Serbian official statement was consulted. The cause has not been established."
   },
   "evidence_level": "E2",
   "publisher": "Euronews",
@@ -49,7 +53,14 @@
       "Sidecar note: The press attribution to the GRU rests on anonymous officials: it stays in contrary_evidence and is not a claim.",
       "Sidecar note: The factory explosion must not be labelled as sabotage until the investigation establishes a cause.",
       "AI-Event: Task C; reviewed_head=e5b5cc231f4c9483384cbb21e617614012cc904e; date=2026-12-30; primary=WEB-EXT-197; crosscheck=WEB-EXT-198; risk=ordinary; basis=RTE (WEB-EXT-198, 2026-12-19, HTTP 200), Euronews (WEB-EXT-197, 2026-12-23, HTTP 200), Al Jazeera (WEB-EXT-199, 2026-12-21, HTTP 200) and Vreme (WEB-EXT-200, 2026-12-23, HTTP 200) independently confirm the 2026-12-12 explosions at the state-owned Prva Iskra explosives factory in Baric near Belgrade, at least 20 dead and more than 1,700 injured (over 1,800 reported by Al Jazeera), and the investigation led by the Prosecutor's Office for Organised Crime.; limits=Cause is not officially established by Serbian authorities. Press reports attributing the blast to drones and Russia's GRU rely on anonymous officials and remain unconfirmed; Moscow denies involvement. Eurojust clarifies it does not examine evidence or conduct investigations. No natural-person claim is made."
-    ]
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "b08e9e754fa1d3e5",
+        "target_hash": "01b1938f11be20de"
+      }
+    }
   },
   "provenance": []
 }

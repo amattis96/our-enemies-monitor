@@ -278,6 +278,12 @@ const sections = [
         </li>
       ))}
       <li class="card method-card">
+        <Icon name="nav-investigations" class="method-icon" />
+        <h3>{c("Politiche pubbliche", "Public policy")}</h3>
+        <p>{c("I dossier che giudicano le scelte europee hanno regole proprie: un verdetto per misura, un obiettivo dichiarato, alternative con i costi e una verifica visibile.", "The dossiers that judge European choices have rules of their own: one verdict per measure, a stated goal, costed alternatives and a visible verification.")}</p>
+        <a class="btn btn-soft method-action" href={href("metodo/politiche/", lang)}>{c("Come nascono", "How they are made")} <Icon name="ui-arrow-right" /></a>
+      </li>
+      <li class="card method-card">
         <Icon name="nav-changes" class="method-icon" />
         <h3>{t.correctionsTitle}</h3>
         <p>{t.correctionsText}</p>

@@ -142,6 +142,7 @@ src/
 packages/
   mcp/                 Read-only MCP server exposing public projection tools (PK-22): 14 tools,
                        stdio or loopback HTTP; same IDs as site and exports (programme-mcp.test.ts)
+.claude/skills/        Project skills for AI agents (skills.test.ts)
 test/                  Vitest suites; fixtures/ holds hand-authored test inputs
                        (Fonte_10.proposals.json, a faithful subset of PR #3)
 web/                   Astro portal
@@ -194,7 +195,8 @@ data are minimized everywhere (`src/runs/minimize.ts`, gateway leak scan).
 
 **Branches.** Run manifests and benchmark runs reach `main` on
 `agent/runs-*` (additions only), queue changes on `agent/discovery-*` (add or
-edit under `docs/discovery/`); both are in the CI path policy and in
+edit under `docs/discovery/`), first machine English texts on
+`agent/translate-*` (`evidence-diff` refuses any other change); all are in the CI path policy and in
 `auto-merge.yml` eligibility, after Task C's `READY_FOR_D`. Source, ingest and
 article PR contracts are unchanged.
 
@@ -628,6 +630,27 @@ Markdown natively. `data/` keeps its one-JSON-record-per-file contract, and
   body]))` of the Italian texts, first 16 hex digits (the record convention of
   `src/pipeline/translations.ts`); `target_hash` hashes the English title, summary and trimmed body in the same way. `pnpm articles:hash [ID ...]` prints both; `--write ID ...` updates selected machine translations only. Stale reviewed translations require human review. Hashes detect changes, not semantic fidelity or reviewer identity.
 
+- **Policy dossiers** (`POL-NNNN`, [protocol](POLICY_DOSSIERS.md)): same files, pages and
+  gate, plus the `policy` block of `src/model/policy.ts` (request, question, refutation,
+  one verdict per measure, verification). `src/pipeline/policy-dossier.ts` binds the
+  verification to a SHA-256 fingerprint of both languages and works out its level from
+  the two model names. The policy texts enter both translation hashes. Optional fields:
+  `effects` and `goal_source` of a measure, `contributors`, `recheck`.
+- **Dossier register:** `pnpm policy:check` (`src/pipeline/policy-ledger.ts`) is a read-only
+  help, not part of `pnpm check`. With `--ledger` it compares a local evidence register with
+  the figures of the text and redoes its sums; it always lists differences between the
+  languages and absolute claims; with `--since` it prints the parts changed after a commit
+  and those that repeat their figures. It does not judge sources and releases nothing.
+- **Reading levels of a dossier:** `renderDossier` returns the first section apart, so the
+  page shows the answer before the verdicts, and folds each `####` part in a `<details>`.
+- **Draft preview:** `/preview/<ID>/`, injected by `web/src/preview/integration.ts` in
+  `astro dev` only, never in a build or in CI. `ArticlePage.astro` draws both the public page
+  and the preview. `pnpm check:seo` fails with `withheld_article` if a build holds a file of a
+  withheld article or a list that names it.
+- **Figures:** `chart`, `flow` and `numbers` blocks with YAML data in the body, read by
+  `src/pipeline/figures.ts` and drawn as SVG at build time by `src/site/figures.ts` in
+  three widths, with a table and a CSV. Dossiers only.
+
 ### Not yet modeled (by design)
 
 Claims, evidence documents with snapshots/hashes, assessments and
@@ -654,6 +677,12 @@ mapped explicitly in `src/pipeline/baseline/places.ts` to ISO country codes
 (a place within a country maps to that country, e.g. Ceuta → ES) or to
 nothing (supranational areas, seas, institutions, platforms). The importer
 fails on an unmapped token; the validator checks codes against ISO.
+
+Collected events reach `data/` without codes, and released ones are frozen. The
+publication projection (`src/site/event-places.ts`) reads the countries from
+their geography, only when it names one in full words. `data/` keeps the empty
+list, and the report lists these records as transformed. A sea, a city alone or
+a contested area adds nothing.
 
 **Atlas projection (21 December 2026):** Incremental records can include the
 regional code EU alongside a country. The country atlas omits EU without
@@ -818,6 +847,14 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
 - `pnpm data:diff` writes the strict evidence and path-policy diff of a branch
   against its merge base with a Git ref (see Editorial workflow); `pnpm check:pr`
   is its CI companion that decides the maintainer waiver.
+- `pnpm check:commit-identity` refuses new commits that carry the maintainer's
+  name with an address other than GitHub noreply, as author or committer. It
+  prints commits, never addresses, and ignores agents and other contributors.
+  It runs in `evidence-diff`; a branch older than the check runs it once updated
+  from `main`.
+- **Commit SHAs quoted before 1 January 2027** belong to the previous history:
+  commit metadata was normalized on that day, file contents and dates did not
+  change. Archived documents keep the SHAs they were written with.
 - `pnpm ingest <Fonte_XX.proposals.json> [--write] [--json] [--report f]
   [--compare f] [--skip-pending S<NN>]` plans (dry run) or writes the candidates of an M6 sidecar
   (see Incremental ingest).
@@ -911,14 +948,15 @@ index per language from `<html lang>`.
 | `/methodology/` | Evidence levels, principles, relation groups, person rule, dates, classifications, languages, limits |
 | `/privacy/` | Published and excluded data on people, checks and due dates, search engines, objections, use of AI, visitors |
 | `/data/` | Open-data downloads with size and SHA-256, format notes, rebuild instructions |
-| `/changes/` | Known anomalies, review notes and the Git history of data changes |
+| `/changes/`, `/changes/<YYYY-MM>/` | Known anomalies, review notes and the latest 20 data commits; one page per month holds the whole Git history |
 | `/search/` | Pagefind UI over pages marked `data-pagefind-body`, per language; every page also has a ⌘K / Ctrl K palette on the Pagefind JS API (the header hint shows ⌘ on Apple platforms and Ctrl elsewhere, from `data-platform` set on `<html>` before paint) |
-| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them |
+| `/articles/`, `/articles/<id>/` | Public articles, newest first; detail with test banner (fixtures), review and translation notices, Markdown body, numbered references, linked records grouped by collection, public records that cite the same documents (`sharedDocumentRecords`), downloads and Git links; indexed by Pagefind. Event, entity and hypothesis pages list the public articles that link them. A policy dossier has its own opening beside the cover, the question beside the answer in short, one compact expandable verdict per measure, an index, figures, details to open and, at the end, how it was made; once one is public the list has a filter (`?kind=investigation` or `public_policy`) |
+| `/metodo/politiche/` | Method of the public policy dossiers: steps, verdicts, verification levels and limits |
 
 Language-neutral article downloads: `/articles/<ID>.it.md` and, when
 translated, `/articles/<ID>.en.md` (front matter with ID, language, dates,
 fixture flag, review and translation status and canonical URL; notices; body;
-references and linked records with absolute URLs).
+references and linked records with absolute URLs). Figures of a dossier: `/articles/<ID>-figure-<n>.<lang>.csv`.
 
 Language-neutral endpoints under `/data/v1/`: `graph.json`,
 `hypotheses-graph.json`, `withheld.json`, `index.json` (catalog), `vocabulary.json`
@@ -934,6 +972,8 @@ commit, commit date, counts, size and SHA-256 of every file; no build
 timestamp, so a mirror built from the same commit publishes identical files). Both graphs are generated by the same export catalog and generic JSON route as the collection files; their manifest hashes cover the exact served bytes. Each evidence edge carries the relationship’s complete bilingual `caveat` or `null`; hypothesis edges remain separate and do not gain this field. The additive graph field retains export version `v1`. Visual group overrides place only `G-0419`, `G-0420` and `G-0421` in neutral `context`, without changing their canonical `infrastructure` class.
 
 Export menus: pages with data offer an «Esporta / Export» disclosure (`web/src/components/ExportMenu.astro` for static pages, `web/src/islands/ExportMenu.tsx` inside islands, same markup and classes, styles in `global.css`). Items either link to a published file under `/data/v1/` (collection CSV/JSON, record package, graph, articles index) or build a file in the browser from what is on screen: the timeline exports the visible entries (current filters and order) and the boards the visible cards and threads, as CSV or JSON, with `src/site/csv.ts` (literal predicates, hypotheses marked E5); an entity page exports its relationships and event participations as listed on the page, generated at build time from the public projection. Article pages offer the existing Markdown files (IT/EN, with references and linked records) and print/save as PDF through the print stylesheet. File names follow `oem-<view>-<lang>.<ext>`. The `pnpm check:links` leak guard also reads every CSV under `data/v1/` (`leakedInCsv` in `src/site/surface.ts`).
+
+Reading tools (`ReadingTools.astro`, `src/site/reading.ts`, `web/src/lib/reading-tools.ts`): reading time at build time; progress, text size, share and listening in the browser, with no request to other servers. Listening uses only voices the browser declares local (`localService`); Chromium on Android never marks a voice as remote, so there the engine chosen in the system settings decides. Country flags come from `circle-flags` and are copied to `/flags/` (`web/src/lib/flags.ts`).
 
 Timeline sticky offsets: `TimelineExplorer` measures the site header and the filter bar with a `ResizeObserver` and sets `--tl-top` and `--tl-filters`, so the sticky filter bar and year labels never slide under each other whatever the wrapping, font or platform.
 
@@ -997,8 +1037,7 @@ human `reviewed` status.
 alter the checks that examine that same PR. The tripwire reports those
 paths, but this is **attention, not an enforcement boundary**. In
 single-account mode there is no enforced code-owner review and no
-ruleset, so Task D's explicit policy **forbids automatic merge of
-control-plane changes** pending a maintainer decision. Identity
+ruleset, so `auto-merge.yml` **refuses control-plane changes** pending a maintainer decision. Identity
 separation and base-branch enforcement remain future hardening work.
 `evidence-diff` runs with read-only repository permissions; the
 separate `expire-waiver` job removes the label after new commits.
@@ -1036,17 +1075,10 @@ follows dispatched main CI too, because merges made with `GITHUB_TOKEN` do
 not emit push events. See [AUTO_MERGE.md](automation/AUTO_MERGE.md).
 
 **Stale branch handling:** on a strict-protected `main`, each merge can
-make other PRs stale. Task D may synchronize only **additions-only
-research PRs** by preserving exactly the blob SHA of each C-reviewed
-new regular file and using a content-preserving Git merge commit
-against the current main tree (or native GitHub update-branch).
-It must verify no path/ID/cross-PR collisions, recheck changed files
-and CI for the new HEAD, then use expected_head_sha for the ordinary
-squash merge. C's factual review of the original blobs is not
-misrepresented as review of the technical merge commit. Mutating
-existing data, editing articles, changing control-plane code,
-deletions and unverifiable dependencies return to C. `strict: true`
-is retained. See AGENTS.md.
+make other PRs stale. Only auto-merge and Delivery refresh branches. A
+verdict still counts after a refresh only when path, status and blob SHA of
+every changed file are identical, with green checks on the new HEAD. Anything
+else returns to Task C. `strict: true` stays.
 
 **Waiver cleanup:** the optional nonrequired `expire-waiver` job runs
 on synchronize only when an actual evidence-waiver label is present,
@@ -1093,7 +1125,8 @@ two passes are not separate GitHub approvals or cryptographic signatures.
   when `data/` is unchanged.
   - **Path policy by branch prefix** (`--branch`, from `head_ref`; errors, never
     waivable): `research/**` may only add under `sources/incremental/` and
-    `sources/thematic/` and add or edit (not delete) under `content/articles/`;
+    `sources/thematic/` and add or edit (not delete) `content/articles/ART-*`;
+    `policy/*` only `content/articles/POL-*`, which no other branch may change;
     `agent/ingest-*` only `data/`; `dependabot/github_actions/**` only the
     workflows and `dependabot.yml`; every other branch (other `agent/**`,
     maintainer branches, forks) is unrestricted but gets the strict diff. On
@@ -1104,11 +1137,11 @@ two passes are not separate GitHub approvals or cryptographic signatures.
     only): one flag per changed file under `CONTROL_PLANE` (workflows,
     CODEOWNERS, check/diff/validate CLIs, policy, diff, article gate,
     validation, publication gate, leak guard, `package.json`, lockfile,
-    `AGENTS.md`). It takes no branch name, so renaming a branch cannot avoid
+    `AGENTS.md`, `ROLES.md`). It takes no branch name, so renaming a branch cannot avoid
     it, but the job runs the PR head's own code: it makes the change visible,
     it is not a barrier. No such ruleset or code-owner review is currently
-    enforced; Task D's prompt-level prohibition on merging control-plane
-    changes is an operational policy, not a technical access restriction.
+    enforced; `auto-merge.yml` refuses these paths, but the ban on merging them by
+    hand is an operational policy, not a technical access restriction.
   - **Maintainer waiver:** the label `evidence-waiver` lowers the *waivable*
     errors to attention flags that stay listed under "Waived by the
     maintainer". `pnpm check:pr` (`src/cli/pr-policy.ts`) decides in CI, from
@@ -1142,18 +1175,19 @@ two passes are not separate GitHub approvals or cryptographic signatures.
   count is zero, code-owner and last-push approval are disabled.
   Repository rulesets were absent in the API snapshot. ChatGPT and local
   agents use `amattis96`, so separate task roles are not separate
-  identities. Task D may merge ordinary compliant research/data PRs
+  identities. `auto-merge.yml` merges ordinary compliant research/data PRs
   after Task C verification; no agent may admin-bypass, waive checks,
   directly push main or merge changes to the control plane.
-  Humans retain publication approvals and governance changes.
+  Governance changes stay with the maintainer; no record waits for a person.
 - **Protection, deferred hardening:** a separate machine identity and
   ruleset-backed owner approval/base-branch check for control-plane
   paths are still advisable. Earlier B01 settings proposals are
   historical, not the live configuration. See
   [B01 analysis](audit/fable-2026-11/blocks/B01_ANALYSIS.md).
 - **Changes page:** `/changes/` lists the known baseline anomalies, every
-  record's review notes and the history of data commits read from Git at
-  build time (`src/site/history.ts`); each record page links to its own Git
+  record's review notes and the latest data commits read from Git at
+  build time (`src/site/history.ts`, `web/src/lib/changes.ts`). Monthly pages hold
+  them all. A card lists up to 48 records and links the commit for the rest; each record page links to its own Git
   history.
 
 ## Milestones
@@ -1164,10 +1198,9 @@ two passes are not separate GitHub approvals or cryptographic signatures.
 | **M2** Italian MVP portal | Astro site: timeline, event/entity pages, network, hypotheses, sources, methodology, Pagefind search, GitHub Pages; theme classification | Done |
 | **M3** English, atlas, dependencies | EN translations with review status, country atlas, exposure dataset, a11y/mobile pass, downloadable data and schemas, link checking | Done |
 | **M4** Editorial workflow and agents | Contribution templates, PR evidence diff, CODEOWNERS/branch protection, scheduled research agent PRs, changes/corrections page | Done |
-| **Fonte_09** Incremental update | First incremental source (cut-off 2026-11-11): 30 candidate events, 50 references, 18 entities, 14 relationships, hypotheses H23–H32; English machine-translated, editorial review pending | Imported (needs review) |
-
+| **Fonte_09** Incremental update | First incremental source (cut-off 2026-11-11): 30 candidate events, 50 references, 18 entities, 14 relationships, hypotheses H23–H32; English machine-translated | Imported; candidates are released one by one after an AI verification |
 | **M5** Evidence gate | Publication projection, evidence/source matching, Fonte_09 reconciliation, audit checks | Technically complete; outstanding evidence review tracked |
-| **M6** ChatGPT source and article workflow | Four ChatGPT tasks, deterministic ingest and bilingual pages | A/B/C/D configured 15 November 2026; active prompts archived, ingest PR generation authorized for Task A when executable, first autonomous D merge not yet verified; human editorial approval retained |
+| **M6** ChatGPT source and article workflow | Scheduled ChatGPT tasks, deterministic ingest and bilingual pages | In production: tasks and schedules in `docs/automation/TASKS.md`, merges by `auto-merge.yml` since 21 November 2026 (Task D retired). No record waits for a person since 30 December 2026 |
 | **M7** Dossier design system | Concept, foundations, icon set, logo, illustrations, motion, component and page specs, UI/UX audit (`docs/design/`); implementation in the portal | Done (2026-11-12): themes, shell, evidence stamps, newest-first timeline, evidence board, interactive atlas; deferred items listed in `docs/design/IMPLEMENTATION_PLAN.md` |
 | **M8–M13** Investigative engine | Implementation plan v1.2 (frozen scope: 140 items, 39 packages PK-00…PK-38): foundations, investigative cycle, public clarity, interoperability, knowledge expansion, validated statistics. See `docs/roadmap/ENGINE_PLAN.md` | Code delivered in Waves 1–5 (2026-11-25); single-repository decision D1/D12/D14 recorded 2026-11-26. Completed: PK-00, 03, 04, 05, 15A, 21. Awaiting acceptance (blocking packages, open owner decisions D2–D11 and D13, or live acceptance runs): PK-01, 02, 06A–D, 07–14, 16–20, 22–31, 33, 37, 38. Blocked: PK-15B, 34–36. Deferred: PK-32 (D8). Status is read from `docs/roadmap/progress/` and enforced by `pnpm check:roadmap` |
 

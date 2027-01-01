@@ -1,7 +1,7 @@
 {
   "id": "EXT-058",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-14",
     "end": null,
@@ -39,13 +39,14 @@
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S26 OEM-20261220-001] OEM-20261220-001 (S26). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-14; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il Consiglio attribuisce a Shahid Kaveh operazioni contro sistemi industriali in Francia (E2). Teheran ha contestato l’attribuzione francese, come riportato in EXT-034. Una designazione amministrativa non equivale a una condanna penale e non dimostra l’efficacia delle misure.",
       "Context only, not a duplicate or causal link: EXT-005, EXT-034.",
-      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage. No cutoff advancement.",
+      "AI-Event: Task C; reviewed_head=d934e9b8fdd21e42ce1183ec9466d4fce092674d; date=2026-12-31; primary=WEB-EXT-117; crosscheck=WEB-EXT-118; risk=ordinary; basis=Verified EU Council Implementing Regulation (EU) 2026/2748 (press release 1069/26, 14 Dec 2026) listing three Iranian individuals and Shahid Kaveh unit, corroborated by Reuters via Internazionale (HTTP 200, WEB-EXT-118), two distinct owner groups in publishers.v1.json (Unione europea, Thomson Reuters), no named persons in the record; limits=consilium.europa.eu returned HTTP 403 WAF (confirmed via europa.eu index and Reuters/press), administrative designation is not a criminal conviction and Tehran disputes attribution (EXT-034), URL slug mentions four individuals while act and title list three individuals and one entity."
     ],
     "translations": {
       "en": {

@@ -205,7 +205,10 @@ page at 402 px and 1280 px, in Chromium and in Safari for iOS.
   `superellipse(2)` and looks almost square at the same radius. Supported by
   Chrome and Edge 139+, Safari and iOS 27.3+. Older Safari draws the same
   curve with masked layers (`web/src/styles/corners.css`): a new component
-  with a rounded box is added to its lists. Firefox keeps circular corners.
+  with a rounded box is added to its lists. A box of those lists that gives up
+  its frame (`border: 0`) also needs `content: none` on both layers there,
+  or Safari draws a thick dark ring (tested). Scrolling tables (`.table-wrap`)
+  and Firefox keep circular corners.
   Square icon buttons use `--radius-icon` and take the whole outline of an
   app icon. Circles (dots, legend markers) stay round. SVG boxes use
   `squirclePath()` in `web/src/lib/squircle.ts`.

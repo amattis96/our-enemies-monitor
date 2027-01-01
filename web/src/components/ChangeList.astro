@@ -1,0 +1,64 @@
+---
+import type { Language } from "../../../src/model/index.ts";
+import type { DataCommit, RecordTouch } from "../../../src/site/history.ts";
+import { choose } from "../../../src/site/i18n.ts";
+import { COLLECTION_LABELS, recordHref, repo } from "../lib/changes.ts";
+import DateRange from "./DateRange.astro";
+
+// Data changes, one card for each commit. A bulk import touches hundreds of
+// records: the card shows the first ones and links the commit, which has them all.
+interface Props {
+  commits: readonly DataCommit[];
+  lang: Language;
+}
+const SHOWN = 48;
+const { commits, lang } = Astro.props;
+const c = (it: string, en: string) => choose(lang, it, en);
+const STATUS_LABELS = {
+  added: { it: "aggiunti", en: "added" },
+  modified: { it: "modificati", en: "modified" },
+  removed: { it: "rimossi", en: "removed" },
+};
+const summary = (records: RecordTouch[]) => {
+  const parts = new Map<string, number>();
+  for (const r of records) {
+    const key = `${STATUS_LABELS[r.status][lang]} ${COLLECTION_LABELS[r.collection][lang]}`;
+    parts.set(key, (parts.get(key) ?? 0) + 1);
+  }
+  return [...parts].map(([key, n]) => `${n} ${key}`).join(" · ");
+};
+---
+
+<ol class="grid gap-3">
+  {
+    commits.map((commit) => (
+      <li class="card">
+        <p class="meta mb-0">
+          <DateRange start={commit.date.slice(0, 10)} lang={lang} /> ·{" "}
+          <a class="font-mono" href={`${repo}/commit/${commit.sha}`}>{commit.sha.slice(0, 7)}</a>
+        </p>
+        <p class="font-semibold mb-0" lang="en">{commit.subject}</p>
+        <p class="meta mb-0">{summary(commit.records)}</p>
+        <details>
+          <summary class="cursor-pointer text-sm py-1.5">{c("Record interessati", "Records affected")} ({commit.records.length})</summary>
+          <ul class="mt-1 text-sm columns-2 sm:columns-4">
+            {commit.records.slice(0, SHOWN).map((touch) => {
+              const link = recordHref(touch, lang);
+              return (
+                <li>
+                  {link ? <a class="font-mono" href={link}>{touch.id}</a> : <span class="font-mono">{touch.id}</span>}
+                  {touch.status !== "modified" && <span class="meta"> ({STATUS_LABELS[touch.status][lang]})</span>}
+                </li>
+              );
+            })}
+          </ul>
+          {commit.records.length > SHOWN && (
+            <p class="meta mb-0">
+              <a href={`${repo}/commit/${commit.sha}`}>{c(`Altri ${commit.records.length - SHOWN} nel commit su GitHub`, `${commit.records.length - SHOWN} more in the commit on GitHub`)}</a>
+            </p>
+          )}
+        </details>
+      </li>
+    ))
+  }
+</ol>

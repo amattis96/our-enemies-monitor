@@ -1,0 +1,82 @@
+---
+import {
+  type Language,
+  type LocalizedText,
+  POLICY_VERDICTS,
+  type Policy,
+} from "../../../src/model/index.ts";
+import { linkCitations, POLICY_TEXT } from "../../../src/site/articles.ts";
+import { escapeHtml } from "../../../src/site/figures.ts";
+import { textOf } from "../../../src/site/i18n.ts";
+import Icon from "./Icon.astro";
+import T from "./T.astro";
+import Verdict from "./Verdict.astro";
+
+// One row per measure, to scan before reading: the reasons open below. Then who gains abroad.
+interface Props {
+  policy: Policy;
+  lang: Language;
+}
+const { policy, lang } = Astro.props;
+const t = POLICY_TEXT[lang];
+const cited = (text: LocalizedText) => linkCitations(escapeHtml(textOf(text, lang)));
+const codes = (list: readonly string[]) => linkCitations(list.map((code) => `[${code}]`).join(" "));
+const tally = POLICY_VERDICTS.map((verdict) => ({
+  verdict,
+  count: policy.measures.filter((m) => m.verdict === verdict).length,
+})).filter(({ count }) => count > 0);
+---
+
+<section class="verdicts" aria-labelledby="verdicts">
+  <div class="verdicts-head">
+    <h2 id="verdicts">{t.summary}</h2>
+    {policy.measures.length > 3 && (
+      <ul class="verdict-tally">
+        {tally.map(({ verdict, count }) => <li><Verdict verdict={verdict} lang={lang} count={count} /></li>)}
+      </ul>
+    )}
+  </div>
+  <ul class="verdict-list rows">
+    {policy.measures.map((m) => (
+      <li>
+        <details class="verdict">
+          <summary>
+            <span class="verdict-measure"><T text={m.measure} lang={lang} /></span>
+            <Verdict verdict={m.verdict} lang={lang} />
+            <Icon name="ui-chevron-down" class="verdict-open" />
+          </summary>
+          <div class="verdict-body">
+            <p class="verdict-reason" set:html={cited(m.reason)} />
+            {m.effects && (
+              <div class="effects">
+                <h3>{t.effects}</h3>
+                <ul>
+                  {m.effects.map((e) => (
+                    <li>
+                      <b><T text={e.effect} lang={lang} /></b>
+                      <Verdict verdict={e.verdict} lang={lang} />
+                      <p set:html={`${cited(e.reason)}\u00a0${codes(e.evidence)}`} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <dl>
+              <div><dt>{t.goal}</dt><dd set:html={`${cited(m.goal)}${m.goal_source ? `\u00a0${codes(m.goal_source)}` : ""}`} /></div>
+              <div><dt>{t.objection}</dt><dd set:html={cited(m.objection)} /></div>
+              {m.alternative && <div><dt>{t.alternative}</dt><dd set:html={cited(m.alternative)} /></div>}
+              <div><dt>{t.evidence}</dt><dd set:html={codes(m.evidence)} /></div>
+            </dl>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ul>
+</section>
+
+{policy.foreign_gain && (
+  <aside class="foreign-gain" aria-labelledby="foreign-gain">
+    <h2 id="foreign-gain" class="kicker">{t.foreign}</h2>
+    <p set:html={cited(policy.foreign_gain)} />
+  </aside>
+)}

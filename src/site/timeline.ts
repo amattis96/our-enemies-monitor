@@ -1,4 +1,5 @@
 import type { TimelineItem } from "./read-model.ts";
+import { matchesWords, queryWords } from "./text-match.ts";
 
 /**
  * Timeline presentation rules (Dossier, docs/design/PAGES.md): newest first
@@ -28,6 +29,17 @@ export const DEFAULT_FILTERS: TimelineFilters = {
 };
 
 export const yearOf = (date: string): number => Number(date.slice(0, 4));
+
+/** First and last start year of the items, for headings; null without items. */
+export function yearSpan(items: readonly { start: string }[]): [number, number] | null {
+  if (items.length === 0) return null;
+  const years = items.map((item) => yearOf(item.start));
+  return [Math.min(...years), Math.max(...years)];
+}
+
+/** Years joined by a dash in the order given; a single year is written once. */
+export const yearRange = (from: number, to: number): string =>
+  from === to ? `${from}` : `${from}–${to}`;
 
 /**
  * Chronological order. Within the same start date, coarser precision (year,
@@ -59,15 +71,13 @@ export function yearCounts(items: TimelineItem[]): { year: number; count: number
 
 export function matches(item: TimelineItem, f: TimelineFilters): boolean {
   const year = yearOf(item.start);
-  const needle = f.query.trim().toLowerCase();
   return (
     (f.theme === "" || item.themes.includes(f.theme as TimelineItem["themes"][number])) &&
     (f.from === null || year >= f.from) &&
     (f.to === null || year <= f.to) &&
     (f.pending || !item.pending) &&
     (f.metadata || !item.metadata) &&
-    (needle === "" ||
-      `${item.id} ${item.title} ${item.geography ?? ""}`.toLowerCase().includes(needle))
+    matchesWords(`${item.id} ${item.title} ${item.geography ?? ""}`, queryWords(f.query))
   );
 }
 

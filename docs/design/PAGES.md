@@ -81,13 +81,14 @@ Limits of this article · Record footer
 
 - Rail collapses below the deck on < 1180 px as a horizontal "In the file"
   strip.
-- Reading progress: 2 px signal bar under the nav (scroll-driven, optional).
+- Reading tools: `ReadingTools` in COMPONENTS.md (time, progress, listening, text size, share).
+- Linked records, download and citation keep the column of the text.
 - Responsive overflow: long reference URLs, identifiers and provenance/review hashes must wrap within the article or record footer. Markdown tables and fenced code blocks may scroll horizontally **inside their own element**, but must not create page-level horizontal scrolling (including at 320 px in both languages).
 
 *Implemented:* kicker, display title, italic deck, mono byline, serif body
 with drop cap, references and linked records. *Deferred:* the "In the file"
 rail, inline `ClaimLink` stamps (needs a Markdown extension), citation
-popovers and the reading-progress bar.
+popovers.
 
 ## Timeline — "Cronologia" (Console)
 
@@ -240,7 +241,9 @@ Goal: one navigable, beautiful map instead of two static ones.
 - **Keyboard:** coloured countries are links (Tab, Enter); the country
   tiles below are the full twin and open the page of the country or its state.
 - **Labels:** ISO codes at the projected centroid of countries with events
-  (World: only 4+ events), mono 11 px with paper halo.
+  (World: only 4+ events), mono 11 px with paper halo, under a
+  14 px flag. Tiles show it large; in the country panel it is as tall as
+  the code and the name together.
   *Deferred:* animated projection interpolation, collision avoidance.
 - **Outside the map tray** lists supranational/maritime/generic geographies
   as chips with counts (no invented coordinates); clicking filters the
@@ -278,7 +281,7 @@ Goal: one navigable, beautiful map instead of two static ones.
 ```
 kicker: Archive / kind icon + kind · ID · domain · country (→ atlas)
 H1 serif name
-KPI strip: direct relationships · events · open on the board · hypotheses
+KPI strip: direct relationships · event participations · open on the board · hypotheses
 person notice (real person: literal reading, restricted links)
 Role matrix with relation medallions
 Direct relationships (cards, stamps, family medallion, sources)
@@ -319,7 +322,7 @@ RecordFooter (ID copy, review status, provenance, report a correction)
 
 ## Data, changes
 
-- Changes: cards for anomalies and commits; review notes folded in one
+- Changes: cards for anomalies and the latest 20 commits, then a button per month; review notes folded in one
   `<details>` per collection. *Deferred:* download cards.
 
 ## Search

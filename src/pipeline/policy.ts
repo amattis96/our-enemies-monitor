@@ -1,3 +1,4 @@
+import { POLICY_BRANCH } from "../model/policy.ts";
 import type { PathChange } from "./changes.ts";
 import type { Flag } from "./diff.ts";
 
@@ -19,6 +20,8 @@ export type BranchClass =
   | "ingest"
   | "runs"
   | "discovery"
+  | "translate"
+  | "policy"
   | "dependabot-actions"
   | "free";
 
@@ -27,6 +30,8 @@ export function branchClass(headRef: string): BranchClass {
   if (headRef.startsWith("agent/ingest-")) return "ingest";
   if (headRef.startsWith("agent/runs-")) return "runs";
   if (headRef.startsWith("agent/discovery-")) return "discovery";
+  if (headRef.startsWith("agent/translate-")) return "translate";
+  if (POLICY_BRANCH.test(headRef)) return "policy";
   if (headRef.startsWith("dependabot/github_actions/")) return "dependabot-actions";
   return "free"; // other agent/**, maintainer branches, forks: no path restriction
 }
@@ -38,7 +43,7 @@ const RULES: Record<Exclude<BranchClass, "free">, { allowed: Allowed[]; label: s
     allowed: [
       { prefix: "sources/incremental/", statuses: ["A"] },
       { prefix: "sources/thematic/", statuses: ["A"] },
-      { prefix: "content/articles/", statuses: ["A", "M"] },
+      { prefix: "content/articles/ART-", statuses: ["A", "M"] },
     ],
     label:
       "research/* branches (sources/incremental and sources/thematic: add only; content/articles: add or edit)",
@@ -62,6 +67,19 @@ const RULES: Record<Exclude<BranchClass, "free">, { allowed: Allowed[]; label: s
   discovery: {
     allowed: [{ prefix: "docs/discovery/", statuses: ["A", "M"] }],
     label: "agent/discovery-* branches (docs/discovery: add or edit, never delete)",
+  },
+  // Only a first machine English text enters here: see `translationFlags`.
+  translate: {
+    allowed: ["events", "entities", "relationships", "hypotheses"].map((collection) => ({
+      prefix: `data/${collection}/`,
+      statuses: ["M"],
+    })),
+    label: "agent/translate-* branches (first machine English of existing records)",
+  },
+  // Dossiers commissioned by the maintainer, who alone merges them.
+  policy: {
+    allowed: [{ prefix: "content/articles/POL-", statuses: ["A", "M"] }],
+    label: "policy/* branches (content/articles/POL-*: add or edit)",
   },
   "dependabot-actions": {
     allowed: [
@@ -107,6 +125,10 @@ export function checkGlobal(changes: PathChange[]): Flag[] {
 export function checkPolicy(headRef: string, changes: PathChange[]): Flag[] {
   const flags = checkGlobal(changes);
   const kind = branchClass(headRef);
+  if (kind !== "policy")
+    for (const { path } of changes)
+      if (path.startsWith("content/articles/POL-"))
+        flags.push(error(path, "policy dossiers change only on a policy/* branch"));
   if (kind === "free") return flags;
   const { allowed, label } = RULES[kind];
   for (const change of changes) {
@@ -150,6 +172,9 @@ export const CONTROL_PLANE: readonly string[] = [
   "src/pipeline/editorial-groups.ts",
   "docs/audit/programme-2026-12/editori/publishers.v1.json",
   "src/model/release-note.ts",
+  "src/model/policy.ts",
+  "src/pipeline/figures.ts",
+  "src/pipeline/policy-dossier.ts",
   "src/persons/",
   "src/pipeline/article-",
   "src/pipeline/validate.ts",
@@ -167,6 +192,7 @@ export const CONTROL_PLANE: readonly string[] = [
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "AGENTS.md",
+  "docs/automation/ROLES.md",
   "CLAUDE.md",
 ];
 

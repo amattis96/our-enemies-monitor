@@ -1,0 +1,49 @@
+{
+  "run_id": "C-20270101T073355Z",
+  "task": "C",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2027-01-01T07:30:00Z",
+  "started_at": "2027-01-01T07:33:55Z",
+  "finished_at": "2027-01-01T07:37:25Z",
+  "input_commit_sha": "24906eaa16b2bd4585404f3de86435d80bf4cd25",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "Open pull requests targeting main, event file history and exact GitHub checks",
+    "Russian MFA summons of UK and French ambassadors, 3–4 December 2026",
+    "Salute Legend and Hao Fan, independent corroboration of the 8 December 2026 OFAC action",
+    "EU cyber-sanctions alignment under Decision 2026/2747",
+    "Slovak Government Office clarification on the 29 December 2026 attack",
+    "Wallonia-Brussels server shutdown and reporting on the 27 December 2026 incident"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8274087621",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8247617233",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://apnews.com/article/c606fcae1792b753814ccee4c27555ee",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://www.interfax.ru/russia/1133220",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://shipanalytics.com/sanctioned-vessels/insights/ofac-2026-12-08",
+    "https://www.govinfo.gov/content/pkg/FR-2026-12-11/pdf/2026-25214.pdf#page=9",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
+    "https://www.tasr.sk/tasr-clanok/TASR:2026123100000343",
+    "https://hacked.com/news/federation-wallonie-bruxelles-it-services-disrupted/",
+    "https://en.haberler.com/cyber-attacks-are-relentless-this-time-the-belgian-2368084/",
+    "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "The cited PBS copy and the standalone Russian MFA page did not open. The original AP dispatch and the official Russian MFA bulletin were accessible.",
+      "sensitive": false,
+      "stage": "evidence"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "C-EXT reviewed open PRs 318 and 320 and their existing block receipts. Both exact-head check and evidence-diff jobs succeeded. Current main matched the original blobs at the merge base. Byte comparisons yielded exactly two status transitions and one appended note per proposal. EXT-065 retains a conflict on the summons date. EXT-095 lacks independent corroboration of the full recorded claim; the Federal Register republishes OFAC's identification and GRISK does not name the ships. Existing verdicts retained. FIFO screening found no fully verified qualifying proposal or bounded correction. EXT-117's directly inspected primary statement lacks a cited WEB source ID; EXT-122 has one cited external record and a later official clarification reported by TASR; EXT-124 needs a title correction because draft approval is the central procedural status; EXT-126 lacks independent corroboration of the material 1,800-server figure stated in its title. No event PR, status change, or handoff. Local checks not run. log_delivery: not_configured."
+}

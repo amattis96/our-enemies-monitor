@@ -43,6 +43,12 @@ export function providerOf(actor: string): string | null {
   return model.length === 0 || PROVIDERS[provider]?.model.test(model.join("/")) ? provider : null;
 }
 
+/** `provider/model` with both names on the list, or null. */
+export function parseActor(text: string): ReleaseActor | null {
+  const [provider = "", ...model] = text.split("/");
+  return actor(provider, model.join("/"));
+}
+
 function actor(provider: string, model: string): ReleaseActor | null {
   const known = Object.hasOwn(PROVIDERS, provider) ? PROVIDERS[provider] : undefined;
   return known?.model.test(model) ? { provider, model } : null;
