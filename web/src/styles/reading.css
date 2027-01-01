@@ -139,3 +139,18 @@
     margin-left: calc(13rem + var(--space-7));
   }
 }
+
+/* The opening of a dossier cuts what leaves its card: there the export panel opens upwards. */
+@media (min-width: 640px) {
+  .dossier-hero .export-menu .export-panel {
+    top: auto;
+    bottom: calc(100% + 0.4rem);
+  }
+}
+/* Here the button sits near the right edge: its panel grows towards the left. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .reading-tools .export-menu.export-start .export-panel {
+    right: 0;
+    left: auto;
+  }
+}
