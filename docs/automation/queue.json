@@ -131,6 +131,12 @@
       "since": 1798641483,
       "status": "merged"
     },
+    "ART-0127": {
+      "evidence": "19818060a291edf93efc0870da4d18fba374fa5c",
+      "severity": "failed",
+      "since": 1798806928,
+      "status": "B2_missing_branch"
+    },
     "B1:2026-12-21": {
       "severity": "ok",
       "since": 1797833447,
@@ -157,9 +163,9 @@
       "status": "saved"
     },
     "B1:2027-01-01": {
-      "severity": "failed",
-      "since": 1798775012,
-      "status": "missing"
+      "severity": "ok",
+      "since": 1798806928,
+      "status": "saved"
     },
     "base:160": {
       "severity": "ok",
@@ -2241,7 +2247,7 @@
       "status": "closed"
     },
     "pr:352": {
-      "head": "f4e9c8a6935b1a665c59646950a9b156f41c63ab",
+      "head": "e27d9c50ff33089ae775bcb5cbf937eeded47544",
       "severity": "pending",
       "since": 1798745568,
       "status": "review_or_merge"
@@ -5714,76 +5720,76 @@
   "status": {
     "blocks": [
       {
-        "hours": 192,
+        "hours": 201,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 168,
+        "hours": 177,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 28,
+        "hours": 37,
         "item": "A:2026-12-30",
         "reason": "",
         "status": "partial"
       },
       {
-        "hours": 28,
+        "hours": 37,
         "item": "ART-0016",
         "reason": "",
         "status": "B2_missing_PR"
       },
       {
-        "hours": 20,
+        "hours": 29,
         "item": "pr:320",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 20,
+        "hours": 29,
         "item": "pr:318",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 8,
+        "hours": 17,
         "item": "pr:352",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 8,
+        "hours": 17,
         "item": "sync:320:24906eaa16b2bd4585404f3de86435d80bf4cd25:e11e81e668094afaf1cf67ea375e624da18ee6e3",
         "reason": "",
         "status": "behind"
       },
       {
-        "hours": 8,
+        "hours": 17,
         "item": "sync:318:24906eaa16b2bd4585404f3de86435d80bf4cd25:91ced6840253dc50f0888f14f56954cdfcc644d7",
         "reason": "",
         "status": "behind"
       },
       {
-        "hours": 0,
+        "hours": 8,
         "item": "A:2026-12-31",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 0,
+        "hours": 8,
         "item": "A:2027-01-01",
         "reason": "",
         "status": "ready"
       },
       {
         "hours": 0,
-        "item": "B1:2027-01-01",
+        "item": "ART-0127",
         "reason": "",
-        "status": "missing"
+        "status": "B2_missing_branch"
       }
     ],
     "candidates_waiting": 69,
