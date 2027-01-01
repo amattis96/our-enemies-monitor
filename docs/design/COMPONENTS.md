@@ -197,7 +197,9 @@ Round flag of `circle-flags`, 20 px, self-hosted at `/flags/<code>.svg`, beside
 a country name that is always in the text (`alt=""`). Only states and the
 European Union have one: a sea, a strait or a mixed area shows none.
 `large` (40 px) makes it the picture of a card: one circle per country, never a
-flag next to a second circle with the code.
+flag next to a second circle with the code. The pages of a state, of the
+European Union and of `/paesi/` carry it beside the title, from the baseline to
+the top of the capitals; a company or a person never takes the flag of its country.
 
 ### `SearchTrigger` and `CommandPalette`
 
