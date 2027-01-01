@@ -30,10 +30,11 @@ document are examples, not a queue.
   tanks and industry, with who funds them.
   [Starting points](../../../docs/POLICY_DOSSIERS.md#sources-starting-points-not-blinkers)
   are ideas, not a closed list: go beyond them.
-- **For every key figure:** definition, year, unit, denominator, source. Two sources
-  that quote the same dataset count as one.
-- **Fill in the [evidence register](../../../docs/POLICY_DOSSIERS.md#evidence-register) as you
-  go,** in the scratchpad, and say what you read only as a summary.
+- **Fill in the [evidence register](../../../docs/POLICY_DOSSIERS.md#evidence-register) while
+  the page is open:** what the figure counts, its year, the passage, and what the same document
+  says against the claim. Two sources that quote the same dataset count as one.
+- **A figure enters only if it carries a verdict, a total or an objection.** Fewer claims, each
+  one solid, convince more and are checked sooner. Nothing that changes the answer is left out.
 - **Cause, not coincidence.** What would have happened without the measure? Compare with
   similar countries, before and after, and name the other causes.
 - **Search the opposite** with the words its supporters use. Report the best version of it.
@@ -42,7 +43,7 @@ document are examples, not a queue.
   public records only.
 - **Before writing,** go through the
   [mistakes already made](../../../docs/POLICY_DOSSIERS.md#mistakes-already-made), then hand
-  map and register to the reviewer.
+  map and register to the verifier: an error found now costs one row.
 
 ## 3. Write
 
@@ -70,37 +71,44 @@ policy · 7. Alternatives, with costs and losers · 8. What to do first · 9. Li
   same message. One quotation (`>`) for each main section at most.
 - The summary stays within 40 words and states the main verdict.
 
-## 4. Verify, in another run
-
-The verifier has not written the text. Its job is to break the dossier, in
-[two steps](../../../docs/POLICY_DOSSIERS.md#verification-and-release): map and register
-first, text later. It starts from the question, not from the conclusions.
-
-1. Reopen every source of a verdict and of a figure, those marked "summary only" first.
-   Compare number, unit, year, definition.
-2. Recalculate every percentage, total and comparison.
-3. Search for one strong study against each `proven_*` verdict.
-4. Try the dossier's own test on its alternatives.
-5. Check motives, causes and named people against the rules.
-6. Compare the two languages, then list what could not be checked.
-
-Send all findings once, by severity, and rewrite as little as possible. Whatever you do
-write goes in [`contributors`](../../../docs/POLICY_DOSSIERS.md#who-wrote-what) and another
-model checks it. If the author disagrees, the text shows the disagreement or the verdict
-goes down one step. Write only names of models that really ran.
-
-## 5. Check
+## 4. Self-check
 
 ```bash
 pnpm articles:hash POL-0001 --write   # both hashes; also prints the fingerprint
 pnpm validate:articles                # format, figures, verdict requirements, verification
+pnpm policy:check POL-0001 --ledger <register.yaml>  # figures without a row, sums, languages, absolute claims
 pnpm covers --read "title" "introduction"  # the subject must be the topic, not `threads` or `money`
 pnpm build && pnpm check:links && pnpm check:seo
 ```
 
+Settle every line of `policy:check`, then read the short answer, the cards and the totals once
+against the register, asking of each sentence: **does the page say this, or do I?**
 Look at the [preview of the draft](../../../docs/POLICY_DOSSIERS.md#preview-of-a-draft) at
 402 px and 1280 px, in both languages and themes. Open the PR from `policy/POL-NNNN` with
-verdicts, the compact register and verification, and leave the merge to the maintainer.
+verdicts and the compact register.
+
+## 5. Verify, in another run
+
+Follow [the steps, what blocks and what happens when the recheck
+fails](../../../docs/POLICY_DOSSIERS.md#verification-and-release): **one full check, one recheck
+of what changed**. The verifier starts from the question and tries to break the dossier:
+
+1. Reopen the sources, those marked `summary` first. Compare number, unit, year and scope, read
+   the pages around them, and fill in `check` for every row.
+2. Search for one strong study against each `proven_*` verdict.
+3. Try the dossier's own test on its alternatives, and redo its totals.
+4. Check motives, causes and named people against the rules.
+5. Read the two languages side by side, then list what could not be checked.
+
+It sends **one complete list** with page and passage, and describes the problem, not the new
+sentence. **The author answers from the page, not from the list:** reviewers are wrong too. Then
+`pnpm policy:check POL-0001 --since <commit checked>` prints the perimeter of the recheck. If the
+author disagrees, the text shows the disagreement or the verdict goes down one step.
+
+Write only names of models that really ran, and list [who wrote
+what](../../../docs/POLICY_DOSSIERS.md#who-wrote-what). After the signature run the full checks
+and the delivery proof of CI (`python3 ops/proof.py "$(git rev-parse HEAD)"` after the build).
+The merge stays with the maintainer.
 
 ## Improve this page
 
