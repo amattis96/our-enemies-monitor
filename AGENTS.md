@@ -119,6 +119,7 @@ pnpm i18n:import <f> --status machine|reviewed   # apply fully covered records o
 pnpm i18n:migrate-hashes [--write]  # one-time legacy target hash migration; dry run by default
 pnpm data:diff [--base origin/main] [--relaxed]   # strict evidence + path-policy diff vs the merge base
 pnpm check:pr                                     # CI only: does the evidence-waiver label count?
+pnpm check:commit-identity [--base origin/main]   # the maintainer's new commits use a GitHub noreply address
 pnpm ingest <Fonte_XX.proposals.json> [--write]   # M6 sidecar → needs_review candidates (dry run by default)
 pnpm benchmark:measure [--out <f>] [--pages web/dist]  # read-only audit baseline JSON (FABLE A E1–E6, D T1–T11)
 pnpm benchmark:score <answers.json>               # grade answers to docs/audit/baseline/benchmark-cases.v1.json
@@ -289,6 +290,8 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   `CONTROL_PLANE` in `src/pipeline/policy.ts`.
 - **One GitHub account** (`amattis96`) serves people and agents: a username never
   proves who did something. A branch prefix is not an identity either.
+- **Commits in the maintainer's name use the GitHub noreply address**, as author and
+  committer. Never override `user.email`; `evidence-diff` refuses any other address.
 - **Report what happened:** exact SHA, tests really run, missing permissions.
   Pending is not passed.
 

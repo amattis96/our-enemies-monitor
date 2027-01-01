@@ -847,6 +847,10 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
 - `pnpm data:diff` writes the strict evidence and path-policy diff of a branch
   against its merge base with a Git ref (see Editorial workflow); `pnpm check:pr`
   is its CI companion that decides the maintainer waiver.
+- `pnpm check:commit-identity` refuses new commits that carry the maintainer's
+  name with an address other than GitHub noreply, as author or committer. It
+  prints commits, never addresses, and ignores agents and other contributors.
+  It runs in `evidence-diff`.
 - `pnpm ingest <Fonte_XX.proposals.json> [--write] [--json] [--report f]
   [--compare f] [--skip-pending S<NN>]` plans (dry run) or writes the candidates of an M6 sidecar
   (see Incremental ingest).
