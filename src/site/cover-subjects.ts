@@ -141,6 +141,11 @@ const SUBJECTS = {
     suggests: "miliard|milion[ei]",
     themes: ["finance_sanctions"],
   },
+  pensions: { names: "pension|previdenz(?:a|ial)|quota 10[0-4]\\b", suggests: "contributiv" },
+  budget: {
+    names:
+      "legge di bilancio|manovra (?:di bilancio|economica|finanziaria|italiana)|cuneo fiscale|spesa pubblica|conti pubblici|sussid|debito pubblico",
+  },
   banks: {
     names: "banc(?:a|he)\\b|bancari|euro digitale|rublo|swift\\b|inflazion|contant[ei]\\b|bce\\b",
   },
@@ -175,7 +180,7 @@ const SUBJECTS = {
   cloud: { names: "cloud|data cent|centri dati|server\\b|gatekeeper|\\baws\\b|azure" },
   defence: {
     names:
-      "difesa (?!aerea civile|sull|dell.imputat)|interoperabil|riarmo|elicotter|safe\\b|schieramento|awacs|formatori",
+      "difesa (?!aerea civile|sull|dell.imputat)|interoperabil|riarmo|spes[ae] (?:militar|(?:per|in|di) (?:la )?difesa)|elicotter|safe\\b|schieramento|awacs|formatori",
     suggests: "\\bnato\\b|militar|componenti",
   },
   runway: {

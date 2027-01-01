@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -30,7 +30,7 @@ import { REPO_ROOT } from "../src/pipeline/paths.ts";
 import { checkPolicy, isControlPlane } from "../src/pipeline/policy.ts";
 import { minimizeRunManifest } from "../src/runs/minimize.ts";
 import type { RunManifest } from "../src/runs/schema.ts";
-import { loadRunManifests, recordRunManifest } from "../src/runs/store.ts";
+import { loadRunManifests, recordRunManifest, serializeRunManifest } from "../src/runs/store.ts";
 import {
   checkBoundary,
   classifyRecord,
@@ -64,6 +64,25 @@ const manifest = (over: Partial<RunManifest> = {}): RunManifest => ({
   status: "completed_no_results",
   ...over,
 });
+
+/** The files Biome would reformat, with the configuration of the repository. */
+const reformattedByBiome = (files: string[], text: string): string[] => {
+  const root = mkdtempSync(path.join(tmp, "biome-"));
+  writeFileSync(
+    path.join(root, "biome.json"),
+    readFileSync(path.join(REPO_ROOT, "biome.json"), "utf8"),
+  );
+  for (const file of files) {
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    writeFileSync(path.join(root, file), text);
+  }
+  execFileSync(
+    path.join(REPO_ROOT, "node_modules/.bin/biome"),
+    ["format", "--write", "--vcs-enabled=false", "."],
+    { cwd: root, stdio: "pipe" },
+  );
+  return files.filter((file) => readFileSync(path.join(root, file), "utf8") !== text);
+};
 
 const candidate = (question: string): GeneratedCandidate => ({
   method: "contradictions",
@@ -216,6 +235,29 @@ describe("7. Run manifests are recorded without extra infrastructure", () => {
     const bad = manifest({ run_id: "task-b-1", notes: "ghp_abcdefghijklmnopqrstuvwxyz1234" });
     writeFileSync(path.join(dir, "task-b-1.json"), `${JSON.stringify(bad, null, 2)}\n`);
     expect(loadRunManifests(dir).issues.some((i) => i.message.includes("credential"))).toBe(true);
+  });
+
+  // The stores compare these files byte by byte with their own serializer. If Biome
+  // formats them too, a short array has no form that satisfies both checks (#352).
+  it("leaves the format of stored files to their stores, and of nothing else", () => {
+    const stored = [
+      "docs/runs/manifests/task-a-1.json",
+      "docs/discovery/queue/q-1.json",
+      "docs/discovery/negative/abc.json",
+      "docs/discovery/meta.json",
+    ];
+    const byHand = ["docs/quality/x.json", "docs/discovery/samples/x.json"];
+    const text = serializeRunManifest(manifest({ queries: ["a", "b"] }));
+    expect(reformattedByBiome([...stored, ...byHand], text)).toEqual(byHand);
+  });
+
+  it("refuses a stored manifest whose bytes were reformatted", () => {
+    const reformatted = path.join(tmp, "reformatted");
+    const { path: file } = recordRunManifest(manifest({ queries: ["a", "b"] }), reformatted);
+    const text = readFileSync(file, "utf8");
+    writeFileSync(file, text.replace(/\[\s+"a",\s+"b"\s+\]/, '["a", "b"]'));
+    expect(readFileSync(file, "utf8")).not.toBe(text);
+    expect(loadRunManifests(reformatted).issues[0]?.message).toMatch(/canonical form/);
   });
 
   it("validates the repository's own manifests and benchmark runs", () => {

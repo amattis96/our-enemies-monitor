@@ -1,7 +1,6 @@
 import {
   type ArticleReference,
   hasAiVerificationNote,
-  type ReleaseNote,
   releaseNote,
   type Source,
 } from "../model/index.ts";
@@ -38,14 +37,16 @@ function referencedSource(
   );
 }
 
-function independentReferences(
+/** References `R<n>` and `R<m>` come from independent publishers and sites. */
+export function independentCodes(
   article: VerifiedArticle,
-  note: ReleaseNote,
+  first: string,
+  second: string,
   sources: readonly Source[],
 ): boolean {
   const byId = new Map(sources.map((s) => [s.id, s]));
-  const primary = referencedSource(article, note.primary, byId);
-  const other = referencedSource(article, note.crosscheck, byId);
+  const primary = referencedSource(article, first, byId);
+  const other = referencedSource(article, second, byId);
   const url = primary?.urls.find((u) => u.startsWith("https://"));
   return !!primary && !!other && !!url && independentSources(primary, other, url, byId);
 }
@@ -54,5 +55,5 @@ function independentReferences(
 export function aiArticleVerified(article: VerifiedArticle, sources: readonly Source[]): boolean {
   if (hasAiVerificationNote(article.review.notes)) return true;
   const note = releaseNote(article);
-  return note !== null && independentReferences(article, note, sources);
+  return note !== null && independentCodes(article, note.primary, note.crosscheck, sources);
 }

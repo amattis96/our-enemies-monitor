@@ -5,6 +5,7 @@ import { href } from "../lib/links.ts";
 import type { getArticles } from "../lib/model.ts";
 import Cover from "./Cover.astro";
 import FixtureBanner from "./FixtureBanner.astro";
+import KindBadge from "./KindBadge.astro";
 import T from "./T.astro";
 
 // Card of an investigation: the whole surface opens the article.
@@ -23,6 +24,7 @@ const { article, lang, heading: Heading = "h3", featured = false, kicker } = Ast
   <div class="article-card-body">
     {kicker && <p class="kicker kicker-signal">{kicker}</p>}
     {article.fixture && <FixtureBanner lang={lang} compact />}
+    <KindBadge article={article} lang={lang} />
     <Heading class="article-card-title">
       <a class="card-link" href={href(`articles/${article.id}/`, lang)}><T text={article.title} lang={lang} /></a>
     </Heading>

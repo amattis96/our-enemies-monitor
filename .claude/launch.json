@@ -8,6 +8,12 @@
       "port": 4321
     },
     {
+      "name": "draft-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev", "--port", "4393"],
+      "port": 4393
+    },
+    {
       "name": "design-specimen",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "4400", "--directory", "docs/design"],

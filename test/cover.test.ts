@@ -64,6 +64,8 @@ const WORDS: Record<string, string> = {
   sanctions: "sanzioni",
   law: "tribunale",
   money: "prestito",
+  pensions: "pensioni",
+  budget: "manovra di bilancio",
   banks: "banche",
   shells: "acquisizione",
   trade: "dazi",
@@ -167,6 +169,11 @@ describe("article covers: the subject", () => {
     expect(subject("Resilienza cibernetica e divario nell'attribuzione")).toBe("maze");
     // A vote in a parliament is not an election.
     expect(subject("Dazi", "Il voto del Congresso e il voto in aula")).toBe("trade");
+    // A budget law and pensions are not an anonymous flow of money.
+    expect(subject("Pensioni e giovani", "Costano miliardi")).toBe("pensions");
+    expect(subject("La legge di bilancio", "Miliardi di euro per pochi")).toBe("budget");
+    // A military manoeuvre is not a budget.
+    expect(subject("Manovra navale nel Baltico")).toBe("shipping");
     // The title weighs more.
     expect(subject("Farmaci", "Depositi e porto")).toBe("pharma");
   });

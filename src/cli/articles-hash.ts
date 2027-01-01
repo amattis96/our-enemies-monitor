@@ -1,13 +1,17 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { ArticleFrontMatterEn, ArticleFrontMatterIt } from "../model/index.ts";
+import { ArticleFrontMatterEn, ArticleFrontMatterIt, isPolicyId } from "../model/index.ts";
 import {
   ARTICLES_DIR,
-  articleSourceHash,
-  articleTargetHash,
+  articleHashes,
+  readArticleFiles,
   splitFrontMatter,
+  validateArticleFiles,
 } from "../pipeline/articles.ts";
+import { readDataFiles } from "../pipeline/load.ts";
+import { dossierFingerprint } from "../pipeline/policy-dossier.ts";
 import { updateTranslationYaml } from "../pipeline/translation-yaml.ts";
+import { validateDataFiles } from "../pipeline/validate.ts";
 
 const args = process.argv.slice(2);
 const write = args.includes("--write");
@@ -29,8 +33,10 @@ for (const id of selected) {
   const italian = ArticleFrontMatterIt.parse(it?.data);
   const english = ArticleFrontMatterEn.parse(en?.data);
   if (!it || !en) throw new Error(`${id}: invalid front matter`);
-  const source = articleSourceHash({ ...italian, body: it.body });
-  const target = articleTargetHash({ ...english, body: en.body });
+  const { source_hash: source, target_hash: target } = articleHashes(
+    { ...italian, body: it.body },
+    { ...english, body: en.body },
+  );
   const stale =
     source !== english.translation.source_hash || target !== english.translation.target_hash;
   if (write && stale && english.translation.status === "reviewed")
@@ -43,3 +49,15 @@ for (const id of selected) {
   console.log(`${id} source_hash=${source} target_hash=${target}${stale ? " (stale)" : ""}`);
 }
 for (const item of plan) writeFileSync(item.file, item.text);
+
+// Printed only: whoever verifies a dossier copies it into policy.verification.
+const dossiers = selected.filter((id) => isPolicyId(id));
+if (dossiers.length > 0) {
+  const { dataset } = validateDataFiles(readDataFiles());
+  const { articles } = validateArticleFiles(
+    readArticleFiles().filter((f) => dossiers.some((id) => f.path.includes(id))),
+    dataset,
+  );
+  for (const article of articles)
+    console.log(`${article.id} fingerprint=${dossierFingerprint(article)}`);
+}

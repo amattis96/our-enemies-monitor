@@ -104,6 +104,7 @@ pnpm validate           # data validation only (errors fail, warnings print)
 pnpm validate:sidecars  # archived sources/incremental/*.proposals.json + ingest queue
 pnpm validate:articles  # content/articles/ validation + publication gate report
 pnpm articles:hash [ID ...] [--write]  # both hashes; --write requires explicit IDs
+pnpm policy:check POL-NNNN [--ledger <f> [--verified]] [--since <commit>]  # read-only help for a policy dossier: register, languages, perimeter of a recheck
 pnpm test               # Vitest
 pnpm format:data        # rewrite data/ in canonical form
 pnpm schemas            # regenerate schemas/*.schema.json after model changes
@@ -118,6 +119,7 @@ pnpm i18n:import <f> --status machine|reviewed   # apply fully covered records o
 pnpm i18n:migrate-hashes [--write]  # one-time legacy target hash migration; dry run by default
 pnpm data:diff [--base origin/main] [--relaxed]   # strict evidence + path-policy diff vs the merge base
 pnpm check:pr                                     # CI only: does the evidence-waiver label count?
+pnpm check:commit-identity [--base origin/main]   # the maintainer's new commits use a GitHub noreply address
 pnpm ingest <Fonte_XX.proposals.json> [--write]   # M6 sidecar → needs_review candidates (dry run by default)
 pnpm benchmark:measure [--out <f>] [--pages web/dist]  # read-only audit baseline JSON (FABLE A E1–E6, D T1–T11)
 pnpm benchmark:score <answers.json>               # grade answers to docs/audit/baseline/benchmark-cases.v1.json
@@ -192,6 +194,8 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   `assetHref()` for language-neutral files. Astro drops whitespace between a
   line break and a tag: write `{" "}` where a space is needed around inline
   links.
+- `web/src/preview/` — local preview of drafts at `/preview/<ID>/` under `pnpm dev`,
+  never in a build. Nothing else may import it (tested).
 - `src/audit/` — read-only measurement baseline and benchmark scorer;
   dated outputs and the B1–B20 case file live in `docs/audit/baseline/`.
   Agents never run external models for the benchmark and never edit an
@@ -206,9 +210,10 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   per run or item, validated in `pnpm check`. Their README files define the
   authorized persistence path the scheduled tasks use.
 - `.claude/skills/` — project skills (`SKILL.md` format), one folder each:
-  `oem-article` (writing an investigation), `oem-event-review` (checking an
-  event against its sources), `oem-covers` (article covers) and `oem-data`
-  (reading and citing the public data). Claude Code loads them by itself; any other agent opens the `SKILL.md`
+  `oem-article` (writing an investigation), `oem-policy` (public policy dossiers), `oem-event-review` (checking an
+  event against its sources), `oem-covers` (article covers), `oem-data`
+  (reading and citing the public data) and `oem-newsroom` (coordinating
+  multi-agent editorial waves). Claude Code loads them by itself; any other agent opens the `SKILL.md`
   before that job. A skill explains how to do one job and links to the docs; it never
   adds or relaxes a rule of this file. `test/skills.test.ts` checks that the files,
   commands and tools it names exist.
@@ -230,7 +235,8 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   changed page at 402 px and 1280 px. It never hides evidence or caveats.
 - `content/articles/` — editorial articles (Markdown + YAML front matter),
   not canonical records. Model in `src/model/article.ts`, loading and checks
-  in `src/pipeline/articles.ts`, publication gate and rendering in
+  in `src/pipeline/articles.ts`, policy dossiers in `src/pipeline/policy-dossier.ts`
+  and their figures in `src/pipeline/figures.ts` and `src/site/figures.ts`, publication gate and rendering in
   `src/site/articles.ts`. `ART-DEMO-*` files are test fixtures: `fixture:
   true`, `DEMO / TEST` titles, never reviewed, linked only to public records.
 
@@ -272,6 +278,7 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
 | `agent/translate-*` | First complete `machine` English text of records | `auto-merge.yml` |
 | `agent/runs-*` | Add under `docs/runs/manifests/` and `docs/audit/ai-benchmarks/runs/` | `auto-merge.yml` |
 | `agent/discovery-*` | Add or edit under `docs/discovery/`, never delete | `auto-merge.yml` |
+| `policy/*` | Add or edit `content/articles/POL-*` | The maintainer, or an agent on the maintainer's explicit request |
 | Any other | Code, docs, control plane | The maintainer, or an agent on the maintainer's explicit request |
 
 - **`auto-merge.yml` does the ordinary squash merges**, only after Task C's
@@ -283,6 +290,8 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   `CONTROL_PLANE` in `src/pipeline/policy.ts`.
 - **One GitHub account** (`amattis96`) serves people and agents: a username never
   proves who did something. A branch prefix is not an identity either.
+- **Commits in the maintainer's name use the GitHub noreply address**, as author and
+  committer. Never override `user.email`; `evidence-diff` refuses any other address.
 - **Report what happened:** exact SHA, tests really run, missing permissions.
   Pending is not passed.
 
@@ -317,6 +326,7 @@ signature. A `reviewed` record or article may return to `needs_review` to be cor
 | Record | Route to `ai_verified` | State |
 | --- | --- | --- |
 | Article | Task C, with an `AI-Verification` note ([ROLES.md](docs/automation/ROLES.md#article-release)) | Open |
+| Policy dossier `POL-*` | Commissioned by the maintainer, verified by a separate AI run ([protocol](docs/POLICY_DOSSIERS.md)) | Open |
 | Incremental event after EXT-034 | Task C proposes, a separate C run verifies ([protocol](docs/automation/EVENT_RELEASE.md)) | Open |
 | Relationship without natural persons | Two different providers ([protocol](docs/automation/RELATIONSHIP_RELEASE.md)) | Open |
 | Entity, hypothesis, Fonte_09 candidate, batches | Two different providers ([protocol](docs/automation/BATCH_RELEASE.md)) | Closed with the programme on 30 December 2026: a new batch needs an owner decision |
@@ -327,7 +337,7 @@ signature. A `reviewed` record or article may return to `needs_review` to be cor
 - **A release PR changes the status and adds the note, nothing else.** Fix text,
   sources or evidence first, in a PR of their own.
 - **Released records are frozen**, except for a first complete `machine` English
-  translation. Withdraw one with the retraction register.
+  translation and policy dossiers, which need a new date and verification. Withdraw one with the retraction register.
 - **Never released by AI:** a relationship that may concern a natural person or
   one deduced from the graph. Doubt counts as a person.
 - **Merged is not published.** A source merge archives a document, an ingest
@@ -404,6 +414,9 @@ An enabled schedule does not prove that a run happened or was accepted.
 - **C, review:** checks and fixes PRs, then writes a verdict. C-EXT does it for events.
 - **D, merge:** retired on 21 November 2026, replaced by `auto-merge.yml`.
 - **E, discovery:** paused. **F, benchmark:** weekly, changes no record.
+
+**Policy dossiers (`POL-*`, `policy/*`) belong to no task:** never write, review,
+translate or merge one without the maintainer's explicit request.
 
 Do not touch the branches of a running task. The retired paid Anthropic API
 workflow must not be reactivated.

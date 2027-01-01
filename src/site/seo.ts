@@ -13,6 +13,7 @@ export type SeoIssueSeverity = "error" | "warning";
 export type SeoIssueCode =
   | "withheld_leak"
   | "withheld_person_name"
+  | "withheld_article"
   | "unreadable_search_index"
   | "missing_essential_caveat"
   | "invalid_canonical"
@@ -64,6 +65,8 @@ export type SeoAuditOptions = {
    * caller reads them from the canonical data. Never print their names.
    */
   hiddenPersons?: readonly Entity[];
+  /** IDs of the articles on disk that the publication gate withholds: no built file may be theirs. */
+  withheldArticles?: readonly string[];
 };
 
 const TITLE_MIN = 15;
@@ -383,6 +386,23 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
         location: path.relative(distDir, searchFile),
         message: `Withheld ID ${id} leaked in search index`,
       });
+    }
+  }
+
+  // A draft leaves no file and no entry in the lists that announce articles.
+  if (options.withheldArticles?.length) {
+    const lists = /(?:^|\/)(?:sitemap[^/]*\.xml|[^/]*feed[^/]*|articles\.json)$/;
+    for (const file of collectFiles(distDir, () => true)) {
+      const location = path.relative(distDir, file).split(path.sep).join("/");
+      const text = lists.test(location) ? `${location}\n${readFileSync(file, "utf8")}` : location;
+      for (const id of options.withheldArticles)
+        if (new RegExp(`(?<![A-Za-z0-9-])${id}(?![0-9])`).test(text))
+          issues.push({
+            severity: "error",
+            code: "withheld_article",
+            location,
+            message: `Article ${id} is withheld but the build contains it`,
+          });
     }
   }
 

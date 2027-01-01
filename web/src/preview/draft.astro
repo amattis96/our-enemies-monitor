@@ -1,0 +1,28 @@
+---
+import { choose, langParam, languageFromParam } from "../../../src/site/i18n.ts";
+import ArticlePage from "../components/ArticlePage.astro";
+import Base from "../layouts/Base.astro";
+import { draftCover, draftIds, readDraft } from "./drafts.ts";
+
+// Local preview of an article that is not public. Added by integration.ts to `pnpm dev` only.
+export const prerender = true;
+export function getStaticPaths() {
+  return (["it", "en"] as const).flatMap((lang) =>
+    draftIds().map((id) => ({ params: { lang: langParam(lang), id } })),
+  );
+}
+const lang = languageFromParam(Astro.params.lang);
+const c = (it: string, en: string) => choose(lang, it, en);
+const { id = "" } = Astro.params;
+const { article, problems } = readDraft(id);
+const cover = article && (await draftCover(article));
+---
+
+{article ? (
+  <ArticlePage article={article} lang={lang} preview={{ problems, cover }} />
+) : (
+  <Base title={`${id}: ${c("anteprima", "preview")}`} lang={lang} noindex>
+    <h1>{c("Questo testo non si può ancora mostrare", "This text cannot be shown yet")}</h1>
+    <ul class="list-disc pl-5">{problems.map((p) => <li>{p}</li>)}</ul>
+  </Base>
+)}

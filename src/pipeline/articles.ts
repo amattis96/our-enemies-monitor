@@ -9,12 +9,18 @@ import {
   type Dataset,
   FIXTURE_ARTICLE_ID,
   FIXTURE_TITLE_PREFIX,
+  isPolicyId,
+  localizePolicy,
+  type PolicyEn,
+  type PolicyIt,
   releaseNote,
+  samePolicyShape,
 } from "../model/index.ts";
 import { publishedDataset } from "../site/publication.ts";
 import { articleMentionWarnings } from "./article-links.ts";
 import { aiArticleVerified } from "./article-verification.ts";
 import { repoPath } from "./paths.ts";
+import { dossierProblems, readingProblem } from "./policy-dossier.ts";
 import { sourceHash, targetHash, translationProblem } from "./translations.ts";
 import type { Issue } from "./validate.ts";
 
@@ -81,6 +87,21 @@ export function articleTargetHash(en: { title: string; summary: string; body: st
   });
 }
 
+/** Both hashes of an article from its parsed files; a dossier adds its policy texts. */
+export function articleHashes(
+  it: ArticleFrontMatterIt & { body: string },
+  en: ArticleFrontMatterEn & { body: string },
+): { source_hash: string; target_hash: string } {
+  if (!it.policy) return { source_hash: articleSourceHash(it), target_hash: articleTargetHash(en) };
+  const record = {
+    title: { it: it.title, en: en.title },
+    summary: { it: it.summary, en: en.summary },
+    body: { it: it.body, en: en.body },
+    policy: localizePolicy(it.policy, en.policy),
+  };
+  return { source_hash: sourceHash(record), target_hash: targetHash(record) };
+}
+
 export type ArticleValidation = { articles: Article[]; issues: Issue[] };
 
 /** An introduction opens the page and stands alone on the card (AGENTS.md, Item 92). */
@@ -91,6 +112,21 @@ export function summaryProblem(summary: string): string | null {
   if (/`|\b(?:EXT|TL|G)-\d{2,}/.test(summary)) return "the summary contains codes or backticks";
   const words = summary.trim().split(/\s+/).length;
   return words > SUMMARY_WORDS ? `the summary has ${words} words (max ${SUMMARY_WORDS})` : null;
+}
+
+/** The policy block belongs to `POL-NNNN`, in both languages and with the same shape. */
+function policyBlockProblem(
+  id: string,
+  it: PolicyIt | undefined,
+  en: { policy?: PolicyEn | undefined } | undefined,
+): string | null {
+  if (isPolicyId(id) !== (it !== undefined))
+    return it ? "only POL-NNNN dossiers have a policy block" : "a POL dossier needs a policy block";
+  if (en && (en.policy !== undefined) !== (it !== undefined))
+    return "the policy block must be in both languages or in none";
+  return it && en?.policy && !samePolicyShape(it, en.policy)
+    ? "the English policy block has not the same items as the Italian one"
+    : null;
 }
 
 /**
@@ -167,7 +203,17 @@ export function validateArticleFiles(files: ArticleFile[], dataset: Dataset): Ar
     if (data.fixture !== fixtureId) {
       error(file, "fixture: true is required exactly for ART-DEMO-NNN IDs");
     }
-    if (data.review.status === "ai_verified" && !aiArticleVerified(data, dataset.sources)) {
+    const problem = policyBlockProblem(id, data.policy, en?.data);
+    if (problem) {
+      error(file, problem);
+      continue;
+    }
+    // A dossier has its own verification, checked below on the assembled text.
+    if (
+      !data.policy &&
+      data.review.status === "ai_verified" &&
+      !aiArticleVerified(data, dataset.sources)
+    ) {
       error(
         file,
         releaseNote(data)
@@ -219,6 +265,7 @@ export function validateArticleFiles(files: ArticleFile[], dataset: Dataset): Ar
       generated_by: data.generated_by,
       links: data.links,
       references: data.references,
+      ...(data.policy && { policy: localizePolicy(data.policy, en?.data.policy) }),
       review: {
         status: data.review.status,
         notes: data.review.notes,
@@ -233,6 +280,8 @@ export function validateArticleFiles(files: ArticleFile[], dataset: Dataset): Ar
       continue;
     }
     const article = parsed.data;
+    if (article.policy)
+      for (const message of dossierProblems(article, dataset.sources)) error(file, message);
     if (en) {
       const problem = translationProblem(article);
       if (problem) error(en.file, problem);
@@ -245,6 +294,9 @@ export function validateArticleFiles(files: ArticleFile[], dataset: Dataset): Ar
     // Released articles are frozen: the advice is for drafts that can still change.
     const problem = article.review.status === "needs_review" && summaryProblem(article.summary.it);
     if (problem) issues.push({ severity: "warning", file, message: `Editorial check: ${problem}` });
+    const long =
+      article.policy && article.review.status === "needs_review" && readingProblem(article.body.it);
+    if (long) issues.push({ severity: "warning", file, message: `Editorial check: ${long}` });
     const mentions = articleMentionWarnings(article, publicData);
     if (mentions.length)
       issues.push({
