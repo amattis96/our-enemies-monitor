@@ -1,0 +1,50 @@
+{
+  "run_id": "C-EXT-20261231T172615Z",
+  "task": "C-EXT",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2026-12-31T17:30:00Z",
+  "started_at": "2026-12-31T17:26:15Z",
+  "finished_at": "2026-12-31T17:29:59Z",
+  "input_commit_sha": "8ef062825f6f21737b1c68215f7d2b4f593304d8",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "\"Salute Legend\" \"Hao Fan\" December 8 2026 sanctions maritime reporting",
+    "\"Hao Fan\" \"Salute Legend\" December 2026 correction OFAC independent maritime news",
+    "Russia ambassadors summoned 3 December 2026 4 December transcript MFA Macron Burnham correction December 2026",
+    "3 December 2026 Russian Foreign Ministry announcement to Interfax and TASS on ambassador summons",
+    "23 December 2026 Consilium original statement CFSP 2026/2747",
+    "29 December 2026 Ukraine Support Loan and draft EDIP agreement"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8260975928",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8247617233",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://mid.ru/ru/foreign_policy/news/2171676/",
+    "https://bulletin.observer/documents/4082",
+    "https://apnews.com/article/c606fcae1792b753814ccee4c27555ee",
+    "https://www.pbs.org/newshour/world/russia-complains-to-uk-and-france-over-alleged-macron-burnham-transcript-branded-as-a-fake",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://shipanalytics.com/sanctioned-vessels/insights/ofac-2026-12-08",
+    "https://www.interfax.ru/russia/1133220",
+    "https://news.mail.ru/politics/73340013/",
+    "https://www.internazionale.it/ultime-notizie-reuters/2026/12/03/russia-summons-uk-and-french-ambassadors-over-alleged-burnham-macron-call",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
+    "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "The cited PBS copy and the original Russian MFA statement could not be opened directly. AP indexed text and the reproduced MFA statement were consulted.",
+      "sensitive": false,
+      "stage": "evidence"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "Rechecked both open release PRs against current main. Exact single-file transitions, original blobs and both required current-HEAD checks verified. PR 318 blocker updated and read back with contemporaneous spokesperson reporting; the conflict still concerns the date of the summons. PR 320 retains its existing blocker: the separate publishers rely on the same OFAC records and the vessel pair is central. FIFO screening yielded no fully eligible proposal. The original Consilium statement confirms EXT-117 facts, but has no cited source record in the event and the press reports trace to the same statement. EXT-124 concerns an approved draft rather than an approved allocation as worded in its headline. No release or correction proposal. Local checks not run. log_delivery: not_configured."
+}
