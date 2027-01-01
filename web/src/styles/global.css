@@ -1037,6 +1037,42 @@
     font-weight: 400;
   }
 
+  /* A small flag beside the name of a country: decorative, the name says it. */
+  .flag {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    /* White fields keep an edge on paper, dark ones on the dark theme. */
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .flag-lg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  /* The title of a country page: the flag stands on the baseline of the first line
+     and is as tall as its capitals. */
+  .flag-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25em;
+  }
+  .flag-title .flag {
+    width: 1cap;
+    height: 1cap;
+  }
+  /* The step of the map, as in its legend; the number is in the text beside it. */
+  .map-dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--dot);
+    /* The lightest step stays visible on the card, in both themes. */
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+
   /* KPI tiles */
   .kpis {
     display: grid;

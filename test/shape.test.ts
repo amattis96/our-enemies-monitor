@@ -65,6 +65,36 @@ describe("rounded corners", () => {
     expect(squirclePath(0, 0, 40, 20, 99)).toBe(squirclePath(0, 0, 40, 20, 10));
   });
 
+  it("paints no layer on a box that gives up its frame", () => {
+    // In Safari corners.css draws the border again, in the border colour: with
+    // `border: 0` that is the ink, and a box without a frame got a thick dark ring.
+    const corners = readFileSync("web/src/styles/corners.css", "utf8");
+    const bare = [...corners.matchAll(/([^{}]+)\{\s*content: none;\s*\}/g)].map((m) => m[1]).join();
+    const painted = /.*\.(card|rows|notice|callout|limits|lab-card|record-footer)\b(.*)$/s;
+    const removed = globSync("web/src/styles/*.css").flatMap((file) =>
+      [
+        ...readFileSync(file, "utf8")
+          .replace(/\/\*[\s\S]*?\*\//g, "")
+          .matchAll(/([^{};]+)\{([^{}]*)\}/g),
+      ]
+        .map(([, selector = "", body = ""]) => ({ selector: selector.trim(), body }))
+        .filter(({ selector, body }) => {
+          // The box itself, alone or in an :is() list, not something inside it.
+          const after = (painted.exec(selector)?.[2] ?? " ").replace(/^[^()]*\)/, "");
+          return !/[\s>:]/.test(after) && /(^|\s)border: *(0|none);/.test(body);
+        })
+        .map(({ selector }) => selector),
+    );
+    // A new one needs its own rule in corners.css: then add it here.
+    expect(removed).toEqual([".card .rows", ".detail-body > :is(.figure.card, .dossier-table)"]);
+    for (const box of [".card .rows", ".detail-body > .card"])
+      for (const layer of ["::before", "::after"]) expect(bare).toContain(box + layer);
+    // The build empties the shorthand, and the mask would stay.
+    expect(corners).not.toMatch(/mask-box-image:/);
+    // A scrolling table would clip the layers and lose its border.
+    expect(corners).not.toMatch(/\.card:not\((?![^)]*\.table-wrap)/);
+  });
+
   it("anchors every painted layer to its own box", () => {
     const css = readFileSync("web/src/styles/corners.css", "utf8");
     const selectors = (marker: string) => {

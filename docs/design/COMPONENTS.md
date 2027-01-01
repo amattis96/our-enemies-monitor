@@ -167,6 +167,40 @@ click and after a choice; hidden in print and ignored by Pagefind. Static
 pages use `ExportMenu.astro`, islands `ExportMenu.tsx` with the same
 classes.
 
+### `ReadingTools`
+
+One row above the text of an article or dossier, with the export menu in its
+slot: «Ascolta / Listen», text size (A, A), «Condividi / Share». Rules in
+`src/site/reading.ts` (tested), browser side in `web/src/lib/reading-tools.ts`,
+styles in `web/src/styles/reading.css`. Without JavaScript only the export menu
+and the reading time show.
+
+- **Time:** 220 words a minute, from the rendered text, at build time. Source
+  codes `[R3]` do not count. Closed details of a dossier are counted apart.
+- **Progress:** a 3 px line on the lower edge of the site header and a number
+  beside the search button (line only below 383 px). Never a floating box. It
+  measures the text, so sources and linked records do not count.
+- **Listening:** speech synthesis of the browser, in the language of the text,
+  **only through voices declared `localService`**: a remote voice would send
+  what is being read to its provider. No local voice, no button. Codes, tables,
+  charts and closed details stay silent. The paragraph being read is
+  highlighted; a small bar with pause and stop shows only while listening, when
+  the row is out of sight. Esc stops.
+- **Text size:** 100, 115, 130, 150 %, kept in `localStorage` (`oem-text-size`).
+  It scales the type tokens inside the text; titles grow by half.
+- **Share:** `navigator.share` (the sheet of iOS and Android), else «Copia link».
+  No third-party script.
+
+### `Flag`
+
+Round flag of `circle-flags`, 20 px, self-hosted at `/flags/<code>.svg`, beside
+a country name that is always in the text (`alt=""`). Only states and the
+European Union have one: a sea, a strait or a mixed area shows none.
+`large` (40 px) makes it the picture of a card: one circle per country, never a
+flag next to a second circle with the code. The pages of a state, of the
+European Union and of `/paesi/` carry it beside the title, from the baseline to
+the top of the capitals; a company or a person never takes the flag of its country.
+
 ### `SearchTrigger` and `CommandPalette`
 
 Button styled as a search field ("Cerca nel monitor", `⌘K` on Apple
@@ -197,15 +231,19 @@ by type and recent searches.
 | `.card-link`, `.card-cta` | The single link of a clickable card, stretched over it; other links in the card stay reachable above it |
 | `KindBadge` | «Politiche pubbliche» on a policy dossier; an investigation is the ordinary case and has no badge |
 | `DossierHero` | Opening of a dossier: title beside the cover, date, reading time and, always in view, who verified the text |
-| `PolicyBrief` | The question and one `.verdict` card per measure: five steps from harm to benefit, always with the word beside them; it opens on goal, objection, alternative and sources. Then who gains abroad |
-| `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not |
+| `.answer` | After the opening: the question beside the first section of the text, the answer in short |
+| `Verdict` | Five steps from harm to benefit, always with the word beside them |
+| `PolicyBrief` | How many measures have each verdict, then one compact row per measure in a `.rows` panel: name and verdict. It opens on reason, effects judged one by one, goal with its source, objection, alternative and sources. Then who gains abroad |
+| Dossier index (`.toc` in `ArticlePage`) | From 1000 px it stays beside the text and marks the section being read. Below that it is a closed card before the first section that scrolls away with the page: never a bar over the text |
+| `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not, who did what, when to check the figures again |
+| `.detail` | A `####` part of a dossier, closed on screen and open on paper. Figures and tables directly inside it have no frame, and `corners.css` paints no layer on them; a figure title is smaller than the title of its detail |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
 | `RelationshipCards` | Same content as the relationship table, one `.card` per relationship; for the few links of a single record, while long lists stay tables. A restricted relationship shows only its subject, level, codes and the restriction label |
 | `KpiTile` | Serif tabular figure, mono uppercase caption, optional sparkline; separate `.card` boxes with a gap |
 | `DataTable` | Inside a `.table-wrap` panel. Sticky header, mono IDs, tabular numbers, zebra-free with hairlines, sortable headers (`aria-sort`), row hover, horizontal scroll inside a labelled region with shadow cues; on < 760 px rows collapse into stacked cards via `display: grid` per row |
 | `FilterBar` | Console: sticky under the nav; segmented controls, chips, selects, search field; active filters summarised as removable chips + "Reset"; result count in `aria-live` |
 | `Drawer` | Right-side panel (bottom sheet on mobile), `radius-3`, scrim, focus trap, close button and Esc, deep-linkable via URL hash |
-| `CountryTile` | One country, one link: ISO code on the map colour of its event count, name, events and direct relationships. Same component on the atlas and in `/paesi/` |
+| `CountryTile` | One country, one link: large flag (ISO code where there is none), name, then a dot in the map colour of its event count, events and direct relationships. Same component on the atlas and in `/paesi/` |
 | `RecordTiles` | Grid of small linked cards: icon of kind, name, one line of meta |
 | `ArchiveFilter`, `ArchiveGroup` | Search, order, type tiles and initials over grouped tiles. A group shows eight records and a button for the rest; without JavaScript every record is listed |
 | `Popover / Tooltip` | Popover API + CSS anchor positioning with fallback; tooltip only for supplementary text, never essential |
@@ -235,15 +273,21 @@ twin always.
 
 ### Dossier figures (`web/src/styles/policy.css`)
 
-`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure.
+`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure. The last value of every line is always shown: close ones move apart, each tied to its line by a short stroke in its colour. In a bar chart with negative values the zero line stops around a name that crosses it.
+
+`.dossier-table`: on a phone a table of prose with three or more columns becomes a list of cards (`table.stack`, each value under its heading): only the values count, a long name in the first column wraps. Any other wide table, data tables of the figures included, scrolls with a shade on the side that has more.
+
+A source code such as `R4` never starts a line: a no-break space ties the first one to the word before it. On paper a verdict keeps its word beside the scale and a title never stays alone at the foot of a page.
 
 ## Article covers
 
 Every article gets its own drawing at build time, from its Italian title and introduction. No image service, no stored file, no external AI.
 
-1. **Subject** (`src/site/cover-subjects.ts`): each of the 51 subjects has words that name it and words that only suggest it. The title weighs more than the introduction. The article body is not read, because it names everything the article touches. The best score is the main subject, the next one is what lies behind. The themes of the cited events only settle a doubt. Without a subject the cover is an abstract drawing (`threads`), and `pnpm validate:articles` says so.
-2. **Scene** (`cover.ts`, `cover-drawings.ts`, `cover-scenes.ts`): the main subject has one or more scenes, the article ID varies the composition and picks one of six muted grounds. Solids come from three.js geometry (`cover-solid.ts`). The second subject chooses a faint backdrop (`cover-backdrops.ts`) where the scene has an open ground.
+1. **Subject** (`src/site/cover-subjects.ts`): each of the 53 subjects has words that name it and words that only suggest it. The title weighs more than the introduction. The article body is not read, because it names everything the article touches. The best score is the main subject, the next one is what lies behind. The themes of the cited events only settle a doubt. Without a subject the cover is an abstract drawing (`threads`), and `pnpm validate:articles` says so.
+2. **Scene** (`cover.ts`, `cover-drawings.ts`, `cover-scenes.ts`): the main subject has one or more scenes, the article ID varies the composition and picks one of six muted grounds. Solids come from three.js geometry (`cover-solid.ts`), see *Solids* below. The second subject chooses a faint backdrop (`cover-backdrops.ts`) where the scene has an open ground.
 3. **Choice** (`cover-choice.ts`): articles choose by date, so a new one never changes the earlier covers. Each takes the next scene of its subject. If that image looks too much like one already chosen, or its subject or accent does not show, it takes another scene, or a mirrored one. When the main subject has no unused drawing left and a second subject is at least half as strong, that one steps in front. SVGO shortens the paths.
+
+**Solids:** all the things of a scene stand in one space and are drawn by one call of `solids`. What the eye sees of each is computed exactly (`cover-sight.ts`): a convex solid hides the volume behind it, so far, touching, crossing and circular overlaps all come out right, and the order in which a scene is written does not matter. Where one solid enters another, the line of the joint is computed and drawn. Lines, labels and windows are marks in the same space, hidden by what is in front. Glass hides nothing. `test/cover-solid.test.ts` compares every scene with rays cast by three.js, and checks that parts touch and stand on something.
 
 **Rules:** decorative and `aria-hidden`; no words, real places, flags or people; nothing that reads as data, blame or damage; engraving style, one light, one accent; colours from the tokens. The subject stays in the middle, which every crop keeps.
 

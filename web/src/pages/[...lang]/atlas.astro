@@ -4,10 +4,12 @@ import { choose, languageFromParam, languagePaths, textOf, ui } from "../../../.
 import { atlasCountries, atlasRows } from "../../../../src/site/read-model.ts";
 import CollectionMark from "../../components/CollectionMark.astro";
 import CountryTile from "../../components/CountryTile.astro";
+import Flag from "../../components/Flag.astro";
 import Icon from "../../components/Icon.astro";
 import LimitsNote from "../../components/LimitsNote.astro";
 import Base from "../../layouts/Base.astro";
-import { href } from "../../lib/links.ts";
+import { flagCodes } from "../../lib/flags.ts";
+import { assetHref, href } from "../../lib/links.ts";
 import { BUCKETS, colorFor, EMPTY_COLOR, renderMap } from "../../lib/map.ts";
 import { getCountries, getModel } from "../../lib/model.ts";
 
@@ -32,6 +34,12 @@ const maps = [
   { id: "europe", title: c("Europa", "Europe"), map: renderMap(located, "europe") },
   { id: "world", title: c("Mondo", "World"), map: renderMap(located, "world") },
 ];
+/** On the map of the world the codes of Europe touch: a flag only where it has room around. */
+const roomForFlag = (shapes: (typeof maps)[number]["map"]["shapes"], at: [number, number]) =>
+  shapes.every((s) => {
+    if (!s.label || s.label === at || s.value < 4) return true;
+    return Math.hypot(s.label[0] - at[0], s.label[1] - at[1]) > 45;
+  });
 const unplaced = model.events.filter(
   (e) => e.record_type === "event" && e.geography !== null && atlasCountries(e.places).length === 0,
 );
@@ -43,6 +51,8 @@ const tray = [
     }, new Map<string, number>())
     .entries(),
 ].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], lang));
+/** Only the Union has a flag here: a sea, a strait or a mixed area belongs to no single one. */
+const union = c("Unione europea", "European Union");
 /** Places outside the map shown before the disclosure. */
 const TRAY = 8;
 const legend = [
@@ -63,6 +73,7 @@ const details = Object.fromEntries(
     row.code,
     {
       name: countryName(row.code, lang),
+      flag: flagCodes().has(row.code) ? assetHref(`flags/${row.code.toLowerCase()}.svg`) : null,
       events: [...row.located].reverse().map((e) => ({
         url: href(`events/${e.id}/`, lang),
         date: formatDateRange(e.date.start, e.date.end, lang),
@@ -141,7 +152,10 @@ const labels = {
               )}
               <g class="atlas-labels" aria-hidden="true">
                 {map.shapes.filter((s) => s.label && s.code && (id === "europe" || s.value >= 4)).map((s) => (
-                  <text x={s.label?.[0]} y={s.label?.[1]}>{s.code}</text>
+                  <g transform={`translate(${s.label?.[0]} ${s.label?.[1]})`}>
+                    {s.code && flagCodes().has(s.code) && (id === "europe" || (s.label && roomForFlag(map.shapes, s.label))) && <image href={assetHref(`flags/${s.code.toLowerCase()}.svg`)} width="14" height="14" />}
+                    <text>{s.code}</text>
+                  </g>
                 ))}
               </g>
             </svg>
@@ -171,7 +185,7 @@ const labels = {
         </p>
         <ul class="flex flex-wrap gap-1.5">
           {tray.slice(0, TRAY).map(([place, count]) => (
-            <li><a class="chip atlas-place" href={`${href("timeline/", lang)}?q=${encodeURIComponent(place)}`}>{place} <span class="text-muted">{count}</span></a></li>
+            <li><a class="chip atlas-place" href={`${href("timeline/", lang)}?q=${encodeURIComponent(place)}`}>{place === union && <Flag code="EU" />}{place} <span class="text-muted">{count}</span></a></li>
           ))}
         </ul>
         {tray.length > TRAY && (
@@ -179,7 +193,7 @@ const labels = {
             <summary class="text-sm">{c(`Altre ${tray.length - TRAY} geografie`, `${tray.length - TRAY} more geographies`)}</summary>
             <ul class="flex flex-wrap gap-1.5 mt-3">
               {tray.slice(TRAY).map(([place, count]) => (
-                <li><a class="chip atlas-place" href={`${href("timeline/", lang)}?q=${encodeURIComponent(place)}`}>{place} <span class="text-muted">{count}</span></a></li>
+                <li><a class="chip atlas-place" href={`${href("timeline/", lang)}?q=${encodeURIComponent(place)}`}>{place === union && <Flag code="EU" />}{place} <span class="text-muted">{count}</span></a></li>
               ))}
             </ul>
           </details>
@@ -189,7 +203,8 @@ const labels = {
     </aside>
   </div>
   <p class="meta mt-2">
-    {c("Confini: Natural Earth (pubblico dominio) tramite world-atlas.", "Borders: Natural Earth (public domain) via world-atlas.")}
+    {c("Confini: Natural Earth (pubblico dominio) tramite world-atlas.", "Borders: Natural Earth (public domain) via world-atlas.")}{" "}
+    {c("Bandiere: circle-flags (licenza MIT); indicano solo il Paese.", "Flags: circle-flags (MIT licence); they only identify the country.")}
   </p>
 
   <LimitsNote lang={lang} illustration="location-not-responsibility">
@@ -214,8 +229,8 @@ const labels = {
     </div>
     <p class="meta prose-measure">
       {c(
-        "Il colore è quello della mappa e conta gli eventi avvenuti nel paese: non è una misura di ostilità. Le relazioni dirette sono quelle dello Stato, che può esservi anche bersaglio o autorità che sanziona.",
-        "The colour is the map's and counts the events that took place in the country: it is not a measure of hostility. Direct relationships are those of the state, which may also be a target or a sanctioning authority.",
+        "Il puntino ha il colore della mappa e conta gli eventi avvenuti nel paese: non è una misura di ostilità. Le relazioni dirette sono quelle dello Stato, che può esservi anche bersaglio o autorità che sanziona.",
+        "The dot has the colour of the map and counts the events that took place in the country: it is not a measure of hostility. Direct relationships are those of the state, which may also be a target or a sanctioning authority.",
       )}
     </p>
     <ul class="tiles atlas-countries" data-countries>
@@ -240,6 +255,7 @@ const labels = {
 <script>
   type Detail = {
     name: string;
+    flag: string | null;
     count: number;
     direct: number;
     events: { url: string; date: string; title: string }[];
@@ -312,7 +328,17 @@ const labels = {
         board.href = d.state.board;
         actions.append(profile, board);
       }
-      panelCountry.replaceChildren(el("p", "kicker", code ?? ""), el("h2", "atlas-panel-title", d.name), kpis, actions, roles, events);
+      const head = el("div", "atlas-panel-head");
+      if (d.flag) {
+        const flag = el("img", "flag flag-lg") as HTMLImageElement;
+        flag.src = d.flag;
+        flag.alt = "";
+        head.append(flag);
+      }
+      const names = el("div", "");
+      names.append(el("p", "kicker", code ?? ""), el("h2", "atlas-panel-title", d.name));
+      head.append(names);
+      panelCountry.replaceChildren(head, kpis, actions, roles, events);
     };
 
     // Map extent toggle.
@@ -697,6 +723,11 @@ const labels = {
   .labels-off .atlas-labels {
     display: none;
   }
+  /* The flag sits above the code and, like it, keeps its size on screen. */
+  .atlas-labels image {
+    transform: scale(var(--atlas-scale, 1)) translate(-7px, -21px);
+    pointer-events: none;
+  }
   .atlas-labels text {
     font: 600 calc(11px * var(--atlas-scale, 1)) var(--font-mono);
     fill: var(--ink);
@@ -752,8 +783,23 @@ const labels = {
     }
   }
   .atlas-panel-title {
-    margin: 0.2rem 0 0.75rem;
+    margin: 0;
     font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+  /* The flag goes from the top of the code to the baseline of the name. */
+  .atlas-panel-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .atlas-panel-head .flag {
+    --flag: calc(1cap + 1.16rem);
+    width: var(--flag);
+    height: var(--flag);
+    margin-top: 0.1rem;
+    font: 600 var(--text-2xl) var(--font-serif);
   }
   .atlas-panel .atlas-kpis {
     grid-template-columns: 1fr 1fr;
@@ -765,6 +811,10 @@ const labels = {
   .atlas-panel .atlas-kpis .kicker {
     margin: 0;
   }
+  .atlas-panel .atlas-panel-head .kicker {
+    margin: 0 0 0.3rem;
+    line-height: 1;
+  }
   .atlas-roles li,
   .atlas-events li {
     padding: 0.35rem 0;
@@ -774,7 +824,7 @@ const labels = {
   .atlas-events li {
     padding: 0;
   }
-  .atlas-panel :global(.atlas-event) {
+  .atlas-panel .atlas-event {
     display: grid;
     gap: 0.1rem;
     margin: 0 calc(-1 * var(--space-2));
@@ -782,7 +832,7 @@ const labels = {
     border-radius: var(--radius-1);
     line-height: 1.4;
   }
-  .atlas-panel :global(.atlas-event:hover) {
+  .atlas-panel .atlas-event:hover {
     background: var(--paper-sunken);
   }
   .atlas-place {
@@ -793,7 +843,7 @@ const labels = {
     margin-top: var(--space-4);
   }
   /* The address of a country (#IT) opens the panel; the tile only marks itself. */
-  .atlas-countries li:target :global(.card) {
+  .atlas-countries li:target .card {
     border-color: var(--ink);
   }
 </style>

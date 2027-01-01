@@ -1,7 +1,10 @@
 ---
-import { BUCKETS } from "../lib/map.ts";
+import { flagCodes } from "../lib/flags.ts";
+import { colorFor } from "../lib/map.ts";
+import Flag from "./Flag.astro";
 
-// A country as one tile: ISO code on the colour the map gives to its events.
+// A country as one tile: its flag, its name, and a dot in the colour the map gives to its events.
+// A place without a flag shows its ISO code in the same circle.
 interface Props {
   code: string;
   name: string;
@@ -10,13 +13,11 @@ interface Props {
   meta: string;
 }
 const { code, name, events, href, meta } = Astro.props;
-const step = BUCKETS.findIndex((b) => events >= b.min && events <= b.max);
-const fill = BUCKETS[step]?.color ?? "var(--paper-sunken)";
-// The two strongest steps need the surface colour for the code to stay readable.
-const ink = step >= 2 ? "var(--paper-raised)" : "var(--ink)";
 ---
 
 <a class="card tile" href={href}>
-  <span class="medal medal-code" style={`--medal:${fill};--medal-ink:${ink}`} aria-hidden="true">{code}</span>
-  <span class="tile-text">{name}<span class="tile-meta">{meta}</span></span>
+  {flagCodes().has(code)
+    ? <Flag code={code} large />
+    : <span class="medal medal-code" style="--medal:var(--paper-sunken);--medal-ink:var(--ink)" aria-hidden="true">{code}</span>}
+  <span class="tile-text"><span>{name}</span><span class="tile-meta"><span class="map-dot" style={`--dot:${colorFor(events)}`} aria-hidden="true"></span>{meta}</span></span>
 </a>

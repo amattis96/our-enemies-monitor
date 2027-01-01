@@ -28,6 +28,10 @@ export const PROVEN_VERDICTS: readonly PolicyVerdict[] = ["proven_harm", "proven
 export const VERIFICATION_METHODS = ["same_model", "same_provider", "other_provider"] as const;
 export type VerificationMethod = (typeof VERIFICATION_METHODS)[number];
 
+/** What a model did on a dossier. `added` is new text by whoever was reviewing it. */
+export const CONTRIBUTION_ROLES = ["wrote", "reviewed", "added"] as const;
+export type ContributionRole = (typeof CONTRIBUTION_ROLES)[number];
+
 const day = z.iso.date();
 const line = z.string().trim().min(1);
 
@@ -58,6 +62,47 @@ const measureFields = {
     .describe("References that support the verdict, by position: R1 is the first."),
 };
 
+/** One effect of a measure, judged apart from the others. */
+const effect = <T extends z.ZodType>(text: T) => ({
+  effect: text.describe("What is judged: public accounts, wages and work, one group, fairness."),
+  reason: text.describe("Why, in one sentence, with the figure that decides."),
+});
+const effects = <T extends z.ZodType>(item: T) =>
+  z
+    .array(item)
+    .min(1)
+    .max(6)
+    .optional()
+    .describe("Effects judged one by one: a cost for the budget does not prove harm to people.");
+
+const goalSource = {
+  goal_source: z
+    .array(ReferenceCode)
+    .min(1)
+    .optional()
+    .describe("References of the law or official document that states the goal, by position."),
+};
+
+const contribution = <T extends z.ZodType>(text: T) =>
+  z
+    .array(
+      z.strictObject({
+        model: line.describe("Provider and model that did the work."),
+        role: z
+          .enum(CONTRIBUTION_ROLES)
+          .describe("What it did. Definitions: vocabulary.json#/contribution_roles."),
+        part: text.describe("The part of the dossier concerned."),
+        checked_by: line
+          .nullable()
+          .describe(
+            "For `added`: the other model that checked the part, null while it is waiting.",
+          ),
+      }),
+    )
+    .min(1)
+    .optional()
+    .describe("Who wrote, reviewed and added which parts.");
+
 const texts = <T extends z.ZodType>(text: T) => ({
   measure: text.describe("The single measure judged, not the whole policy."),
   goal: text.describe("The goal it is judged against."),
@@ -80,12 +125,22 @@ export const PolicyIt = z.strictObject({
         ...texts(line),
         alternative: line.nullable().describe("A better option with its cost, or null."),
         ...measureFields,
+        ...goalSource,
+        effects: effects(z.strictObject({ ...effect(line), ...measureFields })),
       }),
     )
     .min(1),
   foreign_gain: line
     .nullable()
     .describe("Who outside Europe gains, or null when no source shows it."),
+  contributors: contribution(line),
+  recheck: z
+    .strictObject({
+      date: day.nullable().describe("Day after which the figures may be old, or null."),
+      event: line.describe("What will bring new figures: a report, a law, a vote."),
+    })
+    .optional()
+    .describe("When the figures should be checked again."),
   verification: PolicyVerification.nullable(),
 });
 
@@ -94,8 +149,22 @@ export const PolicyEn = z.strictObject({
   request: line,
   question: line,
   refutation: z.array(line).min(1),
-  measures: z.array(z.strictObject({ ...texts(line), alternative: line.nullable() })).min(1),
+  measures: z
+    .array(
+      z.strictObject({
+        ...texts(line),
+        alternative: line.nullable(),
+        effects: effects(z.strictObject(effect(line))),
+      }),
+    )
+    .min(1),
   foreign_gain: line.nullable(),
+  contributors: z
+    .array(line)
+    .min(1)
+    .optional()
+    .describe("The `part` of each contributor, in the same order."),
+  recheck: line.optional().describe("The `event` of the Italian block."),
 });
 
 /** The block as assembled from the two language files. */
@@ -110,10 +179,14 @@ export const Policy = z.strictObject({
         ...texts(LocalizedText),
         alternative: LocalizedText.nullable(),
         ...measureFields,
+        ...goalSource,
+        effects: effects(z.strictObject({ ...effect(LocalizedText), ...measureFields })),
       }),
     )
     .min(1),
   foreign_gain: LocalizedText.nullable(),
+  contributors: contribution(LocalizedText),
+  recheck: z.strictObject({ date: day.nullable(), event: LocalizedText }).optional(),
   verification: PolicyVerification.nullable(),
 });
 
@@ -143,9 +216,28 @@ export function localizePolicy(it: PolicyIt, en: PolicyEn | undefined): Policy {
         alternative: m.alternative === null ? null : pair(m.alternative, other?.alternative),
         verdict: m.verdict,
         evidence: m.evidence,
+        // Absent fields stay absent: older texts keep their hashes and fingerprint.
+        ...(m.goal_source && { goal_source: m.goal_source }),
+        ...(m.effects && {
+          effects: m.effects.map((e, k) => ({
+            effect: pair(e.effect, other?.effects?.[k]?.effect),
+            reason: pair(e.reason, other?.effects?.[k]?.reason),
+            verdict: e.verdict,
+            evidence: e.evidence,
+          })),
+        }),
       };
     }),
     foreign_gain: it.foreign_gain === null ? null : pair(it.foreign_gain, en?.foreign_gain),
+    ...(it.contributors && {
+      contributors: it.contributors.map((c, i) => ({
+        ...c,
+        part: pair(c.part, en?.contributors?.[i]),
+      })),
+    }),
+    ...(it.recheck && {
+      recheck: { date: it.recheck.date, event: pair(it.recheck.event, en?.recheck) },
+    }),
     verification: it.verification,
   };
 }
@@ -156,6 +248,12 @@ export function samePolicyShape(it: PolicyIt, en: PolicyEn): boolean {
     it.refutation.length === en.refutation.length &&
     it.measures.length === en.measures.length &&
     (it.foreign_gain === null) === (en.foreign_gain === null) &&
-    it.measures.every((m, i) => (m.alternative === null) === (en.measures[i]?.alternative === null))
+    it.contributors?.length === en.contributors?.length &&
+    (it.recheck === undefined) === (en.recheck === undefined) &&
+    it.measures.every(
+      (m, i) =>
+        (m.alternative === null) === (en.measures[i]?.alternative === null) &&
+        m.effects?.length === en.measures[i]?.effects?.length,
+    )
   );
 }
