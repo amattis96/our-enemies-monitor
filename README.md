@@ -26,8 +26,8 @@ The research covers military aggression, sabotage, cyber operations, espionage, 
 
 ## Records
 
-<!-- generated:counts revision=c2a1fa8f5d921b1c4615cbad28eb2250cf89ba5f -->
-Records in `data/` at revision [`c2a1fa8`](https://github.com/amattis96/our-enemies-monitor/commit/c2a1fa8f5d921b1c4615cbad28eb2250cf89ba5f) (31 December 2026), including those withheld from the site:
+<!-- generated:counts revision=d8ff7196074088d3fccebe148a8e43322811899c -->
+Records in `data/` at revision [`d8ff719`](https://github.com/amattis96/our-enemies-monitor/commit/d8ff7196074088d3fccebe148a8e43322811899c) (1 January 2027), including those withheld from the site:
 
 | Collection | Records |
 | --- | ---: |
@@ -155,6 +155,7 @@ The project stands on the work of others. These are all the libraries it uses di
 | [@astrojs/react](https://docs.astro.build) | MIT | React islands in the site |
 | [@astrojs/sitemap](https://docs.astro.build) | MIT | Sitemap |
 | [@biomejs/biome](https://biomejs.dev) | MIT OR Apache-2.0 | Lint and formatting |
+| [circle-flags](https://github.com/HatScripts/circle-flags) | MIT | Small country flags of the atlas |
 | [csv-parse](https://csv.js.org/parse) | MIT | Reading of the original CSV files |
 | [d3-contour](https://d3js.org/d3-contour) | ISC | Contour lines of the article covers |
 | [d3-delaunay](https://d3js.org/d3-delaunay) | ISC | Meshes and mosaics of the article covers |

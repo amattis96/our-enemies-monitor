@@ -6,6 +6,7 @@ import { searchExcludedPages } from "../src/site/page-metadata.ts";
 import { publicationReport } from "../src/site/publication.ts";
 import { buildReadModel, loadReadModel } from "../src/site/read-model.ts";
 import { repositoryLastmodResolver, sitePathOf } from "../src/site/sitemap.ts";
+import { draftPreview } from "./src/preview/integration.ts";
 
 const site = process.env.SITE_URL ?? "https://amattis96.github.io";
 const base = (process.env.BASE_PATH ?? "/our-enemies-monitor").replace(/\/$/, "");
@@ -21,6 +22,7 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     react(),
+    draftPreview(),
     sitemap({
       // Pages with `noindex` are left out. They are not blocked in robots.txt:
       // a crawler must read the page to see the directive.

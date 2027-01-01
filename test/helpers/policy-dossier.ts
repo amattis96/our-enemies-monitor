@@ -11,6 +11,9 @@ type Options = {
   updated?: string | null;
   body?: string;
   englishValues?: string;
+  /** Extra YAML of the measure and of the policy block, Italian then English. */
+  measure?: [string, string];
+  policy?: [string, string];
 };
 
 const figure = (title: string, names: string, values: string) =>
@@ -29,6 +32,8 @@ export function policyFiles(options: Options = {}): ArticleFile[] {
     updated = null,
     body = "Testo [R1].",
     englishValues = "[10, 20]",
+    measure = ["", ""],
+    policy = ["", ""],
   } = options;
   const verification = verifier
     ? `{ author: anthropic/claude-opus-5-6, verifier: ${verifier}, date: "2026-12-03", fingerprint: "${fingerprint}", basis: "Riaperte le due fonti e ricalcolate le cifre.", limits: "Nessun accesso ai microdati." }`
@@ -52,8 +57,8 @@ policy:
   question: Una domanda?
   refutation: [Un risultato contrario]
   measures:
-    - { measure: Misura, goal: Obiettivo, reason: "Motivo [R1]", objection: Obiezione, alternative: ${JSON.stringify(alternative)}, verdict: ${verdict}, evidence: ${evidence} }
-  foreign_gain: null
+    - { measure: Misura, goal: Obiettivo, reason: "Motivo [R1]", objection: Obiezione, alternative: ${JSON.stringify(alternative)}, verdict: ${verdict}, evidence: ${evidence}${measure[0]} }
+  foreign_gain: null${policy[0]}
   verification: ${verification}
 review: { status: ${status}, notes: ${JSON.stringify(notes)} }
 ---
@@ -73,8 +78,8 @@ policy:
   question: A question?
   refutation: [A contrary finding]
   measures:
-    - { measure: Measure, goal: Goal, reason: "Reason [R1]", objection: Objection, alternative: ${alternative === null ? "null" : "Alternative"} }
-  foreign_gain: null
+    - { measure: Measure, goal: Goal, reason: "Reason [R1]", objection: Objection, alternative: ${alternative === null ? "null" : "Alternative"}${measure[1]} }
+  foreign_gain: null${policy[1]}
 translation: { status: machine, source_hash: "${source}", target_hash: "${target}" }
 ---
 ## Data

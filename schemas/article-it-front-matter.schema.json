@@ -289,6 +289,64 @@
                   "pattern": "^R[1-9]\\d?$"
                 },
                 "description": "References that support the verdict, by position: R1 is the first."
+              },
+              "goal_source": {
+                "description": "References of the law or official document that states the goal, by position.",
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^R[1-9]\\d?$"
+                }
+              },
+              "effects": {
+                "description": "Effects judged one by one: a cost for the budget does not prove harm to people.",
+                "minItems": 1,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "effect": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What is judged: public accounts, wages and work, one group, fairness."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Why, in one sentence, with the figure that decides."
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "proven_harm",
+                        "likely_harm",
+                        "mixed",
+                        "likely_benefit",
+                        "proven_benefit",
+                        "not_demonstrable"
+                      ],
+                      "description": "Judgment against the stated goal. Definitions: vocabulary.json#/policy_verdicts."
+                    },
+                    "evidence": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^R[1-9]\\d?$"
+                      },
+                      "description": "References that support the verdict, by position: R1 is the first."
+                    }
+                  },
+                  "required": [
+                    "effect",
+                    "reason",
+                    "verdict",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
@@ -314,6 +372,83 @@
             }
           ],
           "description": "Who outside Europe gains, or null when no source shows it."
+        },
+        "contributors": {
+          "description": "Who wrote, reviewed and added which parts.",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Provider and model that did the work."
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "wrote",
+                  "reviewed",
+                  "added"
+                ],
+                "description": "What it did. Definitions: vocabulary.json#/contribution_roles."
+              },
+              "part": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The part of the dossier concerned."
+              },
+              "checked_by": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "For `added`: the other model that checked the part, null while it is waiting."
+              }
+            },
+            "required": [
+              "model",
+              "role",
+              "part",
+              "checked_by"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "recheck": {
+          "description": "When the figures should be checked again.",
+          "type": "object",
+          "properties": {
+            "date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Day after which the figures may be old, or null."
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What will bring new figures: a report, a law, a vote."
+            }
+          },
+          "required": [
+            "date",
+            "event"
+          ],
+          "additionalProperties": false
         },
         "verification": {
           "anyOf": [
