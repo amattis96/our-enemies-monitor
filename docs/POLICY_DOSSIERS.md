@@ -58,10 +58,12 @@ patterns do not match `POL-`, and `pnpm data:diff` refuses a dossier on any othe
 
 Before a long research the maintainer sees the question, the measures and this map. For
 each row: **to investigate**, or **left out and why**. A row left out without a reason is
-how the first dossier lost a whole round.
+how the first dossier lost a whole round. A row closes with its evidence, or with "searched,
+not found" and the words used. A row nobody searched is not closed.
 
 | Aspect | What to settle |
 | --- | --- |
+| The whole family | Measures with the same effect, added up: every early exit, not only the best known |
 | Who pays | Taxpayers, workers, firms, debt |
 | Who receives | How many, how much, of what income |
 | Generations | Those who paid before, pay now and will pay |
@@ -72,7 +74,32 @@ how the first dossier lost a whole round.
 | National evidence | Studies on this country, not only on similar ones |
 | Demography | When age, births or migration change the result |
 | Alternatives | Cost, funding, who loses |
-| Political feasibility | Who must agree, courts, past reversals |
+| Political feasibility | Who must agree, past reversals, and what the courts said of similar measures, both struck down and accepted |
+
+### Close the research before the text
+
+POL-0001 went out without its strongest evidence and needed a second edition within hours.
+The map did not exist yet when it was researched, and every later check asked whether the text
+was right, never what was missing. So the gaps are looked for here, where one costs a row.
+
+1. **Empty the documents already open.** Search the whole report for the words of the map,
+   appendices and sister chapters included, before looking for another source. The total cost of
+   Italy's early exits was in a document the first edition already cited.
+2. **Search in both directions with equal effort:** the best evidence that the effect is larger
+   than it seems, and the best that it is smaller. Checks that only try to weaken a verdict make
+   a dossier timid, not accurate.
+3. **A choice, a cost or a loser without a figure is an open search.** The first edition said
+   whom the 1995 law protected and never asked what it cost. Look for the figure, or write that
+   we did not find it.
+4. **The gap reading.** The verifier gets question, map, register and leads, and no text. For
+   each row of the map it asks what would make the answer stronger, weaker or different, searches
+   for it, and returns leads with document and page. The author opens them and writes the rows.
+5. **More AIs, if the maintainer wants them, work here:** same question and map, separately,
+   answering in rows and leads. After the text they only repeat the work. One of them may still
+   be the verifier, if the limits say which sources it found.
+6. **Then stop.** Research closes when every row of the map is closed and the leads of the gap
+   reading are settled. Later evidence follows the
+   [rules of an update](#update-of-a-published-dossier), even before the release.
 
 ### Evidence register
 
@@ -86,7 +113,7 @@ repository. The verifier receives the file, so that no check starts from zero.
   unit: "punti di PIL"
   period: "2050"          # the year of the figure, not of the document
   scope: "Solo questa misura; modello FEDEA; rispetto alle regole del 2013"
-  where: "PDF p. 41, tabella 5"
+  where: "PDF p. 41, tabella 5"   # and which model opened it, when another one cannot
   passage: "Le parole o la riga della tabella"
   read: full              # full, summary or blocked
   against: "P. 2 e 43: il ministero stima meno di 1 punto per l'intera riforma"
@@ -105,6 +132,19 @@ calculations and lists the verdicts without evidence read in full. It cannot tel
 source is well read. The PR body carries only the rows behind the verdicts, the dossier's own
 calculations and what was not opened in full.
 
+### Leads, and pages only one model can open
+
+- **Nothing found is thrown away in silence.** What does not enter goes in a list of leads, a
+  file beside the register: claim, who found it, document and page if known, why it is out. A
+  figure with the wrong label is corrected, not dropped.
+- **`blocked` is about the reader, not about the claim.** When one model read a page and another
+  cannot open it, the datum stays. The first supplies the page as a file with its address, or the
+  maintainer is asked for it. Without it the row stays `blocked` and the limits name it.
+- **Attach before the check** the pages behind verdicts and totals that sit on sites known to
+  refuse automatic reading. Say when a page was read in a copy.
+- **At the release the maintainer receives the final register and the leads.** They stay out of
+  the repository, and the next update starts from them instead of reopening everything.
+
 ### Mistakes already made
 
 | Mistake | Check |
@@ -118,6 +158,9 @@ calculations and what was not opened in full.
 | The right figure with the wrong label: the whole reform for one measure, one window for every year | `scope` and `period` stand beside the figure in the text, not only in the register |
 | A step beyond the source: "it does not reduce the deficit", "workers would have paid" | Write what the source says. An inference of ours is marked as ours, or goes |
 | "Nobody has measured", "the only estimate" | "We did not find", unless a source says it |
+| A calculation of ours that joins figures of different kinds: a transfer and a final account, one population and another | It enters only if a verdict or a total needs it, and every term counts the same thing. Otherwise give the source's figure |
+| An average of groups told as what happens to one person | Say which groups, what was observed and what was simulated |
+| A ruling or a rule on one case shown as general | Name the law it judged, its exceptions, and a ruling that went the other way |
 
 ### Sources: starting points, not blinkers
 
@@ -253,12 +296,13 @@ for a claim without its evidence nearby.
 The path is research, **one full check, one recheck of what changed**. The verifier is a
 **separate run** that does not write the text. A second instance of the author's model is the
 minimum and needs no further decision; another model or provider is stronger and is the
-maintainer's choice. The page shows which one it was. It stays the same to the end: a
-different one starts again from the full check.
+maintainer's choice. The page shows which one it was. Within a release it stays the same to
+the end: a different one starts again from the full check.
 
-1. **Register first, before the text.** The verifier reads the coverage map and the register,
-   says what is missing, reopens the rows behind verdicts, key figures and totals, and fills
-   in `check`. An error costs one row here, and every sentence that repeats it later.
+1. **Register first, before the text. Never skipped, not even in an update.** In one run the
+   verifier does the [gap reading](#close-the-research-before-the-text), reopens the rows behind
+   verdicts, key figures and totals, and fills in `check`. An error costs one row here, and
+   every sentence that repeats it, in two languages, later.
 2. **Self-check.** The author finishes both languages, runs `pnpm articles:hash POL-0001 --write`
    and `pnpm policy:check POL-0001 --ledger <file>`, and settles every line it prints.
 3. **Full check, once, on all the text.** The verifier compares every sentence with its row,
@@ -311,10 +355,28 @@ rounds never makes a doubtful claim publishable, and no step waits for a human s
 ```
 
 Any later change of a word, a figure or a reference changes the fingerprint and
-withdraws the dossier until a new verification. An update of a published dossier also
-needs a new `updated` date, and follows steps 4 to 6 from the last commit verified. The
-fingerprint proves which text was verified, not that the verifier was right or really ran:
-never write a verification that did not happen.
+withdraws the dossier until a new verification. The fingerprint proves which text was verified,
+not that the verifier was right or really ran: never write a verification that did not happen.
+
+### Update of a published dossier
+
+An update starts only on the maintainer's request. New evidence is first weighed as rows and
+leads, without touching the text:
+
+| The new evidence | What to do |
+| --- | --- |
+| Shows that a published statement is false | Tell the maintainer at once and correct that statement wherever it recurs |
+| Changes a verdict, the main answer, a total or a proposal | One update, with all the leads collected so far |
+| Anything else | Keep it in the leads until the date in `recheck` |
+
+- **Same steps, smaller perimeter:** the new rows are checked first, then the text. New measures
+  and verdicts, with everything that cites them, are checked in full. The rest is the
+  perimeter printed by `--since <last commit verified>`.
+- **Another model may take over as verifier.** It checks that perimeter in full, and the limits
+  say that the rest stands on the earlier verification. It does not redo the whole dossier.
+- With a register of the new rows only, `policy:check --ledger` also reports the old figures:
+  settle the lines about the new references.
+- It needs a new `updated` date, and a fingerprint of its own.
 
 ### Who wrote what
 
@@ -328,6 +390,18 @@ reopened its sources. Without it the dossier cannot be released, and the page sh
 checked the part. This comes on top of the verification above, which stays required.
 
 ### Where to spend effort
+
+The two editions of POL-0001 took seven checks of text already written. Usage goes there, so:
+
+- **One phase, one run, one file.** Question and map, then register and leads, then text, then
+  one list of findings. The next run receives the file, not the conversation. A run that stops
+  halfway leaves its file, and the next one goes on from there.
+- **Search a long document first, then open the pages needed.** Keep its text in the scratchpad.
+- **Write the English once,** when the Italian has passed the self-check.
+- **Three pushes:** the finished text, the one answer, the signature.
+- **No extra pass without a question.** One more model on a finished text needs a precise doubt.
+  "The answer feels too soft" was right about POL-0001: it belongs in the gap reading, and after
+  the release it is weighed on rows, as in an [update](#update-of-a-published-dossier).
 
 High effort for research, verdicts and the review of both. Lower effort, or a smaller model,
 for translation, formatting, hashes and mechanical checks. The full `pnpm check`, the build and
