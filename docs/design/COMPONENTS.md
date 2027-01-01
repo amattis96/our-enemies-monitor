@@ -200,6 +200,7 @@ by type and recent searches.
 | `.answer` | After the opening: the question beside the first section of the text, the answer in short |
 | `Verdict` | Five steps from harm to benefit, always with the word beside them |
 | `PolicyBrief` | How many measures have each verdict, then one compact row per measure in a `.rows` panel: name and verdict. It opens on reason, effects judged one by one, goal with its source, objection, alternative and sources. Then who gains abroad |
+| Dossier index (`.toc` in `ArticlePage`) | From 1000 px it stays beside the text and marks the section being read. Below that it is a closed card before the first section that scrolls away with the page: never a bar over the text |
 | `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not, who did what, when to check the figures again |
 | `.detail` | A `####` part of a dossier, closed on screen and open on paper |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
