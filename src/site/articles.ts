@@ -32,6 +32,7 @@ import {
 import { pick, textOf } from "./i18n.ts";
 import { publishedDataset } from "./publication.ts";
 import type { ReadModel } from "./read-model.ts";
+import { minutesOf, wordsIn } from "./reading.ts";
 
 /**
  * Public rules for editorial articles (M6). An article is published when
@@ -201,12 +202,6 @@ const plainText = (html: string) =>
       /&(amp|lt|gt|quot);/g,
       (_e, n) => ({ amp: "&", lt: "<", gt: ">", quot: '"' })[n as "amp"],
     );
-const wordsIn = (html: string) =>
-  html
-    .replace(/<[^>]+>/g, " ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-const minutesOf = (words: number) => Math.round(words / 220);
 
 /** A cell with more text than this is prose: three such columns do not fit a phone. */
 const LONG_CELL = 48;
