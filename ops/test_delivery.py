@@ -205,6 +205,17 @@ class Delivery(unittest.TestCase):
         self.put("data/v1/events.csv", "id,date\nEXT-057,2026-12-03")
         self.put("data/v1/records/EXT-057.json", {"record": event})
         self.assertEqual(build(self.root, "abc", [event])["events"]["EXT-057"], "integrated")
+        # A policy dossier is a public article too; any other ID still stops the build.
+        for key, accepted in [("POL-0001", True), ("XYZ-0001", False)]:
+            self.put("data/v1/articles.json", {"articles": [{"id": key,
+                     "title": {"it": "Porti", "en": "Ports"}, "markdown": {"it": "a", "en": "b"}}]})
+            self.put(f"articles/{key}/index.html", '<html lang="it">Porti</html>')
+            self.put(f"en/articles/{key}/index.html", '<html lang="en">Ports</html>')
+            if accepted:
+                self.assertIn(f"en/articles/{key}/", build(self.root, "abc", [event])["files"])
+            else:
+                with self.assertRaises(ValueError):
+                    build(self.root, "abc", [event])
 
     @patch("supervisor.api")
     def test_missing_ci_and_missing_proof(self, api):

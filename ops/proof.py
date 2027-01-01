@@ -71,7 +71,7 @@ def build(root, sha, events):
             states[key] = "integrated"
     for article in json.loads(add("data/v1/articles.json"))["articles"]:
         key = article["id"]
-        if not re.fullmatch(r"ART-\d{4}", key):
+        if not re.fullmatch(r"(?:ART|POL)-\d{4}", key):
             raise ValueError("unexpected article ID")
         for lang, prefix in [("it", ""), ("en", "en/")]:
             path = prefix + "articles/" + key + "/"
