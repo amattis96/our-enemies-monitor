@@ -202,7 +202,7 @@ by type and recent searches.
 | `PolicyBrief` | How many measures have each verdict, then one compact row per measure in a `.rows` panel: name and verdict. It opens on reason, effects judged one by one, goal with its source, objection, alternative and sources. Then who gains abroad |
 | Dossier index (`.toc` in `ArticlePage`) | From 1000 px it stays beside the text and marks the section being read. Below that it is a closed card before the first section that scrolls away with the page: never a bar over the text |
 | `PolicyMandate` | End of a dossier: the request as made, what would have disproved it, what was checked and what was not, who did what, when to check the figures again |
-| `.detail` | A `####` part of a dossier, closed on screen and open on paper |
+| `.detail` | A `####` part of a dossier, closed on screen and open on paper. Figures and tables directly inside it have no frame, and `corners.css` paints no layer on them; a figure title is smaller than the title of its detail |
 | `RecordCard` (Console) | Icon of kind, title, mono ID, counts (relationships, events), status; `radius-panel` panel, hover `--shadow-2` |
 | `RelationshipCards` | Same content as the relationship table, one `.card` per relationship; for the few links of a single record, while long lists stay tables. A restricted relationship shows only its subject, level, codes and the restriction label |
 | `KpiTile` | Serif tabular figure, mono uppercase caption, optional sparkline; separate `.card` boxes with a gap |
@@ -239,9 +239,11 @@ twin always.
 
 ### Dossier figures (`web/src/styles/policy.css`)
 
-`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure. The last value of every line is always shown: close ones move apart, each tied to its line by a short stroke in its colour.
+`.figure` card drawn at build time by `src/site/figures.ts`: bar, line, stacked area and flow, series colours from `--series-1..6` in fixed order, text in ink tokens, legend from two series, one axis only. Three drawings, from a phone to a wide column; `numbers` shows two to four figures in large type; tooltip on lines and areas; table and CSV under every figure. The last value of every line is always shown: close ones move apart, each tied to its line by a short stroke in its colour. In a bar chart with negative values the zero line stops around a name that crosses it.
 
-`.dossier-table`: on a phone a table of prose with three or more columns becomes a list of cards (`table.stack`, each value under its heading). Any other wide table scrolls, with a shade on the side that has more.
+`.dossier-table`: on a phone a table of prose with three or more columns becomes a list of cards (`table.stack`, each value under its heading): only the values count, a long name in the first column wraps. Any other wide table, data tables of the figures included, scrolls with a shade on the side that has more.
+
+A source code such as `R4` never starts a line: a no-break space ties the first one to the word before it. On paper a verdict keeps its word beside the scale and a title never stays alone at the foot of a page.
 
 ## Article covers
 

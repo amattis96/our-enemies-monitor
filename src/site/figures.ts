@@ -121,7 +121,7 @@ function drawBars(chart: Chart, width: number, show: (n: number) => string): Dra
   for (const [i, x] of chart.x.entries()) {
     for (const row of wrap(String(x), width)) {
       y += 16;
-      body += label(0, y - 3, row, "fig-name");
+      body += label(0, y - 3, row, low < 0 ? "fig-name fig-over" : "fig-name");
     }
     y += 3;
     for (const [k, series] of chart.series.entries()) {

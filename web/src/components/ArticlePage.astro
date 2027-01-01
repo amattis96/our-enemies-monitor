@@ -368,7 +368,17 @@ const exportGroups = [
       const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
       const mark = () => {
         const now = heads.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.35);
-        for (const [id, a] of links) a.toggleAttribute("aria-current", id === now?.id);
+        for (const [id, a] of links) {
+          const current = id === now?.id;
+          if (current === a.hasAttribute("aria-current")) continue;
+          if (!current) a.removeAttribute("aria-current");
+          else {
+            a.setAttribute("aria-current", "true");
+            // A long index scrolls on its own: the current entry stays in view.
+            const list = a.closest("ol");
+            list.scrollTop = a.offsetTop - list.offsetTop - list.clientHeight / 2;
+          }
+        }
       };
       addEventListener("scroll", mark, { passive: true });
       mark();
