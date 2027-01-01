@@ -1,4 +1,5 @@
 import type { Article, Entity, Event, Hypothesis, Language, Source } from "../model/index.ts";
+import { ARTICLE_KIND_LABELS, articleKind } from "./format.ts";
 import { pick, textOf } from "./i18n.ts";
 import { REPOSITORY_URL } from "./packages.ts";
 
@@ -81,7 +82,9 @@ export function articleJsonLd({ siteUrl, lang, pageUrl, article }: ArticleInput)
     "@context": "https://schema.org",
     "@type": "Article",
     headline: textOf(article.title, lang),
+    articleSection: ARTICLE_KIND_LABELS[articleKind(article)][lang],
     description: textOf(article.summary, lang),
+    image: `${siteUrl}/og/${article.id}.jpg`,
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     inLanguage: body.fallback ? "it" : lang,

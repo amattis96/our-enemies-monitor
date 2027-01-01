@@ -6,7 +6,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^ART-(\\d{4}|DEMO-\\d{3})$"
+      "pattern": "^(?:ART-(?:\\d{4}|DEMO-\\d{3})|POL-\\d{4})$"
     },
     "lang": {
       "type": "string",
@@ -19,6 +19,134 @@
     "summary": {
       "type": "string",
       "minLength": 1
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refutation": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "measures": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "measure": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The single measure judged, not the whole policy."
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The goal it is judged against."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why, in one or two sentences, with the decisive figure."
+              },
+              "objection": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The strongest objection and the answer to it."
+              },
+              "alternative": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "effects": {
+                "description": "Effects judged one by one: a cost for the budget does not prove harm to people.",
+                "minItems": 1,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "effect": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What is judged: public accounts, wages and work, one group, fairness."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Why, in one sentence, with the figure that decides."
+                    }
+                  },
+                  "required": [
+                    "effect",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "measure",
+              "goal",
+              "reason",
+              "objection",
+              "alternative"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "foreign_gain": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contributors": {
+          "description": "The `part` of each contributor, in the same order.",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "recheck": {
+          "description": "The `event` of the Italian block.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "request",
+        "question",
+        "refutation",
+        "measures",
+        "foreign_gain"
+      ],
+      "additionalProperties": false
     },
     "translation": {
       "type": "object",

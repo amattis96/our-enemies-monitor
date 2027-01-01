@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Policy, PolicyEn, PolicyIt } from "./policy.ts";
 import {
   EntityId,
   EventId,
@@ -16,8 +17,8 @@ import {
 // not in `data/`: an article is an authored analysis that cites canonical
 // records, not a canonical record itself. See docs/ARCHITECTURE.md.
 
-/** Real articles `ART-0001`…; demo/test fixtures `ART-DEMO-001`…. */
-export const ARTICLE_ID = /^ART-(\d{4}|DEMO-\d{3})$/;
+/** Real articles `ART-0001`…; policy dossiers `POL-0001`…; demo/test fixtures `ART-DEMO-001`…. */
+export const ARTICLE_ID = /^(?:ART-(?:\d{4}|DEMO-\d{3})|POL-\d{4})$/;
 export const FIXTURE_ARTICLE_ID = /^ART-DEMO-\d{3}$/;
 /** Mandatory prefix of every fixture title, in every language. */
 export const FIXTURE_TITLE_PREFIX = "DEMO / TEST";
@@ -104,6 +105,8 @@ export const ArticleFrontMatterIt = z.strictObject({
   generated_by: ArticleGeneration,
   links: ArticleLinks,
   references: z.array(ArticleReference).min(1),
+  /** Required for `POL-NNNN` and refused elsewhere. */
+  policy: PolicyIt.optional(),
   review: z.strictObject({
     status: z.enum(ARTICLE_REVIEW_STATUSES),
     notes: z.array(z.string().min(1)),
@@ -116,6 +119,7 @@ export const ArticleFrontMatterEn = z.strictObject({
   lang: z.literal("en"),
   title: z.string().min(1),
   summary: z.string().min(1),
+  policy: PolicyEn.optional(),
   /** `source_hash` = fingerprint of the Italian title, summary and body. */
   translation: TranslationState,
 });
@@ -133,6 +137,7 @@ export const Article = z.strictObject({
   generated_by: ArticleGeneration,
   links: ArticleLinks,
   references: z.array(ArticleReference).min(1),
+  policy: Policy.optional(),
   review: ArticleReview,
 });
 

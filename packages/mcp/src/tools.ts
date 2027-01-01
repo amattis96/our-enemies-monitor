@@ -33,7 +33,9 @@ export const SearchRecordsInputSchema = z.strictObject({
     .string()
     .max(QUERY_COMPLEXITY_LIMITS.maxQueryLength)
     .optional()
-    .describe("Free-text search query across IDs, titles, descriptions, and caveats."),
+    .describe(
+      "Free-text search across IDs, titles, descriptions, country names and caveats. Words may come in any order. If no record has them all, the closest ones are returned with a partial_match caveat.",
+    ),
   collections: z
     .array(QueryCollectionSchema)
     .optional()

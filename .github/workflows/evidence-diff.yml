@@ -147,6 +147,13 @@ jobs:
             args+=(--relaxed --waived-by "$OWNER")
           fi
           pnpm data:diff "${args[@]}"
+      - name: Commit identity
+        if: always() && !cancelled()
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        # A branch older than this check lacks the command. Protection of main is
+        # strict: the branch must be updated before the merge, and then it runs.
+        run: pnpm run --if-present check:commit-identity --base "origin/$BASE_REF"
 
   # A waiver predating the new HEAD is already invalidated by check:pr.
   # Cleanup is needed only if the label is actually present; avoid the

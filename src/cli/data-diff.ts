@@ -4,11 +4,16 @@ import { COLLECTION_NAMES, type CollectionName } from "../model/index.ts";
 import { personIndex } from "../persons/signals.ts";
 import { articleIdOf, diffArticles } from "../pipeline/article-diff.ts";
 import { articleReleaseFlags, releasedArticles } from "../pipeline/article-release.ts";
-import { type ArticleFile, readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts";
+import {
+  type ArticleFile,
+  readArticleFiles,
+  splitFrontMatter,
+  validateArticleFiles,
+} from "../pipeline/articles.ts";
 import { batchFlags } from "../pipeline/batch-release.ts";
 import { collectChanges, git, mergeBase, showAt } from "../pipeline/changes.ts";
 import { diffData, diffMarkdown, type Flag, relaxFlags } from "../pipeline/diff.ts";
-import { releaseFlags } from "../pipeline/event-release.ts";
+import { releaseFlags, translationFlags } from "../pipeline/event-release.ts";
 import { type DataFile, readDataFiles } from "../pipeline/load.ts";
 import { REPO_ROOT } from "../pipeline/paths.ts";
 import { checkPolicy, controlPlaneFlags } from "../pipeline/policy.ts";
@@ -16,6 +21,7 @@ import { recordReleaseFlags } from "../pipeline/record-release.ts";
 import { relationshipReleaseFlags } from "../pipeline/relationship-release.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
 import { withheldReasons } from "../site/articles.ts";
+import { coverNote } from "../site/cover-subjects.ts";
 import { type PublicationReport, publicationReport } from "../site/publication.ts";
 
 // Evidence diff of a branch against its merge base with a Git ref.
@@ -130,6 +136,7 @@ function run(): { markdown: string; failed: boolean } {
     ...controlPlaneFlags(changes),
     ...report.flags,
     ...batchFlags(branch, touched, released),
+    ...translationFlags(branch, before, after),
     ...releaseFlags(branch, touched, before, after, dataset.sources, atAncestor, {
       persons: personIndex(dataset),
       withheld,
@@ -155,13 +162,34 @@ function run(): { markdown: string; failed: boolean } {
   ];
   report.flags = relaxed ? relaxFlags(flags) : flags;
 
-  const markdown = diffMarkdown(
+  const covers = coverLines(articlesBefore, articlesAfter);
+  const diff = diffMarkdown(
     report,
     `Evidence diff against \`${base}\` (merge base \`${anchor.slice(0, 9)}\`, branch \`${branch}\`)${
       relaxed ? ` — maintainer waiver${waivedBy ? ` by ${waivedBy}` : ""}` : ""
     }`,
   );
+  const markdown =
+    covers.length > 0 ? `${diff}\n### Article covers\n\n${covers.join("\n")}\n` : diff;
   return { markdown, failed: report.flags.some((f) => f.severity === "error") };
+}
+
+/** Which cover each new or retitled article gets, and whether the choice is sure. Information only. */
+function coverLines(before: ArticleFile[], after: ArticleFile[]): string[] {
+  const words = (file: ArticleFile | undefined) => {
+    const data = file && splitFrontMatter(file.text)?.data;
+    const { title, summary } = (data ?? {}) as Record<string, unknown>;
+    return typeof title === "string" && typeof summary === "string" ? { title, summary } : null;
+  };
+  return after
+    .filter((file) => file.path.endsWith(".it.md"))
+    .flatMap((file) => {
+      const now = words(file);
+      const was = words(before.find((f) => f.path === file.path));
+      if (!now || (was?.title === now.title && was.summary === now.summary)) return [];
+      const { sure, text } = coverNote(now.title, now.summary);
+      return [`- ${sure ? "" : "⚠️ "}\`${articleIdOf(file.path)}\`: ${text}`];
+    });
 }
 
 try {

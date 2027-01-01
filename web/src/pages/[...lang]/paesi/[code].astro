@@ -15,6 +15,7 @@ import { breadcrumbJsonLd } from "../../../../../src/site/jsonld.ts";
 import { REVIEW_ICON, REVIEW_TONE } from "../../../../../src/site/visual.ts";
 import DateRange from "../../../components/DateRange.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
+import Flag from "../../../components/Flag.astro";
 import Icon from "../../../components/Icon.astro";
 import LimitsNote from "../../../components/LimitsNote.astro";
 import StatusLabel from "../../../components/StatusLabel.astro";
@@ -60,7 +61,7 @@ const jsonLd = [
   searchable
 >
   <p class="kicker"><a href={href("paesi/", lang)}>{index}</a></p>
-  <h1>{name}</h1>
+  <h1 class="flag-title"><Flag code={page.code} large /><span>{name}</span></h1>
   <p class="lede">{lead}</p>
 
   <section class="card country-coverage" aria-labelledby="coverage-title">

@@ -5,7 +5,9 @@ import {
   type CollectionName,
   type Dataset,
 } from "../model/index.ts";
+import { verificationMethod } from "../pipeline/policy-dossier.ts";
 import { withheldReasons } from "./articles.ts";
+import { articleKind } from "./format.ts";
 import type { DataCommit } from "./history.ts";
 
 /**
@@ -192,9 +194,10 @@ export function buildArticlesIndex(
 ) {
   return {
     export_version: exportVersion,
-    note: "Editorial analyses, not canonical records. Only articles that pass the publication gate (human-reviewed or AI-verified, every linked record and source public, not a demo fixture) are listed: `review_status` says which, and `ai_verified` means that no person reviewed the article. Paths are relative to the site root.",
+    note: "Editorial analyses, not canonical records. `kind` tells investigations from public policy dossiers, which judge a measure against a stated goal (vocabulary.json#/policy_verdicts). Only articles that pass the publication gate (human-reviewed or AI-verified, every linked record and source public, not a demo fixture) are listed: `review_status` says which, and `ai_verified` means that no person reviewed the article. Paths are relative to the site root.",
     articles: publicArticles(articles, published).map((article) => ({
       id: article.id,
+      kind: articleKind(article),
       title: article.title,
       summary: article.summary,
       date: article.date,
@@ -209,6 +212,9 @@ export function buildArticlesIndex(
       },
       links: article.links,
       references: article.references,
+      ...(article.policy && {
+        policy: { ...article.policy, verification_method: verificationMethod(article) },
+      }),
     })),
   };
 }

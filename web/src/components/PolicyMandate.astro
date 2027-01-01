@@ -1,0 +1,65 @@
+---
+import type { Language, Policy } from "../../../src/model/index.ts";
+import { contributionText, POLICY_TEXT, recheckText } from "../../../src/site/articles.ts";
+import { href } from "../lib/links.ts";
+import Icon from "./Icon.astro";
+import T from "./T.astro";
+
+// How this dossier was made: the request as given, what would have disproved it, the check.
+interface Props {
+  policy: Policy;
+  lang: Language;
+}
+const { policy, lang } = Astro.props;
+const t = POLICY_TEXT[lang];
+const { verification } = policy;
+const recheck = recheckText(policy, lang);
+---
+
+<section class="mandate" aria-labelledby="mandate">
+  <h2 id="mandate">{t.mandate}</h2>
+  <div class="mandate-grid">
+    <div class="card">
+      <h3>{t.request}</h3>
+      <blockquote><T text={policy.request} lang={lang} /></blockquote>
+    </div>
+    <div class="card">
+      <h3>{t.refutation}</h3>
+      <ul>{policy.refutation.map((item) => <li><T text={item} lang={lang} /></li>)}</ul>
+    </div>
+    {verification && (<>
+      <div class="card">
+        <h3>{t.basis}</h3>
+        <p lang="it">{verification.basis}</p>
+      </div>
+      <div class="card">
+        <h3>{t.limits}</h3>
+        <p lang="it">{verification.limits}</p>
+      </div>
+    </>)}
+    {policy.contributors && (
+      <div class="card">
+        <h3>{t.contributors}</h3>
+        <ul class="contributors">
+          {policy.contributors.map((c) => {
+            const { model, role, check } = contributionText(c, lang);
+            return (
+              <li>
+                <b>{model}</b>
+                <span>{role}: <T text={c.part} lang={lang} /></span>
+                {check && <span class="contribution-check"><Icon name={c.checked_by ? "nav-methodology" : "st-pending"} /> {check}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )}
+    {recheck && (
+      <div class="card">
+        <h3>{t.recheck}</h3>
+        <p>{recheck}</p>
+      </div>
+    )}
+  </div>
+  <a class="btn btn-soft" href={href("metodo/politiche/", lang)}>{t.howTo} <Icon name="ui-arrow-right" /></a>
+</section>
