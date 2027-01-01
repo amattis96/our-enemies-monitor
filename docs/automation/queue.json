@@ -83,8 +83,15 @@
     "A:2026-12-31": {
       "packet": "f3dd5f92bb24f77a6f125314f4015a974be96341",
       "progress": "ready",
+      "severity": "gap",
+      "since": 1798775012,
+      "status": "gap"
+    },
+    "A:2027-01-01": {
+      "packet": "0584fa1975057d0050751247bae2b794a72aec43",
+      "progress": "ready",
       "severity": "pending",
-      "since": 1798671693,
+      "since": 1798775012,
       "status": "ready"
     },
     "ART-0011": {
@@ -148,6 +155,11 @@
       "severity": "ok",
       "since": 1798614459,
       "status": "saved"
+    },
+    "B1:2027-01-01": {
+      "severity": "failed",
+      "since": 1798775012,
+      "status": "missing"
     },
     "base:160": {
       "severity": "ok",
@@ -2229,7 +2241,7 @@
       "status": "closed"
     },
     "pr:352": {
-      "head": "2b02fe206369776ed8823792429dc21b28ffd636",
+      "head": "f4e9c8a6935b1a665c59646950a9b156f41c63ab",
       "severity": "pending",
       "since": 1798745568,
       "status": "review_or_merge"
@@ -5702,64 +5714,76 @@
   "status": {
     "blocks": [
       {
-        "hours": 184,
+        "hours": 192,
         "item": "A:2026-12-23",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 160,
+        "hours": 168,
         "item": "A:2026-12-24",
         "reason": "",
         "status": "gap"
       },
       {
-        "hours": 20,
+        "hours": 28,
         "item": "A:2026-12-30",
         "reason": "",
         "status": "partial"
       },
       {
-        "hours": 20,
-        "item": "A:2026-12-31",
-        "reason": "",
-        "status": "ready"
-      },
-      {
-        "hours": 20,
+        "hours": 28,
         "item": "ART-0016",
         "reason": "",
         "status": "B2_missing_PR"
       },
       {
-        "hours": 12,
+        "hours": 20,
         "item": "pr:320",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 12,
+        "hours": 20,
         "item": "pr:318",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 0,
+        "hours": 8,
         "item": "pr:352",
         "reason": "",
         "status": "review_or_merge"
       },
       {
-        "hours": 0,
+        "hours": 8,
         "item": "sync:320:24906eaa16b2bd4585404f3de86435d80bf4cd25:e11e81e668094afaf1cf67ea375e624da18ee6e3",
         "reason": "",
         "status": "behind"
       },
       {
-        "hours": 0,
+        "hours": 8,
         "item": "sync:318:24906eaa16b2bd4585404f3de86435d80bf4cd25:91ced6840253dc50f0888f14f56954cdfcc644d7",
         "reason": "",
         "status": "behind"
+      },
+      {
+        "hours": 0,
+        "item": "A:2026-12-31",
+        "reason": "",
+        "status": "gap"
+      },
+      {
+        "hours": 0,
+        "item": "A:2027-01-01",
+        "reason": "",
+        "status": "ready"
+      },
+      {
+        "hours": 0,
+        "item": "B1:2027-01-01",
+        "reason": "",
+        "status": "missing"
       }
     ],
     "candidates_waiting": 69,
@@ -5775,13 +5799,6 @@
     },
     "exhaustive_cutoff": "2026-12-29",
     "flow": [
-      {
-        "day": "2026-12-18",
-        "dropped": 0,
-        "entered": 0,
-        "published": 0,
-        "returned": 0
-      },
       {
         "day": "2026-12-19",
         "dropped": 0,
@@ -5871,6 +5888,13 @@
         "dropped": 0,
         "entered": 10,
         "published": 19,
+        "returned": 0
+      },
+      {
+        "day": "2027-01-01",
+        "dropped": 0,
+        "entered": 0,
+        "published": 0,
         "returned": 0
       }
     ],
