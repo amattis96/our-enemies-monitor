@@ -32,6 +32,7 @@ import {
 import { pick, textOf } from "./i18n.ts";
 import { publishedDataset } from "./publication.ts";
 import type { ReadModel } from "./read-model.ts";
+import { minutesOf, wordsIn } from "./reading.ts";
 
 /**
  * Public rules for editorial articles (M6). An article is published when
@@ -174,9 +175,14 @@ export function renderArticleHtml(markdown: string): string {
   return micromark(markdown, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
 }
 
-/** `[R3]` as a link to the third reference of the page. For HTML that is already escaped. */
+/**
+ * `[R3]` as a link to the third reference of the page. For HTML that is already escaped.
+ * The first code of a group never starts a line: it stays with the word it supports.
+ */
 export const linkCitations = (html: string) =>
-  html.replace(/\[R([1-9]\d?)\]/g, '<a class="cite" href="#ref-$1">R$1</a>');
+  html
+    .replace(/(?<=[^\s\]])\s(?=\[R[1-9]\d?\])/g, "\u00a0")
+    .replace(/\[R([1-9]\d?)\]/g, '<a class="cite" href="#ref-$1">R$1</a>');
 
 /** Path of the CSV of a figure, without the site base. */
 export const figureCsvPath = (id: string, index: number, lang: Language) =>
@@ -201,12 +207,6 @@ const plainText = (html: string) =>
       /&(amp|lt|gt|quot);/g,
       (_e, n) => ({ amp: "&", lt: "<", gt: ">", quot: '"' })[n as "amp"],
     );
-const wordsIn = (html: string) =>
-  html
-    .replace(/<[^>]+>/g, " ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-const minutesOf = (words: number) => Math.round(words / 220);
 
 /** A cell with more text than this is prose: three such columns do not fit a phone. */
 const LONG_CELL = 48;
@@ -222,7 +222,12 @@ function dossierTable(table: string): string {
     );
   const [head = "", ...rows] = table.match(/<tr>[\s\S]*?<\/tr>/g) ?? [];
   const names = cells(head).map((cell) => plainText(cell.html));
-  const long = rows.some((row) => cells(row).some((c) => plainText(c.html).length > LONG_CELL));
+  // A long name in the first column wraps: only the values decide.
+  const long = rows.some((row) =>
+    cells(row)
+      .slice(1)
+      .some((c) => plainText(c.html).length > LONG_CELL),
+  );
   if (names.length < 3 || !long) return `<div class="table-wrap card dossier-table">${table}</div>`;
   const body = rows
     .map((row) => {

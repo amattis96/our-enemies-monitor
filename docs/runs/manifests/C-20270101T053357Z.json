@@ -1,0 +1,44 @@
+{
+  "run_id": "C-20270101T053357Z",
+  "task": "C",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2027-01-01T05:30:00Z",
+  "started_at": "2027-01-01T05:33:57Z",
+  "finished_at": "2027-01-01T05:38:06Z",
+  "input_commit_sha": "24906eaa16b2bd4585404f3de86435d80bf4cd25",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "Open pull requests targeting main and all event release and correction PR states",
+    "Russian MFA summons of UK and French ambassadors, 3–4 December 2026",
+    "Salute Legend and Hao Fan, independent corroboration of OFAC action 8 December 2026",
+    "EU cyber-sanctions alignment, Council decision 2026/2747",
+    "Ukraine Support Loan, 29 December 2026 draft agreement"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8274087621",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8247617233",
+    "https://mid.ru/upload/medialibrary/3e3/c01qclb6ref59zf85vkgmydmd0u3dg5q/%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%8E%D0%BB%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D1%8C%204%20%E2%80%9310%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0.pdf#page=188",
+    "https://www.interfax.ru/russia/1133220",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://shipanalytics.com/sanctioned-vessels/insights/ofac-2026-12-08",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
+    "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "The cited PBS copy of AP and the standalone Russian MFA article were not accessible. The official MFA bulletin containing the full statement was accessible.",
+      "sensitive": false,
+      "stage": "evidence"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "C-EXT rechecked both open event releases. Both exact-head check and evidence-diff jobs succeeded; original blobs matched current main. PR 318 remains blocked on the date of the summons, with a new primary locator in comment 8274087621, read back. PR 320 retains its existing block: the corroborating sources depend on OFAC and GRISK does not identify the two ships. No event PR opened. EXT-041 is still expected withheld by the current test fixture. EXT-117 has an accessible official statement absent from its cited source records. EXT-124 would require narrowing the title to approval of a draft agreement. Main CI and Pages deploy succeeded, and the delivery receipt records the latest integrated event EXT-058 in the public projection. Local suite not run. log_delivery: not_configured."
+}

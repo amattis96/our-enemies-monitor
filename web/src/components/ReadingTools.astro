@@ -1,0 +1,73 @@
+---
+import type { Language } from "../../../src/model/index.ts";
+import { choose } from "../../../src/site/i18n.ts";
+import { TEXT_SIZES } from "../../../src/site/reading.ts";
+import Icon from "./Icon.astro";
+
+// Listen, text size, share and, in the slot, export: the tools of a long text.
+// Without JavaScript only the slot shows. Styles in styles/reading.css.
+interface Props {
+  lang: Language;
+  title: string;
+  /** Public address to share; none for a draft. */
+  url?: string | undefined;
+}
+const { lang, title, url } = Astro.props;
+const c = (it: string, en: string) => choose(lang, it, en);
+const text = {
+  listen: c("Ascolta", "Listen"),
+  pause: c("Pausa", "Pause"),
+  resume: c("Riprendi", "Resume"),
+  failed: c("Voce non disponibile", "Voice not available"),
+  size: c("Testo al {n}%", "Text at {n}%"),
+  copied: c("Link copiato", "Link copied"),
+  copyFailed: c("Copia non riuscita", "Copy failed"),
+  copy: c("Copia link", "Copy link"),
+  progress: c("{n}% letto", "{n}% read"),
+};
+const stop = c("Interrompi l'ascolto", "Stop listening");
+const localOnly = c(
+  "Legge una voce del dispositivo. Esc interrompe.",
+  "Read by a voice of the device. Esc stops.",
+);
+---
+
+<script is:inline define:vars={{ sizes: TEXT_SIZES }}>
+  // Before the text is painted: the size chosen on this device.
+  try {
+    const size = Number(localStorage.getItem("oem-text-size"));
+    if (sizes.includes(size)) document.documentElement.style.setProperty("--reading-scale", size);
+  } catch {}
+</script>
+
+<div class="reading-tools no-print" role="group" aria-label={c("Strumenti di lettura", "Reading tools")} data-reading-tools data-text={JSON.stringify(text)} data-pagefind-ignore>
+  <button type="button" class="btn btn-ghost" data-listen title={localOnly} hidden>
+    <Icon name="ui-listen" /><span data-listen-label>{text.listen}</span>
+  </button>
+  <button type="button" class="btn btn-ghost btn-icon" data-listen-stop aria-label={stop} title={stop} hidden><Icon name="ui-stop" /></button>
+  <div class="seg text-size" role="group" aria-label={c("Dimensione del testo", "Text size")} data-text-size hidden>
+    <button type="button" data-size-step="-1" aria-label={c("Riduci il testo", "Smaller text")} title={c("Riduci il testo", "Smaller text")}><span aria-hidden="true">A</span></button>
+    <button type="button" data-size-step="1" aria-label={c("Ingrandisci il testo", "Larger text")} title={c("Ingrandisci il testo", "Larger text")}><span aria-hidden="true">A</span></button>
+  </div>
+  {url && (
+    <button type="button" class="btn btn-ghost" data-share data-url={url} data-title={title} hidden>
+      <Icon name="ui-share" /><span data-share-label>{c("Condividi", "Share")}</span>
+    </button>
+  )}
+  <slot />
+  <span class="sr-only" role="status" data-reading-status></span>
+</div>
+
+<div class="reading-progress no-print" role="progressbar" aria-label={c("Avanzamento della lettura", "Reading progress")} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-reading-progress data-pagefind-ignore hidden><i></i></div>
+<span class="reading-percent no-print" aria-hidden="true" title={c("Parte del testo già letta", "Share of the text already read")} data-reading-percent data-pagefind-ignore hidden></span>
+
+<div class="listen-bar card no-print" role="group" aria-label={c("Ascolto in corso", "Listening")} data-listen-bar data-pagefind-ignore hidden>
+  <button type="button" class="btn btn-ghost" data-listen><Icon name="ui-pause" /><span data-listen-label>{text.pause}</span></button>
+  <button type="button" class="btn btn-ghost btn-icon" data-listen-stop aria-label={stop} title={stop}><Icon name="ui-stop" /></button>
+</div>
+
+<script>
+  import { startReadingTools } from "../lib/reading-tools.ts";
+
+  startReadingTools();
+</script>

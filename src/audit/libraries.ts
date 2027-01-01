@@ -28,6 +28,10 @@ export const LIBRARIES: Readonly<Record<string, Entry>> = {
   },
   "@tailwindcss/vite": { url: "https://tailwindcss.com", use: "Tailwind in the site build" },
   astro: { url: "https://astro.build", use: "Static site generator" },
+  "circle-flags": {
+    url: "https://github.com/HatScripts/circle-flags",
+    use: "Small country flags of the atlas",
+  },
   "csv-parse": { url: "https://csv.js.org/parse", use: "Reading of the original CSV files" },
   "d3-contour": D3("d3-contour", "Contour lines of the article covers"),
   "d3-delaunay": D3("d3-delaunay", "Meshes and mosaics of the article covers"),
