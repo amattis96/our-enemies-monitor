@@ -2,6 +2,7 @@
 import { THEME_LABELS } from "../../../../src/model/index.ts";
 import { languageFromParam, languagePaths, ui } from "../../../../src/site/i18n.ts";
 import { timelineItems } from "../../../../src/site/read-model.ts";
+import { yearRange, yearSpan } from "../../../../src/site/timeline.ts";
 import CollectionMark from "../../components/CollectionMark.astro";
 import TextAlternative from "../../components/TextAlternative.astro";
 import TimelineExplorer from "../../islands/TimelineExplorer.tsx";
@@ -14,6 +15,10 @@ const lang = languageFromParam(Astro.params.lang);
 const items = timelineItems(getModel(), lang);
 const themes = Object.entries(THEME_LABELS).map(([id, label]) => ({ id, label: label[lang] }));
 const it = lang === "it";
+// From the published events, so the heading follows the first event of a new year.
+const span = yearSpan(items);
+const newestFirst = span ? ` ${yearRange(span[1], span[0])}` : "";
+const oldestFirst = span ? `, ${yearRange(span[0], span[1])}` : "";
 const textItems = items.slice(0, 50).map((item) => ({
   id: item.id,
   label: item.title,
@@ -22,10 +27,10 @@ const textItems = items.slice(0, 50).map((item) => ({
 }));
 ---
 
-<Base title={ui(lang).navTimeline} lang={lang} wide description={it ? "Cronologia degli eventi documentati su ingerenze straniere e minacce ibride in Europa, 2007–2026, con livello di evidenza e fonti." : "Timeline of documented events on foreign interference and hybrid threats in Europe, 2007–2026, with evidence level and sources."}>
+<Base title={ui(lang).navTimeline} lang={lang} wide description={it ? `Cronologia degli eventi documentati su ingerenze straniere e minacce ibride in Europa${oldestFirst}, con livello di evidenza e fonti.` : `Timeline of documented events on foreign interference and hybrid threats in Europe${oldestFirst}, with evidence level and sources.`}>
   <header class="page-head">
     <p class="kicker">{ui(lang).navExplore}</p>
-    <h1><CollectionMark name="timeline" />{it ? "Cronologia 2026–2007" : "Timeline 2026–2007"}</h1>
+    <h1><CollectionMark name="timeline" />{it ? "Cronologia" : "Timeline"}{newestFirst}</h1>
     <p class="lede">
       {
         it
