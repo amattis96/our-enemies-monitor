@@ -6,6 +6,7 @@ import {
   LINE,
   MARK,
   n,
+  type Point,
   polygon,
   type Random,
   range,
@@ -17,12 +18,16 @@ import {
   type Camera,
   camera,
   cone,
+  dome,
+  drawn,
   drum,
-  type Piece,
+  laid,
+  lathe,
   patch,
   pipe,
   rod,
   solids,
+  strip,
   trace,
   type Vec,
 } from "./cover-solid.ts";
@@ -57,9 +62,7 @@ const shadow = (view: Camera, x: number, z: number, r: number): CoverShape => ({
   d: patch(hoop([x, 0, z], r), view),
   opacity: 0.13,
 });
-/** Pieces drawn in the order given, for objects whose parts hide one another. */
-const inOrder = (pieces: Piece[], view: Camera) => pieces.flatMap((piece) => solids([piece], view));
-/** A flat plate in space that hides what lies behind it. */
+/** A flat plate in space that hides what lies behind it, for scenes without solids. */
 const plate = (points: Vec[], view: Camera, opacity: number, accent = false): CoverShape[] => [
   { d: patch(points, view), opacity: 1, ground: true },
   { d: patch(points, view), opacity, accent },
@@ -79,27 +82,27 @@ export const SECOND_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0, 5.2),
-      ...tanks.flatMap(([x, z, r, h], i) => [
-        ...solids([drum([x, h / 2, z], [r, r, h], { tone: 0.4, bold: true })], view),
-        ...solids([cone([x, h + 0.2, z], [r * 1.02, 0.4], { accent: i === marked })], view),
-        hair(
-          [0.25, 0.5, 0.75]
-            .map((k) => trace(hoop([x, h * k, z], r, "y", 0.1, Math.PI - 0.1), view))
-            .join(""),
-          0.6,
-        ),
-        {
-          d: trace(
-            range(20).map((k): Vec => {
-              const t = 0.5 + (k / 19) * 1.7;
-              return [x + r * 1.03 * Math.cos(t), (h * k) / 19, z + r * 1.03 * Math.sin(t)];
-            }),
-            view,
+      ...solids(
+        tanks.flatMap(([x, z, r, h], i) => [
+          drum([x, h / 2, z], [r, r, h], { tone: 0.4, bold: true }),
+          cone([x, h + 0.2, z], [r * 1.02, 0.4], { accent: i === marked }),
+          drawn(
+            [0.25, 0.5, 0.75].map((k) => hoop([x, h * k, z], r)),
+            0.6,
           ),
-          opacity: 0.95,
-          stroke: MARK,
-        },
-      ]),
+          drawn(
+            [
+              range(20).map((k): Vec => {
+                const t = 0.5 + (k / 19) * 1.7;
+                return [x + r * 1.01 * Math.cos(t), (h * k) / 19, z + r * 1.01 * Math.sin(t)];
+              }),
+            ],
+            0.95,
+            { stroke: MARK },
+          ),
+        ]),
+        view,
+      ),
     ];
   },
   /** Closed metal cases with a handle, in a row. */
@@ -109,45 +112,35 @@ export const SECOND_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0, 3.9),
-      ...range(4).flatMap((i) => {
-        const x = -2.7 + i * 1.8;
-        const accent = i === marked;
-        return [
-          ...solids(
-            [block([x, 0.7, 0], [1.15, 1.4, 2.5], { accent, tone: 0.5, bold: true })],
-            view,
-          ),
-          ...solids([block([x, 1.5, 0], [1.25, 0.2, 2.62], { accent, tone: 0.3 })], view),
-          ...solids(
-            pipe(
+      ...solids(
+        range(4).flatMap((i) => {
+          const x = -2.7 + i * 1.8;
+          const accent = i === marked;
+          return [
+            block([x, 0.7, 0], [1.15, 1.4, 2.5], { accent, tone: 0.5, bold: true }),
+            block([x, 1.5, 0], [1.25, 0.2, 2.62], { accent, tone: 0.3 }),
+            ...pipe(
               [
-                [x, 1.6, -0.55],
+                [x, 1.55, -0.55],
                 [x, 1.88, -0.4],
                 [x, 1.88, 0.4],
-                [x, 1.6, 0.55],
+                [x, 1.55, 0.55],
               ],
               0.05,
               { tone: 0.9 },
             ),
-            view,
-          ),
-          ...solids([block([x, 1.25, 1.29], [0.34, 0.5, 0.08], { tone: 0.9 })], view),
-          hair(
-            [0.3, 0.45]
-              .map((y) =>
-                trace(
-                  [
-                    [x - 0.42, y, 1.255],
-                    [x + 0.42, y, 1.255],
-                  ],
-                  view,
-                ),
-              )
-              .join(""),
-            0.8,
-          ),
-        ];
-      }),
+            block([x, 1.25, 1.29], [0.34, 0.5, 0.08], { tone: 0.9 }),
+            drawn(
+              [0.3, 0.45].map((y): Vec[] => [
+                [x - 0.42, y, 1.252],
+                [x + 0.42, y, 1.252],
+              ]),
+              0.8,
+            ),
+          ];
+        }),
+        view,
+      ),
     ];
   },
   /** An extinguisher and its hose. */
@@ -157,41 +150,43 @@ export const SECOND_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0, 1.9),
-      ...inOrder(
+      ...solids(
         [
           drum([0, 0.12, 0], [0.86, 0.86, 0.24], { tone: 0.95 }),
-          ball([0, 2.72, 0], 0.82, { accent: true, tone: 0.45 }),
-          drum([0, 1.48, 0], [0.82, 0.82, 2.5], { accent: true, tone: 0.45, bold: true }),
+          ...lathe([0, 0], [[0.82, 0.24], ...dome(0.82, 2.72)], {
+            accent: true,
+            tone: 0.45,
+            bold: true,
+          }),
           drum([0, 3.6, 0], [0.24, 0.3, 0.36], { tone: 0.8 }),
           block([side * 0.42, 3.98, 0], [1.3, 0.13, 0.26], { tone: 0.6 }, [0, 0, side * 0.22]),
-          block([side * 0.4, 3.74, 0], [1.1, 0.12, 0.26], { tone: 0.8 }),
-          drum([-side * 0.34, 3.62, 0.18], [0.19, 0.19, 0.1], { tone: 0.2 }, LYING),
+          block([side * 0.3, 3.74, 0], [1.3, 0.12, 0.26], { tone: 0.8 }),
+          drum([0, 3.58, 0.3], [0.17, 0.17, 0.1], { tone: 0.2 }, LYING),
+          // The hose leaves the neck, goes round the shoulder and ends in the nozzle.
           ...pipe(
-            range(15).map((k): Vec => {
-              const t = (k / 14) * Math.PI;
+            range(19).map((k): Vec => {
+              const s = k / 18;
               return [
-                -side * (0.25 + 1.05 * Math.sin(t * 0.86)),
-                3.62 - k * 0.17,
-                0.35 + 0.35 * Math.sin(t),
+                -side * (0.12 + 1.25 * Math.sin(s * 0.78 * Math.PI)),
+                3.62 - 2.3 * s ** 1.5,
+                0.62 * s,
               ];
             }),
             0.075,
             { tone: 0.9 },
           ),
-          drum([-side * 0.78, 0.98, 0.42], [0.09, 0.2, 0.75], { tone: 0.85 }),
+          rod([-side * 0.917, 1.38, 0.62], [-side * 0.87, 0.62, 0.66], [0.1, 0.2], { tone: 0.85 }),
+          laid(
+            strip(
+              hoop([0, 1.9, 0], 0.823, "y", 0.45, Math.PI - 0.45, 20),
+              hoop([0, 1.05, 0], 0.823, "y", 0.45, Math.PI - 0.45, 20),
+            ),
+            0.9,
+            { ground: true },
+          ),
         ],
         view,
       ),
-      {
-        d: patch(
-          hoop([0, 1.9, 0], 0.83, "y", 0.45, Math.PI - 0.45).concat(
-            hoop([0, 1.05, 0], 0.83, "y", Math.PI - 0.45, 0.45),
-          ),
-          view,
-        ),
-        opacity: 0.9,
-        ground: true,
-      },
     ];
   },
   /** A sandglass: time that has been agreed. */
@@ -199,53 +194,44 @@ export const SECOND_SCENES = {
     const view = camera([random(-1.6, 1.6), 3.2, 10], [0, 2, 0], 31);
     const level = random(0.45, 0.8);
     const at = (y: number) => 0.1 + 1.05 * Math.sqrt(Math.min(1, Math.abs(y - 2) / 1.55));
-    const wall = (s: number) =>
-      range(29).map((i): Vec => {
-        const y = 0.3 + (i / 28) * 3.4;
-        return [s * at(y), y, 0];
-      });
-    const glass = [...wall(-1), ...wall(1).reverse()];
-    const sand = (from: number, to: number) => {
-      const side = (s: number) =>
-        range(12).map((i): Vec => {
-          const y = from + ((to - from) * i) / 11;
-          return [s * (at(y) - 0.07), y, 0];
-        });
-      return patch([...side(-1), ...side(1).reverse()], view);
-    };
+    /** The outline of the glass between two heights, closer at the neck, or a little inside it. */
+    const bulb = (from: number, to: number, gap = 0): Point[] =>
+      range(19)
+        .map((i) => {
+          const t = i / 9 - 1;
+          const y = 2 + 1.74 * Math.sign(t) * t * t;
+          return [at(y) - gap, y] as Point;
+        })
+        .filter(([, y]) => y > from && y < to)
+        .concat([[at(to) - gap, to]])
+        .toSpliced(0, 0, [at(from) - gap, from]);
+    const top = 1.3 - level * 0.6;
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0, 2.3),
       ...solids(
         [
-          rod([-1.05, 0.2, -0.95], [-1.05, 3.8, -0.95], 0.08),
-          rod([1.05, 0.2, -0.95], [1.05, 3.8, -0.95], 0.08),
-        ],
-        view,
-      ),
-      ...solids([drum([0, 0.13, 0], [1.65, 1.65, 0.26], { tone: 0.7, bold: true })], view),
-      { d: patch(glass, view), opacity: 1, ground: true },
-      { d: patch(glass, view), opacity: 0.12 },
-      { d: sand(2.06, 2 + 1.7 * level), opacity: 0.9, accent: true },
-      { d: sand(0.33, 1.3 - level * 0.6), opacity: 0.9, accent: true },
-      {
-        d: trace(
-          [
-            [0, 2.05, 0],
-            [0, 0.8, 0],
-          ],
-          view,
-        ),
-        opacity: 1,
-        stroke: LINE,
-        accent: true,
-      },
-      { d: patch(glass, view), opacity: 0.95, stroke: LINE },
-      ...solids([drum([0, 3.87, 0], [1.65, 1.65, 0.26], { tone: 0.7, bold: true })], view),
-      ...solids(
-        [
-          rod([-1.3, 0.2, 0.75], [-1.3, 3.8, 0.75], 0.1, { tone: 0.6 }),
-          rod([1.3, 0.2, 0.75], [1.3, 3.8, 0.75], 0.1, { tone: 0.6 }),
+          drum([0, 0.13, 0], [1.65, 1.65, 0.26], { tone: 0.7, bold: true }, undefined, 36),
+          drum([0, 3.87, 0], [1.65, 1.65, 0.26], { tone: 0.7, bold: true }, undefined, 36),
+          ...[
+            [-1.05, -0.95, 0.08],
+            [1.05, -0.95, 0.08],
+            [-1.3, 0.75, 0.1],
+            [1.3, 0.75, 0.1],
+          ].map(([x = 0, z = 0, r = 0]) => rod([x, 0.2, z], [x, 3.8, z], r, { tone: 0.6 })),
+          ...lathe([0, 0], bulb(0.26, 3.74), { clear: true, bold: true }, 36),
+          ...lathe([0, 0], bulb(2, 2 + 1.7 * level, 0.06), { accent: true, tone: 0.6 }, 36),
+          ...lathe([0, 0], bulb(0.26, top, 0.06), { accent: true, tone: 0.6 }, 36),
+          drawn(
+            [
+              [
+                [0, 2, 0],
+                [0, top, 0],
+              ],
+            ],
+            1,
+            { stroke: LINE, accent: true },
+          ),
         ],
         view,
       ),
@@ -257,47 +243,33 @@ export const SECOND_SCENES = {
     const turn = random(-0.22, -0.08);
     const on = (u: number, v: number): Vec => [
       -1.25 + u * Math.cos(turn) + v * Math.sin(turn),
-      0.4,
+      0.392,
       0.1 - u * Math.sin(turn) + v * Math.cos(turn),
     ];
     const emblem = (r: number) =>
-      trace(
-        range(41).map((k) =>
-          on(r * Math.cos((k * TURN) / 40), -0.35 + r * Math.sin((k * TURN) / 40)),
-        ),
-        view,
+      range(41).map((k) =>
+        on(r * Math.cos((k * TURN) / 40), -0.35 + r * Math.sin((k * TURN) / 40)),
       );
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0.1, 3.7),
-      ...solids([block([-1.25, 0.1, 0.1], [2.9, 0.16, 3.9], { tone: 0.8 }, [0, turn, 0])], view),
       ...solids(
-        [block([-1.25, 0.27, 0.1], [2.95, 0.24, 3.95], { tone: 0.55, bold: true }, [0, turn, 0])],
-        view,
-      ),
-      hair([0.78, 0.7, 0.4, 0.34].map(emblem).join(""), 0.95),
-      hair(
-        range(24)
-          .map((k) => {
-            const t = (k * TURN) / 24;
-            return trace(
-              [
-                on(0.4 * Math.cos(t), -0.35 + 0.4 * Math.sin(t)),
-                on(0.7 * Math.cos(t), -0.35 + 0.7 * Math.sin(t)),
-              ],
-              view,
-            );
-          })
-          .join(""),
-        0.8,
-      ),
-      {
-        d: [1.15, 1.35].map((v) => trace([on(-0.7, v), on(0.7, v)], view)).join(""),
-        opacity: 0.8,
-        stroke: LINE,
-      },
-      ...inOrder(
         [
+          block([-1.25, 0.08, 0.1], [2.9, 0.16, 3.9], { tone: 0.8 }, [0, turn, 0]),
+          block([-1.25, 0.27, 0.1], [2.95, 0.24, 3.95], { tone: 0.55, bold: true }, [0, turn, 0]),
+          drawn([0.78, 0.7, 0.4, 0.34].map(emblem), 0.95),
+          drawn(
+            range(24).map((k) => {
+              const t = (k * TURN) / 24;
+              return [0.4, 0.7].map((r) => on(r * Math.cos(t), -0.35 + r * Math.sin(t)));
+            }),
+            0.8,
+          ),
+          drawn(
+            [1.15, 1.35].map((v) => [on(-0.7, v), on(0.7, v)]),
+            0.8,
+            { stroke: LINE },
+          ),
           block([2, 0.16, 0.5], [1.7, 0.32, 1.25], { accent: true, tone: 0.6, bold: true }),
           block([2, 0.45, 0.5], [1.45, 0.26, 1.05], { tone: 0.5 }),
           drum([2, 1.05, 0.5], [0.2, 0.36, 0.95], { tone: 0.6 }),
@@ -311,38 +283,50 @@ export const SECOND_SCENES = {
   leak: (random, behind) => {
     const view = camera([random(4.2, 5.6), 4.3, 9], [0.1, 1.75, 0.3], 30);
     const marked = 1 + pick(random, 2);
+    const open = 0.5 + marked * 0.9;
     const handle = (x: number, y: number, z: number) =>
       block([x, y, z], [0.5, 0.1, 0.1], { tone: 1 });
     return [
       ...(behind ?? ruled),
       shadow(view, 0, 0.3, 3.4),
-      ...[-1.55, 1.55].flatMap((x, column) => [
-        ...solids([block([x, 1.85, -0.4], [2.5, 3.7, 2], { tone: 0.45, bold: true })], view),
-        ...range(4).flatMap((i) => {
-          const y = 0.5 + i * 0.9;
-          if (column === 0 && i === marked) return [];
-          return inOrder(
-            [block([x, y, 0.64], [2.3, 0.78, 0.08], { tone: 0.3 }), handle(x, y + 0.12, 0.72)],
-            view,
-          );
-        }),
-      ]),
-      ...((y: number) =>
-        inOrder(
-          [
-            block([-1.55, y - 0.12, 1.4], [2.2, 0.56, 1.6], { tone: 0.8 }),
-            ...range(6).map((k) =>
-              block(
-                [-1.55 + (k % 2) * 0.12, y + 0.2 + (k % 3) * 0.06, 0.85 + k * 0.22],
-                [1.9, 0.6, 0.03],
-                { tone: 0.1 },
-              ),
+      ...solids(
+        [
+          ...[-1.55, 1.55].flatMap((x, column) => [
+            block([x, 1.85, -0.4], [2.5, 3.7, 2], { tone: 0.45, bold: true }),
+            ...range(4).flatMap((i) => {
+              const y = 0.5 + i * 0.9;
+              if (column === 0 && i === marked) return [];
+              return [
+                block([x, y, 0.64], [2.3, 0.78, 0.08], { tone: 0.3 }),
+                handle(x, y + 0.12, 0.72),
+              ];
+            }),
+          ]),
+          // The drawer comes out of its dark opening.
+          laid(
+            [
+              [
+                [-2.7, open - 0.39, 0.602],
+                [-0.4, open - 0.39, 0.602],
+                [-0.4, open + 0.39, 0.602],
+                [-2.7, open + 0.39, 0.602],
+              ],
+            ],
+            0.75,
+          ),
+          block([-1.55, open - 0.12, 1.4], [2.2, 0.56, 1.6], { tone: 0.8 }),
+          ...range(6).map((k) =>
+            block(
+              [-1.55 + (k % 2) * 0.12, open + 0.2 + (k % 3) * 0.06, 0.85 + k * 0.22],
+              [1.9, 0.6, 0.03],
+              { tone: 0.1 },
             ),
-            block([-1.55, y, 2.24], [2.3, 0.78, 0.1], { accent: true, tone: 0.5, bold: true }),
-            handle(-1.55, y + 0.12, 2.34),
-          ],
-          view,
-        ))(0.5 + marked * 0.9),
+          ),
+          block([-1.55, open, 2.24], [2.3, 0.78, 0.1], { accent: true, tone: 0.5, bold: true }),
+          handle(-1.55, open + 0.12, 2.34),
+        ],
+        view,
+      ),
     ];
   },
   /** A sphere half solid and half made of points. */
@@ -405,33 +389,33 @@ export const SECOND_SCENES = {
     return [
       ...(behind ?? ruled),
       shadow(view, 0, -0.4, 4.4),
-      ...range(7).flatMap((i): CoverShape[] => {
-        const z = -3.9 + i * 1.12;
-        const x = -1.5 + i * 0.28;
-        const accent = i === marked;
-        const on = (u: number, v: number): Vec => [x + u, v, z + 0.07];
-        const area = (u: number, v: number, w: number, h: number) =>
-          patch([on(u, v), on(u + w, v), on(u + w, v + h), on(u, v + h)], view);
-        return [
-          ...solids(
-            [block([x, 1.35, z], [3.5, 2.5, 0.12], { accent, tone: 0.2, bold: true })],
-            view,
-          ),
-          { d: area(-1.75, 2.28, 3.5, 0.32), opacity: 0.7, accent },
-          { d: area(-1.5, 1.05, 1.35, 0.95), opacity: 0.6, ground: accent },
-          hair(
-            range(6)
-              .map((k) =>
-                trace([on(0.1, 1.9 - k * 0.17), on(k === 5 ? 0.9 : 1.5, 1.9 - k * 0.17)], view),
-              )
-              .join("") +
-              range(3)
-                .map((k) => trace([on(-1.5, 0.8 - k * 0.17), on(1.5, 0.8 - k * 0.17)], view))
-                .join(""),
-            0.8,
-          ),
-        ];
-      }),
+      ...solids(
+        range(7).flatMap((i) => {
+          const z = -3.9 + i * 1.12;
+          const x = -1.5 + i * 0.28;
+          const accent = i === marked;
+          const on = (u: number, v: number): Vec => [x + u, v - 0.1, z + 0.062];
+          const area = (u: number, v: number, w: number, h: number) => [
+            [on(u, v), on(u + w, v), on(u + w, v + h), on(u, v + h)],
+          ];
+          return [
+            block([x, 1.25, z], [3.5, 2.5, 0.12], { accent, tone: 0.2, bold: true }),
+            laid(area(-1.75, 2.28, 3.5, 0.32), 0.7, { accent }),
+            laid(area(-1.5, 1.05, 1.35, 0.95), 0.6, { ground: accent }),
+            drawn(
+              [
+                ...range(6).map((k) => [
+                  on(0.1, 1.9 - k * 0.17),
+                  on(k === 5 ? 0.9 : 1.5, 1.9 - k * 0.17),
+                ]),
+                ...range(3).map((k) => [on(-1.5, 0.8 - k * 0.17), on(1.5, 0.8 - k * 0.17)]),
+              ],
+              0.8,
+            ),
+          ];
+        }),
+        view,
+      ),
     ];
   },
   /** A telephone and the messages that leave it, all blank. */
@@ -534,30 +518,28 @@ export const SECOND_SCENES = {
         ),
         opacity: 0.16,
       },
-      ...stands.flatMap(([x, z, to, h], i) => {
-        const accent = i === marked;
-        const foot: Vec = [x, 0.1, z];
-        const neck: Vec = [to, h, z + 0.4];
-        // The head goes on along the stem.
-        const on = (k: number): Vec => [
-          foot[0] + (neck[0] - foot[0]) * k,
-          foot[1] + (neck[1] - foot[1]) * k,
-          foot[2] + (neck[2] - foot[2]) * k,
-        ];
-        const end = on(1 + 0.75 / h);
-        return [
-          shadow(view, x, z, 0.8),
-          ...inOrder(
-            [
-              drum([x, 0.08, z], [0.56, 0.62, 0.16], { tone: 0.8 }),
-              rod(foot, neck, 0.055, { tone: 0.9 }),
-              rod(neck, end, 0.25, { accent, tone: 0.6 }, 20),
-              ball(end, 0.38, { accent, tone: 0.35, bold: true }),
-            ],
-            view,
-          ),
-        ];
-      }),
+      ...stands.map(([x, z]) => shadow(view, x, z, 0.8)),
+      ...solids(
+        stands.flatMap(([x, z, to, h], i) => {
+          const accent = i === marked;
+          const foot: Vec = [x, 0.1, z];
+          const neck: Vec = [to, h, z + 0.4];
+          // The head goes on along the stem.
+          const k = 1 + 0.75 / h;
+          const end: Vec = [
+            foot[0] + (neck[0] - foot[0]) * k,
+            foot[1] + (neck[1] - foot[1]) * k,
+            foot[2] + (neck[2] - foot[2]) * k,
+          ];
+          return [
+            drum([x, 0.08, z], [0.56, 0.62, 0.16], { tone: 0.8 }),
+            rod(foot, neck, 0.055, { tone: 0.9 }),
+            rod(neck, end, 0.25, { accent, tone: 0.6 }, 20),
+            ball(end, 0.38, { accent, tone: 0.35, bold: true }),
+          ];
+        }),
+        view,
+      ),
     ];
   },
   /** Barriers in a line, one pulled out of it. */
@@ -578,38 +560,34 @@ export const SECOND_SCENES = {
         ),
         opacity: 0.12,
       },
-      ...range(4).flatMap((i) => {
-        const accent = i === marked;
-        const x = 4.05 - i * 2.7;
-        const turn = accent ? 0.5 : 0;
-        const at = (u: number, y: number, w = 0): Vec => [
-          x + u * Math.cos(turn) + w * Math.sin(turn),
-          y,
-          (accent ? 0.75 : 0) - u * Math.sin(turn) + w * Math.cos(turn),
-        ];
-        const bar = (a: Vec, b: Vec, r: number) => rod(a, b, r, { accent, tone: 0.6 }, 10);
-        return [
-          {
-            d: range(9)
-              .map((k) => trace([at(-0.96 + k * 0.24, 0.4), at(-0.96 + k * 0.24, 1.75)], view))
-              .join(""),
-            opacity: 0.95,
-            stroke: LINE,
-            accent,
-          },
-          ...inOrder(
-            [
-              bar(at(-0.8, 0.06, -0.5), at(-0.8, 0.06, 0.5), 0.06),
-              bar(at(0.8, 0.06, -0.5), at(0.8, 0.06, 0.5), 0.06),
-              bar(at(-1.2, 0.4), at(1.2, 0.4), 0.05),
-              bar(at(-1.2, 0.1), at(-1.2, 1.75), 0.06),
-              bar(at(1.2, 0.1), at(1.2, 1.75), 0.06),
-              bar(at(-1.2, 1.75), at(1.2, 1.75), 0.065),
-            ],
-            view,
-          ),
-        ];
-      }),
+      ...solids(
+        range(4).flatMap((i) => {
+          const accent = i === marked;
+          const x = 4.05 - i * 2.7;
+          const turn = accent ? 0.5 : 0;
+          const at = (u: number, y: number, w = 0): Vec => [
+            x + u * Math.cos(turn) + w * Math.sin(turn),
+            y,
+            (accent ? 0.75 : 0) - u * Math.sin(turn) + w * Math.cos(turn),
+          ];
+          const bar = (a: Vec, b: Vec, r: number) => rod(a, b, r, { accent, tone: 0.6 }, 10);
+          return [
+            drawn(
+              range(9).map((k) => [at(-0.96 + k * 0.24, 0.4), at(-0.96 + k * 0.24, 1.75)]),
+              0.95,
+              { stroke: LINE, accent },
+            ),
+            // Each post stands on its own foot.
+            ...[-1.2, 1.2].flatMap((u) => [
+              bar(at(u, 0.06, -0.5), at(u, 0.06, 0.5), 0.06),
+              bar(at(u, 0.06), at(u, 1.75), 0.06),
+            ]),
+            bar(at(-1.2, 0.4), at(1.2, 0.4), 0.05),
+            bar(at(-1.26, 1.75), at(1.26, 1.75), 0.065),
+          ];
+        }),
+        view,
+      ),
     ];
   },
   /** The round door of a vault, closed. */
@@ -724,32 +702,20 @@ export const SECOND_SCENES = {
       const fill = random(0.35, 0.6);
       const at = (k: number) => r - (r - 0.27) * k;
       return [
-        shadow(view, x, z, r * 1.2),
-        ...inOrder(
-          [
-            drum(
-              [x, (h * fill) / 2, z],
-              [at(fill), r, h * fill],
-              { accent, tone: 0.7 },
-              undefined,
-              32,
-            ),
-            drum(
-              [x, h * (fill + (1 - fill) / 2), z],
-              [0.27, at(fill), h * (1 - fill)],
-              { tone: 0, bold: true },
-              undefined,
-              32,
-            ),
-            drum([x, h + 0.4, z], [0.27, 0.27, 0.8], { tone: 0 }),
-            drum([x, h + 0.84, z], [0.36, 0.36, 0.1], { tone: 0.5 }),
-          ],
-          view,
+        drum([x, (h * fill) / 2, z], [at(fill), r, h * fill], { accent, tone: 0.7 }, undefined, 32),
+        drum(
+          [x, h * (fill + (1 - fill) / 2), z],
+          [0.27, at(fill), h * (1 - fill)],
+          { tone: 0, bold: true },
+          undefined,
+          32,
         ),
-        hair(
-          [0.2, 0.32, 0.44, 0.56, 0.68]
-            .map((k) => trace(hoop([x, h * k, z], at(k) * 1.01, "y", 1.1, 1.75, 8), view))
-            .join(""),
+        drum([x, h + 0.4, z], [0.27, 0.27, 0.8], { tone: 0 }),
+        drum([x, h + 0.84, z], [0.36, 0.36, 0.1], { tone: 0.5 }),
+        drawn(
+          [0.2, 0.32, 0.44, 0.56, 0.68].map((k) =>
+            hoop([x, h * k, z], at(k) * 1.005, "y", 1.1, 1.75, 8),
+          ),
           0.95,
         ),
       ];
@@ -768,9 +734,17 @@ export const SECOND_SCENES = {
         ),
         opacity: 0.15,
       },
-      ...flask(-2.35, -0.5, 1.05, 1.9, marked === 0),
-      ...flask(2.4, -0.5, 1.1, 1.7, marked === 1),
-      ...flask(0, 0.3, 1.35, 2.35, marked === 2),
+      shadow(view, -2.35, -0.5, 1.26),
+      shadow(view, 2.4, -0.5, 1.32),
+      shadow(view, 0, 0.3, 1.62),
+      ...solids(
+        [
+          ...flask(-2.35, -0.5, 1.05, 1.9, marked === 0),
+          ...flask(2.4, -0.5, 1.1, 1.7, marked === 1),
+          ...flask(0, 0.3, 1.35, 2.35, marked === 2),
+        ],
+        view,
+      ),
     ];
   },
   /** A dam between two levels of water. */
@@ -833,24 +807,25 @@ export const SECOND_SCENES = {
   cells: (random, behind) => {
     const view = camera([random(2.4, 3.8), 2.9, 9.2], [0.35, 1.85, 0], 32);
     const drop = random(0.25, 0.6);
-    const cable = range(19).map((k): Vec => {
-      const t = k / 18;
+    // From the socket to the plug, hanging in front of the post.
+    const cable = range(23).map((k): Vec => {
+      const t = k / 22;
       return [
-        -0.35 + 3.1 * t,
-        2.35 - 5.6 * (1 - drop * 0.3) * t * (1 - t) - 0.25 * t,
-        0.85 + 0.35 * Math.sin(t * Math.PI),
+        -0.72 + 3.47 * t,
+        2.3 - 5.6 * (1 - drop * 0.3) * t * (1 - t) - 0.2 * t,
+        0.7 + 0.15 * t + 0.5 * Math.sqrt(Math.max(0, Math.sin(t * Math.PI))),
       ];
     });
     return [
       ...(behind ?? ruled),
       shadow(view, 0.2, 0.1, 2.9),
-      ...inOrder(
+      ...solids(
         [
           block([-1.25, 0.1, 0], [2.3, 0.2, 1.6], { tone: 0.85 }),
           block([-1.25, 1.95, 0], [1.75, 3.5, 1.1], { tone: 0.35, bold: true }),
           block([-1.25, 3.78, 0], [1.9, 0.18, 1.25], { tone: 0.7 }),
           block([-1.25, 2.95, 0.57], [1.2, 0.75, 0.05], { tone: 0.9 }),
-          drum([-0.55, 2.3, 0.65], [0.26, 0.26, 0.24], { tone: 0.8 }, LYING),
+          drum([-0.72, 2.3, 0.65], [0.22, 0.22, 0.24], { tone: 0.8 }, LYING),
           ...pipe(cable, 0.085, { tone: 0.95 }),
           rod([2.75, 2.1, 0.85], [2.95, 2.75, 0.85], 0.17, { accent: true, tone: 0.6 }),
           rod(
@@ -861,28 +836,23 @@ export const SECOND_SCENES = {
             20,
           ),
           rod([3.35, 2.8, 0.85], [3.75, 2.71, 0.85], 0.22, { tone: 0.5 }, 20),
+          // Four cells and their charge, without a figure.
+          laid(
+            range(4).map((i): Vec[] => {
+              const u = -1.72 + i * 0.25;
+              return [
+                [u, 2.72, 0.597],
+                [u + 0.17, 2.72, 0.597],
+                [u + 0.17, 3.18, 0.597],
+                [u, 3.18, 0.597],
+              ];
+            }),
+            1,
+            { ground: true },
+          ),
         ],
         view,
       ),
-      // Four cells and their charge, without a figure.
-      {
-        d: range(4)
-          .map((i) => {
-            const u = -1.72 + i * 0.25;
-            return patch(
-              [
-                [u, 2.72, 0.6],
-                [u + 0.17, 2.72, 0.6],
-                [u + 0.17, 3.18, 0.6],
-                [u, 3.18, 0.6],
-              ],
-              view,
-            );
-          })
-          .join(""),
-        opacity: 1,
-        ground: true,
-      },
     ];
   },
 } satisfies Record<string, Scene>;
