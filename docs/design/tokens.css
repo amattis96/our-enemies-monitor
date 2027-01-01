@@ -306,6 +306,8 @@
     corner-shape: superellipse(1.38);
   }
   .dot,
+  .flag,
+  .map-dot,
   .live::before,
   .rounded-full {
     corner-shape: round;

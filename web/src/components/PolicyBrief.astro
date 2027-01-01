@@ -55,14 +55,14 @@ const tally = POLICY_VERDICTS.map((verdict) => ({
                     <li>
                       <b><T text={e.effect} lang={lang} /></b>
                       <Verdict verdict={e.verdict} lang={lang} />
-                      <p set:html={`${cited(e.reason)} ${codes(e.evidence)}`} />
+                      <p set:html={`${cited(e.reason)}\u00a0${codes(e.evidence)}`} />
                     </li>
                   ))}
                 </ul>
               </div>
             )}
             <dl>
-              <div><dt>{t.goal}</dt><dd set:html={`${cited(m.goal)}${m.goal_source ? ` ${codes(m.goal_source)}` : ""}`} /></div>
+              <div><dt>{t.goal}</dt><dd set:html={`${cited(m.goal)}${m.goal_source ? `\u00a0${codes(m.goal_source)}` : ""}`} /></div>
               <div><dt>{t.objection}</dt><dd set:html={cited(m.objection)} /></div>
               {m.alternative && <div><dt>{t.alternative}</dt><dd set:html={cited(m.alternative)} /></div>}
               <div><dt>{t.evidence}</dt><dd set:html={codes(m.evidence)} /></div>

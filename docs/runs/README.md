@@ -33,6 +33,9 @@ manifest never travels inside those PRs. It reaches `main` on its own branch:
    from `main` if missing.
 2. Add only `docs/runs/manifests/<run_id>.json` (status A); with a shell use
    `pnpm runs:record <file.json>`, which minimizes and validates.
+   Never reformat the stored file: its only valid form is the one the command
+   writes (`JSON.stringify` with two spaces and a final newline), and Biome
+   skips this folder and the discovery store for that reason.
 3. One non-draft PR per branch, `chore(runs): <task> <YYYY>-W<ww> run manifests`.
 4. The path policy (`src/pipeline/policy.ts`) allows only additions under
    `docs/runs/manifests/` and `docs/audit/ai-benchmarks/runs/` on these

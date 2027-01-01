@@ -1,0 +1,45 @@
+{
+  "run_id": "C-20261231T193030Z",
+  "task": "C",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2026-12-31T19:30:00Z",
+  "started_at": "2026-12-31T19:30:30Z",
+  "finished_at": "2026-12-31T19:32:45Z",
+  "input_commit_sha": "8ef062825f6f21737b1c68215f7d2b4f593304d8",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "is:open base:main",
+    "Salute Legend"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/350#issuecomment-8263592099",
+    "https://apnews.com/article/c606fcae1792b753814ccee4c27555ee",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://bulletin.observer/documents/4082",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://shipanalytics.com/sanctioned-vessels/insights/ofac-2026-12-08",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
+    "https://mid.ru/ru/foreign_policy/news/2171676/",
+    "https://www.pbs.org/newshour/world/russia-complains-to-uk-and-france-over-alleged-macron-burnham-transcript-branded-as-a-fake",
+    "https://www.interfax.ru/russia/1133220",
+    "https://news.mail.ru/politics/73340013/",
+    "https://www.internazionale.it/ultime-notizie-reuters/2026/12/03/russia-summons-uk-and-french-ambassadors-over-alleged-burnham-macron-call",
+    "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "AP, PBS and MID direct pages unavailable. Compared the cited PR records, official statements and accessible reporting.",
+      "sensitive": false,
+      "stage": "evidence"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "PR 350 at 7b6460f5cf60329231b4f46e3ced7ea5bd4cec1c. Both manifest hashes verified locally. GitHub check and evidence-diff successful. READY_FOR_D comment 8263592099 read back. No edits to reviewed branch. Local suite not run. log_delivery: not_configured."
+}

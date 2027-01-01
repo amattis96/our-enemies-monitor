@@ -30,6 +30,17 @@ export const DEFAULT_FILTERS: TimelineFilters = {
 
 export const yearOf = (date: string): number => Number(date.slice(0, 4));
 
+/** First and last start year of the items, for headings; null without items. */
+export function yearSpan(items: readonly { start: string }[]): [number, number] | null {
+  if (items.length === 0) return null;
+  const years = items.map((item) => yearOf(item.start));
+  return [Math.min(...years), Math.max(...years)];
+}
+
+/** Years joined by a dash in the order given; a single year is written once. */
+export const yearRange = (from: number, to: number): string =>
+  from === to ? `${from}` : `${from}–${to}`;
+
 /**
  * Chronological order. Within the same start date, coarser precision (year,
  * then month) comes before finer precision when oldest first, and after it

@@ -21,6 +21,7 @@ import {
 } from "../../../src/site/format.ts";
 import { choose, pick, textOf, ui } from "../../../src/site/i18n.ts";
 import { articleJsonLd } from "../../../src/site/jsonld.ts";
+import { readingMinutes } from "../../../src/site/reading.ts";
 import Base from "../layouts/Base.astro";
 import { assetHref, href } from "../lib/links.ts";
 import { getModel } from "../lib/model.ts";
@@ -32,9 +33,11 @@ import ExportMenu from "./ExportMenu.astro";
 import FixtureBanner from "./FixtureBanner.astro";
 import PolicyBrief from "./PolicyBrief.astro";
 import PolicyMandate from "./PolicyMandate.astro";
+import ReadingTools from "./ReadingTools.astro";
 import T from "./T.astro";
 import TranslationNotice from "./TranslationNotice.astro";
 import "../styles/policy.css";
+import "../styles/reading.css";
 
 // Page of an article. The preview of a draft (src/preview/) uses it too, without
 // what only a public article has: downloads, link preview, citation, search.
@@ -61,6 +64,7 @@ const csvHref = (i: number) => {
     : assetHref(figureCsvPath(article.id, i, bodyLang));
 };
 const dossier = policy ? renderDossier(body.value, bodyLang, csvHref) : null;
+const plainHtml = dossier ? "" : renderArticleHtml(body.value);
 const linked = linkedRecords(article, model, lang);
 const shared = sharedDocumentRecords(article, model, lang);
 const linkedEntities = linked.filter((r) => r.collection === "entities");
@@ -152,7 +156,9 @@ const exportGroups = [
   {article.fixture && <FixtureBanner lang={lang} />}
   {dossier && policy && (
     <DossierHero article={article} lang={lang} minutes={dossier.minutes} detailMinutes={dossier.detailMinutes} cover={preview?.cover}>
-      <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups.filter((g) => g.items.length > 0)} />
+      <ReadingTools lang={lang} title={textOf(article.title, lang)} url={preview ? undefined : pageUrl}>
+        <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups.filter((g) => g.items.length > 0)} />
+      </ReadingTools>
     </DossierHero>
     <section class="answer">
       <div class="answer-question">
@@ -211,10 +217,15 @@ const exportGroups = [
         </div>
       </aside>
     )}
-    {!policy && <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups} />}
+    {!policy && (
+      <ReadingTools lang={lang} title={textOf(article.title, lang)} url={preview ? undefined : pageUrl}>
+        <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups.filter((g) => g.items.length > 0)} />
+      </ReadingTools>
+    )}
     {!policy && <p class="article-byline mono">
       <span><DateRange start={article.date} lang={lang} /></span>
       {article.updated && <span>{c("aggiornato il", "updated")} <DateRange start={article.updated} lang={lang} /></span>}
+      <span>{readingMinutes(plainHtml)} {p.minutes}</span>
       <span>{ARTICLE_GENERATOR_LABELS[article.generated_by.kind][lang]}</span>
       <span>{REVIEW_STATUS_LABELS[article.review.status][lang]}</span>
     </p>}
@@ -247,7 +258,7 @@ const exportGroups = [
     {dossier && dossier.detailMinutes > 0 && (
       <button type="button" class="btn btn-soft no-print open-details" data-open-details data-close={p.closeAll} data-pagefind-ignore hidden>{p.openAll}</button>
     )}
-    <div class:list={["article-body", dossier?.lead && "after-lead"]} lang={body.fallback ? "it" : undefined} set:html={dossier?.html ?? renderArticleHtml(body.value)} />
+    <div class:list={["article-body", dossier?.lead && "after-lead"]} lang={body.fallback ? "it" : undefined} set:html={dossier?.html ?? plainHtml} />
 
     {policy && <PolicyMandate policy={policy} lang={lang} />}
 
@@ -275,11 +286,12 @@ const exportGroups = [
   </article>
   </div>
 
+  <div class:list={["article-end", policy && "article-end-dossier"]}>
   {
     linked.length > 0 && (
       <section data-pagefind-ignore>
         <h2 id="linked" class="section-title">{c("Record collegati", "Linked records")}</h2>
-        <p class="meta max-w-3xl">
+        <p class="meta">
           {c(
             "Record canonici discussi dall'articolo. Le evidenze, i livelli e lo stato di revisione sono quelli delle rispettive pagine.",
             "Canonical records discussed by the article. Evidence, levels and review status are those of their own pages.",
@@ -290,9 +302,9 @@ const exportGroups = [
           return items.length > 0 && (
             <>
               <h3>{label}</h3>
-              <ul class="list-disc pl-5">
+              <ul class="rows">
                 {items.map((record) => (
-                  <li><a href={href(record.path, lang)}><span class="font-mono">{record.id}</span></a>: {record.label}</li>
+                  <li><a href={href(record.path, lang)}><span class="row-code">{record.id}</span><span class="row-text">{record.label}</span></a></li>
                 ))}
               </ul>
             </>
@@ -306,15 +318,15 @@ const exportGroups = [
     shared.length > 0 && (
       <section data-pagefind-ignore>
         <h2 id="same-documents" class="section-title">{c("Record che citano gli stessi documenti", "Records citing the same documents")}</h2>
-        <p class="meta max-w-3xl">
+        <p class="meta">
           {c(
             "Trovati confrontando gli indirizzi delle fonti. L'articolo non li discute, e un documento in comune non prova un legame tra i fatti.",
             "Found by comparing source addresses. The article does not discuss them, and a shared document does not prove a link between the facts.",
           )}
         </p>
-        <ul class="list-disc pl-5">
+        <ul class="rows">
           {shared.map((record) => (
-            <li><a href={href(record.path, lang)}><span class="font-mono">{record.id}</span></a>: {record.label}</li>
+            <li><a href={href(record.path, lang)}><span class="row-code">{record.id}</span><span class="row-text">{record.label}</span></a></li>
           ))}
         </ul>
       </section>
@@ -352,6 +364,7 @@ const exportGroups = [
     id={article.id}
     generatedAt={article.generated_by.run_date ?? article.date}
   />}
+  </div>
 </Base>
 
 {dossier && (
@@ -368,7 +381,17 @@ const exportGroups = [
       const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
       const mark = () => {
         const now = heads.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.35);
-        for (const [id, a] of links) a.toggleAttribute("aria-current", id === now?.id);
+        for (const [id, a] of links) {
+          const current = id === now?.id;
+          if (current === a.hasAttribute("aria-current")) continue;
+          if (!current) a.removeAttribute("aria-current");
+          else {
+            a.setAttribute("aria-current", "true");
+            // A long index scrolls on its own: the current entry stays in view.
+            const list = a.closest("ol");
+            list.scrollTop = a.offsetTop - list.offsetTop - list.clientHeight / 2;
+          }
+        }
       };
       addEventListener("scroll", mark, { passive: true });
       mark();
