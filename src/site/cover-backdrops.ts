@@ -384,6 +384,8 @@ const BEHIND: Record<Exclude<CoverSubject, "threads">, Backdrop> = {
   sanctions: register,
   law: columns,
   money: flows,
+  pensions: guilloche,
+  budget: register,
   banks: guilloche,
   shells: tiles,
   trade: shelves,
