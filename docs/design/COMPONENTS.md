@@ -196,6 +196,8 @@ and the reading time show.
 Round flag of `circle-flags`, 20 px, self-hosted at `/flags/<code>.svg`, beside
 a country name that is always in the text (`alt=""`). Only states and the
 European Union have one: a sea, a strait or a mixed area shows none.
+`large` (40 px) makes it the picture of a card: one circle per country, never a
+flag next to a second circle with the code.
 
 ### `SearchTrigger` and `CommandPalette`
 
@@ -239,7 +241,7 @@ by type and recent searches.
 | `DataTable` | Inside a `.table-wrap` panel. Sticky header, mono IDs, tabular numbers, zebra-free with hairlines, sortable headers (`aria-sort`), row hover, horizontal scroll inside a labelled region with shadow cues; on < 760 px rows collapse into stacked cards via `display: grid` per row |
 | `FilterBar` | Console: sticky under the nav; segmented controls, chips, selects, search field; active filters summarised as removable chips + "Reset"; result count in `aria-live` |
 | `Drawer` | Right-side panel (bottom sheet on mobile), `radius-3`, scrim, focus trap, close button and Esc, deep-linkable via URL hash |
-| `CountryTile` | One country, one link: ISO code on the map colour of its event count, name, events and direct relationships. Same component on the atlas and in `/paesi/` |
+| `CountryTile` | One country, one link: large flag (ISO code where there is none), name, then a dot in the map colour of its event count, events and direct relationships. Same component on the atlas and in `/paesi/` |
 | `RecordTiles` | Grid of small linked cards: icon of kind, name, one line of meta |
 | `ArchiveFilter`, `ArchiveGroup` | Search, order, type tiles and initials over grouped tiles. A group shows eight records and a button for the rest; without JavaScript every record is listed |
 | `Popover / Tooltip` | Popover API + CSS anchor positioning with fallback; tooltip only for supplementary text, never essential |
