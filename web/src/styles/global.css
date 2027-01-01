@@ -1037,6 +1037,21 @@
     font-weight: 400;
   }
 
+  /* A small flag beside the name of a country: decorative, the name says it. */
+  .flag {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    /* White fields keep an edge on paper, dark ones on the dark theme. */
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .country-name {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
   /* KPI tiles */
   .kpis {
     display: grid;
