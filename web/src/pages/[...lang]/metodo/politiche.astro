@@ -27,8 +27,8 @@ const steps = [
   [
     c("La domanda", "The question"),
     c(
-      "La richiesta diventa una domanda neutra. Prima di cercare, si scrive quali risultati smentirebbero la tesi di partenza.",
-      "The request becomes a neutral question. Before the research, the findings that would disprove the starting thesis are written down.",
+      "La richiesta diventa una domanda neutra. Prima di cercare, si scrive quali risultati smentirebbero la tesi e quali aspetti si studiano: chi paga, chi riceve, generazioni, donne e uomini, territori, altre cause.",
+      "The request becomes a neutral question. Before the research, we write down the findings that would disprove the thesis and the aspects to study: who pays, who receives, generations, women and men, territories, other causes.",
     ),
   ],
   [
@@ -48,15 +48,15 @@ const steps = [
   [
     c("Il verdetto", "The verdict"),
     c(
-      "Uno per ogni misura, rispetto a un obiettivo dichiarato. Se le prove sono nette, il testo lo dice senza attenuarlo.",
-      "One for each measure, against a stated goal. When the evidence is clear, the text says so without softening it.",
+      "Uno per ogni misura, rispetto all'obiettivo scritto nella legge o in un documento ufficiale. Quando gli effetti sono diversi si giudicano uno per uno: un costo per lo Stato non prova da solo un danno alle persone.",
+      "One for each measure, against the goal written in the law or in an official document. When the effects differ they are judged one by one: a cost for the state does not by itself prove harm to people.",
     ),
   ],
   [
     c("La verifica", "The verification"),
     c(
-      "Una seconda istanza di IA, che non ha scritto il testo, riapre le fonti e prova a smontarlo. Se poi cambia una parola o un numero, la verifica decade.",
-      "A second AI instance, which did not write the text, reopens the sources and tries to disprove it. If a word or a figure changes later, the verification no longer holds.",
+      "Una seconda istanza di IA, che non ha scritto il testo, riapre le fonti e prova a smontarlo. Se aggiunge qualcosa di suo, lo controlla un altro modello e la pagina lo dice. Se poi cambia una parola o un numero, la verifica decade.",
+      "A second AI instance, which did not write the text, reopens the sources and tries to disprove it. If it adds text of its own, another model checks it and the page says so. If a word or a figure changes later, the verification no longer holds.",
     ),
   ],
 ];
@@ -128,6 +128,12 @@ const limits = [
         </li>
       ))}
     </ul>
+    <p class="max-w-3xl mt-4">
+      {c(
+        "«Effetto misto» e «non dimostrabile» non sono la stessa cosa. Un bonus che in una regione crea posti e in un'altra li anticipa soltanto ha un effetto misto: le prove ci sono e vanno in due direzioni. Se nessuno ha misurato quanti lavori di un elenco siano davvero logoranti, l'effetto non è dimostrabile: le prove mancano.",
+        "“Mixed effect” and “not demonstrable” are not the same. A bonus that creates jobs in one region and only brings them forward in another has a mixed effect: the evidence exists and points both ways. If nobody has measured how many jobs on a list really wear people out, the effect is not demonstrable: the evidence is missing.",
+      )}
+    </p>
   </section>
 
   <section class="band" aria-labelledby="who">

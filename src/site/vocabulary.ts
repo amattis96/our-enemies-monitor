@@ -7,6 +7,8 @@ import {
   AI_REVIEW_STATUSES,
   CLAIM_ASPECTS,
   type CLAIM_KINDS,
+  CONTRIBUTION_ROLES,
+  type ContributionRole,
   DATE_PRECISIONS,
   type DENIAL_STATES,
   type DENOMINATOR_UNITS,
@@ -60,6 +62,7 @@ import {
 import {
   ARTICLE_KIND_LABELS,
   type ArticleKind,
+  CONTRIBUTION_ROLE_LABELS,
   ENTITY_KIND_LABELS,
   EVIDENCE_STATUS_LABELS,
   HYPOTHESIS_STATUS_LABELS,
@@ -905,6 +908,21 @@ export const POLICY_VERDICT_DEFINITIONS = {
   },
 } satisfies Record<PolicyVerdict, Label>;
 
+const CONTRIBUTION_ROLE_DEFINITIONS = {
+  wrote: {
+    it: "Modello che ha scritto la parte indicata.",
+    en: "Model that wrote the part named.",
+  },
+  reviewed: {
+    it: "Modello che ha riaperto le fonti della parte indicata e segnalato gli errori.",
+    en: "Model that reopened the sources of the part named and reported the errors.",
+  },
+  added: {
+    it: "Testo scritto da chi rivedeva il dossier. `checked_by` indica l'altro modello che lo ha controllato; senza, il dossier non è pubblicabile.",
+    en: "Text written by a reviewer of the dossier. `checked_by` names the other model that checked it; without it the dossier cannot be published.",
+  },
+} satisfies Record<ContributionRole, Label>;
+
 export function buildVocabulary() {
   return {
     vocabulary_version: 1,
@@ -980,6 +998,11 @@ export function buildVocabulary() {
     })),
     verification_methods: pick(VERIFICATION_METHODS, (method) => ({
       label: VERIFICATION_METHOD_LABELS[method],
+      must_not_read_as: ["human_approval"],
+    })),
+    contribution_roles: pick(CONTRIBUTION_ROLES, (role) => ({
+      label: CONTRIBUTION_ROLE_LABELS[role],
+      definition: CONTRIBUTION_ROLE_DEFINITIONS[role],
       must_not_read_as: ["human_approval"],
     })),
     translation_statuses: pick(TRANSLATION_STATUSES, (status) => ({
