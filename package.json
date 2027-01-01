@@ -33,6 +33,7 @@
     "data:diff": "node src/cli/data-diff.ts",
     "check:article-review": "node src/cli/check-article-review.ts",
     "check:pr": "node src/cli/pr-policy.ts",
+    "check:commit-identity": "node src/cli/check-commit-identity.ts",
     "audit:publication": "node src/cli/audit-publication.ts",
     "audit:m5": "node src/cli/audit-m5.ts",
     "benchmark:measure": "node src/cli/benchmark.ts measure",
