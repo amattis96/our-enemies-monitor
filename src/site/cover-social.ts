@@ -10,6 +10,8 @@ import type { ArticleCover } from "./cover-choice.ts";
  * design tokens are worked out here. The blends repeat `.cover-*` in global.css.
  */
 export const SOCIAL_SIZE = { width: 1200, height: 630 };
+/** Square version, for the player that the system shows outside the page. */
+export const ARTWORK_SIZE = { width: 1024, height: 1024 };
 
 type Paint =
   | "accent"
@@ -41,7 +43,7 @@ const LOOKS: Record<Cover["ground"], { ink: Blend; ground: Blend; accent: Paint 
 
 let tokens: string | undefined;
 /** The first value of a token is the light one. */
-function token(name: Paint): string {
+export function designToken(name: Paint | "ink" | "paper"): string {
   tokens ??= readFileSync(repoPath("docs/design/tokens.css"), "utf8");
   const value = new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(tokens)?.[1];
   if (!value) throw new Error(`no light colour for --${name}`);
@@ -88,19 +90,25 @@ export function mix(part: number, of: string, over: string): string {
   return toHex(a.map((v, i) => v * part + (b[i] ?? 0) * (1 - part)) as Triple);
 }
 const colour = (blend: Blend) =>
-  typeof blend === "string" ? token(blend) : mix(blend[0], token(blend[1]), token(blend[2]));
+  typeof blend === "string"
+    ? designToken(blend)
+    : mix(blend[0], designToken(blend[1]), designToken(blend[2]));
 
-export async function socialImage({ ground, markup }: ArticleCover): Promise<Buffer> {
+export async function socialImage(
+  { ground, markup }: ArticleCover,
+  size = SOCIAL_SIZE,
+): Promise<Buffer> {
   const look = LOOKS[ground];
-  const [ink, paper, accent] = [colour(look.ink), colour(look.ground), token(look.accent)];
+  const [ink, paper, accent] = [colour(look.ink), colour(look.ground), designToken(look.accent)];
   const art = markup
     .replaceAll("currentColor", ink)
     .replaceAll("var(--cover-ground)", paper)
     .replaceAll("var(--cover-accent)", accent);
-  const { width, height } = COVER_SIZE;
-  const seen = (width * SOCIAL_SIZE.height) / SOCIAL_SIZE.width;
-  const top = (height - seen) / 2;
-  const area = `x="0" y="${top}" width="${width}" height="${seen}"`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SOCIAL_SIZE.width}" height="${SOCIAL_SIZE.height}" viewBox="0 ${top} ${width} ${seen}"><defs><radialGradient id="light" cx=".5" cy=".25" r="1"><stop offset=".35" stop-color="${ink}" stop-opacity="0"/><stop offset="1" stop-color="${ink}" stop-opacity=".2"/></radialGradient></defs><rect ${area} fill="${paper}"/><rect ${area} fill="url(#light)"/>${art}</svg>`;
+  // The largest part of the drawing with the shape of the picture, from its middle.
+  const scale = Math.max(size.width / COVER_SIZE.width, size.height / COVER_SIZE.height);
+  const [width, height] = [size.width / scale, size.height / scale];
+  const [left, top] = [(COVER_SIZE.width - width) / 2, (COVER_SIZE.height - height) / 2];
+  const area = `x="${left}" y="${top}" width="${width}" height="${height}"`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}" viewBox="${left} ${top} ${width} ${height}"><defs><radialGradient id="light" cx=".5" cy=".25" r="1"><stop offset=".35" stop-color="${ink}" stop-opacity="0"/><stop offset="1" stop-color="${ink}" stop-opacity=".2"/></radialGradient></defs><rect ${area} fill="${paper}"/><rect ${area} fill="url(#light)"/>${art}</svg>`;
   return sharp(Buffer.from(svg)).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
 }

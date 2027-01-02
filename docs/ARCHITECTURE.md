@@ -347,6 +347,14 @@ a pair forbidden by a `revisionata` entry still in force (lift the entry or drop
 the relationship); the same edge on a `proposta` entry, and a negative caveat
 without a classification, are warnings.
 
+A new relationship with a negative caveat takes three steps, because the
+registry cannot name an ID that `main` does not have and an `agent/ingest-*`
+branch changes `data/` only: the candidate enters as `needs_review` with its
+whole caveat (a warning), a second PR adds the `proposta` classification, which
+the maintainer merges, and only then can the relationship be released. The tests
+accept the warning for `needs_review` records alone, so an unclassified negative
+caveat never becomes public.
+
 At build time `counterInferenceAudit` (`src/site/inferences.ts`) takes the
 public evidence graph (`graph.json` edges, undirected, participation included),
 computes the deterministic shortest path for every public hypothesis pair and
@@ -569,7 +577,9 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   `{ label, total, unit }`, `unknown_share` and `suppliers[]` `{ name, country,
   economic_group, share }` in percent. Shares and unknown share must add up to
   100 (±0.5 for rounding). Concentration indexes are computed from them, never
-  stored.
+  stored. `unit` is money (`eur`), mass (`kg`, `tonne`), energy (`terajoule`),
+  gas volume (`bcm`, billion cubic metres of natural gas) or `count`: the total
+  keeps the unit of the source and is never converted into another dimension.
 
 The optional fields above are the C0 schema contract (29 December 2026): no
 record used them when they were added, and absence always means "not
@@ -650,6 +660,50 @@ Markdown natively. `data/` keeps its one-JSON-record-per-file contract, and
 - **Figures:** `chart`, `flow` and `numbers` blocks with YAML data in the body, read by
   `src/pipeline/figures.ts` and drawn as SVG at build time by `src/site/figures.ts` in
   three widths, with a table and a CSV. Dossiers only.
+
+### Podcast sources
+
+`pnpm export:podcast [dir]` (`src/cli/export-podcast.ts`, `src/site/podcast.ts`,
+default `podcast-export/`) merges the articles returned by the publication gate
+into `oem-inchieste.{it,en}.md` and `oem-politiche.{it,en}.md`. Demo fixtures
+and reference lists are left out. `.github/workflows/podcast-release.yml` runs
+it after a successful CI on `main` and replaces the assets of the `podcast`
+release; nothing is committed. Only the job without repository code can write.
+
+### Article companion podcasts
+
+Generated audio episodes accompanying published articles live outside Git in the
+`podcast-audio` GitHub Release (e.g. `POL-0001.it.m4a`), while their metadata
+and generation credits live in `content/podcasts/<ARTICLE_ID>.<lang>.json`
+(`src/model/podcast.ts`, `schemas/podcast.schema.json`, `src/pipeline/podcasts.ts`).
+Keeping podcast metadata separate from `content/articles/` lets episodes be added
+to published articles without modifying frozen article texts or translation hashes.
+`pnpm validate:articles` validates every podcast record against the schema and
+its target article. On the site (`src/site/podcasts.ts`, `PodcastCard.astro`),
+episodes render as a dedicated card below the reading tools, distinct from the
+browser text-to-speech `Ascolta` button. Play, position and the AI label are
+always in view; a button opens skip, speed, download, credits and the
+methodological disclaimer. The time line is a landscape in the style of the
+`voice` cover (`web/src/lib/podcast-ridges.ts`, design in
+`docs/design/COMPONENTS.md`). The browser's own controls remain available, and
+are the player without JavaScript. Outside the page (lock screen, notification
+centre) the Media Session API gives the system the article title, the site name,
+the AI label and the square cover. Audio is requested only on play, or when the
+browser player is chosen. The position is kept in `localStorage` only
+(`web/src/lib/podcast-resume.ts`), under article, language and audio SHA-256, so a new
+recording starts from the beginning. It is written on pause, on leaving the page and at
+most every ten seconds, and applied when the audio metadata arrive; nothing plays by
+itself. An audio in another language carries a label. Episodes
+also appear as a pill linking to `#podcast` on article cards, as a `Podcast`
+filter on `/articles/`, as `AudioObject` in article JSON-LD, and in
+`data/v1/articles.json`.
+
+`source_text` holds the fingerprint of the article text an episode was made from.
+`podcastTextStatus` compares it at build time with the published text in the same
+language: `current`, `outdated` or `unverifiable`. An outdated episode is suspended on
+every surface (`splitPodcasts`) and only warned about by the validator, so a correction
+never waits for new audio. It says which text was used, not that the audio is accurate.
+Rules and the two reconstructed episodes: `content/podcasts/README.md`.
 
 ### Not yet modeled (by design)
 
@@ -855,6 +909,7 @@ sources/original/*  --(one-time)-->  pnpm import:baseline  -->  data/**/*.json
 - **Commit SHAs quoted before 1 January 2027** belong to the previous history:
   commit metadata was normalized on that day, file contents and dates did not
   change. Archived documents keep the SHAs they were written with.
+  [COMMIT_MAP.md](COMMIT_MAP.md) gives the current commit for each of them.
 - `pnpm ingest <Fonte_XX.proposals.json> [--write] [--json] [--report f]
   [--compare f] [--skip-pending S<NN>]` plans (dry run) or writes the candidates of an M6 sidecar
   (see Incremental ingest).

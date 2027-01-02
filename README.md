@@ -117,6 +117,10 @@ Everything published can be downloaded from the [data page](https://amattis96.gi
 
 A local read-only [MCP server](packages/mcp/README.md) answers AI tools with the same public data. Five [skills](.claude/skills/) guide AI agents: `oem-data` to read and cite the data, `oem-article` to write an investigation, `oem-policy` to write a public policy dossier, `oem-event-review` to check an event, `oem-covers` to manage the article covers.
 
+### Podcast sources
+
+Published articles merged into one Markdown file per kind and language, replaced after every successful CI run on `main` in the [podcast release](https://github.com/amattis96/our-enemies-monitor/releases/tag/podcast): investigations ([it](https://github.com/amattis96/our-enemies-monitor/releases/download/podcast/oem-inchieste.it.md), [en](https://github.com/amattis96/our-enemies-monitor/releases/download/podcast/oem-inchieste.en.md)) and policy dossiers ([it](https://github.com/amattis96/our-enemies-monitor/releases/download/podcast/oem-politiche.it.md), [en](https://github.com/amattis96/our-enemies-monitor/releases/download/podcast/oem-politiche.en.md)). Locally: `pnpm export:podcast [dir]`.
+
 ## Architecture
 
 The repository is the only source of truth. A deterministic TypeScript pipeline validates `data/` and builds a static site. **No database, map server or paid service is needed to build or mirror it.**

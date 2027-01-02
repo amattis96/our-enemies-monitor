@@ -1,6 +1,7 @@
 ---
 import type { Article, Language } from "../../../src/model/index.ts";
 import { dossierFigures } from "../../../src/pipeline/figures.ts";
+import { podcastTextStatus } from "../../../src/pipeline/podcasts.ts";
 import {
   articleLanguages,
   figureCsv,
@@ -24,13 +25,15 @@ import { articleJsonLd } from "../../../src/site/jsonld.ts";
 import { readingMinutes } from "../../../src/site/reading.ts";
 import Base from "../layouts/Base.astro";
 import { assetHref, href } from "../lib/links.ts";
-import { getModel } from "../lib/model.ts";
+import { getModel, podcastForArticle, podcastSuspended } from "../lib/model.ts";
 import CiteThisPage from "./CiteThisPage.astro";
 import Cover from "./Cover.astro";
 import DateRange from "./DateRange.astro";
 import DossierHero from "./DossierHero.astro";
 import ExportMenu from "./ExportMenu.astro";
 import FixtureBanner from "./FixtureBanner.astro";
+import PodcastCard from "./PodcastCard.astro";
+import PodcastSuspended from "./PodcastSuspended.astro";
 import PolicyBrief from "./PolicyBrief.astro";
 import PolicyMandate from "./PolicyMandate.astro";
 import ReadingTools from "./ReadingTools.astro";
@@ -97,11 +100,14 @@ const image = {
   type: "image/jpeg",
   alt: c("Copertina illustrata dell'indagine", "Illustrated cover of the investigation"),
 };
+const podcastPick = preview ? null : podcastForArticle(article.id, lang);
+const suspended = !preview && podcastSuspended(article.id);
 const jsonLd = articleJsonLd({
   siteUrl,
   lang,
   pageUrl,
   article,
+  podcast: podcastPick?.episode,
 });
 const markdownAlternates = downloads.map((code) => ({
   href: assetHref(`articles/${article.id}.${code}.md`),
@@ -155,11 +161,22 @@ const exportGroups = [
   )}
   {article.fixture && <FixtureBanner lang={lang} />}
   {dossier && policy && (
+    <Fragment>
     <DossierHero article={article} lang={lang} minutes={dossier.minutes} detailMinutes={dossier.detailMinutes} cover={preview?.cover}>
       <ReadingTools lang={lang} title={textOf(article.title, lang)} url={preview ? undefined : pageUrl}>
         <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups.filter((g) => g.items.length > 0)} />
       </ReadingTools>
     </DossierHero>
+    {podcastPick && (
+      <PodcastCard
+        episode={podcastPick.episode}
+        articleTitle={textOf(article.title, lang)}
+        differentLanguage={podcastPick.differentLanguage}
+        textStatus={podcastTextStatus(podcastPick.episode, article)}
+        lang={lang}
+      />
+    )}
+    {suspended && <PodcastSuspended lang={lang} />}
     <section class="answer">
       <div class="answer-question">
         <p class="kicker">{p.question}</p>
@@ -168,6 +185,7 @@ const exportGroups = [
       {dossier.lead && <div class="article-body" lang={body.fallback ? "it" : undefined} set:html={dossier.lead} />}
     </section>
     <PolicyBrief policy={policy} lang={lang} />
+    </Fragment>
   )}
   <div class:list={[dossier && "dossier-page"]}>
   {dossier && (
@@ -222,6 +240,16 @@ const exportGroups = [
         <ExportMenu class="export-start article-export" label={ui(lang).exportLabel} groups={exportGroups.filter((g) => g.items.length > 0)} />
       </ReadingTools>
     )}
+    {!policy && podcastPick && (
+      <PodcastCard
+        episode={podcastPick.episode}
+        articleTitle={textOf(article.title, lang)}
+        differentLanguage={podcastPick.differentLanguage}
+        textStatus={podcastTextStatus(podcastPick.episode, article)}
+        lang={lang}
+      />
+    )}
+    {!policy && suspended && <PodcastSuspended lang={lang} />}
     {!policy && <p class="article-byline mono">
       <span><DateRange start={article.date} lang={lang} /></span>
       {article.updated && <span>{c("aggiornato il", "updated")} <DateRange start={article.updated} lang={lang} /></span>}

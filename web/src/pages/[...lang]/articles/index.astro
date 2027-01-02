@@ -8,13 +8,16 @@ import FixtureBanner from "../../../components/FixtureBanner.astro";
 import T from "../../../components/T.astro";
 import Base from "../../../layouts/Base.astro";
 import { assetHref, href } from "../../../lib/links.ts";
-import { getArticles } from "../../../lib/model.ts";
+import { getArticles, podcastForArticle } from "../../../lib/model.ts";
 
 export const getStaticPaths = () => languagePaths();
 const lang = languageFromParam(Astro.params.lang);
 const c = (it: string, en: string) => choose(lang, it, en);
 const articles = getArticles();
 const fixtures = articles.some((article) => article.fixture);
+const podcastCount = articles.filter((article) =>
+  Boolean(podcastForArticle(article.id, lang)),
+).length;
 const kinds = (
   [
     ["investigation", c("Indagini", "Investigations")],
@@ -52,13 +55,16 @@ const kinds = (
     )}
   </p>
 
-  {/* Shown once both kinds exist; without JavaScript every article stays listed. */}
-  {kinds.length > 1 && (
+  {/* Shown once multiple filters exist; without JavaScript every article stays listed. */}
+  {(kinds.length > 1 || podcastCount > 0) && (
     <div class="seg my-4" role="group" aria-label={c("Filtra per tipo", "Filter by type")} data-article-filters hidden>
       <button type="button" data-filter-kind="" aria-pressed="true">{c("Tutti", "All")} ({articles.length})</button>
       {kinds.map(({ kind, label, count }) => (
         <button type="button" data-filter-kind={kind} aria-pressed="false">{label} ({count})</button>
       ))}
+      {podcastCount > 0 && (
+        <button type="button" data-filter-kind="podcast" aria-pressed="false">Podcast ({podcastCount})</button>
+      )}
     </div>
   )}
 
@@ -82,6 +88,7 @@ const kinds = (
           <li
             class:list={[index === 0 && "article-lead"]}
             data-kind={articleKind(article)}
+            data-has-podcast={podcastForArticle(article.id, lang) ? "true" : undefined}
           >
             <ArticleCard article={article} lang={lang} heading="h2" featured={index === 0} />
           </li>
@@ -99,7 +106,11 @@ const kinds = (
     const buttons = [...bar.querySelectorAll("[data-filter-kind]")];
     const apply = (kind) => {
       for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.filterKind === kind));
-      for (const li of list.children) li.hidden = Boolean(kind) && li.dataset.kind !== kind;
+      for (const li of list.children) {
+        if (!kind) li.hidden = false;
+        else if (kind === "podcast") li.hidden = li.dataset.hasPodcast !== "true";
+        else li.hidden = li.dataset.kind !== kind;
+      }
     };
     // The choice stays in the address, so a filtered list can be shared.
     const asked = new URLSearchParams(location.search).get("kind") ?? "";

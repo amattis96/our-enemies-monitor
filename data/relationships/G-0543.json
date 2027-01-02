@@ -1,0 +1,37 @@
+{
+  "id": "G-0543",
+  "subject": "EU",
+  "predicate": "HA_ADERITO_A_DICHIARAZIONE_DORAL_DEL",
+  "object": "G20_FORUM",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "diplomacy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-072"
+  ],
+  "valid_from": "2026-12-15",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/g20-summit-doral-declaration-miami-united-states-14-15-december-2026/",
+  "caveat": {
+    "it": "Dichiarazione approvata al vertice G20 di Miami del 14-15 dicembre 2026 su crescita, energia, innovazione e commercio; il testo pubblicato riporta l’adesione di Unione europea e Federazione Russa."
+  },
+  "sources": [
+    "WEB-EXT-208",
+    "WEB-EXT-209",
+    "WEB-EXT-210",
+    "WEB-EXT-211"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-072; Lane A pending G20_FORUM entity release."
+    ]
+  },
+  "provenance": []
+}

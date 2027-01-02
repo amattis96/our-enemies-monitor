@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-725",
+  "type": "external_reference",
+  "title": {
+    "it": "DFRLab (Atlantic Council) — France, Azerbaijan, and New Caledonia (7 febbraio 2025)"
+  },
+  "publisher": "DFRLab (Atlantic Council)",
+  "files": [],
+  "urls": [
+    "https://dfrlab.org/2025/02/07/france-azerbaijan-new-caledonia/"
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "DFRLab open-source analysis (7 February 2025) on Azerbaijan, BIG and Russian Doppelganger activity during New Caledonia unrest. Direct fetch returned HTTP 403 (WAF); no receipt stored.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H18 (overlaps with VIGINUM WEB-EXT-354/355 on BIG context, adds Doppelganger angle). HTTP 403/WAF on direct fetch on 2027-01-02 (no receipt stored per schema rule)."
+    ]
+  },
+  "provenance": []
+}

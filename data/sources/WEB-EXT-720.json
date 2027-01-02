@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-720",
+  "type": "external_reference",
+  "title": {
+    "it": "UK Intelligence and Security Committee of Parliament — Russia Report (HC 632, 21 luglio 2020)"
+  },
+  "publisher": "Intelligence and Security Committee of Parliament (UK)",
+  "files": [],
+  "urls": [
+    "https://isc.independent.gov.uk/wp-content/uploads/2021/01/20200721_HC632_CCS001_CCS1019402408-001_ISC_Russia_Report_Web_Accessible.pdf"
+  ],
+  "receipts": [
+    {
+      "url": "https://isc.independent.gov.uk/wp-content/uploads/2021/01/20200721_HC632_CCS001_CCS1019402408-001_ISC_Russia_Report_Web_Accessible.pdf",
+      "acquired_on": "2027-01-02",
+      "sha256": "97413f75ed05e6f45429fcad1de06e8e37220801fbc758030f2636475f84b5a1",
+      "size_bytes": 655497,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official UK parliamentary committee report PDF (HC 632, published 21 July 2020), reopened HTTP 200 on isc.independent.gov.uk.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H13 as primary parliamentary source referenced in H13.evidence_needed (alongside existing secondary Lawfare source WEB-EXT-133 on TL-0023). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

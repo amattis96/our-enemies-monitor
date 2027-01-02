@@ -7,6 +7,7 @@ import {
   speechText,
   TEXT_SIZES,
 } from "../../../src/site/reading.ts";
+import { swapIcon } from "./swap-icon.ts";
 
 /** Browser side of ReadingTools.astro: progress, text size, share, listening. */
 
@@ -206,9 +207,8 @@ function listen(tools: HTMLElement, words: Words, say: (message: string) => void
       if (label)
         label.textContent =
           state === "idle" ? words.listen : state === "playing" ? words.pause : words.resume;
-      const use = toggle.querySelector("use");
       const icon = state === "idle" ? "ui-listen" : state === "playing" ? "ui-pause" : "ui-play";
-      use?.setAttribute("href", (use.getAttribute("href") ?? "").replace(/#.*$/, `#${icon}`));
+      swapIcon(toggle, icon);
     }
     for (const stop of stops) stop.hidden = state === "idle";
     bar.hidden = state === "idle" || toolsVisible;
@@ -276,12 +276,20 @@ function listen(tools: HTMLElement, words: Words, say: (message: string) => void
       heard = false;
     }
     state = "playing";
+    window.dispatchEvent(new CustomEvent("oem:tts-play"));
     synth.cancel();
     speak();
   };
 
   for (const button of toggles) button.addEventListener("click", toggle);
   for (const button of stops) button.addEventListener("click", stop);
+  addEventListener("oem:podcast-play", () => {
+    if (state === "playing") {
+      silence();
+      state = "paused";
+      show();
+    }
+  });
   addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || state === "idle" || event.defaultPrevented) return;
     // Escape closes an open dialog or menu first.

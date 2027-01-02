@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { ARTICLE_SCHEMAS, CASE_SCHEMAS, COLLECTIONS } from "../model/index.ts";
+import { ARTICLE_SCHEMAS, CASE_SCHEMAS, COLLECTIONS, PODCAST_SCHEMAS } from "../model/index.ts";
 import { ProposalFile } from "../model/proposals.ts";
 import { SCHEMAS_DIR } from "../pipeline/paths.ts";
 import { RoadmapPlanSchema } from "../roadmap/schema.ts";
@@ -18,6 +18,7 @@ const expected = new Map(
   Object.entries({
     ...COLLECTIONS,
     ...ARTICLE_SCHEMAS,
+    ...PODCAST_SCHEMAS,
     ...CASE_SCHEMAS,
     proposals: ProposalFile,
     roadmap: RoadmapPlanSchema,

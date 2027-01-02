@@ -17,17 +17,25 @@
     "en": "Original post timestamps, RSS/API, domains, hosting, contractual partnerships, cross-platform spread"
   },
   "events": [
-    "TL-0082"
+    "TL-0082",
+    "TL-0051",
+    "TL-0104"
   ],
   "external_url": null,
   "status": "open_unproven",
   "sources": [
     "S02",
-    "S05"
+    "S05",
+    "WEB-EXT-716",
+    "WEB-EXT-717",
+    "WEB-EXT-718",
+    "WEB-EXT-719"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[2027-01-02 C2 W1 Desk 2] Latest corpus evidence: TL-0051 (Citizen Lab Feb 2024, WEB-EXT-356: 123 fake local sites in 30 countries linked to Shenzhen Haimai), TL-0082 (EEAS 2025/2026 expansion and reuse of Russian content), and TL-0104 (4th EEAS FIMI report, Mar 2026, WEB-EXT-381). New developments: TrendAI Research (12 Nov 2026, WEB-EXT-717) reports expansion to 320 known PaperWall domains (nearly 200 newly identified), 223 indexed in Common Crawl (Dec 2024–Jun 2026) producing ~800,000 unique article URLs across >20 languages; commercial operators (Shenzhen Haimaiyunxiang Media, Shanghai Haixun Technology) sell low-cost placement packages and GEO services; IRSEM Focus No. 3 (Oct 2025, WEB-EXT-716) maps the broader Baybridge Chinese PR ecosystem; Mandiant (Jul 2023, WEB-EXT-718) documents HaiEnergy commercial PR-newswire distribution mechanics. Favorable evidence (reuse/shared pipelines): TrendAI documents shared content-distribution pipelines carrying both commercial/PRC promotional items and translated political/military articles tracing back to Russian state outlets. Contrary evidence & exposure distinction: TrendAI testing across 23 AI models and retrieval engines found no clear evidence that distinctive PaperWall content was memorized or broadly recommended, though telemetry confirmed a small number of real AI-assistant referrals—illustrating the gap between content produced/crawled (~800k URLs) and real unique-user exposure or causal opinion shift. Alternative explanations: Automated RSS/wire syndication, commercial PR-package laundering (Times Newswire/placement fees), and opportunistic scraping of sanctioned Russian outlets can produce co-occurrence without joint China–Russia state instructions or contractual editorial coordination. Duplication/overlaps: Decode39 (WEB-EXT-719) is secondary coverage of Citizen Lab WEB-EXT-356 and is not an independent technical confirmation. Keep Paperwall distinct from Portal Kombat (TL-0055, TigerWeb). Linkable published events added: TL-0051, TL-0104 (alongside existing TL-0082). Open limits/questions: No public contract, direct editorial instruction, or Kremlin–Beijing operational tasking document establishes state-level coordination; hypothesis remains open_unproven."
+    ],
     "translations": {
       "en": {
         "status": "machine",

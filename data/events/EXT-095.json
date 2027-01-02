@@ -32,7 +32,10 @@
     "S39",
     "WEB-EXT-256",
     "WEB-EXT-257",
-    "WEB-EXT-258"
+    "WEB-EXT-258",
+    "WEB-EXT-502",
+    "WEB-EXT-503",
+    "WEB-EXT-504"
   ],
   "known_issues": [],
   "review": {
@@ -42,7 +45,8 @@
       "New evidence published 2026-12-08; the date is that of the conduct.",
       "Contrary evidence and uncertainty: I riferimenti derivano dall’atto statunitense. Non equivalgono a un accertamento giudiziario né a un sequestro fisico. Nessuna equivalenza automatica con le sanzioni UE o con la flotta ombra russa.",
       "Sidecar note: DEC26-EVT-015. Targeted recovery only. No cutoff advancement.",
-      "AI-Event: Task C; reviewed_head=a21391550a6b1a238e63b934591cc1c30e2069ff; date=2026-12-31; primary=WEB-EXT-256; crosscheck=WEB-EXT-258; risk=ordinary; basis=Verified 8 Dec 2026 OFAC maritime sanctions (Operation Economic Outcast) naming Salute Legend and Hao Fan as blocked property via US Treasury press release sb0706 (WEB-EXT-256), OFAC update (WEB-EXT-257), and GRISK International (WEB-EXT-258), distinct owner groups; limits=E1 for the US administrative designation only; rationale attributed to US Treasury; does not constitute judicial determination, physical seizure, or equivalence with EU sanctions regimes"
+      "[w1-events 2027-01-02] Linked independent corroborating source records WEB-EXT-502 (Iran International), WEB-EXT-503 (Diplomacy & Law) and WEB-EXT-504 (Maritime Optima), all HTTP 200 verified and naming both designated tankers Salute Legend (IMO 9174622) and Hao Fan (IMO 9258167). No change to status, evidence level, dates, title or description.",
+      "AI-Event: Task C; reviewed_head=70d818627cf39cafc193aaf6c3f3c7c47537b69f; date=2027-01-02; primary=WEB-EXT-256; crosscheck=WEB-EXT-504; risk=ordinary; basis=US Treasury release sb0706 and the OFAC list update of 8 December 2026 (WEB-EXT-257) identify Salute Legend (IMO 9174622) and Hao Fan (IMO 9258167) as blocked property under E.O. 13902. Maritime Optima names both tankers and matches their IMO numbers in its own vessel database; limits=E1 for the US administrative act only, with reasons and cargo claims attributed to the Treasury. The cross-check confirms identity and attributes the designation to OFAC. No court finding, physical seizure or equivalence with EU sanctions. Treasury calls the Nicaraguan flag of Hao Fan false while the OFAC entry lists it"
     ]
   },
   "provenance": []

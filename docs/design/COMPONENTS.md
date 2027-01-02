@@ -229,8 +229,10 @@ by type and recent searches.
 | `Cover` | Abstract drawing made at build time, see [Article covers](#article-covers) |
 | `.rows` | Grouped list in one panel: optional code, text, arrow; the whole row is the target (menu, start page, latest events, sources) |
 | `.card-link`, `.card-cta` | The single link of a clickable card, stretched over it; other links in the card stay reachable above it |
+| `PodcastCard` | Companion podcast, a small living cover in the brass colours: round play button, title, AI label and a landscape of ridges that is also the time line. Before the first play it rests like a cover; then the mountain stands at the listening point, under an upright needle that moves only sideways, and the marked ridge is coloured up to there. Three washes give depth: far ridge, marked ridge (blue where heard) and near ridge. Opening it unfolds the controls under the title and the credits with the download below; the landscape stays in its place and grows. Away from the mountain the marked ridge follows the stored loudness; the mountain is drawn, not measured. An invisible range input gives keyboard and screen reader access. A listener who comes back finds the landscape at the saved position, the play button named after it and «Dall'inizio» beside the time. On phones the landscape goes below the title |
 | `KindBadge` | «Politiche pubbliche» on a policy dossier; an investigation is the ordinary case and has no badge |
 | `DossierHero` | Opening of a dossier: title beside the cover, date, reading time and, always in view, who verified the text |
+| `PodcastSuspended` | A `.notice` in the place of the player, with the same `#podcast` anchor, when the article changed after the audio was made. No audio link |
 | `.answer` | After the opening: the question beside the first section of the text, the answer in short |
 | `Verdict` | Five steps from harm to benefit, always with the word beside them |
 | `PolicyBrief` | How many measures have each verdict, then one compact row per measure in a `.rows` panel: name and verdict. It opens on reason, effects judged one by one, goal with its source, objection, alternative and sources. Then who gains abroad |
@@ -291,7 +293,7 @@ Every article gets its own drawing at build time, from its Italian title and int
 
 **Rules:** decorative and `aria-hidden`; no words, real places, flags or people; nothing that reads as data, blame or damage; engraving style, one light, one accent; colours from the tokens. The subject stays in the middle, which every crop keeps.
 
-**Link previews** (`cover-social.ts`, `/og/<ID>.jpg`): the same drawing at 1200 × 630 in the light colours, without words. The blends repeat `.cover-*` of `global.css`: change both.
+**Link previews** (`cover-social.ts`, `/og/<ID>.jpg`): the same drawing at 1200 × 630 in the light colours, without words. The blends repeat `.cover-*` of `global.css`: change both. Articles with a podcast also get `/og/<ID>-square.jpg`, 1024 × 1024, for the player of the system.
 
 **Notice:** the evidence diff of a PR lists the subject and score of each new or retitled article. ⚠️ marks a cover without a subject, with only a hint, or with two subjects almost equal. It never blocks.
 

@@ -26,8 +26,19 @@ page. Flat since v2 (30 December 2026): no highlights, no shadows.
 [assets/favicon.svg](assets/favicon.svg) keeps bezel, four cardinal ticks,
 three pins and the red string; it switches ink with
 `prefers-color-scheme`. The site serves it at `/favicon.svg` straight from
-this folder. *Deferred:* `apple-touch-icon.png`, `icon-192/512.png` and a
-web manifest.
+this folder.
+
+Phones, launchers and lock screens do not read the SVG. The build draws the
+other files from the same two marks (`src/site/app-icons.ts`), none is in Git:
+
+| File | Mark | Use |
+| --- | --- | --- |
+| `favicon.ico` (16, 32, 48) | Favicon, light ink | Programs that do not read the SVG |
+| `apple-touch-icon.png` (180) | Lens on paper, no transparency | iOS home screen and favourites |
+| `icon-192.png`, `icon-512.png` | Lens on paper | `site.webmanifest` |
+| `icon-maskable-512.png` | Lens inside the central 80% circle | Android launchers |
+
+The manifest uses `display: browser`: a saved site keeps the address bar.
 
 ### Wordmark and cover
 
@@ -51,6 +62,8 @@ this project in one grammar:
 - Sizes: 16 (inline in meta), 20 (nav, buttons), 24 (default), 32 and 48
   (empty states, section headers). Stroke stays 1.5 at all sizes (use
   `vector-effect` only if an icon is scaled above 48).
+- A button that changes icon uses `SwapIcon.astro`, never a new `href`: Safari
+  loads the sprite again and shows nothing without a network (tested).
 - Always paired with a visible label or an accessible name. Icons
   disambiguate; they never replace words.
 

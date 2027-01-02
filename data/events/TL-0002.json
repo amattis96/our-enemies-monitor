@@ -38,12 +38,17 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-581",
+    "WEB-EXT-582",
+    "WEB-EXT-583"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W1 Desk 5] Corroborated previously single-source (S03) event with three independent open sources: WEB-EXT-581 (NATO CCDCOE), WEB-EXT-582 (Modern War Institute at West Point), and WEB-EXT-583 (SIPRI Yearbook 2014). Open-source attribution limits on state cyber command remain unchanged."
+    ],
     "translations": {
       "en": {
         "status": "machine",

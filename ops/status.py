@@ -5,6 +5,8 @@ import re
 import subprocess
 from zoneinfo import ZoneInfo
 
+import readiness
+
 PUBLISHED = ("ai_verified", "reviewed")
 ROME = ZoneInfo("Europe/Rome")
 FLOW_DAYS = 14
@@ -31,7 +33,10 @@ def article(path):
 
 
 def category(e):
-    """Exactly one category per event. The release route is docs/automation/EVENT_RELEASE.md, step 2."""
+    """Exactly one category per event. The release route is docs/automation/EVENT_RELEASE.md, step 2.
+
+    `publishable` is a structural prefilter: it says nothing on the evidence (see readiness.py).
+    """
     review, timeline = (e.get("review") or {}).get("status"), e.get("timeline_status")
     original = any(p.get("file", "").startswith("sources/original/") for p in e.get("provenance") or [])
     if timeline == "integrated":
@@ -86,12 +91,33 @@ def flow(root, now):
         return None  # This report must never stop Delivery.
 
 
-def snapshot(root, rows, now):
+def release_readiness(root, candidates, releases, now):
+    try:
+        return readiness.assess(root, candidates, releases, now)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None  # This report must never stop Delivery.
+
+
+def current_source(newest_first):
+    """The newest (number, source) that moved the searches forward.
+
+    A recovery of older facts ends before the exhaustive cutoff that it inherits: it takes a number in the
+    archive, but the next search still starts from the source before it.
+    """
+    for number, source in newest_first:
+        cutoff = source.get("exhaustive_cutoff")
+        if cutoff is None or dt.date.fromisoformat(source["coverage"]["end"]) >= dt.date.fromisoformat(cutoff):
+            return number, source
+    raise ValueError("no current source in the archive")
+
+
+def snapshot(root, rows, now, releases=None):
     archive = sorted(root.glob("sources/incremental/Fonte_*.proposals.json"), key=number)
     codes = {p: json.loads(p.read_bytes())["source"] for p in archive}
     imported = [c["code"] for c in codes.values() if (root / f"data/sources/{c['code']}.json").is_file()]
     waiting = [c["code"] for c in codes.values() if c["code"] not in imported]
     latest = codes[archive[-1]] if archive else {}
+    current = current_source((number(p), codes[p]) for p in reversed(archive))[1] if archive else {}
     by_category = {name: [] for name in ("baseline", "published", *WAITING, "unclassified")}
     for event in load(root, "data/events/*.json"):
         by_category[category(event)].append(event)
@@ -108,12 +134,13 @@ def snapshot(root, rows, now):
         sources_waiting=waiting, last_candidate=brief(max(pending, key=lambda e: e["id"], default=None)),
         events={name: len(found) for name, found in by_category.items()},
         candidates_waiting=sum(len(by_category[name]) for name in WAITING), flow=flow(root, now),
+        readiness=release_readiness(root, by_category["publishable"], releases, now),
         last_published_event=brief(max(published, key=lambda e: (e["date"]["start"], e["id"]), default=None)),
         published_events=len(published),
         last_published_article=max(released, key=lambda x: x["id"], default={}).get("id"),
         drafts_waiting=sorted(x["id"] for x in articles if x["status"] == "needs_review"),
         site=dict(status=deploy.get("status"), commit=deploy.get("sha")),
-        exhaustive_cutoff=latest.get("exhaustive_cutoff"), targeted_until=(latest.get("coverage") or {}).get("end"),
+        exhaustive_cutoff=current.get("exhaustive_cutoff"), targeted_until=(current.get("coverage") or {}).get("end"),
         blocks=sorted(blocks, key=lambda b: -b["hours"]))
 
 
@@ -133,6 +160,7 @@ def markdown(s):
              ("Exhaustive coverage until", s["exhaustive_cutoff"]), ("Targeted searches until", s["targeted_until"])]
     lines = ["## Pipeline status", "", "| Stage | Value |", "| --- | --- |"]
     lines += [f"| {name} | {value if value not in (None, '') else 'none'} |" for name, value in table]
+    lines += ["", "### Release readiness of the `publishable` candidates", "", *readiness.markdown(s["readiness"])]
     lines += ["", "### Queue per day (Europe/Rome)", ""]
     if s["flow"] is None:
         lines += ["Not measured: this checkout does not have the full history."]

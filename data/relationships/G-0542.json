@@ -1,0 +1,35 @@
+{
+  "id": "G-0542",
+  "subject": "EU",
+  "predicate": "HA_DEFINITO_MANDATO_TRASPARENZA_LOBBYING_ESTERO_PER",
+  "object": "EUROPARL",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-089"
+  ],
+  "valid_from": "2026-12-02",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/02/transparency-of-interest-representation-council-agrees-position-to-harmonise-rules-on-foreign-lobbying-campaigns/",
+  "caveat": {
+    "it": "Mandato negoziale concordato dal Consiglio dell’Unione europea il 2 dicembre 2026 sulla proposta di direttiva relativa agli obblighi di trasparenza per le attività di rappresentanza di interessi svolte per conto di governi di paesi terzi."
+  },
+  "sources": [
+    "WEB-EXT-244",
+    "WEB-EXT-245"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-089; Lane A candidate (both ends public, no natural persons, 2 independent sources)."
+    ]
+  },
+  "provenance": []
+}

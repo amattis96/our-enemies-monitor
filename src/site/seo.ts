@@ -6,7 +6,14 @@ import { namesAny } from "../persons/gate.ts";
 import { SITE_NAME } from "./page-metadata.ts";
 import type { Withheld } from "./publication.ts";
 import { buildReadModel } from "./read-model.ts";
-import { leakedIds, leakedInCsv, leakedInSitemap, withheldIdSet } from "./surface.ts";
+import {
+  leakedIds,
+  leakedInCsv,
+  leakedInSitemap,
+  pathIds,
+  withheldIdSet,
+  withoutCountryCode,
+} from "./surface.ts";
 
 export type SeoIssueSeverity = "error" | "warning";
 
@@ -436,7 +443,7 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
 
     // Check withheld ID in page path, social meta, and JSON-LD
     if (withheld.size > 0) {
-      for (const part of sitePath.split("/").filter(Boolean)) {
+      for (const part of pathIds(sitePath)) {
         if (withheld.has(part)) {
           issues.push({
             severity: "error",
@@ -459,7 +466,8 @@ export function auditSeoDist(options: SeoAuditOptions): SeoAuditReport {
         ).toLowerCase();
         const content = extractAttr(tag, "content") ?? "";
         const isUrlTag = attrName.endsWith(":url") || attrName.endsWith(":image");
-        for (const id of isWithheldIdMentionedInText(content, withheld)) {
+        const checked = isUrlTag ? withoutCountryCode(content) : content;
+        for (const id of isWithheldIdMentionedInText(checked, withheld)) {
           // Free-text social tags (og:title, og:description) may legitimately contain short
           // acronyms (e.g. AP, DOJ) that also happen to be withheld entity IDs; only flag
           // structured IDs (containing digits/hyphens) in free-text tags, and all IDs in URLs.

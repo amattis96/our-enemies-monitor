@@ -95,6 +95,28 @@ describe("rounded corners", () => {
     expect(corners).not.toMatch(/\.card:not\((?![^)]*\.table-wrap)/);
   });
 
+  it("keeps the border of the cards that clip their content in Safari", () => {
+    // `overflow: hidden` cuts the layer that draws the border: corners.css masks the box.
+    const files = globSync("web/src/**/*.{css,astro}").map((file) => readFileSync(file, "utf8"));
+    const corners = readFileSync("web/src/styles/corners.css", "utf8");
+    const masked = /([^{}]+)\{\s*overflow: visible !important;/.exec(corners)?.[1] ?? "";
+    const cards = new Set(
+      files.flatMap((text) =>
+        [...text.matchAll(/class(?::list)?=(?:"|\{\[")([\w -]+)"/g)]
+          .map((match) => (match[1] ?? "").split(" "))
+          .filter((names) => names.includes("card"))
+          .flat(),
+      ),
+    );
+    const clipped = files.flatMap((text) =>
+      [...text.matchAll(/(?:^|\n)\s*\.([\w-]+) \{([^{}]*)\}/g)]
+        .filter(([, name = "", body = ""]) => cards.has(name) && /overflow: hidden/.test(body))
+        .map(([, name = ""]) => name),
+    );
+    expect(new Set(clipped)).toEqual(new Set(["dossier-hero", "podcast-card", "question"]));
+    for (const name of clipped) expect(masked).toContain(`.${name}`);
+  });
+
   it("anchors every painted layer to its own box", () => {
     const css = readFileSync("web/src/styles/corners.css", "utf8");
     const selectors = (marker: string) => {

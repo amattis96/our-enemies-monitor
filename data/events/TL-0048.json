@@ -38,7 +38,8 @@
   "sources": [
     "S05",
     "WEB-EXT-352",
-    "WEB-EXT-353"
+    "WEB-EXT-353",
+    "WEB-EXT-589"
   ],
   "known_issues": [
     {
@@ -56,7 +57,8 @@
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Themes follow the reclassification reported in S07 §11 / S08 §20.2, not the original category."
+      "Themes follow the reclassification reported in S07 §11 / S08 §20.2, not the original category.",
+      "[W1 Desk 5] Confirmed themes are already remediated to [justice, geopolitics_diplomacy] via EVENT_THEME_OVERRIDES (src/pipeline/baseline/themes.ts). Original category ('Spyware / diritti') and known_issues[misclassified_category] are intentionally preserved for historical traceability with provenance. Added official ICC press release (2024-11-21) as primary source WEB-EXT-589."
     ],
     "translations": {
       "en": {

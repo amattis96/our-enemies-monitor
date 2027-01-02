@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-582",
+  "type": "external_reference",
+  "title": {
+    "it": "Modern War Institute (West Point) — Understanding Cyberwarfare: Lessons from the Russia-Georgia War"
+  },
+  "publisher": "Modern War Institute at West Point",
+  "files": [],
+  "urls": [
+    "https://mwi.westpoint.edu/understanding-cyberwarfare-lessons-russia-georgia-war/"
+  ],
+  "receipts": [
+    {
+      "url": "https://mwi.westpoint.edu/understanding-cyberwarfare-lessons-russia-georgia-war/",
+      "acquired_on": "2027-01-02",
+      "sha256": "75f216d6e9c9bbbdf38e3000c3fc7de9734489b250f75889ee162defcdc07494",
+      "size_bytes": 88087,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "synthesis",
+  "genealogy_basis": "Academic/military policy analysis reopened HTTP 200 on mwi.westpoint.edu reviewing the August 2008 DDoS and defacement campaign against Georgia and open-source attribution limits.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0002 (previously single-source S03). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

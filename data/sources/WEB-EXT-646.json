@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-646",
+  "type": "external_reference",
+  "title": {
+    "it": "Agenzia europea per i medicinali (EMA) — Union list of critical medicines"
+  },
+  "publisher": "European Medicines Agency (EMA)",
+  "files": [],
+  "urls": [
+    "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/availability-medicines-during-crises/union-list-critical-medicines"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/availability-medicines-during-crises/union-list-critical-medicines",
+      "acquired_on": "2027-01-02",
+      "sha256": "6132486869cdba33bf37fd204f849dd83988de552df494f4f4f817eacb5f3a4e",
+      "size_bytes": 94640,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official EMA webpage fetched HTTP 200 on 2027-01-02. Documents Union list v. 2.1 revision 2 (first published 12/12/2025, last updated 04/11/2026) and Critical Medicines Act entry into force on 23 December 2026.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] Added for X-008 legislative and monitoring context. Official EMA page fetched HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

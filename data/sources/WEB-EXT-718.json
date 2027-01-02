@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-718",
+  "type": "external_reference",
+  "title": {
+    "it": "Google Cloud / Mandiant — Pro-PRC HaiEnergy Campaign Exploits U.S. News Outlets via Newswire Services (24 luglio 2023)"
+  },
+  "publisher": "Google Cloud / Mandiant",
+  "files": [],
+  "urls": [
+    "https://cloud.google.com/blog/topics/threat-intelligence/pro-prc-haienergy-us-news"
+  ],
+  "receipts": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/pro-prc-haienergy-us-news",
+      "acquired_on": "2027-01-02",
+      "sha256": "803a194510995c1df638fbbafbcae8f4a174f771faba01703c78f43808130bf0",
+      "size_bytes": 316416,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Original Mandiant threat-intelligence report published 2023-07-24, reopened HTTP 200 on cloud.google.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H03 as technical baseline on Shanghai Haixun / HaiEnergy commercial PR-newswire distribution mechanics overlapping with Paperwall ecosystem. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

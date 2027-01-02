@@ -1,7 +1,7 @@
 {
   "id": "EXT-098",
   "record_type": "event",
-  "timeline_status": "pending_integration",
+  "timeline_status": "integrated",
   "date": {
     "start": "2026-12-01",
     "end": null,
@@ -31,16 +31,19 @@
   "sources": [
     "S40",
     "WEB-EXT-264",
-    "WEB-EXT-265"
+    "WEB-EXT-265",
+    "WEB-EXT-507"
   ],
   "known_issues": [],
   "review": {
-    "status": "needs_review",
+    "status": "ai_verified",
     "notes": [
       "[ingest S40 OEM-20261227-401] OEM-20261227-401 (S40). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-01; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Resta il negoziato con il Parlamento. Non si tratta di un regolamento definitivo né di una licenza assegnata.",
-      "Sidecar note: DEC26-EVT-002. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-002. Targeted recovery only. No cutoff advancement.",
+      "[w1-events 2027-01-02] Linked independent corroborating source record WEB-EXT-507 (Space Law Journal, published 2026-12-05, updated 2026-12-18, HTTP 200 verified), confirming the 1 December 2026 EU Council general approach on 2 GHz mobile satellite services. No change to status, evidence level, dates, title or description.",
+      "AI-Event: Task C; reviewed_head=602969f82a84d870c7aa2824ab3c6432819f5601; date=2027-01-02; primary=WEB-EXT-264; crosscheck=WEB-EXT-507; risk=ordinary; basis=Council release and meeting record confirm the 1 December 2026 general approach on harmonised 2 GHz mobile satellite services, crosschecked against signed legal analysis of ST 16710/26 and the Council minutes; limits=E1 applies to the Council negotiating position and its stated network continuity use, with no final regulation or licence award established by this act"
     ]
   },
   "provenance": []
