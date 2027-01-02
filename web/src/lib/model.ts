@@ -1,6 +1,6 @@
 import { readEpisodeRegistry } from "../../../src/editorial/episodes.ts";
 import { readInferenceRegistry } from "../../../src/editorial/inferences.ts";
-import type { Article } from "../../../src/model/index.ts";
+import type { Article, Language, PodcastEpisode } from "../../../src/model/index.ts";
 import { articleBacklinks, loadPublishedArticles } from "../../../src/site/articles.ts";
 import { type CountryPage, countryPages } from "../../../src/site/countries.ts";
 import { type ArticleCover, articleCovers } from "../../../src/site/cover-choice.ts";
@@ -12,6 +12,11 @@ import {
   type Manifest,
 } from "../../../src/site/exports.ts";
 import { type CounterInferenceAudit, counterInferenceAudit } from "../../../src/site/inferences.ts";
+import {
+  loadPublishedPodcasts,
+  pickPodcastEpisode,
+  podcastsByArticle,
+} from "../../../src/site/podcasts.ts";
 import { type PublicationReport, publicationReport } from "../../../src/site/publication.ts";
 import { buildReadModel, loadReadModel, type ReadModel } from "../../../src/site/read-model.ts";
 import { buildTraces, type Trace } from "../../../src/site/trace.ts";
@@ -19,6 +24,8 @@ import { buildTraces, type Trace } from "../../../src/site/trace.ts";
 let publication: PublicationReport | undefined;
 let model: ReadModel | undefined;
 let articles: Article[] | undefined;
+let podcasts: PodcastEpisode[] | undefined;
+let podcastsMap: Map<string, PodcastEpisode[]> | undefined;
 let covers: Promise<Map<string, ArticleCover>> | undefined;
 let backlinks: Map<string, Article[]> | undefined;
 let inferences: CounterInferenceAudit | undefined;
@@ -41,6 +48,21 @@ export function getModel(): ReadModel {
 export function getArticles(): Article[] {
   articles ??= loadPublishedArticles(loadReadModel().dataset);
   return articles;
+}
+
+/** Public podcast episodes attached to published articles. */
+export function getPodcasts(): PodcastEpisode[] {
+  podcasts ??= loadPublishedPodcasts(getArticles());
+  return podcasts;
+}
+
+/** Podcast episode for an article in the requested language (or fallback with flag). */
+export function podcastForArticle(
+  articleId: string,
+  lang: Language,
+): { episode: PodcastEpisode; differentLanguage: boolean } | null {
+  podcastsMap ??= podcastsByArticle(getPodcasts());
+  return pickPodcastEpisode(podcastsMap.get(articleId) ?? [], lang);
 }
 
 /** Covers of the public articles, chosen together so that none looks like another. */

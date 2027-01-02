@@ -1,18 +1,20 @@
 import { hiddenPersons } from "../persons/gate.ts";
 import { readArticleFiles, validateArticleFiles } from "../pipeline/articles.ts";
 import { readDataFiles } from "../pipeline/load.ts";
+import { readPodcastFiles, validatePodcastFiles } from "../pipeline/podcasts.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
 import { publicationIssues, withheldReasons } from "../site/articles.ts";
 import { coverSubjects } from "../site/cover-subjects.ts";
 import { publishedDataset } from "../site/publication.ts";
 
-// Validate content/articles/ against the article schema and the canonical
-// data, then report which articles the publication gate withholds and why.
+// Validate content/articles/ and content/podcasts/ against their schemas and
+// the canonical data, then report which articles the publication gate withholds.
 const { dataset } = validateDataFiles(readDataFiles());
 const published = publishedDataset(dataset);
 const hidden = hiddenPersons(dataset, published);
 const { articles, issues } = validateArticleFiles(readArticleFiles(), dataset);
-const all = [...issues, ...publicationIssues(articles, published)];
+const { podcasts, issues: podcastIssues } = validatePodcastFiles(readPodcastFiles(), articles);
+const all = [...issues, ...podcastIssues, ...publicationIssues(articles, published)];
 const errors = all.filter((i) => i.severity === "error");
 
 for (const issue of all)
@@ -29,6 +31,6 @@ for (const article of articles) {
     console.log(`note     ${article.id}: no cover subject in the title or summary, abstract cover`);
 }
 console.log(
-  `\n${articles.length} article(s), ${errors.length} error(s), ${all.filter((i) => i.severity === "warning").length} warning(s)`,
+  `\n${articles.length} article(s), ${podcasts.length} podcast(s), ${errors.length} error(s), ${all.filter((i) => i.severity === "warning").length} warning(s)`,
 );
 process.exit(errors.length > 0 ? 1 : 0);

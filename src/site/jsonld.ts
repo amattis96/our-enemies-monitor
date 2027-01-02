@@ -1,7 +1,16 @@
-import type { Article, Entity, Event, Hypothesis, Language, Source } from "../model/index.ts";
+import type {
+  Article,
+  Entity,
+  Event,
+  Hypothesis,
+  Language,
+  PodcastEpisode,
+  Source,
+} from "../model/index.ts";
 import { ARTICLE_KIND_LABELS, articleKind } from "./format.ts";
 import { pick, textOf } from "./i18n.ts";
 import { REPOSITORY_URL } from "./packages.ts";
+import { isoDuration } from "./podcasts.ts";
 
 /**
  * Minimal schema.org JSON-LD (FABLE D §7.3): a `Dataset` for the open-data
@@ -67,10 +76,12 @@ type ArticleInput = {
   /** Absolute URL of the page itself. */
   pageUrl: string;
   article: Article;
+  /** Optional companion podcast episode for this article. */
+  podcast?: PodcastEpisode | undefined;
 };
 
 /** `null` for a demo fixture: test content never gets structured data. */
-export function articleJsonLd({ siteUrl, lang, pageUrl, article }: ArticleInput) {
+export function articleJsonLd({ siteUrl, lang, pageUrl, article, podcast }: ArticleInput) {
   if (article.fixture) return null;
   const body = pick(article.body, lang);
   const citations = article.references.flatMap((reference) =>
@@ -98,6 +109,20 @@ export function articleJsonLd({ siteUrl, lang, pageUrl, article }: ArticleInput)
       encodingFormat: "text/markdown",
       contentUrl: `${siteUrl}/articles/${article.id}.${body.fallback ? "it" : lang}.md`,
     },
+    ...(podcast
+      ? {
+          associatedMedia: {
+            "@type": "AudioObject",
+            name: podcast.title ?? textOf(article.title, lang),
+            contentUrl: podcast.audio_url,
+            encodingFormat: podcast.mime_type,
+            duration: isoDuration(podcast.duration_seconds),
+            contentSize: String(podcast.size_bytes),
+            inLanguage: podcast.lang,
+            uploadDate: podcast.generated_by.date,
+          },
+        }
+      : {}),
     ...(citations.length > 0 ? { citation: citations } : {}),
   };
 }

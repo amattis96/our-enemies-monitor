@@ -239,6 +239,11 @@ Before declaring work done, run `pnpm check` (and `pnpm build` plus
   and their figures in `src/pipeline/figures.ts` and `src/site/figures.ts`, publication gate and rendering in
   `src/site/articles.ts`. `ART-DEMO-*` files are test fixtures: `fixture:
   true`, `DEMO / TEST` titles, never reviewed, linked only to public records.
+- `content/podcasts/` — companion podcast metadata (`<ARTICLE_ID>.<lang>.json`),
+  separate from `content/articles/` so published articles stay frozen. Model in
+  `src/model/podcast.ts`, validation in `src/pipeline/podcasts.ts` (run by
+  `pnpm validate:articles`), site helpers in `src/site/podcasts.ts`. Audio
+  binaries live in the `podcast-audio` GitHub Release, never in Git.
 
 ## Code conventions
 

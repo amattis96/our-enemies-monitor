@@ -276,12 +276,20 @@ function listen(tools: HTMLElement, words: Words, say: (message: string) => void
       heard = false;
     }
     state = "playing";
+    window.dispatchEvent(new CustomEvent("oem:tts-play"));
     synth.cancel();
     speak();
   };
 
   for (const button of toggles) button.addEventListener("click", toggle);
   for (const button of stops) button.addEventListener("click", stop);
+  addEventListener("oem:podcast-play", () => {
+    if (state === "playing") {
+      silence();
+      state = "paused";
+      show();
+    }
+  });
   addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || state === "idle" || event.defaultPrevented) return;
     // Escape closes an open dialog or menu first.
