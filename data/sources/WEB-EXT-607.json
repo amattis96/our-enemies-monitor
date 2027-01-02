@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-607",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione Europea (DG Energy) — Quarterly report on European gas markets (domanda UE 2025 ~339 bcm, importazioni 289 bcm, quota LNG trimestrale 45%-46%)"
+  },
+  "publisher": "European Commission (DG Energy)",
+  "files": [],
+  "urls": [
+    "https://energy.ec.europa.eu/data-and-analysis/market-analysis_en"
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "European Commission DG Energy quarterly gas market reports for 2025 reporting EU natural gas consumption (~339 bcm, +2% YoY vs 332 bcm in 2024, ~18% below ~413 bcm in 2021), total EU imports (~289 bcm, +5% YoY), and quarterly LNG share around 45%-46%.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1] Added to strictly separate EU gas demand/consumption (~413 bcm in 2021, ~339 bcm in 2025) from EU gas imports (289 bcm in 2025). No SHA-256 receipt recorded on the hub index page."
+    ]
+  },
+  "provenance": []
+}

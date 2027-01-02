@@ -1,0 +1,123 @@
+{
+  "id": "X-015",
+  "sector": {
+    "it": "Importazioni totali di gas naturale UE / concentrazione fornitori (2025)",
+    "en": "EU total natural gas imports / supplier concentration (2025)"
+  },
+  "indicator": {
+    "it": "Norvegia, Stati Uniti e Russia insieme: 69,5% dei 289 bcm di gas importati dall'UE-27 nel 2025",
+    "en": "Norway, the United States and Russia together: 69.5% of the 289 bcm of gas imported by the EU-27 in 2025"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Quota sommata di Norvegia, Stati Uniti e Russia (gasdotto e GNL)",
+        "en": "Combined share of Norway, the United States and Russia (pipeline and LNG)"
+      },
+      "value": 69.52,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2025"
+    },
+    {
+      "label": {
+        "it": "Quota Norvegia sulle importazioni totali di gas UE-27 (89,3 su 289 bcm)",
+        "en": "Norway's share of total EU-27 gas imports (89.3 of 289 bcm)"
+      },
+      "value": 30.9,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2025"
+    },
+    {
+      "label": {
+        "it": "Quota USA sulle importazioni totali di gas UE-27 (75,6 su 289 bcm)",
+        "en": "US share of total EU-27 gas imports (75.6 of 289 bcm)"
+      },
+      "value": 26.16,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2025"
+    }
+  ],
+  "supplier_shares": [
+    {
+      "period": {
+        "start": "2025",
+        "end": "2025",
+        "precision": "year"
+      },
+      "denominator": {
+        "label": {
+          "it": "Totale importazioni di gas naturale UE-27 (pipeline + LNG) nel 2025: 289 bcm (Consilium / DG Energy)",
+          "en": "Total EU-27 natural gas imports (pipeline + LNG) in 2025: 289 bcm (Consilium / DG Energy)"
+        },
+        "total": 289,
+        "unit": "bcm"
+      },
+      "unknown_share": 30.48,
+      "suppliers": [
+        {
+          "name": {
+            "it": "Norvegia",
+            "en": "Norway"
+          },
+          "country": "NO",
+          "economic_group": null,
+          "share": 30.9
+        },
+        {
+          "name": {
+            "it": "Stati Uniti",
+            "en": "United States"
+          },
+          "country": "US",
+          "economic_group": null,
+          "share": 26.16
+        },
+        {
+          "name": {
+            "it": "Russia",
+            "en": "Russia"
+          },
+          "country": "RU",
+          "economic_group": null,
+          "share": 12.46
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "it": "Importazioni di gas naturale UE-27 nel 2025 (gasdotto e GNL): 289 bcm, diverse dal consumo interno (339 bcm). Il resto comprende il Nord Africa, 36,7 bcm (12,7%), che la fonte non divide per paese.",
+    "en": "EU-27 natural gas imports in 2025 (pipeline and LNG): 289 bcm, different from domestic consumption (339 bcm). The rest includes North Africa, 36.7 bcm (12.7%), which the source does not split by country."
+  },
+  "consequence": {
+    "it": "Norvegia e Stati Uniti coprono insieme circa il 57% delle importazioni di gas UE-27 nel 2025.",
+    "en": "Norway and the United States together cover about 57% of EU-27 gas imports in 2025."
+  },
+  "status": "observed",
+  "sources": [
+    "WEB-EXT-602",
+    "WEB-EXT-603",
+    "WEB-EXT-604",
+    "WEB-EXT-607"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1, 2027-01-02] Calcolo HHI e CR3 su dati primari 2025 (importazioni totali UE-27 = 289 bcm, Consilium/DG Energy WEB-EXT-603 e WEB-EXT-607). Input: NO 89,3 bcm (30,90%), US 75,6 bcm (26,16%), RU 36,0 bcm (12,46%), DZ 32,8 bcm (11,35%), GB 12,3 bcm (4,26%), AZ 11,3 bcm (3,91%), residuo non identificato/altri 31,7 bcm (10,96%). Formula HHI = sum(s_i^2) su scala 0-10000: HHI_min (residuo atomizzato, contributo 0) = 30,90^2 + 26,16^2 + 12,46^2 + 11,35^2 + 4,26^2 + 3,91^2 = 1956,7; HHI_max (residuo come singolo fornitore) = 1956,7 + 10,96^2 = 2076,8. CR3 = 30,90 + 26,16 + 12,46 = 69,52%. Nota: l'unità `bcm` non è presente in `DENOMINATOR_UNITS`, quindi `denominator.total` e `denominator.unit` sono null e il totale (289 bcm) è esplicitato in `denominator.label`. Per confronto separato sul solo gas in condotta extra-UE 2025 (Eurostat WEB-EXT-602): NO 52,1%, DZ 17,4%, RU 10,4%, residuo 20,1% → CR3 = 79,90%, HHI_min = 3125,3 (HHI_max = 3529,3). Limite metodologico: le quote GB includono flussi di riesportazione/transito; le serie statistiche di origine possono differire leggermente tra Consilium (36,0 bcm RU), Eurostat (nrg_ti_gasm) e Bruegel.",
+      "[Task C review 2027-01-02] Algeria 32.8, United Kingdom 12.3 and Azerbaijan 11.3 bcm removed: WEB-EXT-603 gives North Africa (36.7 bcm) and no volume for the other two. The Algerian and British values match Eurostat nrg_ti_gasm, a series with another total, so they cannot be divided by 289 bcm. The HHI of the note above is withdrawn with them: the index is computed from the shares, never stored. Total and unit filled in now that bcm exists. WEB-EXT-603 was read from a search extract (its page asks for a browser check); volumes of Norway, United States and Russia agree with WEB-EXT-607, which was opened."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "63488d8269585bc6",
+        "target_hash": "1006ba9f99ed0391"
+      }
+    }
+  },
+  "provenance": []
+}
