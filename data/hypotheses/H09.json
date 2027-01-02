@@ -25,11 +25,20 @@
   "status": "open_unproven",
   "sources": [
     "S00",
-    "S05"
+    "S05",
+    "WEB-EXT-761",
+    "WEB-EXT-762",
+    "WEB-EXT-763",
+    "WEB-EXT-764",
+    "WEB-EXT-765",
+    "WEB-EXT-766",
+    "WEB-EXT-767"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "2027-01-02 (Campaign 2 Wave 1 Desk 5 review): Re-examined H09 up to 2027-01-02 without altering baseline text, status (open_unproven), review.status (imported_unreviewed), translations or provenance. Latest corpus evidence already linked: TL-0117 (2026-07-30/31 mass influx at Ceuta, 70k–80k divergent estimates), TL-0130 (2026-09-03 Spanish government parliamentary statement, ~70,000 estimate, WEB-EXT-141), TL-0135 (EPRS briefing published 2026-09-10 and updated 2026-10-08, ~80,000 entries and at least 141 deaths with internal discrepancies, WEB-EXT-163). Added 7 independent sources: WEB-EXT-761 (EP OEIL 2026/2870(RSP), resolution P10_TA(2026)0317 of 2026-09-17; HTTP 200 on summary, TA PDF returned 503), WEB-EXT-762 (DisinfoCode/EFCSN Enhanced Information Exchange & Cooperation Mechanism PDF, Aug 2026; HTTP 200), WEB-EXT-763 (EFCSN statement on Ceuta disinformation; HTTP 200), WEB-EXT-764 (EDMO Monthly Report no. 3, Sept 2026; HTTP 200), WEB-EXT-765 (IRC analysis; HTTP 200), WEB-EXT-766 (Amnesty International July 2026 statement; HTTP 403 WAF), WEB-EXT-767 (Carnegie Endowment, 2026-11-23; HTTP 200). Favourable/indicative evidence for a state-level relaxation or leverage component: EP resolution P10_TA(2026)0317 frames the event as instrumentalisation of migrants / hybrid pressure and backs €114.7M EU emergency aid (AMIF €82.7M + BMVI €32M); IRC notes analysts consider a crossing of that scale difficult to explain without a temporary lapse or relaxation of containment on the Moroccan side. Contrary evidence and official denials: Moroccan authorities denied deliberate orchestration or intentional border opening; the Spanish government rejected direct accusations of deliberate Moroccan weaponisation in the specific July 2026 episode; no CNI/Guardia Civil operational file, radar log or internal order proving premeditated state planning is public. Alternative/compound explanations documented in 2026 sources: (a) viral Arabic-language misinformation on TikTok/Meta/WhatsApp misinterpreting a Spanish Supreme Court ruling and creating a rapid flash-mob effect (EFCSN, DisinfoCode); (b) EDMO distinguishes an initial largely organic viral wave from subsequent FIMI exploitation after the crossing began; (c) domestic Spanish policy debates ('pull factor' claims linked to regularisation measures vs humanitarian/externalisation critiques from Amnesty and Carnegie) and broader bilateral/regional dynamics (Western Sahara, EU-Morocco border externalisation). Linkable published events: TL-0117, TL-0130 and TL-0135 are already linked; TL-0028 (2021 Belarus migration instrumentalisation) is deliberately NOT linked to respect the baseline caveat against equating Ceuta with Belarus. Open limits/questions: still missing primary Spanish/Moroccan border-policing records, CNI/Guardia Civil chronologies, radar/maritime logs and formal attribution proceedings; exact entrant and fatality counts remain unreconciled. No promotion to relationship."
+    ],
     "translations": {
       "en": {
         "status": "machine",
