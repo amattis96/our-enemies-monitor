@@ -8,13 +8,13 @@
     "en": "Which actual companies in the 2026 sanctions share directors, UBOs, wallets, ships?"
   },
   "current_limit": {
-    "it": "Il 22º pacchetto UE (Reg. (UE) 2026/2846 del 17 dicembre 2026) ha prorogato le sanzioni settoriali di 36 mesi fino al 2029, esteso i divieti a 74 nuove navi della flotta ombra (totale 735), 12 facilitatori in Russia, Emirati Arabi Uniti, Cile e Comore, 63 istituti finanziari, 3 entità EAU e piattaforme crypto in Kirghizistan. Le designazioni amministrative sono atti E1 ma non provano automaticamente la complicità degli Stati terzi né condivisi UBO tra tutti i nodi elencati.",
-    "en": "The EU 22nd package (Reg. (EU) 2026/2846 of 17 December 2026) extended sectoral sanctions by 36 months to 2029 and broadened restrictions to 74 newly listed shadow fleet vessels (735 total), 12 enablers in Russia, the UAE, Chile and Comoros, 63 financial institutions, 3 UAE entities and crypto platforms in Kyrgyzstan. Administrative designations are E1 acts but do not automatically prove third-state complicity or shared UBOs across all listed nodes."
+    "it": "Entità specifiche sanzionate non equivalgono a colpevolezza di Paesi terzi.",
+    "en": "Specific sanctioned entities do not amount to the guilt of third countries."
   },
   "priority": "high",
   "evidence_needed": {
-    "it": "Testo e allegati nominativi del Regolamento (UE) 2026/2846 in EUR-Lex, liste OFAC SDN e britanniche 2026, registri UBO/amministratori, dati AIS/IMO e assicurazioni P&I delle navi aggiunte, tracciamento on-chain dei wallet/piattaforme crypto sanzionate",
-    "en": "Full text and nominative annexes of Regulation (EU) 2026/2846 in EUR-Lex, 2026 OFAC SDN and UK sanctions lists, UBO/director registries, AIS/IMO and P&I insurance data for newly listed vessels, and on-chain tracing of sanctioned crypto wallets/platforms"
+    "it": "Eurlex sanctions annexes, OFAC SDN, AIS/IMO, beneficial ownership, shipping docs",
+    "en": "EUR-Lex sanctions annexes, OFAC SDN, AIS/IMO, beneficial ownership, shipping documents"
   },
   "events": [
     "TL-0109",
@@ -42,13 +42,13 @@
     "status": "imported_unreviewed",
     "notes": [
       "Fonte_09 §7: 145 designations agreed by EU ambassadors on 11 November, final adoption pending. Future verifiable nodes and edges, not yet active.",
-      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-045 (113 EU designations, 16 Nov 2026), EXT-052 (22nd package proposal, 23 Nov 2026), EXT-053 (export curbs on 15 Russian entities, 25 Nov 2026), EXT-056 (UK 17 designations incl. Rassvet, 2 Dec 2026), EXT-094 (FR/UK shadow fleet ministerial, 4 Dec 2026), and EXT-059 (22nd package adopted + 36-month extension, 17 Dec 2026), all ai_verified. Added WEB-EXT-541 (EUR-Lex Reg. (EU) 2026/2846), WEB-EXT-542 (Hill Dickinson: 74 new vessels → 735 total, 12 enablers in RU/AE/CL/KM, Russian P&I ban), WEB-EXT-543 (Comsure: 63 financial institutions, first activation of crypto anti-circumvention tool against Kyrgyzstan), and WEB-EXT-544 (Forbes Middle East: export curbs on 3 UAE entities). Administrative designations do not establish third-state guilt or shared UBO across all listed nodes; status kept open_unproven and review.status unchanged."
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-045 (113 EU designations, 16 Nov 2026), EXT-052 (22nd package proposal, 23 Nov 2026), EXT-053 (export curbs on 15 Russian entities, 25 Nov 2026), EXT-056 (UK 17 designations incl. Rassvet, 2 Dec 2026), EXT-094 (FR/UK shadow fleet ministerial, 4 Dec 2026), and EXT-059 (22nd package adopted + 36-month extension, 17 Dec 2026), all ai_verified. Added WEB-EXT-541 (EUR-Lex Reg. (EU) 2026/2846), WEB-EXT-542 (Hill Dickinson: 74 new vessels → 735 total, 12 enablers in RU/AE/CL/KM, Russian P&I ban), WEB-EXT-543 (Comsure: 63 financial institutions, first activation of crypto anti-circumvention tool against Kyrgyzstan), and WEB-EXT-544 (Forbes Middle East: export curbs on 3 UAE entities). Updated knowledge limit: the 22nd package (Reg. (EU) 2026/2846, 17 Dec 2026) extends sectoral sanctions by 36 months to 2029 and targets shadow fleet, enablers, banks, 3 UAE entities and Kyrgyz crypto platforms; administrative designations are E1 acts but do not prove third-state guilt or shared UBOs across all listed nodes. Evidence still needed: full Reg. (EU) 2026/2846 EUR-Lex nominative annexes, 2026 OFAC SDN and UK sanctions lists, UBO/director registries, AIS/IMO and P&I insurance data for newly listed vessels, and on-chain tracing of sanctioned crypto wallets/platforms. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "7a5397f98acfee61",
-        "target_hash": "7ab3cf5d8da2c998"
+        "source_hash": "b3ac7665d9e5d938",
+        "target_hash": "06f05be57cf153d1"
       }
     }
   },

@@ -8,13 +8,13 @@
     "en": "Which clients and channels connect DHL, the London warehouse, Rheinmetall, Leipzig and Milrem?"
   },
   "current_limit": {
-    "it": "Al 2 gennaio 2027 risultano condanne definitive di primo grado a Londra (caso Leyton 2024, ordine di confisca e risarcimento di £164.301,13 a fine 2026 senza appello registrato), rinvii a giudizio in Polonia e Lituania nel caso pacchi incendiari DHL/DPD 2024 (22 sospetti identificati dal JIT Eurojust) e tre fermati in Lettonia attribuiti da KaPo a servizi russi per l'incendio Milrem 2026. Tuttavia, le attribuzioni su Leipzig/Halle, Polonia, Danzica/Riga e Romania restano in fase investigativa o imputativa (E2) e non dimostrano ancora una direttiva unica e identica per ogni singolo episodio.",
-    "en": "As of 2 January 2027, there are first-instance convictions in London (2024 Leyton case, with a late-2026 confiscation and compensation order of £164,301.13 and no sentence appeal recorded), indictments sent to court in Poland and Lithuania in the 2024 DHL/DPD incendiary parcel case (22 suspects identified by the Eurojust JIT), and three suspects detained in Latvia whom KaPo attributes to Russian services for the 2026 Milrem arson. However, attributions regarding Leipzig/Halle, Poland, Gdansk/Riga and Romania remain at the investigative or indictment stage (E2) and do not yet prove a single identical directive for every episode."
+    "it": "Una campagna strategica comune non implica direttiva identica per ogni episodio.",
+    "en": "A common strategic campaign does not imply an identical directive for every episode."
   },
   "priority": "critical",
   "evidence_needed": {
-    "it": "Esiti dei processi polacchi e lituani sul caso pacchi 2024, atti processuali sul caso Milrem Robotics in Estonia, atti d'accusa o sentenze sui casi Leipzig/Halle (agosto 2026), Danzica/Riga e Romania, comunicazioni proxy, wallet crypto, canali Telegram e nessi contrattuali tra intermediari",
-    "en": "Outcomes of Polish and Lithuanian trials in the 2024 parcel case, court filings in the Milrem Robotics case in Estonia, indictments or judgments in the Leipzig/Halle (August 2026), Gdansk/Riga and Romania cases, proxy communications, crypto wallets, Telegram channels and contractual links between intermediaries"
+    "it": "Casi giudiziari, comunicazioni proxy, wallet crypto, Telegram, geografia logistica, contratti",
+    "en": "Court cases, proxy communications, crypto wallets, Telegram, logistics geography, contracts"
   },
   "events": [
     "TL-0058",
@@ -45,13 +45,13 @@
     "status": "imported_unreviewed",
     "notes": [
       "Fonte_09 §7: new EU sanctions proposals could include the Leipzig/Halle case; monitor final acts and identified subjects. New lead, no general proof of a common principal.",
-      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-054 (UK NPSA/MoD alert, 24 Nov 2026), EXT-060 (Romania foiled sabotage plots, 17 Dec 2026), and EXT-064 (Poland 4 arrests over Gdansk plot & Riga arson, 19 Nov 2026), all ai_verified. Added WEB-EXT-545 (Eurojust JIT DE/LT/PL/NL/UK: 22 suspects, cases sent to LT/PL courts for 2024 parcel sabotage), WEB-EXT-546 (Notes from Poland, 2026-01-16: 5 indicted at Warsaw Regional Court), WEB-EXT-547 (Government of Estonia: KaPo attributes 15 Aug 2026 Milrem arson to Russia, 3 Latvian citizens arrested), WEB-EXT-548 (The Guardian, 2026-09-29 corroboration), WEB-EXT-549 (CPS: Leyton warehouse convictions & Oct 2025 sentences under National Security Act 2023), and WEB-EXT-550 (Essex County News: late-2026 confiscation/compensation order £164,301.13 against Dylan Earl, no sentence appeal recorded). Contrasting evidence: no single shared command chain is legally proven across all episodes; Russian denials remain noted on several incidents. Status kept open_unproven and review.status unchanged."
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-054 (UK NPSA/MoD alert, 24 Nov 2026), EXT-060 (Romania foiled sabotage plots, 17 Dec 2026), and EXT-064 (Poland 4 arrests over Gdansk plot & Riga arson, 19 Nov 2026), all ai_verified. Added WEB-EXT-545 (Eurojust JIT DE/LT/PL/NL/UK: 22 suspects, cases sent to LT/PL courts for 2024 parcel sabotage), WEB-EXT-546 (Notes from Poland, 2026-01-16: 5 indicted at Warsaw Regional Court), WEB-EXT-547 (Government of Estonia: KaPo attributes 15 Aug 2026 Milrem arson to Russia, 3 Latvian citizens arrested), WEB-EXT-548 (The Guardian, 2026-09-29 corroboration), WEB-EXT-549 (CPS: Leyton warehouse convictions & Oct 2025 sentences under National Security Act 2023), and WEB-EXT-550 (Essex County News: late-2026 confiscation/compensation order £164,301.13 against Dylan Earl, no sentence appeal recorded). Updated knowledge limit: first-instance convictions exist in London (Leyton 2024) and indictments in Poland/Lithuania (DHL/DPD 2024) plus KaPo attribution on Milrem (2026), while Leipzig/Halle, Gdansk/Riga and Romania remain investigative/indictment-stage (E2). Contrary/limiting evidence: no single shared command chain is legally proven across all episodes; Russian denials remain noted. Evidence still needed: trial outcomes in PL/LT (2024 parcels), court filings on Milrem (EE), indictments/verdicts on Leipzig/Halle, Gdansk/Riga and Romania, proxy communications, crypto wallets, Telegram channels and intermediary contracts. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "ceb62f25b14a7ced",
-        "target_hash": "d1d41ad0c4e4e1cc"
+        "source_hash": "3960a1b1359175e0",
+        "target_hash": "0d419b56690a25a0"
       }
     }
   },

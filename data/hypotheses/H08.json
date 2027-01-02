@@ -8,13 +8,13 @@
     "en": "Who specifically authorised the Starshield restrictions, and when?"
   },
   "current_limit": {
-    "it": "Il 23 dicembre 2026 SpaceX ha dichiarato che i limiti di velocità su circa 3.500 linee Starshield Roaming derivavano dal contratto US Air Force (uso terra/mare, escluso l'uso aereo) e che la USAF ne ha confermato la coerenza contrattuale; resta però non pubblicato il testo contrattuale primario né un audit tecnico indipendente. Inoltre, a fine dicembre 2026 fonti ucraine segnalano disturbi di guerra elettronica russa (EW) come causa concorrente dei disservizi. Non è provato alcun collegamento con Mosca per le restrizioni contrattuali.",
-    "en": "On 23 December 2026, SpaceX stated that speed caps on roughly 3,500 Starshield Roaming lines stemmed from the US Air Force contract (land/sea use, excluding airborne use) and that the USAF confirmed consistency with contract terms; however, the primary contract text and an independent technical audit remain unpublished. Furthermore, in late December 2026 Ukrainian sources reported Russian electronic warfare (EW) jamming as a concurrent cause of outages. No link to Moscow is established for the contractual restrictions."
+    "it": "WSJ/Reuters/Telegraph e interessati divergono; non collegare automaticamente a Mosca.",
+    "en": "WSJ/Reuters/Telegraph and those involved diverge; do not automatically link to Moscow."
   },
   "priority": "critical",
   "evidence_needed": {
-    "it": "Testo integrale del contratto US Air Force (Ukraine Group Service Plan), ordini contrattuali/ticket tecnici di attivazione dei limiti, audit indipendente dei terminali per separare limitazioni contrattuali e disturbi EW russi, registri Casa Bianca/Pentagono e stato della transizione allo Space Data Network (SDN)",
-    "en": "Full text of the US Air Force contract (Ukraine Group Service Plan), contractual orders and technical tickets activating the caps, independent terminal audit separating contractual limits from Russian EW jamming, White House/Pentagon records and status of the transition to the Space Data Network (SDN)"
+    "it": "Ordini contrattuali, tickets tecnici, audit deployment, White House/Pentagon records",
+    "en": "Contractual orders, technical tickets, deployment audits, White House/Pentagon records"
   },
   "events": [
     "TL-0137",
@@ -39,13 +39,13 @@
     "status": "imported_unreviewed",
     "notes": [
       "Fonte_09 §7: the G7 calls for satellite redundancy; no new direct evidence on the October Starshield order. Strategic risk reinforced, original hypothesis unchanged.",
-      "2027-01-02 (Wave 1 Desk 3 review): Linked published event EXT-037 (ai_verified, 12-14 Nov 2026 Ukraine official protest). Added WEB-EXT-536 (The Guardian, 2026-12-23): SpaceX publicly stated ~3,500 Starshield Roaming lines under the US Air Force Ukraine Group Service Plan excluded airborne use and speed caps enforced contract terms, which SpaceX says the USAF confirmed. Added WEB-EXT-537 (Ukrainska Pravda, 2026-12-27): confounding/alternative evidence reporting Russian EW jamming as a concurrent cause of frontline dropouts. Primary contract text and independent terminal audit remain missing; status kept open_unproven and review.status unchanged."
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published event EXT-037 (ai_verified, 12-14 Nov 2026 Ukraine official protest). Added WEB-EXT-536 (The Guardian, 2026-12-23): SpaceX publicly stated ~3,500 Starshield Roaming lines under the US Air Force Ukraine Group Service Plan excluded airborne use and speed caps enforced contract terms, which SpaceX says the USAF confirmed. Added WEB-EXT-537 (Ukrainska Pravda, 2026-12-27): confounding/alternative evidence reporting Russian EW jamming as a concurrent cause of frontline dropouts. Updated knowledge limit: SpaceX attributes speed caps to USAF contract boundaries (land/sea only, no airborne drones), but the primary contract text and an independent terminal audit remain unpublished; Russian EW jamming confounds late-December outages; no link to Moscow is established for contractual restrictions. Evidence still needed: full US Air Force Ukraine Group Service Plan contract text, activation orders/technical tickets, independent terminal audit separating contractual caps from Russian EW jamming, White House/Pentagon records and Space Data Network (SDN) transition status. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "da049148623e9867",
-        "target_hash": "fd695148a527410d"
+        "source_hash": "5aa549bba75d4cad",
+        "target_hash": "6f9faadf5acca978"
       }
     }
   },
