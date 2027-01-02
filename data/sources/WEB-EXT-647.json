@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-647",
+  "type": "external_reference",
+  "title": {
+    "it": "Parlamento europeo e Consiglio dell'UE — Critical Medicines Act (PE-CONS 53/26, 2025/0102(COD))"
+  },
+  "publisher": "Council of the European Union",
+  "files": [],
+  "urls": [
+    "https://data.consilium.europa.eu/doc/document/PE-53-2026-INIT/en/pdf"
+  ],
+  "receipts": [
+    {
+      "url": "https://data.consilium.europa.eu/doc/document/PE-53-2026-INIT/en/pdf",
+      "acquired_on": "2027-01-02",
+      "sha256": "03fd62e25cd6cf517dff2186e34ddd56bda71f2b8b299701950c3e9ad90d38aa",
+      "size_bytes": 708522,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official Council document PE-CONS 53/26 (2 December 2026, 114 pages) recording the European Parliament position of 25 November 2026 on the Critical Medicines Act Regulation. PDF fetched HTTP 200 on 2027-01-02.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] Added for X-008 legislative context. Official PDF fetched HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

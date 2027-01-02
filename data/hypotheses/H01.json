@@ -26,11 +26,23 @@
   "status": "open_unproven",
   "sources": [
     "S01",
-    "S06"
+    "S06",
+    "P03",
+    "WEB-EXT-312",
+    "WEB-EXT-364",
+    "WEB-EXT-365",
+    "WEB-EXT-556",
+    "WEB-EXT-557",
+    "WEB-EXT-558",
+    "WEB-EXT-701",
+    "WEB-EXT-702",
+    "WEB-EXT-703"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "2027-01-02 (Campaign 2 Wave 1 Desk 1 review): Latest corpus evidence: TL-0015 (2018-2019 Gill payments), TL-0056 (Mar 2024 Czech BIS/Polish ABW disclosure of Voice of Europe, WEB-EXT-364/WEB-EXT-365), TL-0060 (27 May 2024 EU Council sanctions on Voice of Europe, Viktor Medvedchuk and Artem Marchevskyi), and TL-0092 (21 Nov 2025 sentencing of Nathan Gill to 10 years 6 months after guilty plea on 8 bribery counts, ~GBP 40,000, P03/WEB-EXT-312/WEB-EXT-558). New documented developments up to 2027-01-02: added WEB-EXT-701 (Council Implementing Regulation (EU) 2024/1493, 27 May 2024, formalising the VoE/Medvedchuk/Marchevskyi designations under Reg. 269/2014), WEB-EXT-702 (Council Implementing Regulation (EU) 2025/965, 20 May 2025, designating Oleg Voloshin / Oleh Voloshyn under the Russia destabilisation framework and recording Voice of Europe s.r.o. CZ05185327 registration date as 14 March 2023), and WEB-EXT-703 (The Guardian, 1 Nov 2025, reporting on the Gill-Voloshyn scheme and Voloshyn's denial). In R v Nathan Gill (WEB-EXT-312, P03), Mrs Justice Cheema-Grubb fixed a Proceeds of Crime Act 2002 (POCA) timetable on 21 Nov 2025; no public Court of Appeal reversal or completed confiscation order is verified here. Favorable evidence (for actor overlap): EU Reg. 2025/965 (E2 institutional act) states Oleg Voloshin is part of the network behind Voice of Europe and was involved in bribe payments to Western politicians; UK sentencing remarks (E1) identify Oleh Voloshyn as the intermediary paying Gill in 2018-2019. Contrary/limiting evidence: Voice of Europe s.r.o. was only incorporated on 14 March 2023, over 3.5 years after Gill's 2018-2019 bribery conduct; Voloshyn publicly denied bribery, claiming the sums were media appearance fees (WEB-EXT-703); EU designations are administrative acts, not criminal convictions for a unified financial circuit. Alternative explanations: distinct operational waves/funding channels deployed sequentially by the same broader political network (Medvedchuk/Voloshyn) rather than shared bank accounts, corporate vehicles or accounting. Linkable published events: TL-0015, TL-0056, TL-0060, TL-0092 (all already linked; no additional verified published event in corpus). Open limits & questions: POCA confiscation outcome in R v Nathan Gill; bank transfers, KYC, contracts and accounting linking 2018-2019 Gill payments to 2023-2024 Voice of Europe s.r.o. funds; final outcomes of parallel national probes in DE/BE/PL/CZ. Status kept open_unproven and review.status unchanged; baseline text untouched per B05."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -1,4 +1,5 @@
 import { COLLECTION_NAMES, type Dataset } from "../model/index.ts";
+import { EU_MEMBER_STATES } from "../pipeline/baseline/places.ts";
 import { CSV_ID_COLUMNS, parseCsv } from "./csv.ts";
 import type { Withheld } from "./publication.ts";
 
@@ -34,8 +35,22 @@ export function withheldIdSet(withheld: readonly Withheld[], published: Dataset)
 const pathLike = (value: string) =>
   !/\s/.test(value) && (/[#]/.test(value) || /(\/|\.(json|md|html))$/.test(value));
 
-function pathIds(value: string): string[] {
-  return value
+const MEMBER_STATES = EU_MEMBER_STATES.join("|");
+/** `paesi/<CC>/` or `paesi/<CC>.md` right after the origin, the site prefix and the language. */
+const COUNTRY_ROUTE = new RegExp(
+  `^((?:https?://[^/?#]+)?/?(?:[^/?#]+/)?(?:en/)?paesi/)(?:${MEMBER_STATES})(?=\\.md$|/|$)`,
+);
+
+/**
+ * An address without the country code of a country page: there `DK` is the ISO
+ * code of Denmark, not a record. Every other segment, the query and the
+ * fragment stay, so `/entities/DK/` or `/paesi/DK/#DK` still name the record.
+ */
+export const withoutCountryCode = (address: string) => address.replace(COUNTRY_ROUTE, "$1");
+
+/** Segments of an address that may name a record. */
+export function pathIds(value: string): string[] {
+  return withoutCountryCode(value)
     .split(/[/#?]/)
     .map((part) => part.replace(/(\.(it|en))?\.(json|md|html)$/, ""))
     .filter(Boolean);
