@@ -1,0 +1,35 @@
+{
+  "id": "G-0507",
+  "subject": "GB",
+  "predicate": "HA_AFFIDATO_CONTRATTO_PROGETTO_NYX_A",
+  "object": "ANDURIL_UK",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "commercial",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-100"
+  ],
+  "valid_from": "2026-12-10",
+  "valid_to": null,
+  "primary_url": "https://www.gov.uk/government/news/apache-drone-loyal-wingmen-to-be-delivered-by-anduril-uk-as-defence-signs-latest-uncrewed-contract",
+  "caveat": {
+    "it": "Contratto di sviluppo annunciato dal governo britannico per 27 milioni di sterline relativo ai velivoli autonomi del progetto NYX destinati ad affiancare gli elicotteri Apache."
+  },
+  "sources": [
+    "WEB-EXT-268",
+    "WEB-EXT-269"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-100; source-stated only, Lane A pending ANDURIL_UK release."
+    ]
+  },
+  "provenance": []
+}

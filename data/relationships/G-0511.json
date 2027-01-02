@@ -1,0 +1,35 @@
+{
+  "id": "G-0511",
+  "subject": "RO",
+  "predicate": "HA_ATTRIBUITO_TENTATIVI_SABOTAGGIO_A",
+  "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_BY_AUTHORITY",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "hybrid",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-060"
+  ],
+  "valid_from": "2026-12-17",
+  "valid_to": null,
+  "primary_url": "https://www.sri.ro/articole/comunicat-de-presa-17-12-2026.html",
+  "caveat": {
+    "it": "Attribuzione istituzionale del Serviciul Român de Informații (SRI) del 17 dicembre 2026 relativa a tentativi di sabotaggio sventati contro obiettivi militari, industriali ed energetici; valutazione di intelligence distinta da un accertamento giudiziario definitivo."
+  },
+  "sources": [
+    "WEB-EXT-177",
+    "WEB-EXT-178"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-060 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}
