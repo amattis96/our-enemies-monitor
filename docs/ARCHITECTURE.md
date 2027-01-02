@@ -651,6 +651,15 @@ Markdown natively. `data/` keeps its one-JSON-record-per-file contract, and
   `src/pipeline/figures.ts` and drawn as SVG at build time by `src/site/figures.ts` in
   three widths, with a table and a CSV. Dossiers only.
 
+### Podcast sources
+
+`pnpm export:podcast [dir]` (`src/cli/export-podcast.ts`, `src/site/podcast.ts`,
+default `podcast-export/`) merges the articles returned by the publication gate
+into `oem-inchieste.{it,en}.md` and `oem-politiche.{it,en}.md`. Demo fixtures
+and reference lists are left out. `.github/workflows/podcast-release.yml` runs
+it after a successful CI on `main` and replaces the assets of the `podcast`
+release; nothing is committed. Only the job without repository code can write.
+
 ### Not yet modeled (by design)
 
 Claims, evidence documents with snapshots/hashes, assessments and

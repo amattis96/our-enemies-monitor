@@ -58,6 +58,7 @@
     "check:readme": "node src/cli/check-readme.ts",
     "check:seo": "node src/cli/check-seo.ts",
     "backtest": "node src/cli/backtest.ts",
+    "export:podcast": "node src/cli/export-podcast.ts",
     "brief": "node src/cli/generate-brief.ts",
     "discovery:shadow": "node src/cli/discovery-shadow.ts",
     "discovery:queue": "node src/cli/discovery-queue.ts",

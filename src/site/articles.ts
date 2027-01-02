@@ -579,7 +579,7 @@ export const POLICY_TEXT = {
   },
 } as const;
 
-function policySections(policy: NonNullable<Article["policy"]>, lang: Language): string[] {
+export function policySections(policy: NonNullable<Article["policy"]>, lang: Language): string[] {
   const t = POLICY_TEXT[lang];
   return [
     `## ${t.summary}\n\n${policy.measures
