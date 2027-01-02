@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-584",
+  "type": "external_reference",
+  "title": {
+    "it": "Finnish Government (Valtioneuvosto) — Situation at Finland's eastern border"
+  },
+  "publisher": "Finnish Government (Valtioneuvosto)",
+  "files": [],
+  "urls": [
+    "https://valtioneuvosto.fi/en/situation-at-finlands-eastern-border"
+  ],
+  "receipts": [
+    {
+      "url": "https://valtioneuvosto.fi/en/situation-at-finlands-eastern-border",
+      "acquired_on": "2027-01-02",
+      "sha256": "2167a90ead29cb3af4e1b8e66f81c7fd605c6cfd63698cac438d5c8134d0aa29",
+      "size_bytes": 169520,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official Finnish Government overview page reopened HTTP 200 on valtioneuvosto.fi covering 2023-2024 border closures and instrumentalised migration.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0042 (previously single-source S03). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

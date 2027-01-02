@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-581",
+  "type": "external_reference",
+  "title": {
+    "it": "NATO CCDCOE — International Cyber Incidents: Legal Considerations (capitolo Georgia 2008)"
+  },
+  "publisher": "NATO Cooperative Cyber Defence Centre of Excellence (CCDCOE)",
+  "files": [],
+  "urls": [
+    "https://ccdcoe.org/library/publications/international-cyber-incidents-legal-considerations/"
+  ],
+  "receipts": [
+    {
+      "url": "https://ccdcoe.org/library/publications/international-cyber-incidents-legal-considerations/",
+      "acquired_on": "2027-01-02",
+      "sha256": "fcd835818294af74cd4886bfd33ba4415ff09afd2d3c12e7fa9b0a17d985cbdd",
+      "size_bytes": 69777,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Publication page reopened HTTP 200 on ccdcoe.org (2010 compendium including the 2008 Georgia cyberattacks legal analysis by Tikk, Kaska and Vihul).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0002 (previously single-source S03). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
