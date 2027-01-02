@@ -31,7 +31,8 @@
   "sources": [
     "S40",
     "WEB-EXT-264",
-    "WEB-EXT-265"
+    "WEB-EXT-265",
+    "WEB-EXT-507"
   ],
   "known_issues": [],
   "review": {
@@ -40,7 +41,8 @@
       "[ingest S40 OEM-20261227-401] OEM-20261227-401 (S40). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-01; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Resta il negoziato con il Parlamento. Non si tratta di un regolamento definitivo né di una licenza assegnata.",
-      "Sidecar note: DEC26-EVT-002. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-002. Targeted recovery only. No cutoff advancement.",
+      "[w1-events 2027-01-02] Linked independent corroborating source record WEB-EXT-507 (Space Law Journal, published 2026-12-05, updated 2026-12-18, HTTP 200 verified), confirming the 1 December 2026 EU Council general approach on 2 GHz mobile satellite services. No change to status, evidence level, dates, title or description."
     ]
   },
   "provenance": []

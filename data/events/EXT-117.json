@@ -33,7 +33,8 @@
     "S49",
     "WEB-EXT-445",
     "WEB-EXT-446",
-    "WEB-EXT-447"
+    "WEB-EXT-447",
+    "WEB-EXT-505"
   ],
   "known_issues": [],
   "review": {
@@ -43,7 +44,8 @@
       "New evidence published 2026-12-24; the date is that of the conduct.",
       "Contrary evidence and uncertainty: L'allineamento politico richiede attuazione nazionale nei singoli ordinamenti; nessuna nuova designazione individuale aggiunta in questo record.",
       "Sidecar note: Candidate only. Systematic coverage sweep 2026-12-04 to 2026-12-29 closing the 23-24 December gap.",
-      "[correction 2026-12-30] Event date moved from 2026-12-24 (press publication) to 2026-12-23 (date of the statement by the High Representative on behalf of the EU). This supersedes the date in the earlier note. Basis: search results for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/ and https://euagenda.eu/news/958754. Both pages returned HTTP 403 to the editor's client: the primary page must be read before any release."
+      "[correction 2026-12-30] Event date moved from 2026-12-24 (press publication) to 2026-12-23 (date of the statement by the High Representative on behalf of the EU). This supersedes the date in the earlier note. Basis: search results for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/ and https://euagenda.eu/news/958754. Both pages returned HTTP 403 to the editor's client: the primary page must be read before any release.",
+      "[w1-events 2027-01-02] Linked primary Council of the EU statement record WEB-EXT-505 (dated 2026-12-23, CFSP 2026/2747 alignment). Direct read still required via browser/web reader where automated HTTP clients receive 403. No change to status, evidence level, dates, title or description."
     ]
   },
   "provenance": []

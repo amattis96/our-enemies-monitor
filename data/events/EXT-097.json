@@ -31,7 +31,8 @@
   "sources": [
     "S39",
     "WEB-EXT-262",
-    "WEB-EXT-263"
+    "WEB-EXT-263",
+    "WEB-EXT-506"
   ],
   "known_issues": [],
   "review": {
@@ -40,7 +41,8 @@
       "[ingest S39 OEM-20261227-394] OEM-20261227-394 (S39). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-18; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Si data la comunicazione del 18, non la richiesta iniziale. Le due fonti UE descrivono lo stesso intervento. La presenza delle squadre non dimostra né sabotaggio né responsabilità esterne.",
-      "Sidecar note: DEC26-EVT-046. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-046. Targeted recovery only. No cutoff advancement.",
+      "[w1-events 2027-01-02] Linked independent corroborating source record WEB-EXT-506 (CorD Magazine, published 2026-12-23, HTTP 200 verified), confirming Serbia activated the EU Civil Protection Mechanism on 14 December 2026 and deployment of >80 experts from Italy, Romania and Slovenia. Note: EU Commission president statement reported on 17 December 2026 (e.g. Xinhua) vs 18 December 2026 EU web publication. No change to status, evidence level, dates, title or description."
     ]
   },
   "provenance": []
