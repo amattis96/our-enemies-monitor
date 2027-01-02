@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-729",
+  "type": "external_reference",
+  "title": {
+    "it": "Sénat (France) — Rapport d’enquête sur les influences étrangères malveillantes: compétiteurs émergents (Azerbaïdjan, Turquie, Iran) (R23-739, 2024)"
+  },
+  "publisher": "Sénat (France)",
+  "files": [],
+  "urls": [
+    "https://www.senat.fr/rap/r23-739-1/r23-739-18.html"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.senat.fr/rap/r23-739-1/r23-739-18.html",
+      "acquired_on": "2027-01-02",
+      "sha256": "f7a7617be70057fbdd886426d144bcb1db7a2d66e5e6db94379f51195763a4a5",
+      "size_bytes": 378635,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official French Senate inquiry report section (R23-739, tome 1, chapitre sur les compétiteurs émergents), reopened HTTP 200 on senat.fr.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H18 as primary parliamentary source on Azerbaijani campaigns targeting French Polynesia and New Caledonia and VIGINUM July 2023 detection. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

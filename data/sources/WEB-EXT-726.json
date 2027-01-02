@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-726",
+  "type": "external_reference",
+  "title": {
+    "it": "EU DisinfoLab — Disinformation landscape in France (V2, maggio 2025)"
+  },
+  "publisher": "EU DisinfoLab",
+  "files": [],
+  "urls": [
+    "https://www.disinfo.eu/wp-content/uploads/2025/05/20250519_Disinfo-landscape-in-France-V2-2.pdf"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.disinfo.eu/wp-content/uploads/2025/05/20250519_Disinfo-landscape-in-France-V2-2.pdf",
+      "acquired_on": "2027-01-02",
+      "sha256": "434c909f520863e87593eb2ba341038d8bba951e6515861b7eaeb340f1169680",
+      "size_bytes": 606430,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "EU DisinfoLab factsheet PDF (V2, dated 2025-05-19), reopened HTTP 200 on disinfo.eu.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H18: synthesizes foreign interference landscape in France including Russian networks and Azerbaijan/BIG. Reopened HTTP 200 on 2027-01-02; overlaps partly with VIGINUM WEB-EXT-354/355."
+    ]
+  },
+  "provenance": []
+}
