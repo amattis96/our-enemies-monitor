@@ -1,0 +1,50 @@
+{
+  "id": "EXT-140",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2023-12-03",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Italia: notifica formale di recesso dal Memorandum d'intesa sulla Via della Seta (BRI) con la Cina"
+  },
+  "description": {
+    "it": "Il 3 dicembre 2023 (notizia resa pubblica il 6 dicembre 2023) il governo italiano ha notificato formalmente alla Cina la decisione di non rinnovare il Memorandum d'intesa sulla Belt and Road Initiative (BRI) siglato nel marzo 2019, evitandone il rinnovo automatico previsto nel marzo 2024. L'Italia era l'unico Stato membro del G7 ad aver sottoscritto formalmente l'iniziativa."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Italia, Cina"
+  },
+  "places": [
+    "IT",
+    "CN"
+  ],
+  "evidence_note": {
+    "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: The Guardian e Al Jazeera (6 dicembre 2023)."
+  },
+  "evidence_level": "E2",
+  "publisher": "The Guardian",
+  "url": "https://www.theguardian.com/world/2023/dec/06/italy-to-withdraw-from-chinas-belt-and-road-initiative-say-sources",
+  "sources": [
+    "S54",
+    "WEB-EXT-913",
+    "WEB-EXT-914"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-110] OEM-20270102-110 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2023-12-06; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: AP News, CSIS e SCMP hanno restituito HTTP 403 ai client automatici; iai.it non era raggiungibile. Il testo integrale della nota diplomatica bilaterale non è stato pubblicato.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

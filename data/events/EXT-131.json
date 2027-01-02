@@ -1,0 +1,56 @@
+{
+  "id": "EXT-131",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2009-01-01",
+    "end": "2009-01-20",
+    "precision": "day"
+  },
+  "title": {
+    "it": "Crisi del gas Russia–Ucraina del gennaio 2009: interruzione dei transiti verso l'Europa"
+  },
+  "description": {
+    "it": "Tra il 1º e il 20 gennaio 2009 una disputa tariffaria e di debito tra Gazprom e Naftogaz portò alla sospensione delle forniture dirette di gas all'Ucraina (1º gennaio) e, dal 7 gennaio 2009, all'interruzione totale dei flussi di transito russi verso l'Europa attraverso il territorio ucraino, colpendo circa 18 Paesi europei tra cui Stati dei Balcani e dell'Europa centrale. L'11 gennaio 2009 la Commissione europea, la Russia e l'Ucraina concordarono i termini di riferimento per una missione internazionale di monitoraggio indipendente; i flussi ripresero il 20 gennaio 2009."
+  },
+  "category": null,
+  "themes": [
+    "energy",
+    "industry_dependencies",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Ucraina, Russia, Balcani, Europa centrale e sud-orientale"
+  },
+  "places": [
+    "UA",
+    "RU",
+    "BG",
+    "RS",
+    "BA",
+    "SK",
+    "HU"
+  ],
+  "evidence_note": {
+    "it": "Comunicato ufficiale della Commissione europea IP/09/33 (HTTP 200) e studio FEEM (HTTP 200) verificati il 2 gennaio 2027."
+  },
+  "evidence_level": "E1",
+  "publisher": "European Commission",
+  "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_09_33",
+  "sources": [
+    "S54",
+    "WEB-EXT-891",
+    "WEB-EXT-892"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-101] OEM-20270102-101 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2009-01-11; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il documento SEC(2009) 977 su EUR-Lex non è stato letto direttamente (sfida WAF HTTP 202). La scheda documenta l'interruzione tecnica dei flussi e la mediazione europea senza attribuire in sede giuridica la responsabilità esclusiva della disputa commerciale.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

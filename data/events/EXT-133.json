@@ -1,0 +1,51 @@
+{
+  "id": "EXT-133",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2016-08-10",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Grecia: perfezionamento della cessione del 51% del porto del Pireo a COSCO Shipping"
+  },
+  "description": {
+    "it": "Il 10 agosto 2016 è stato perfezionato il trasferimento del 51% del capitale della Piraeus Port Authority (PPA) al gruppo statale cinese COSCO Shipping da parte del fondo greco per le privatizzazioni (HRADF), a seguito dell'accordo di compravendita firmato l'8 aprile 2016. L'operazione, del valore iniziale di 280,5 milioni di euro con impegni di investimento obbligatori e opzione su un ulteriore 16%, ha conferito il controllo maggioritario di uno dei principali hub portuali del Mediterraneo orientale."
+  },
+  "category": null,
+  "themes": [
+    "industry_dependencies",
+    "infrastructure_space",
+    "geopolitics_diplomacy"
+  ],
+  "geography": {
+    "it": "Pireo, Grecia"
+  },
+  "places": [
+    "GR",
+    "CN"
+  ],
+  "evidence_note": {
+    "it": "Scheda ufficiale del fondo pubblico greco Growthfund/HRADF (HTTP 200) e comunicato COSCO Shipping (HTTP 200) verificati il 2 gennaio 2027."
+  },
+  "evidence_level": "E1",
+  "publisher": "Growthfund / HRADF",
+  "url": "https://growthfund.gr/en/project/piraeus-port-authority-s-a-ppa/",
+  "sources": [
+    "S54",
+    "WEB-EXT-896",
+    "WEB-EXT-897"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-103] OEM-20270102-103 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2016-08-10; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Si tratta di un'operazione societaria di privatizzazione legale e pubblica: non implica condotte illecite, ma rappresenta un precedente rilevante in tema di dipendenze infrastrutturali strategiche.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

@@ -1,0 +1,53 @@
+{
+  "id": "EXT-135",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2019-11-11",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: istituzione del regime sanzionatorio per le perforazioni non autorizzate nel Mediterraneo orientale"
+  },
+  "description": {
+    "it": "L'11 novembre 2019 il Consiglio dell'Unione europea ha adottato la Decisione (PESC) 2019/1894 (con il collegato Regolamento (UE) 2019/1890), istituendo un quadro giuridico di misure restrittive mirate in risposta alle attività di esplorazione e perforazione di idrocarburi della Turchia non autorizzate dalla Repubblica di Cipro nel Mediterraneo orientale."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "energy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Cipro, Mediterraneo orientale, Unione europea"
+  },
+  "places": [
+    "CY",
+    "GR",
+    "TR"
+  ],
+  "evidence_note": {
+    "it": "Riferimento normativo EUR-Lex (HTTP 202 WAF), PubAffairs Bruxelles (HTTP 200) e Sanctions.com (HTTP 200) verificati il 2 gennaio 2027."
+  },
+  "evidence_level": "E1",
+  "publisher": "PubAffairs Bruxelles",
+  "url": "https://www.pubaffairsbruxelles.eu/eu-institution-news/declaration-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-third-countries-concerning-restrictive-measures-in-view-of-turkeys-unauthorised-drilling-activities-in-t/",
+  "sources": [
+    "S54",
+    "WEB-EXT-900",
+    "WEB-EXT-901",
+    "WEB-EXT-902"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-105] OEM-20270102-105 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2019-11-11; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: EUR-Lex ha restituito una sfida WAF (HTTP 202) e consilium.europa.eu HTTP 403 ai client automatici. La decisione del 2019 ha istituito la cornice giuridica del regime senza disporre contestualmente designazioni immediate.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

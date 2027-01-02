@@ -1,0 +1,52 @@
+{
+  "id": "EXT-136",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2020-07-30",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: prime sanzioni informatiche della storia dell'Unione europea (Decisione PESC 2020/1127)"
+  },
+  "description": {
+    "it": "Il 30 luglio 2020 il Consiglio dell'Unione europea ha adottato la Decisione (PESC) 2020/1127, imponendo per la prima volta misure restrittive nell'ambito del regime orizzontale per la risposta agli attacchi informatici (Decisione PESC 2019/797). Le sanzioni hanno interessato sei persone fisiche e tre entità in relazione a campagne tra cui WannaCry, NotPetya, Cloud Hopper e il tentativo di attacco contro l'OPCW a L'Aia."
+  },
+  "category": null,
+  "themes": [
+    "finance_sanctions",
+    "cyber",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Unione europea, Paesi Bassi"
+  },
+  "places": [
+    "NL"
+  ],
+  "evidence_note": {
+    "it": "Riferimento normativo EUR-Lex (HTTP 202 WAF), European Law Blog (HTTP 200) e The Brussels Times (HTTP 200) verificati il 2 gennaio 2027."
+  },
+  "evidence_level": "E1",
+  "publisher": "The Brussels Times",
+  "url": "https://www.brusselstimes.com/124255/eu-imposes-first-ever-sanctions-against-cyber-attacks",
+  "sources": [
+    "S54",
+    "WEB-EXT-903",
+    "WEB-EXT-904",
+    "WEB-EXT-905"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-106] OEM-20270102-106 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2020-07-30; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: EUR-Lex ha restituito sfida WAF (HTTP 202) ai client automatici. Nel rispetto di PERSON_GUARD non vengono elencati i nomi delle persone fisiche designate; la misura è una risposta sanzionatoria successiva a incidenti già presenti nel corpus (TL-0013, TL-0018).",
+      "Context only, not a duplicate or causal link: TL-0013, TL-0018.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). PERSON_GUARD respected: institutional act only, no individual names. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

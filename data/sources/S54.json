@@ -1,0 +1,21 @@
+{
+  "id": "S54",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_54 | Recupero storico selettivo (2007–2025) | 2027-01-02"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_54_Recupero_Storico_2007-2025.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54] Incremental source (coverage 2007-01-01–2025-12-31, created 2027-01-02, baseline S53, commit 536e0d7a29b15412ba9d4ed55797a679c83551fe), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 10 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}

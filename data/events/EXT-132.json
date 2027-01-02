@@ -1,0 +1,51 @@
+{
+  "id": "EXT-132",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2012-07-18",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Bulgaria: attentato all'aeroporto di Burgas e successiva attribuzione istituzionale"
+  },
+  "description": {
+    "it": "Il 18 luglio 2012 un attentato suicida contro un autobus all'aeroporto di Burgas (Sarafovo), in Bulgaria, uccise cinque turisti israeliani e l'autista bulgaro, ferendo oltre 30 persone. Il 5 febbraio 2013 il governo bulgaro annunciò formalmente che l'indagine aveva raccolto elementi sul coinvolgimento di membri dell'ala militare di Hezbollah; nel luglio 2013 l'UE inserì l'ala militare dell'organizzazione nella lista terroristica europea. Nel settembre 2020 un tribunale specializzato bulgaro condannò in contumacia due complici all'ergastolo."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "justice",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Burgas, Bulgaria"
+  },
+  "places": [
+    "BG"
+  ],
+  "evidence_note": {
+    "it": "Tre resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: The Guardian (5 febbraio 2013), Al Jazeera (20 febbraio 2013 e 21 settembre 2020)."
+  },
+  "evidence_level": "E2",
+  "publisher": "The Guardian",
+  "url": "https://www.theguardian.com/world/2013/feb/05/bulgaria-hezbollah-bus-bomb-attack",
+  "sources": [
+    "S54",
+    "WEB-EXT-893",
+    "WEB-EXT-894",
+    "WEB-EXT-895"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-102] OEM-20270102-102 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2013-02-05; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Hezbollah e l'Iran hanno negato ogni coinvolgimento. Nel rispetto di PERSON_GUARD non vengono inseriti nomi o dati personali di singoli imputati.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). PERSON_GUARD respected: no personal data of natural persons. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

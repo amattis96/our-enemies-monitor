@@ -1,0 +1,49 @@
+{
+  "id": "EXT-139",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2022-10-08",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Germania: sabotaggio coordinato dei cavi GSM-R della rete ferroviaria Deutsche Bahn"
+  },
+  "description": {
+    "it": "L'8 ottobre 2022 il traffico ferroviario nel nord della Germania (Bassa Sassonia, Brema, Amburgo e Schleswig-Holstein) è stato interrotto per circa tre ore in seguito al taglio deliberato e simultaneo di cavi in fibra ottica della rete digitale GSM-R di Deutsche Bahn in due località distinte (Herne e Berlino-Karow), neutralizzando sia la linea primaria sia la ridondanza. La Procura federale generale tedesca ha assunto le indagini."
+  },
+  "category": null,
+  "themes": [
+    "hybrid_sabotage",
+    "infrastructure_space"
+  ],
+  "geography": {
+    "it": "Germania settentrionale, Herne, Berlino"
+  },
+  "places": [
+    "DE"
+  ],
+  "evidence_note": {
+    "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: Al Jazeera e RFE/RL (8 ottobre 2022)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Al Jazeera",
+  "url": "https://www.aljazeera.com/news/2022/10/8/sabotage-to-blame-for-major-german-rail-disruption-db",
+  "sources": [
+    "S54",
+    "WEB-EXT-911",
+    "WEB-EXT-912"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-109] OEM-20270102-109 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2022-10-08; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Non risultano esecutori, mandanti o moventi accertati pubblicamente nelle fonti verificate.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

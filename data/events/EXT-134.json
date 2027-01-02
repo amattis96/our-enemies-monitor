@@ -1,0 +1,51 @@
+{
+  "id": "EXT-134",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2018-07-11",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Grecia: espulsione di due diplomatici russi e divieto d'ingresso ad altri due durante il negoziato di Prespa"
+  },
+  "description": {
+    "it": "L'11 luglio 2018 le autorità greche hanno disposto l'espulsione di due diplomatici russi e il divieto d'ingresso per altri due funzionari, accusandoli di interferenze negli affari interni della Grecia e di azioni volte a ostacolare l'Accordo di Prespa firmato il 17 giugno 2018 tra Grecia ed ex Repubblica iugoslava di Macedonia (poi Macedonia del Nord)."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "elections_influence"
+  ],
+  "geography": {
+    "it": "Grecia, Macedonia del Nord"
+  },
+  "places": [
+    "GR",
+    "MK",
+    "RU"
+  ],
+  "evidence_note": {
+    "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: The Guardian e RFE/RL (11 luglio 2018)."
+  },
+  "evidence_level": "E2",
+  "publisher": "The Guardian",
+  "url": "https://www.theguardian.com/world/2018/jul/11/greece-to-expel-russian-diplomats-over-alleged-macedonia-interference",
+  "sources": [
+    "S54",
+    "WEB-EXT-898",
+    "WEB-EXT-899"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-104] OEM-20270102-104 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2018-07-11; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il Ministero degli Esteri russo ha respinto le accuse. Si tratta di un'attribuzione statale e di misure diplomatiche prive di accertamento giudiziario pubblico.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). PERSON_GUARD respected: diplomatic expulsions only, no individual names. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

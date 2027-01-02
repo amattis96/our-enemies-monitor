@@ -1,0 +1,50 @@
+{
+  "id": "EXT-138",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2022-01-07",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Norvegia / Artico: interruzione di un cavo sottomarino in fibra ottica delle isole Svalbard"
+  },
+  "description": {
+    "it": "Il 7 gennaio 2022, alle ore 04:10 CET, uno dei due cavi sottomarini in fibra ottica del sistema Svalbard Undersea Cable System (operato da Space Norway) ha subito un'interruzione in mare aperto. Il secondo cavo ha continuato a funzionare garantendo la continuità minima delle comunicazioni e dei servizi di downlink satellitare polare fino al ripristino della ridondanza."
+  },
+  "category": null,
+  "themes": [
+    "infrastructure_space",
+    "hybrid_sabotage"
+  ],
+  "geography": {
+    "it": "Isole Svalbard, Norvegia"
+  },
+  "places": [
+    "NO"
+  ],
+  "evidence_note": {
+    "it": "Comunicato ufficiale Space Norway (HTTP 200) e Policy Brief 1/2023 NUPI (PDF HTTP 200) verificati il 2 gennaio 2027."
+  },
+  "evidence_level": "E2",
+  "publisher": "Space Norway",
+  "url": "https://spacenorway.com/news/redundancy-on-primary-telecom-connection-to-svalbard-restored/",
+  "sources": [
+    "S54",
+    "WEB-EXT-909",
+    "WEB-EXT-910"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-108] OEM-20270102-108 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2022-01-07; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Le indagini non hanno accertato una causa dolosa né identificato pubblicamente responsabili dell'interruzione.",
+      "Context only, not a duplicate or causal link: TL-0096.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). Distinct from TL-0096 (2026 GUGI). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
