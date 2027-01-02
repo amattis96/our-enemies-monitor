@@ -2504,7 +2504,7 @@
       "status": "closed"
     },
     "pr:390": {
-      "head": "23bf18a8762b99e376c526aa1040faf5a5c1e25f",
+      "head": "537677fad0bae0bf8ba9ee33d984a5230eb1690a",
       "severity": "pending",
       "since": 1798907810,
       "status": "review_or_merge"
@@ -6578,12 +6578,9 @@
       "status": "superseded"
     },
     "sync:390:c9764a0b4eaa073aef139b76496bdcfc7ab8037d:23bf18a8762b99e376c526aa1040faf5a5c1e25f": {
-      "behind": 4,
-      "head": "23bf18a8762b99e376c526aa1040faf5a5c1e25f",
-      "pr": 390,
-      "severity": "pending",
-      "since": 1798912032,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798912287,
+      "status": "superseded"
     },
     "sync:393:0f4f91333cbe7a47b94a36aa7f47ab51b6209a34:b21ed0207ebf23dec95bed04893646e634e42171": {
       "severity": "ok",
@@ -6807,12 +6804,6 @@
         "item": "pr:393",
         "reason": "",
         "status": "review_or_merge"
-      },
-      {
-        "hours": 0,
-        "item": "sync:390:c9764a0b4eaa073aef139b76496bdcfc7ab8037d:23bf18a8762b99e376c526aa1040faf5a5c1e25f",
-        "reason": "",
-        "status": "behind"
       },
       {
         "hours": 0,
