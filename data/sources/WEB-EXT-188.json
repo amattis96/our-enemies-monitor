@@ -9,13 +9,17 @@
   "urls": [
     "https://www.bankier.pl/wiadomosc/zasadzka-abw-udaremnila-zamach-w-gdansku-zwerbowani-przez-gru-polacy-aresztowani-9242966.html"
   ],
+  "editorial_group": "pap",
   "cited_in": [
     "S30"
   ],
+  "origin_type": "wire",
+  "genealogy_basis": "Publisher attribution \"PAP, via Bankier.pl\" (publishers.v1.json reprise_of, kind=wire_syndication): Polish Press Agency (PAP, state-owned) wire syndicated by Bankier.pl; single PAP root.",
   "review": {
     "status": "needs_review",
     "notes": [
-      "[ingest S30 R04] S30 reference R04, published 2026-12-21."
+      "[ingest S30 R04] S30 reference R04, published 2026-12-21.",
+      "[c2-w3-sources 2027-01-02] Syndicated PAP wire via Bankier.pl (HTTP 403 WAF on HEAD probe, not treated as 404); editorial_group=pap."
     ]
   },
   "provenance": []
