@@ -1,0 +1,49 @@
+{
+  "id": "X-017",
+  "sector": {
+    "it": "Cloud computing europeo (hyperscaler USA vs provider UE)"
+  },
+  "indicator": {
+    "it": "Circa 70% del mercato cloud europeo in capo a AWS, Microsoft e Google; circa 15% ai provider locali UE"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Quota congiunta dei tre hyperscaler USA (AWS, Microsoft, Google) nel mercato cloud europeo"
+      },
+      "value": 70,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": null
+    },
+    {
+      "label": {
+        "it": "Quota aggregata dei provider cloud locali europei"
+      },
+      "value": 15,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": null
+    }
+  ],
+  "scope": {
+    "it": "Quota di mercato regionale europeo (IaaS, PaaS e hosted private cloud, Synergy Research Group). Distingue quota di mercato da dipendenza operativa, sostituibilità (lock-in tecnico e costi di migrazione rilevati dalla Commissione UE nel DMA dell'8 dicembre 2026) e giurisdizione extra-UE."
+  },
+  "consequence": {
+    "it": "Concentrazione strutturale su tre operatori USA; l'8 dicembre 2026 la Commissione UE ha designato AWS e Microsoft Azure come gatekeeper DMA con scadenza di adeguamento a sei mesi"
+  },
+  "status": "observed",
+  "sources": [
+    "WEB-EXT-626",
+    "WEB-EXT-624"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] New measurable exposure from Synergy Research Group (70% US hyperscalers vs 15% European local providers) and EC DG CONNECT DMA designation of AWS and Azure (8 Dec 2026)."
+    ]
+  },
+  "provenance": []
+}

@@ -1,0 +1,774 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S54",
+    "file": "sources/incremental/Fonte_54_Recupero_Storico_2007-2025.md",
+    "title": {
+      "it": "Fonte_54 | Recupero storico selettivo (2007–2025) | 2027-01-02"
+    },
+    "created_at": "2027-01-02",
+    "coverage": {
+      "start": "2007-01-01",
+      "end": "2025-12-31"
+    },
+    "exhaustive_cutoff": "2026-12-29",
+    "baseline_source": "S53",
+    "repository_commit": "536e0d7a29b15412ba9d4ed55797a679c83551fe"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Statement on the agreement for monitoring gas transit to the EU (IP/09/33)"
+      },
+      "publisher": "European Commission",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_09_33",
+      "published": "2009-01-11"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Russia-Ukraine-Europe Gas Crisis of January 2009: Causes, Lessons Learned and Strategies for Europe"
+      },
+      "publisher": "FEEM",
+      "url": "https://www.feem.it/en/publications/russia-ukraine-europe-gas-crisis-of-january-2009-causes-lessons-learned-and-strategies-for-europe/",
+      "published": "2009"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Bulgaria blames Hezbollah for Burgas bus bomb attack"
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2013/feb/05/bulgaria-hezbollah-bus-bomb-attack",
+      "published": "2013-02-05"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "Bulgaria's Hezbollah hypothesis and the EU terror list"
+      },
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/opinions/2013/2/20/bulgarias-hezbollah-hypothesis-and-the-eu-terror-list",
+      "published": "2013-02-20"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "Two sentenced over Bulgaria bus bombing blamed on Hezbollah"
+      },
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2020/9/21/two-sentenced-over-bulgaria-bus-bombing-blamed-on-hezbollah",
+      "published": "2020-09-21"
+    },
+    {
+      "key": "R06",
+      "title": {
+        "it": "Piraeus Port Authority S.A. (PPA)"
+      },
+      "publisher": "Growthfund / HRADF",
+      "url": "https://growthfund.gr/en/project/piraeus-port-authority-s-a-ppa/",
+      "published": "2016-08-10"
+    },
+    {
+      "key": "R07",
+      "title": {
+        "it": "Transaction of 51% stake in Piraeus Port Authority"
+      },
+      "publisher": "COSCO Shipping",
+      "url": "https://bulker.coscoshipping.com/col10718/art/2016/art_10718_82350.html",
+      "published": "2016"
+    },
+    {
+      "key": "R08",
+      "title": {
+        "it": "Greece to expel Russian diplomats over alleged Macedonia interference"
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2018/jul/11/greece-to-expel-russian-diplomats-over-alleged-macedonia-interference",
+      "published": "2018-07-11"
+    },
+    {
+      "key": "R09",
+      "title": {
+        "it": "Greece Moves To Expel, Ban Russian Diplomats"
+      },
+      "publisher": "RFE/RL",
+      "url": "https://www.rferl.org/a/greece-moves-to-expel-ban-russian-diplomats/29359808.html",
+      "published": "2018-07-11"
+    },
+    {
+      "key": "R10",
+      "title": {
+        "it": "Council Decision (CFSP) 2019/1894"
+      },
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/dec/2019/1894/2023-11-11/eng",
+      "published": "2019-11-11"
+    },
+    {
+      "key": "R11",
+      "title": {
+        "it": "Declaration by the High Representative on restrictive measures in view of Turkey's unauthorised drilling activities"
+      },
+      "publisher": "PubAffairs Bruxelles",
+      "url": "https://www.pubaffairsbruxelles.eu/eu-institution-news/declaration-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-third-countries-concerning-restrictive-measures-in-view-of-turkeys-unauthorised-drilling-activities-in-t/",
+      "published": "2019"
+    },
+    {
+      "key": "R12",
+      "title": {
+        "it": "EU extends sanctions over Turkiye drilling for another year"
+      },
+      "publisher": "Sanctions.com",
+      "url": "https://sanctions.com/articles/eu-extends-sanctions-over-turkiye-drilling-for-another-year",
+      "published": "2024"
+    },
+    {
+      "key": "R13",
+      "title": {
+        "it": "Council Decision (CFSP) 2020/1127"
+      },
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/dec/2020/1127/oj/eng",
+      "published": "2020-07-30"
+    },
+    {
+      "key": "R14",
+      "title": {
+        "it": "EU sanctions against cyber-attacks imposed and defense rights"
+      },
+      "publisher": "European Law Blog",
+      "url": "https://europeanlawblog.eu/eu-sanctions-against-cyber-attacks-imposed-and-defense-rights-wanna-cry/",
+      "published": "2020"
+    },
+    {
+      "key": "R15",
+      "title": {
+        "it": "EU imposes first-ever sanctions against cyber-attacks"
+      },
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/124255/eu-imposes-first-ever-sanctions-against-cyber-attacks",
+      "published": "2020-07-30"
+    },
+    {
+      "key": "R16",
+      "title": {
+        "it": "Cyberattack on the Storting"
+      },
+      "publisher": "Stortinget",
+      "url": "https://www.stortinget.no/en/In-English/About-the-Storting/News-archive/Front-page-news/2020-2021/new-cyberattack-on-the-storting/",
+      "published": "2020"
+    },
+    {
+      "key": "R17",
+      "title": {
+        "it": "Claims Russia Was Behind Cyber Attack Against the Norwegian Parliament"
+      },
+      "publisher": "High North News",
+      "url": "https://en.highnorthnews.com/politics/claims-russia-was-behind-cyber-attack-against-the-norwegian-parliament/117009",
+      "published": "2020-10-13"
+    },
+    {
+      "key": "R18",
+      "title": {
+        "it": "Norway says Russian hacking group APT28 is behind August 2020 parliament hack"
+      },
+      "publisher": "ZDNet",
+      "url": "https://www.zdnet.com/article/norway-says-russian-hacking-group-apt28-is-behind-august-2020-parliament-hack/",
+      "published": "2020-12-08"
+    },
+    {
+      "key": "R19",
+      "title": {
+        "it": "Redundancy on primary telecom connection to Svalbard restored"
+      },
+      "publisher": "Space Norway",
+      "url": "https://spacenorway.com/news/redundancy-on-primary-telecom-connection-to-svalbard-restored/",
+      "published": "2022"
+    },
+    {
+      "key": "R20",
+      "title": {
+        "it": "NUPI Policy Brief 1/2023: Undersea cables and Svalbard"
+      },
+      "publisher": "NUPI",
+      "url": "https://www.nupi.no/en/content/download/26372/1115340/NUPI_Policy_Brief_1_23_Schia_Gjesvik_R%C3%B8dningen-FERDIG.pdf?version=8",
+      "published": "2023"
+    },
+    {
+      "key": "R21",
+      "title": {
+        "it": "Sabotage to blame for major German rail disruption: DB"
+      },
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2022/10/8/sabotage-to-blame-for-major-german-rail-disruption-db",
+      "published": "2022-10-08"
+    },
+    {
+      "key": "R22",
+      "title": {
+        "it": "German Rail Operator Blames Sabotage For Train Stoppage"
+      },
+      "publisher": "RFE/RL",
+      "url": "https://www.rferl.org/a/german-rail-operator-blames-sabotage-train-stoppage/32071278.html",
+      "published": "2022-10-08"
+    },
+    {
+      "key": "R23",
+      "title": {
+        "it": "Italy to withdraw from China's Belt and Road Initiative, say sources"
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2023/dec/06/italy-to-withdraw-from-chinas-belt-and-road-initiative-say-sources",
+      "published": "2023-12-06"
+    },
+    {
+      "key": "R24",
+      "title": {
+        "it": "Italy leaving China's Belt and Road Initiative: Reports"
+      },
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2023/12/6/italy-leaving-chinas-belt-and-road-initiative-reports",
+      "published": "2023-12-06"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-101",
+      "item": "OEM-20270102-101",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Crisi del gas Russia–Ucraina del gennaio 2009: interruzione dei transiti verso l'Europa"
+      },
+      "description": {
+        "it": "Tra il 1º e il 20 gennaio 2009 una disputa tariffaria e di debito tra Gazprom e Naftogaz portò alla sospensione delle forniture dirette di gas all'Ucraina (1º gennaio) e, dal 7 gennaio 2009, all'interruzione totale dei flussi di transito russi verso l'Europa attraverso il territorio ucraino, colpendo circa 18 Paesi europei tra cui Stati dei Balcani e dell'Europa centrale. L'11 gennaio 2009 la Commissione europea, la Russia e l'Ucraina concordarono i termini di riferimento per una missione internazionale di monitoraggio indipendente; i flussi ripresero il 20 gennaio 2009."
+      },
+      "date": {
+        "start": "2009-01-01",
+        "end": "2009-01-20",
+        "precision": "day"
+      },
+      "published": "2009-01-11",
+      "themes": [
+        "energy",
+        "industry_dependencies",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Ucraina, Russia, Balcani, Europa centrale e sud-orientale"
+      },
+      "places": [
+        "UA",
+        "RU",
+        "BG",
+        "RS",
+        "BA",
+        "SK",
+        "HU"
+      ],
+      "evidence_note": {
+        "it": "Comunicato ufficiale della Commissione europea IP/09/33 (HTTP 200) e studio FEEM (HTTP 200) verificati il 2 gennaio 2027."
+      },
+      "publisher": "European Commission",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_09_33",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il documento SEC(2009) 977 su EUR-Lex non è stato letto direttamente (sfida WAF HTTP 202). La scheda documenta l'interruzione tecnica dei flussi e la mediazione europea senza attribuire in sede giuridica la responsabilità esclusiva della disputa commerciale."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-102",
+      "item": "OEM-20270102-102",
+      "sources": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). PERSON_GUARD respected: no personal data of natural persons. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Bulgaria: attentato all'aeroporto di Burgas e successiva attribuzione istituzionale"
+      },
+      "description": {
+        "it": "Il 18 luglio 2012 un attentato suicida contro un autobus all'aeroporto di Burgas (Sarafovo), in Bulgaria, uccise cinque turisti israeliani e l'autista bulgaro, ferendo oltre 30 persone. Il 5 febbraio 2013 il governo bulgaro annunciò formalmente che l'indagine aveva raccolto elementi sul coinvolgimento di membri dell'ala militare di Hezbollah; nel luglio 2013 l'UE inserì l'ala militare dell'organizzazione nella lista terroristica europea. Nel settembre 2020 un tribunale specializzato bulgaro condannò in contumacia due complici all'ergastolo."
+      },
+      "date": {
+        "start": "2012-07-18",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2013-02-05",
+      "themes": [
+        "hybrid_sabotage",
+        "justice",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Burgas, Bulgaria"
+      },
+      "places": [
+        "BG"
+      ],
+      "evidence_note": {
+        "it": "Tre resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: The Guardian (5 febbraio 2013), Al Jazeera (20 febbraio 2013 e 21 settembre 2020)."
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2013/feb/05/bulgaria-hezbollah-bus-bomb-attack",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Hezbollah e l'Iran hanno negato ogni coinvolgimento. Nel rispetto di PERSON_GUARD non vengono inseriti nomi o dati personali di singoli imputati."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-103",
+      "item": "OEM-20270102-103",
+      "sources": [
+        "R06",
+        "R07"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Grecia: perfezionamento della cessione del 51% del porto del Pireo a COSCO Shipping"
+      },
+      "description": {
+        "it": "Il 10 agosto 2016 è stato perfezionato il trasferimento del 51% del capitale della Piraeus Port Authority (PPA) al gruppo statale cinese COSCO Shipping da parte del fondo greco per le privatizzazioni (HRADF), a seguito dell'accordo di compravendita firmato l'8 aprile 2016. L'operazione, del valore iniziale di 280,5 milioni di euro con impegni di investimento obbligatori e opzione su un ulteriore 16%, ha conferito il controllo maggioritario di uno dei principali hub portuali del Mediterraneo orientale."
+      },
+      "date": {
+        "start": "2016-08-10",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2016-08-10",
+      "themes": [
+        "industry_dependencies",
+        "infrastructure_space",
+        "geopolitics_diplomacy"
+      ],
+      "geography": {
+        "it": "Pireo, Grecia"
+      },
+      "places": [
+        "GR",
+        "CN"
+      ],
+      "evidence_note": {
+        "it": "Scheda ufficiale del fondo pubblico greco Growthfund/HRADF (HTTP 200) e comunicato COSCO Shipping (HTTP 200) verificati il 2 gennaio 2027."
+      },
+      "publisher": "Growthfund / HRADF",
+      "url": "https://growthfund.gr/en/project/piraeus-port-authority-s-a-ppa/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si tratta di un'operazione societaria di privatizzazione legale e pubblica: non implica condotte illecite, ma rappresenta un precedente rilevante in tema di dipendenze infrastrutturali strategiche."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-104",
+      "item": "OEM-20270102-104",
+      "sources": [
+        "R08",
+        "R09"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). PERSON_GUARD respected: diplomatic expulsions only, no individual names. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Grecia: espulsione di due diplomatici russi e divieto d'ingresso ad altri due durante il negoziato di Prespa"
+      },
+      "description": {
+        "it": "L'11 luglio 2018 le autorità greche hanno disposto l'espulsione di due diplomatici russi e il divieto d'ingresso per altri due funzionari, accusandoli di interferenze negli affari interni della Grecia e di azioni volte a ostacolare l'Accordo di Prespa firmato il 17 giugno 2018 tra Grecia ed ex Repubblica iugoslava di Macedonia (poi Macedonia del Nord)."
+      },
+      "date": {
+        "start": "2018-07-11",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2018-07-11",
+      "themes": [
+        "geopolitics_diplomacy",
+        "elections_influence"
+      ],
+      "geography": {
+        "it": "Grecia, Macedonia del Nord"
+      },
+      "places": [
+        "GR",
+        "MK",
+        "RU"
+      ],
+      "evidence_note": {
+        "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: The Guardian e RFE/RL (11 luglio 2018)."
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2018/jul/11/greece-to-expel-russian-diplomats-over-alleged-macedonia-interference",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il Ministero degli Esteri russo ha respinto le accuse. Si tratta di un'attribuzione statale e di misure diplomatiche prive di accertamento giudiziario pubblico."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-105",
+      "item": "OEM-20270102-105",
+      "sources": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "UE: istituzione del regime sanzionatorio per le perforazioni non autorizzate nel Mediterraneo orientale"
+      },
+      "description": {
+        "it": "L'11 novembre 2019 il Consiglio dell'Unione europea ha adottato la Decisione (PESC) 2019/1894 (con il collegato Regolamento (UE) 2019/1890), istituendo un quadro giuridico di misure restrittive mirate in risposta alle attività di esplorazione e perforazione di idrocarburi della Turchia non autorizzate dalla Repubblica di Cipro nel Mediterraneo orientale."
+      },
+      "date": {
+        "start": "2019-11-11",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2019-11-11",
+      "themes": [
+        "finance_sanctions",
+        "energy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Cipro, Mediterraneo orientale, Unione europea"
+      },
+      "places": [
+        "CY",
+        "GR",
+        "TR"
+      ],
+      "evidence_note": {
+        "it": "Riferimento normativo EUR-Lex (HTTP 202 WAF), PubAffairs Bruxelles (HTTP 200) e Sanctions.com (HTTP 200) verificati il 2 gennaio 2027."
+      },
+      "publisher": "PubAffairs Bruxelles",
+      "url": "https://www.pubaffairsbruxelles.eu/eu-institution-news/declaration-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-third-countries-concerning-restrictive-measures-in-view-of-turkeys-unauthorised-drilling-activities-in-t/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "EUR-Lex ha restituito una sfida WAF (HTTP 202) e consilium.europa.eu HTTP 403 ai client automatici. La decisione del 2019 ha istituito la cornice giuridica del regime senza disporre contestualmente designazioni immediate."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-106",
+      "item": "OEM-20270102-106",
+      "sources": [
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). PERSON_GUARD respected: institutional act only, no individual names. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E1",
+      "title": {
+        "it": "UE: prime sanzioni informatiche della storia dell'Unione europea (Decisione PESC 2020/1127)"
+      },
+      "description": {
+        "it": "Il 30 luglio 2020 il Consiglio dell'Unione europea ha adottato la Decisione (PESC) 2020/1127, imponendo per la prima volta misure restrittive nell'ambito del regime orizzontale per la risposta agli attacchi informatici (Decisione PESC 2019/797). Le sanzioni hanno interessato sei persone fisiche e tre entità in relazione a campagne tra cui WannaCry, NotPetya, Cloud Hopper e il tentativo di attacco contro l'OPCW a L'Aia."
+      },
+      "date": {
+        "start": "2020-07-30",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2020-07-30",
+      "themes": [
+        "finance_sanctions",
+        "cyber",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Unione europea, Paesi Bassi"
+      },
+      "places": [
+        "NL"
+      ],
+      "evidence_note": {
+        "it": "Riferimento normativo EUR-Lex (HTTP 202 WAF), European Law Blog (HTTP 200) e The Brussels Times (HTTP 200) verificati il 2 gennaio 2027."
+      },
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/124255/eu-imposes-first-ever-sanctions-against-cyber-attacks",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "EUR-Lex ha restituito sfida WAF (HTTP 202) ai client automatici. Nel rispetto di PERSON_GUARD non vengono elencati i nomi delle persone fisiche designate; la misura è una risposta sanzionatoria successiva a incidenti già presenti nel corpus (TL-0013, TL-0018)."
+      },
+      "related": [
+        "TL-0013",
+        "TL-0018"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-107",
+      "item": "OEM-20270102-107",
+      "sources": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Norvegia: attacco informatico al Parlamento norvegese (Stortinget)"
+      },
+      "description": {
+        "it": "Il 24 agosto 2020 il Parlamento norvegese (Stortinget) ha subito un attacco informatico che ha comportato la compromissione e l'esfiltrazione di dati dagli account email di diversi parlamentari e dipendenti. Nell'ottobre 2020 il governo di Oslo ha attribuito l'operazione alla Russia; nel dicembre 2020 il servizio di sicurezza della polizia norvegese (PST) ha formalmente attribuito l'attacco al gruppo APT28, collegato all'intelligence militare russa GRU."
+      },
+      "date": {
+        "start": "2020-08-24",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2020-12-08",
+      "themes": [
+        "cyber",
+        "elections_influence"
+      ],
+      "geography": {
+        "it": "Oslo, Norvegia"
+      },
+      "places": [
+        "NO"
+      ],
+      "evidence_note": {
+        "it": "Nota ufficiale del Parlamento norvegese stortinget.no (HTTP 200), High North News (HTTP 200) e ZDNet (HTTP 200) verificati il 2 gennaio 2027."
+      },
+      "publisher": "ZDNet",
+      "url": "https://www.zdnet.com/article/norway-says-russian-hacking-group-apt28-is-behind-august-2020-parliament-hack/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'ambasciata russa in Norvegia ha negato qualsiasi coinvolgimento. BleepingComputer ha restituito HTTP 403 ai client automatici. Gli aggressori non hanno ottenuto accesso esteso ai sistemi interni centrali del Parlamento."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-108",
+      "item": "OEM-20270102-108",
+      "sources": [
+        "R19",
+        "R20"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). Distinct from TL-0096 (2026 GUGI). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Norvegia / Artico: interruzione di un cavo sottomarino in fibra ottica delle isole Svalbard"
+      },
+      "description": {
+        "it": "Il 7 gennaio 2022, alle ore 04:10 CET, uno dei due cavi sottomarini in fibra ottica del sistema Svalbard Undersea Cable System (operato da Space Norway) ha subito un'interruzione in mare aperto. Il secondo cavo ha continuato a funzionare garantendo la continuità minima delle comunicazioni e dei servizi di downlink satellitare polare fino al ripristino della ridondanza."
+      },
+      "date": {
+        "start": "2022-01-07",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2022-01-07",
+      "themes": [
+        "infrastructure_space",
+        "hybrid_sabotage"
+      ],
+      "geography": {
+        "it": "Isole Svalbard, Norvegia"
+      },
+      "places": [
+        "NO"
+      ],
+      "evidence_note": {
+        "it": "Comunicato ufficiale Space Norway (HTTP 200) e Policy Brief 1/2023 NUPI (PDF HTTP 200) verificati il 2 gennaio 2027."
+      },
+      "publisher": "Space Norway",
+      "url": "https://spacenorway.com/news/redundancy-on-primary-telecom-connection-to-svalbard-restored/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Le indagini non hanno accertato una causa dolosa né identificato pubblicamente responsabili dell'interruzione."
+      },
+      "related": [
+        "TL-0096"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-109",
+      "item": "OEM-20270102-109",
+      "sources": [
+        "R21",
+        "R22"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Germania: sabotaggio coordinato dei cavi GSM-R della rete ferroviaria Deutsche Bahn"
+      },
+      "description": {
+        "it": "L'8 ottobre 2022 il traffico ferroviario nel nord della Germania (Bassa Sassonia, Brema, Amburgo e Schleswig-Holstein) è stato interrotto per circa tre ore in seguito al taglio deliberato e simultaneo di cavi in fibra ottica della rete digitale GSM-R di Deutsche Bahn in due località distinte (Herne e Berlino-Karow), neutralizzando sia la linea primaria sia la ridondanza. La Procura federale generale tedesca ha assunto le indagini."
+      },
+      "date": {
+        "start": "2022-10-08",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2022-10-08",
+      "themes": [
+        "hybrid_sabotage",
+        "infrastructure_space"
+      ],
+      "geography": {
+        "it": "Germania settentrionale, Herne, Berlino"
+      },
+      "places": [
+        "DE"
+      ],
+      "evidence_note": {
+        "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: Al Jazeera e RFE/RL (8 ottobre 2022)."
+      },
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2022/10/8/sabotage-to-blame-for-major-german-rail-disruption-db",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Non risultano esecutori, mandanti o moventi accertati pubblicamente nelle fonti verificate."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-110",
+      "item": "OEM-20270102-110",
+      "sources": [
+        "R23",
+        "R24"
+      ],
+      "notes": [
+        "Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Italia: notifica formale di recesso dal Memorandum d'intesa sulla Via della Seta (BRI) con la Cina"
+      },
+      "description": {
+        "it": "Il 3 dicembre 2023 (notizia resa pubblica il 6 dicembre 2023) il governo italiano ha notificato formalmente alla Cina la decisione di non rinnovare il Memorandum d'intesa sulla Belt and Road Initiative (BRI) siglato nel marzo 2019, evitandone il rinnovo automatico previsto nel marzo 2024. L'Italia era l'unico Stato membro del G7 ad aver sottoscritto formalmente l'iniziativa."
+      },
+      "date": {
+        "start": "2023-12-03",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2023-12-06",
+      "themes": [
+        "geopolitics_diplomacy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Italia, Cina"
+      },
+      "places": [
+        "IT",
+        "CN"
+      ],
+      "evidence_note": {
+        "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: The Guardian e Al Jazeera (6 dicembre 2023)."
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2023/dec/06/italy-to-withdraw-from-chinas-belt-and-road-initiative-say-sources",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "AP News, CSIS e SCMP hanno restituito HTTP 403 ai client automatici; iai.it non era raggiungibile. Il testo integrale della nota diplomatica bilaterale non è stato pubblicato."
+      },
+      "related": []
+    }
+  ]
+}

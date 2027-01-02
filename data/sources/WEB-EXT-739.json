@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-739",
+  "type": "external_reference",
+  "title": {
+    "it": "The National — Indagine sul presunto uso di reti di bot iraniane per amplificare proteste violente in Europa (2 dicembre 2026)"
+  },
+  "publisher": "The National",
+  "files": [],
+  "urls": [
+    "https://www.thenationalnews.com/news/europe/2026/12/02/is-irans-bot-army-behind-violent-protests-across-europe/"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.thenationalnews.com/news/europe/2026/12/02/is-irans-bot-army-behind-violent-protests-across-europe/",
+      "acquired_on": "2027-01-02",
+      "sha256": "e3a58f7297b4a142656420ef6a75ba373a9f4ef2f52d1240474d26779dbadec1",
+      "size_bytes": 813326,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "International reporting examining claims of foreign bot-network amplification across autumn 2026 European protests (including Iran-linked narratives), reopened HTTP 200 on thenationalnews.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H15 (and relevant context for H22). Reopened HTTP 200 on 2027-01-02. Evaluates opportunistic amplification; does not prove foreign direction or instigation of protests."
+    ]
+  },
+  "provenance": []
+}

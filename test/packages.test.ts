@@ -16,7 +16,7 @@ import {
 import { type PublicationReport, publicationReport } from "../src/site/publication.ts";
 import { loadReadModel } from "../src/site/read-model.ts";
 import { lastmodResolver, recordLastmods, sitePathOf } from "../src/site/sitemap.ts";
-import { leakedIds, leakedInSitemap, withheldIdSet } from "../src/site/surface.ts";
+import { leakedIds, leakedInCsv, leakedInSitemap, withheldIdSet } from "../src/site/surface.ts";
 
 let report: PublicationReport;
 let pub: Dataset;
@@ -338,6 +338,34 @@ describe("withheld records never reach the machine-readable surface (D A15)", ()
     expect(leakedIds({ package: `records/${id}.json` }, withheld)).toEqual([id]);
     expect(leakedIds({ text: `free text mentioning ${id} inside` }, withheld)).toEqual([]);
     expect(leakedInSitemap(`<loc>https://h/base/entities/${id}/</loc>`, withheld)).toEqual([id]);
+  });
+
+  it("tells the country code of a country page from a withheld entity with the same ID", () => {
+    const short = new Set(["DK", "NO", "IN"]);
+    const leaks = (path: string) => {
+      const url = `https://h${path}`;
+      const found = leakedInSitemap(`<loc>${url}</loc>`, short);
+      expect(leakedIds({ url, item: [{ url }] }, short), path).toEqual(found);
+      return found;
+    };
+    for (const base of ["", "/our-enemies-monitor"])
+      for (const lang of ["", "/en"]) {
+        const at = base + lang;
+        expect(leaks(`${at}/paesi/DK/`)).toEqual([]);
+        expect(leaks(`${at}/entities/DK/`)).toEqual(["DK"]);
+        expect(leaks(`${at}/trace/DK/`)).toEqual(["DK"]);
+        // Norway and India have no country page: there the segment can only be a record.
+        expect(leaks(`${at}/paesi/NO/`)).toEqual(["NO"]);
+        expect(leaks(`${at}/paesi/IN/`)).toEqual(["IN"]);
+        // Only the code of the page is exempt, not what follows it or a page nested elsewhere.
+        expect(leaks(`${at}/paesi/DK/DK/`)).toEqual(["DK"]);
+        expect(leaks(`${at}/paesi/DK/#DK`)).toEqual(["DK"]);
+        expect(leaks(`${at}/entities/x/paesi/DK/`)).toEqual(["DK"]);
+      }
+    expect(leakedIds({ text: "/paesi/DK.md" }, short)).toEqual([]);
+    expect(leakedIds({ package: "records/DK.json" }, short)).toEqual(["DK"]);
+    expect(leakedIds({ id: "DK", entities: ["NO"] }, short)).toEqual(["DK", "NO"]);
+    expect(leakedInCsv("id,subject\nG-0001,DK\n", short)).toEqual(["DK"]);
   });
 
   it("has no package, feed item, article entry or catalog line for a withheld ID", () => {

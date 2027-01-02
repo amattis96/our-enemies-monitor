@@ -134,6 +134,22 @@ def from_manifests(root, event, rows):
     return dict(state=last["outcome"], since=since, last=last["at"])
 
 
+def evidence_wait(root, row, now):
+    """The evidence block that still holds for an open release PR. Every doubt is no wait.
+
+    `active` ends at the date from which the candidate may be examined again. `due` is None when no
+    block holds. `lapsed` tells a block that is known to have ended from a state that could not be established.
+    """
+    path = root / f"data/events/{row['event']}.json"
+    if not path.exists():
+        return dict(active=False, lapsed=False, due=None)
+    found = from_release(root, json.loads(path.read_bytes()), row)
+    if found["state"] != "blocked_evidence":
+        return dict(active=False, lapsed=found["state"] != "unknown", due=None)
+    due = found["last"] + RECHECK_DAYS * 86400
+    return dict(active=now < due, lapsed=False, due=due, since=found["since"])
+
+
 def assess(root, candidates, releases, now):
     """One row per candidate. `releases` is None when the open PRs could not be read."""
     manifests = recorded(root)

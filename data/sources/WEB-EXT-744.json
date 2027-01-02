@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-744",
+  "type": "external_reference",
+  "title": {
+    "it": "Euronews Albania — Rama condivide un video e richiama indagini indipendenti sul presunto ruolo iraniano nelle proteste di Tirana (2026)"
+  },
+  "publisher": "Euronews Albania",
+  "files": [],
+  "urls": [
+    "https://euronews.al/en/rama-shares-video-says-independent-investigations-are-exposing-irans-role-in-tirana-protests/"
+  ],
+  "receipts": [
+    {
+      "url": "https://euronews.al/en/rama-shares-video-says-independent-investigations-are-exposing-irans-role-in-tirana-protests/",
+      "acquired_on": "2027-01-02",
+      "sha256": "641558dc28087cf0e262c9824b8a396d4030a9322894b1d659d5117d5b84a462",
+      "size_bytes": 192489,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Albanian news report documenting executive amplification of claims citing external open-source analyses on alleged Iranian role in Tirana protests, reopened HTTP 200 on euronews.al.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H22. Reopened HTTP 200 on 2027-01-02. Executive statement referencing third-party video; requires primary forensic verification."
+    ]
+  },
+  "provenance": []
+}

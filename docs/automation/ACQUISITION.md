@@ -59,7 +59,7 @@ From 21 December, GitHub alone materializes the existing docs/automation/work/A-
 
 ## Execution and recovery
 
-For a batch use delivery with version 1 and operations containing one to eight complete item objects as above without version or baseline. Cite each operation independently. References are shared by URL. The real window ends at window.end. Targeted coverage never advances the exhaustive cutoff.
+For a batch use delivery with version 1 and operations containing one to eight complete item objects as above without version or baseline. Cite each operation independently. References are shared by URL. The real window ends at window.end. Targeted coverage never advances the exhaustive cutoff. A historical recovery, whose coverage ends before its exhaustive cutoff, takes the next number but never moves the search dates: the next window starts from the latest source that is not a recovery.
 
 Process oldest first. Reconcile by day before assigning a number. The writer validates packet ancestry and derives baseline, cutoff and next free number from main. WAIT means an open PR reserves the number. A PR blocked on evidence keeps its number and [no longer stops the next packet](DELIVERY.md#duplicates-and-blocked-sources-in-task-a-27-december-2026). Preserve the packet until a later run, including beyond seven days. REJECTED retires only that day's attempt. The next day may reuse the number. Never resubmit rejected evidence automatically. Recheck settled days for seven days.
 

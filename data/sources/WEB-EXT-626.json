@@ -1,0 +1,32 @@
+{
+  "id": "WEB-EXT-626",
+  "type": "external_reference",
+  "title": {
+    "it": "Synergy Research Group — European Cloud Providers' Local Market Share Now Holds Steady at 15%"
+  },
+  "publisher": "Synergy Research Group",
+  "files": [],
+  "urls": [
+    "https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15",
+      "acquired_on": "2027-01-02",
+      "sha256": "8123a7549ac02c9d372d6d4192eb56f0d602b0c5ff051c57ad32c6f8f77a392d",
+      "size_bytes": 22636,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "editorial_group": "synergy-research",
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Market tracking report documenting EU regional cloud market share: US hyperscalers (AWS, Microsoft, Google) ~70%, local European providers ~15%.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] Primary/authoritative source added for digital dependencies update (2027-01-02)."
+    ]
+  },
+  "provenance": []
+}
