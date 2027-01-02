@@ -20,7 +20,10 @@
     "TL-0076",
     "TL-0103",
     "TL-0122",
-    "EXT-027"
+    "EXT-027",
+    "EXT-082",
+    "EXT-085",
+    "EXT-086"
   ],
   "external_url": null,
   "status": "open_unproven",
@@ -29,12 +32,16 @@
     "S05",
     "S09",
     "WEB-EXT-042",
-    "WEB-EXT-043"
+    "WEB-EXT-043",
+    "WEB-EXT-538",
+    "WEB-EXT-539",
+    "WEB-EXT-540"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: updated as persistent energy and logistics exposure with new monthly transit and attack data; not turned into an information operation."
+      "Fonte_09 §7: updated as persistent energy and logistics exposure with new monthly transit and attack data; not turned into an information operation.",
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-082 (DiversifyEU, 9 Dec 2026), EXT-085 (energy security rules revision proposal, 2 Dec 2026), and EXT-086 (methane importer obligations postponed 2 years, 10 Dec 2026), all ai_verified. Added WEB-EXT-538 (EC DG Energy — Regulation (EU) 2026/261 binding phase-out: short-term Russian LNG ended 25 Apr 2026, long-term banned 1 Jan 2027), WEB-EXT-539 (IEA Gas Market Report Q3 2026 — Hormuz disrupted ~20% of global LNG supply), and WEB-EXT-540 (IEEFA European LNG Tracker — US >60% of EU LNG imports in 2026). Updated knowledge limit: Reg. (EU) 2026/261 legally bans short-term (25 Apr 2026) and long-term (1 Jan 2027) Russian LNG, while the 2026 Hormuz closure disrupted ~20% of global LNG supply, pushing US share above 60% of EU LNG imports and slowing storage injections; this is measurable macro/supply-security risk, not proof of deliberate action against EU protests. Evidence still needed: monthly Eurostat/IEEFA supplier mix post-1 Jan 2027, implementation tracking of Reg. (EU) 2026/261 and legislative progress of DiversifyEU/energy-security proposals, storage stress tests, Hormuz/GNSS transits, TTF/JKM spot prices and IEA reports. Exposure data relevant to Wave 2 Desk 1 (X-011/X-012): X-011 (Russian gas share ~40%→~10% in 2025) and X-012 (LNG share <20%→~45% in 2025) require post-2026 update reflecting the 1 Jan 2027 legal ban and Hormuz shock. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {
