@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-738",
+  "type": "external_reference",
+  "title": {
+    "it": "Skonto Tev — Mobilitazioni paneuropee del 20 novembre 2026 contro il carovita e la spesa militare"
+  },
+  "publisher": "Skonto Tev",
+  "files": [],
+  "urls": [
+    "https://skontotev.lv/en/news/view/protests-expected-in-several-european-countries-on-friday"
+  ],
+  "receipts": [
+    {
+      "url": "https://skontotev.lv/en/news/view/protests-expected-in-several-european-countries-on-friday",
+      "acquired_on": "2027-01-02",
+      "sha256": "560832b7ade859b7d9cfdc918b838b63790bce53214aac2bb7fc41debcf814dd",
+      "size_bytes": 53231,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "News report covering the coordinated domestic trade-union and civic coalitions behind the 20 November 2026 protests across 25+ European countries, reopened HTTP 200 on skontotev.lv.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H15 to corroborate TL-0124 and distinguish cross-border domestic coalitions from foreign command. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
