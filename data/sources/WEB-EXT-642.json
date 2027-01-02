@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-642",
+  "type": "external_reference",
+  "title": {
+    "it": "EUR-Lex — Regolamento (UE) 2024/1252 (Critical Raw Materials Act)"
+  },
+  "publisher": "Publications Office of the European Union",
+  "files": [],
+  "urls": [
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1252"
+  ],
+  "receipts": [
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1252",
+      "acquired_on": "2027-01-02",
+      "sha256": "5ad11c7d05008a06eccbbea77a03ab7833c03dc67876b24a89b9467988f3b753",
+      "size_bytes": 1053136,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official EUR-Lex HTML text of Regulation (EU) 2024/1252 (CELEX:32024R1252), fetched HTTP 200 on 2027-01-02. Article 5 sets 2030 benchmarks of 10% extraction, 40% processing, 25% recycling and max 65% single third-country supply.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] Added for X-020 (CRMA 2030 benchmarks). Primary EU legal act fetched HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
