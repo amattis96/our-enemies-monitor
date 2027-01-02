@@ -39,12 +39,16 @@
   "url": null,
   "sources": [
     "S03",
-    "WEB-EXT-380"
+    "WEB-EXT-380",
+    "WEB-EXT-885",
+    "WEB-EXT-886"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w3-counter 2027-01-02] Counterevidence / state denial: Following the Czech government's May 2025 attribution of MFA network intrusions to APT31 (backed by EU/NATO statements, WEB-EXT-380), China's Embassy in Prague and MFA formally denied state-sponsored cyberattack involvement (WEB-EXT-885, WEB-EXT-886). Recorded without false equivalence: a self-interested diplomatic denial carries lower evidentiary weight than corroborated E2 institutional attribution, while E2 itself remains distinct from E1 judicial proof."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -40,13 +40,16 @@
     "S01",
     "S03",
     "S04",
-    "WEB-EXT-146"
+    "WEB-EXT-146",
+    "WEB-EXT-887",
+    "WEB-EXT-888"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Correction 2026-12-25 (AI-assisted, pending human review): the prosecutors' technical report was missing; it is known only from the press (WEB-EXT-146)."
+      "Correction 2026-12-25 (AI-assisted, pending human review): the prosecutors' technical report was missing; it is known only from the press (WEB-EXT-146).",
+      "[c2-w3-counter 2027-01-02] Counterevidence / official denials: Italian government officials denied reports of spyware contract termination and unlawful targeting of journalists (WEB-EXT-888). Civil-society/press-freedom reporting (EFJ, WEB-EXT-887) summarizes Citizen Lab forensic detections and vendor terms barring surveillance of journalists while emphasizing that the ordering authority remains publicly unattributed. Interested official denials do not negate forensic detections or Rome/Naples prosecutor inquiries (WEB-EXT-146)."
     ],
     "translations": {
       "en": {
