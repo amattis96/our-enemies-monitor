@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-588",
+  "type": "external_reference",
+  "title": {
+    "it": "Iran International — EU sanctions Emennet Pasargad (16 marzo 2026)"
+  },
+  "publisher": "Iran International",
+  "files": [],
+  "urls": [
+    "https://www.iranintl.com/en/202603169873"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.iranintl.com/en/202603169873",
+      "acquired_on": "2027-01-02",
+      "sha256": "f3b3df1a7b6dffd53e825fe90e14b5ebe48eeef297988fbf2ea89fca7c630ffd",
+      "size_bytes": 296554,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Independent news coverage of the 16 March 2026 EU cyber-attacks sanctions listing of Emennet Pasargad, reopened HTTP 200 on iranintl.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0106 (previously single-source S03). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

@@ -60,7 +60,8 @@
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Themes follow the reclassification reported in S07 §11 / S08 §20.2, not the original category."
+      "Themes follow the reclassification reported in S07 §11 / S08 §20.2, not the original category.",
+      "[W1 Desk 5] Confirmed themes are already remediated to [elections_influence, intelligence] via EVENT_THEME_OVERRIDES (src/pipeline/baseline/themes.ts). Original category ('Cyber / spionaggio') and known_issues[misclassified_category] are intentionally preserved for historical traceability with provenance. Already corroborated by primary/secondary sources WEB-EXT-320, WEB-EXT-329, WEB-EXT-330, WEB-EXT-331."
     ],
     "translations": {
       "en": {

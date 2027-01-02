@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-587",
+  "type": "external_reference",
+  "title": {
+    "it": "EUR-Lex — Council Regulation (EU) 2019/796 (testo consolidato, designazione Emennet Pasargad)"
+  },
+  "publisher": "EUR-Lex / Official Journal of the European Union",
+  "files": [],
+  "urls": [
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02019R0796-20260713"
+  ],
+  "receipts": [
+    {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02019R0796-20260713",
+      "acquired_on": "2027-01-02",
+      "sha256": "df987ff85afc3963c53a4e70a0f574867699aa4024ad8ae5deda3276c4492e4a",
+      "size_bytes": 432628,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Consolidated EU legal act PDF reopened HTTP 200 on eur-lex.europa.eu (CELEX:02019R0796-20260713) recording the cyber-sanctions listing of Emennet Pasargad.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0106 (previously single-source S03). Reopened HTTP 200 on 2027-01-02. Note: the related Council press release of 2026-03-16 on consilium.europa.eu returned HTTP 403 to automated fetch and is therefore not included in receipts."
+    ]
+  },
+  "provenance": []
+}

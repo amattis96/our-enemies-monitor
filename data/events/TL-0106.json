@@ -38,12 +38,17 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-144",
+    "WEB-EXT-587",
+    "WEB-EXT-588"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W1 Desk 5] Corroborated previously single-source (S03) event with primary and independent sources: WEB-EXT-144 (existing French MFA statement, 2026-03-17), WEB-EXT-587 (EUR-Lex consolidated Council Regulation (EU) 2019/796, CELEX:02019R0796-20260713), and WEB-EXT-588 (Iran International, 2026-03-16)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

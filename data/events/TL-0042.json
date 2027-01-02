@@ -38,12 +38,17 @@
   "publisher": null,
   "url": null,
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-584",
+    "WEB-EXT-585",
+    "WEB-EXT-586"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W1 Desk 5] Corroborated previously single-source (S03) event with three primary institutional sources: WEB-EXT-584 (Finnish Government eastern border overview), WEB-EXT-585 (Finnish Government Dec 2023 full closure release), and WEB-EXT-586 (Finnish Border Guard restrictions page)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
