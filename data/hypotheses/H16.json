@@ -8,19 +8,22 @@
     "en": "How much of the energy risk eliminated by REPowerEU has migrated to the global LNG market and Hormuz?"
   },
   "current_limit": {
-    "it": "Rischio macro misurabile, non prova azione deliberata contro proteste UE.",
-    "en": "Measurable macro risk, not proof of deliberate action against EU protests."
+    "it": "Il Regolamento (UE) 2026/261 ha vietato il GNL russo a breve termine dal 25 aprile 2026 e a lungo termine dal 1° gennaio 2027, ma la chiusura di Hormuz nel 2026 ha interrotto circa il 20% dell'offerta globale di GNL, spingendo gli Stati Uniti oltre il 60% delle importazioni UE di GNL e rallentando il riempimento degli stoccaggi. Si tratta di un rischio macroeconomico e di sicurezza degli approvvigionamenti misurabile, non della prova di un'azione deliberata contro l'UE.",
+    "en": "Regulation (EU) 2026/261 banned short-term Russian LNG from 25 April 2026 and long-term Russian LNG from 1 January 2027, but the 2026 Hormuz closure disrupted roughly 20% of global LNG supply, pushing the United States above 60% of EU LNG imports and slowing storage injections. This is a measurable macroeconomic and supply-security risk, not proof of deliberate action against the EU."
   },
   "priority": "high",
   "evidence_needed": {
-    "it": "Mix fornitori mensile, stress test, GNSS shipping, spot, prezzi, IEA",
-    "en": "Monthly supplier mix, stress tests, GNSS shipping, spot prices, IEA"
+    "it": "Dati mensili Eurostat e IEEFA sul mix fornitori post 1° gennaio 2027 (senza GNL russo), verifica dell'attuazione del Regolamento (UE) 2026/261 e dell'iter delle proposte DiversifyEU e sicurezza energetica del dicembre 2026, stress test stoccaggi, transiti Hormuz/GNSS, prezzi spot TTF/JKM e rapporti IEA",
+    "en": "Monthly Eurostat and IEEFA supplier mix data after 1 January 2027 (without Russian LNG), implementation tracking of Regulation (EU) 2026/261 and legislative progress of the December 2026 DiversifyEU and energy security proposals, storage stress tests, Hormuz/GNSS transits, TTF/JKM spot prices and IEA reports"
   },
   "events": [
     "TL-0076",
     "TL-0103",
     "TL-0122",
-    "EXT-027"
+    "EXT-027",
+    "EXT-082",
+    "EXT-085",
+    "EXT-086"
   ],
   "external_url": null,
   "status": "open_unproven",
@@ -29,18 +32,22 @@
     "S05",
     "S09",
     "WEB-EXT-042",
-    "WEB-EXT-043"
+    "WEB-EXT-043",
+    "WEB-EXT-538",
+    "WEB-EXT-539",
+    "WEB-EXT-540"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: updated as persistent energy and logistics exposure with new monthly transit and attack data; not turned into an information operation."
+      "Fonte_09 §7: updated as persistent energy and logistics exposure with new monthly transit and attack data; not turned into an information operation.",
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-082 (DiversifyEU, 9 Dec 2026), EXT-085 (energy security rules revision proposal, 2 Dec 2026), and EXT-086 (methane importer obligations postponed 2 years, 10 Dec 2026), all ai_verified. Added WEB-EXT-538 (EC DG Energy — Regulation (EU) 2026/261 binding phase-out: short-term Russian LNG ended 25 Apr 2026, long-term banned 1 Jan 2027), WEB-EXT-539 (IEA Gas Market Report Q3 2026 — Hormuz disrupted ~20% of global LNG supply), and WEB-EXT-540 (IEEFA European LNG Tracker — US >60% of EU LNG imports in 2026). Exposure data relevant to Wave 2 Desk 1 (X-011/X-012): X-011 (Russian gas share ~40%→~10% in 2025) and X-012 (LNG share <20%→~45% in 2025) require post-2026 update reflecting the 1 Jan 2027 legal ban and Hormuz-driven price/storage shock. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "78fd548179a5a385",
-        "target_hash": "12b8ca4dfaecf3c3"
+        "source_hash": "c5ad6e938d6ccb36",
+        "target_hash": "dac0e0d24a32ec20"
       }
     }
   },
