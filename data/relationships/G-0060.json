@@ -26,12 +26,15 @@
   "sources": [
     "S00",
     "S03",
-    "S05"
+    "S05",
+    "WEB-EXT-322",
+    "WEB-EXT-561"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0026 replaced by TL-0028: TL-0026 is a UK intelligence case; TL-0028 is the instrumentalisation of migration from Belarus. The wrong reference is already in the original file, kept in provenance."
+      "Correction 2026-12-25 (AI-assisted, pending human review): event reference TL-0026 replaced by TL-0028: TL-0026 is a UK intelligence case; TL-0028 is the instrumentalisation of migration from Belarus. The wrong reference is already in the original file, kept in provenance.",
+      "[w1-sources] 2027-01-02: Audit found 3 synthesis docs (S00, S03, S05) and 0 web cards despite EU Council primary_url. Linked existing WEB-EXT-322 (EEAS, same EU group as primary_url) and added WEB-EXT-561 (ACAPS/ReliefWeb Dec 2, 2021 briefing note). Breaks EU-only concentration; true independent groups: 2 (Unione europea, ACAPS/ReliefWeb)."
     ],
     "translations": {
       "en": {

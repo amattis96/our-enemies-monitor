@@ -24,13 +24,15 @@
   },
   "sources": [
     "S09",
-    "WEB-EXT-039"
+    "WEB-EXT-039",
+    "WEB-EXT-565"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
       "Fonte_09 §8.2 candidate relationship.",
-      "No primary document: Reuters report of a diplomatic agreement."
+      "No primary document: Reuters report of a diplomatic agreement.",
+      "[w1-sources] 2027-01-02: Audit found S09 + 1 web card (WEB-EXT-039 Reuters) = 1 independent doc. Added WEB-EXT-565 (Ukrainska Pravda, 2026-11-11). Note: E3 political agreement reported by press, not yet an adopted EU legal act (primary_url=null); caveat preserved."
     ],
     "translations": {
       "en": {

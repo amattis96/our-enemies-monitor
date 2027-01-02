@@ -25,11 +25,15 @@
     "en": "Accounts and transfers in roubles according to Moldovan authorities"
   },
   "sources": [
-    "S01"
+    "S01",
+    "WEB-EXT-361",
+    "WEB-EXT-570"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found 1 synthesis doc (S01) only and primary_url=null. Linked existing WEB-EXT-361 (RFE/RL on Moldovan police $39M PSB vote-buying scheme) and added WEB-EXT-570 (Foreign Policy Centre, independent UK think tank). True independent groups: 2 (RFE/RL, FPC). Maintainer handoff: primary_url remains null; consider setting primary_url from Moldovan police/official release."
+    ],
     "translations": {
       "en": {
         "status": "machine",

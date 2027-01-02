@@ -25,11 +25,16 @@
   },
   "sources": [
     "S03",
-    "S04"
+    "S04",
+    "WEB-EXT-146",
+    "WEB-EXT-559",
+    "WEB-EXT-560"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found 2 synthesis docs (S03, S04) and 0 web cards, primary_url=null. Linked existing WEB-EXT-146 (TechCrunch, 2026-03-05) and added WEB-EXT-559 (Citizen Lab June 2025 primary forensic report) and WEB-EXT-560 (The Guardian June 2025, note: reports on Citizen Lab findings). True independent primary/editorial groups: 2+ (Citizen Lab + TechCrunch + The Guardian)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
