@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-743",
+  "type": "external_reference",
+  "title": {
+    "it": "Global Voices — Le proteste in Albania del 2026 e la circolazione di affermazioni fuorvianti online (3 dicembre 2026)"
+  },
+  "publisher": "Global Voices",
+  "files": [],
+  "urls": [
+    "https://globalvoices.org/2026/12/03/albanias-recent-protests-sparked-misleading-claims-cross-borders-and-screens/"
+  ],
+  "receipts": [
+    {
+      "url": "https://globalvoices.org/2026/12/03/albanias-recent-protests-sparked-misleading-claims-cross-borders-and-screens/",
+      "acquired_on": "2027-01-02",
+      "sha256": "ae87ffceaa69d68f56001f4d435f71b77a8209047146ef01494ed51729ad7688",
+      "size_bytes": 199696,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Independent OSINT/fact-checking analysis of cross-border misleading claims surrounding the 2026 Albanian protests, reopened HTTP 200 on globalvoices.org.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H22. Reopened HTTP 200 on 2027-01-02. Documents misleading cross-border narratives without establishing state command of the street protests."
+    ]
+  },
+  "provenance": []
+}

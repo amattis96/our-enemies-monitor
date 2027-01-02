@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-731",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione europea — Avvio di procedimenti formali contro TikTok ai sensi del DSA sulle elezioni presidenziali in Romania (IP/24/6487, 17 dicembre 2024)"
+  },
+  "publisher": "European Commission",
+  "files": [],
+  "urls": [
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_24_6487"
+  ],
+  "receipts": [
+    {
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_24_6487",
+      "acquired_on": "2027-01-02",
+      "sha256": "7af5ae5cd4abac3610cbcb819825e9f9dbb36311b88297736e34d01e8183d70f",
+      "size_bytes": 52834,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission press release IP/24/6487 opening formal DSA proceedings against TikTok regarding Romanian election risks, reopened HTTP 200 on ec.europa.eu.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H14 (Romania 2024 TikTok manipulation & financing). Reopened HTTP 200 on 2027-01-02. Covers formal DSA proceedings opened 2024-12-17 under Articles 34-35."
+    ]
+  },
+  "provenance": []
+}
