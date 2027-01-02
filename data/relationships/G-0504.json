@@ -1,0 +1,35 @@
+{
+  "id": "G-0504",
+  "subject": "EC",
+  "predicate": "HA_DESIGNATO_GATEKEEPER_DMA",
+  "object": "MICROSOFT",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-081"
+  ],
+  "valid_from": "2026-12-08",
+  "valid_to": null,
+  "primary_url": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+  "caveat": {
+    "it": "Designazione amministrativa della Commissione europea ai sensi del Digital Markets Act riferita al servizio cloud Azure; sei mesi per adeguarsi agli obblighi applicabili."
+  },
+  "sources": [
+    "WEB-EXT-227",
+    "WEB-EXT-228"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-081; source-stated only, Lane A pending MICROSOFT release."
+    ]
+  },
+  "provenance": []
+}

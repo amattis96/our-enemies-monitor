@@ -10,7 +10,7 @@ import type {
 import { ARTICLE_KIND_LABELS, articleKind } from "./format.ts";
 import { pick, textOf } from "./i18n.ts";
 import { REPOSITORY_URL } from "./packages.ts";
-import { isoDuration } from "./podcasts.ts";
+import { isoDuration, splitPodcasts } from "./podcasts.ts";
 
 /**
  * Minimal schema.org JSON-LD (FABLE D §7.3): a `Dataset` for the open-data
@@ -109,7 +109,7 @@ export function articleJsonLd({ siteUrl, lang, pageUrl, article, podcast }: Arti
       encodingFormat: "text/markdown",
       contentUrl: `${siteUrl}/articles/${article.id}.${body.fallback ? "it" : lang}.md`,
     },
-    ...(podcast
+    ...(podcast && splitPodcasts([podcast], [article]).playable.length > 0
       ? {
           associatedMedia: {
             "@type": "AudioObject",

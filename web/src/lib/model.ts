@@ -16,6 +16,7 @@ import {
   loadPublishedPodcasts,
   pickPodcastEpisode,
   podcastsByArticle,
+  splitPodcasts,
 } from "../../../src/site/podcasts.ts";
 import { type PublicationReport, publicationReport } from "../../../src/site/publication.ts";
 import { buildReadModel, loadReadModel, type ReadModel } from "../../../src/site/read-model.ts";
@@ -24,7 +25,7 @@ import { buildTraces, type Trace } from "../../../src/site/trace.ts";
 let publication: PublicationReport | undefined;
 let model: ReadModel | undefined;
 let articles: Article[] | undefined;
-let podcasts: PodcastEpisode[] | undefined;
+let podcasts: ReturnType<typeof splitPodcasts> | undefined;
 let podcastsMap: Map<string, PodcastEpisode[]> | undefined;
 let covers: Promise<Map<string, ArticleCover>> | undefined;
 let backlinks: Map<string, Article[]> | undefined;
@@ -50,10 +51,16 @@ export function getArticles(): Article[] {
   return articles;
 }
 
-/** Public podcast episodes attached to published articles. */
+/** Public podcast episodes that may be played, attached to published articles. */
 export function getPodcasts(): PodcastEpisode[] {
-  podcasts ??= loadPublishedPodcasts(getArticles());
-  return podcasts;
+  podcasts ??= splitPodcasts(loadPublishedPodcasts(getArticles()), getArticles());
+  return podcasts.playable;
+}
+
+/** The article had an episode, but its text changed after it and no other one can be played. */
+export function podcastSuspended(articleId: string): boolean {
+  const playable = getPodcasts().some((episode) => episode.article_id === articleId);
+  return !playable && !!podcasts?.suspended.some((episode) => episode.article_id === articleId);
 }
 
 /** Podcast episode for an article in the requested language (or fallback with flag). */

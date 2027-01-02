@@ -684,6 +684,13 @@ also appear as a pill linking to `#podcast` on article cards, as a `Podcast`
 filter on `/articles/`, as `AudioObject` in article JSON-LD, and in
 `data/v1/articles.json`.
 
+`source_text` holds the fingerprint of the article text an episode was made from.
+`podcastTextStatus` compares it at build time with the published text in the same
+language: `current`, `outdated` or `unverifiable`. An outdated episode is suspended on
+every surface (`splitPodcasts`) and only warned about by the validator, so a correction
+never waits for new audio. It says which text was used, not that the audio is accurate.
+Rules and the two reconstructed episodes: `content/podcasts/README.md`.
+
 ### Not yet modeled (by design)
 
 Claims, evidence documents with snapshots/hashes, assessments and

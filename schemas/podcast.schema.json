@@ -111,6 +111,39 @@
       ],
       "description": "Date of the article version (updated or date) from which this episode was generated."
     },
+    "source_text": {
+      "description": "Exact article text the episode was generated from; absent when it cannot be shown.",
+      "type": "object",
+      "properties": {
+        "lang": {
+          "type": "string",
+          "enum": [
+            "it",
+            "en"
+          ],
+          "description": "Language of the article text given to the generator."
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "Fingerprint of that text (pnpm articles:hash <ID>, line podcast_text). Never the current one by default."
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "recorded",
+            "reconstructed"
+          ],
+          "description": "recorded: taken when the episode was made; reconstructed: shown later by the public history. Definitions: vocabulary.json#/podcast_text_bases."
+        }
+      },
+      "required": [
+        "lang",
+        "hash",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
     "waveform": {
       "description": "Optional normalized audio amplitude peaks (0-100) sampled across the track for the waveform player.",
       "minItems": 16,
