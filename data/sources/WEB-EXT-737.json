@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-737",
+  "type": "external_reference",
+  "title": {
+    "it": "Civic Space Watch — Proteste diffuse in Europa nell'autunno 2026 e restrizioni al diritto di manifestazione"
+  },
+  "publisher": "Civic Space Watch",
+  "files": [],
+  "urls": [
+    "https://civicspacewatch.eu/alert/ongoing-europe-wide-protests-met-with-serious-restrictions/"
+  ],
+  "receipts": [
+    {
+      "url": "https://civicspacewatch.eu/alert/ongoing-europe-wide-protests-met-with-serious-restrictions/",
+      "acquired_on": "2027-01-02",
+      "sha256": "c6565749353e460319c12bd2aafca2b86b4a2a9d335de1d5383fb67ebbb0793a",
+      "size_bytes": 221745,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Civil-society monitoring alert documenting domestic grievances (cost of living, housing, education, public services) driving autumn 2026 European protests, reopened HTTP 200 on civicspacewatch.eu.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H15 as domestic-origin baseline evidence. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
