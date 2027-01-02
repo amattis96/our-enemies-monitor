@@ -13,17 +13,22 @@
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
-  "valid_from": null,
-  "valid_from_absence": "not_stated_by_source",
+  "valid_from": "2024-09-05",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a",
+  "caveat": {
+    "it": "Unità militare 29155 attribuita al GRU da advisory congiunto CISA/FBI/partner internazionali AA24-249A (5 settembre 2024) e dal Regolamento di esecuzione (UE) 2025/173 (27 gennaio 2025)."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-777",
+    "WEB-EXT-780"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte due fonti indipendenti: CISA/FBI AA24-249A (WEB-EXT-777, HTTP 200, Governo degli Stati Uniti) e Regolamento UE 2025/173 (WEB-EXT-780, HTTP 202 EUR-Lex bot challenge, Unione europea). Aggiunto caveat e valid_from (2024-09-05)."
+    ]
   },
   "provenance": [
     {

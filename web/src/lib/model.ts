@@ -1,5 +1,6 @@
 import { readEpisodeRegistry } from "../../../src/editorial/episodes.ts";
 import { readInferenceRegistry } from "../../../src/editorial/inferences.ts";
+import type { InvestigationUpdate } from "../../../src/editorial/investigation-updates.ts";
 import type { Article, Language, PodcastEpisode } from "../../../src/model/index.ts";
 import { articleBacklinks, loadPublishedArticles } from "../../../src/site/articles.ts";
 import { type CountryPage, countryPages } from "../../../src/site/countries.ts";
@@ -38,6 +39,10 @@ export function getPublication(): PublicationReport {
   publication ??= publicationReport(loadReadModel().dataset);
   return publication;
 }
+
+/** Published reviews of a hypothesis, newest first. */
+export const updatesFor = (hypothesisId: string): InvestigationUpdate[] =>
+  getPublication().investigation_updates.filter((u) => u.hypothesis === hypothesisId);
 
 /** The read model, loaded and validated once per build. */
 export function getModel(): ReadModel {

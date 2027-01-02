@@ -29,7 +29,9 @@
   "url": "https://yle.fi/a/74-20264236",
   "sources": [
     "S50",
-    "WEB-EXT-483"
+    "WEB-EXT-483",
+    "WEB-EXT-833",
+    "WEB-EXT-834"
   ],
   "known_issues": [],
   "review": {
@@ -38,7 +40,8 @@
       "[ingest S50 OEM-20261230-002] OEM-20261230-002 (S50). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-28; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Fonte unica riaperta; provvedimento primario russo non verificato. Secondo la Società l'impatto sulle sue attività è limitato (nessuna attività in Russia dall'inizio degli anni 2020). Movente e intento della designazione non sono accertati.",
-      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement.",
+      "[C2-W3 2027-01-02] Added independent corroboration Mitä nyt Finland (WEB-EXT-833, HTTP 200, 2026-12-28) and ruomi.fi (WEB-EXT-834, HTTP 200, 2026-12-28) to supplement single source Yle News (WEB-EXT-483). Discrepancy note for later review: Russian Ministry of Justice officially listed Suomi–Venäjä-seura on 2026-12-25; the society announced the designation publicly on 2026-12-28. Direct suomivenajaseura.fi link returned HTTP 404. No change to status, evidence_level, title, or date."
     ]
   },
   "provenance": []

@@ -15,17 +15,24 @@
   "events": [
     "TL-0047"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2023-07-28",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://www.justice.gov/archives/opa/pr/justice-department-disrupts-covert-russian-government-sponsored-foreign-malign-influence",
+  "caveat": {
+    "it": "Attribuzione istituzionale del ruolo operativo di Structura National Technologies nella campagna Doppelgänger (RRN) da parte del Consiglio UE (Reg. 2023/1563, 28 luglio 2023) e del Dipartimento di Giustizia USA (4 settembre 2024); corroborata dall'indagine OSINT indipendente di EU DisinfoLab."
+  },
   "sources": [
-    "S02"
+    "S02",
+    "WEB-EXT-784",
+    "WEB-EXT-786",
+    "WEB-EXT-785",
+    "WEB-EXT-325"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte fonti indipendenti US DOJ (WEB-EXT-784, HTTP 200), UE (WEB-EXT-786 HTTP 202 e WEB-EXT-785 HTTP 403 Consilium WAF) ed EU DisinfoLab (WEB-EXT-325). Aggiunto caveat e valid_from (2023-07-28)."
+    ]
   },
   "provenance": [
     {

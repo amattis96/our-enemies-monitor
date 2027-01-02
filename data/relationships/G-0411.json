@@ -15,17 +15,22 @@
   "events": [
     "TL-0008"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2015-04",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R1536",
+  "caveat": {
+    "it": "Intrusione al Deutscher Bundestag (aprile-maggio 2015) attribuita dal Consiglio UE a Unità 26165 (GRU/APT28) con Regolamento di esecuzione (UE) 2020/1536 (22 ottobre 2020). Nota ID baseline: l'entità UK_BUNDESTAG designa il Parlamento federale tedesco (Deutscher Bundestag)."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-776",
+    "WEB-EXT-782"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunti Reg. UE 2020/1536 (WEB-EXT-776, HTTP 202 bot challenge) e comunicato Consiglio UE (WEB-EXT-782, HTTP 403 WAF). ATTENZIONE: (1) l'ID oggetto baseline UK_BUNDESTAG è fuorviante ma si riferisce al Bundestag tedesco; (2) entrambe le fonti sono Unione europea, serve seconda fonte nazionale (es. Auswärtiges Amt) verificabile."
+    ]
   },
   "provenance": [
     {

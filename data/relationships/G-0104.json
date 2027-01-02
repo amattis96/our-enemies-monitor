@@ -15,20 +15,24 @@
   "events": [
     "TL-0118"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2023-03-15",
   "valid_to": null,
-  "primary_url": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0588",
   "caveat": {
     "it": "Pianificato 2029-2030, non operativo alla baseline",
     "en": "Planned for 2029-2030, not operational at the baseline"
   },
   "sources": [
-    "S04"
+    "S04",
+    "WEB-EXT-791",
+    "WEB-EXT-416",
+    "WEB-EXT-415"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunto atto giuridico primario Regolamento (UE) 2023/588 (WEB-EXT-791, HTTP 202 EUR-Lex bot challenge), nota DG DEFIS (WEB-EXT-415) e fonte intergovernativa indipendente ESA (WEB-EXT-416). valid_from fissato all'adozione del regolamento (2023-03-15)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -15,6 +15,7 @@ import CiteThisPage from "../../../components/CiteThisPage.astro";
 import EvidenceStamp from "../../../components/EvidenceStamp.astro";
 import Icon from "../../../components/Icon.astro";
 import InferencePath from "../../../components/InferencePath.astro";
+import InvestigationUpdates from "../../../components/InvestigationUpdates.astro";
 import NodeLink from "../../../components/NodeLink.astro";
 import RecordFooter from "../../../components/RecordFooter.astro";
 import RecordTiles from "../../../components/RecordTiles.astro";
@@ -23,7 +24,7 @@ import T from "../../../components/T.astro";
 import TranslationNotice from "../../../components/TranslationNotice.astro";
 import Base from "../../../layouts/Base.astro";
 import { href, packageAlternate } from "../../../lib/links.ts";
-import { getInferenceAudit, getModel } from "../../../lib/model.ts";
+import { getInferenceAudit, getModel, updatesFor } from "../../../lib/model.ts";
 
 export function getStaticPaths() {
   return (["it", "en"] as const).flatMap((lang) =>
@@ -82,6 +83,7 @@ const jsonLd = [
       {h.external_url && <a class="btn btn-soft" href={h.external_url} rel="noopener"><Icon name="ui-external" />{c("Riferimento esterno", "External reference")}: {new URL(h.external_url).hostname.replace(/^www\./, "")}</a>}
     </p>
   </section>
+  <InvestigationUpdates updates={updatesFor(h.id)} listed={h.events} lang={lang} />
   {
     h.events.length > 0 && (
       <section>

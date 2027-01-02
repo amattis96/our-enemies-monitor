@@ -232,6 +232,15 @@ marking unapproved claims as reviewed or modifying original provenance.
 
 `publicationReport` derives the public dataset and a complete minimal withheld registry from validated canonical data; server exports reuse that report rather than calculating omissions from an already filtered dataset. `data/v1/withheld.json` exposes only ID, collection and generic reason codes. Withheld persons are only counted, because their ID is made from the name; the manifest includes per-collection withheld counts and the registry path. Withheld detail pages remain 404. The local audit also reports omitted hypothesis event/source IDs and note counts, without note text.
 
+`pnpm audit:assets [--export <folder or https address of data/v1>]` counts, for each
+record type, articles and investigation updates: the distinct IDs on the checked-out
+commit (the denominator), those the gate lets through, and the held ones in one class
+each (protected, `needs_review`, blocked by a dependency, other gate, undetermined).
+It also counts the IDs that exist only on fetched branches, and compares the
+publishable IDs with an export. Without `--export` it says nothing about
+publication: publishable is not published. Use `web/dist/data/v1` for the build and
+the public address for the site. It prints counts only, never an ID, and writes nothing.
+
 `pnpm audit:publication` lists canonical/public counts, states per collection and
 named-person links missing a primary reference or carrying an unregistered URL in separate lists. This is an audit work queue,
 not a declaration that source URLs or all baseline claims are verified.
@@ -446,6 +455,20 @@ phases, and a statement resting on a withheld record or source is dropped. «Che
 cosa sapevamo allora» uses the date of the archived source document or a receipt,
 never the publication date. Without an `outcome` phase the dossier stays open.
 Event pages link their dossier. Dossiers are not in `data/v1`.
+
+## Investigation updates
+
+`docs/audit/investigation-updates/RI-NNNN.json` (`src/editorial/investigation-updates.ts`)
+holds dated reviews of the hypotheses, apart from the hypotheses themselves:
+their original wording never changes and `review.notes` are never used.
+`pnpm validate` checks references, texts and the verification, which names a
+second provider and the hash of the content it read.
+
+`publicationReport` projects them as `investigation_updates` and the hypothesis
+page and its `.md` show them (IT/EN) only when there is at least one. The route is
+**closed** (`INVESTIGATION_UPDATES_OPEN`), so nothing is public until the maintainer
+decides who may release a review. Rules: [README](audit/investigation-updates/README.md).
+They are not in `data/v1`.
 
 ## Investigative views (B19)
 
