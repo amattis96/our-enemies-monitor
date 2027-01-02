@@ -1,0 +1,36 @@
+{
+  "id": "G-0512",
+  "subject": "PL",
+  "predicate": "HA_ATTRIBUITO_PIANI_INCENDIARI_DANZICA_RIGA_A",
+  "object": "GRU",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_BY_AUTHORITY",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "intelligence",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-064"
+  ],
+  "valid_from": "2026-11-19",
+  "valid_to": null,
+  "primary_url": "https://www.bankier.pl/wiadomosc/zasadzka-abw-udaremnila-zamach-w-gdansku-zwerbowani-przez-gru-polacy-aresztowani-9242966.html",
+  "caveat": {
+    "it": "Attribuzione dell’ABW e della procura polacca (resa nota il 21 dicembre 2026 in relazione agli arresti del 19 novembre) su un incendio pianificato a Danzica e uno compiuto a Riga; procedimento in fase di indagini preliminari e custodia cautelare, senza sentenza definitiva."
+  },
+  "sources": [
+    "WEB-EXT-188",
+    "WEB-EXT-189",
+    "WEB-EXT-190"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-064 to existing public entities; source-stated only, Lane A (no named persons)."
+    ]
+  },
+  "provenance": []
+}
