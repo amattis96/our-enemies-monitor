@@ -37,12 +37,15 @@
   "sources": [
     "S03",
     "WEB-EXT-374",
-    "WEB-EXT-375"
+    "WEB-EXT-375",
+    "WEB-EXT-880"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w3-counter 2027-01-02] Counterevidence / evidentiary limits: While Sweden's technical review found no conclusive evidence of intentional sabotage (WEB-EXT-374/375), Sweden also documented that China refused an independent Swedish criminal investigation on board Yi Peng 3, limiting access to observer status during a Chinese-led inspection (WEB-EXT-880). This evidentiary gap prevents both conclusive exoneration and conclusive attribution of state orders."
+    ],
     "translations": {
       "en": {
         "status": "machine",

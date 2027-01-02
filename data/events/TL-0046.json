@@ -36,12 +36,16 @@
   "url": null,
   "sources": [
     "S03",
-    "WEB-EXT-348"
+    "WEB-EXT-348",
+    "WEB-EXT-878",
+    "WEB-EXT-879"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w3-counter 2027-01-02] Counterevidence / attribution nuance: China's internal assessment attributed the NewNew Polar Bear anchor drag to a severe storm (accident), while Finnish meteorological data and independent maritime experts disputed severe-storm conditions (WEB-EXT-878). The vessel's captain pleaded not guilty in Hong Kong court (WEB-EXT-879), and the Hong Kong criminal damage case was later dropped over witness availability (WEB-EXT-348). Distinction preserved between material causation, unverified intent/state orders, and interested internal reporting."
+    ],
     "translations": {
       "en": {
         "status": "machine",

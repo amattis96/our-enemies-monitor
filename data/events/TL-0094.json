@@ -37,12 +37,16 @@
   "url": null,
   "sources": [
     "S00",
-    "WEB-EXT-401"
+    "WEB-EXT-401",
+    "WEB-EXT-889",
+    "WEB-EXT-890"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w3-counter 2027-01-02] Counterevidence / legal challenge & diplomatic pushback: X formally appealed the European Commission's €120M DSA transparency fine before the EU General Court alleging procedural errors and due-process breaches (WEB-EXT-889 — pending E1 judicial review, not an annulment). Senior US officials separately criticized DSA enforcement as censorship/extraterritorial targeting (WEB-EXT-890 — political/diplomatic objection, distinct from the legal basis of the EU compliance measure)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
