@@ -38,7 +38,9 @@
   "url": "https://www.reuters.com/world/france-is-not-co-belligerent-ukraine-french-minister-says-2026-11-17/",
   "sources": [
     "S17",
-    "WEB-EXT-087"
+    "WEB-EXT-087",
+    "WEB-EXT-831",
+    "WEB-EXT-832"
   ],
   "known_issues": [],
   "review": {
@@ -49,7 +51,8 @@
       "Motive claim (E2; WEB-EXT-087): Il ministro presenta il supporto come contributo alla difesa ucraina e alla sicurezza europea.",
       "Contrary evidence and uncertainty: Il ministro esclude esplicitamente una missione militare di combattimento e la cobelligeranza. Nessun dato indipendente sul numero di militari, sulle regole d'ingaggio o sul calendario della missione; non inferire partecipazione diretta alle ostilità.",
       "Sidecar note: La notizia verificabile è la dichiarazione pubblica ministeriale del 17 novembre; non si assume come data di inizio della missione l'estate 2026 riferita da RFI.",
-      "Sidecar note: Il ministro qualifica la missione come addestramento e manutenzione lontano dal fronte e nega la cobelligeranza; non sono disponibili ordini operativi o numeri verificati indipendentemente."
+      "Sidecar note: Il ministro qualifica la missione come addestramento e manutenzione lontano dal fronte e nega la cobelligeranza; non sono disponibili ordini operativi o numeri verificati indipendentemente.",
+      "[C2-W3 2027-01-02] Added independent corroboration UNN (WEB-EXT-831, HTTP 200, 2026-11-17) and Anadolu Agency (WEB-EXT-832, HTTP 200, 2026-11-19) to supplement single source Reuters (WEB-EXT-087). No change to status, evidence_level, title, or date."
     ],
     "translations": {
       "en": {
