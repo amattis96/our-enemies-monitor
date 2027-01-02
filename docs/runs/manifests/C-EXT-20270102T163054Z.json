@@ -1,0 +1,54 @@
+{
+  "run_id": "C-EXT-20270102T163054Z",
+  "task": "C-EXT",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6 (Codex)",
+  "scheduled_at": "2027-01-02T16:30:00Z",
+  "started_at": "2027-01-02T16:30:54Z",
+  "finished_at": "2027-01-02T16:38:07Z",
+  "input_commit_sha": "de01d8c04cc424e45f89b854271adfb5c681ff67",
+  "output_commit_sha": "05465c4a18dd676c9f386808569736261131cb6f",
+  "engine_version": "0.1.0",
+  "queries": [
+    "Dates of the Russian MFA summons and UK–French joint denial, 3–4 December 2026",
+    "US December 2026 OFAC designations for Salute Legend and Hao Fan by IMO, maritime corroboration and corrections",
+    "Barič statement date, the Council 2 GHz MSS general approach on 1 December, EUSDI Sahel dates and the eight-country cyber sanctions alignment"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8311456407",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8311456658",
+    "https://github.com/amattis96/our-enemies-monitor/pull/390",
+    "https://github.com/amattis96/our-enemies-monitor/blob/602969f82a84d870c7aa2824ab3c6432819f5601/sources/incremental/Fonte_40_Tecnologia_Difesa_DSA_2026-12-27.md",
+    "https://github.com/amattis96/our-enemies-monitor/blob/602969f82a84d870c7aa2824ab3c6432819f5601/sources/incremental/Fonte_40.proposals.json",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.pbs.org/newshour/world/russia-complains-to-uk-and-france-over-alleged-macron-burnham-transcript-branded-as-a-fake",
+    "https://www.interfax.ru/russia/1133220",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://www.iranintl.com/en/202612080495",
+    "https://www.diplomacyandlaw.com/post/iran-oil-smuggling-network-sanctioned",
+    "https://maritimeoptima.com/maritime-news/salute-legend-and-hao-fan-sanctioned-by-us-over-iranian-cargoes",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/mobile-satellite-services-council-position-further-strengthens-eu-connectivity-and-security/",
+    "https://www.consilium.europa.eu/it/meetings/tte/2026/12/01/",
+    "https://data.consilium.europa.eu/doc/document/ST-16710-2026-INIT/en/pdf#page=1",
+    "https://spacelawjournal.com/eu-2-ghz-mobile-satellite-services-council-general-approach/",
+    "https://spacelawjournal.com/editorial-policy/",
+    "https://cordmagazine.com/news/eu-announces-e60-million-in-assistance-for-baric-recovery/",
+    "https://eur-lex.europa.eu/eli/dec/2026/2744/oj/eng",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53325809710/job/165144750328",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53325809736/job/165144750465"
+  ],
+  "errors": [
+    {
+      "code": "LOCAL_CHECK_FAILED",
+      "message": "Local pnpm check on the source archive had Vitest failures, including Git-history tests. Git checkout via HTTPS was blocked by certificate verification. Canonical data validation reported zero errors and the proposed event passed the schema and release eligibility checks.",
+      "sensitive": false,
+      "stage": "checks"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "Reconciled the two eligible open release PRs. #318 BLOCKED_EVIDENCE: current original blob unchanged and diff exact; the central summons date remains disputed between originals and contemporary accounts. #320 STALE: current main has WEB-EXT-502–504 and an additional note absent from the proposal, so the exact release cut is invalid. Both required jobs passed on each reviewed HEAD. Both PR comments were read back. Reviewed the change in main after the first snapshot; event records and instructions relevant to these reviews were unchanged. In the FIFO pass over earlier screens and changed candidates, EXT-097 and EXT-104 have date discrepancies tied to the central event, and EXT-117 has a mismatch between the directly confirmed official primary source and the canonical URL required by the release validator. No secondary correction qualified. Opened #390 for EXT-098 on 602969f82a84d870c7aa2824ab3c6432819f5601, with one file and only the prescribed changes. The event evidence check succeeded in GitHub; the other required check was pending at the last observation. No release handoff for that proposal. log_delivery: not_configured."
+}
