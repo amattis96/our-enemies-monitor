@@ -1,0 +1,36 @@
+{
+  "run_id": "C-EXT-20270102T173040Z",
+  "task": "C-EXT",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6 (Codex)",
+  "scheduled_at": "2027-01-02T17:30:00Z",
+  "started_at": "2027-01-02T17:30:40Z",
+  "finished_at": "2027-01-02T17:33:37Z",
+  "input_commit_sha": "1c7fe6c7dcb95524dc3e1378fe970c09a4cfe46a",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "EU Council adoption of the 2 GHz mobile satellite services negotiating position on 1 December 2026, national objections and status of 2026/0134(COD)"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8311456407",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8311456658",
+    "https://github.com/amattis96/our-enemies-monitor/pull/390#issuecomment-8312628771",
+    "https://github.com/amattis96/our-enemies-monitor/blob/1c7fe6c7dcb95524dc3e1378fe970c09a4cfe46a/sources/incremental/Fonte_40_Tecnologia_Difesa_DSA_2026-12-27.md",
+    "https://github.com/amattis96/our-enemies-monitor/blob/1c7fe6c7dcb95524dc3e1378fe970c09a4cfe46a/sources/incremental/Fonte_40.proposals.json",
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/mobile-satellite-services-council-position-further-strengthens-eu-connectivity-and-security/",
+    "https://www.consilium.europa.eu/en/meetings/tte/2026/12/01/",
+    "https://spacelawjournal.com/eu-2-ghz-mobile-satellite-services-council-general-approach/",
+    "https://data.consilium.europa.eu/doc/document/ST-16710-2026-INIT/en/pdf",
+    "https://spacelawjournal.com/editorial-policy/",
+    "https://data.consilium.europa.eu/doc/document/ST-15995-2026-ADD-1/en/pdf",
+    "https://publications.europa.eu/resource/cellar/360bce35-ea5c-11f1-b745-01aa75ed71a1.0001.02/DOC_1#page=1",
+    "https://oeil.europarl.europa.eu/oeil/en/procedure-file/pdf?reference=2026%2F0134%28COD%29&section=KEY_EVENTS#page=1",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53325809736/job/165144750465",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53325809710/job/165144750328"
+  ],
+  "errors": [],
+  "status": "completed_with_results",
+  "notes": "Inventoried three eligible open release PRs. #318: evidence block still applies to the same event, cited records and proposed file. The previously reconsidered disagreement concerns the event date. #320: existing STALE verdict still describes the exact HEAD and the current original blob. The release PR would omit three current source links and their provenance note, and the previous evidence issue concerns vessel identity. #390: reviewed EXT-098 in a later C-EXT run from original and contradictory evidence, verified the unchanged base blob, exact release transition and both required jobs on HEAD 05465c4a18dd676c9f386808569736261131cb6f, then posted and reread the READY_FOR_D comment. No FIFO candidate was assessed in this review run. Local pnpm check was not run. The release PR was open when reread. log_delivery: not_configured."
+}
