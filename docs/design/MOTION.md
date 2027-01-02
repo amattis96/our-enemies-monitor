@@ -13,7 +13,7 @@ or glows. Motion always explains a change of state or place.
 | `--dur-base` | 220 ms | Panels expanding, tooltips, tab underline |
 | `--dur-slow` | 360 ms | Drawers, sheets, page transitions, pin drop |
 | `--dur-deliberate` | 600 ms | Threads drawing, atlas Europe ↔ World |
-| `--dur-ambient` | 2400 ms | Live dot pulse (the only looping animation) |
+| `--dur-ambient` | 2400 ms | Live dot pulse (the only animation that loops by itself) |
 | `--ease-standard` | `cubic-bezier(.2,0,0,1)` | Default for state changes |
 | `--ease-enter` | `cubic-bezier(.05,.7,.1,1)` | Things arriving (drawers, threads) |
 | `--ease-exit` | `cubic-bezier(.3,0,.8,.15)` | Things leaving (shorter: 70 % of enter duration) |
@@ -39,6 +39,8 @@ or glows. Motion always explains a change of state or place.
 | **Map switch and zoom** | Atlas | Europe ↔ World swaps two build-time maps; zoom and pan change the SVG viewBox. *Deferred:* projection interpolation |
 | **Counter tick** | Home KPIs | Numbers count up once on first view, 600 ms, tabular figures so width never jitters |
 | **Live dot** | Dateline | Soft ring pulse every 2.4 s (CSS); off with reduced motion |
+| **Podcast landscape** | `PodcastCard` | While the sound plays the ridges breathe slowly and the mountain follows the position, 30 frames a second. Paused, off screen or in a hidden tab it stops; with reduced motion it only marks the position |
+| **Podcast card opening** | `PodcastCard` | Controls and details unfold together in `--dur-slow` (`grid-template-rows`), fade in just after, and the chevron turns; the same path back. One of the few height animations: it runs once, on request |
 | **Theme change** | Global | Page background and ink cross-fade 360 ms; inline SVG follows the tokens immediately |
 
 ## Reduced motion
@@ -52,7 +54,8 @@ static, counts are rendered in HTML).
 ## Performance budget
 
 - Animate only `transform` and `opacity` (plus `stroke-dashoffset` on SVG
-  threads). No layout-triggering animation.
+  threads). No layout-triggering animation. The podcast landscape redraws its
+  eleven paths instead, only while it plays and is on screen.
 - Board: animations run once per render; beyond 150 visible cards, pin drop
   and thread draw are skipped.
 - No animation library: CSS, Web Animations API and Astro view transitions

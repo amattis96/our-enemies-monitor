@@ -660,6 +660,28 @@ and reference lists are left out. `.github/workflows/podcast-release.yml` runs
 it after a successful CI on `main` and replaces the assets of the `podcast`
 release; nothing is committed. Only the job without repository code can write.
 
+### Article companion podcasts
+
+Generated audio episodes accompanying published articles live outside Git in the
+`podcast-audio` GitHub Release (e.g. `POL-0001.it.m4a`), while their metadata
+and generation credits live in `content/podcasts/<ARTICLE_ID>.<lang>.json`
+(`src/model/podcast.ts`, `schemas/podcast.schema.json`, `src/pipeline/podcasts.ts`).
+Keeping podcast metadata separate from `content/articles/` lets episodes be added
+to published articles without modifying frozen article texts or translation hashes.
+`pnpm validate:articles` validates every podcast record against the schema and
+its target article. On the site (`src/site/podcasts.ts`, `PodcastCard.astro`),
+episodes render as a dedicated card below the reading tools, distinct from the
+browser text-to-speech `Ascolta` button. Play, position and the AI label are
+always in view; a button opens skip, speed, download, credits and the
+methodological disclaimer. The time line is a landscape in the style of the
+`voice` cover (`web/src/lib/podcast-ridges.ts`, design in
+`docs/design/COMPONENTS.md`). The browser's own controls remain available, and
+are the player without JavaScript. Audio is requested only on play, or when the
+browser player is chosen. An audio in another language carries a label. Episodes
+also appear as a pill linking to `#podcast` on article cards, as a `Podcast`
+filter on `/articles/`, as `AudioObject` in article JSON-LD, and in
+`data/v1/articles.json`.
+
 ### Not yet modeled (by design)
 
 Claims, evidence documents with snapshots/hashes, assessments and
