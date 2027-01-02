@@ -19,19 +19,30 @@
   "events": [
     "TL-0109",
     "TL-0114",
-    "EXT-024"
+    "EXT-024",
+    "EXT-045",
+    "EXT-052",
+    "EXT-053",
+    "EXT-056",
+    "EXT-059",
+    "EXT-094"
   ],
   "external_url": null,
   "status": "open_unproven",
   "sources": [
     "S05",
     "S09",
-    "WEB-EXT-039"
+    "WEB-EXT-039",
+    "WEB-EXT-541",
+    "WEB-EXT-542",
+    "WEB-EXT-543",
+    "WEB-EXT-544"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: 145 designations agreed by EU ambassadors on 11 November, final adoption pending. Future verifiable nodes and edges, not yet active."
+      "Fonte_09 §7: 145 designations agreed by EU ambassadors on 11 November, final adoption pending. Future verifiable nodes and edges, not yet active.",
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-045 (113 EU designations, 16 Nov 2026), EXT-052 (22nd package proposal, 23 Nov 2026), EXT-053 (export curbs on 15 Russian entities, 25 Nov 2026), EXT-056 (UK 17 designations incl. Rassvet, 2 Dec 2026), EXT-094 (FR/UK shadow fleet ministerial, 4 Dec 2026), and EXT-059 (22nd package adopted + 36-month extension, 17 Dec 2026), all ai_verified. Added WEB-EXT-541 (EUR-Lex Reg. (EU) 2026/2846), WEB-EXT-542 (Hill Dickinson: 74 new vessels → 735 total, 12 enablers in RU/AE/CL/KM, Russian P&I ban), WEB-EXT-543 (Comsure: 63 financial institutions, first activation of crypto anti-circumvention tool against Kyrgyzstan), and WEB-EXT-544 (Forbes Middle East: export curbs on 3 UAE entities). Updated knowledge limit: the 22nd package (Reg. (EU) 2026/2846, 17 Dec 2026) extends sectoral sanctions by 36 months to 2029 and targets shadow fleet, enablers, banks, 3 UAE entities and Kyrgyz crypto platforms; administrative designations are E1 acts but do not prove third-state guilt or shared UBOs across all listed nodes. Evidence still needed: full Reg. (EU) 2026/2846 EUR-Lex nominative annexes, 2026 OFAC SDN and UK sanctions lists, UBO/director registries, AIS/IMO and P&I insurance data for newly listed vessels, and on-chain tracing of sanctioned crypto wallets/platforms. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {

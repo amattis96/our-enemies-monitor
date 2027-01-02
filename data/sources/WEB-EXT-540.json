@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-540",
+  "type": "external_reference",
+  "title": {
+    "it": "European LNG Tracker"
+  },
+  "publisher": "Institute for Energy Economics and Financial Analysis (IEEFA)",
+  "files": [],
+  "urls": [
+    "https://ieefa.org/european-lng-tracker"
+  ],
+  "cited_in": [],
+  "origin_type": "synthesis",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Added 2027-01-02 (Wave 1 Desk 3, H16 review). Note: automated curl check returned HTTP 403 (bot protection); indexed summary confirms US dominance (>60% of EU LNG imports) and shifts in Russian LNG flows ahead of the 1 January 2027 ban."
+    ]
+  },
+  "provenance": []
+}
