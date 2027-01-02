@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Article, Dataset, PodcastEpisode } from "../src/model/index.ts";
+import { readArticleFiles, validateArticleFiles } from "../src/pipeline/articles.ts";
 import { readPodcastFiles, validatePodcastFiles } from "../src/pipeline/podcasts.ts";
 import { articleJsonLd } from "../src/site/jsonld.ts";
 import { buildArticlesIndex } from "../src/site/packages.ts";
@@ -59,10 +60,12 @@ const emptyDataset: Dataset = {
 describe("article companion podcasts", () => {
   it("validates the committed content/podcasts/ metadata files", () => {
     const files = readPodcastFiles();
-    expect(files.length).toBeGreaterThanOrEqual(1);
-    const { podcasts, issues } = validatePodcastFiles(files, [sampleArticle]);
+    expect(files.length).toBeGreaterThanOrEqual(2);
+    const { articles } = validateArticleFiles(readArticleFiles(), emptyDataset);
+    const { podcasts, issues } = validatePodcastFiles(files, articles);
     expect(issues).toEqual([]);
     expect(podcasts.some((p) => p.article_id === "POL-0001" && p.lang === "it")).toBe(true);
+    expect(podcasts.some((p) => p.article_id === "ART-0118" && p.lang === "it")).toBe(true);
   });
 
   it("rejects mismatched filenames, non-https URLs, missing AI tools, and unknown articles", () => {
