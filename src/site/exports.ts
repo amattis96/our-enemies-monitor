@@ -3,7 +3,12 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { type InferenceRegistry, readInferenceRegistry } from "../editorial/inferences.ts";
-import { type Article, COLLECTION_NAMES, type Dataset } from "../model/index.ts";
+import {
+  type Article,
+  COLLECTION_NAMES,
+  type Dataset,
+  type PodcastEpisode,
+} from "../model/index.ts";
 import { mentionsAny } from "../persons/gate.ts";
 import { REPO_ROOT, SCHEMAS_DIR } from "../pipeline/paths.ts";
 import { summarize } from "../pipeline/validate.ts";
@@ -13,6 +18,7 @@ import { type DataCommit, dataHistory } from "./history.ts";
 import { counterInferenceAudit } from "./inferences.ts";
 import { buildMetadataFiles } from "./metadata.ts";
 import { buildArticlesIndex, buildChangesFeed, buildRecordPackages } from "./packages.ts";
+import { loadPublishedPodcasts } from "./podcasts.ts";
 import { type PublicationReport, publicationReport, publicRegistry } from "./publication.ts";
 import { buildReadModel, evidenceGraph, hypothesisGraph, loadReadModel } from "./read-model.ts";
 import { type ArchivedResearch, archivedResearch } from "./research.ts";
@@ -170,6 +176,7 @@ export function exportFiles(
   registry: InferenceRegistry = readInferenceRegistry(),
   history: readonly DataCommit[] = exportHistory(),
   articles: readonly Article[] = exportArticles(),
+  podcasts: readonly PodcastEpisode[] = loadPublishedPodcasts(articles),
 ): ExportFile[] {
   const report = reportOf(input);
   const dataset = report.dataset;
@@ -201,7 +208,10 @@ export function exportFiles(
     ...graphs,
     { path: "withheld.json", text: `${JSON.stringify(publicRegistry(report), null, 2)}\n` },
     { path: "inferences.json", text: json(counterInferenceAudit(registry, model)) },
-    { path: "articles.json", text: json(buildArticlesIndex(articles, dataset, EXPORT_VERSION)) },
+    {
+      path: "articles.json",
+      text: json(buildArticlesIndex(articles, dataset, EXPORT_VERSION, podcasts)),
+    },
     {
       path: "changes.feed.json",
       text: json(buildChangesFeed(neutralHistory(history, report), dataset)),

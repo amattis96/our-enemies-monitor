@@ -1,0 +1,243 @@
+---
+import type { Language, PodcastEpisode } from "../../../src/model/index.ts";
+import { formatPartialDate } from "../../../src/site/format.ts";
+import { choose } from "../../../src/site/i18n.ts";
+import {
+  formatDurationClock,
+  formatFileSize,
+  podcastDownloadName,
+  podcastFormatLabel,
+  podcastMinutes,
+} from "../../../src/site/podcasts.ts";
+import {
+  MARKED_ROW,
+  RIDGE_ROWS,
+  type RidgeView,
+  ridgeArea,
+  ridgeLine,
+} from "../lib/podcast-ridges.ts";
+import Icon from "./Icon.astro";
+import "../styles/podcast.css";
+
+interface Props {
+  episode: PodcastEpisode;
+  differentLanguage: boolean;
+  /** Latest date of the article text (`updated ?? date`) to detect stale audio. */
+  articleUpdated: string;
+  lang: Language;
+}
+
+const { episode, differentLanguage, articleUpdated, lang } = Astro.props;
+const c = (it: string, en: string) => choose(lang, it, en);
+
+const minutes = podcastMinutes(episode.duration_seconds);
+const clock = formatDurationClock(episode.duration_seconds);
+const size = formatFileSize(episode.size_bytes, lang);
+const format = podcastFormatLabel(episode.mime_type);
+const downloadName = podcastDownloadName(episode);
+const generatedDate = formatPartialDate(episode.generated_by.date, lang);
+const episodeLangLabel =
+  episode.lang === "it"
+    ? c("Audio in italiano", "Audio in Italian")
+    : c("Audio in inglese", "Audio in English");
+const isStale = episode.article_updated !== null && episode.article_updated < articleUpdated;
+const staleDate = episode.article_updated ? formatPartialDate(episode.article_updated, lang) : null;
+
+// Real audio peaks when stored in metadata; deterministic gentle fallback otherwise.
+const peaks: number[] =
+  episode.waveform && episode.waveform.length >= 16
+    ? episode.waveform
+    : Array.from({ length: 72 }, (_, i) => {
+        const t = i / 71;
+        return Math.round(28 + Math.sin(t * Math.PI) * 38 + Math.abs(Math.sin(i * 0.7)) * 22);
+      });
+
+const clipId = `podcast-clip-${episode.article_id.toLowerCase()}-${episode.lang}`;
+
+// First drawing, as on a cover; the browser draws it again at the real size.
+const view: RidgeView = { width: 640, height: 88, center: 320, lift: 1, time: 0, peaks };
+const ridges = Array.from({ length: RIDGE_ROWS }, (_, row) => {
+  const line = ridgeLine(view, row);
+  return { line, area: ridgeArea(line, view), marked: row === MARKED_ROW };
+});
+
+const credits =
+  episode.generated_by.kind === "ai"
+    ? c(
+        `Generato con ${episode.generated_by.tool ?? "IA"} · ${generatedDate}`,
+        `Generated with ${episode.generated_by.tool ?? "AI"} · ${generatedDate}`,
+      )
+    : episode.generated_by.kind === "hybrid"
+      ? c(
+          `Prodotto con supporto di ${episode.generated_by.tool ?? "strumenti IA"} · ${generatedDate}`,
+          `Produced with ${episode.generated_by.tool ?? "AI tools"} · ${generatedDate}`,
+        )
+      : c(`Registrato il ${generatedDate}`, `Recorded on ${generatedDate}`);
+
+const tool = episode.generated_by.tool;
+const origin =
+  episode.generated_by.kind === "ai"
+    ? c(`Generato con IA${tool ? ` (${tool})` : ""}`, `AI-generated${tool ? ` (${tool})` : ""}`)
+    : episode.generated_by.kind === "hybrid"
+      ? c("Prodotto con supporto IA", "Produced with AI support")
+      : null;
+
+const labels = {
+  play: c("Riproduci il podcast", "Play podcast"),
+  pause: c("Metti in pausa il podcast", "Pause podcast"),
+  rate: c("Velocità di riproduzione", "Playback speed"),
+  toNative: c("Player del browser", "Browser player"),
+  toCompact: c("Player del sito", "Site player"),
+  error: c(
+    "L'audio non si è caricato. Riprova o scarica il file.",
+    "The audio did not load. Try again or download the file.",
+  ),
+};
+---
+
+<section
+  id="podcast"
+  class="card podcast-card no-print"
+  aria-labelledby="podcast-title"
+  data-podcast-player
+  data-duration={episode.duration_seconds}
+  data-peaks={JSON.stringify(peaks)}
+  data-labels={JSON.stringify(labels)}
+  data-pagefind-ignore
+>
+  <button type="button" class="podcast-play" data-podcast-play aria-label={labels.play}>
+    <Icon name="ui-play" />
+  </button>
+
+  <div class="podcast-head">
+    <p class="podcast-kicker">
+      <span>Podcast</span>
+      {differentLanguage && <span class="podcast-lang">{episodeLangLabel}</span>}
+    </p>
+    <h2 class="podcast-title" id="podcast-title">{c("Approfondimento audio", "Audio briefing")}</h2>
+    <p class="podcast-meta">
+      <span class="podcast-clock" data-podcast-clock>{minutes} min</span>
+      {origin && <span>{origin}</span>}
+    </p>
+  </div>
+
+  {/* One time line: the landscape shows it, the range input makes it accessible. */}
+  <div class="podcast-scene" data-podcast-scene>
+    <svg
+      class="podcast-ridges"
+      viewBox={`0 0 ${view.width} ${view.height}`}
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+      data-podcast-ridges
+    >
+      <clipPath id={clipId}><rect width={view.width} height="999" data-podcast-clip /></clipPath>
+      {/* Three washes give depth: far ridge, marked ridge (blue where heard), near ridge. */}
+      {ridges.map(({ line, area, marked }, row) => (
+        <>
+          {row === MARKED_ROW && <path class="podcast-wash is-far" d={ridges[0]?.area} data-wash="0" />}
+          {row === RIDGE_ROWS - 1 && (
+            <>
+              <path class="podcast-wash" d={ridges[MARKED_ROW]?.area} data-wash={MARKED_ROW} />
+              <path class="podcast-wash is-heard" d={ridges[MARKED_ROW]?.area} data-wash={MARKED_ROW} clip-path={`url(#${clipId})`} />
+            </>
+          )}
+          <g class:list={["podcast-ridge", marked && "is-marked"]} style={`--row:${row}`}>
+            <path class="podcast-ridge-area" d={area} />
+            {row === RIDGE_ROWS - 1 && <path class="podcast-wash is-near" d={area} data-wash={row} />}
+            <path class="podcast-ridge-line" d={line} />
+            {marked && <path class="podcast-ridge-played" d={line} clip-path={`url(#${clipId})`} />}
+          </g>
+        </>
+      ))}
+    </svg>
+    <span class="podcast-needle" data-podcast-needle aria-hidden="true"></span>
+    <span class="podcast-tip" data-podcast-tip aria-hidden="true">0:00</span>
+    <input
+      type="range"
+      class="podcast-range"
+      min="0"
+      max={episode.duration_seconds}
+      value="0"
+      step="5"
+      aria-label={c("Posizione nel podcast", "Podcast position")}
+      aria-valuetext={`0:00 / ${clock}`}
+      data-podcast-range
+    />
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-soft btn-icon podcast-toggle"
+    aria-expanded="false"
+    aria-controls="podcast-controls podcast-details"
+    aria-label={c("Comandi e dettagli del podcast", "Podcast controls and details")}
+    data-podcast-toggle
+  >
+    <Icon name="ui-chevron-down" />
+  </button>
+
+  <div class="podcast-fold podcast-controls" id="podcast-controls">
+    <div class="podcast-fold-inner">
+      <div class="podcast-transport">
+        <button type="button" class="btn btn-soft" data-podcast-skip="-15" aria-label={c("Indietro di 15 secondi", "Back 15 seconds")}>
+          <Icon name="ui-skip-back" />
+          <span>15 s</span>
+        </button>
+        <button type="button" class="btn btn-soft" data-podcast-skip="15" aria-label={c("Avanti di 15 secondi", "Forward 15 seconds")}>
+          <Icon name="ui-skip-forward" />
+          <span>15 s</span>
+        </button>
+        <button type="button" class="btn btn-soft podcast-rate" data-podcast-rate aria-label={`${labels.rate}: 1×`}>1×</button>
+      </div>
+      <audio class="podcast-native" controls preload="none" src={episode.audio_url} data-podcast-audio></audio>
+    </div>
+  </div>
+
+  <div class="podcast-fold podcast-details" id="podcast-details">
+    <div class="podcast-fold-inner">
+      <p class="podcast-error" role="status" data-podcast-error></p>
+      <div class="podcast-note">
+        <p>
+          <strong>{credits}</strong>
+          {" · "}
+          {format}, {size}
+          {isStale && staleDate && (
+            <>
+              {" · "}
+              {c(
+                `Basato sulla versione dell'articolo del ${staleDate}`,
+                `Based on the article version of ${staleDate}`,
+              )}
+            </>
+          )}
+        </p>
+        <p>
+          {episode.generated_by.kind === "ai" &&
+            c(
+              "Conversazione audio generata da IA a partire da questa analisi, distinta dalla lettura vocale del testo.",
+              "AI-generated audio conversation based on this analysis, separate from text-to-speech reading.",
+            )}
+          {" "}
+          {c(
+            "Per dati, caveat e fonti primarie fa fede il testo scritto.",
+            "For figures, caveats and primary sources, the written text is authoritative.",
+          )}
+        </p>
+      </div>
+      <div class="podcast-actions">
+        <button type="button" class="btn btn-soft" data-podcast-mode>{labels.toNative}</button>
+        <a class="btn btn-soft" href={episode.audio_url} download={downloadName}>
+          <Icon name="ui-download" />
+          <span>{c("Scarica", "Download")}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startPodcastPlayers } from "../lib/podcast-player.ts";
+
+  startPodcastPlayers();
+</script>

@@ -4,11 +4,13 @@ import {
   COLLECTION_NAMES,
   type CollectionName,
   type Dataset,
+  type PodcastEpisode,
 } from "../model/index.ts";
 import { verificationMethod } from "../pipeline/policy-dossier.ts";
 import { withheldReasons } from "./articles.ts";
 import { articleKind } from "./format.ts";
 import type { DataCommit } from "./history.ts";
+import { podcastsByArticle } from "./podcasts.ts";
 
 /**
  * Machine-readable packages derived from the SAME public projection as the
@@ -191,31 +193,48 @@ export function buildArticlesIndex(
   articles: readonly Article[],
   published: Dataset,
   exportVersion: string,
+  podcasts: readonly PodcastEpisode[] = [],
 ) {
+  const byArticle = podcastsByArticle(podcasts);
   return {
     export_version: exportVersion,
     note: "Editorial analyses, not canonical records. `kind` tells investigations from public policy dossiers, which judge a measure against a stated goal (vocabulary.json#/policy_verdicts). Only articles that pass the publication gate (human-reviewed or AI-verified, every linked record and source public, not a demo fixture) are listed: `review_status` says which, and `ai_verified` means that no person reviewed the article. Paths are relative to the site root.",
-    articles: publicArticles(articles, published).map((article) => ({
-      id: article.id,
-      kind: articleKind(article),
-      title: article.title,
-      summary: article.summary,
-      date: article.date,
-      updated: article.updated,
-      review_status: article.review.status,
-      translation_status_en: translationStatus(article),
-      generated_by: { kind: article.generated_by.kind, tool: article.generated_by.tool },
-      pages: { it: `articles/${article.id}/`, en: `en/articles/${article.id}/` },
-      markdown: {
-        it: `articles/${article.id}.it.md`,
-        ...(article.body.en === undefined ? {} : { en: `articles/${article.id}.en.md` }),
-      },
-      links: article.links,
-      references: article.references,
-      ...(article.policy && {
-        policy: { ...article.policy, verification_method: verificationMethod(article) },
-      }),
-    })),
+    articles: publicArticles(articles, published).map((article) => {
+      const episodes = byArticle.get(article.id) ?? [];
+      return {
+        id: article.id,
+        kind: articleKind(article),
+        title: article.title,
+        summary: article.summary,
+        date: article.date,
+        updated: article.updated,
+        review_status: article.review.status,
+        translation_status_en: translationStatus(article),
+        generated_by: { kind: article.generated_by.kind, tool: article.generated_by.tool },
+        pages: { it: `articles/${article.id}/`, en: `en/articles/${article.id}/` },
+        markdown: {
+          it: `articles/${article.id}.it.md`,
+          ...(article.body.en === undefined ? {} : { en: `articles/${article.id}.en.md` }),
+        },
+        ...(episodes.length > 0 && {
+          podcasts: episodes.map((ep) => ({
+            lang: ep.lang,
+            audio_url: ep.audio_url,
+            mime_type: ep.mime_type,
+            duration_seconds: ep.duration_seconds,
+            size_bytes: ep.size_bytes,
+            sha256: ep.sha256,
+            generated_by: ep.generated_by,
+            article_updated: ep.article_updated,
+          })),
+        }),
+        links: article.links,
+        references: article.references,
+        ...(article.policy && {
+          policy: { ...article.policy, verification_method: verificationMethod(article) },
+        }),
+      };
+    }),
   };
 }
 

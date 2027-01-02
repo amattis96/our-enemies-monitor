@@ -1,0 +1,558 @@
+/*
+ * Companion podcast of an article. The card is a small living cover: the
+ * ridges of the «voice» scene (src/site/cover.ts) are also its time line.
+ * Same colours as .cover-brass. Semantic tokens only.
+ */
+
+/* Badge row & Podcast pill on ArticleCard — matched pixel-for-pixel with .kind-badge */
+.article-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.article-card-badges > .kind-badge {
+  margin-bottom: 0;
+}
+
+.podcast-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.35em 0.8em;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font: 600 var(--text-xs) / 1.2 var(--font-sans);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition:
+    box-shadow var(--dur-fast) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard);
+}
+
+.podcast-pill:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  text-decoration: none;
+}
+
+.podcast-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.podcast-pill svg {
+  width: 0.95em;
+  height: 0.95em;
+  flex: none;
+}
+
+/* The card */
+.podcast-card {
+  --podcast-ground: var(--caution-wash);
+  --podcast-line: var(--pin-brass);
+  display: grid;
+  grid-template-areas:
+    "play head scene toggle"
+    "controls controls scene ."
+    "details details details details";
+  grid-template-columns: auto 19rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-4);
+  margin: var(--space-4) 0;
+  padding: 0;
+  border-color: color-mix(in oklab, var(--podcast-line) 32%, var(--rule));
+  background: var(--podcast-ground);
+  scroll-margin-top: 5.5rem;
+  overflow: hidden;
+}
+
+/* Play: the one strong action */
+.podcast-play {
+  grid-area: play;
+  position: relative;
+  z-index: 1; /* above the peaks */
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: var(--space-4) 0 var(--space-4) var(--space-4);
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--accent);
+  color: var(--paper-raised);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-standard),
+    scale var(--dur-fast) var(--ease-standard);
+}
+
+.podcast-play svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .podcast-play:hover {
+    background: var(--accent-strong);
+  }
+}
+
+.podcast-play:active {
+  scale: 0.95;
+}
+
+.podcast-play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* While the sound is on its way */
+.podcast-play::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  corner-shape: round;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.podcast-card[data-waiting] .podcast-play::after {
+  opacity: 0.45;
+}
+
+.podcast-head {
+  grid-area: head;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  padding-block: var(--space-3);
+}
+
+.podcast-head p,
+.podcast-title,
+.podcast-details p {
+  margin: 0;
+}
+
+.podcast-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  color: var(--accent);
+  font: 600 var(--text-xs) / 1.3 var(--font-sans);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.podcast-lang {
+  padding: 0.2em 0.7em;
+  border: 1px solid color-mix(in oklab, var(--podcast-line) 45%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--ink-2);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.podcast-title {
+  color: var(--ink);
+  font: 600 var(--text-lg) / 1.15 var(--font-serif);
+}
+
+.podcast-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.podcast-clock {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The landscape, which is also the time line */
+.podcast-scene {
+  grid-area: scene;
+  align-self: stretch;
+  position: relative;
+  min-height: 5.5rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.podcast-ridges {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The washes melt into the paper below; beside the title the sides do too */
+.podcast-ridges {
+  --fade-down: linear-gradient(#000 72%, transparent 98%);
+  -webkit-mask-image: var(--fade-down);
+  mask-image: var(--fade-down);
+}
+
+@media (min-width: 52.01rem) {
+  .podcast-ridges {
+    --fade-sides: linear-gradient(
+      90deg,
+      transparent,
+      #000 1.25rem calc(100% - 1.25rem),
+      transparent
+    );
+    -webkit-mask-image: var(--fade-down), var(--fade-sides);
+    mask-image: var(--fade-down), var(--fade-sides);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+.podcast-wash {
+  fill: var(--podcast-line);
+  fill-opacity: 0.1;
+}
+
+.podcast-wash.is-far {
+  fill-opacity: 0.14;
+}
+
+.podcast-wash.is-heard {
+  fill: var(--accent);
+  fill-opacity: 0.21;
+}
+
+.podcast-wash.is-near {
+  fill-opacity: 0.3;
+}
+
+.podcast-ridge-area {
+  fill: var(--podcast-ground);
+  fill-opacity: 0.86;
+}
+
+.podcast-ridge-line,
+.podcast-ridge-played {
+  fill: none;
+  stroke: var(--podcast-line);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.podcast-ridge-line {
+  opacity: calc(0.4 + var(--row) * 0.045);
+}
+
+.is-marked .podcast-ridge-line {
+  stroke: color-mix(in oklab, var(--podcast-line) 82%, var(--ink));
+  stroke-width: 1.75;
+  opacity: 1;
+}
+
+.podcast-ridge-played {
+  stroke: var(--accent);
+  stroke-width: 2.75;
+}
+
+/* Moved by podcast-player.ts, only sideways: the ridges pass behind it */
+.podcast-needle {
+  position: absolute;
+  inset-block: 10%;
+  left: -1px;
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--podcast-ground);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.podcast-card[data-started] .podcast-needle {
+  opacity: 1;
+}
+
+.podcast-tip {
+  position: absolute;
+  top: var(--space-1);
+  left: 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-1);
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 var(--text-xs) / 1.2 var(--font-mono);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.podcast-scene[data-aiming] .podcast-tip {
+  opacity: 1;
+}
+
+/* Keyboard and assistive technology; the pointer acts on the scene itself */
+.podcast-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.podcast-scene:has(.podcast-range:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-2);
+  pointer-events: none;
+}
+
+.podcast-toggle {
+  grid-area: toggle;
+  position: relative;
+  z-index: 1;
+  margin-right: var(--space-4);
+}
+
+/* These icons are not arrows to another page: they stay in place on hover */
+.podcast-card .btn:hover .icon {
+  translate: none;
+}
+
+.podcast-toggle svg {
+  transition: rotate var(--dur-slow) var(--ease-standard);
+}
+
+.podcast-card[data-open] .podcast-toggle svg {
+  rotate: 180deg;
+}
+
+/* Two parts unfold together; the landscape grows with the first one */
+.podcast-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-width: 0;
+  margin-inline: calc(var(--space-4) - 4px);
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-slow) var(--ease-standard),
+    visibility var(--dur-slow);
+}
+
+.podcast-controls {
+  grid-area: controls;
+  margin-right: -4px;
+}
+
+.podcast-details {
+  grid-area: details;
+}
+
+.podcast-fold-inner {
+  min-width: 0;
+  min-height: 0;
+  padding-inline: 4px; /* room for the focus rings */
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.podcast-details .podcast-fold-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-6);
+}
+
+.podcast-card[data-open] .podcast-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.podcast-card[data-open] .podcast-fold-inner {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-standard) var(--dur-fast);
+}
+
+.podcast-transport,
+.podcast-native,
+.podcast-actions {
+  margin-block: 4px var(--space-4);
+}
+
+.podcast-transport,
+.podcast-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.podcast-transport .btn {
+  flex: 1 1 0;
+}
+
+.podcast-fold .btn {
+  padding-inline: var(--space-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.podcast-native {
+  width: 100%;
+  height: 2.75rem;
+}
+
+.podcast-note {
+  display: grid;
+  gap: var(--space-1);
+  margin-block: 4px var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-ui);
+}
+
+.podcast-note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.podcast-details .podcast-error {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-3);
+  color: var(--signal);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.podcast-card:not([data-native]) .podcast-native,
+.podcast-card[data-native] .podcast-transport,
+.podcast-details .podcast-error:empty {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .podcast-card .btn {
+    min-height: 2.75rem;
+  }
+
+  .podcast-toggle {
+    width: 2.75rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .podcast-card {
+    grid-template-areas:
+      "play head toggle"
+      "scene scene scene"
+      "controls controls controls"
+      "details details details";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+  }
+
+  .podcast-scene {
+    height: 4.5rem;
+    min-height: 0;
+    transition: height var(--dur-slow) var(--ease-standard);
+  }
+
+  .podcast-card[data-open] .podcast-scene {
+    height: 7.5rem;
+  }
+
+  .podcast-play {
+    margin-bottom: var(--space-2);
+  }
+
+  .podcast-controls {
+    margin-right: calc(var(--space-4) - 4px);
+  }
+
+  .podcast-details .podcast-fold-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .podcast-actions .btn {
+    flex: 1 1 0;
+  }
+}
+
+/* Without JavaScript: the details and the browser's own player */
+@media (scripting: none) {
+  .podcast-play,
+  .podcast-toggle,
+  .podcast-range,
+  .podcast-transport,
+  .podcast-actions button {
+    display: none;
+  }
+
+  .podcast-head {
+    padding-left: var(--space-4);
+  }
+
+  .podcast-card .podcast-fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .podcast-card .podcast-fold-inner {
+    opacity: 1;
+  }
+
+  .podcast-card:not([data-native]) .podcast-native {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .podcast-play {
+    border: 2px solid ButtonText;
+    border-radius: 50%;
+  }
+
+  .podcast-ridge-area {
+    fill: Canvas;
+  }
+
+  .podcast-wash {
+    fill: none;
+  }
+
+  .podcast-ridge-line {
+    stroke: GrayText;
+  }
+
+  .podcast-ridge-played {
+    stroke: Highlight;
+  }
+
+  .podcast-needle {
+    background: Highlight;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+}

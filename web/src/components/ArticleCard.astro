@@ -1,12 +1,16 @@
 ---
 import type { Language } from "../../../src/model/index.ts";
 import { formatPartialDate, REVIEW_STATUS_LABELS } from "../../../src/site/format.ts";
+import { choose } from "../../../src/site/i18n.ts";
+import { podcastMinutes } from "../../../src/site/podcasts.ts";
 import { href } from "../lib/links.ts";
-import type { getArticles } from "../lib/model.ts";
+import { type getArticles, podcastForArticle } from "../lib/model.ts";
 import Cover from "./Cover.astro";
 import FixtureBanner from "./FixtureBanner.astro";
+import Icon from "./Icon.astro";
 import KindBadge from "./KindBadge.astro";
 import T from "./T.astro";
+import "../styles/podcast.css";
 
 // Card of an investigation: the whole surface opens the article.
 interface Props {
@@ -17,6 +21,8 @@ interface Props {
   kicker?: string;
 }
 const { article, lang, heading: Heading = "h3", featured = false, kicker } = Astro.props;
+const podcastPick = article.fixture ? null : podcastForArticle(article.id, lang);
+const c = (it: string, en: string) => choose(lang, it, en);
 ---
 
 <article class:list={["card article-card", featured && "is-featured", article.fixture && "card-test"]}>
@@ -24,7 +30,25 @@ const { article, lang, heading: Heading = "h3", featured = false, kicker } = Ast
   <div class="article-card-body">
     {kicker && <p class="kicker kicker-signal">{kicker}</p>}
     {article.fixture && <FixtureBanner lang={lang} compact />}
-    <KindBadge article={article} lang={lang} />
+    <div class="article-card-badges">
+      <KindBadge article={article} lang={lang} />
+      {podcastPick && (
+        <a
+          class="podcast-pill"
+          href={href(`articles/${article.id}/#podcast`, lang)}
+          aria-label={c(
+            `Ascolta il podcast collegato (${podcastMinutes(podcastPick.episode.duration_seconds)} min)`,
+            `Listen to the companion podcast (${podcastMinutes(podcastPick.episode.duration_seconds)} min)`,
+          )}
+        >
+          <Icon name="ui-podcast" />
+          <span>
+            Podcast · {podcastMinutes(podcastPick.episode.duration_seconds)} min
+            {podcastPick.differentLanguage ? ` · ${podcastPick.episode.lang.toUpperCase()}` : ""}
+          </span>
+        </a>
+      )}
+    </div>
     <Heading class="article-card-title">
       <a class="card-link" href={href(`articles/${article.id}/`, lang)}><T text={article.title} lang={lang} /></a>
     </Heading>
