@@ -2,7 +2,7 @@
   "id": "G-0543",
   "subject": "EU",
   "predicate": "HA_ADERITO_A_DICHIARAZIONE_DORAL_DEL",
-  "object": "G20",
+  "object": "G20_FORUM",
   "predicate_mapping": {
     "canonical_predicate": null,
     "inverted": false,
@@ -30,7 +30,7 @@
   "review": {
     "status": "needs_review",
     "notes": [
-      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-072; Lane A pending G20 entity release."
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-072; Lane A pending G20_FORUM entity release."
     ]
   },
   "provenance": []

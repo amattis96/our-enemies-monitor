@@ -2,7 +2,7 @@
   "id": "G-0549",
   "subject": "SWITZERLAND",
   "predicate": "HA_PRESIEDUTO_CONSIGLIO_MINISTERIALE_2026_DI",
-  "object": "OSCE",
+  "object": "OSCE_ORG",
   "predicate_mapping": {
     "canonical_predicate": null,
     "inverted": false,
@@ -28,7 +28,7 @@
   "review": {
     "status": "needs_review",
     "notes": [
-      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-091; Lane A pending SWITZERLAND and OSCE entity releases."
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-091; Lane A pending SWITZERLAND and OSCE_ORG entity releases."
     ]
   },
   "provenance": []
