@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-643",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione europea (DG GROW) — Strategic projects under the CRMA"
+  },
+  "publisher": "European Commission",
+  "files": [],
+  "urls": [
+    "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma_en"
+  ],
+  "receipts": [
+    {
+      "url": "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma_en",
+      "acquired_on": "2027-01-02",
+      "sha256": "92be1e84e4e0254a44e533333e300aa352f7a98ce18254ec937c0486269686cf",
+      "size_bytes": 105511,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission DG GROW page fetched HTTP 200 on 2027-01-02. Documents adoption of second list of 46 EU strategic projects on 9 October 2026 and second list of 19 non-EU/OCT strategic projects on 8 December 2026.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] Added for X-021. Official EC overview fetched HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

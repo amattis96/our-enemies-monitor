@@ -32,11 +32,16 @@
   "status": "observed",
   "sources": [
     "S08",
-    "S04"
+    "S04",
+    "WEB-EXT-645",
+    "WEB-EXT-646",
+    "WEB-EXT-647"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline ~75% figure measures non-EU production sites for chemical APIs used in the EU (period null), NOT volume, value or single-country concentration. No newer comparable EMA site-share percentage was available in the verified HTML/PDFs. Legislative context added from primary EU sources verified HTTP 200 on 2027-01-02: Critical Medicines Act proposal (11 March 2025, WEB-EXT-645), final compromise text PE-CONS 53/26 (2 December 2026, EP position 25 November 2026, WEB-EXT-647), and EMA Union list of critical medicines v. 2.1 rev. 2 (updated 4 November 2026; EMA notes CMA entry into force on 23 December 2026, WEB-EXT-646)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
