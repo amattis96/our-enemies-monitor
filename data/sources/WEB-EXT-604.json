@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-604",
+  "type": "external_reference",
+  "title": {
+    "it": "Bruegel — European natural gas imports dataset (serie storica importazioni UE per modalità pipeline/LNG e paese)"
+  },
+  "publisher": "Bruegel",
+  "files": [],
+  "urls": [
+    "https://www.bruegel.org/dataset/european-natural-gas-imports"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.bruegel.org/dataset/european-natural-gas-imports",
+      "acquired_on": "2027-01-02",
+      "sha256": "d7f21e9f130a472ebcd8c4409c348e389193a8c9db5542c41ebd711083c06b19",
+      "size_bytes": 96275,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Bruegel public dataset page reopened HTTP 200 on bruegel.org (2027-01-02), tracking EU27 natural gas imports by transport mode (pipeline vs LNG) and origin.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1] Added as corroborating European gas flow tracker for X-011, X-012, X-015. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
