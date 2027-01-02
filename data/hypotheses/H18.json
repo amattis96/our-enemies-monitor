@@ -17,17 +17,27 @@
     "en": "Cross-platform archives, timestamps, IP/domains, public contracts"
   },
   "events": [
-    "TL-0049"
+    "TL-0049",
+    "TL-0032",
+    "TL-0045",
+    "TL-0055"
   ],
   "external_url": null,
   "status": "open_unproven",
   "sources": [
     "S02",
-    "S05"
+    "S05",
+    "WEB-EXT-725",
+    "WEB-EXT-726",
+    "WEB-EXT-727",
+    "WEB-EXT-728",
+    "WEB-EXT-729"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[2027-01-02 C2 W1 Desk 2] Latest corpus evidence: TL-0049 (VIGINUM UN-notorious BIG, Dec 2024, WEB-EXT-354/355) documents Azerbaijani-linked BIG campaigns targeting French DROM-COM and Corsica; published Russian-network events targeting France include TL-0032 (Doppelganger), TL-0045 (Matryoshka/Storm-1516), and TL-0055 (Portal Kombat). New developments: French Senate inquiry report R23-739 (2024, WEB-EXT-729) places Azerbaijani influence targeting French Polynesia and New Caledonia alongside VIGINUM’s July 2023 detection; EU DisinfoLab France landscape V2 (May 2025, WEB-EXT-726) synthesizes both Russian networks and Azerbaijan/BIG; DFRLab (7 Feb 2025, WEB-EXT-725 — HTTP 403/WAF on direct fetch, no receipt stored) examines France, Azerbaijan, and New Caledonia alongside Doppelganger overlap; ASPI (12 Jun 2024, WEB-EXT-727) analyzes Russian and Azerbaijani exploitation of New Caledonia strife; RFE/RL (17 May 2024, WEB-EXT-728) documents French ministerial accusations and Baku’s formal denial. Favorable evidence (parallel targeting/overlap): Both BIG-linked accounts and Russian networks (e.g., Doppelganger during the May 2024 New Caledonia unrest) targeted France with anti-colonial/anti-French narratives in the same time window. Contrary evidence & exposure distinction: No cited source establishes joint command, shared infrastructure, financial contracts, or operational coordination between BIG and Russian networks. Baku formally denies French interference allegations (WEB-EXT-728). VIGINUM (WEB-EXT-354/355) and EU DisinfoLab (WEB-EXT-726) also distinguish high content volume/coordinated seeding from limited organic reach among local populations in Corsica and overseas territories. Alternative explanations: Opportunistic convergence on a shared geopolitical target (France), independent amplification of viral domestic unrest, and recycling of publicly available anti-French talking points fully explain parallel narratives without traceable bilateral coordination. Duplication/overlaps: EU DisinfoLab V2 (WEB-EXT-726) and ASPI (WEB-EXT-727) partially synthesize VIGINUM (WEB-EXT-354/355) and RFE/RL (WEB-EXT-728) reporting; do not double-count shared underlying incidents as independent technical attributions. Linkable published events added: TL-0032, TL-0045, TL-0055 (as comparison baseline alongside TL-0049; linking does not assert coordination). Open limits/questions: Cross-platform timestamped retweet/reshare graphs, shared hosting/IPs, or contractual links between BIG and Russian networks remain undocumented in open sources; hypothesis remains open_unproven."
+    ],
     "translations": {
       "en": {
         "status": "machine",
