@@ -25,11 +25,15 @@
   },
   "sources": [
     "S01",
-    "S00"
+    "S00",
+    "F02",
+    "WEB-EXT-556"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found 2 synthesis docs (S01, S00) and 0 web source cards. Added F02 (EU Council) and WEB-EXT-556 (Czech MFA). Note: E2 institutional attribution, not judicial conviction; caveat preserved. True independent groups: 2 (Unione europea, Repubblica Ceca)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -1,5 +1,5 @@
 import type { Article, Language, PodcastEpisode, PodcastMimeType } from "../model/index.ts";
-import { readPodcastFiles, validatePodcastFiles } from "../pipeline/podcasts.ts";
+import { podcastTextStatus, readPodcastFiles, validatePodcastFiles } from "../pipeline/podcasts.ts";
 import { choose } from "./i18n.ts";
 import { SITE_NAME } from "./page-metadata.ts";
 
@@ -13,6 +13,23 @@ export function loadPublishedPodcasts(publishedArticles: readonly Article[]): Po
   if (publicIds.size === 0) return [];
   const { podcasts } = validatePodcastFiles(readPodcastFiles(), publishedArticles);
   return podcasts.filter((episode) => publicIds.has(episode.article_id));
+}
+
+/**
+ * Episodes split by what the public may play. An outdated one keeps its record
+ * but leaves the player, cards, filter and structured data until it is made again.
+ */
+export function splitPodcasts(
+  episodes: readonly PodcastEpisode[],
+  articles: readonly Article[],
+): { playable: PodcastEpisode[]; suspended: PodcastEpisode[] } {
+  const byId = new Map(articles.map((article) => [article.id, article]));
+  const outdated = (ep: PodcastEpisode) =>
+    podcastTextStatus(ep, byId.get(ep.article_id)) === "outdated";
+  return {
+    playable: episodes.filter((ep) => !outdated(ep)),
+    suspended: episodes.filter(outdated),
+  };
 }
 
 /** Group published podcast episodes by article ID. */
