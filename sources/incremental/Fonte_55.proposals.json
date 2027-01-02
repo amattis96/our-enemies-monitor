@@ -1,0 +1,894 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S55",
+    "file": "sources/incremental/Fonte_55_Evoluzioni_Eventi_Pubblicati_2027-01-02.md",
+    "title": {
+      "it": "Fonte_55 | Evoluzioni successive agli eventi pubblicati (verifica mirata) | 2027-01-02"
+    },
+    "created_at": "2027-01-02",
+    "coverage": {
+      "start": "2026-01-16",
+      "end": "2027-01-02"
+    },
+    "exhaustive_cutoff": "2026-12-29",
+    "baseline_source": "S53",
+    "repository_commit": "536e0d7a29b15412ba9d4ed55797a679c83551fe"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "Generalbundesanwalt: Indictment in the Nord Stream pipeline sabotage investigation"
+      },
+      "publisher": "Generalbundesanwalt (Germany)",
+      "url": "https://www.generalbundesanwalt.de/SharedDocs/Pressemitteilungen/EN/2026/Pressemitteilung-vom-02-07-2026-engl.html",
+      "published": "2026-07-02"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Nord Stream sabotage trial opens against ex-Ukrainian officer"
+      },
+      "publisher": "Courthouse News Service",
+      "url": "https://www.courthousenews.com/nord-stream-sabotage-trial-opens-against-ex-ukrainian-officer/",
+      "published": "2026-10-14"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Nord Stream sabotage: a court in Croatia overturned the decision to extradite Volodymyr Zhuravlyov to Germany"
+      },
+      "publisher": "Babel.ua",
+      "url": "https://babel.ua/en/news/132085-nord-stream-sabotage-a-court-in-croatia-overturned-the-decision-to-extradite-volodymyr-zhuravlyov-to-germany",
+      "published": "2026-11"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "Germany will not receive the suspect in the sabotage of the Nord Stream pipelines: Croatian court overturns extradition decision"
+      },
+      "publisher": "UNN",
+      "url": "https://unn.ua/en/news/germany-will-not-receive-the-suspect-in-the-sabotage-of-the-nord-stream-pipelines-croatian-court-overturns-extradition-decision",
+      "published": "2026-11"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "The Insider: Warsaw trial over attack on Leonid Volkov"
+      },
+      "publisher": "The Insider",
+      "url": "https://theins.press/en/news/295245",
+      "published": "2026-04"
+    },
+    {
+      "key": "R06",
+      "title": {
+        "it": "Navalny ally Leonid Volkov tells a Polish court that investigators have a phone containing messages between the man accused of organizing the attack on him and businessman Leonid Nevzlin"
+      },
+      "publisher": "Meduza",
+      "url": "https://meduza.io/en/feature/2026/11/17/navalny-ally-leonid-volkov-tells-a-polish-court-that-investigators-have-a-phone-containing-messages-between-the-man-accused-of-organizing-the-attack-on-him-and-businessman-leonid-nevzlin",
+      "published": "2026-11-17"
+    },
+    {
+      "key": "R07",
+      "title": {
+        "it": "Four go on trial in Warsaw over arson attacks carried out on Russian orders"
+      },
+      "publisher": "Notes From Poland",
+      "url": "https://notesfrompoland.com/2026/10/12/four-go-on-trial-in-warsaw-over-arson-attacks-carried-out-on-russian-orders/",
+      "published": "2026-10-12"
+    },
+    {
+      "key": "R08",
+      "title": {
+        "it": "Trial opens in Warsaw over Russian-linked trade hall arson"
+      },
+      "publisher": "Polskie Radio",
+      "url": "https://www.polskieradio.pl/395/7784/artykul/3741604,trial-opens-in-warsaw-over-russianlinked-trade-hall-arson",
+      "published": "2026-10-13"
+    },
+    {
+      "key": "R09",
+      "title": {
+        "it": "Poland charges five over plot to send explosive courier packages on behalf of Russia"
+      },
+      "publisher": "Notes From Poland",
+      "url": "https://notesfrompoland.com/2026/01/16/poland-charges-five-over-plot-to-send-explosive-courier-packages-on-behalf-of-russia/",
+      "published": "2026-01-16"
+    },
+    {
+      "key": "R10",
+      "title": {
+        "it": "Joint Investigation Team disrupts group using self-igniting parcels for terrorist attacks"
+      },
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/joint-investigation-team-disrupts-group-using-self-igniting-parcels-terrorist-attacks",
+      "published": "2026-03"
+    },
+    {
+      "key": "R11",
+      "title": {
+        "it": "Indictment filed over alleged Russian-linked railway sabotage in Poland"
+      },
+      "publisher": "PAP",
+      "url": "https://www.pap.pl/en/news/indictment-filed-over-alleged-russian-linked-railway-sabotage-poland",
+      "published": "2026-11-12"
+    },
+    {
+      "key": "R12",
+      "title": {
+        "it": "Poland indicts Ukrainian man for assisting in rail sabotage on behalf of Russia"
+      },
+      "publisher": "Notes From Poland",
+      "url": "https://notesfrompoland.com/2026/11/12/poland-indicts-ukrainian-man-for-assisting-in-rail-sabotage-on-behalf-of-russia/",
+      "published": "2026-11-12"
+    },
+    {
+      "key": "R13",
+      "title": {
+        "it": "Official Journal notice: Case T-114/26 (X Internet ulc and X Holdings Corp. v European Commission)"
+      },
+      "publisher": "EUR-Lex / Court of Justice of the European Union",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62026TN0114",
+      "published": "2026-02-16"
+    },
+    {
+      "key": "R14",
+      "title": {
+        "it": "DSA Tracker: European Commission fine on X"
+      },
+      "publisher": "Social Media Transparency",
+      "url": "https://socialmediatransparency.org/dsa-tracker/x-main",
+      "published": "2026-07-16"
+    },
+    {
+      "key": "R15",
+      "title": {
+        "it": "United States files request to intervene in case brought by X Corp. and Elon Musk seeking to annul EU DSA fine"
+      },
+      "publisher": "U.S. Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/united-states-files-request-intervene-case-brought-x-corp-and-elon-musk-seeking-annul",
+      "published": "2026-09-24"
+    },
+    {
+      "key": "R16",
+      "title": {
+        "it": "3 Latvian suspects in Milrem arson extradited to Estonia, remanded"
+      },
+      "publisher": "ERR News",
+      "url": "https://news.err.ee/1610144998/3-latvian-suspects-in-milrem-arson-extradited-to-estonia-remanded",
+      "published": "2026-09"
+    },
+    {
+      "key": "R17",
+      "title": {
+        "it": "Russia ordered arson attack on Estonian defence company Milrem Robotics"
+      },
+      "publisher": "Estonian World",
+      "url": "https://estonianworld.com/security/russia-ordered-arson-attack-on-estonian-defence-company-milrem-robotics/",
+      "published": "2026-09"
+    },
+    {
+      "key": "R18",
+      "title": {
+        "it": "EU postpones decision on €45 billion loan for Ukraine until January"
+      },
+      "publisher": "Hromadske",
+      "url": "https://hromadske.ua/en/europa/275823-eu-postpones-decision-on-eur45-billion-loan-for-ukraine-until-january",
+      "published": "2026-12"
+    },
+    {
+      "key": "R19",
+      "title": {
+        "it": "Germany: drone and suspected military explosives found near Leipzig airport"
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/aug/25/germany-drone-suspected-military-explosives-found-near-leipzig-airport",
+      "published": "2026-08-25"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-551",
+      "item": "OEM-20270102-551",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0041. Targeted check; no cutoff advancement. Exact procedural status: indictment and trial opening, not a conviction."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Nord Stream: rinvio a giudizio in Germania del primo sospettato ucraino (Serhii K.)"
+      },
+      "description": {
+        "it": "Il 30 giugno 2026 la Procura federale tedesca (Generalbundesanwalt) ha depositato un atto d'accusa nei confronti dell'ex ufficiale ucraino Serhii K. (comunicato del 2 luglio 2026) in relazione al sabotaggio dei gasdotti Nord Stream 1 e 2 del settembre 2022 (evento genitore TL-0041). L'imputato è accusato di complicità in crimine di guerra, provocazione di esplosioni e distruzione di strutture. Il dibattimento si è aperto il 14 ottobre 2026 presso il Tribunale regionale superiore anseatico di Amburgo."
+      },
+      "date": {
+        "start": "2026-06-30",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-07-02",
+      "themes": [
+        "hybrid_sabotage",
+        "energy",
+        "justice"
+      ],
+      "geography": {
+        "it": "Germania (Amburgo / Karlsruhe)"
+      },
+      "places": [
+        "DE"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0041. Comunicato ufficiale del Generalbundesanwalt del 2 luglio 2026 (R01) e resoconto sull'apertura del processo ad Amburgo (R02)."
+      },
+      "publisher": "Generalbundesanwalt (Germany)",
+      "url": "https://www.generalbundesanwalt.de/SharedDocs/Pressemitteilungen/EN/2026/Pressemitteilung-vom-02-07-2026-engl.html",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "Secondo la procura federale tedesca, la squadra avrebbe operato su mandato di entità statali ucraine; l'attribuzione non è stata ancora accertata da una sentenza."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R01"
+          ]
+        },
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'imputato respinge le accuse e il processo ad Amburgo è ancora in corso senza sentenza definitiva. La verifica diretta di R01 ha restituito HTTP 302 e quella di R02 HTTP 403 ai client automatici."
+      },
+      "related": [
+        "TL-0041"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-552",
+      "item": "OEM-20270102-552",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0041. Date precision set to month (2026-11) because exact ruling day was not confirmed from the fetched sources. No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Nord Stream: l'Alta Corte penale croata annulla l'estradizione di un secondo sospettato verso la Germania"
+      },
+      "description": {
+        "it": "Nel novembre 2026 l'Alta Corte penale della Croazia ha annullato la decisione di primo grado che autorizzava l'estradizione verso la Germania di un secondo cittadino ucraino destinatario di mandato d'arresto europeo nell'indagine sul sabotaggio di Nord Stream (evento genitore TL-0041), rinviando il fascicolo al tribunale inferiore per ulteriori chiarimenti giuridici con le autorità tedesche."
+      },
+      "date": {
+        "start": "2026-11",
+        "end": null,
+        "precision": "month"
+      },
+      "published": "2026-11",
+      "themes": [
+        "hybrid_sabotage",
+        "justice"
+      ],
+      "geography": {
+        "it": "Croazia / Germania"
+      },
+      "places": [
+        "HR",
+        "DE"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0041. Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: Babel.ua (R03) e UNN (R04)."
+      },
+      "publisher": "Babel.ua",
+      "url": "https://babel.ua/en/news/132085-nord-stream-sabotage-a-court-in-croatia-overturned-the-decision-to-extradite-volodymyr-zhuravlyov-to-germany",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'annullamento non costituisce un'assoluzione né un rifiuto definitivo dell'estradizione: la corte d'appello ha disposto un riesame con richieste di chiarimento alla Germania."
+      },
+      "related": [
+        "TL-0041"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-553",
+      "item": "OEM-20270102-553",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0057. PERSON_GUARD applied: exact procedural status recorded (defendant in ongoing trial, released from pretrial detention under police supervision on 2026-07-31; no verdict). No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Aggressione a Leonid Volkov: testimonianza in udienza al Tribunale distrettuale di Varsavia"
+      },
+      "description": {
+        "it": "Il 17 novembre 2026 Leonid Volkov ha deposto presso il Tribunale distrettuale di Varsavia nel processo penale a carico dell'avvocato russo Anatoly Blinov, imputato di aver organizzato l'aggressione del marzo 2024 a Vilnius (evento genitore TL-0057). Il procedimento era stato avviato dopo il rinvio a giudizio dell'aprile 2026; il 31 luglio 2026 il tribunale aveva revocato la custodia cautelare dell'imputato disponendo la sorveglianza di polizia."
+      },
+      "date": {
+        "start": "2026-11-17",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-11-17",
+      "themes": [
+        "justice",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Polonia (Varsavia) / Lituania (Vilnius)"
+      },
+      "places": [
+        "PL",
+        "LT"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0057. Due testate indipendenti riaperte HTTP 200 il 2 gennaio 2027: The Insider (R05) e Meduza (R06)."
+      },
+      "publisher": "Meduza",
+      "url": "https://meduza.io/en/feature/2026/11/17/navalny-ally-leonid-volkov-tells-a-polish-court-that-investigators-have-a-phone-containing-messages-between-the-man-accused-of-organizing-the-attack-on-him-and-businessman-leonid-nevzlin",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il processo è in corso e non è stata pronunciata alcuna sentenza. Le dichiarazioni rese in udienza sulla catena del mandato costituiscono testimonianza di parte offesa e non un accertamento giudiziario definitivo."
+      },
+      "related": [
+        "TL-0057"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-554",
+      "item": "OEM-20270102-554",
+      "sources": [
+        "R07",
+        "R08"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0059. Precision set to month (2026-10) because R07 dates the report 12 October and R08 cites 13 October. No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Incendio Marywilska 44 e roghi correlati: apertura a porte chiuse del processo a Varsavia-Praga"
+      },
+      "description": {
+        "it": "Nell'ottobre 2026 si è aperto a porte chiuse presso il Tribunale regionale di Varsavia-Praga il processo relativo a una serie di incendi dolosi e atti di sabotaggio in Polonia, Lituania e Lettonia nella primavera 2024, tra cui il rogo del centro commerciale Marywilska 44 a Varsavia (evento genitore TL-0059). L'atto d'accusa riguarda cinque imputati (quattro cittadini ucraini e uno bielorusso); la posizione di uno di essi, detenuto in Lituania in attesa di estradizione, è stata temporaneamente stralciata."
+      },
+      "date": {
+        "start": "2026-10",
+        "end": null,
+        "precision": "month"
+      },
+      "published": "2026-10-12",
+      "themes": [
+        "hybrid_sabotage",
+        "justice"
+      ],
+      "geography": {
+        "it": "Polonia (Varsavia)"
+      },
+      "places": [
+        "PL"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0059. Due testate indipendenti riaperte HTTP 200 il 2 gennaio 2027: Notes From Poland (R07) e Polskie Radio (R08)."
+      },
+      "publisher": "Notes From Poland",
+      "url": "https://notesfrompoland.com/2026/10/12/four-go-on-trial-in-warsaw-over-arson-attacks-carried-out-on-russian-orders/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "La procura polacca sostiene che la rete agisse per conto dei servizi d'intelligence russi (GRU)."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R07",
+            "R08"
+          ]
+        },
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il dibattimento si svolge a porte chiuse per motivi di sicurezza nazionale e non si è concluso con alcuna sentenza. Secondo le fonti, gli esecutori materiali diretti dell'incendio di Marywilska 44 non risultano ancora interamente identificati."
+      },
+      "related": [
+        "TL-0059"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-555",
+      "item": "OEM-20270102-555",
+      "sources": [
+        "R09",
+        "R10"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0064. Exact procedural status: indictment submitted to Warsaw Regional Court, not a conviction. No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Pacchi incendiari DHL/DPD: la procura nazionale polacca rinvia a giudizio cinque persone"
+      },
+      "description": {
+        "it": "Nel gennaio 2026 la procura nazionale polacca ha depositato presso il Tribunale regionale di Varsavia un atto d'accusa nei confronti di cinque persone (quattro cittadini ucraini e uno russo) nell'ambito dell'indagine sui pacchi incendiari auto-innescanti spediti tramite corrieri nell'estate 2024 verso Germania, Polonia e Regno Unito (evento genitore TL-0064)."
+      },
+      "date": {
+        "start": "2026-01-16",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-01-16",
+      "themes": [
+        "hybrid_sabotage",
+        "infrastructure_space",
+        "justice"
+      ],
+      "geography": {
+        "it": "Polonia (Varsavia)"
+      },
+      "places": [
+        "PL"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0064. R09 (Notes From Poland, 16 gennaio 2026, HTTP 200) e contesto investigativo confermato da Eurojust (R10, HTTP 200)."
+      },
+      "publisher": "Notes From Poland",
+      "url": "https://notesfrompoland.com/2026/01/16/poland-charges-five-over-plot-to-send-explosive-courier-packages-on-behalf-of-russia/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "Secondo la procura polacca gli imputati operavano per conto dell'intelligence militare russa (GRU)."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R09",
+            "R10"
+          ]
+        },
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Trattasi di rinvio a giudizio: le accuse non sono ancora state vagliate da una sentenza di condanna definitiva."
+      },
+      "related": [
+        "TL-0064"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-556",
+      "item": "OEM-20270102-556",
+      "sources": [
+        "R10"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0064. Distinct multinational milestone reported directly by Eurojust (HTTP 200). Precision set to month (2026-03). No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Pacchi incendiari: il team investigativo congiunto Eurojust identifica 22 sospettati tra Lituania e Polonia"
+      },
+      "description": {
+        "it": "Nel marzo 2026 Eurojust ha reso noto che il team investigativo congiunto (JIT) composto da Germania, Lituania, Paesi Bassi, Polonia e Regno Unito ha identificato 22 sospettati in Lituania e Polonia nell'indagine sui pacchi incendiari auto-innescanti spediti nel 2024 tramite circuiti logistici europei (evento genitore TL-0064), con primi fascicoli trasmessi ai tribunali nazionali."
+      },
+      "date": {
+        "start": "2026-03",
+        "end": null,
+        "precision": "month"
+      },
+      "published": "2026-03",
+      "themes": [
+        "hybrid_sabotage",
+        "eu_nato_response",
+        "justice"
+      ],
+      "geography": {
+        "it": "Unione europea (Lituania, Polonia, Germania, Paesi Bassi) / Regno Unito"
+      },
+      "places": [
+        "LT",
+        "PL",
+        "DE",
+        "NL",
+        "GB"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0064. Comunicato ufficiale Eurojust riaperto HTTP 200 il 2 gennaio 2027 (R10)."
+      },
+      "publisher": "Eurojust",
+      "url": "https://www.eurojust.europa.eu/news/joint-investigation-team-disrupts-group-using-self-igniting-parcels-terrorist-attacks",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "Secondo Eurojust e le autorità del JIT, i sospettati operavano per conto del servizio di intelligence militare della Federazione russa (GRU)."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R10"
+          ]
+        },
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'identificazione di sospettati e la trasmissione di fascicoli ai tribunali non equivalgono a condanne definitive."
+      },
+      "related": [
+        "TL-0064"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-557",
+      "item": "OEM-20270102-557",
+      "sources": [
+        "R11",
+        "R12"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0091. PERSON_GUARD applied: exact procedural status recorded (indictment filed, not a conviction; press-reported initial Volodymyr B.). No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Sabotaggio ferrovia Varsavia-Lublino: atto d'accusa polacco contro Volodymyr B."
+      },
+      "description": {
+        "it": "Il 12 novembre 2026 la procura nazionale polacca ha annunciato il deposito presso il Tribunale regionale di Varsavia di un atto d'accusa nei confronti del cittadino ucraino Volodymyr B. in relazione al sabotaggio ferroviario del novembre 2025 sulla linea Varsavia-Lublino (evento genitore TL-0091). Le contestazioni riguardano la partecipazione ad attività di intelligence straniera e il favoreggiamento nei confronti dei due sospetti principali, fuggiti in Bielorussia e tuttora ricercati."
+      },
+      "date": {
+        "start": "2026-11-12",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-11-12",
+      "themes": [
+        "hybrid_sabotage",
+        "infrastructure_space",
+        "justice"
+      ],
+      "geography": {
+        "it": "Polonia (Varsavia)"
+      },
+      "places": [
+        "PL"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0091. Due testate indipendenti riaperte HTTP 200 il 2 gennaio 2027: PAP (R11) e Notes From Poland (R12)."
+      },
+      "publisher": "PAP",
+      "url": "https://www.pap.pl/en/news/indictment-filed-over-alleged-russian-linked-railway-sabotage-poland",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "Secondo le autorità polacche l'operazione era coordinata dall'intelligence russa."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R11",
+            "R12"
+          ]
+        },
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "L'atto d'accusa non costituisce condanna e i due principali indagati restano latitanti all'estero."
+      },
+      "related": [
+        "TL-0091"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-558",
+      "item": "OEM-20270102-558",
+      "sources": [
+        "R13",
+        "R14"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0094. Formal EU General Court annulment action filed under Article 263 TFEU. No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Multa UE da 120 milioni di euro a X: deposito del ricorso di annullamento T-114/26 al Tribunale UE"
+      },
+      "description": {
+        "it": "Il 16 febbraio 2026 X Internet ulc e X Holdings Corp. hanno depositato presso il Tribunale dell'Unione europea un ricorso di annullamento (causa T-114/26) ai sensi dell'articolo 263 TFUE contro la sanzione da 120 milioni di euro inflitta dalla Commissione europea il 5 dicembre 2025 per violazioni di trasparenza del Digital Services Act (evento genitore TL-0094)."
+      },
+      "date": {
+        "start": "2026-02-16",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-02-16",
+      "themes": [
+        "platforms_technology",
+        "eu_nato_response",
+        "justice"
+      ],
+      "geography": {
+        "it": "Unione europea (Lussemburgo)"
+      },
+      "places": [
+        "LU"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0094. Avviso in Gazzetta ufficiale EUR-Lex CELEX:62026TN0114 (R13) e scheda DSA Tracker di Social Media Transparency (R14, HTTP 200)."
+      },
+      "publisher": "EUR-Lex / Court of Justice of the European Union",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62026TN0114",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il ricorso è pendente dinanzi al Tribunale UE e non sospende né annulla automaticamente la decisione della Commissione. L'accesso automatico a R13 ha restituito HTTP 202."
+      },
+      "related": [
+        "TL-0094"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-559",
+      "item": "OEM-20270102-559",
+      "sources": [
+        "R15",
+        "R13"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0094. Official US DOJ press release verified HTTP 200. No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E1",
+      "title": {
+        "it": "Cause T-114/26 e T-121/26 (multa DSA a X): il Dipartimento di Giustizia USA chiede di intervenire al Tribunale UE"
+      },
+      "description": {
+        "it": "Il 24 settembre 2026 il Dipartimento di Giustizia degli Stati Uniti ha formalmente chiesto di intervenire ai sensi dell'articolo 40 dello Statuto della Corte di giustizia dell'UE nelle cause T-114/26 e T-121/26 dinanzi al Tribunale UE, promosse rispettivamente da X Internet/X Holdings e da Elon Musk per l'annullamento della multa DSA da 120 milioni di euro (evento genitore TL-0094)."
+      },
+      "date": {
+        "start": "2026-09-24",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-09-24",
+      "themes": [
+        "platforms_technology",
+        "geopolitics_diplomacy",
+        "justice"
+      ],
+      "geography": {
+        "it": "Stati Uniti / Unione europea (Lussemburgo)"
+      },
+      "places": [
+        "US",
+        "LU"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0094. Comunicato ufficiale del Dipartimento di Giustizia USA riaperto HTTP 200 il 2 gennaio 2027 (R15), collegato al fascicolo T-114/26 (R13)."
+      },
+      "publisher": "U.S. Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/united-states-files-request-intervene-case-brought-x-corp-and-elon-musk-seeking-annul",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Si tratta di un'istanza di intervento processuale, non di una decisione del Tribunale UE sull'ammissibilità dell'intervento né sul merito della sanzione."
+      },
+      "related": [
+        "TL-0094"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-560",
+      "item": "OEM-20270102-560",
+      "sources": [
+        "R19"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0119. Subsequent September 2026 closure of the Russian Consulate in Bonn noted in Markdown as lead pending a second HTTP 200 source. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVIDENCE",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Leipzig/Halle: rinvenuto un terzo drone con esplosivo militare a Kabelsketal"
+      },
+      "description": {
+        "it": "Il 14 agosto 2026 gli investigatori tedeschi hanno rinvenuto un terzo drone associato a circa 50 grammi di sospetto esplosivo militare a Kabelsketal, nei pressi dell'aeroporto cargo di Leipzig/Halle, dieci giorni dopo i tentativi del 4-5 agosto 2026 (evento genitore TL-0119)."
+      },
+      "date": {
+        "start": "2026-08-14",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-08-25",
+      "themes": [
+        "hybrid_sabotage",
+        "infrastructure_space"
+      ],
+      "geography": {
+        "it": "Germania (Kabelsketal / Leipzig-Halle)"
+      },
+      "places": [
+        "DE"
+      ],
+      "evidence_note": {
+        "it": "Seguito investigativo di TL-0119. Resoconto di The Guardian del 25 agosto 2026 riaperto HTTP 200 il 2 gennaio 2027 (R19)."
+      },
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/aug/25/germany-drone-suspected-military-explosives-found-near-leipzig-airport",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La sola scoperta del dispositivo non identifica di per sé gli esecutori materiali né costituisce una condanna giudiziaria."
+      },
+      "related": [
+        "TL-0119"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-561",
+      "item": "OEM-20270102-561",
+      "sources": [
+        "R16",
+        "R17"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event TL-0120. Precision set to month (2026-09). Exact procedural status: extradited and remanded pending trial, no verdict. No cutoff advancement."
+      ],
+      "update_type": "NEW_JUDICIAL",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Incendio Milrem Robotics: estradizione in Estonia dei tre sospettati lettoni e custodia cautelare"
+      },
+      "description": {
+        "it": "Nel settembre 2026 i tre sospettati cittadini o residenti lettoni arrestati dopo l'incendio doloso del 15 agosto 2026 contro la sede di Milrem Robotics a Tallinn (evento genitore TL-0120) sono stati estradati dalla Lettonia in Estonia e sottoposti a custodia cautelare in attesa del processo."
+      },
+      "date": {
+        "start": "2026-09",
+        "end": null,
+        "precision": "month"
+      },
+      "published": "2026-09",
+      "themes": [
+        "hybrid_sabotage",
+        "industry_dependencies",
+        "justice"
+      ],
+      "geography": {
+        "it": "Estonia (Tallinn) / Lettonia"
+      },
+      "places": [
+        "EE",
+        "LV"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di TL-0120. Due testate indipendenti riaperte HTTP 200 il 2 gennaio 2027: ERR News (R16) ed Estonian World (R17)."
+      },
+      "publisher": "ERR News",
+      "url": "https://news.err.ee/1610144998/3-latvian-suspects-in-milrem-arson-extradited-to-estonia-remanded",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": {
+          "text": {
+            "it": "Le autorità estoni e il servizio di sicurezza KAPO hanno attribuito l'ordine dell'attacco ai servizi speciali russi."
+          },
+          "evidence_level": "E2",
+          "sources": [
+            "R17"
+          ]
+        },
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "La custodia cautelare non costituisce una condanna; il procedimento penale risulta pendente senza verdetto al 2 gennaio 2027."
+      },
+      "related": [
+        "TL-0120"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-562",
+      "item": "OEM-20270102-562",
+      "sources": [
+        "R18"
+      ],
+      "notes": [
+        "Candidate follow-on event for published event EXT-048. Precision set to month (2026-12). Legislative decision deferred; no disbursement or final adoption. No cutoff advancement."
+      ],
+      "update_type": "NEW_POLICY",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Prestito UE fino a 45 miliardi per l'Ucraina nel 2027: rinvio della decisione del Consiglio europeo a gennaio 2027"
+      },
+      "description": {
+        "it": "Nel dicembre 2026 la presidenza del Consiglio europeo ha rinviato alla seconda metà di gennaio 2027 la decisione sulla proposta della Commissione per un prestito UE fino a 45 miliardi di euro destinato all'Ucraina nel 2027 (evento genitore EXT-048), contestualmente al rinvio dei negoziati sul quadro finanziario pluriennale 2028-2034."
+      },
+      "date": {
+        "start": "2026-12",
+        "end": null,
+        "precision": "month"
+      },
+      "published": "2026-12",
+      "themes": [
+        "eu_nato_response",
+        "geopolitics_diplomacy",
+        "armed_conflict"
+      ],
+      "geography": {
+        "it": "Unione europea / Ucraina"
+      },
+      "places": [
+        "BE",
+        "UA"
+      ],
+      "evidence_note": {
+        "it": "Seguito procedurale di EXT-048. Resoconto di Hromadske riaperto HTTP 200 il 2 gennaio 2027 (R18)."
+      },
+      "publisher": "Hromadske",
+      "url": "https://hromadske.ua/en/europa/275823-eu-postpones-decision-on-eur45-billion-loan-for-ukraine-until-january",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il rinvio riguarda la deliberazione finale sul pacchetto 2027 e non revoca i pagamenti residui relativi alla quota 2026 del prestito precedente."
+      },
+      "related": [
+        "EXT-048"
+      ]
+    }
+  ]
+}
