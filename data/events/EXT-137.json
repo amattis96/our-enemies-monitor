@@ -1,0 +1,50 @@
+{
+  "id": "EXT-137",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2020-08-24",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Norvegia: attacco informatico al Parlamento norvegese (Stortinget)"
+  },
+  "description": {
+    "it": "Il 24 agosto 2020 il Parlamento norvegese (Stortinget) ha subito un attacco informatico che ha comportato la compromissione e l'esfiltrazione di dati dagli account email di diversi parlamentari e dipendenti. Nell'ottobre 2020 il governo di Oslo ha attribuito l'operazione alla Russia; nel dicembre 2020 il servizio di sicurezza della polizia norvegese (PST) ha formalmente attribuito l'attacco al gruppo APT28, collegato all'intelligence militare russa GRU."
+  },
+  "category": null,
+  "themes": [
+    "cyber",
+    "elections_influence"
+  ],
+  "geography": {
+    "it": "Oslo, Norvegia"
+  },
+  "places": [
+    "NO"
+  ],
+  "evidence_note": {
+    "it": "Nota ufficiale del Parlamento norvegese stortinget.no (HTTP 200), High North News (HTTP 200) e ZDNet (HTTP 200) verificati il 2 gennaio 2027."
+  },
+  "evidence_level": "E2",
+  "publisher": "ZDNet",
+  "url": "https://www.zdnet.com/article/norway-says-russian-hacking-group-apt28-is-behind-august-2020-parliament-hack/",
+  "sources": [
+    "S54",
+    "WEB-EXT-906",
+    "WEB-EXT-907",
+    "WEB-EXT-908"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S54 OEM-20270102-107] OEM-20270102-107 (S54). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2020-12-08; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: L'ambasciata russa in Norvegia ha negato qualsiasi coinvolgimento. BleepingComputer ha restituito HTTP 403 ai client automatici. Gli aggressori non hanno ottenuto accesso esteso ai sistemi interni centrali del Parlamento.",
+      "Sidecar note: Candidate only. Selective historical recovery 2007-2025 (Campaign 2 Wave 2, Desk 2). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
