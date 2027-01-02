@@ -19,6 +19,7 @@ import {
   ridgeLine,
 } from "../lib/podcast-ridges.ts";
 import Icon from "./Icon.astro";
+import SwapIcon from "./SwapIcon.astro";
 import "../styles/podcast.css";
 
 interface Props {
@@ -118,7 +119,7 @@ const labels = {
   data-pagefind-ignore
 >
   <button type="button" class="podcast-play" data-podcast-play aria-label={labels.play}>
-    <Icon name="ui-play" />
+    <SwapIcon names={["ui-play", "ui-pause"]} />
   </button>
 
   <div class="podcast-head">

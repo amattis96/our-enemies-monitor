@@ -62,6 +62,8 @@ this project in one grammar:
 - Sizes: 16 (inline in meta), 20 (nav, buttons), 24 (default), 32 and 48
   (empty states, section headers). Stroke stays 1.5 at all sizes (use
   `vector-effect` only if an icon is scaled above 48).
+- A button that changes icon uses `SwapIcon.astro`, never a new `href`: Safari
+  loads the sprite again and shows nothing without a network (tested).
 - Always paired with a visible label or an accessible name. Icons
   disambiguate; they never replace words.
 

@@ -3,6 +3,7 @@ import type { Language } from "../../../src/model/index.ts";
 import { choose } from "../../../src/site/i18n.ts";
 import { TEXT_SIZES } from "../../../src/site/reading.ts";
 import Icon from "./Icon.astro";
+import SwapIcon from "./SwapIcon.astro";
 
 // Listen, text size, share and, in the slot, export: the tools of a long text.
 // Without JavaScript only the slot shows. Styles in styles/reading.css.
@@ -42,7 +43,7 @@ const localOnly = c(
 
 <div class="reading-tools no-print" role="group" aria-label={c("Strumenti di lettura", "Reading tools")} data-reading-tools data-text={JSON.stringify(text)} data-pagefind-ignore>
   <button type="button" class="btn btn-ghost" data-listen title={localOnly} hidden>
-    <Icon name="ui-listen" /><span data-listen-label>{text.listen}</span>
+    <SwapIcon names={["ui-listen", "ui-pause", "ui-play"]} /><span data-listen-label>{text.listen}</span>
   </button>
   <button type="button" class="btn btn-ghost btn-icon" data-listen-stop aria-label={stop} title={stop} hidden><Icon name="ui-stop" /></button>
   <div class="seg text-size" role="group" aria-label={c("Dimensione del testo", "Text size")} data-text-size hidden>
@@ -62,7 +63,7 @@ const localOnly = c(
 <span class="reading-percent no-print" aria-hidden="true" title={c("Parte del testo già letta", "Share of the text already read")} data-reading-percent data-pagefind-ignore hidden></span>
 
 <div class="listen-bar card no-print" role="group" aria-label={c("Ascolto in corso", "Listening")} data-listen-bar data-pagefind-ignore hidden>
-  <button type="button" class="btn btn-ghost" data-listen><Icon name="ui-pause" /><span data-listen-label>{text.pause}</span></button>
+  <button type="button" class="btn btn-ghost" data-listen><SwapIcon names={["ui-pause", "ui-play", "ui-listen"]} /><span data-listen-label>{text.pause}</span></button>
   <button type="button" class="btn btn-ghost btn-icon" data-listen-stop aria-label={stop} title={stop}><Icon name="ui-stop" /></button>
 </div>
 

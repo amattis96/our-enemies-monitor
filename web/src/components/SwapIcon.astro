@@ -1,0 +1,15 @@
+---
+import { assetHref } from "../lib/links.ts";
+
+// The icons of a button that changes state, all loaded with the page: Safari asks
+// for the sprite again when `href` changes, and without a network the icon is lost.
+// The first name is the one shown; lib/swap-icon.ts shows another.
+interface Props {
+  names: [string, ...string[]];
+}
+const { names } = Astro.props;
+---
+
+{names.map((name, i) => (
+  <svg class="icon" data-icon={name} aria-hidden="true" focusable="false" hidden={i > 0 ? true : undefined}><use href={`${assetHref("icons.svg")}#${name}`} /></svg>
+))}

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
@@ -49,5 +49,11 @@ describe("site icons", () => {
     const head = readFileSync("web/src/layouts/Base.astro", "utf8");
     for (const file of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest"])
       expect(head).toContain(`assetHref("${file}")`);
+  });
+
+  it("never changes the address of an icon on the page", () => {
+    // Safari would load the sprite again, and show nothing without a network.
+    for (const file of globSync("web/src/**/*.{ts,tsx,astro}"))
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/use\??\.setAttribute\(\s*"href"/);
   });
 });

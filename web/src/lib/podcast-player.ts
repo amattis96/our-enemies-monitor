@@ -10,6 +10,7 @@
  */
 
 import { RIDGE_INSET, type RidgeView, ridgeArea, ridgeLine } from "./podcast-ridges.ts";
+import { swapIcon } from "./swap-icon.ts";
 
 const STORAGE_KEY = "oem-podcast-player";
 const RATES = [1, 1.25, 1.5, 2] as const;
@@ -80,11 +81,7 @@ function wirePlayer(root: HTMLElement) {
   const syncPlay = () => {
     const on = playing();
     playBtn.setAttribute("aria-label", on ? labels.pause : labels.play);
-    const use = playBtn.querySelector("use");
-    use?.setAttribute(
-      "href",
-      (use.getAttribute("href") ?? "").replace(/#.*$/, on ? "#ui-pause" : "#ui-play"),
-    );
+    swapIcon(playBtn, on ? "ui-pause" : "ui-play");
     if (!on) delete root.dataset.waiting;
     landscape.update();
   };
