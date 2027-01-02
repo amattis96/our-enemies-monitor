@@ -31,7 +31,10 @@
   "sources": [
     "S50",
     "WEB-EXT-481",
-    "WEB-EXT-482"
+    "WEB-EXT-482",
+    "WEB-EXT-844",
+    "WEB-EXT-845",
+    "WEB-EXT-846"
   ],
   "known_issues": [],
   "review": {
@@ -40,7 +43,8 @@
       "[ingest S50 OEM-20261230-001] OEM-20261230-001 (S50). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-28; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il piano è riferito da una fonte militare anonima, non da un comunicato ufficiale NATO; date, numero di velivoli e basi non sono precisati. Il presidente finlandese ha dichiarato che non vi sono motivi per ritenere l'incursione un atto deliberato contro la Finlandia; la causa tecnica indicata dalla Russia non è accertata in modo indipendente.",
-      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement.",
+      "[C2-W3 2027-01-02] Added independent defense corroboration The Defense Post (WEB-EXT-844, HTTP 200, 2026-12-28) plus follow-on context on Finland formal integration into NATO IAMD on 1 Jan 2027 (WEB-EXT-845, HTTP 200, 2027-01-02; RBC-Ukraine WEB-EXT-846, HTTP 200, 2027-01-01). No change to status, evidence_level, title, or date."
     ]
   },
   "provenance": []

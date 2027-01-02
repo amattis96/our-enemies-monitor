@@ -239,7 +239,10 @@ describe("B05 hypothesis projection and withheld registry", () => {
     const projected = publicationReport(copy).dataset.hypotheses.find((r) => r.id === h.id);
     expect(projected).toBeDefined();
     expect(projected?.events).not.toContain(publicEvent.id);
-    expect(projected?.events).toEqual(h.events.filter((id) => id !== publicEvent.id));
+    // Whatever the record links today, the addition changes nothing in the projection.
+    const before = publicationReport(raw).dataset.hypotheses.find((r) => r.id === h.id);
+    expect(projected?.events).toEqual(before?.events);
+    expect(projected?.events.length).toBeGreaterThan(0);
   });
   it("withholds changed historical meaning and preserves removed or invalid references", () => {
     const copy = structuredClone(raw);

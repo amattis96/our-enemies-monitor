@@ -1,4 +1,12 @@
 import { existsSync } from "node:fs";
+import {
+  INVESTIGATION_UPDATES_OPEN,
+  type InvestigationUpdate,
+  readInvestigationUpdates,
+  statementsOf,
+  textsOf,
+  verificationProblems,
+} from "../editorial/investigation-updates.ts";
 import { readM5References } from "../editorial/m5.ts";
 import {
   COLLECTION_NAMES,
@@ -72,9 +80,18 @@ export type PublicationReport = {
   transformed: string[];
   /** Persons of the canonical data that are not public, for leak checks. Never exported. */
   hidden_persons: Entity[];
+  /** Reviews of public hypotheses that passed their gate, newest first. */
+  investigation_updates: InvestigationUpdate[];
   /** Day the person guard was evaluated on. */
   evaluated_on: string;
 };
+
+/** Reviews on file and whether their release route is open. */
+export type UpdatesInput = { open: boolean; records: readonly InvestigationUpdate[] };
+const defaultUpdates = (): UpdatesInput => ({
+  open: INVESTIGATION_UPDATES_OPEN,
+  records: INVESTIGATION_UPDATES_OPEN ? readInvestigationUpdates() : [],
+});
 
 const OMITTED_TITLE: LocalizedText = {
   it: "Titolo omesso: nomina una persona non pubblicata",
@@ -124,6 +141,7 @@ export function publicationReport(
   references: M5References = readM5References(),
   suspendedIds: ReadonlySet<string> = defaultSuspendedRecordIds(),
   today: string = publicationDay(),
+  updates: UpdatesInput = defaultUpdates(),
 ): PublicationReport {
   const kinds = new Map(canonical.entities.map((e) => [e.id, e.kind]));
   const isPerson = (id: string) => kinds.get(id) === "person";
@@ -138,7 +156,7 @@ export function publicationReport(
   const candidates = new Set(blocked.flatMap((r) => [r.subject, r.object].filter(isPerson)));
   let hidden: ReadonlySet<string> = new Set();
   while (true) {
-    const report = project(dataset, references, suspendedIds, today, blocked, hidden);
+    const report = project(dataset, references, suspendedIds, today, blocked, hidden, updates);
     const shown = new Set(report.dataset.relationships.flatMap((r) => [r.subject, r.object]));
     const next = new Set([...hidden, ...[...candidates].filter((id) => !shown.has(id))]);
     if (next.size === hidden.size) return report;
@@ -153,6 +171,7 @@ function project(
   today: string,
   blocked: Dataset["relationships"],
   hidden: ReadonlySet<string>,
+  updates: UpdatesInput,
 ): PublicationReport {
   const reasons = new Map<string, WithheldReason[]>();
   const add = (id: string, reason: WithheldReason) => {
@@ -340,6 +359,25 @@ function project(
       s = !isSuspended(r.id);
     return a && b && s;
   });
+  // A review is shown whole or not at all: dropping one statement could drop the contrary evidence.
+  const hypothesisIds = new Set(hypotheses.map((h) => h.id));
+  const namesPerson = namesAny([...persons.values()]);
+  const investigation_updates = updates.records
+    .filter(
+      (u) =>
+        updates.open &&
+        verificationProblems(u).length === 0 &&
+        u.date <= today &&
+        !isSuspended(u.id) &&
+        hypothesisIds.has(u.hypothesis) &&
+        statementsOf(u).every(
+          (s) =>
+            s.events.every((id) => eventIds.has(id)) &&
+            s.sources.every((id) => allSourceIds.has(id) && !invalidSources.has(id)),
+        ) &&
+        !textsOf(u).some(namesPerson),
+    )
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
   // An entity has no `sources` field: a released one rests on the two sources of its note.
   const entitySources = entities.flatMap((e) => {
     const note = e.review.status === "ai_verified" ? releaseNote(e) : undefined;
@@ -348,6 +386,7 @@ function project(
   const cited = new Set([
     ...[...events, ...relationships, ...hypotheses, ...exposures].flatMap((r) => r.sources),
     ...entitySources,
+    ...investigation_updates.flatMap((u) => statementsOf(u).flatMap((s) => s.sources)),
   ]);
   const selected = dataset.sources.filter((s) => {
     if (isSuspended(s.id)) return false;
@@ -395,6 +434,7 @@ function project(
   return {
     kind: "publication_report",
     hidden_persons: hiddenPersons(dataset, visible),
+    investigation_updates,
     evaluated_on: today,
     dataset: visible,
     withheld,
