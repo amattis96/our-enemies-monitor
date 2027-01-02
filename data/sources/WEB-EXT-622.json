@@ -1,0 +1,32 @@
+{
+  "id": "WEB-EXT-622",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione europea (DG DEFIS) — European Union is accelerating and reinforcing IRIS² (7 agosto 2026)"
+  },
+  "publisher": "European Commission — DG DEFIS",
+  "files": [],
+  "urls": [
+    "https://defence-industry-space.ec.europa.eu/european-union-accelerating-and-reinforcing-iris2-2026-08-07_en"
+  ],
+  "receipts": [
+    {
+      "url": "https://defence-industry-space.ec.europa.eu/european-union-accelerating-and-reinforcing-iris2-2026-08-07_en",
+      "acquired_on": "2027-01-02",
+      "sha256": "26b843091a5626b93fdd03b59a1e932e45d4fd045e7b3c7f4b3cb6374e834a4b",
+      "size_bytes": 97036,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "editorial_group": "eu-institutions",
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "DG DEFIS press release dated 7 August 2026 confirming implementation agreement expanding IRIS² main constellation to 348 satellites (330 LEO + 18 MEO) with first launches in 2029.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] Primary/authoritative source added for digital dependencies update (2027-01-02)."
+    ]
+  },
+  "provenance": []
+}
