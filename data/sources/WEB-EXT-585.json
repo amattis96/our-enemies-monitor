@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-585",
+  "type": "external_reference",
+  "title": {
+    "it": "Finnish Government (Valtioneuvosto) — Finland's entire eastern border closed again (dicembre 2023)"
+  },
+  "publisher": "Finnish Government (Valtioneuvosto)",
+  "files": [],
+  "urls": [
+    "https://valtioneuvosto.fi/en/-/1410869/finland-s-entire-eastern-border-closed-again"
+  ],
+  "receipts": [
+    {
+      "url": "https://valtioneuvosto.fi/en/-/1410869/finland-s-entire-eastern-border-closed-again",
+      "acquired_on": "2027-01-02",
+      "sha256": "ecce3f3fdb9e8008559df2ddeecb18cd521fdb081c2c70a7f6ad8330a49fd381",
+      "size_bytes": 158310,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official Finnish Government press release reopened HTTP 200 on valtioneuvosto.fi documenting the December 2023 full eastern border closure.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0042 (previously single-source S03). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
