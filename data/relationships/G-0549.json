@@ -1,0 +1,35 @@
+{
+  "id": "G-0549",
+  "subject": "SWITZERLAND",
+  "predicate": "HA_PRESIEDUTO_CONSIGLIO_MINISTERIALE_2026_DI",
+  "object": "OSCE_ORG",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "diplomacy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-091"
+  ],
+  "valid_from": "2026-12-04",
+  "valid_to": null,
+  "primary_url": "https://resources.osce.org/chairpersonship/670179",
+  "caveat": {
+    "it": "Riunione conclusiva del Consiglio ministeriale OSCE di Lugano presieduta dalla Svizzera il 4 dicembre 2026, con avanzamenti sul bilancio 2026-2027 e consenso sulle future presidenze ancora da raggiungere alla chiusura."
+  },
+  "sources": [
+    "WEB-EXT-248",
+    "WEB-EXT-249"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-091; Lane A pending SWITZERLAND and OSCE_ORG entity releases."
+    ]
+  },
+  "provenance": []
+}

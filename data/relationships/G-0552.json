@@ -1,0 +1,35 @@
+{
+  "id": "G-0552",
+  "subject": "IL",
+  "predicate": "HA_APPROVATO_COMMISSIONE_INCHIESTA_SU",
+  "object": "EXT-107",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "legal",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-107"
+  ],
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "primary_url": "https://www.gov.il/en/pages/government-approves-establishment-of-a-state-commission-of-inquiry-into-the-october-7-massacre-14-dec-2026",
+  "caveat": {
+    "it": "Approvazione unanime del governo israeliano del 14 dicembre 2026 per l’istituzione di una commissione statale d’inchiesta sugli attacchi del 7 ottobre 2023."
+  },
+  "sources": [
+    "WEB-EXT-280",
+    "WEB-EXT-281"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-107; Lane A candidate (both ends public, no natural persons, 2 independent sources)."
+    ]
+  },
+  "provenance": []
+}
