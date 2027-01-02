@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-722",
+  "type": "external_reference",
+  "title": {
+    "it": "PNAS — Bail et al., Assessing the Russian Internet Research Agency’s impact on the political attitudes and behaviors of American Twitter users in late 2017 (7 gennaio 2020)"
+  },
+  "publisher": "Proceedings of the National Academy of Sciences (PNAS)",
+  "files": [],
+  "urls": [
+    "https://www.pnas.org/doi/10.1073/pnas.1906420117"
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Peer-reviewed longitudinal study in PNAS (published 2020-01-07, Epub 2019-11-25, DOI 10.1073/pnas.1906420117). Direct fetch returned HTTP 403 (WAF); PubMed mirror 31767754 returned HTTP 203 browser-check; no receipt stored.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H13: corroborates absence of substantial short-term attitude/polarization shift from direct IRA account interactions among 1,239 surveyed US Twitter users. HTTP 403/WAF on direct fetch on 2027-01-02 (no receipt stored per schema rule)."
+    ]
+  },
+  "provenance": []
+}
