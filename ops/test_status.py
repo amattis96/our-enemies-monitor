@@ -38,6 +38,13 @@ class Status(unittest.TestCase):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(value if isinstance(value, str) else json.dumps(value))
 
+    def test_a_historical_recovery_keeps_the_search_dates(self):
+        self.put("sources/incremental/Fonte_101.proposals.json", dict(source=dict(
+            code="S101", coverage=dict(end="2025-12-31"), exhaustive_cutoff="2026-12-03")))
+        s = status.snapshot(self.root, {}, 7200)
+        self.assertEqual((s["last_source_archived"], s["exhaustive_cutoff"], s["targeted_until"]),
+                         ("S101", "2026-12-03", "2026-12-25"))
+
     def test_each_stage_is_distinct(self):
         rows = {"ingest": dict(status="failed", severity="failed", since=0, reason="a | b"),
                 "deploy": dict(status="public_verified", severity="ok", sha="a"*40)}
