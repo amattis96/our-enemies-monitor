@@ -1663,10 +1663,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "40573c9333ed9c2a7ba53032677620c70e4787d3",
       "pr": 393,
       "severity": "pending",
-      "since": 1798915053,
-      "status": "behind"
+      "since": 1798915128,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-71d7c55b0c10fd62b4d93f53eeb798b81ef11bdc:open": {
       "severity": "ok",
@@ -1944,9 +1945,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open": {
-      "severity": "ok",
-      "since": 1798915053,
-      "status": "superseded"
+      "pr": 393,
+      "severity": "pending",
+      "since": 1798915128,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:stage": {
       "severity": "ok",
@@ -2533,7 +2535,7 @@
       "status": "closed"
     },
     "pr:393": {
-      "head": "bd294ffee0d5efa64cf90340ecfa0a008e7dbd4b",
+      "head": "40573c9333ed9c2a7ba53032677620c70e4787d3",
       "severity": "pending",
       "since": 1798909505,
       "status": "review_or_merge"
@@ -6696,14 +6698,9 @@
       "status": "superseded"
     },
     "sync:393:77ba42eb271b70e1cf50fb87d985fb89abda2962:bd294ffee0d5efa64cf90340ecfa0a008e7dbd4b": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "bd294ffee0d5efa64cf90340ecfa0a008e7dbd4b",
-      "next": 1798916853,
-      "pr": 393,
-      "severity": "pending",
-      "since": 1798915053,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798915128,
+      "status": "superseded"
     },
     "sync:393:80b00f461877d1d3e6d338f462255f98b90c307a:201a637b9e20e7947f3fc712ca1275a08e31d860": {
       "severity": "ok",
@@ -6853,13 +6850,13 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "behind"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:393:77ba42eb271b70e1cf50fb87d985fb89abda2962:bd294ffee0d5efa64cf90340ecfa0a008e7dbd4b",
+        "item": "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open",
         "reason": "",
-        "status": "reserved"
+        "status": "pr_open"
       },
       {
         "hours": 0,
