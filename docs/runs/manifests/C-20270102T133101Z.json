@@ -1,0 +1,43 @@
+{
+  "run_id": "C-20270102T133101Z",
+  "task": "C",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2027-01-02T13:30:00Z",
+  "started_at": "2027-01-02T13:31:01Z",
+  "finished_at": "2027-01-02T13:33:59Z",
+  "input_commit_sha": "b88669f59930df1af9392d867671345b8e5d8a6d",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "Open pull requests targeting main",
+    "Thursday, summon, Salute Legend, HAO FAN, Sources, draft agreement"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/371",
+    "https://github.com/amattis96/our-enemies-monitor/pull/371#issuecomment-8308002149",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53266965681/job/164958532410",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53266965686/job/164958532313",
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8299852432",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8299853950",
+    "https://mid.ru/upload/medialibrary/3e3/c01qclb6ref59zf85vkgmydmd0u3dg5q/%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%8E%D0%BB%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D1%8C%204%20%E2%80%9310%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0.pdf#page=188",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.pbs.org/newshour/world/russia-complains-to-uk-and-france-over-alleged-macron-burnham-transcript-branded-as-a-fake",
+    "https://www.marketscreener.com/news/russia-summons-uk-and-french-ambassadors-over-alleged-burnham-macron-call-ce7851dddf8ef120",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "Russian MFA PDF and PBS unavailable directly. Compared Reuters and the joint statement for the documented discrepancy.",
+      "sensitive": false,
+      "stage": "evidence"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "PR #371 HEAD 523fc972936e8c1b99efcfc421d7a6acffdca2e0. Reviewed two distinct C-EXT manifests only. Canonical JSON and patch comparisons passed. Both required GitHub jobs succeeded. READY_FOR_D posted and read back after retry. No local tests or event changes. log_delivery: not_configured."
+}
