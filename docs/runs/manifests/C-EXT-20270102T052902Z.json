@@ -1,0 +1,52 @@
+{
+  "run_id": "C-EXT-20270102T052902Z",
+  "task": "C-EXT",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2027-01-02T05:30:00Z",
+  "started_at": "2027-01-02T05:29:02Z",
+  "finished_at": "2027-01-02T05:32:01Z",
+  "input_commit_sha": "8350e8f146d5ea58df2cbb521978ec3dfcc460d6",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "3–4 December 2026 Russian Foreign Ministry summons of British and French ambassadors, original statement and date discrepancy",
+    "December 2026 OFAC Salute Legend and Hao Fan by IMO, independent reporting, AIS and corrections"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8299852432",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8299853950",
+    "https://github.com/amattis96/our-enemies-monitor/pull/318",
+    "https://github.com/amattis96/our-enemies-monitor/blob/8350e8f146d5ea58df2cbb521978ec3dfcc460d6/sources/incremental/Fonte_31_Aggiornamento_OSINT_Recupero_Sanzioni_disinformazione_2026-12-25.md",
+    "https://github.com/amattis96/our-enemies-monitor/blob/8350e8f146d5ea58df2cbb521978ec3dfcc460d6/sources/incremental/Fonte_31.proposals.json",
+    "https://mid.ru/upload/medialibrary/3e3/c01qclb6ref59zf85vkgmydmd0u3dg5q/%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%8E%D0%BB%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D1%8C%204%20%E2%80%9310%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0.pdf#page=188",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://www.marketscreener.com/news/russia-summons-uk-and-french-ambassadors-over-alleged-burnham-macron-call-ce7851dddf8ef120",
+    "https://www.pbs.org/newshour/world/russia-complains-to-uk-and-france-over-alleged-macron-burnham-transcript-branded-as-a-fake",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213418420/job/164787283506",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213418430/job/164787283731",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320",
+    "https://github.com/amattis96/our-enemies-monitor/blob/8350e8f146d5ea58df2cbb521978ec3dfcc460d6/sources/incremental/Fonte_39_Flotta_ombra_sanzioni_Baric_2026-12-27.md",
+    "https://github.com/amattis96/our-enemies-monitor/blob/8350e8f146d5ea58df2cbb521978ec3dfcc460d6/sources/incremental/Fonte_39.proposals.json",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://www.hsfkramer.com/th/notes/sanctions/2026-posts/operation-economic-outcast-targets-global-network-facilitating-iranian-oil-shipments",
+    "https://www.iranintl.com/en/202612080495",
+    "https://www.marinetraffic.com/en/maritime-news/15/maritime-security/2026/13467/us-sanctions-two-tankers-over-iranian-oil-methanol-shipments",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213425793/job/164787306863",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213425779/job/164787306800"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "PBS News and the AP original article could not be opened directly. The indexed AP text was consulted. The MarineTraffic article was read as indexed text, but could not be opened directly. The Russian MFA bulletin PDF was opened and read.",
+      "sensitive": false,
+      "stage": "evidence"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "Fresh review of both existing release PRs on their new HEADs. Compared each with current main and verified unchanged original blobs and exact status-only transitions plus one note. Both required jobs passed on each current HEAD. The original Russian MFA bulletin dates the summons to 4 December, contrary to the 3 December in EXT-065. For EXT-095, GRISK omits the vessel names and cites only the US authorities. MarineTraffic adds its own vessel-position data and attributes the sanctions to OFAC. Both discrepancies concern central claims and do not qualify for correction under the secondary-discrepancy route. Posted and read back both evidence blocks. No event proposal. Local checks not run. log_delivery: not_configured."
+}
