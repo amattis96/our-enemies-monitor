@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-719",
+  "type": "external_reference",
+  "title": {
+    "it": "Decode39 — Uncovering Paperwall, the “glocal” network of Chinese propaganda (7 febbraio 2024)"
+  },
+  "publisher": "Decode39",
+  "files": [],
+  "urls": [
+    "https://decode39.com/8726/paperwall-china-local-websites-influence-operation/"
+  ],
+  "receipts": [
+    {
+      "url": "https://decode39.com/8726/paperwall-china-local-websites-influence-operation/",
+      "acquired_on": "2027-01-02",
+      "sha256": "4808287d56911afdbf92b592117d32ef3265ec8341ec2b1c9278438e0a9f1f76",
+      "size_bytes": 79209,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "synthesis",
+  "genealogy_basis": "Secondary media coverage of Citizen Lab’s February 2024 Paperwall report (WEB-EXT-356), reopened HTTP 200 on decode39.com. Not an independent technical confirmation.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H03 as Italian/European media framing; overlaps with Citizen Lab WEB-EXT-356 and must not be double-counted as independent technical attribution. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

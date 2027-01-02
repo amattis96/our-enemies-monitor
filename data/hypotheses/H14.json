@@ -18,17 +18,26 @@
   },
   "events": [
     "TL-0067",
-    "TL-0068"
+    "TL-0068",
+    "TL-0080",
+    "EXT-102"
   ],
   "external_url": null,
   "status": "open_unproven",
   "sources": [
     "S02",
-    "S06"
+    "S06",
+    "WEB-EXT-731",
+    "WEB-EXT-732",
+    "WEB-EXT-733",
+    "WEB-EXT-734",
+    "WEB-EXT-735"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Re-examination 2027-01-02 [C2 W1 Desk 3, B05]: (1) Latest corpus evidence: TL-0067/TL-0068 cite VIGINUM (WEB-EXT-376, Feb 2025) and Venice Commission CDL-AD(2025)003 (WEB-EXT-377, Mar 2025), confirming inauthentic TikTok promotion and the CCR annulment (Decision 32/2024) without wholesale attribution to a foreign actor. (2) New developments up to 2027-01-02: EC issued a DSA retention order (IP/24/6243, 2024-12-05, WEB-EXT-732) and opened formal DSA proceedings against TikTok on Romanian election risks (IP/24/6487, 2024-12-17, WEB-EXT-731); Romania's General Prosecutor's Office (PÎCCJ) indicted Bogdan Peșchir ('bogpr') on 2026-10-09 for continuous voter corruption (874 acts, USD 290,225.90 via TikTok gifts and crypto, WEB-EXT-734); in Nov 2026 DIICOT indicted Călin Georgescu on ~EUR 1.1M fraud charges in a separate case unrelated to 2024 TikTok financing (WEB-EXT-735). (3) Favorable evidence for coordinated financing of manipulation: PÎCCJ indictment quantifies covert influencer/user payments via TikTok gifts and crypto; EC opened formal Art. 34-35 DSA proceedings citing systemic risks of coordinated inauthentic manipulation. (4) Contrary / alternative explanations: ANAF fiscal findings reported by Snoop.ro (WEB-EXT-733) show domestic PNL funding of the Kensington Communication / FameUp TikTok campaign (#echilibrusiverticalitate, ~130 micro-influencers), though Kensington later claimed its original brief (#echilibrusiseriozitate) was altered/hijacked; neither Peșchir's domestic origin nor PNL's payments prove Russian state direction or foreign funding of the entire manipulation. (5) Linkable published events added: TL-0080 (2025 EEAS FIMI context incl. Romania) and EXT-102 (ai_verified, separate 2026-12-17 EC EUR 1.91B DSA fine on TikTok for compulsive-use risks — regulatory context only, NOT a ruling on Romania 2024). (6) Open limits & verification gaps: ccr.ro and mpublic.ro returned HTTP 503 on 2027-01-02; exact final outcome of IP/24/6487 DSA proceedings, judicial verdict on Peșchir, and forensic money-trail linking any foreign state to the USD 290k–1M flows or the alleged hijacking of the PNL/FameUp campaign remain open. Hypothesis remains open_unproven."
+    ],
     "translations": {
       "en": {
         "status": "machine",

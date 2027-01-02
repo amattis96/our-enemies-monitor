@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-723",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione europea — The Code of Conduct on Disinformation (integrazione nel quadro DSA, febbraio-luglio 2025)"
+  },
+  "publisher": "European Commission (DG CNECT)",
+  "files": [],
+  "urls": [
+    "https://digital-strategy.ec.europa.eu/en/policies/code-conduct-disinformation"
+  ],
+  "receipts": [
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/code-conduct-disinformation",
+      "acquired_on": "2027-01-02",
+      "sha256": "ac60a5af060d3e64fac0f713e160953aab464d380c23f82e465efe87f6559107",
+      "size_bytes": 74789,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission policy page documenting endorsement on 13 February 2025 of the Code of Conduct on Disinformation under the DSA framework, reopened HTTP 200 on digital-strategy.ec.europa.eu.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H13 to document the EU DSA co-regulatory framework for auditable transparency and exposure reporting. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
