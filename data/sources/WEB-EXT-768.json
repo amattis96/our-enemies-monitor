@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-768",
+  "type": "external_reference",
+  "title": {
+    "it": "IEA: Global Critical Minerals Outlook 2026, sintesi esecutiva"
+  },
+  "publisher": "International Energy Agency (IEA)",
+  "files": [],
+  "urls": [
+    "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary"
+  ],
+  "cited_in": [],
+  "origin_type": "synthesis",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Added 2027-01-02 (Campaign 2 Wave 1 Desk 5, H17 review). Direct curl returned HTTP 403 (WAF); URL and summary verified via search index. Aggregate figures indicate China exceeds 90% global refining share in several key materials (gallium, graphite, magnet rare earths) and ~70-72% average top-refiner concentration; European prices for restricted minor minerals/heavy rare earths diverged sharply from domestic Chinese prices."
+    ]
+  },
+  "provenance": []
+}
