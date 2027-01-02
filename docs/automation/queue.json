@@ -1682,10 +1682,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "6847cba768808fb9e724af3827b8722a6854ec48",
       "pr": 393,
       "severity": "pending",
-      "since": 1798916791,
-      "status": "behind"
+      "since": 1798916879,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-71d7c55b0c10fd62b4d93f53eeb798b81ef11bdc:open": {
       "severity": "ok",
@@ -1963,9 +1964,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open": {
-      "severity": "ok",
-      "since": 1798916791,
-      "status": "superseded"
+      "pr": 393,
+      "severity": "pending",
+      "since": 1798916879,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:stage": {
       "severity": "ok",
@@ -2551,7 +2553,7 @@
       "status": "closed"
     },
     "pr:393": {
-      "head": "fc3cf30676f41ed9cd7dd00c5e1af63a2f802b80",
+      "head": "6847cba768808fb9e724af3827b8722a6854ec48",
       "severity": "pending",
       "since": 1798909505,
       "status": "review_or_merge"
@@ -2614,7 +2616,7 @@
       "status": "review_or_merge"
     },
     "pr:409": {
-      "head": "9612d259d1eb912eddd0f694dd802b381b6d49e0",
+      "head": "656863a407be2ba63bb805678fff39d349457850",
       "severity": "pending",
       "since": 1798911758,
       "status": "review_or_merge"
@@ -6776,14 +6778,9 @@
       "status": "superseded"
     },
     "sync:393:e13b530b326085ecc61f80fc6414475aca7226ef:fc3cf30676f41ed9cd7dd00c5e1af63a2f802b80": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "fc3cf30676f41ed9cd7dd00c5e1af63a2f802b80",
-      "next": 1798918591,
-      "pr": 393,
-      "severity": "pending",
-      "since": 1798916791,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798916879,
+      "status": "superseded"
     },
     "sync:393:e578238410bc60c36a32c22a4695f6f9feccd738:cc00cfb0de8b385cdfe774796feedba3e8117d8d": {
       "severity": "ok",
@@ -6910,13 +6907,13 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "behind"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:393:e13b530b326085ecc61f80fc6414475aca7226ef:fc3cf30676f41ed9cd7dd00c5e1af63a2f802b80",
+        "item": "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open",
         "reason": "",
-        "status": "reserved"
+        "status": "pr_open"
       },
       {
         "hours": 0,
