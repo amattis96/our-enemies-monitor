@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-505",
+  "type": "external_reference",
+  "title": {
+    "it": "Statement by the High Representative on behalf of the EU on the alignment of certain countries concerning restrictive measures against cyber-attacks threatening the Union or its member states"
+  },
+  "publisher": "Consiglio dell’UE",
+  "files": [],
+  "urls": [
+    "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/"
+  ],
+  "cited_in": [
+    "S49"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-events 2027-01-02] Primary EU institutional record for EXT-117, dated 2026-12-23 (Council Decision CFSP 2026/2747 alignment). Previously consulted in C-EXT manifests C-EXT-20261231T172615Z and C-EXT-20270101T172944Z confirming the date and all eight aligned countries. Returns HTTP 403 to automated curl clients; must be read directly via browser/web reader before release."
+    ]
+  },
+  "provenance": []
+}
