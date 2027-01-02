@@ -30,7 +30,8 @@
   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/sahel-council-establishes-a-new-eu-security-and-defence-initiative-in-mauritania-and-chad-to-support-their-security-needs/",
   "sources": [
     "S41",
-    "WEB-EXT-275"
+    "WEB-EXT-275",
+    "WEB-EXT-508"
   ],
   "known_issues": [],
   "review": {
@@ -39,7 +40,8 @@
       "[ingest S41 OEM-20261227-412] OEM-20261227-412 (S41). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-15; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Per l’avvio occorre una successiva decisione del Consiglio una volta completata la pianificazione. Non si presume alcun dispiegamento.",
-      "Sidecar note: DEC26-EVT-033. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-033. Targeted recovery only. No cutoff advancement.",
+      "[w1-events 2027-01-02] Linked independent corroborating source record WEB-EXT-508 (Agence Europe, Europe Daily Bulletin No. 14004, published 2026-12-16, HTTP 200 verified; registered owner group Agence Europe S.A.). Date nuance flagged: Agence Europe distinguishes the establishment act on 14 December 2026 from its publication in the Official Journal on 15 December 2026 (current event date stays 2026-12-15 pending C-EXT review). No change to status, evidence level, dates, title or description."
     ]
   },
   "provenance": []

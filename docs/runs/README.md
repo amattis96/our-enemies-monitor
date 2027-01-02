@@ -21,6 +21,10 @@ docs/runs/manifests/<run_id>.json
   source URLs are kept. Removed: credentials and tokens, URL userinfo and
   authentication parameters, messages of errors flagged `sensitive: true`.
   Ordinary investigative terms, public URLs and source paths are not sensitive.
+- **Assessments** (C-EXT, optional): negative outcomes of candidates examined
+  without opening a PR, each bound to the blob SHA of the record that was read
+  ([rule](../automation/EVENT_RELEASE.md#unchanged-blocks)). Example:
+  `"assessments": [{ "event": "EXT-900", "outcome": "blocked_evidence", "candidate_blob": "<40 hex>" }]`.
 - **Validation**: `pnpm validate:runs` (part of `pnpm check`) checks schema,
   file name, uniqueness, absence of secrets and minimized canonical form.
 

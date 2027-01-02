@@ -13,6 +13,11 @@ export const PODCAST_LANGUAGES = ["it", "en"] as const;
 export const PODCAST_GENERATOR_KINDS = ["ai", "human", "hybrid"] as const;
 export const PODCAST_MIME_TYPES = ["audio/mp4", "audio/mpeg", "audio/ogg", "audio/webm"] as const;
 
+/** How the text version of an episode is known. */
+export const PODCAST_TEXT_BASES = ["recorded", "reconstructed"] as const;
+/** Worked out from the published article, never stored. */
+export const PODCAST_TEXT_STATUSES = ["current", "outdated", "unverifiable"] as const;
+
 export const PodcastLanguage = z.enum(PODCAST_LANGUAGES);
 export const PodcastGeneratorKind = z.enum(PODCAST_GENERATOR_KINDS);
 export const PodcastMimeType = z.enum(PODCAST_MIME_TYPES);
@@ -30,6 +35,25 @@ export const PodcastGenerator = z.strictObject({
       "Tool or service that generated the audio (e.g. 'Gemini Notebook'); null for human recordings.",
     ),
   date: DayDate.describe("Calendar date (YYYY-MM-DD) when the podcast episode was generated."),
+});
+
+/**
+ * The article text an episode was made from. It proves which text was used, never
+ * that the audio is faithful to it.
+ */
+export const PodcastSourceText = z.strictObject({
+  lang: PodcastLanguage.describe("Language of the article text given to the generator."),
+  hash: z
+    .string()
+    .regex(/^[0-9a-f]{16}$/)
+    .describe(
+      "Fingerprint of that text (pnpm articles:hash <ID>, line podcast_text). Never the current one by default.",
+    ),
+  basis: z
+    .enum(PODCAST_TEXT_BASES)
+    .describe(
+      "recorded: taken when the episode was made; reconstructed: shown later by the public history. Definitions: vocabulary.json#/podcast_text_bases.",
+    ),
 });
 
 /** Metadata record for one podcast episode accompanying an editorial article. */
@@ -64,6 +88,9 @@ export const PodcastEpisode = z.strictObject({
   article_updated: DayDate.nullable().describe(
     "Date of the article version (updated or date) from which this episode was generated.",
   ),
+  source_text: PodcastSourceText.optional().describe(
+    "Exact article text the episode was generated from; absent when it cannot be shown.",
+  ),
   waveform: z
     .array(z.number().int().min(0).max(100))
     .min(16)
@@ -78,6 +105,9 @@ export type PodcastLanguage = z.infer<typeof PodcastLanguage>;
 export type PodcastGeneratorKind = z.infer<typeof PodcastGeneratorKind>;
 export type PodcastMimeType = z.infer<typeof PodcastMimeType>;
 export type PodcastGenerator = z.infer<typeof PodcastGenerator>;
+export type PodcastTextBasis = (typeof PODCAST_TEXT_BASES)[number];
+export type PodcastTextStatus = (typeof PODCAST_TEXT_STATUSES)[number];
+export type PodcastSourceText = z.infer<typeof PodcastSourceText>;
 export type PodcastEpisode = z.infer<typeof PodcastEpisode>;
 
 export const PODCAST_SCHEMAS = {

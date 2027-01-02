@@ -118,3 +118,25 @@ Leggi anche docs/automation/ROLES.md e, per gli articoli, .claude/skills/oem-art
 ~~~text
 Leggi anche docs/automation/ROLES.md e .claude/skills/oem-event-review/SKILL.md, sullo stesso commit di main.
 ~~~
+
+## Unchanged blocks in the C-EXT prompt, proposed 2 January 2027
+
+Not in ChatGPT until the maintainer pastes it. PR #318 and PR #320 were read again in every C-EXT run on the same HEAD, because the prompt asks to verify all open release PRs and to reconsider earlier blocks each time. The rule is in the [event protocol](EVENT_RELEASE.md#unchanged-blocks). Schedule, evidence rules, permissions and the two-proposal cap do not change.
+
+Replace «Verifica tutte le PR agent/publish-EXT-* ammissibili e la loro cronologia.» with:
+
+~~~text
+Inventaria tutte le PR agent/publish-EXT-* ammissibili e la loro cronologia, poi applica “Unchanged blocks” di docs/automation/EVENT_RELEASE.md: un blocco ancora valido si salta, senza riaprire le fonti e senza un nuovo commento, e non conta come proposta in attesa.
+~~~
+
+Replace «Se nessuna proposta in attesa, seleziona il candidato idoneo importato da più tempo (FIFO, a parità di import usa ID crescente), salta blocchi invariati.» with:
+
+~~~text
+Se nessuna proposta resta da verificare, anche quando restano aperte PR bloccate, seleziona il candidato idoneo importato da più tempo (FIFO, a parità di import usa ID crescente) e salta i blocchi ancora validi. Per ogni candidato esaminato e non proposto registra in assessments del manifest della run evento, esito (blocked_evidence, blocked_human o correction_needed) e blob SHA del record su main. Mai un esito positivo.
+~~~
+
+Replace «Rivaluta anche blocchi precedenti per soli dettagli accessori.» with:
+
+~~~text
+Rivaluta una sola volta i blocchi precedenti per soli dettagli accessori.
+~~~
