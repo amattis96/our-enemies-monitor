@@ -1658,10 +1658,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "bd294ffee0d5efa64cf90340ecfa0a008e7dbd4b",
       "pr": 393,
       "severity": "pending",
-      "since": 1798914076,
-      "status": "behind"
+      "since": 1798914687,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-71d7c55b0c10fd62b4d93f53eeb798b81ef11bdc:open": {
       "severity": "ok",
@@ -1939,9 +1940,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open": {
-      "severity": "ok",
-      "since": 1798914076,
-      "status": "superseded"
+      "pr": 393,
+      "severity": "pending",
+      "since": 1798914687,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:stage": {
       "severity": "ok",
@@ -2528,7 +2530,7 @@
       "status": "closed"
     },
     "pr:393": {
-      "head": "ee42228707c7334c12ff9ffcead06149c3f1db2a",
+      "head": "bd294ffee0d5efa64cf90340ecfa0a008e7dbd4b",
       "severity": "pending",
       "since": 1798909505,
       "status": "review_or_merge"
@@ -2549,7 +2551,7 @@
       "status": "closed"
     },
     "pr:397": {
-      "head": "6e7c6a0e53e31112ee4aa5cb2949b7ee740717a3",
+      "head": "71de6e4d6060db82242e334356d0f8e03add8160",
       "severity": "pending",
       "since": 1798909848,
       "status": "review_or_merge"
@@ -6667,14 +6669,9 @@
       "status": "superseded"
     },
     "sync:393:483686310199bd4e665b86d75d6bf1c25b5c7e41:ee42228707c7334c12ff9ffcead06149c3f1db2a": {
-      "attempts": 1,
-      "behind": 2,
-      "head": "ee42228707c7334c12ff9ffcead06149c3f1db2a",
-      "next": 1798916402,
-      "pr": 393,
-      "severity": "pending",
-      "since": 1798914602,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798914687,
+      "status": "superseded"
     },
     "sync:393:536e0d7a29b15412ba9d4ed55797a679c83551fe:bcc1a56d65baad923dc6dde90f81ee9b7305dc64": {
       "severity": "ok",
@@ -6840,13 +6837,13 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "behind"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:393:483686310199bd4e665b86d75d6bf1c25b5c7e41:ee42228707c7334c12ff9ffcead06149c3f1db2a",
+        "item": "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open",
         "reason": "",
-        "status": "reserved"
+        "status": "pr_open"
       },
       {
         "hours": 0,
