@@ -447,6 +447,20 @@ cosa sapevamo allora» uses the date of the archived source document or a receip
 never the publication date. Without an `outcome` phase the dossier stays open.
 Event pages link their dossier. Dossiers are not in `data/v1`.
 
+## Investigation updates
+
+`docs/audit/investigation-updates/RI-NNNN.json` (`src/editorial/investigation-updates.ts`)
+holds dated reviews of the hypotheses, apart from the hypotheses themselves:
+their original wording never changes and `review.notes` are never used.
+`pnpm validate` checks references, texts and the verification, which names a
+second provider and the hash of the content it read.
+
+`publicationReport` projects them as `investigation_updates` and the hypothesis
+page and its `.md` show them (IT/EN) only when there is at least one. The route is
+**closed** (`INVESTIGATION_UPDATES_OPEN`), so nothing is public until the maintainer
+decides who may release a review. Rules: [README](audit/investigation-updates/README.md).
+They are not in `data/v1`.
+
 ## Investigative views (B19)
 
 FABLE C §§5.3–5.4, 8.3, built only on data and vocabularies that already exist.
