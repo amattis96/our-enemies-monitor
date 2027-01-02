@@ -1,0 +1,35 @@
+{
+  "id": "G-0509",
+  "subject": "EU",
+  "predicate": "HA_CONTESTATO_CONTROLLI_EXTRATERRITORIALI_DI",
+  "object": "US",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "diplomacy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-084"
+  ],
+  "valid_from": "2026-12-21",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/",
+  "caveat": {
+    "it": "Dichiarazione istituzionale del presidente del Consiglio europeo che critica il ricorso a controlli extraterritoriali sulle esportazioni previsti dal MATCH Act statunitense; presa di posizione politica, non atto sanzionatorio o contenzioso formale."
+  },
+  "sources": [
+    "WEB-EXT-233",
+    "WEB-EXT-234"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-084 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

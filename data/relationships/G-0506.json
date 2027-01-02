@@ -1,0 +1,35 @@
+{
+  "id": "G-0506",
+  "subject": "NO",
+  "predicate": "HA_ESTESO_COOPERAZIONE_DIFESA_CON",
+  "object": "GB",
+  "predicate_mapping": {
+    "canonical_predicate": "COLLABORATED_WITH",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "military",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-099"
+  ],
+  "valid_from": "2026-12-03",
+  "valid_to": null,
+  "primary_url": "https://www.regjeringen.no/en/whats-new/norway-and-the-united-kingdom-expand-defence-cooperation/id3195735/",
+  "caveat": {
+    "it": "La Norvegia ha annunciato la scelta degli elicotteri antisommergibile AW101-600 da costruire a Yeovil (Regno Unito) per le nuove fregate Type 26 nell’ambito della cooperazione bilaterale di difesa."
+  },
+  "sources": [
+    "WEB-EXT-266",
+    "WEB-EXT-267"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-099; source-stated only, Lane A pending NO release."
+    ]
+  },
+  "provenance": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "G-0514",
+  "subject": "DK",
+  "predicate": "HA_SEGNALATO_MINACCE_IBRIDE_DI",
+  "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_BY_AUTHORITY",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "intelligence",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-069"
+  ],
+  "valid_from": "2026-12-16",
+  "valid_to": null,
+  "primary_url": "https://www.fe-ddis.dk/globalassets/fe/dokumenter/2026/-fe-trusselsbilledet-26_dk-.pdf",
+  "caveat": {
+    "it": "Valutazione annuale delle minacce pubblicata dal Forsvarets Efterretningstjeneste (FE) danese il 16 dicembre 2026; rappresenta una stima di intelligence, non un accertamento giudiziario definitivo."
+  },
+  "sources": [
+    "WEB-EXT-201",
+    "WEB-EXT-202"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-069; source-stated only, Lane A pending DK release."
+    ]
+  },
+  "provenance": []
+}

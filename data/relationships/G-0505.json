@@ -1,0 +1,35 @@
+{
+  "id": "G-0505",
+  "subject": "EU",
+  "predicate": "HA_RINVIATO_OBBLIGHI_METANO_IMPORTAZIONI_SU",
+  "object": "EUENERGY",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-086"
+  ],
+  "valid_from": "2026-12-10",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/methane-regulation-council-greenlights-updated-import-rules-to-safeguard-security-of-supply/",
+  "caveat": {
+    "it": "Via libera definitivo del Consiglio dell’UE al rinvio di due anni di alcuni obblighi sulle emissioni di metano per le importazioni di petrolio greggio, gas naturale e carbone; non abroga l’intero regolamento."
+  },
+  "sources": [
+    "WEB-EXT-237",
+    "WEB-EXT-238"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-086 to existing public entities; source-stated only, Lane A."
+    ]
+  },
+  "provenance": []
+}

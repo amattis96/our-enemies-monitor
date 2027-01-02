@@ -1,0 +1,35 @@
+{
+  "id": "G-0510",
+  "subject": "EU",
+  "predicate": "HA_FIRMATO_ACCORDO_LIBERO_SCAMBIO_CON",
+  "object": "IN",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "trade",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-105"
+  ],
+  "valid_from": "2026-12-16",
+  "valid_to": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/pdf/",
+  "caveat": {
+    "it": "Conferma congiunta della firma dell’accordo di libero scambio tra Unione europea e India a Bruxelles, dopo la conclusione dei negoziati del 27 gennaio 2026; non equivale ancora all’entrata in vigore dopo ratifica."
+  },
+  "sources": [
+    "WEB-EXT-276",
+    "WEB-EXT-277"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[w1-graph] 2027-01-02: candidate relationship linking published event EXT-105; source-stated only, Lane A pending IN release."
+    ]
+  },
+  "provenance": []
+}
