@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-586",
+  "type": "external_reference",
+  "title": {
+    "it": "Finnish Border Guard (Rajavartiolaitos) — Restrictions at the border crossing points on the eastern border of Finland"
+  },
+  "publisher": "Finnish Border Guard (Rajavartiolaitos)",
+  "files": [],
+  "urls": [
+    "https://raja.fi/en/restrictions-at-the-border-crossing-points-on-the-eastern-border-of-finland"
+  ],
+  "receipts": [
+    {
+      "url": "https://raja.fi/en/restrictions-at-the-border-crossing-points-on-the-eastern-border-of-finland",
+      "acquired_on": "2027-01-02",
+      "sha256": "f8eeb5ff0b6d79d43f4a9cbde4beeb72da823c4f0eae75e56793120e6bc93ba2",
+      "size_bytes": 130595,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official operational page of the Finnish Border Guard reopened HTTP 200 on raja.fi.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0042 (previously single-source S03). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

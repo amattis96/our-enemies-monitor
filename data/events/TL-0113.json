@@ -3,7 +3,7 @@
   "record_type": "event",
   "timeline_status": "integrated",
   "date": {
-    "start": "2026-06",
+    "start": "2026-03",
     "end": null,
     "precision": "month"
   },
@@ -59,7 +59,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W1 Desk 5] Event date corrected from 2026-06 (VIGINUM report publication date, 2026-06-11 per P07) to 2026-03 (French municipal elections, 15 and 22 March 2026 per P07). Baseline date_start '2026-06' remains intact in provenance and known_issues[date_reflects_publication] is preserved for historical traceability."
+    ],
     "translations": {
       "en": {
         "status": "machine",

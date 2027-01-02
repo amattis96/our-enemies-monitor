@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-583",
+  "type": "external_reference",
+  "title": {
+    "it": "SIPRI Yearbook 2014 — Chapter 9, Section III (Cyber operations and the 2008 Georgia conflict)"
+  },
+  "publisher": "Stockholm International Peace Research Institute (SIPRI)",
+  "files": [],
+  "urls": [
+    "https://www.sipri.org/sites/default/files/SIPRIYB14c09sIII.pdf"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.sipri.org/sites/default/files/SIPRIYB14c09sIII.pdf",
+      "acquired_on": "2027-01-02",
+      "sha256": "15d0cc351d5dec5e13e84313097ad19270d31cf69b57f56f3ae62c3140542827",
+      "size_bytes": 225443,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "synthesis",
+  "genealogy_basis": "Peer-reviewed/institutional research PDF reopened HTTP 200 on sipri.org.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added to corroborate TL-0002 (previously single-source S03). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
