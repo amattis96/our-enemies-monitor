@@ -1,0 +1,35 @@
+{
+  "id": "G-0550",
+  "subject": "RO",
+  "predicate": "HA_EMESSO_E_REVOCATO_ALLERTA_AEREA_PER",
+  "object": "EXT-092",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "security",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-092"
+  ],
+  "valid_from": "2026-12-06",
+  "valid_to": null,
+  "primary_url": "https://www.mapn.ro/cpresa/19512_Informa%C8%9Bie-de-pres%C4%83",
+  "caveat": {
+    "it": "Comunicato n. 403 del ministero della Difesa nazionale della Romania del 6 dicembre 2026 relativo alla possibile traccia aerea presso Sulina e alla successiva revoca dell’allerta nel distretto orientale di Tulcea."
+  },
+  "sources": [
+    "WEB-EXT-250",
+    "WEB-EXT-251"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-092; Lane A candidate (both ends public, no natural persons, 2 independent sources)."
+    ]
+  },
+  "provenance": []
+}
