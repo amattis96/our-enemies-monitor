@@ -1,3 +1,4 @@
+import io
 import json
 import tempfile
 from urllib.error import HTTPError
@@ -18,7 +19,8 @@ class Delivery(unittest.TestCase):
         def get(path):
             calls.append(path)
             if path == "timeline/" or calls.count(path) == 1 and path.endswith("index.json"):
-                raise HTTPError(path, 503, "not ready", {}, None)
+                # A real response has a body to close: without one, Python 3.9 fails on close().
+                raise HTTPError(path, 503, "not ready", {}, io.BytesIO())
             return b"ok"
         result = verify({"sha": "abc", "files": files}, "abc", get)
         self.assertEqual(result["data/v1/index.json"], "verified")

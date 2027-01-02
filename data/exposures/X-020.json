@@ -1,0 +1,68 @@
+{
+  "id": "X-020",
+  "sector": {
+    "it": "Materie prime strategiche UE — benchmark 2030 (CRMA)"
+  },
+  "indicator": {
+    "it": "Obiettivi 2030 del Regolamento (UE) 2024/1252: 10% estrazione, 40% trasformazione, 25% riciclo e tetto del 65% da un singolo paese terzo"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Quota minima target di estrazione UE sul consumo annuo"
+      },
+      "value": 10,
+      "unit": "percent",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2030"
+    },
+    {
+      "label": {
+        "it": "Quota minima target di trasformazione/raffinazione UE sul consumo annuo"
+      },
+      "value": 40,
+      "unit": "percent",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2030"
+    },
+    {
+      "label": {
+        "it": "Quota minima target di riciclo UE sul consumo annuo"
+      },
+      "value": 25,
+      "unit": "percent",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2030"
+    },
+    {
+      "label": {
+        "it": "Quota massima da un singolo paese terzo (diversificazione import)"
+      },
+      "value": 65,
+      "unit": "percent",
+      "qualifier": "less_than",
+      "out_of": null,
+      "period": "2030"
+    }
+  ],
+  "scope": {
+    "it": "Articolo 5 del Regolamento (UE) 2024/1252 (CRMA): obiettivi di capacità e diversificazione dell'UE per il consumo annuo di materie prime strategiche entro il 2030; non sono quote osservate"
+  },
+  "consequence": {
+    "it": "Fissa una soglia normativa di riduzione della dipendenza da singoli fornitori terzi; la verifica di conseguimento richiede dati futuri di capacità effettiva"
+  },
+  "status": "target",
+  "sources": [
+    "WEB-EXT-642"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] New target exposure created from Regulation (EU) 2024/1252 Article 5 (CELEX:32024R1252), verified HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

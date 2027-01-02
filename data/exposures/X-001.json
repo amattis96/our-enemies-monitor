@@ -40,7 +40,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline 98% EU magnet demand share from China (S04/S08) has no explicit reference period or denominator volume. JRC Science for Policy Brief JRC147927 (December 2026, 'Analysis of the rare-earth permanent magnet supply chain') could not be verified directly on 2027-01-02 because publications.jrc.ec.europa.eu returned a maintenance page (until 4 January 2027); no numeric update applied until primary PDF is retrieved. See X-020 for CRMA 2030 policy benchmarks."
+    ],
     "translations": {
       "en": {
         "status": "machine",

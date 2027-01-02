@@ -1,0 +1,48 @@
+{
+  "id": "X-019",
+  "sector": {
+    "it": "Foundry globale di semiconduttori"
+  },
+  "indicator": {
+    "it": "Quota globale di ricavi TSMC nel mercato foundry al 69,9% nel 2025 e al 74% nel Q3 2026"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Quota globale TSMC nel mercato foundry (media annua 2025)"
+      },
+      "value": 69.9,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2025"
+    },
+    {
+      "label": {
+        "it": "Quota globale TSMC nel mercato foundry (Q3 2026)"
+      },
+      "value": 74,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2026"
+    }
+  ],
+  "scope": {
+    "it": "Ricavi aggregati dei primi 10 operatori globali foundry secondo TrendForce (il segmento leading-edge 7 nm e inferiori presenta concentrazione ulteriore). Distingue quota globale del fornitore taiwanese dalla dipendenza operativa europea e dalla sostituibilità."
+  },
+  "consequence": {
+    "it": "Elevata concentrazione geografica e societaria della capacità foundry avanzata al di fuori dell'UE, con ridotta sostituibilità nel breve periodo"
+  },
+  "status": "observed",
+  "sources": [
+    "WEB-EXT-627"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] New measurable exposure tracking TrendForce global top-10 foundry revenue share for TSMC (69.9% FY2025, 74% Q3 2026)."
+    ]
+  },
+  "provenance": []
+}

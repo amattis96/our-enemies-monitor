@@ -308,6 +308,21 @@ describe("exposures", () => {
     ]);
   });
 
+  it("accepts a gas volume in bcm and keeps it apart from energy", () => {
+    const label = { it: "Importazioni di gas naturale" };
+    const entry = (unit: string) => shares([100], 0, { denominator: { label, total: 289, unit } });
+    expect(parse(entry("bcm"))).toEqual([]);
+    for (const unit of ["BCM", "twh", "percent"]) expect(parse(entry(unit)), unit).not.toEqual([]);
+    const schema = JSON.parse(readFileSync(repoPath("schemas/exposures.schema.json"), "utf8"));
+    expect(JSON.stringify(schema)).toContain('"bcm"');
+    const { bcm } = buildVocabulary().denominator_units;
+    expect(bcm.label).toEqual({
+      it: "miliardi di metri cubi di gas naturale",
+      en: "billion cubic metres of natural gas",
+    });
+    expect(bcm.definition.en).toContain("not energy");
+  });
+
   it("puts supplier names under the translation contract", () => {
     const exposure = first(data.exposures);
     const edited = { ...exposure, supplier_shares: [shares([100])] };
