@@ -1,0 +1,16 @@
+{
+  "id": "SWITZERLAND",
+  "kind": "state",
+  "name": {
+    "it": "Svizzera"
+  },
+  "domain": "geopolitics",
+  "country": "CH",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: state entity created for published event EXT-091 (2026 Swiss OSCE Chairpersonship). Uses full name ID instead of 2-letter ISO code to avoid colliding with /paesi/CH/."
+    ]
+  },
+  "provenance": []
+}

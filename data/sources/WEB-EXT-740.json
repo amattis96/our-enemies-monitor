@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-740",
+  "type": "external_reference",
+  "title": {
+    "it": "The Guardian — L'UE prepara un Centro per la resilienza democratica contro la disinformazione straniera (7 novembre 2025)"
+  },
+  "publisher": "The Guardian",
+  "files": [],
+  "urls": [
+    "https://www.theguardian.com/world/2025/nov/07/eu-plans-centre-for-democratic-resilience-to-fight-online-disinformation"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.theguardian.com/world/2025/nov/07/eu-plans-centre-for-democratic-resilience-to-fight-online-disinformation",
+      "acquired_on": "2027-01-02",
+      "sha256": "76f2427ab2178e57a1924db7f005fd691024b2dbe1612a3215d1bb3c85b46e05",
+      "size_bytes": 473634,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Independent reporting on EU institutional response (proposed Centre for Democratic Resilience) to FIMI and foreign online disinformation, reopened HTTP 200 on theguardian.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H15 as EU institutional monitoring context. Reopened HTTP 200 on 2027-01-02. Institutional preparedness does not establish foreign command of specific 2026 protests."
+    ]
+  },
+  "provenance": []
+}

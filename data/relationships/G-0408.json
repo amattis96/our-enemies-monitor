@@ -18,14 +18,20 @@
   "valid_from": null,
   "valid_from_absence": "dated_by_event",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://valitsus.ee/en/news/russia-responsible-arson-attack-milrem",
+  "caveat": {
+    "it": "La fornitura di sistemi UGV Milrem Robotics all'Ucraina è confermata indirettamente dal governo estone (WEB-EXT-547) e da The Guardian (WEB-EXT-548) nel contesto dell'attacco incendiario del 2026; importo contrattuale e data della prima consegna restano da verificare su fonti primarie."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-548",
+    "WEB-EXT-547"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte due fonti di editori indipendenti: Governo dell'Estonia (WEB-EXT-547) e The Guardian (WEB-EXT-548). valid_from lasciato null perché le fonti citate non fissano la data della prima consegna; il comunicato sull'accordo olandese per 150 THeMIS (ottobre 2025) va recuperato da URL primario verificato."
+    ]
   },
   "provenance": [
     {

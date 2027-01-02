@@ -40,7 +40,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline IEA 2024 global refining share (91%) preserved pending direct access to primary IEA reports: Global Critical Minerals Outlook 2025/2026 executive summaries on iea.org returned HTTP 403 on 2027-01-02 (no receipt recorded). Denominator is global refined magnetic rare earth output, not EU imports."
+    ],
     "translations": {
       "en": {
         "status": "machine",

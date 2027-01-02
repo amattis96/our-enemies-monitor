@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-736",
+  "type": "external_reference",
+  "title": {
+    "it": "Social Media Transparency Observatory — Sintesi dell'EU Unrest Report di Alliance4Europe sulle proteste francesi di ottobre 2026"
+  },
+  "publisher": "Social Media Transparency Observatory (summarising Alliance4Europe)",
+  "files": [],
+  "urls": [
+    "https://socialmediatransparency.org/research/alliance4europe-eu-unrest-report-france-october-2026"
+  ],
+  "receipts": [
+    {
+      "url": "https://socialmediatransparency.org/research/alliance4europe-eu-unrest-report-france-october-2026",
+      "acquired_on": "2027-01-02",
+      "sha256": "4cd38ed3226778e729e936b67d36a953dab52d76f85940088c52b8f0a5087854",
+      "size_bytes": 79572,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "synthesis",
+  "genealogy_basis": "Public research summary of Alliance4Europe's EU Unrest Report (Oct-Nov 2026), reopened HTTP 200 on socialmediatransparency.org. The primary alliance4europe.eu report page returned a JS/anti-bot challenge ('Just a moment...', 4292B) on 2027-01-02.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H15 (2026 protests: domestic origin vs foreign amplification). Reopened HTTP 200 on 2027-01-02. Notes domestic origin of Oct 17 French protests alongside opportunistic Doppelganger/Pravda amplification."
+    ]
+  },
+  "provenance": []
+}

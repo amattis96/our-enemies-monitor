@@ -1,0 +1,16 @@
+{
+  "id": "G20_FORUM",
+  "kind": "institution",
+  "name": {
+    "it": "G20"
+  },
+  "domain": "institutional",
+  "country": null,
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: institution entity created for published event EXT-072 (G20 Miami summit Doral declaration). Uses G20_FORUM ID to avoid colliding with the public acronym G20 while needs_review."
+    ]
+  },
+  "provenance": []
+}

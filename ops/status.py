@@ -98,12 +98,26 @@ def release_readiness(root, candidates, releases, now):
         return None  # This report must never stop Delivery.
 
 
+def current_source(newest_first):
+    """The newest (number, source) that moved the searches forward.
+
+    A recovery of older facts ends before the exhaustive cutoff that it inherits: it takes a number in the
+    archive, but the next search still starts from the source before it.
+    """
+    for number, source in newest_first:
+        cutoff = source.get("exhaustive_cutoff")
+        if cutoff is None or dt.date.fromisoformat(source["coverage"]["end"]) >= dt.date.fromisoformat(cutoff):
+            return number, source
+    raise ValueError("no current source in the archive")
+
+
 def snapshot(root, rows, now, releases=None):
     archive = sorted(root.glob("sources/incremental/Fonte_*.proposals.json"), key=number)
     codes = {p: json.loads(p.read_bytes())["source"] for p in archive}
     imported = [c["code"] for c in codes.values() if (root / f"data/sources/{c['code']}.json").is_file()]
     waiting = [c["code"] for c in codes.values() if c["code"] not in imported]
     latest = codes[archive[-1]] if archive else {}
+    current = current_source((number(p), codes[p]) for p in reversed(archive))[1] if archive else {}
     by_category = {name: [] for name in ("baseline", "published", *WAITING, "unclassified")}
     for event in load(root, "data/events/*.json"):
         by_category[category(event)].append(event)
@@ -126,7 +140,7 @@ def snapshot(root, rows, now, releases=None):
         last_published_article=max(released, key=lambda x: x["id"], default={}).get("id"),
         drafts_waiting=sorted(x["id"] for x in articles if x["status"] == "needs_review"),
         site=dict(status=deploy.get("status"), commit=deploy.get("sha")),
-        exhaustive_cutoff=latest.get("exhaustive_cutoff"), targeted_until=(latest.get("coverage") or {}).get("end"),
+        exhaustive_cutoff=current.get("exhaustive_cutoff"), targeted_until=(current.get("coverage") or {}).get("end"),
         blocks=sorted(blocks, key=lambda b: -b["hours"]))
 
 

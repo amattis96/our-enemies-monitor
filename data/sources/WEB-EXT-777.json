@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-777",
+  "type": "external_reference",
+  "title": {
+    "it": "Advisory congiunto CISA/FBI/partner internazionali AA24-249A: attori cyber militari russi dell'Unità 29155 (GRU) contro infrastrutture critiche globali (5 settembre 2024)"
+  },
+  "publisher": "CISA / FBI",
+  "files": [],
+  "urls": [
+    "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a"
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] HTTP 200 verified. Joint Cybersecurity Advisory AA24-249A attributing cyber operations since at least 2020 to GRU Unit 29155, co-authored with FBI, NSA, Estonia, UK, Ukraine and partners."
+    ]
+  },
+  "provenance": []
+}

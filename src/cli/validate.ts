@@ -5,6 +5,11 @@ import {
   validateEpisodeRegistry,
 } from "../editorial/episodes.ts";
 import { readInferenceRegistry, validateInferenceRegistry } from "../editorial/inferences.ts";
+import {
+  readInvestigationUpdates,
+  UPDATES_DIR,
+  validateInvestigationUpdates,
+} from "../editorial/investigation-updates.ts";
 import { readDataFiles } from "../pipeline/load.ts";
 import { type Issue, summarize, validateDataFiles } from "../pipeline/validate.ts";
 
@@ -42,6 +47,17 @@ function episodeIssues(): Issue[] {
   }
 }
 issues.push(...episodeIssues());
+
+/** Dated reviews of the hypotheses, kept apart from the hypotheses themselves. */
+function updateIssues(): Issue[] {
+  try {
+    return validateInvestigationUpdates(readInvestigationUpdates(), dataset);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return [{ severity: "error", file: UPDATES_DIR, message }];
+  }
+}
+issues.push(...updateIssues());
 
 const errors = issues.filter((i) => i.severity === "error");
 const warnings = issues.filter((i) => i.severity === "warning");

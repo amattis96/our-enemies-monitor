@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-734",
+  "type": "external_reference",
+  "title": {
+    "it": "HotNews.ro — Bogdan Peșchir («bogpr») rinviato a giudizio dalla Procura generale (PÎCCJ) per corruzione continuata degli elettori (9 ottobre 2026)"
+  },
+  "publisher": "HotNews.ro",
+  "files": [],
+  "urls": [
+    "https://hotnews.ro/bogdan-peschir-finantatorul-campaniei-pe-tiktok-a-lui-calin-georgescu-a-fost-trimis-in-judecata-pentru-coruperea-alegatorilor-2371753"
+  ],
+  "receipts": [
+    {
+      "url": "https://hotnews.ro/bogdan-peschir-finantatorul-campaniei-pe-tiktok-a-lui-calin-georgescu-a-fost-trimis-in-judecata-pentru-coruperea-alegatorilor-2371753",
+      "acquired_on": "2027-01-02",
+      "sha256": "64fb87a6d93548f639f8944182bed76080f40b7a137275a2a37dfc0d7c9a10ae",
+      "size_bytes": 303653,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Romanian reporting on the 2026-10-09 PÎCCJ indictment of Bogdan Peșchir (874 material acts, USD 290,225.90 via TikTok gifts and crypto); mpublic.ro returned HTTP 503 during verification on 2027-01-02.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H14. Reopened HTTP 200 on 2027-01-02. Official mpublic.ro returned HTTP 503; CCR website also returned HTTP 503 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

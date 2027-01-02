@@ -1,0 +1,36 @@
+{
+  "id": "G-0544",
+  "subject": "UA",
+  "predicate": "HA_ATTRIBUITO_ATTACCHI_INFRASTRUTTURE_23_DICEMBRE_A",
+  "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_BY_AUTHORITY",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "military",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-073"
+  ],
+  "valid_from": "2026-12-23",
+  "valid_to": null,
+  "primary_url": "https://www.president.gov.ua/en/news/sogodni-vvecheri-o-23-j-za-kiyevom-maye-pochatisya-pershij-e-107945",
+  "caveat": {
+    "it": "Attribuzione della presidenza ucraina e dei leader europei del 23-24 dicembre 2026 relativa ad attacchi missilistici contro impianti energetici, ponti e infrastrutture idriche in Ucraina."
+  },
+  "sources": [
+    "WEB-EXT-212",
+    "WEB-EXT-213",
+    "WEB-EXT-214"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-073; Lane A candidate (both ends public, no natural persons, 3 independent sources)."
+    ]
+  },
+  "provenance": []
+}

@@ -33,7 +33,9 @@
     "S52",
     "WEB-EXT-496",
     "WEB-EXT-497",
-    "WEB-EXT-498"
+    "WEB-EXT-498",
+    "WEB-EXT-838",
+    "WEB-EXT-839"
   ],
   "known_issues": [],
   "review": {
@@ -42,7 +44,8 @@
       "[ingest S52 OEM-20261231-521] OEM-20261231-521 (S52). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-30; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Si tratta di dichiarazioni su scenari e regole d'ingaggio allo studio, non di una decisione operativa o di una politica approvata dalla Francia o dalla NATO; il segretario generale della NATO Mark Rutte ha rilevato l'assenza di consenso nell'Alleanza. La fonte primaria (Le Figaro) non è stata letta direttamente.",
-      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement.",
+      "[C2-W3 2027-01-02] Added Sky TG24 (WEB-EXT-838, HTTP 200, 2026-12-30) and Xinhua News Agency French edition (WEB-EXT-839, HTTP 200, 2026-12-30; state-agency caveat recorded) to corroborate the Le Figaro interview of Gen. Jérôme Bellanger and Kremlin reaction. Direct lefigaro.fr paywall/primary URL remains to be archived when accessible. No change to status, evidence_level, title, or date."
     ]
   },
   "provenance": []
