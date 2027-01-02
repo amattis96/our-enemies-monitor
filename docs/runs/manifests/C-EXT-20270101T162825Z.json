@@ -1,0 +1,45 @@
+{
+  "run_id": "C-EXT-20270101T162825Z",
+  "task": "C-EXT",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2027-01-01T16:30:00Z",
+  "started_at": "2027-01-01T16:28:25Z",
+  "finished_at": "2027-01-01T16:32:09Z",
+  "input_commit_sha": "929a9fc25b908375e019e67565bb4554d1bee6c8",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "Salute Legend and Hao Fan OFAC designation 8 December 2026, separate vessel corroboration and corrections",
+    "3–4 December 2026 UK–France ambassador summons, Russian Foreign Ministry bulletin and joint statement"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8274087621",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8285626821",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.interfax.ru/russia/1133220",
+    "https://bulletin.observer/documents/4082",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://www.iranintl.com/en/202612080495"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "The cited PBS copy and the Russian MFA web notice could not be opened directly. The official Russian MFA bulletin, CBS and the joint statement were consulted.",
+      "sensitive": false,
+      "stage": "evidence"
+    },
+    {
+      "code": "PAGES_LIVE_READ_UNAVAILABLE",
+      "message": "The web reader could not retrieve the live Pages projection. GitHub CI and the Pages deploy job succeeded on the reviewed main commit.",
+      "sensitive": false,
+      "stage": "deployment"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "Rechecked both open event-release PRs. Exact single-file transitions, original blobs and both required current-HEAD checks verified. PR 318 retains its block over the date of the summons. PR 320 block documented and read back with an additional source that names both vessels but offers no independent basis for identification. The discrepancies concern central claims. Screened 37 pending records after EXT-034. No release or correction proposal. Local checks not run. log_delivery: not_configured."
+}
