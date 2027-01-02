@@ -40,12 +40,16 @@
   "sources": [
     "S00",
     "S02",
-    "WEB-EXT-377"
+    "WEB-EXT-377",
+    "WEB-EXT-881",
+    "WEB-EXT-882"
   ],
   "known_issues": [],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w3-counter 2027-01-02] Counterevidence / competing attribution: Audit and investigative reporting (ANAF/Snoop.ro, WEB-EXT-881) indicated a domestic PNL-funded TikTok campaign (#echilibrusiverticalitate) intersected with the promotion environment surrounding Călin Georgescu, complicating accounts of purely foreign-state direction. Secondary analysis (WEB-EXT-882) distinguishes the Constitutional Court's annulment (institutional decision) from formal proof of Russian state command; Moscow denied interference."
+    ],
     "translations": {
       "en": {
         "status": "machine",
