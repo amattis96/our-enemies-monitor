@@ -33,7 +33,8 @@
     "S51",
     "WEB-EXT-486",
     "WEB-EXT-487",
-    "WEB-EXT-488"
+    "WEB-EXT-488",
+    "WEB-EXT-843"
   ],
   "known_issues": [],
   "review": {
@@ -42,7 +43,8 @@
       "[ingest S51 OEM-20261231-001] OEM-20261231-001 (S51). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-30; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il comunicato non attribuisce gli attacchi a uno Stato o a un gruppo specifico, non pubblica l'elenco dei singoli incidenti né distingue tra criminalità informatica e operazioni ostili di matrice statale.",
-      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement.",
+      "[C2-W3 2027-01-02] Added independent Italian press follow-on Sbircia la Notizia (WEB-EXT-843, HTTP 200, 2026-12-31) confirming the 1,422 incidents (1 Oct–28 Dec 2026), 101 incidents (23–28 Dec 2026), and ACN/intelligence war-room activation. No change to status, evidence_level, title, or date."
     ]
   },
   "provenance": []
