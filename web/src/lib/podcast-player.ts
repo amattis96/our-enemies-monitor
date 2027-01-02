@@ -10,9 +10,12 @@
  */
 
 import { RIDGE_INSET, type RidgeView, ridgeArea, ridgeLine } from "./podcast-ridges.ts";
+import { swapIcon } from "./swap-icon.ts";
 
 const STORAGE_KEY = "oem-podcast-player";
 const RATES = [1, 1.25, 1.5, 2] as const;
+/** Seconds of the skip buttons of iOS, which writes 10 on them for every web page. */
+const SYSTEM_SKIP = 10;
 const FRAME_MS = 1000 / 30;
 
 type Labels = Record<"play" | "pause" | "rate" | "toNative" | "toCompact" | "error", string>;
@@ -78,11 +81,7 @@ function wirePlayer(root: HTMLElement) {
   const syncPlay = () => {
     const on = playing();
     playBtn.setAttribute("aria-label", on ? labels.pause : labels.play);
-    const use = playBtn.querySelector("use");
-    use?.setAttribute(
-      "href",
-      (use.getAttribute("href") ?? "").replace(/#.*$/, on ? "#ui-pause" : "#ui-play"),
-    );
+    swapIcon(playBtn, on ? "ui-pause" : "ui-play");
     if (!on) delete root.dataset.waiting;
     landscape.update();
   };
@@ -167,8 +166,32 @@ function wirePlayer(root: HTMLElement) {
     if (held === null) release();
   });
 
+  // Title, cover and buttons of the player that the system shows outside the page.
+  const describeToSystem = () => {
+    if (!("mediaSession" in navigator)) return;
+    const { mediaSession } = navigator;
+    mediaSession.metadata = new MediaMetadata(
+      JSON.parse(root.dataset.media ?? "{}") as MediaMetadataInit,
+    );
+    const actions: [MediaSessionAction, MediaSessionActionHandler][] = [
+      ["play", play],
+      ["pause", () => audio.pause()],
+      ["seekbackward", (by) => seek(audio.currentTime - (by.seekOffset ?? SYSTEM_SKIP))],
+      ["seekforward", (by) => seek(audio.currentTime + (by.seekOffset ?? SYSTEM_SKIP))],
+      ["seekto", (to) => seek(to.seekTime ?? audio.currentTime)],
+    ];
+    for (const [action, handler] of actions) {
+      try {
+        mediaSession.setActionHandler(action, handler);
+      } catch {
+        // An action this browser does not know: its own button stays.
+      }
+    }
+  };
+
   audio.addEventListener("play", () => {
     root.dataset.started = "";
+    describeToSystem();
     window.dispatchEvent(new CustomEvent("oem:podcast-play"));
     syncPlay();
     syncTime();

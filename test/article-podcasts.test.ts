@@ -10,6 +10,7 @@ import {
   isoDuration,
   pickPodcastEpisode,
   podcastDownloadName,
+  podcastMediaMetadata,
   podcastMinutes,
 } from "../src/site/podcasts.ts";
 
@@ -134,5 +135,17 @@ describe("article companion podcasts", () => {
     const index = buildArticlesIndex([sampleArticle], emptyDataset, "v1", [sampleEpisode]);
     expect(index.articles[0]?.podcasts).toHaveLength(1);
     expect(index.articles[0]?.podcasts?.[0]?.generated_by.tool).toBe("Gemini Notebook");
+  });
+});
+
+describe("player of the system", () => {
+  it("names the article and the site, and keeps the AI label", () => {
+    const shown = podcastMediaMetadata(sampleEpisode, "Titolo", "/og/POL-0001-square.jpg", "it");
+    expect(shown).toMatchObject({
+      title: "Titolo",
+      artist: "Our Enemies Monitor",
+      album: "Podcast · Generato con IA",
+    });
+    expect(shown.artwork?.[0]?.src).toBe("/og/POL-0001-square.jpg");
   });
 });

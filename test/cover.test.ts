@@ -15,7 +15,7 @@ import {
   lookAt,
   TOO_ALIKE,
 } from "../src/site/cover-choice.ts";
-import { mix, SOCIAL_SIZE, socialImage } from "../src/site/cover-social.ts";
+import { ARTWORK_SIZE, mix, SOCIAL_SIZE, socialImage } from "../src/site/cover-social.ts";
 import { COVER_SUBJECTS, coverNote, coverSubjects } from "../src/site/cover-subjects.ts";
 
 const article = (id: string, title: string, summary = "") => ({
@@ -327,6 +327,8 @@ describe("article covers: notice and link preview", () => {
       const { width, height, format } = await sharp(file).metadata();
       expect({ width, height, format }).toEqual({ ...SOCIAL_SIZE, format: "jpeg" });
       expect(file.length).toBeLessThan(200_000);
+      const square = await sharp(await socialImage({ ground, markup }, ARTWORK_SIZE)).metadata();
+      expect([square.width, square.height]).toEqual([ARTWORK_SIZE.width, ARTWORK_SIZE.height]);
     }
   });
 

@@ -1,5 +1,7 @@
 import type { Article, Language, PodcastEpisode, PodcastMimeType } from "../model/index.ts";
 import { readPodcastFiles, validatePodcastFiles } from "../pipeline/podcasts.ts";
+import { choose } from "./i18n.ts";
+import { SITE_NAME } from "./page-metadata.ts";
 
 /**
  * Public podcast projection: only episodes attached to published, non-fixture
@@ -85,6 +87,31 @@ export function podcastFormatLabel(mimeType: PodcastMimeType): string {
     case "audio/webm":
       return "WEBM";
   }
+}
+
+/**
+ * What the system shows while an episode plays outside the page (lock screen,
+ * notification centre): the article, the site and, as the album, that AI made it.
+ */
+export function podcastMediaMetadata(
+  episode: PodcastEpisode,
+  articleTitle: string,
+  artworkUrl: string,
+  lang: Language,
+): MediaMetadataInit {
+  const { kind } = episode.generated_by;
+  const origin =
+    kind === "ai"
+      ? choose(lang, " · Generato con IA", " · AI-generated")
+      : kind === "hybrid"
+        ? choose(lang, " · Prodotto con supporto IA", " · Produced with AI support")
+        : "";
+  return {
+    title: articleTitle,
+    artist: SITE_NAME,
+    album: `Podcast${origin}`,
+    artwork: [{ src: artworkUrl, sizes: "1024x1024", type: "image/jpeg" }],
+  };
 }
 
 /** Suggested download filename, e.g. `POL-0001-podcast.it.m4a`. */

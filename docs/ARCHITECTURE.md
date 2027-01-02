@@ -676,7 +676,9 @@ always in view; a button opens skip, speed, download, credits and the
 methodological disclaimer. The time line is a landscape in the style of the
 `voice` cover (`web/src/lib/podcast-ridges.ts`, design in
 `docs/design/COMPONENTS.md`). The browser's own controls remain available, and
-are the player without JavaScript. Audio is requested only on play, or when the
+are the player without JavaScript. Outside the page (lock screen, notification
+centre) the Media Session API gives the system the article title, the site name,
+the AI label and the square cover. Audio is requested only on play, or when the
 browser player is chosen. An audio in another language carries a label. Episodes
 also appear as a pill linking to `#podcast` on article cards, as a `Podcast`
 filter on `/articles/`, as `AudioObject` in article JSON-LD, and in
