@@ -1,0 +1,23 @@
+{
+  "id": "WEB-EXT-605",
+  "type": "external_reference",
+  "title": {
+    "it": "IEA — Gas Market Report, Q3-2026 (interruzione dello Stretto di Hormuz e shock LNG globale)"
+  },
+  "publisher": "International Energy Agency (IEA)",
+  "files": [],
+  "urls": [
+    "https://www.iea.org/reports/gas-market-report-q3-2026",
+    "https://www.iea.org/reports/gas-market-report-q2-2026"
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "IEA Gas Market Reports Q2-2026 and Q3-2026 documenting that the de facto closure of the Strait of Hormuz from early March 2026 disrupted nearly 20% of global LNG supply, cutting Qatar and UAE loadings by 35 bcm YoY in March-June 2026 (~3/4 offset by non-Gulf supply).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1] No SHA-256 receipt recorded (iea.org returns HTTP 403 to automated curl). Figures verified via indexed iea.org excerpts on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

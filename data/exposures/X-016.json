@@ -1,0 +1,123 @@
+{
+  "id": "X-016",
+  "sector": {
+    "it": "Importazioni LNG UE / concentrazione fornitori (2025-T1 2026)",
+    "en": "EU LNG imports / supplier concentration (2025-Q1 2026)"
+  },
+  "indicator": {
+    "it": "Stati Uniti 56,0% del GNL importato dall'UE nel 2025 (Eurostat); con Russia e Qatar 78,8%",
+    "en": "United States 56.0% of the LNG imported by the EU in 2025 (Eurostat); 78.8% with Russia and Qatar"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Concentrazione CR3 dei primi 3 fornitori LNG extra-UE (USA, Russia, Qatar)",
+        "en": "CR3 concentration of the top 3 extra-EU LNG suppliers (US, Russia, Qatar)"
+      },
+      "value": 78.8,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2025"
+    },
+    {
+      "label": {
+        "it": "Quota USA nelle importazioni LNG extra-UE (Eurostat)",
+        "en": "US share of extra-EU LNG imports (Eurostat)"
+      },
+      "value": 56,
+      "unit": "percent",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2025"
+    },
+    {
+      "label": {
+        "it": "Quota USA nelle importazioni europee di GNL, primo trimestre 2026 (IEEFA: UE-27, Regno Unito, Norvegia e Turchia)",
+        "en": "US share of European LNG imports, first quarter of 2026 (IEEFA: EU-27, United Kingdom, Norway and Türkiye)"
+      },
+      "value": 63,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2026"
+    }
+  ],
+  "supplier_shares": [
+    {
+      "period": {
+        "start": "2025",
+        "end": "2025",
+        "precision": "year"
+      },
+      "denominator": {
+        "label": {
+          "it": "Importazioni extra-UE di gas naturale liquefatto nel 2025 (Eurostat, codice 27111100). La notizia non dice se le quote siano in valore o in quantità",
+          "en": "Extra-EU imports of liquefied natural gas in 2025 (Eurostat, code 27111100). The release does not say whether the shares are by value or by quantity"
+        },
+        "total": null,
+        "unit": null
+      },
+      "unknown_share": 21.2,
+      "suppliers": [
+        {
+          "name": {
+            "it": "Stati Uniti",
+            "en": "United States"
+          },
+          "country": "US",
+          "economic_group": null,
+          "share": 56
+        },
+        {
+          "name": {
+            "it": "Russia",
+            "en": "Russia"
+          },
+          "country": "RU",
+          "economic_group": null,
+          "share": 13.9
+        },
+        {
+          "name": {
+            "it": "Qatar",
+            "en": "Qatar"
+          },
+          "country": "QA",
+          "economic_group": null,
+          "share": 8.9
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "it": "Solo GNL, non gas da gasdotto né domanda interna. Le quote 2025 sono di Eurostat per l'UE-27. Il 63% del primo trimestre 2026 è di IEEFA e riguarda UE-27, Regno Unito, Norvegia e Turchia: i due valori non formano una serie.",
+    "en": "LNG only, not pipeline gas or domestic demand. The 2025 shares are from Eurostat for the EU-27. The 63% of the first quarter of 2026 is from IEEFA and covers the EU-27, the United Kingdom, Norway and Türkiye: the two values are not a series."
+  },
+  "consequence": {
+    "it": "Più della metà del GNL importato dall'UE nel 2025 viene da un solo paese. Dal 1° gennaio 2027 il Reg. (UE) 2026/261 vieta anche il GNL russo dei contratti a lungo termine.",
+    "en": "More than half of the LNG imported by the EU in 2025 comes from one country. From 1 January 2027 Reg. (EU) 2026/261 also bans Russian LNG under long-term contracts."
+  },
+  "status": "observed",
+  "sources": [
+    "WEB-EXT-601",
+    "WEB-EXT-602",
+    "WEB-EXT-605",
+    "WEB-EXT-606"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1, 2027-01-02] Calcolo HHI e CR3 su importazioni extra-UE di LNG 2025 (Eurostat WEB-EXT-602). Input: US 56,0%, RU 13,9%, QA 8,9%, residuo non identificato/altri 21,2%. Formula HHI = sum(s_i^2) su scala 0-10000: HHI_min (residuo atomizzato) = 56,0^2 + 13,9^2 + 8,9^2 = 3136,0 + 193,21 + 79,21 = 3408,4; HHI_max (residuo come singolo fornitore) = 3408,4 + 21,2^2 = 3857,9. CR3 = 56,0 + 13,9 + 8,9 = 78,80%. Variazione temporale quota USA: Eurostat 2025 (56,0% UE-27) → IEEFA T1 2026 (63% Europa osservato, +7,0 pp con avvertenza di perimetro UE-27 vs Europa incluso UK; IEEFA 2025 era ~58% quindi +5,0 pp a parità di fonte). Il solo contributo degli USA all'HHI sale da 3136 (56,0^2) a 3969 (63,0^2), +833 punti base. Contesto 2026: Reg. (UE) 2026/261 (WEB-EXT-601) vieta LNG russo breve termine dal 2026-04-25 e lungo termine dal 2027-01-01; shock Stretto di Hormuz (IEA WEB-EXT-605) colpisce quasi il 20% del LNG globale (-35 bcm YoY Qatar/EAU mar-giu 2026). Nota: IEEFA segnala forti concentrazioni nazionali a inizio 2026 (Germania 89%, Croazia 87%, Paesi Bassi 77%, Polonia 75%, Grecia 73%). Previsione IEEFA FY 2026 (~66% USA) tenuta separata dalle osservazioni.",
+      "[Task C review 2027-01-02] The 2025 shares come from the Eurostat release of 25 March 2026 (customs code 27111100), not from nrg_ti_gasm, where the United States is about 43.5% of extra-EU LNG by volume with a large unspecified part. HHI measures and the antitrust threshold of 2500 removed: the index is computed from the shares and no source was cited for the threshold."
+    ],
+    "translations": {
+      "en": {
+        "status": "machine",
+        "source_hash": "bb30ffe83e8deb70",
+        "target_hash": "a57b84640e396bfc"
+      }
+    }
+  },
+  "provenance": []
+}
