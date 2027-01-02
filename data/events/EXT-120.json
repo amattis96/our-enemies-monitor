@@ -31,7 +31,10 @@
   "sources": [
     "S50",
     "WEB-EXT-484",
-    "WEB-EXT-485"
+    "WEB-EXT-485",
+    "WEB-EXT-840",
+    "WEB-EXT-841",
+    "WEB-EXT-842"
   ],
   "known_issues": [],
   "review": {
@@ -40,7 +43,8 @@
       "[ingest S50 OEM-20261230-003] OEM-20261230-003 (S50). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-29; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Il comunicato non collega l'acquisto a un singolo episodio e non indica tempi di consegna; il nesso con il missile del 23 dicembre non è dichiarato dal Ministero.",
-      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-26/30. No cutoff advancement.",
+      "[C2-W3 2027-01-02] Added independent defense-press corroboration Army Technology (WEB-EXT-840, HTTP 200, 2026-12-30), Anadolu Agency (WEB-EXT-841, HTTP 200, 2026-12-29), and Militarnyi (WEB-EXT-842, HTTP 200) to supplement Finnish MoD (WEB-EXT-484) and Yle News (WEB-EXT-485). No change to status, evidence_level, title, or date."
     ]
   },
   "provenance": []

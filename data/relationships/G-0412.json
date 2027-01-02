@@ -15,17 +15,22 @@
   "events": [
     "TL-0013"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2017-06-27",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and",
+  "caveat": {
+    "it": "Malware NotPetya (giugno 2017) attribuito a Russia/GRU Unità 74455 (Sandworm) dal governo britannico FCO/NCSC (febbraio 2018) e dall'incriminazione del Dipartimento di Giustizia USA (19 ottobre 2020)."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-778",
+    "WEB-EXT-309"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte due fonti governative indipendenti: US DOJ (WEB-EXT-778, HTTP 200, Governo degli Stati Uniti) e UK FCO/NCSC (WEB-EXT-309, Governo del Regno Unito). Aggiunto caveat e valid_from (2017-06-27)."
+    ]
   },
   "provenance": [
     {

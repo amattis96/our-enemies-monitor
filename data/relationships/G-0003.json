@@ -13,20 +13,23 @@
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
-  "valid_from": null,
-  "valid_from_absence": "not_stated_by_source",
+  "valid_from": "2020-10-19",
   "valid_to": null,
-  "primary_url": null,
+  "primary_url": "https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and",
   "caveat": {
     "it": "Unità 74455",
     "en": "Unit 74455"
   },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-778",
+    "WEB-EXT-779"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte due fonti governative indipendenti e verificate HTTP 200: US DOJ (WEB-EXT-778, Governo degli Stati Uniti) e UK FCDO/NCSC (WEB-EXT-779, Governo del Regno Unito). valid_from fissato al 2020-10-19."
+    ],
     "translations": {
       "en": {
         "status": "machine",
