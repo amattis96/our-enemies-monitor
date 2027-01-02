@@ -10,13 +10,17 @@
   "urls": [
     "https://www.investing.com/news/world-news/zelenskiy-says-restrictions-still-in-place-on-starshield-hampering-operations-inside-ukraine-5026383"
   ],
+  "editorial_group": "thomson-reuters",
   "cited_in": [
     "S13"
   ],
+  "origin_type": "wire",
+  "genealogy_basis": "Reuters dispatch republished on aggregator investing.com/news/world-news/zelenskiy-says-restrictions-still-in-place-on-starshield-hampering-operations-inside-ukraine-5026383; not listed in publishers.v1.json reprise_of.",
   "review": {
     "status": "needs_review",
     "notes": [
-      "[ingest S13 R05] S13 reference R05, published 2026-11-13."
+      "[ingest S13 R05] S13 reference R05, published 2026-11-13.",
+      "[c2-w3-sources 2027-01-02] Flagged uncatalogued Investing.com mirror of Reuters wire (HTTP 403 WAF on HEAD probe, not treated as 404); editorial_group=thomson-reuters."
     ],
     "translations": {
       "en": {

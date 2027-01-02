@@ -10,13 +10,17 @@
   "urls": [
     "https://www.washingtonpost.com/politics/2026/10/27/midterm-election-disinformation-russia-talarico-brown/bcafa960-d264-11f1-9931-2a41b76fc976_story.html"
   ],
+  "editorial_group": "associated-press",
   "cited_in": [
     "S09"
   ],
+  "origin_type": "wire",
+  "genealogy_basis": "Publisher attribution \"Associated Press (ripubblicato da The Washington Post)\" (publishers.v1.json reprise_of, kind=wire_syndication): AP wire republished by The Washington Post; single AP root.",
   "review": {
     "status": "needs_review",
     "notes": [
-      "Fonte_09 SRC-30. Title is an Italian description of the page; the date in brackets is the publication date given by Fonte_09."
+      "Fonte_09 SRC-30. Title is an Italian description of the page; the date in brackets is the publication date given by Fonte_09.",
+      "[c2-w3-sources 2027-01-02] Syndicated AP wire republished by The Washington Post; canonical AP News URL should replace syndicator mirror when re-verified."
     ],
     "translations": {
       "en": {
