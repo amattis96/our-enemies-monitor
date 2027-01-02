@@ -167,6 +167,7 @@ const exportGroups = [
     {podcastPick && (
       <PodcastCard
         episode={podcastPick.episode}
+        articleTitle={textOf(article.title, lang)}
         differentLanguage={podcastPick.differentLanguage}
         articleUpdated={article.updated ?? article.date}
         lang={lang}
@@ -238,6 +239,7 @@ const exportGroups = [
     {!policy && podcastPick && (
       <PodcastCard
         episode={podcastPick.episode}
+        articleTitle={textOf(article.title, lang)}
         differentLanguage={podcastPick.differentLanguage}
         articleUpdated={article.updated ?? article.date}
         lang={lang}

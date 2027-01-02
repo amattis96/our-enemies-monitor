@@ -292,7 +292,7 @@ Every article gets its own drawing at build time, from its Italian title and int
 
 **Rules:** decorative and `aria-hidden`; no words, real places, flags or people; nothing that reads as data, blame or damage; engraving style, one light, one accent; colours from the tokens. The subject stays in the middle, which every crop keeps.
 
-**Link previews** (`cover-social.ts`, `/og/<ID>.jpg`): the same drawing at 1200 × 630 in the light colours, without words. The blends repeat `.cover-*` of `global.css`: change both.
+**Link previews** (`cover-social.ts`, `/og/<ID>.jpg`): the same drawing at 1200 × 630 in the light colours, without words. The blends repeat `.cover-*` of `global.css`: change both. Articles with a podcast also get `/og/<ID>-square.jpg`, 1024 × 1024, for the player of the system.
 
 **Notice:** the evidence diff of a PR lists the subject and score of each new or retitled article. ⚠️ marks a cover without a subject, with only a hint, or with two subjects almost equal. It never blocks.
 

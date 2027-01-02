@@ -7,8 +7,10 @@ import {
   formatFileSize,
   podcastDownloadName,
   podcastFormatLabel,
+  podcastMediaMetadata,
   podcastMinutes,
 } from "../../../src/site/podcasts.ts";
+import { assetHref } from "../lib/links.ts";
 import {
   MARKED_ROW,
   RIDGE_ROWS,
@@ -21,13 +23,15 @@ import "../styles/podcast.css";
 
 interface Props {
   episode: PodcastEpisode;
+  /** Title of the article in the language of the page. */
+  articleTitle: string;
   differentLanguage: boolean;
   /** Latest date of the article text (`updated ?? date`) to detect stale audio. */
   articleUpdated: string;
   lang: Language;
 }
 
-const { episode, differentLanguage, articleUpdated, lang } = Astro.props;
+const { episode, articleTitle, differentLanguage, articleUpdated, lang } = Astro.props;
 const c = (it: string, en: string) => choose(lang, it, en);
 
 const minutes = podcastMinutes(episode.duration_seconds);
@@ -82,6 +86,13 @@ const origin =
       ? c("Prodotto con supporto IA", "Produced with AI support")
       : null;
 
+const media = podcastMediaMetadata(
+  episode,
+  articleTitle,
+  assetHref(`og/${episode.article_id}-square.jpg`),
+  lang,
+);
+
 const labels = {
   play: c("Riproduci il podcast", "Play podcast"),
   pause: c("Metti in pausa il podcast", "Pause podcast"),
@@ -103,6 +114,7 @@ const labels = {
   data-duration={episode.duration_seconds}
   data-peaks={JSON.stringify(peaks)}
   data-labels={JSON.stringify(labels)}
+  data-media={JSON.stringify(media)}
   data-pagefind-ignore
 >
   <button type="button" class="podcast-play" data-podcast-play aria-label={labels.play}>
