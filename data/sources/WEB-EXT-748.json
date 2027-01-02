@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-748",
+  "type": "external_reference",
+  "title": {
+    "it": "CERT-EU Threat Intelligence Brief CB26-07 (referencing Rokh Solis / BlackCore)"
+  },
+  "publisher": "CERT-EU",
+  "files": [],
+  "urls": [
+    "https://www.cert.europa.eu/publications/threat-intelligence/cb26-07/pdf"
+  ],
+  "editorial_group": "eu-institutions",
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Added 2027-01-02 (Campaign 2 Wave 1 Desk 4, H04 review). HTTP 200 verified (application/pdf, 211097 bytes). Official EU cybersecurity body threat intelligence brief covering the Rokh Solis information manipulation operation and indicators linking it to BlackCore."
+    ]
+  },
+  "provenance": []
+}

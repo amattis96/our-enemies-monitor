@@ -17,18 +17,31 @@
     "en": "Forensics, procurement contracts, advertising and IDs, exploit hashes, judicial authorisations"
   },
   "events": [
-    "TL-0138"
+    "TL-0138",
+    "TL-0111"
   ],
   "external_url": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/",
   "status": "open_unproven",
   "sources": [
     "S01",
     "S04",
-    "S05"
+    "S05",
+    "WEB-EXT-751",
+    "WEB-EXT-752",
+    "WEB-EXT-753",
+    "WEB-EXT-754",
+    "WEB-EXT-755",
+    "WEB-EXT-756",
+    "WEB-EXT-757",
+    "WEB-EXT-758",
+    "WEB-EXT-759",
+    "WEB-EXT-760"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "2027-01-02 (Campaign 2 Wave 1 Desk 4 review): Re-examined public documentation through 2027-01-02 on acquisition, export authorization, and democratic oversight of Candiru/Discover-Tech without modifying baseline fields. Latest corpus evidence: TL-0138 (Citizen Lab 'Exposing AdFection' F29, 2026-10-15, imported_unreviewed). New developments & independent sources added: WEB-EXT-751 (Confiant, 2026-10-15; HTTP 200), WEB-EXT-752 (U.S. Federal Register Vol. 86 No. 211, 2021-11-04 BIS Entity List rule naming Candiru / Saito Tech Ltd.; HTTP 200), WEB-EXT-753 (EP PEGA report A9-0189/2023; HTTP 403 WAF), WEB-EXT-754 (EP recommendation TA-9-2023-0244; HTTP 403 WAF), WEB-EXT-755 (Commission Recommendation (EU) 2024/2659 on cyber-surveillance export due diligence under Reg. 2021/821; HTTP 200), WEB-EXT-756 (DG Trade 2026 Art. 26(4) consultation on Dual-Use Regulation evaluation; HTTP 200), WEB-EXT-757 (Catalan News, 2025-09-22 court proceedings naming Candiru/Saito Tech; HTTP 200), WEB-EXT-758 (El Nacional.cat, 2025-03-05 Audiencia Nacional jurisdictional rejection; HTTP 200), WEB-EXT-759 (IAB Europe Oct 2026 statement on Discover-Tech TCF GVL suspension; HTTP 200), and WEB-EXT-760 (EU Perspectives, 2026-12-18 EP scrutiny of spyware adverts and EU–Israel data privileges; HTTP 200). Favorable/corroborating evidence: U.S. BIS designated Candiru (alias Saito Tech Ltd.) for activities contrary to U.S. national security/foreign policy; PEGA documented Israeli/DECA licensing and EU member-state procurement loopholes; Confiant independently corroborated Discover-Tech ad-tech handoffs to Candiru infrastructure; IAB Europe acted on TCF governance; EP lawmakers raised oversight questions in Dec 2026. Contrary evidence & procedural limits: no final conviction or public contract naming specific EU/non-EU government end-users of Discover-Tech/Candiru has been released; Spain's Audiencia Nacional initially rejected jurisdiction over the CatalanGate/Candiru complaint (WEB-EXT-758, appealed), and commercial ad-tech affiliates questioned in disclosures denied spyware involvement, describing ties as ordinary advertising business. Alternative explanations: standard programmatic ad impressions reaching institutional/EU networks do not prove targeting or compromise, and intermediary/broker structures obscure whether end-users are sovereign agencies, subcontractors or re-sellers. Linkable published events: kept TL-0138 and linked TL-0111 (imported_unreviewed, contextual EP PEGA follow-up involving Pegasus/NSO — distinct vendor, not conflated with Candiru). EXT-111 (Predator case) is NOT linked because it remains needs_review and concerns a separate vendor. Open limits/questions: procurement contracts, DECA/EU dual-use export license decisions, judicial declassification outcomes in Spain, and authoritative attribution of specific institutional clients remain unavailable in public sources. Status kept open_unproven and review.status unchanged."
+    ],
     "translations": {
       "en": {
         "status": "machine",
