@@ -142,30 +142,110 @@ describe("canonical data", () => {
     }
   });
 
-  it("computes A E7 from derived_from alone (B17 acceptance)", () => {
-    // The historical S09 cohort is fixed; newer S12+ candidates legitimately
-    // add EXT-035+ events and must not invalidate the B17 baseline acceptance.
-    const baseline: Dataset = {
+  /**
+   * The Fonte_09 cohort as it was archived: EXT-001 to EXT-034, citing only the sources registered
+   * then (up to WEB-EXT-054) and without genealogy. Later corroborations and genealogies of the same
+   * records are legitimate and never move this baseline.
+   */
+  const archived = (): Dataset => {
+    const number = (id: string) => Number(id.slice(id.lastIndexOf("-") + 1));
+    return {
       ...dataset,
-      events: dataset.events.filter(
-        (event) => event.id.startsWith("EXT-") && Number(event.id.slice(4)) <= 34,
+      events: dataset.events
+        .filter((e) => e.id.startsWith("EXT-") && number(e.id) <= 34)
+        .map((e) => ({
+          ...e,
+          sources: e.sources.filter((s) => !s.startsWith("WEB-EXT-") || number(s) <= 54),
+        })),
+      sources: dataset.sources.map(
+        ({ origin_type: _o, derived_from: _d, relies_on: _r, ...source }) => source,
       ),
     };
-    const e7 = e7IndependentRoots(baseline);
-    expect(e7.ext_events_with_external_refs).toBe(34);
-    expect(e7.single_reference).toBe(18);
-    // Same function, genealogy filled in memory: the count moves with the
-    // fields, not with publisher text.
-    const withGenealogy: Dataset = {
-      ...baseline,
-      sources: baseline.sources.map((s) => {
-        const fix = [ministry, wire, copy].find((g) => g.id === s.id);
-        return fix ? { ...s, ...fix } : s;
-      }),
-    };
-    const after = e7IndependentRoots(withGenealogy);
-    expect(after.single_root).toBe(e7.single_root + 2);
-    expect(after.single_root_ids).toEqual(expect.arrayContaining(["EXT-005", "EXT-034"]));
+  };
+  const applied = (base: Dataset): Dataset => ({
+    ...base,
+    sources: base.sources.map((s) => {
+      const fix = [ministry, wire, copy].find((g) => g.id === s.id);
+      return fix ? { ...s, ...fix } : s;
+    }),
+  });
+
+  it("keeps the B17 baseline of the archived cohort and moves it from derived_from alone", () => {
+    const before = e7IndependentRoots(archived());
+    expect(before.ext_events_with_external_refs).toBe(34);
+    expect(before.single_reference).toBe(18);
+    // Without genealogy every reference is its own root: nothing is read from publisher text.
+    expect(before.single_root).toBe(18);
+    expect(before.apparent_multiplicity).toEqual([]);
+    // The statement, its wire and the copy collapse the two events that cite them, and only those.
+    const after = e7IndependentRoots(applied(archived()));
+    expect(after.single_root_ids.filter((id) => !before.single_root_ids.includes(id))).toEqual([
+      "EXT-005",
+      "EXT-034",
+    ]);
+    expect(after.single_root).toBe(20);
+    expect(after.apparent_multiplicity).toEqual([
+      { id: "EXT-005", references: 3, roots: 1 },
+      { id: "EXT-034", references: 2, roots: 1 },
+    ]);
+  });
+
+  it("counts the current records as their own genealogy says", () => {
+    const events = new Map(dataset.events.map((e) => [e.id, e]));
+    const current = e7IndependentRoots(dataset);
+    const single = new Set(current.single_root_ids);
+    expect(current.single_root).toBe(single.size);
+    for (const { id, references, roots } of current.apparent_multiplicity) {
+      const cited = (events.get(id)?.sources ?? []).filter((s) => !/^S\d+$/.test(s));
+      expect(references, id).toBe(cited.length);
+      expect(roots, id).toBe(independentRoots(cited, dataset.sources).roots.length);
+    }
+  });
+});
+
+describe("E7 on a fixed corpus", () => {
+  const cited = (id: string, sources: string[]) => ({ id, sources, evidence_level: "E2" });
+  const e7 = (sources: GenealogySource[]) =>
+    e7IndependentRoots({
+      events: [
+        cited("EXT-901", ["S09", ministry.id, wire.id, copy.id]),
+        cited("EXT-902", ["S09", wire.id, copy.id]),
+        cited("EXT-903", ["S09", ministry.id, "WEB-EXT-900"]),
+      ],
+      relationships: [],
+      sources: [corpus("S09"), ext("WEB-EXT-900"), ...sources],
+    } as unknown as Dataset);
+  const bare = [ministry, wire, copy].map(({ id }) => ext(id));
+  const linkedCopy = [ext(ministry.id), ext(wire.id, { origin_type: "wire" }), copy];
+
+  it("moves only the events whose sources are linked", () => {
+    expect(e7(bare).single_root_ids).toEqual([]);
+    // A copy already linked to its wire: the event citing only those two has one root.
+    expect(e7(linkedCopy).single_root_ids).toEqual(["EXT-902"]);
+    expect(e7([ministry, wire, copy]).single_root_ids).toEqual(["EXT-901", "EXT-902"]);
+  });
+
+  it("gives the same result whatever genealogy was recorded first", () => {
+    const fixes = new Map([ministry, wire, copy].map((s) => [s.id, s]));
+    const complete = (sources: GenealogySource[]) =>
+      e7(sources.map((s) => ({ ...s, ...fixes.get(s.id) })));
+    expect(complete(linkedCopy)).toEqual(complete(bare));
+  });
+
+  it("never merges independent sources, even of one publisher group or type", () => {
+    const wires = ["WEB-EXT-901", "WEB-EXT-902"].map((id) =>
+      ext(id, { origin_type: "wire", editorial_group: "one-agency" } as Partial<GenealogySource>),
+    );
+    expect(independentRoots(["WEB-EXT-901", "WEB-EXT-902"], wires).roots).toEqual([
+      "WEB-EXT-901",
+      "WEB-EXT-902",
+    ]);
+    expect(e7([ministry, wire, copy]).single_root_ids).not.toContain("EXT-903");
+  });
+
+  it("follows a genealogy that is corrected later", () => {
+    const moved = ext(copy.id, { origin_type: "republication", derived_from: ["WEB-EXT-900"] });
+    expect(e7([ministry, wire, moved]).single_root_ids).toEqual([]);
   });
 });
 
