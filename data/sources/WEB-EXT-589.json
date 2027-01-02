@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-589",
+  "type": "external_reference",
+  "title": {
+    "it": "ICC — Situation in the State of Palestine: Pre-Trial Chamber I issues warrants of arrest for Benjamin Netanyahu and Yoav Gallant (21 novembre 2024)"
+  },
+  "publisher": "International Criminal Court (ICC)",
+  "files": [],
+  "urls": [
+    "https://www.icc-cpi.int/news/situation-state-palestine-icc-pre-trial-chamber-i-rejects-state-israels-challenges"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.icc-cpi.int/news/situation-state-palestine-icc-pre-trial-chamber-i-rejects-state-israels-challenges",
+      "acquired_on": "2027-01-02",
+      "sha256": "01a736f48fe1b21a57bc566df3ef21eff310226fc39c81edae60fbf6ff546ebc",
+      "size_bytes": 119720,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official ICC press release reopened HTTP 200 on icc-cpi.int (published 2024-11-21).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W1 Desk 5] Added as primary institutional source for TL-0048 (alongside existing WEB-EXT-352 UN News and WEB-EXT-353 EO 14203). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
