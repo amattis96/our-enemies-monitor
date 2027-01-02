@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-741",
+  "type": "external_reference",
+  "title": {
+    "it": "Tirana Times — Il premier Edi Rama accusa l'Iran di essere dietro le proteste di Tirana (2026)"
+  },
+  "publisher": "Tirana Times",
+  "files": [],
+  "urls": [
+    "https://www.tiranatimes.com/pm-rama-iran-is-behind-tirana-protests/"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.tiranatimes.com/pm-rama-iran-is-behind-tirana-protests/",
+      "acquired_on": "2027-01-02",
+      "sha256": "06c3315a8c214bd6833e8f8047d073dc8debd8359ac3d5ce8c34d68eb4bbf7ea",
+      "size_bytes": 293536,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Albanian English-language news report documenting Prime Minister Edi Rama's public accusations against Iran regarding the 2026 Tirana protests, reopened HTTP 200 on tiranatimes.com (distinct URL and size from WEB-EXT-157).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H22. Reopened HTTP 200 on 2027-01-02. Documents political accusation by the executive; not independent forensic corroboration."
+    ]
+  },
+  "provenance": []
+}
