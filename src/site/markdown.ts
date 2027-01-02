@@ -1,3 +1,4 @@
+import type { InvestigationUpdate } from "../editorial/investigation-updates.ts";
 import type {
   Entity,
   Event,
@@ -8,6 +9,7 @@ import type {
   Source,
 } from "../model/index.ts";
 import { REVIEW_STATUS_LABELS, releaseActors } from "./format.ts";
+import { updatesMarkdown } from "./investigation-updates.ts";
 import { eventPersonTexts, PERSON_NOTICE, personTexts, profileChecks } from "./person-notices.ts";
 import type { ReadModel } from "./read-model.ts";
 
@@ -203,7 +205,11 @@ export function entityMarkdown(entity: Entity, model: ReadModel): string {
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
-export function hypothesisMarkdown(hypothesis: Hypothesis, model: ReadModel): string {
+export function hypothesisMarkdown(
+  hypothesis: Hypothesis,
+  model: ReadModel,
+  updates: readonly InvestigationUpdate[] = [],
+): string {
   const publicSources = hypothesis.sources.filter((id) => model.source(id) !== undefined);
   const publicEvents = hypothesis.events.filter((id) => model.event(id) !== undefined);
 
@@ -243,6 +249,7 @@ export function hypothesisMarkdown(hypothesis: Hypothesis, model: ReadModel): st
     "",
     ...bilingualBlock("Current Limit", hypothesis.current_limit),
     ...bilingualBlock("Evidence Needed", hypothesis.evidence_needed),
+    ...updatesMarkdown(updates),
     ...sourcesSection(publicSources, model),
   ];
 

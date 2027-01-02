@@ -1,0 +1,134 @@
+---
+import {
+  type InvestigationUpdate,
+  statementsOf,
+} from "../../../src/editorial/investigation-updates.ts";
+import { actorLabel, type Language, parseActor } from "../../../src/model/index.ts";
+import { formatPartialDate } from "../../../src/site/format.ts";
+import { choose, ui } from "../../../src/site/i18n.ts";
+import { UPDATES_NOTICE } from "../../../src/site/investigation-updates.ts";
+import RecordTiles from "./RecordTiles.astro";
+import SourceRefs from "./SourceRefs.astro";
+import StatusLabel from "./StatusLabel.astro";
+
+/** Dated reviews of a hypothesis, newest first; nothing at all when none is public. */
+interface Props {
+  updates: InvestigationUpdate[];
+  lang: Language;
+  /** Events the page already lists on its own. */
+  listed: string[];
+}
+const { updates, lang, listed } = Astro.props;
+const c = (it: string, en: string) => choose(lang, it, en);
+const day = (date: string) => formatPartialDate(date, lang);
+const name = (actor: string) => {
+  const known = parseActor(actor);
+  return known ? actorLabel(known) : actor;
+};
+const otherEvents = (u: InvestigationUpdate) =>
+  [...new Set(statementsOf(u).flatMap((s) => s.events))].filter((id) => !listed.includes(id));
+const groups = (u: InvestigationUpdate) =>
+  [
+    { title: c("Nuove evidenze", "New evidence"), items: u.new_evidence },
+    { title: c("Elementi contrari", "Counterevidence"), items: u.counterevidence },
+  ].filter((g) => g.items.length > 0);
+---
+
+{
+  updates.length > 0 && (
+    <section aria-labelledby="investigation-updates">
+      <h2 class="section-title" id="investigation-updates">{c("Riesami investigativi", "Investigation updates")}</h2>
+      <p class="notice" data-caveat>{UPDATES_NOTICE[lang]}</p>
+      <ol class="updates">
+        {updates.map((u, i) => (
+          <li class="card">
+            <p class="kicker"><time datetime={u.date}>{day(u.date)}</time>{i === 0 && <>{" "}· {c("il più recente", "most recent")}</>}</p>
+            <div>
+              <h3>{c("Che cosa si sa a questa data", "What is known on this date")}</h3>
+              <p>{u.summary[lang]}</p>
+            </div>
+            {groups(u).map((group) => (
+              <div>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.items.map((s) => (
+                    <li>
+                      <p>{s.text[lang]}</p>
+                      <p class="refs"><span class="meta">{c("Fonti", "Sources")}</span> <SourceRefs ids={s.sources} lang={lang} /></p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div>
+              <h3>{c("Che cosa resta da dimostrare", "What remains to be proven")}</h3>
+              <ul>{u.limits.map((limit) => <li>{limit[lang]}</li>)}</ul>
+            </div>
+            {otherEvents(u).length > 0 && (
+              <div>
+                <h3>{c("Altri eventi citati", "Other events cited")}</h3>
+                <RecordTiles ids={otherEvents(u)} lang={lang} />
+              </div>
+            )}
+            <div class="labels">
+              <StatusLabel icon="st-pending" tone="caution">{c("Verifica IA senza revisione umana", "AI verification without human review")}</StatusLabel>
+              {lang === "en" && u.translation_status === "machine" && (
+                <StatusLabel icon="st-machine">{ui(lang).translationNotice}</StatusLabel>
+              )}
+            </div>
+            {u.verification && (
+              <p class="meta">
+                {c("Scritto da", "Written by")} {name(u.proposed_by)}. {c("Verificato da", "Verified by")} {name(u.verification.by)}, <time datetime={u.verification.on}>{day(u.verification.on)}</time>.
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .updates {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .updates > li {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-5);
+    overflow-wrap: anywhere;
+  }
+  .updates > li > :global(*) {
+    min-width: 0;
+    margin: 0;
+  }
+  h3 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-lg);
+  }
+  .updates p {
+    max-width: 48rem;
+    margin: 0;
+  }
+  ul {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 48rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .refs {
+    margin-top: var(--space-1);
+  }
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>
