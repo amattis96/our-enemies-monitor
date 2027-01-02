@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-721",
+  "type": "external_reference",
+  "title": {
+    "it": "Nature Communications — Eady et al., Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election (9 gennaio 2023)"
+  },
+  "publisher": "Nature Communications (Springer Nature)",
+  "files": [],
+  "urls": [
+    "https://www.nature.com/articles/s41467-022-35576-9"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.nature.com/articles/s41467-022-35576-9",
+      "acquired_on": "2027-01-02",
+      "sha256": "9acea5e0d0d233b697d0cfda2f765c1d67202820b58d9ca838e168073bf00631",
+      "size_bytes": 412089,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Peer-reviewed empirical study in Nature Communications (published 2023-01-09, DOI 10.1038/s41467-022-35576-9), reopened HTTP 200 on nature.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H13: quantifies real exposure vs volume (1% of users accounted for 70% of exposures; no evidence of meaningful relationship with attitude change, polarization or voting behavior). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
