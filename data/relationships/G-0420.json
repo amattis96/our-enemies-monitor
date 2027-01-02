@@ -15,20 +15,22 @@
   "events": [
     "TL-0066"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2024-11-17",
   "valid_to": null,
-  "primary_url": null,
+  "primary_url": "https://apnews.com/article/sweden-china-baltic-data-cables-ship-yipeng3-4c08673d8d106d7bf873f0bbe8400ec3",
   "caveat": {
     "it": "Dolo non provato",
     "en": "Intent not proven"
   },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-663"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: collegata fonte indipendente Associated Press (WEB-EXT-663) che riporta gli esiti fattuali dell'autorità svedese SHK (aprile 2025). Seconda fonte primaria (rapporto SHK su shk.se) non ancora recuperata con URL diretto verificabile; caveat esistente 'Dolo non provato' mantenuto intatto. valid_from fissato al 2024-11-17."
+    ],
     "translations": {
       "en": {
         "status": "machine",

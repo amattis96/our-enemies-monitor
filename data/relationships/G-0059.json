@@ -13,17 +13,22 @@
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
-  "valid_from": null,
-  "valid_from_absence": "not_stated_by_source",
+  "valid_from": "2022-09-08",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://home.treasury.gov/news/press-releases/jy0941",
+  "caveat": {
+    "it": "Ministero dell'Intelligence e della Sicurezza (MOIS) della Repubblica Islamica dell'Iran, designato dal Tesoro USA/OFAC (9 settembre 2022) e richiamato nella dichiarazione NATO sull'Albania (8 settembre 2022)."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-122",
+    "WEB-EXT-783"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte due fonti indipendenti: US Treasury OFAC JY0941 (WEB-EXT-122, Governo degli Stati Uniti) e NATO North Atlantic Council (WEB-EXT-783, HTTP 200). Aggiunto caveat e valid_from (2022-09-08)."
+    ]
   },
   "provenance": [
     {

@@ -13,20 +13,24 @@
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
-  "valid_from": null,
-  "valid_from_absence": "not_stated_by_source",
+  "valid_from": "2020-10-19",
   "valid_to": null,
-  "primary_url": null,
+  "primary_url": "https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and",
   "caveat": {
     "it": "Istituzione statale e apparato militare",
     "en": "State institution and military apparatus"
   },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-778",
+    "WEB-EXT-779",
+    "WEB-EXT-776"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte fonti primarie indipendenti US DOJ (WEB-EXT-778, HTTP 200), UK FCDO/NCSC (WEB-EXT-779, HTTP 200) e Regolamento UE 2020/1536 (WEB-EXT-776, HTTP 202 EUR-Lex bot challenge). valid_from fissato alla data di incriminazione DOJ (2020-10-19); l'ente GRU precede storicamente il 2020."
+    ],
     "translations": {
       "en": {
         "status": "machine",
