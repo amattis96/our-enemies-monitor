@@ -13,20 +13,23 @@
   "evidence_level": "E2",
   "evidence_status": "institutional_attribution",
   "events": [],
-  "valid_from": null,
-  "valid_from_absence": "not_stated_by_source",
+  "valid_from": "2020-10-22",
   "valid_to": null,
-  "primary_url": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R1536",
   "caveat": {
     "it": "APT28 attribuito a GRU da UE e governi",
     "en": "APT28 attributed to the GRU by the EU and governments"
   },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-776",
+    "WEB-EXT-119"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte fonti indipendenti UE (WEB-EXT-776, CELEX 32020R1536, HTTP 202 bot challenge) e Ministero Esteri francese (WEB-EXT-119, Governo della Francia). valid_from fissato al primo atto legale UE di attribuzione (2020-10-22)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

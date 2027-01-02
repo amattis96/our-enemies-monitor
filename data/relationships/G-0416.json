@@ -15,17 +15,21 @@
   "events": [
     "TL-0070"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2022",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://www.consilium.europa.eu/en/press/press-releases/2025/05/28/statement-by-the-high-representative-on-behalf-of-the-eu-on-malicious-cyber-behaviour-targeting-czechia/",
+  "caveat": {
+    "it": "Campagna di cyberspionaggio contro la rete non classificata del Ministero degli Esteri ceco (attiva almeno dal 2022), attribuita ad APT31 (legato al MSS cinese) dalle autorità ceche e condannata dall'UE il 28 maggio 2025."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-788"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunta dichiarazione Alto Rappresentante UE (WEB-EXT-788, HTTP 403 Consilium WAF). Seconda fonte indipendente primaria ceca (NÚKIB/MZV 2025-05-28) da recuperare con URL diretto verificabile prima di eventuale rilascio AI."
+    ]
   },
   "provenance": [
     {

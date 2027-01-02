@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-782",
+  "type": "external_reference",
+  "title": {
+    "it": "Consiglio dell'UE: sanzioni per il cyberattacco al Parlamento federale tedesco del 2015 (22 ottobre 2020)"
+  },
+  "publisher": "Council of the European Union",
+  "files": [],
+  "urls": [
+    "https://www.consilium.europa.eu/en/press/press-releases/2020/10/22/eu-imposes-sanctions-on-cyber-attackers-behind-cyber-attack-on-german-federal-parliament/"
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] HTTP 403 (Consilium WAF blocks automated requests). Companion press release for Council Implementing Regulation (EU) 2020/1536 (WEB-EXT-776); same owner group (Unione europea)."
+    ]
+  },
+  "provenance": []
+}

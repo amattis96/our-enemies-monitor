@@ -16,17 +16,23 @@
     "TL-0054",
     "TL-0070"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2024-03-25",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://www.justice.gov/archives/opa/pr/seven-hackers-associated-chinese-government-charged-computer-intrusions-targeting-perceived",
+  "caveat": {
+    "it": "Attribuzione istituzionale di APT31 al Ministero della Sicurezza dello Stato (MSS) cinese da parte del Dipartimento di Giustizia USA (25 marzo 2024), del governo britannico (25 marzo 2024) e della dichiarazione UE di solidarietà alla Repubblica Ceca (28 maggio 2025)."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-787",
+    "WEB-EXT-120",
+    "WEB-EXT-788"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte tre fonti di gruppi editoriali distinti: US DOJ (WEB-EXT-787, HTTP 200), UK Government (WEB-EXT-120) e Consiglio UE (WEB-EXT-788, HTTP 403 Consilium WAF). Aggiunto caveat e valid_from (2024-03-25)."
+    ]
   },
   "provenance": [
     {

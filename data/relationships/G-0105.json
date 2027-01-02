@@ -15,20 +15,24 @@
   "events": [
     "TL-0076"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2026-01-26",
   "valid_to": null,
-  "primary_url": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0261",
   "caveat": {
     "it": "2027 target futuro",
     "en": "2027 future target"
   },
   "sources": [
-    "S04"
+    "S04",
+    "WEB-EXT-792",
+    "WEB-EXT-538",
+    "WEB-EXT-125"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunto Regolamento (UE) 2026/261 (WEB-EXT-792, HTTP 202 EUR-Lex bot challenge) e schede DG Energy (WEB-EXT-538, WEB-EXT-125). ATTENZIONE INDIPENDENZA: tutte afferiscono al gruppo Unione europea. valid_from fissato all'adozione del regolamento vincolante (2026-01-26); il piano REPowerEU risale a maggio 2022."
+    ],
     "translations": {
       "en": {
         "status": "machine",
