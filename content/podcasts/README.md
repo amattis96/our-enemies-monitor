@@ -28,8 +28,8 @@ the frozen article text or its translation hashes.
 ## When the article changes
 
 `source_text` is the fingerprint of title, summary and body in the language given to
-the generator, the same as the `source_hash` (Italian) or `target_hash` (English) of
-the translation. A dossier adds its policy texts and verdicts. The state is worked out
+the generator. The summary counts as readers see it, without record codes in brackets,
+so the value can differ from the `source_hash` of the translation. A dossier adds its policy texts and verdicts. The state is worked out
 at every build, never stored:
 
 | State | When | On the site |
@@ -52,7 +52,7 @@ at every build, never stored:
 
 Both are `reconstructed` from the public history, on 2 January 2027:
 
-- **ART-0118** (`ad04e482a80ea0f8`): one Italian text was ever published (#322, merged on
+- **ART-0118** (`de2d1080ecd2dc23`): one Italian text was ever published (#322, merged on
   31 December 2026 at 08:04 UTC). The audio was made on 2 January 2027.
 - **POL-0001** (`bd3aeb753ca37c23`): the record already declared the version updated on
   1 January 2027. Only one published text has that date (#364, merged on 1 January at

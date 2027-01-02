@@ -7,6 +7,7 @@ import {
   type PodcastSourceText,
   type PodcastTextStatus,
 } from "../model/index.ts";
+import { plainSummary } from "../site/articles.ts";
 import { repoPath } from "./paths.ts";
 import { sourceHash, targetHash } from "./translations.ts";
 import type { Issue } from "./validate.ts";
@@ -19,8 +20,10 @@ import type { Issue } from "./validate.ts";
 export const PODCASTS_DIR = repoPath("content/podcasts");
 
 /**
- * Fingerprint of the article text in one language: the `source_hash` or `target_hash`
- * of its translation. A dossier adds its verdicts, which are codes and not texts.
+ * Fingerprint of the article text in one language, as readers see it. It works like
+ * the hashes of the translation, but on the plain summary: the file and the public
+ * article, which has lost the record codes there, must give the same value.
+ * A dossier adds its verdicts, which are codes and not texts.
  * Null when the article has no text in that language.
  */
 export function podcastTextHash(
@@ -28,7 +31,11 @@ export function podcastTextHash(
   lang: PodcastSourceText["lang"],
 ): string | null {
   if (body[lang] === undefined) return null;
-  const record = { title, summary, body, ...(policy && { policy }) };
+  const shown = {
+    it: plainSummary(summary.it),
+    ...(summary.en !== undefined && { en: plainSummary(summary.en) }),
+  };
+  const record = { title, summary: shown, body, ...(policy && { policy }) };
   const text = lang === "it" ? sourceHash(record) : targetHash(record);
   if (!policy) return text;
   const verdicts = policy.measures.map((m) => [m.verdict, (m.effects ?? []).map((e) => e.verdict)]);

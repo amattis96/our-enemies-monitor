@@ -5,12 +5,15 @@ import {
   readArticleFiles,
   validateArticleFiles,
 } from "../src/pipeline/articles.ts";
+import { readDataFiles } from "../src/pipeline/load.ts";
 import {
   podcastTextHash,
   podcastTextStatus,
   readPodcastFiles,
   validatePodcastFiles,
 } from "../src/pipeline/podcasts.ts";
+import { validateDataFiles } from "../src/pipeline/validate.ts";
+import { publishedArticles } from "../src/site/articles.ts";
 import { articleJsonLd } from "../src/site/jsonld.ts";
 import { buildArticlesIndex } from "../src/site/packages.ts";
 import {
@@ -23,6 +26,7 @@ import {
   podcastMinutes,
   splitPodcasts,
 } from "../src/site/podcasts.ts";
+import { publishedDataset } from "../src/site/publication.ts";
 
 const sampleArticle: Article = {
   id: "POL-0001",
@@ -191,6 +195,19 @@ describe("text version of an episode", () => {
     expect(podcastTextStatus(made("en"), translation)).toBe("outdated");
     expect(podcastTextStatus(made("en"), edit({ body: { it: body.it } }))).toBe("outdated");
   });
+
+  // The site removes record codes from summaries: ART-0118 was suspended by mistake for this.
+  it("gives the file and the public article the same fingerprint", () => {
+    const { dataset } = validateDataFiles(readDataFiles());
+    const { articles } = validateArticleFiles(readArticleFiles(), dataset);
+    const shown = publishedArticles(articles, publishedDataset(dataset));
+    expect(shown.length).toBeGreaterThan(0);
+    for (const article of shown) {
+      const file = articles.find(({ id }) => id === article.id) as Article;
+      for (const lang of ["it", "en"] as const)
+        expect(podcastTextHash(article, lang), article.id).toBe(podcastTextHash(file, lang));
+    }
+  }, 30_000);
 
   it("does not count a new date alone as a new text", () => {
     expect(podcastTextStatus(made("it"), edit({ updated: "2027-02-01" }))).toBe("current");

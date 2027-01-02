@@ -15,11 +15,17 @@
     "en": "No charges or convictions appear in the corpus"
   },
   "sources": [
-    "WEB-EXT-004"
+    "WEB-EXT-004",
+    "WEB-EXT-026",
+    "WEB-EXT-027",
+    "WEB-EXT-563",
+    "WEB-EXT-564"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found 1 source card (WEB-EXT-004), flagged in publishers.v1.json reprise_of as Reuters / polizia UK institutional release coverage. Added WEB-EXT-563 (Counter Terrorism Policing UK primary statement), WEB-EXT-027 (CPS UK), WEB-EXT-026 (Associated Press), and WEB-EXT-564 (CBS News). True independent groups: 3+ (UK authorities, AP, CBS News/Skydance)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
