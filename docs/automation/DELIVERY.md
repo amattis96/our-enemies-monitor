@@ -4,7 +4,7 @@
 
 - A missing work order is an infrastructure incident from 03:00 Rome time. Ready or partial work has until local midnight. A day without completed research becomes a gap. Missing PRs on completed positive orders remain actionable. Archive activity is a separate observation. Negative research needs a dated receipt with window, sources and dedup, pending review.
 - Delivery checks the earliest pending sidecar. A missing branch triggers staging. A PR requires an exact staging manifest, parent, successful attempt, candidate additions and only the [edits described below](#edits-of-existing-records-27-december-2026). The isolated writer rechecks current main, ref and PR races. Only the existing AUTOMERGE_TOKEN can open the PR through this path. If unavailable, report the writer incident. No approval or merge. A lost response is reconciled by head. A closed PR is never reopened.
-- B checks persistent packets and reports missing branches, language files or PRs. C reviews the specific HEAD. At 72 hours unresolved pending work becomes stuck. No fixture PR counts as delivery.
+- B checks persistent packets and reports missing branches, language files or PRs. C reviews the specific HEAD. At 72 hours unresolved pending work becomes stuck, except an [evidence wait](#evidence-waits-2-january-2027). No fixture PR counts as delivery.
 - Only the failed deployment job on current main is retried in place, at most three times. Failed checks are never bypassed. Staging and PR actions reserve attempts with delays of 30, 60 and 120 minutes, with a maximum of three reservations per key. A process killed after a reservation cannot cause an immediate duplicate. A successful repair is confirmed by the next scan.
 - Proof compares live bytes with a main CI artifact, including each language route, the timeline, exports, registry and public EXT packages. A missing or expired artifact fails closed. Missing main CI or proof requests a fresh CI dispatch with bounded retries. A withheld candidate is reported separately. A digest mismatch is retried by observation only, never by remerging. Stored outcomes are operational, not human verification.
 - Run `python3 -m unittest discover -s ops` and `actionlint .github/workflows/delivery.yml`. CI also tests receipts against the real build. To roll back, disable the supervisor schedule and revert its PR, retaining queue history. Existing merge and publication gates stay in force.
@@ -13,7 +13,7 @@ A GitHub schedule can be delayed. No mechanism here can execute ChatGPT itself, 
 
 The read-only scanner uploads a plan. The isolated checkpoint job writes only the fixed queue path before dispatch. A distinct outcome job alerts on new or changed failures. The PR writer never checks out code. A declared merged pair missing from the build fails even if the remaining live hashes match.
 
-[Current tasks](TASKS.md) and [acquisition contract](ACQUISITION.md) govern delivery. A moving main defers a stale scan. Only Delivery refresh before review and auto-merge after handoff synchronize branches. Use expected HEAD and restrict source refresh to two matching new files. See [refresh](RECOVERY_2026-12-20.md).
+[Current tasks](TASKS.md) and [acquisition contract](ACQUISITION.md) govern delivery. A moving main defers a stale scan. Delivery refreshes source, article and ingest branches before review, auto-merge refreshes any branch after the handoff, and nothing else synchronizes them. Use expected HEAD and restrict source refresh to two matching new files. See [refresh](RECOVERY_2026-12-20.md).
 
 Queue severity is ok, pending or failed. Review backlog, a reserved retry, waiting for another source, historical B1 gaps and backoff are pending. A missing due artifact, malformed receipt, live mismatch or exhausted retry remains a failure. One bot issue tracks failures, overdue reviews and unavailable, unknown or expiring writer credentials (14 days). Header absence is unknown. Never store credentials or headers. The issue closes when clear.
 
@@ -49,7 +49,20 @@ Delivery also scans after successful Stage deterministic OSINT ingest on the cur
 
 ### Event review refresh, 21 December 2026
 
-PR #113 exposed a wait cycle when C-EXT required a fresh base before the merge gate could refresh the branch. Delivery may now request a native branch update before review for agent/publish-EXT-NNN above 034, with only the matching modified event and identical event blob at merge base and scanned main. A changed event requires reconciliation. Fresh CI and a separate C-EXT verdict remain mandatory. No schedule or prompt changes.
+PR #113 exposed a wait cycle when C-EXT required a fresh base before the merge gate could refresh the branch. Delivery checks every open agent/publish-EXT-NNN PR but never updates its branch: it records how far the PR is behind main and fails when the event changed on main, because a changed event requires reconciliation. Auto-merge alone refreshes a reviewed event branch, after a valid handoff. Fresh CI and a separate C-EXT verdict remain mandatory. No schedule or prompt changes.
+
+### Evidence waits, 2 January 2027
+
+An evidence block of an event release can last longer than 72 hours without anyone being late, so the age of the PR alone is not an alarm. Delivery uses the classification of `ops/readiness.py`:
+
+| State of an open agent/publish-EXT-NNN PR | Queue row | Clock of the 72 hours |
+| --- | --- | --- |
+| `blocked_evidence`, record and sources unchanged on main, less than 7 days since the last verdict, required checks not failed on the exact HEAD | `evidence_wait`, pending, with `recheck_from` | stopped |
+| The same block after the 7 days | ordinary | starts at `recheck_from`: the examination is missing |
+| The record, a source or the proposal changed, or a later verdict replaced the block | ordinary | starts at the scan that saw the block end |
+| Human or technical block, failed or missing check, event changed on main, unreadable or unknown state | ordinary | creation of the PR |
+
+The block stays in the queue and in the report. Nothing is merged, closed or examined more often.
 
 ## Single-step workers, 21 December 2026
 
