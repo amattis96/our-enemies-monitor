@@ -2,21 +2,21 @@
   "id": "WEB-EXT-602",
   "type": "external_reference",
   "title": {
-    "it": "Eurostat — EU imports of energy products: latest developments (quote extra-UE 2025 per gas in condotta e LNG)"
+    "it": "Eurostat — EU imports of energy products decreased again in 2025 (25 marzo 2026)"
   },
   "publisher": "Eurostat (European Commission)",
   "files": [],
   "urls": [
-    "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=EU_imports_of_energy_products_-_latest_developments",
-    "https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_gasm/default/table"
+    "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260325-3"
   ],
   "cited_in": [],
   "origin_type": "official_statement",
-  "genealogy_basis": "Official Eurostat Statistics Explained release and dataset nrg_ti_gasm covering 2025 extra-EU gas imports by partner: gaseous state (NO 52.1%, DZ 17.4%, RU 10.4%) and LNG (US 56.0%, RU 13.9%, QA 8.9%).",
+  "genealogy_basis": "Eurostat release of 25 March 2026 on extra-EU imports of energy products in 2025. Liquefied natural gas (customs code 27111100): US 56.0%, Russia 13.9%, Qatar 8.9%.",
   "review": {
     "status": "needs_review",
     "notes": [
-      "[W2 Desk 1] No SHA-256 receipt recorded because Eurostat Statistics Explained / Data Browser return minimal JS app shells over raw curl (5.8 KB / 8.7 KB). Values verified via search snippets against official ec.europa.eu/eurostat pages on 2027-01-02."
+      "[W2 Desk 1] No SHA-256 receipt recorded because Eurostat Statistics Explained / Data Browser return minimal JS app shells over raw curl (5.8 KB / 8.7 KB). Values verified via search snippets against official ec.europa.eu/eurostat pages on 2027-01-02.",
+      "[Task C review 2027-01-02] Address replaced: the release gives the shares and was opened on 2027-01-02. Statistics Explained is down until 4 January 2027 and the dataset nrg_ti_gasm gives different shares."
     ]
   },
   "provenance": []

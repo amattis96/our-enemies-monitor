@@ -15,7 +15,8 @@
   "review": {
     "status": "needs_review",
     "notes": [
-      "[W2 Desk 1] No SHA-256 receipt recorded (ieefa.org returns HTTP 403 to automated curl). Figures verified via indexed ieefa.org excerpts on 2027-01-02. Note perimeter difference: IEEFA European LNG Tracker covers Europe (including UK) in several country metrics, whereas Eurostat covers EU-27."
+      "[W2 Desk 1] No SHA-256 receipt recorded (ieefa.org returns HTTP 403 to automated curl). Figures verified via indexed ieefa.org excerpts on 2027-01-02. Note perimeter difference: IEEFA European LNG Tracker covers Europe (including UK) in several country metrics, whereas Eurostat covers EU-27.",
+      "[Task C review 2027-01-02] Page opened: Europe is EU-27, United Kingdom, Norway and Türkiye. 58% in 2025, 63% in Q1 2026, two thirds forecast for 2026."
     ]
   },
   "provenance": []

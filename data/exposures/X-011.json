@@ -33,12 +33,12 @@
     }
   ],
   "scope": {
-    "it": "Quota del gas russo (pipeline + LNG) sul consumo/domanda interna di gas UE-27 (non sulle importazioni): nel 2021 ~155 bcm su ~413 bcm (~37,5% della domanda; ~45% delle importazioni); nel 2025 ~36,0 bcm su ~339 bcm (~10,6% della domanda; ~12,5% di 289 bcm di importazioni totali). Dal 1° gennaio 2027 vietato il LNG russo a lungo termine ai sensi del Reg. (UE) 2026/261.",
-    "en": "Share of Russian gas (pipeline + LNG) in EU-27 domestic gas consumption/demand (not imports): in 2021 ~155 bcm out of ~413 bcm (~37.5% of demand; ~45% of imports); in 2025 ~36.0 bcm out of ~339 bcm (~10.6% of demand; ~12.5% of 289 bcm total imports). From 1 January 2027, long-term Russian LNG imports are banned under Reg. (EU) 2026/261."
+    "it": "Quota del gas russo (gasdotto e GNL) sul consumo di gas UE-27, non sulle importazioni. Nel 2025: 36 bcm su 339 bcm di consumo (circa 10,6%), pari a circa il 12,5% dei 289 bcm importati.",
+    "en": "Share of Russian gas (pipeline and LNG) in EU-27 gas consumption, not in imports. In 2025: 36 bcm out of 339 bcm consumed (about 10.6%), equal to about 12.5% of the 289 bcm imported."
   },
   "consequence": {
-    "it": "De-risking strutturale dalla Russia (calo della domanda UE -17,9% tra 2021 e 2025 e divieto legale Reg. (UE) 2026/261: LNG breve termine dal 25 aprile 2026, gasdotto breve termine dal 17 giugno 2026, LNG lungo termine dal 1° gennaio 2027, gasdotto lungo termine previsto 30 settembre/1° novembre 2027), accompagnato da nuova esposizione al mercato LNG globale.",
-    "en": "Structural de-risking from Russia (EU demand down -17.9% between 2021 and 2025 and binding ban under Reg. (EU) 2026/261: short-term LNG from 25 April 2026, short-term pipeline gas from 17 June 2026, long-term LNG from 1 January 2027, long-term pipeline gas scheduled for 30 September/1 November 2027), accompanied by new exposure to the global LNG market."
+    "it": "Minore dipendenza dalla Russia e nuova esposizione al mercato globale del GNL. Il Reg. (UE) 2026/261 vieta gradualmente il gas russo: contratti a breve termine dal 25 aprile 2026 (GNL) e dal 17 giugno 2026 (gasdotto), a lungo termine dal 1° gennaio 2027 (GNL) e dal 30 settembre 2027, o al più tardi dal 1° novembre 2027 (gasdotto).",
+    "en": "Lower dependence on Russia and new exposure to the global LNG market. Reg. (EU) 2026/261 phases out Russian gas: short-term contracts from 25 April 2026 (LNG) and 17 June 2026 (pipeline), long-term contracts from 1 January 2027 (LNG) and from 30 September 2027, or 1 November 2027 at the latest (pipeline)."
   },
   "status": "observed",
   "group": {
@@ -57,13 +57,14 @@
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "[W2 Desk 1, 2027-01-02] Distinzione metodologica domanda vs importazioni e pipeline vs LNG (dati primari al 2 gennaio 2027, coordinato con H16 / PR #381 senza modificare H16.json): (1) Domanda/consumo interno UE-27: ~413 bcm nel 2021 → ~339 bcm nel 2025 (-17,9%, DG Energy WEB-EXT-607). (2) Importazioni totali UE-27 nel 2025: 289 bcm (Consilium/DG Energy WEB-EXT-603, WEB-EXT-607). (3) Gas russo (pipeline + LNG): ~155 bcm nel 2021 (~37,5% della domanda ~413 bcm) → ~36,0 bcm nel 2025 (~10,6% della domanda ~339 bcm; 12,46% delle importazioni totali 289 bcm). (4) Disaggregazione Eurostat 2025 per modalità (WEB-EXT-602): quota russa del gas in condotta extra-UE = 10,4%; quota russa del LNG extra-UE = 13,9%. (5) Quadro normativo vincolante Reg. (UE) 2026/261 (adottato 2026-01-26, GU 2026-02-02, in vigore 2026-02-03, WEB-EXT-601): stop LNG breve termine 2026-04-25; stop pipeline breve termine 2026-06-17; stop LNG lungo termine 2027-01-01 (in vigore alla data odierna); stop pipeline lungo termine previsto 2027-09-30 / 2027-11-01. I valori principali in measures restano invariati (serie storica 2021 vs 2025 sulla domanda UE, gruppo before_after eu_gas); per la concentrazione per fornitore si vedano X-015 e X-016."
+      "[W2 Desk 1, 2027-01-02] Distinzione metodologica domanda vs importazioni e pipeline vs LNG (dati primari al 2 gennaio 2027, coordinato con H16 / PR #381 senza modificare H16.json): (1) Domanda/consumo interno UE-27: ~413 bcm nel 2021 → ~339 bcm nel 2025 (-17,9%, DG Energy WEB-EXT-607). (2) Importazioni totali UE-27 nel 2025: 289 bcm (Consilium/DG Energy WEB-EXT-603, WEB-EXT-607). (3) Gas russo (pipeline + LNG): ~155 bcm nel 2021 (~37,5% della domanda ~413 bcm) → ~36,0 bcm nel 2025 (~10,6% della domanda ~339 bcm; 12,46% delle importazioni totali 289 bcm). (4) Disaggregazione Eurostat 2025 per modalità (WEB-EXT-602): quota russa del gas in condotta extra-UE = 10,4%; quota russa del LNG extra-UE = 13,9%. (5) Quadro normativo vincolante Reg. (UE) 2026/261 (adottato 2026-01-26, GU 2026-02-02, in vigore 2026-02-03, WEB-EXT-601): stop LNG breve termine 2026-04-25; stop pipeline breve termine 2026-06-17; stop LNG lungo termine 2027-01-01 (in vigore alla data odierna); stop pipeline lungo termine previsto 2027-09-30 / 2027-11-01. I valori principali in measures restano invariati (serie storica 2021 vs 2025 sulla domanda UE, gruppo before_after eu_gas); per la concentrazione per fornitore si vedano X-015 e X-016.",
+      "[Task C review 2027-01-02] Scope and consequence shortened to what the cited sources state: consumption, imports and Russian volume of 2025 (WEB-EXT-607), dates of the act (WEB-EXT-601). The 2021 volumes stay only in the earlier note: no cited source gives them."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "569359d68d0702c6",
-        "target_hash": "9c47eca52a12a65b"
+        "source_hash": "fa2e6083635740e6",
+        "target_hash": "fe9afc1254cac580"
       }
     }
   },

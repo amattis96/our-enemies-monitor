@@ -33,12 +33,12 @@
     }
   ],
   "scope": {
-    "it": "Quota del gas naturale liquefatto (LNG) sul totale delle importazioni di gas naturale UE-27 (mix forniture esterne, non domanda interna): nel 2025 quota trimestrale LNG ~45%-46% su 289 bcm di importazioni totali (DG Energy). Non confondere con la quota USA sul solo LNG (56,0% Eurostat 2025; 63% IEEFA T1 2026).",
-    "en": "Share of liquefied natural gas (LNG) in total EU-27 natural gas imports (external supply mix, not domestic demand): in 2025 quarterly LNG share was ~45%-46% of 289 bcm total imports (DG Energy). Not to be confused with the US share of LNG alone (56.0% Eurostat 2025; 63% IEEFA Q1 2026)."
+    "it": "Quota del gas naturale liquefatto (GNL) sulle importazioni di gas UE-27, non sulla domanda interna: 131 bcm su 289 bcm nel 2025 (45%). Diversa dalla quota degli Stati Uniti sul solo GNL.",
+    "en": "Share of liquefied natural gas (LNG) in EU-27 gas imports, not in domestic demand: 131 bcm out of 289 bcm in 2025 (45%). Different from the United States share of LNG alone."
   },
   "consequence": {
-    "it": "Nuova dipendenza strutturale da prezzi spot globali (TTF/JKM), rotte marittime e colli di bottiglia: nel 2026 la chiusura de facto dello Stretto di Hormuz (marzo-giugno 2026, IEA) ha bloccato quasi il 20% del LNG globale (-35 bcm YoY da Qatar ed EAU), spostando ulteriormente la quota europea verso il LNG USA (63% nel T1 2026 secondo IEEFA).",
-    "en": "New structural dependence on global spot prices (TTF/JKM), maritime routes and chokepoints: in 2026 the de facto closure of the Strait of Hormuz (March-June 2026, IEA) disrupted nearly 20% of global LNG supply (-35 bcm YoY from Qatar and UAE), shifting the European share further towards US LNG (63% in Q1 2026 according to IEEFA)."
+    "it": "Nuova dipendenza da prezzi e trasporto globale. Nel 2026 la chiusura di fatto dello Stretto di Hormuz ha colpito quasi il 20% dell'offerta mondiale di GNL, con circa 35 bcm persi fra marzo e giugno (IEA).",
+    "en": "New dependence on global prices and transport. In 2026 the de facto closure of the Strait of Hormuz hit almost 20% of global LNG supply, with about 35 bcm lost between March and June (IEA)."
   },
   "status": "observed",
   "group": {
@@ -57,13 +57,14 @@
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "[W2 Desk 1, 2027-01-02] Verifica primaria e aggiornamento contestuale al 2 gennaio 2027 (coordinato con H16 / PR #381 senza modificare H16.json): (1) Denominatore e modalità: le misure in X-012 si riferiscono alla quota di LNG sulle importazioni/offerte di gas UE-27 (non al consumo interno totale). Nel 2025 DG Energy (WEB-EXT-607) riporta una quota LNG trimestrale attorno al 45%-46% su 289 bcm di importazioni totali UE-27. (2) Shock Stretto di Hormuz 2026 (IEA Gas Market Report Q2/Q3-2026, WEB-EXT-605): la chiusura de facto da inizio marzo 2026 ha interrotto flussi pari a quasi il 20% dell'offerta globale di LNG, con un calo di 35 bcm YoY dei carichi di Qatar ed EAU tra marzo e giugno 2026 (~3/4 compensato da produttori extra-Golfo, soprattutto Nord America). (3) Concentrazione sul lato USA (IEEFA WEB-EXT-606 vs Eurostat WEB-EXT-602): quota USA sul LNG UE-27 = 56,0% nel 2025 (Eurostat; IEEFA Europa ~58%); salita al 63% osservato nel T1 2026 (+7,0 pp vs Eurostat 2025, con differenza di perimetro UE-27 vs Europa incluso UK) e prevista ~66% FY 2026 (IEEFA). (4) Divieto Reg. (UE) 2026/261 (WEB-EXT-601): stop LNG russo breve termine dal 2026-04-25 e lungo termine dal 2027-01-01. I valori principali in measures restano invariati (serie storica before_after eu_gas); per HHI/CR3 dettagliati su import totali e LNG si vedano X-015 e X-016."
+      "[W2 Desk 1, 2027-01-02] Verifica primaria e aggiornamento contestuale al 2 gennaio 2027 (coordinato con H16 / PR #381 senza modificare H16.json): (1) Denominatore e modalità: le misure in X-012 si riferiscono alla quota di LNG sulle importazioni/offerte di gas UE-27 (non al consumo interno totale). Nel 2025 DG Energy (WEB-EXT-607) riporta una quota LNG trimestrale attorno al 45%-46% su 289 bcm di importazioni totali UE-27. (2) Shock Stretto di Hormuz 2026 (IEA Gas Market Report Q2/Q3-2026, WEB-EXT-605): la chiusura de facto da inizio marzo 2026 ha interrotto flussi pari a quasi il 20% dell'offerta globale di LNG, con un calo di 35 bcm YoY dei carichi di Qatar ed EAU tra marzo e giugno 2026 (~3/4 compensato da produttori extra-Golfo, soprattutto Nord America). (3) Concentrazione sul lato USA (IEEFA WEB-EXT-606 vs Eurostat WEB-EXT-602): quota USA sul LNG UE-27 = 56,0% nel 2025 (Eurostat; IEEFA Europa ~58%); salita al 63% osservato nel T1 2026 (+7,0 pp vs Eurostat 2025, con differenza di perimetro UE-27 vs Europa incluso UK) e prevista ~66% FY 2026 (IEEFA). (4) Divieto Reg. (UE) 2026/261 (WEB-EXT-601): stop LNG russo breve termine dal 2026-04-25 e lungo termine dal 2027-01-01. I valori principali in measures restano invariati (serie storica before_after eu_gas); per HHI/CR3 dettagliati su import totali e LNG si vedano X-015 e X-016.",
+      "[Task C review 2027-01-02] LNG share restated with the annual volumes of WEB-EXT-607. Europe in WEB-EXT-606 means EU-27, United Kingdom, Norway and Türkiye, so its 63% is not an EU-27 share and left the public text."
     ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "9cbc7aea76876b22",
-        "target_hash": "93d86555d7dde831"
+        "source_hash": "6bc50a92078555ef",
+        "target_hash": "d889edff077c823d"
       }
     }
   },
