@@ -26,12 +26,18 @@
     "S00",
     "S02",
     "S03",
-    "S09"
+    "S09",
+    "WEB-EXT-736",
+    "WEB-EXT-737",
+    "WEB-EXT-738",
+    "WEB-EXT-739",
+    "WEB-EXT-740"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: new crises and intimidation do not demonstrate foreign direction of the 2026 European protests. Unchanged."
+      "Fonte_09 §7: new crises and intimidation do not demonstrate foreign direction of the 2026 European protests. Unchanged.",
+      "Re-examination 2027-01-02 [C2 W1 Desk 3, B05]: (1) Latest corpus evidence: TL-0124 (updated 2026-12-25 via WEB-EXT-158) covers autumn protests across 6+ countries culminating in 20 Nov 2026 protests in 25 European countries; TL-0143 (WEB-EXT-433/434/435) records French 17 Oct 2026 mobilization with opportunistic, low-reach foreign amplification and no pre-event foreign direction. (2) New developments & chronology separation: (a) Domestic origin: TL-0122 (Eurostat Sept 2026 inflation 3.8%, energy +18.9%), Civic Space Watch (WEB-EXT-737), and Skonto Tev (WEB-EXT-738) document distinct domestic economic/housing/education grievances and cross-border trade-union/youth coalitions culminating on 20 Nov 2026; (b) External amplification: Social Media Transparency Observatory summary of Alliance4Europe's EU Unrest Report (Oct–Nov 2026, WEB-EXT-736) documents post-emergence pro-Kremlin amplification (Doppelganger-attributed bot messages linking unrest to Ukraine aid; Pravda network cross-posting) and international far-right reframing, while The National (2026-12-02, WEB-EXT-739) examines claims of Iran-linked bot amplification; (c) Financing: no documented foreign financing of the domestic protest coalitions. (3) Favorable evidence for opportunistic amplification: Alliance4Europe analysis of ~550k posts separates organic domestic mobilization from coordinated foreign narrative hijacking; EU plans for a Centre for Democratic Resilience (WEB-EXT-740) reflect broader institutional FIMI monitoring. (4) Contrary / alternative explanations: no evidence that Russia or Iran created, funded, or commanded the protests; organic economic contagion, emulation across European youth/union networks (ES, PT, IT, BE, FR), and domestic social-media virality explain the cross-border wave without external command. (5) Linkable published events (kept in notes rather than `events` because test/publication.test.ts:233 asserts that H15.events matches its original baseline timeline_ids under B05 projection): TL-0121, TL-0122, TL-0125, TL-0126, TL-0127, TL-0128. (6) Open limits & verification gaps: alliance4europe.eu primary report URL returned an anti-bot JS challenge (4292B) on 2027-01-02 (summary cited via WEB-EXT-736); platform-level transparency datasets, first-account timelines outside France (IT, ES, PT, BE, AL), and independent audits of alleged Iranian bot reach remain unavailable. Hypothesis remains open_unproven."
     ],
     "translations": {
       "en": {

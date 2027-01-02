@@ -235,7 +235,7 @@ class Supervisor:
                 row["status"] = "stuck"
                 if name not in self.errors:
                     self.errors.append(name)
-            row["severity"] = ("failed" if name in self.errors or row["status"] == "INVALID" else "pending" if waiting else "gap" if row["status"] == "gap" else "ok")
+            row["severity"] = ("failed" if name in self.errors or row["status"] == "INVALID" else "pending" if waiting or row["status"] == "evidence_wait" else "gap" if row["status"] == "gap" else "ok")
 
     def save(self):
         self.classify()
@@ -287,7 +287,7 @@ class Supervisor:
                     self.retiring = True
 
     def read_releases(self):
-        """Open release and correction PRs for the report only. A failed read never stops the scan."""
+        """Open release and correction PRs, for the report and the review clock. A failed read never stops the scan."""
         def found(pr):
             if readiness.PR.fullmatch(pr["head"]["ref"]):
                 return readiness.release(pr, list(pages(f"issues/{pr['number']}/comments")), read)
@@ -313,8 +313,7 @@ class Supervisor:
             raise ValueError(f"empty PR #{n}")
         key = f"sync:{n}:{self.base}:{tip}"
         self.record(key, "behind", False, pr=n, head=tip, behind=diff["behind_by"])
-        if (n != 64 and not any(l["name"] == "automerge:hold" for l in pr["labels"])
-                and not getattr(self, "updating", False)):
+        if n != 64 and not any(l["name"] == "automerge:hold" for l in pr["labels"]):
             files = list(pages(f"pulls/{n}/files"))
             if not sync_allowed(ref, files):
                 raise ValueError(f"unsafe sync #{n}")
@@ -330,6 +329,9 @@ class Supervisor:
                 original = read(path, diff["merge_base_commit"]["sha"])[1]
                 if not original or original != read(path, self.base)[1]:
                     raise ValueError(f"record changed on main #{n}")
+            if getattr(self, "updating", False):
+                # One refresh per scan. The checks above never wait for it, or their alarm would come and go.
+                return "behind"
             state = self.old.get(key, {}).copy()
             status = reserve(state, self.now)
             self.rows[key].update(state)
@@ -537,11 +539,50 @@ class Supervisor:
             if v:
                 self.record("pr:" + str(pr["number"]), "blocked_review", **v)
                 continue
-            late = (NOW - created).total_seconds() >= 72 * 3600
+            n, key = pr["number"], "pr:" + str(pr["number"])
             if not pr.get("draft") and re.fullmatch(r"agent/publish-EXT-\d{3}|research/(article-ART-\d{4}|fonte-\d{2,3}-\d{4}-\d\d-\d\d)", ref):
-                self.guard("base:" + str(pr["number"]), lambda: self.check_base(pr))
-            self.record("pr:" + str(pr["number"]), "overdue" if late else "review_or_merge",
-                        False, head=pr["head"]["sha"], since=int(created.timestamp()))
+                self.guard("base:" + str(n), lambda: self.check_base(pr))
+            since = int(created.timestamp())
+            wait = None if pr.get("draft") else self.evidence_wait(pr)
+            if wait and wait["active"]:
+                # Nobody is late: the block holds until new evidence or the date of the next examination.
+                for sync in [k for k in self.rows if k.startswith(f"sync:{n}:")]:
+                    del self.rows[sync]
+                self.record(key, "evidence_wait", head=pr["head"]["sha"], since=wait["since"],
+                            recheck_from=dt.datetime.fromtimestamp(wait["due"], dt.timezone.utc).date().isoformat())
+                continue
+            if wait and wait["due"]:
+                since = max(since, wait["due"])
+            elif wait and wait["lapsed"]:
+                # The time spent waiting for evidence is not a delay: count from the scan that saw the block end.
+                old = self.old.get(key, {})
+                since = self.now if old.get("status") == "evidence_wait" else max(since, old.get("since", 0))
+            self.record(key, "overdue" if self.now - since >= 72 * 3600 else "review_or_merge",
+                        False, head=pr["head"]["sha"], since=since)
+
+    def evidence_wait(self, pr):
+        """The evidence block of a release PR, or None when the ordinary clock applies.
+
+        None also when the releases could not be read, a required check is missing or failed, or anything raises.
+        """
+        row = next((r for r in getattr(self, "releases", None) or []
+                    if r["pr"] == pr["number"] and r["kind"] == "publish"), None)
+        if not row or self.rows.get("base:" + str(pr["number"])):
+            return None
+        try:
+            wait = readiness.evidence_wait(self.root, row, self.now)
+            if wait["due"] is None:
+                return wait
+            runs = api(f"commits/{pr['head']['sha']}/check-runs?per_page=100")["check_runs"]
+            for name in ("check", "evidence-diff"):
+                last = max((c for c in runs if c["name"] == name and c["app"]["slug"] == "github-actions"),
+                           key=lambda c: c["id"])
+                if last["status"] == "completed" and last["conclusion"] != "success":
+                    return None
+            return wait
+        except Exception as exc:
+            print("Evidence wait unavailable", pr["number"], type(exc).__name__)
+            return None
 
     def deployment(self):
         runs = api("actions/workflows/ci.yml/runs?branch=main&head_sha=" + self.base)["workflow_runs"]
@@ -583,6 +624,7 @@ class Supervisor:
 
     def execute(self):
         self.inspect_queue()
+        self.read_releases()
         for key, action in [("ingest", self.ingest), ("acquisition", self.acquisition), ("editorial", self.editorial),
                             ("review", self.review), ("deploy", self.deployment)]:
             self.guard(key, action)
@@ -592,7 +634,6 @@ class Supervisor:
         for key in self.old.keys() - self.rows.keys():
             if key.startswith(("sync:", "base:")) or (key.startswith(("ingest:", "deploy:", "proof:")) and self.base not in key):
                 self.record(key, "superseded")
-        self.read_releases()
         if api("commits/main")["sha"] != self.base:
             raise MainMoved()
         self.save()

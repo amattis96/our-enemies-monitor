@@ -168,6 +168,19 @@ class Acquisition(unittest.TestCase):
             self.assertTrue(api.call_args.args[0].endswith("?ref=" + self.sha))
             read.assert_called_once_with(a.ROOT + "Fonte_26.proposals.json", self.sha)
 
+    def test_a_historical_recovery_never_moves_the_dates_back(self):
+        """Fonte_54 covers 2007 to 2025 and stopped every precheck and packet on 2 January 2027."""
+        recovery = dict(coverage=dict(start="2007-01-01", end="2025-12-31"), exhaustive_cutoff="2026-12-29")
+        archive = {53: dict(coverage=dict(start="2026-12-23", end="2027-01-01"), exhaustive_cutoff="2026-12-29"),
+                   54: recovery, 55: recovery}
+        with patch("acquisition.api", return_value=[dict(name=f"Fonte_{n}.proposals.json") for n in archive]), patch(
+                "acquisition.read", side_effect=lambda path, sha: (json.dumps(dict(
+                    source=archive[int(path.split("_")[1].split(".")[0])])).encode(), "f")):
+            self.assertEqual(a.archive_baseline(self.sha), (55, "2027-01-01", "2026-12-29"))
+            archive[53] = recovery
+            with self.assertRaisesRegex(ValueError, "no current source"):
+                a.archive_baseline(self.sha)
+
     def writer(self, start, end, previous_end):
         """Run the writer up to the branch check, against the baseline of current main."""
         packet = dict(self.packet, window=dict(start=start, end=end), cutoff="1999-01-01", previous_end="2099-01-01")

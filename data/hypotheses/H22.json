@@ -17,17 +17,25 @@
     "en": "Local court records, EEAS FIMI reports, expert-report communications"
   },
   "events": [
-    "TL-0121"
+    "TL-0121",
+    "TL-0040"
   ],
   "external_url": null,
   "status": "open_unproven",
   "sources": [
     "S00",
-    "S02"
+    "S02",
+    "WEB-EXT-741",
+    "WEB-EXT-742",
+    "WEB-EXT-743",
+    "WEB-EXT-744",
+    "WEB-EXT-745"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "Re-examination 2027-01-02 [C2 W1 Desk 3, B05]: (1) Latest corpus evidence: TL-0121 (corrected 2026-12-25 via WEB-EXT-157) places the Albanian protests from at least June 2026 (not September) and records PM Edi Rama's accusations of Russian/Iranian interference as uncorroborated. (2) New developments & chronology separation: (a) Domestic origin: RFE/RL (WEB-EXT-742) links the 'Flamingo Revolution' to environmental opposition against coastal tourism developments (incl. Zvërnec/Sazan linked to Jared Kushner), alongside corruption, education, and living-cost grievances; (b) External allegations & amplification: Tirana Times (WEB-EXT-741) and Euronews Albania (WEB-EXT-744) record Rama accusing Iran of hybrid warfare and citing third-party videos/investigations, while Global Voices (2026-12-03, WEB-EXT-743) documents misleading cross-border claims circulating online during the unrest; (c) Financing: no judicial indictment or public financial trail establishes Iranian or Russian financing of the street protests. (3) Favorable context (not direct proof): TL-0040 documents the 2022 Iranian MOIS destructive cyber campaign against Albania (FBI/CISA/US Treasury forensic attribution), establishing prior hostile posture and bilateral rupture — strictly distinct from 2026 protest-direction claims. (4) Contrary / alternative explanations: Russian Embassy officially rejected Rama's claims (Albanian Daily News, WEB-EXT-745); Iranian officials likewise denied involvement (WEB-EXT-742); domestic opposition and press-freedom observers criticized the government's framing and parliamentary inquiry scope as deflecting from local grievances and police-conduct disputes. (5) Linkable published events added: TL-0040 (prior 2022 baseline only, NOT proof of 2026 direction). (6) Open limits & verification gaps: no public Albanian judicial/SPAK forensic dossier, declassified National Security Council technical annex, or independent EEAS FIMI report corroborating Iranian or Russian direction of the 2026 protests was accessible by 2027-01-02; Gazeta Tema returned HTTP 403 and several secondary URLs (Intellinews, Support4Partnership, Tirana Examiner) returned HTTP 404/TLS timeout during verification. Hypothesis remains open_unproven."
+    ],
     "translations": {
       "en": {
         "status": "machine",

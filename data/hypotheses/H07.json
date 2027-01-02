@@ -18,18 +18,30 @@
   },
   "events": [
     "TL-0081",
-    "TL-0093"
+    "TL-0093",
+    "TL-0094"
   ],
   "external_url": null,
   "status": "open_unproven",
   "sources": [
     "S01",
     "S02",
-    "S05"
+    "S05",
+    "P09",
+    "WEB-EXT-390",
+    "WEB-EXT-401",
+    "WEB-EXT-704",
+    "WEB-EXT-705",
+    "WEB-EXT-706",
+    "WEB-EXT-707",
+    "WEB-EXT-708",
+    "WEB-EXT-709"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "2027-01-02 (Campaign 2 Wave 1 Desk 1 review): Latest corpus evidence: TL-0081 (Musk public support for AfD in 2025 German federal election cycle, WEB-EXT-390), TL-0093 (Dec 2025 US National Security Strategy expressing stated policy goals on Europe's political trajectory, P09), and newly linked TL-0094 (5 Dec 2025 EU Commission EUR 120M DSA transparency fine on X, WEB-EXT-401). New documented developments up to 2027-01-02: added WEB-EXT-704 (Tagesspiegel, Jan 2025: Bundestagsverwaltung opens factual review following LobbyControl inquiry on whether Musk's AfD support/X livestream constituted an illegal foreign in-kind donation), WEB-EXT-705 and WEB-EXT-706 (Deutscher Bundestag official major party donations registers >EUR 35,000 for 2025 and 2026: AfD entries appear for other donors, no recorded monetary donation from Elon Musk), WEB-EXT-707 (Verfassungsblog legal analysis on Parteiengesetz and digital reach), WEB-EXT-708 (Leibniz-HBI media research on radical-right agenda-setting on X during the 2025 German election), and WEB-EXT-709 (eucrim corroborating the Dec 2025 EUR 120M DSA decision). Favorable evidence (for public political alignment): public endorsement on X, Welt am Sonntag op-ed, Jan 2025 X livestream with Alice Weidel, remote appearance at AfD Halle launch (TL-0081/WEB-EXT-390), and declared US policy posture in the Dec 2025 NSS (TL-0093/P09). Contrary/limiting evidence: no public White House orders, FARA filings, government contracts, or Bundestag-recorded monetary donations prove covert US federal direction or operational coordination with AfD; official 2025-2026 Bundestag registers (WEB-EXT-705/WEB-EXT-706) show no Musk monetary donation; the Dec 2025 EUR 120M EU fine on X (TL-0094/WEB-EXT-401/WEB-EXT-709) targets blue checkmark deceptive design, ad repository deficiencies, and researcher data access — not collusion or covert state direction of German election support. Alternative explanations: autonomous political speech and ideological alignment of a private platform owner, commercial/regulatory friction between US tech actors and EU rules, and parallel public diplomatic rhetoric without covert command chain. Linkable published events: TL-0081, TL-0093, TL-0094 (linked). Open limits & questions: published final determination (if any) of the Bundestagsverwaltung review on in-kind party donations; White House/FARA records and contact schedules; X moderation/recommender-system logs and internal audit documents on the 2025 German election cycle; causal measurement of electoral impact. Status kept open_unproven and review.status unchanged; baseline text untouched per B05."
+    ],
     "translations": {
       "en": {
         "status": "machine",
