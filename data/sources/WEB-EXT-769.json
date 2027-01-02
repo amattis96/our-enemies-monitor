@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-769",
+  "type": "external_reference",
+  "title": {
+    "it": "S&P Global Energy: la Cina proroga al 10 gennaio 2027 la sospensione di alcuni controlli sulle terre rare (09/11/2026)"
+  },
+  "publisher": "S&P Global Energy",
+  "files": [],
+  "urls": [
+    "https://www.spglobal.com/energy/en/news-research/latest-news/metals/110926-china-extends-rare-earth-export-suspension-to-january-2027"
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Added 2027-01-02 (Campaign 2 Wave 1 Desk 5, H17 review). Direct curl returned HTTP 403 (WAF); URL and summary verified via search index. Corroborates EXT-026/WEB-EXT-041: distinguishes the temporary suspension expiring 10 January 2027 (five secondary rare earths and extraterritorial/equipment provisions) from the April 2025 licensing controls on seven medium and heavy rare earths (Sm, Gd, Tb, Dy, Lu, Sc, Y), which remain in force."
+    ]
+  },
+  "provenance": []
+}
