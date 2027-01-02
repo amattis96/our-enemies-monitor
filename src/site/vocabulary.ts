@@ -1121,6 +1121,16 @@ export function buildVocabulary() {
       kg: { label: { it: "chilogrammi", en: "kilograms" } },
       tonne: { label: { it: "tonnellate", en: "tonnes" } },
       terajoule: { label: { it: "terajoule", en: "terajoules" } },
+      bcm: {
+        label: {
+          it: "miliardi di metri cubi di gas naturale",
+          en: "billion cubic metres of natural gas",
+        },
+        definition: {
+          it: "Volume di gas naturale, come dato dalla fonte. Non è energia: il passaggio a TWh o terajoule dipende dal potere calorifico e dalle condizioni di misura, e OEM non lo calcola.",
+          en: "Volume of natural gas, as given by the source. It is not energy: a conversion to TWh or terajoules depends on the calorific value and the measuring conditions, and OEM does not compute it.",
+        },
+      },
       count: { label: { it: "conteggio", en: "count" } },
     } satisfies Record<(typeof DENOMINATOR_UNITS)[number], Entry>,
     measure_qualifiers: {
