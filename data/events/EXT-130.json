@@ -1,0 +1,49 @@
+{
+  "id": "EXT-130",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-23",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "Polonia: firmato contratto da circa 8,3 miliardi di PLN per 46 radar di controllo del fuoco SAJNA"
+  },
+  "description": {
+    "it": "Il 23 dicembre 2026, presso lo stabilimento PIT-RADWAR di Kobyłka vicino a Varsavia, l'Agenzia polacca degli armamenti e il consorzio PGZ-NAREW hanno firmato un contratto da circa 8,3 miliardi di PLN (circa 1,95 miliardi di euro) per la fornitura di 46 radar multifunzione di controllo del fuoco SAJNA, con portata fino a 180 km, destinati ai sistemi di difesa aerea Narew e Wisła. Il pacchetto include esca radar, addestramento, supporto logistico e integrazione nel sistema IBCS; le consegne sono programmate tra il 2030 e il 2036."
+  },
+  "category": null,
+  "themes": [
+    "armed_conflict",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Polonia"
+  },
+  "places": [
+    "PL"
+  ],
+  "evidence_note": {
+    "it": "Due testate specializzate indipendenti riaperte HTTP 200 il 2 gennaio 2027: Militarnyi (24 dicembre 2026) e Army Recognition (31 dicembre 2026)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Militarnyi",
+  "url": "https://militarnyi.com/en/news/after-14-years-of-development-poland-has-ordered-46-sajna-radars-for-air-defense/",
+  "sources": [
+    "S53",
+    "WEB-EXT-594",
+    "WEB-EXT-595"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S53 OEM-20270102-003] OEM-20270102-003 (S53). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-24; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Il comunicato primario del Ministero della Difesa polacco non è stato letto direttamente. Il contratto è un programma di acquisizione pluriennale con consegne previste tra il 2030 e il 2036 e nessun impiego operativo immediato.",
+      "Sidecar note: Candidate only. Closes lead flagged in Fonte_51 (Piste non proposte: SAJNA radar contract signed 2026-12-23). No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}
