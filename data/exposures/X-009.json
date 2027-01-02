@@ -19,29 +19,66 @@
       "qualifier": "approx",
       "out_of": null,
       "period": "2024-2026"
+    },
+    {
+      "label": {
+        "it": "Quota UE della catena del valore globale dei microchip (base Corte dei conti UE)",
+        "en": "EU share of the global microchip value chain (ECA baseline)"
+      },
+      "value": 9.8,
+      "unit": "percent",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2022"
+    },
+    {
+      "label": {
+        "it": "Previsione Commissione UE quota globale 2030 (Corte dei conti UE SR 12/2025)",
+        "en": "European Commission 2030 global share forecast (ECA SR 12/2025)"
+      },
+      "value": 11.7,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2030"
+    },
+    {
+      "label": {
+        "it": "Obiettivo Digital Decade quota globale UE 2030",
+        "en": "Digital Decade 2030 EU global share target"
+      },
+      "value": 20,
+      "unit": "percent",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2030"
     }
   ],
   "scope": {
-    "it": "Stime 2024-2026, segmenti differenti",
-    "en": "Estimates 2024-2026, different segments"
+    "it": "Stime 2024-2026 su segmenti differenti, integrate con Relazione speciale 12/2025 della Corte dei conti UE (base 2022 e previsioni 2030). Distingue quota di mercato dalla dipendenza operativa leading-edge.",
+    "en": "Estimates 2024-2026 across different segments, updated with European Court of Auditors Special Report 12/2025 (2022 baseline and 2030 forecasts). Distinguishes market share from leading-edge operational dependence."
   },
   "consequence": {
-    "it": "Dipendenza da design USA e foundry Taiwan/Corea",
-    "en": "Dependence on US design and Taiwan/Korea foundries"
+    "it": "Dipendenza da design USA e foundry Taiwan/Corea; la Corte dei conti UE valuta il target del 20% al 2030 molto improbabile a capacità e risorse attuali",
+    "en": "Dependence on US design and Taiwan/Korea foundries; the ECA assesses the 20% 2030 target as very unlikely under current capacity and resources"
   },
   "status": "observed",
   "sources": [
     "S08",
-    "S04"
+    "S04",
+    "WEB-EXT-621",
+    "WEB-EXT-627"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 2] Added ECA Special Report 12/2025 (28 Apr 2025) baseline (9.8% in 2022), EC forecast (11.7% in 2030) and Digital Decade target (20% in 2030), plus cross-reference to global foundry concentration (WEB-EXT-627)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "c6fe8ec26f5362ae",
-        "target_hash": "2d0f037f211e3dbe"
+        "source_hash": "94aafcabcf1d5414",
+        "target_hash": "2ebc2ab2235b3f84"
       }
     }
   },

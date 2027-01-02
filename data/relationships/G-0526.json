@@ -1,0 +1,33 @@
+{
+  "id": "G-0526",
+  "subject": "EC",
+  "predicate": "IMPLEMENTA_PROGRAMMA_CONNETTIVITA",
+  "object": "IRIS2",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "policy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [],
+  "valid_from": "2026-08-07",
+  "valid_to": null,
+  "primary_url": "https://defence-industry-space.ec.europa.eu/european-union-accelerating-and-reinforcing-iris2-2026-08-07_en",
+  "caveat": {
+    "it": "Accordo di attuazione del 7 agosto 2026 con il consorzio SpaceRISE per 348 satelliti (330 LEO e 18 MEO); primi lanci previsti nel 2029."
+  },
+  "sources": [
+    "WEB-EXT-622",
+    "WEB-EXT-623"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] Lane A institutional relationship backed by EC DG DEFIS release (7 Aug 2026) and ESA N° 73-2024 (16 Dec 2024)."
+    ]
+  },
+  "provenance": []
+}
