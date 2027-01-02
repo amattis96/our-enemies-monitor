@@ -17,6 +17,9 @@
     "en": "Trial records, communications, criminal procurement, intelligence disclosure"
   },
   "events": [
+    "EXT-001",
+    "EXT-002",
+    "EXT-003",
     "EXT-017"
   ],
   "external_url": null,
@@ -26,12 +29,14 @@
     "WEB-EXT-003",
     "S09",
     "WEB-EXT-025",
-    "WEB-EXT-026"
+    "WEB-EXT-026",
+    "WEB-EXT-665"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: the US HAYI indictment widens the evidence on alleged proxies but does not prove an Iranian mandate in the distinct Foxtrot case. Comparison, not merger."
+      "Fonte_09 §7: the US HAYI indictment widens the evidence on alleged proxies but does not prove an Iranian mandate in the distinct Foxtrot case. Comparison, not merger.",
+      "Reassessment 2027-01-02 (w2-inquiries): Linked published baseline events EXT-001 (OFAC Stockholm attribution), EXT-002 (OFAC March 2025 designation of Foxtrot/Majid), and EXT-003 (16 Oct 2026 UK Natland conviction/20-year sentence). Per UK Counter Terrorism Policing release (WEB-EXT-665), the defendant was sentenced on 16 October 2026 to 20 years' detention (min. 13 years custody) after Old Bailey retrial for conspiracy to murder (plus prior guilty pleas on firearms/ammunition) in a March 2025 Huddersfield plot recruited online via the Sweden-based Foxtrot Network. No subsequent appeal outcome or judicial finding of a specific MOIS order is recorded up to 2 January 2027. Distinction: criminal conspiracy via Foxtrot (E1) is established; a specific Iranian/MOIS operational order for the Natland plot is NOT established by UK court or CPS/CTP summaries. US OFAC March 2025 sanctions attribute other specific episodes (e.g. Stockholm Israeli embassy attack) to Foxtrot/Majid cooperation with MOIS, and the Nov 2026 US HAYI indictment (EXT-017) covers a separate network. Favorable/contrary balance: UK conviction confirms Foxtrot proxy-hitman recruitment; conversely, no direct operational link between the defendant and the Iranian state was asserted in the Natland prosecution. Evidence still needed: full Old Bailey sentencing remarks/transcripts, upstream handler communications, and official judicial/intelligence disclosure linking this specific plot to MOIS."
     ],
     "translations": {
       "en": {

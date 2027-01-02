@@ -1,0 +1,58 @@
+{
+  "id": "X-022",
+  "sector": {
+    "it": "Infrastrutture marittime europee — investimenti e traffico cinese"
+  },
+  "indicator": {
+    "it": "Circa 10% del traffico europeo controllato da SOE cinesi; >9,1 miliardi EUR di acquisizioni (24 operazioni) e ~1,1 miliardi EUR greenfield annunciati (13 progetti) tra il 2004 e il 2021"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Quota del traffico portuale europeo controllata da imprese statali cinesi (PE 747.278)"
+      },
+      "value": 10,
+      "unit": "percent",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2023"
+    },
+    {
+      "label": {
+        "it": "Valore cumulato delle acquisizioni cinesi (24 operazioni, UE e vicinato)"
+      },
+      "value": 9.1,
+      "unit": "eur_billion",
+      "qualifier": "more_than",
+      "out_of": null,
+      "period": "2004-2021"
+    },
+    {
+      "label": {
+        "it": "Capitale annunciato in progetti greenfield cinesi (13 progetti, UE e vicinato)"
+      },
+      "value": 1.1,
+      "unit": "eur_billion",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2004-2021"
+    }
+  ],
+  "scope": {
+    "it": "Studio del Parlamento europeo TRAN (PE 747.278, settembre 2023): la quota ~10% riguarda il traffico gestito da SOE cinesi nei porti UE (escluse partecipazioni non-SOE Hutchison a Gdynia e Stoccolma); i totali finanziari 2004-2021 coprono UE e Paesi del vicinato (Balcani occidentali, Georgia, Moldavia, Turchia, Ucraina) e due acquisizioni hanno valore non noto"
+  },
+  "consequence": {
+    "it": "Evidenzia una presenza concentrata in nodi della rete core TEN-T e una forte preferenza per acquisizioni M&A rispetto a nuovi impianti greenfield; non equivale al controllo dell'intero sistema portuale UE"
+  },
+  "status": "observed",
+  "sources": [
+    "WEB-EXT-641"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] New exposure created from EP TRAN study PE 747.278 (September 2023, pp. 8, 13-14), PDF verified HTTP 200 on 2027-01-02. Two distinct universes (EU throughput share vs 2004-2021 EU+Neighbourhood deal values) are explicitly labelled."
+    ]
+  },
+  "provenance": []
+}
