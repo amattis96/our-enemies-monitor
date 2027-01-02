@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-603",
+  "type": "external_reference",
+  "title": {
+    "it": "Consiglio dell'UE — Where does the EU's gas come from? (ripartizione importazioni gas UE 2025 per fornitore, 289 bcm)"
+  },
+  "publisher": "Council of the European Union (Consilium)",
+  "files": [],
+  "urls": [
+    "https://www.consilium.europa.eu/en/infographics/where-does-the-eu-s-gas-come-from/"
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official Council of the EU infographic reporting 2025 EU gas imports by partner (total 289 bcm: Norway 89.3 bcm, United States 75.6 bcm, Russia 36.0 bcm, Algeria ~32.8 bcm, UK ~12.3 bcm, Azerbaijan ~11.3 bcm).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1] No SHA-256 receipt recorded (consilium.europa.eu returns HTTP 403 to automated curl). Figures cross-checked against European Commission DG Energy annual overview and search extracts on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-601",
+  "type": "external_reference",
+  "title": {
+    "it": "EUR-Lex — Regolamento (UE) 2026/261 sulla graduale eliminazione delle importazioni di gas naturale russo (26 gennaio 2026)"
+  },
+  "publisher": "Official Journal of the European Union (EUR-Lex)",
+  "files": [],
+  "urls": [
+    "https://eur-lex.europa.eu/eli/reg/2026/261/oj/eng"
+  ],
+  "receipts": [
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/261/oj/eng",
+      "acquired_on": "2027-01-02",
+      "sha256": "645e279b96ed8ec503fefd87ccd4f23f0e5014e91729ed8c221e82d65f32c04a",
+      "size_bytes": 478152,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "Official Journal of the European Union act reopened HTTP 200 on eur-lex.europa.eu (adopted 2026-01-26, published OJ 2026-02-02, in force 2026-02-03). Establishes phased bans on Russian LNG (short-term 2026-04-25, long-term 2027-01-01) and pipeline gas (short-term 2026-06-17, long-term 2027-09-30 / 2027-11-01).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1] Added as primary legal source for X-011 and X-012 (consistent with H16 / PR #381). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
