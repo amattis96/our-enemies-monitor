@@ -10,11 +10,15 @@
   "urls": [
     "https://www.pbs.org/newshour/politics/senate-panel-finds-russia-interfered-in-the-2016-us-election"
   ],
+  "editorial_group": "associated-press",
   "cited_in": [],
+  "origin_type": "wire",
+  "genealogy_basis": "Publisher attribution \"PBS NewsHour / AP\" (publishers.v1.json reprise_of, kind=wire_syndication): AP wire republished by PBS NewsHour summarizing U.S. Senate Select Committee on Intelligence Volume 5 (S. Rep. 116-290, August 2020).",
   "review": {
     "status": "needs_review",
     "notes": [
-      "Opened 2026-12-25 to support a record correction. Supports TL-0024."
+      "Opened 2026-12-25 to support a record correction. Supports TL-0024.",
+      "[c2-w3-sources 2027-01-02] Secondary wire coverage of primary official report: U.S. Senate Select Committee on Intelligence, Russian Active Measures Campaigns and Interference in the 2016 U.S. Election, Vol. 5 (Counterintelligence Threats and Vulnerabilities), S. Rep. 116-290, Aug 2020 (https://www.intelligence.senate.gov)."
     ],
     "translations": {
       "en": {

@@ -19,6 +19,7 @@
       "last_checked": "2026-12-30"
     }
   ],
+  "editorial_group": "thomson-reuters",
   "cited_in": [
     "S24"
   ],
@@ -27,7 +28,8 @@
   "review": {
     "status": "needs_review",
     "notes": [
-      "[ingest S24 R03] S24 reference R03, published 2026-12-02."
+      "[ingest S24 R03] S24 reference R03, published 2026-12-02.",
+      "[c2-w3-sources 2027-01-02] Added editorial_group=thomson-reuters (Reuters wire syndicated via Internazionale, publishers.v1.json reprise_of)."
     ],
     "translations": {
       "en": {

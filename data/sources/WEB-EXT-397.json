@@ -18,11 +18,15 @@
       "last_checked": "2026-12-30"
     }
   ],
+  "editorial_group": "csis",
   "cited_in": [],
+  "origin_type": "republication",
+  "genealogy_basis": "Publisher attribution \"CSIS (mirrored by RTBF)\" (publishers.v1.json reprise_of, kind=media_syndication): RTBF PDF attachment mirror of CSIS brief \"Russia’s Shadow War against the West\" (Seth G. Jones, March 2025).",
   "review": {
     "status": "needs_review",
     "notes": [
-      "[programme G1] Reopened HTTP 200 on 2026-12-30 from phase6-sources/findings.json (published 2025-03-20)."
+      "[programme G1] Reopened HTTP 200 on 2026-12-30 from phase6-sources/findings.json (published 2025-03-20).",
+      "[c2-w3-sources 2027-01-02] Third-party PDF mirror on RTBF static CDN; primary publication is CSIS (https://www.csis.org), brief by Seth G. Jones (March 2025). Original URL retained to preserve existing SHA-256 receipt."
     ]
   },
   "provenance": []

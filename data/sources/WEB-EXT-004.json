@@ -10,12 +10,17 @@
   "urls": [
     "https://www.reuters.com/world/uk/uk-police-re-arrest-pair-suspicion-helping-iranian-intelligence-over-raf-2026-10-20/"
   ],
+  "editorial_group": "thomson-reuters",
   "cited_in": [
     "S07"
   ],
+  "origin_type": "wire",
+  "genealogy_basis": "Publisher attribution \"Reuters / polizia UK\" (publishers.v1.json reprise_of, kind=institutional_release_coverage): Reuters wire reporting based on UK Police release/statements; not an independent second source alongside the police statement.",
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w3-sources 2027-01-02] Genealogy recorded: Thomson Reuters wire covering UK Police statement (institutional_release_coverage). Primary official UK Police/CPS release should be linked if cited as E1/E2."
+    ],
     "translations": {
       "en": {
         "status": "machine",
