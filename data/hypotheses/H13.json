@@ -19,7 +19,12 @@
   "events": [
     "TL-0010",
     "TL-0023",
-    "EXT-021"
+    "EXT-021",
+    "TL-0045",
+    "TL-0073",
+    "TL-0104",
+    "TL-0113",
+    "EXT-044"
   ],
   "external_url": null,
   "status": "open_unproven",
@@ -29,12 +34,18 @@
     "S02",
     "S09",
     "WEB-EXT-033",
-    "WEB-EXT-034"
+    "WEB-EXT-034",
+    "WEB-EXT-720",
+    "WEB-EXT-721",
+    "WEB-EXT-722",
+    "WEB-EXT-723",
+    "WEB-EXT-724"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: new videos attributed by experts to Storm-1516 during the US mid-terms, with observable reach; electoral causality remains unknown."
+      "Fonte_09 §7: new videos attributed by experts to Storm-1516 during the US mid-terms, with observable reach; electoral causality remains unknown.",
+      "[2027-01-02 C2 W1 Desk 2] Latest corpus evidence: TL-0010 (Brexit 2016), TL-0023 (UK ISC Russia Report, 21 Jul 2020 — now supplemented with primary HC 632 PDF WEB-EXT-720 alongside secondary WEB-EXT-133), EXT-021 (Storm-1516 US midterms, needs_review, kept linked as pre-existing), TL-0045 (Matryoshka/Storm-1516), TL-0073 (German campaign Storm-1516), TL-0104 (4th EEAS report, 540 incidents / ~10,500 channels sample, not a census), TL-0113 (Rokh Solis, Mar 2026 French municipals, low visibility), EXT-044 (ai_verified EU FIMI/cyber sanctions, 16 Nov 2026). New developments & metric framework: EU Code of Conduct on Disinformation integrated under DSA (endorsed 13 Feb 2025, WEB-EXT-723), with first DSA-era Transparency Centre reports published 24 Mar 2026 (WEB-EXT-724) covering Google, Meta, Microsoft, TikTok. These improve auditable platform transparency but report moderation outputs rather than independent causal opinion shifts. Favorable evidence (measurability of scale/exposure): Peer-reviewed longitudinal survey+feed linkage works (Eady et al., Nature Communications, 9 Jan 2023, WEB-EXT-721; Bail et al., PNAS, 7 Jan 2020, WEB-EXT-722 — HTTP 403/WAF on direct fetch, no receipt stored). Eady et al. show real exposure on Twitter in 2016 was measurable and heavily skewed (1% of users accounted for 70% of exposures). Contrary evidence & strict metric separation: Content produced, accounts involved, impressions, views, amplification, unique users reached, measured opinion shifts, and proven causal influence are distinct metrics. Both Eady et al. (2023) and Bail et al. (2020) found no evidence of substantial short-term attitude, polarization, or vote-choice shifts from direct IRA exposure/interaction; TrendAI (WEB-EXT-717) similarly shows ~800k crawled URLs vs minimal confirmed AI-assistant referrals. For Brexit, HC 632 (WEB-EXT-720) documents the UK government’s failure to assess post-referendum interference rather than proving electoral causality. Alternative explanations: High apparent bot volume or platform view counts frequently reflect concentrated exposure among already-polarized users, automated crawling, or algorithmic amplification of domestic noise. Duplication/overlaps: WEB-EXT-133 (Lawfare) is secondary coverage of HC 632 (WEB-EXT-720); avoid double-counting. EEAS FIMI report numbers (TL-0104) are a curated incident sample, not a population census. Linkable published events added: TL-0045, TL-0073, TL-0104, TL-0113, EXT-044. Contextual published events not linked here: TL-0055 (Portal Kombat), TL-0061 (EU 2024), TL-0067 (Romania TikTok 2024). Open limits/questions: Independent cross-platform unique-user exposure panels and counterfactual causal identification remain unavailable for most recent European campaigns (Storm-1516, Doppelganger, Rokh Solis); hypothesis remains open_unproven."
     ],
     "translations": {
       "en": {

@@ -273,8 +273,11 @@ export const TECHNIQUE_FRAMEWORKS = ["disarm", "mitre_attack", "internal_sabotag
 
 export const TECHNIQUE_BASES = ["source_stated", "editorial"] as const;
 
-/** Units of the total behind the supplier shares of a dependency. */
-export const DENOMINATOR_UNITS = ["eur", "kg", "tonne", "terajoule", "count"] as const;
+/**
+ * Units of the total behind the supplier shares of a dependency. Each is one
+ * dimension (money, mass, energy, volume, count): none converts into another.
+ */
+export const DENOMINATOR_UNITS = ["eur", "kg", "tonne", "terajoule", "bcm", "count"] as const;
 
 export const KNOWN_ISSUE_CODES = ["misclassified_category", "date_reflects_publication"] as const;
 

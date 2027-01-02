@@ -36,7 +36,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline count (19 of 20 IEA energy mineral refining categories) preserved with period null because baseline S04/S08 does not specify the year of the basket. Global Critical Minerals Outlook 2025/2026 on iea.org returned HTTP 403 on 2027-01-02 (no receipt recorded)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-751",
+  "type": "external_reference",
+  "title": {
+    "it": "ADINT: Weaponized Ad Tech for Zero-Click Spyware and Mass Identity Vacuuming"
+  },
+  "publisher": "Confiant",
+  "files": [],
+  "urls": [
+    "https://blog.confiant.com/p/adint-weaponized-ad-tech-for-zero-click-spyware-and-mass-identity-vacuuming"
+  ],
+  "editorial_group": "confiant",
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Added 2027-01-02 (Campaign 2 Wave 1 Desk 4, H05 review). Published 2026-10-15. HTTP 200 verified. Independent ad-security investigation published concurrently with Citizen Lab's Exposing AdFection (F29), documenting Discover-Tech's programmatic ad footprint (~10M impressions/day) and traffic handoffs toward Candiru infrastructure. Does not identify end-user government clients or prove compromise from ad exposure alone."
+    ]
+  },
+  "provenance": []
+}

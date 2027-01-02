@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-641",
+  "type": "external_reference",
+  "title": {
+    "it": "Parlamento europeo (Policy Department / TRAN Committee) — Chinese Investments in European Maritime Infrastructure (PE 747.278)"
+  },
+  "publisher": "European Parliament",
+  "files": [],
+  "urls": [
+    "https://www.europarl.europa.eu/RegData/etudes/STUD/2023/747278/IPOL_STU(2023)747278_EN.pdf"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.europarl.europa.eu/RegData/etudes/STUD/2023/747278/IPOL_STU(2023)747278_EN.pdf",
+      "acquired_on": "2027-01-02",
+      "sha256": "2391b689dba98222194b913228a24d62212d927d4c40f0212adc58b8f8740d4b",
+      "size_bytes": 1377546,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "synthesis",
+  "genealogy_basis": "European Parliament TRAN Committee study PE 747.278 (September 2023, authored by MERICS, wiiw and IIER), PDF fetched HTTP 200. Consolidates fDi Markets, CGIT, ECFR and China Overseas Port Project Dataset for 2004-2021.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] Added for X-014 and X-022. PDF verified HTTP 200 on 2027-01-02 (53 pages). Reports 15 distinct EU ports with Chinese SOE presence and ~10% of European throughput (p. 14), plus 24 acquisitions (>EUR 9.1bn) and 13 greenfield projects (~EUR 1.1bn) in EU + Neighbourhood during 2004-2021 (pp. 8, 13)."
+    ]
+  },
+  "provenance": []
+}

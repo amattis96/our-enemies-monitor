@@ -60,8 +60,59 @@ const warningsOf = (r: InferenceRegistry, d: Dataset = dataset) =>
     .map((i) => i.message);
 
 describe("forbidden-inference registry (B15)", () => {
-  it("validates against the canonical data with no errors and no warnings", () => {
-    expect(validateInferenceRegistry(registry, dataset)).toEqual([]);
+  /**
+   * Issues of the real registry, without the one a pending candidate may leave:
+   * its data-only PR cannot edit the registry, which cannot name an unknown ID.
+   */
+  const unexpected = (d: Dataset) => {
+    const pending = new Set(
+      d.relationships
+        .filter((r) => r.review.status === "needs_review")
+        .map(
+          (r) => `${r.id}: caveat contains a negation but has no classification in the registry`,
+        ),
+    );
+    return validateInferenceRegistry(registry, d).filter(
+      (i) => i.severity === "error" || !pending.has(i.message),
+    );
+  };
+
+  it("validates against the canonical data with no errors and no other warnings", () => {
+    expect(unexpected(dataset)).toEqual([]);
+  });
+
+  it("lets a candidate wait for its classification, never a released relationship", () => {
+    const base = dataset.relationships.find((r) => isNegativeCaveat(r));
+    if (!base) throw new Error("no relationship");
+    const add = (status: Relationship["review"]["status"], caveat?: string) => {
+      const added = { ...clone(base), id: "G-9001", review: { ...base.review, status } };
+      if (caveat) added.caveat = { it: caveat };
+      return { ...dataset, relationships: [...dataset.relationships, added] };
+    };
+    expect(unexpected(add("needs_review"))).toEqual([]);
+    expect(warningsOf(registry, add("needs_review"))).toContainEqual(
+      expect.stringContaining("G-9001: caveat contains a negation"),
+    );
+    for (const status of ["ai_verified", "reviewed", "imported_unreviewed"] as const) {
+      expect(unexpected(add(status)).map((i) => i.message)).toEqual([
+        "G-9001: caveat contains a negation but has no classification in the registry",
+      ]);
+    }
+    expect(unexpected(add("ai_verified", "Attribuzione del Consiglio UE"))).toEqual([]);
+  });
+
+  it("still refuses a candidate on a forbidden pair, and a classification before its record", () => {
+    const base = dataset.relationships[0];
+    if (!base) throw new Error("no relationship");
+    const pair = { ...clone(base), id: "G-9001", subject: "GRU", object: "NONAME057" };
+    pair.review.status = "needs_review";
+    const withPair = { ...dataset, relationships: [...dataset.relationships, pair] };
+    expect(unexpected(withPair).map((i) => i.message)).toEqual([expect.stringContaining("FI-002")]);
+    const early = clone(registry);
+    const first = early.caveat_classifications[0];
+    if (!first) throw new Error("no classification");
+    early.caveat_classifications.push({ ...first, relationship: "G-9001" });
+    expect(errorsOf(early)).toEqual([expect.stringContaining("G-9001")]);
   });
 
   it("transcribes the nine Fonte_09 §8.3 pairs protected by fonte09.test.ts", () => {

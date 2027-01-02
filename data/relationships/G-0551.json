@@ -1,0 +1,35 @@
+{
+  "id": "G-0551",
+  "subject": "MD",
+  "predicate": "HA_DISPOSTO_RESTRIZIONE_SPAZIO_AEREO_PER",
+  "object": "EXT-115",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "security",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-115"
+  ],
+  "valid_from": "2026-12-27",
+  "valid_to": null,
+  "primary_url": "https://www.army.md/index.php/en/press-releases/inform-47",
+  "caveat": {
+    "it": "Comunicazione del ministero della Difesa della Repubblica di Moldavia del 27 dicembre 2026 sulla restrizione temporanea precauzionale dello spazio aereo settentrionale dopo l’incursione di un drone."
+  },
+  "sources": [
+    "WEB-EXT-295",
+    "WEB-EXT-296"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-115; Lane A candidate (both ends public, no natural persons, 2 independent sources)."
+    ]
+  },
+  "provenance": []
+}
