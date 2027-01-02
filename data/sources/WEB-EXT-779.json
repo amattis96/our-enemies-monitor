@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-779",
+  "type": "external_reference",
+  "title": {
+    "it": "UK Government (FCDO/NCSC): esposizione della serie di cyberattacchi dell'Unità 74455 del GRU (19 ottobre 2020)"
+  },
+  "publisher": "UK Government",
+  "files": [],
+  "urls": [
+    "https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games"
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] HTTP 200 verified. Official UK FCDO/NCSC statement attributing offensive cyber operations to GRU Unit 74455 (GTsST / Sandworm)."
+    ]
+  },
+  "provenance": []
+}
