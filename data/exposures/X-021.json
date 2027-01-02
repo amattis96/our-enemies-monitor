@@ -1,0 +1,49 @@
+{
+  "id": "X-021",
+  "sector": {
+    "it": "Materie prime strategiche UE — progetti strategici CRMA"
+  },
+  "indicator": {
+    "it": "93 progetti strategici designati nell'UE e 32 in paesi terzi e PTOM (cumulato all'8 dicembre 2026)"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Progetti strategici CRMA designati nell'UE (cumulato 2025-2026)"
+      },
+      "value": 93,
+      "unit": "count",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2026"
+    },
+    {
+      "label": {
+        "it": "Progetti strategici CRMA designati in paesi terzi e PTOM (cumulato 2025-2026)"
+      },
+      "value": 32,
+      "unit": "count",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2026"
+    }
+  ],
+  "scope": {
+    "it": "Conteggio ufficiale Commissione europea (DG GROW) dei progetti designati dopo due bandi: UE (marzo 2025 e 9 ottobre 2026, di cui 46 nella seconda lista) ed extra-UE/PTOM (giugno 2025 e 8 dicembre 2026, di cui 19 nella seconda lista). La designazione non equivale a capacità produttiva operativa né a finanziamento chiuso"
+  },
+  "consequence": {
+    "it": "Misura l'avanzamento amministrativo della politica di diversificazione CRMA; non riduce da solo la dipendenza corrente prima dell'entrata in esercizio degli impianti"
+  },
+  "status": "observed",
+  "sources": [
+    "WEB-EXT-643",
+    "WEB-EXT-644"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] New exposure created from EC DG GROW CRMA selected-projects register (verified HTTP 200 on 2027-01-02). Note: designation count is an administrative pipeline metric, not commissioned tonnage."
+    ]
+  },
+  "provenance": []
+}
