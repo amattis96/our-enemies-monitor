@@ -1,0 +1,40 @@
+{
+  "id": "WEB-EXT-621",
+  "type": "external_reference",
+  "title": {
+    "it": "Corte dei conti UE — Relazione speciale 12/2025: La strategia dell'UE per i microchip (Chips Act)"
+  },
+  "publisher": "European Court of Auditors (ECA)",
+  "files": [],
+  "urls": [
+    "https://www.eca.europa.eu/en/news/NEWS-SR-2025-12",
+    "https://www.eca.europa.eu/ECAPublications/SR-2025-12/SR-2025-12_EN.pdf"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.eca.europa.eu/en/news/NEWS-SR-2025-12",
+      "acquired_on": "2027-01-02",
+      "sha256": "9b531088de448ad655923a4b0628e3ecdfa37c7fa3f3f5915ef92859a9f06697",
+      "size_bytes": 159822,
+      "last_checked": "2027-01-02"
+    },
+    {
+      "url": "https://www.eca.europa.eu/ECAPublications/SR-2025-12/SR-2025-12_EN.pdf",
+      "acquired_on": "2027-01-02",
+      "sha256": "19a9a57be5f7155b52a10863d9fab51297cf3a590c511051093a64874e9fe983",
+      "size_bytes": 5866804,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "editorial_group": "eu-institutions",
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "genealogy_basis": "ECA Special Report 12/2025 (28 April 2025): EU Chips Act very unlikely to reach the 20% 2030 target; EC forecast projects 11.7% (from 9.8% in 2022).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] Primary/authoritative source added for digital dependencies update (2027-01-02)."
+    ]
+  },
+  "provenance": []
+}

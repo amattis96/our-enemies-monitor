@@ -1,0 +1,48 @@
+{
+  "id": "X-018",
+  "sector": {
+    "it": "Sovranità cloud UE (procurement istituzionale)"
+  },
+  "indicator": {
+    "it": "Gara Cloud III DPS fino a €0,18 mld (€180 mln) valutata su 48 criteri dell'EU Cloud Sovereignty Framework"
+  },
+  "measures": [
+    {
+      "label": {
+        "it": "Massimale gara Cloud III DPS per servizi cloud sovrani delle istituzioni UE"
+      },
+      "value": 0.18,
+      "unit": "eur_billion",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2026"
+    },
+    {
+      "label": {
+        "it": "Criteri di valutazione dell'EU Cloud Sovereignty Framework (8 obiettivi)"
+      },
+      "value": 48,
+      "unit": "count",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2026"
+    }
+  ],
+  "scope": {
+    "it": "Strumento di appalto e valutazione della Commissione UE per istituzioni, organi e agenzie europee (inclusi requisiti di sovranità legale/giurisdizionale e operativa); non misura la spesa cloud complessiva europea."
+  },
+  "consequence": {
+    "it": "Definisce criteri standardizzati per ridurre il rischio giurisdizionale e di lock-in nel perimetro pubblico UE, con impatto graduale rispetto alle dimensioni del mercato commerciale"
+  },
+  "status": "target",
+  "sources": [
+    "WEB-EXT-625"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] New measurable exposure documenting the EU Cloud Sovereignty Framework (1 Jun 2026 EC explainer, 48 criteria across 8 objectives, Cloud III DPS up to €180 million)."
+    ]
+  },
+  "provenance": []
+}
