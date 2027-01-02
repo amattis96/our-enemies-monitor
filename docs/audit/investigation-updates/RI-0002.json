@@ -12,12 +12,8 @@
         "it": "La Commissione europea indica che la quota russa sulle importazioni di gas è passata dal 45% al 13%. Un regolamento del 2026 ne prevede l'eliminazione graduale.",
         "en": "The European Commission states that the Russian share of gas imports went from 45% to 13%. A 2026 regulation provides for its gradual end."
       },
-      "events": [
-        "TL-0076"
-      ],
-      "sources": [
-        "WEB-EXT-538"
-      ]
+      "events": ["TL-0076"],
+      "sources": ["WEB-EXT-538"]
     },
     {
       "text": {
@@ -25,21 +21,15 @@
         "en": "In the first quarter of 2026 the United States supplied 63% of the LNG imported into Europe, against 58% in 2025. For IEEFA, Europe includes the EU, the United Kingdom, Norway and Türkiye."
       },
       "events": [],
-      "sources": [
-        "WEB-EXT-540"
-      ]
+      "sources": ["WEB-EXT-540"]
     },
     {
       "text": {
         "it": "L'Agenzia internazionale dell'energia stima in circa 35 miliardi di metri cubi il GNL perso fra marzo e giugno 2026 per la chiusura dello Stretto di Hormuz.",
         "en": "The International Energy Agency estimates at about 35 billion cubic metres the LNG lost between March and June 2026 because of the closure of the Strait of Hormuz."
       },
-      "events": [
-        "TL-0103"
-      ],
-      "sources": [
-        "WEB-EXT-539"
-      ]
+      "events": ["TL-0103"],
+      "sources": ["WEB-EXT-539"]
     }
   ],
   "counterevidence": [
@@ -49,10 +39,7 @@
         "en": "The concentration on the United States and the passage through Hormuz are two different risks: US LNG does not cross the Strait. Adding them up as one risk moved from Russia would be a mistake."
       },
       "events": [],
-      "sources": [
-        "WEB-EXT-539",
-        "WEB-EXT-540"
-      ]
+      "sources": ["WEB-EXT-539", "WEB-EXT-540"]
     }
   ],
   "limits": [
