@@ -207,7 +207,9 @@ page at 402 px and 1280 px, in Chromium and in Safari for iOS.
   curve with masked layers (`web/src/styles/corners.css`): a new component
   with a rounded box is added to its lists. A box of those lists that gives up
   its frame (`border: 0`) also needs `content: none` on both layers there,
-  or Safari draws a thick dark ring (tested). Scrolling tables (`.table-wrap`)
+  or Safari draws a thick dark ring (tested). A card that clips its content
+  (`overflow: hidden`) is added to the masked boxes there, or it loses its border
+  (tested). Scrolling tables (`.table-wrap`)
   and Firefox keep circular corners.
   Square icon buttons use `--radius-icon` and take the whole outline of an
   app icon. Circles (dots, legend markers) stay round. SVG boxes use

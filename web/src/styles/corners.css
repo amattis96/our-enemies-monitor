@@ -368,9 +368,33 @@
     -webkit-mask-box-image-repeat: stretch;
     -webkit-mask-box-image-width: 16px;
   }
-  /* The opening of a dossier clips its cover: a second mask would cut the corners. */
+  /* Cards that clip their content. `overflow: hidden` would also cut ::before, which
+     draws the border one pixel outside: only thin shadows stayed in the corners.
+     The whole box is masked instead, border included. */
+  .dossier-hero,
+  .podcast-card,
+  .question {
+    overflow: visible !important;
+    -webkit-mask-box-image-source: var(--sq-corner);
+    -webkit-mask-box-image-slice: 50 fill;
+    -webkit-mask-box-image-repeat: stretch;
+    -webkit-mask-box-image-width: 25px;
+  }
+  /* The emblem of a question lies at -1, above the two layers. */
+  .questions .question::before,
+  .questions .question::after {
+    z-index: -2;
+  }
+  /* The cover of a dossier rounds only the corners it shares with the card: the
+     other ones fall outside it. */
   .dossier-hero .dossier-cover {
-    -webkit-mask-box-image-source: none;
+    -webkit-mask-box-image-width: 24px;
+    -webkit-mask-box-image-outset: 0 0 30px;
+  }
+  @media (min-width: 860px) {
+    .dossier-hero .dossier-cover {
+      -webkit-mask-box-image-outset: 0 0 30px 30px;
+    }
   }
   /* A box without its own frame has no layers. With `border: 0` the border colour
      falls back to the ink, and ::before would draw it as a thick dark ring. */
