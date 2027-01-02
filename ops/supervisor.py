@@ -313,8 +313,7 @@ class Supervisor:
             raise ValueError(f"empty PR #{n}")
         key = f"sync:{n}:{self.base}:{tip}"
         self.record(key, "behind", False, pr=n, head=tip, behind=diff["behind_by"])
-        if (n != 64 and not any(l["name"] == "automerge:hold" for l in pr["labels"])
-                and not getattr(self, "updating", False)):
+        if n != 64 and not any(l["name"] == "automerge:hold" for l in pr["labels"]):
             files = list(pages(f"pulls/{n}/files"))
             if not sync_allowed(ref, files):
                 raise ValueError(f"unsafe sync #{n}")
@@ -330,6 +329,9 @@ class Supervisor:
                 original = read(path, diff["merge_base_commit"]["sha"])[1]
                 if not original or original != read(path, self.base)[1]:
                     raise ValueError(f"record changed on main #{n}")
+            if getattr(self, "updating", False):
+                # One refresh per scan. The checks above never wait for it, or their alarm would come and go.
+                return "behind"
             state = self.old.get(key, {}).copy()
             status = reserve(state, self.now)
             self.rows[key].update(state)

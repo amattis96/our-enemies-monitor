@@ -60,6 +60,14 @@ class Delivery(unittest.TestCase):
         self.assertFalse(job.errors)
         job.plan.assert_any_call("sync_head", tip)
         job.plan.reset_mock()
+        # One refresh per scan: with another one under way this branch only waits.
+        job.rows = {}
+        self.assertEqual(job.check_base(pr), "behind")
+        self.assertEqual([r["status"] for r in job.rows.values()], ["behind"])
+        job.plan.assert_not_called()
+        job.updating, job.rows = False, {}
+        job.check_base(pr)
+        job.plan.reset_mock()
         job.updating = False
         job.old = job.rows.copy()
         self.assertEqual(job.check_base(pr), "behind")
@@ -94,6 +102,11 @@ class Delivery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "event changed"):
             job.check_base(pr)
         job.plan.assert_not_called()
+        # The refresh of another branch in the same scan never hides the alarm.
+        job.updating = True
+        read.side_effect = [(b"", "old"), (b"", "new")]
+        with self.assertRaisesRegex(ValueError, "event changed"):
+            job.check_base(pr)
         read.side_effect = [(b"", "same"), (b"", "same")]
         self.assertEqual(job.check_base(pr), "behind")
         job.plan.assert_not_called()
