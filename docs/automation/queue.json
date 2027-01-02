@@ -190,9 +190,10 @@
       "status": "superseded"
     },
     "base:320": {
-      "severity": "ok",
-      "since": 1798909777,
-      "status": "superseded"
+      "reason": "event changed on main #320",
+      "severity": "failed",
+      "since": 1798909848,
+      "status": "failed"
     },
     "base:334": {
       "severity": "ok",
@@ -1611,10 +1612,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "bcc1a56d65baad923dc6dde90f81ee9b7305dc64",
       "pr": 393,
       "severity": "pending",
-      "since": 1798909777,
-      "status": "behind"
+      "since": 1798909848,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-71d7c55b0c10fd62b4d93f53eeb798b81ef11bdc:open": {
       "severity": "ok",
@@ -1892,9 +1894,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open": {
-      "severity": "ok",
-      "since": 1798909777,
-      "status": "superseded"
+      "pr": 393,
+      "severity": "pending",
+      "since": 1798909848,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:stage": {
       "severity": "ok",
@@ -2449,7 +2452,7 @@
       "status": "closed"
     },
     "pr:382": {
-      "head": "062385cec88bf5191dae538f93c9e1b05cda23b6",
+      "head": "f08efed89ea8242ddef2b06d0c1ece1b7d495185",
       "severity": "pending",
       "since": 1798907255,
       "status": "review_or_merge"
@@ -2484,9 +2487,27 @@
       "status": "review_or_merge"
     },
     "pr:393": {
-      "head": "2cd72e9f80d7b8a4e81dc46f224cc6de14477068",
+      "head": "bcc1a56d65baad923dc6dde90f81ee9b7305dc64",
       "severity": "pending",
       "since": 1798909505,
+      "status": "review_or_merge"
+    },
+    "pr:394": {
+      "head": "6588aea97fda0a4d4fe1586f60ac527cb4883e04",
+      "severity": "pending",
+      "since": 1798909814,
+      "status": "review_or_merge"
+    },
+    "pr:395": {
+      "head": "8a68a3a3312987cfac7845263b25a2dd191d7c22",
+      "severity": "pending",
+      "since": 1798909828,
+      "status": "review_or_merge"
+    },
+    "pr:396": {
+      "head": "815af53207369a49b952c671d681482acef96856",
+      "severity": "pending",
+      "since": 1798909847,
       "status": "review_or_merge"
     },
     "pr:88": {
@@ -6377,14 +6398,9 @@
       "status": "superseded"
     },
     "sync:393:45b79c0797e514cf3459d83bb95c786652977fe2:2cd72e9f80d7b8a4e81dc46f224cc6de14477068": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "2cd72e9f80d7b8a4e81dc46f224cc6de14477068",
-      "next": 1798911577,
-      "pr": 393,
-      "severity": "pending",
-      "since": 1798909777,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798909848,
+      "status": "superseded"
     },
     "sync:97:0186511bbc5d9da93350e1648aeee39cb4d98697:b421fc2377f784f9e7223d9a9268f85c92f5134c": {
       "severity": "ok",
@@ -6477,13 +6493,31 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "behind"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:393:45b79c0797e514cf3459d83bb95c786652977fe2:2cd72e9f80d7b8a4e81dc46f224cc6de14477068",
+        "item": "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open",
         "reason": "",
-        "status": "reserved"
+        "status": "pr_open"
+      },
+      {
+        "hours": 0,
+        "item": "pr:396",
+        "reason": "",
+        "status": "review_or_merge"
+      },
+      {
+        "hours": 0,
+        "item": "pr:395",
+        "reason": "",
+        "status": "review_or_merge"
+      },
+      {
+        "hours": 0,
+        "item": "pr:394",
+        "reason": "",
+        "status": "review_or_merge"
       },
       {
         "hours": 0,
@@ -6532,6 +6566,12 @@
         "item": "sync:320:45b79c0797e514cf3459d83bb95c786652977fe2:4cc65305d33ad09dea00f334dfcb9f1a653c8baf",
         "reason": "",
         "status": "behind"
+      },
+      {
+        "hours": 0,
+        "item": "base:320",
+        "reason": "event changed on main #320",
+        "status": "failed"
       },
       {
         "hours": 0,
