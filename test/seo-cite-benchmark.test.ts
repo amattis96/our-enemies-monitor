@@ -227,6 +227,33 @@ describe("PK-20: check-seo & SEO helpers", () => {
     );
   });
 
+  it("accepts the page of Denmark, not a page or an address of a withheld entity DK", () => {
+    const leaksOf = (route: string) => {
+      const dist = makeTempDist();
+      setupBaselineDist(dist);
+      writeDistFile(dist, "data/v1/withheld.json", JSON.stringify([{ id: "DK" }]));
+      const url = `https://amattis96.github.io/our-enemies-monitor${route}`;
+      const jsonLd = { "@context": "https://schema.org", "@type": "CollectionPage", url };
+      writeDistFile(
+        dist,
+        `${route.slice(1)}index.html`,
+        validPageHtml({
+          sitePath: route,
+          extraHead: `<meta property="og:url" content="${url}" />`,
+          jsonLd: JSON.stringify(jsonLd),
+        }),
+      );
+      writeDistFile(dist, "sitemap-0.xml", `<urlset><url><loc>${url}</loc></url></urlset>`);
+      return auditSeoDist({ distDir: dist })
+        .errors.filter((e) => e.code === "withheld_leak")
+        .map((e) => e.location);
+    };
+    expect(leaksOf("/paesi/DK/")).toEqual([]);
+    expect(leaksOf("/en/paesi/DK/")).toEqual([]);
+    const everywhere = ["/entities/DK/", "/entities/DK/", "/entities/DK/", "sitemap-0.xml"];
+    expect(leaksOf("/entities/DK/").sort()).toEqual(everywhere);
+  });
+
   it("blocks a build that holds a withheld article or announces it", () => {
     const found = (rel: string, text = "") => {
       const dist = makeTempDist();
