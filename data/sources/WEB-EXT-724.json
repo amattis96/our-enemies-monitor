@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-724",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione europea — Code of Conduct on Disinformation: primi rapporti nel quadro DSA pubblicati nel Transparency Centre (24 marzo 2026)"
+  },
+  "publisher": "European Commission (DG CNECT)",
+  "files": [],
+  "urls": [
+    "https://digital-strategy.ec.europa.eu/en/news/code-conduct-disinformation-signatories-publish-their-latest-reports-codes-transparency-0"
+  ],
+  "receipts": [
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/news/code-conduct-disinformation-signatories-publish-their-latest-reports-codes-transparency-0",
+      "acquired_on": "2027-01-02",
+      "sha256": "065015def80df5857374c7ca4ddf2228b0818a37f312560c8e79dc96d04cd6e9",
+      "size_bytes": 52165,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission news item published 2026-03-24 on the first DSA-era Transparency Centre reports (Google, Meta, Microsoft, TikTok and other signatories), reopened HTTP 200 on digital-strategy.ec.europa.eu.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H13: first reporting cycle since recognition as a DSA Code of Conduct; distinguishes platform-reported moderation outputs from independent causal exposure measurement. Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}
