@@ -4,6 +4,8 @@ import type {
   Language,
   LocalizedText,
   Measure,
+  PodcastTextBasis,
+  PodcastTextStatus,
   PolicyVerdict,
   PolicyVerification,
   VerificationMethod,
@@ -209,6 +211,23 @@ export const POLICY_VERDICT_LABELS = {
   proven_benefit: { it: "Beneficio dimostrato", en: "Proven benefit" },
   not_demonstrable: { it: "Non dimostrabile", en: "Not demonstrable" },
 } satisfies Record<PolicyVerdict, Labels>;
+
+export const PODCAST_TEXT_STATUS_LABELS = {
+  current: { it: "Generato dal testo attuale", en: "Made from the current text" },
+  outdated: { it: "Superato: il testo è cambiato", en: "Outdated: the text changed" },
+  unverifiable: {
+    it: "Versione del testo non verificabile",
+    en: "Text version cannot be verified",
+  },
+} as const satisfies Record<PodcastTextStatus, { it: string; en: string }>;
+
+export const PODCAST_TEXT_BASIS_LABELS = {
+  recorded: { it: "Registrata alla generazione", en: "Recorded when the audio was made" },
+  reconstructed: {
+    it: "Ricostruita dalla cronologia pubblica",
+    en: "Reconstructed from the public history",
+  },
+} as const satisfies Record<PodcastTextBasis, { it: string; en: string }>;
 
 export const VERIFICATION_METHOD_LABELS = {
   same_model: {
