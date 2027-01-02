@@ -1,7 +1,7 @@
 {
   "version": 1,
   "programme_job": "G2D",
-  "checked_on": "2026-12-30",
+  "checked_on": "2026-12-31",
   "description": "Registro normalizzato dei publisher presenti in data/sources/*.json, con gruppo proprietario, stato di verifica, tipologia, fonte documentale specifica della proprietà, data effettiva della proprietà separata da checked_at e mappatura leggibile dalla macchina delle riprese (reprise_of). Progettato come base dati per il calcolo dell'indipendenza editoriale (incarico A5 / D16).",
   "conventions": {
     "type_values": ["agenzia", "testata", "istituzione", "sconosciuto"],
@@ -13,30 +13,30 @@
     "non_media_policy": "Think tank, ONG, laboratori accademici, riviste scientifiche, basi dati civiche e comunicati aziendali primari ricevono type='sconosciuto' con qualificazione esplicita in notes."
   },
   "summary": {
-    "total_source_files": 530,
-    "sources_with_publisher": 483,
-    "sources_without_publisher": 47,
-    "unique_raw_publishers": 297,
-    "registered_raw_publishers": 236,
-    "unregistered_raw_publishers": 61,
-    "sources_with_unregistered_publisher": 70,
-    "normalized_entries": 149,
+    "total_source_files": 560,
+    "sources_with_publisher": 509,
+    "sources_without_publisher": 51,
+    "unique_raw_publishers": 311,
+    "registered_raw_publishers": 241,
+    "unregistered_raw_publishers": 70,
+    "sources_with_unregistered_publisher": 81,
+    "normalized_entries": 152,
     "entries_by_ownership_status": {
-      "verified": 74,
-      "institutional": 73,
+      "verified": 75,
+      "institutional": 75,
       "unknown": 2
     },
-    "known_owner_entries": 147,
+    "known_owner_entries": 150,
     "unknown_owner_entries": 2,
     "entries_with_ownership_date": 28,
-    "entries_without_ownership_date": 121,
+    "entries_without_ownership_date": 124,
     "entries_by_type": {
-      "testata": 56,
+      "testata": 57,
       "agenzia": 9,
-      "istituzione": 73,
+      "istituzione": 75,
       "sconosciuto": 11
     },
-    "shared_owner_groups_count": 12,
+    "shared_owner_groups_count": 13,
     "reprise_sources_count": 31,
     "reprise_sources_by_kind": {
       "institutional_release_coverage": 1,
@@ -74,7 +74,7 @@
     },
     {
       "owner_group": "Governo dell'Ucraina",
-      "entry_ids": ["ua-digital-state", "ua-presidency", "ua-sbu", "united24-media"]
+      "entry_ids": ["ua-digital-state", "ua-mod", "ua-presidency", "ua-sbu", "united24-media"]
     },
     {
       "owner_group": "Governo del Regno Unito",
@@ -85,16 +85,20 @@
       "entry_ids": ["un-hrmmu", "un-news", "un-ocha", "un-peacekeeping"]
     },
     {
-      "owner_group": "Skydance Corporation",
-      "entry_ids": ["cbs-news", "cnn", "tvn24"]
+      "owner_group": "Governo dell'Estonia",
+      "entry_ids": ["ee-emta", "ee-government", "ee-mfa"]
     },
     {
       "owner_group": "Governo della Danimarca",
       "entry_ids": ["dk-fe", "dk-nordsjaellands-politi", "dk-pet"]
     },
     {
-      "owner_group": "Governo dell'Estonia",
-      "entry_ids": ["ee-emta", "ee-government", "ee-mfa"]
+      "owner_group": "Skydance Corporation",
+      "entry_ids": ["cbs-news", "cnn", "tvn24"]
+    },
+    {
+      "owner_group": "Governo dei Paesi Bassi",
+      "entry_ids": ["nl-government", "nl-mod"]
     },
     {
       "owner_group": "Governo della Cina",
@@ -105,12 +109,12 @@
       "entry_ids": ["fr-meae", "fr-viginum"]
     },
     {
-      "owner_group": "Governo dei Paesi Bassi",
-      "entry_ids": ["nl-government", "nl-mod"]
-    },
-    {
       "owner_group": "Governo della Polonia",
       "entry_ids": ["pl-kprm", "pl-osw"]
+    },
+    {
+      "owner_group": "Governo italiano",
+      "entry_ids": ["it-government", "it-maeci"]
     }
   ],
   "reprise_of": {
@@ -915,6 +919,19 @@
       "notes": "Tribunale superiore ordinario indipendente del Land di Berlino."
     },
     {
+      "id": "decode39",
+      "normalized_name": "Decode39",
+      "raw_publishers": ["Decode39"],
+      "owner_group": "Decode39 s.r.l.",
+      "ownership_status": "verified",
+      "type": "testata",
+      "ownership_source": "https://decode39.com/about-us/",
+      "ownership_date": null,
+      "checked_at": "2026-12-31",
+      "source_ids": ["WEB-EXT-488"],
+      "notes": "Testata digitale italiana in lingua inglese (spin-off di Formiche), edita da Decode39 s.r.l. (Roma, P.IVA IT 16071261008; autorizzazione del Tribunale di Roma n. 100/2021 del 6 giugno 2021, verificata su pagina ufficiale About Us HTTP 200). Quote azionarie private non pubblicate in dettaglio."
+    },
+    {
       "id": "dk-fe",
       "normalized_name": "Forsvarets Efterretningstjeneste (FE)",
       "raw_publishers": ["Forsvarets Efterretningstjeneste (FE), Danimarca"],
@@ -1100,7 +1117,7 @@
       "ownership_source": "https://info.err.ee/1608708112/err-about-us",
       "ownership_date": "2007-06-01",
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-180", "WEB-EXT-181"],
+      "source_ids": ["WEB-EXT-180", "WEB-EXT-181", "WEB-EXT-482"],
       "notes": "Emittente radiotelevisiva pubblica indipendente dell'Estonia, ente di diritto pubblico istituito il 1º giugno 2007 ai sensi dell'Estonian Public Broadcasting Act; include l'edizione in inglese 'ERR News'."
     },
     {
@@ -1418,14 +1435,14 @@
     {
       "id": "fi-mod",
       "normalized_name": "Ministero della Difesa finlandese",
-      "raw_publishers": ["Ministero della Difesa finlandese"],
+      "raw_publishers": ["Finnish Ministry of Defence", "Ministero della Difesa finlandese"],
       "owner_group": "Governo della Finlandia",
       "ownership_status": "institutional",
       "type": "istituzione",
       "ownership_source": "https://defmin.fi/en/frontpage",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-252"],
+      "source_ids": ["WEB-EXT-252", "WEB-EXT-484"],
       "notes": "Dicastero del Consiglio di Stato (Governo) della Finlandia."
     },
     {
@@ -1528,7 +1545,7 @@
       "ownership_source": "https://hromadske.ua/en/about",
       "ownership_date": null,
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-216"],
+      "source_ids": ["WEB-EXT-216", "WEB-EXT-494"],
       "notes": "Testata digitale ucraina non profit e priva di proprietario privato (ONG 'Hromadske Telebachennia', EDRPOU 38780085), governata collegialmente dai membri e finanziata da donatori e lettori."
     },
     {
@@ -1660,6 +1677,19 @@
       "checked_at": "2026-12-29",
       "source_ids": ["WEB-EXT-056"],
       "notes": "Testata specialistica tedesca su IT e sicurezza informatica edita da IT Verlag für Informationstechnik GmbH (Otterfing, HRB 127960)."
+    },
+    {
+      "id": "it-government",
+      "normalized_name": "Governo italiano (Presidenza del Consiglio dei ministri)",
+      "raw_publishers": ["Governo italiano"],
+      "owner_group": "Governo italiano",
+      "ownership_status": "institutional",
+      "type": "istituzione",
+      "ownership_source": "https://www.governo.it/it",
+      "ownership_date": null,
+      "checked_at": "2026-12-31",
+      "source_ids": ["WEB-EXT-486"],
+      "notes": "Portale istituzionale ufficiale del Governo della Repubblica Italiana (Presidenza del Consiglio dei ministri). Condivide owner_group con it-maeci."
     },
     {
       "id": "it-maeci",
@@ -2596,6 +2626,19 @@
       "notes": "Autorità amministrativa statale distrettuale della città di Kyiv."
     },
     {
+      "id": "ua-mod",
+      "normalized_name": "Ministero della Difesa dell'Ucraina",
+      "raw_publishers": ["Ministry of Defence of Ukraine"],
+      "owner_group": "Governo dell'Ucraina",
+      "ownership_status": "institutional",
+      "type": "istituzione",
+      "ownership_source": "https://mod.gov.ua/en",
+      "ownership_date": null,
+      "checked_at": "2026-12-31",
+      "source_ids": ["WEB-EXT-493"],
+      "notes": "Dicastero esecutivo della Difesa dell'Ucraina. Condivide owner_group con ua-digital-state, ua-presidency, ua-sbu e united24-media."
+    },
+    {
       "id": "ua-presidency",
       "normalized_name": "Presidenza dell'Ucraina",
       "raw_publishers": ["Presidenza dell'Ucraina", "Presidenza ucraina"],
@@ -2976,14 +3019,14 @@
     {
       "id": "yle",
       "normalized_name": "Yle (Yleisradio)",
-      "raw_publishers": ["Yle"],
+      "raw_publishers": ["Yle", "Yle News"],
       "owner_group": "Yleisradio Oy (emittente pubblica finlandese)",
       "ownership_status": "verified",
       "type": "testata",
       "ownership_source": "https://www.finlex.fi/fi/lainsaadanto/1993/1380",
       "ownership_date": "1993",
       "checked_at": "2026-12-29",
-      "source_ids": ["WEB-EXT-029"],
+      "source_ids": ["WEB-EXT-029", "WEB-EXT-481", "WEB-EXT-483", "WEB-EXT-485"],
       "notes": "Emittente radiotelevisiva pubblica nazionale della Finlandia disciplinata dalla legge Yleisradio Oy (1380/1993, Finlex; controllata al 99,98% dallo Stato finlandese e vigilata dal Parlamento; cfr. anche https://statemediamonitor.com/2026/09/finish-broadcasting-corporation-yle/), membro EBU."
     },
     {
