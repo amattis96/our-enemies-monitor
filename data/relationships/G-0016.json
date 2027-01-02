@@ -67,11 +67,15 @@
   ],
   "sources": [
     "S01",
-    "WEB-EXT-312"
+    "WEB-EXT-312",
+    "P03",
+    "WEB-EXT-558"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found 1 synthesis (S01) + 1 court PDF (WEB-EXT-312) = 1 independent primary doc. Added P03 (CPS UK statement, same UK state context as sentencing) and WEB-EXT-558 (The Guardian, independent press). Person-related record: never eligible for AI release."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -22,7 +22,10 @@
     "TL-0064",
     "TL-0119",
     "TL-0120",
-    "EXT-024"
+    "EXT-024",
+    "EXT-054",
+    "EXT-060",
+    "EXT-064"
   ],
   "external_url": null,
   "status": "open_unproven",
@@ -30,12 +33,19 @@
     "S03",
     "S06",
     "S09",
-    "WEB-EXT-039"
+    "WEB-EXT-039",
+    "WEB-EXT-545",
+    "WEB-EXT-546",
+    "WEB-EXT-547",
+    "WEB-EXT-548",
+    "WEB-EXT-549",
+    "WEB-EXT-550"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: new EU sanctions proposals could include the Leipzig/Halle case; monitor final acts and identified subjects. New lead, no general proof of a common principal."
+      "Fonte_09 §7: new EU sanctions proposals could include the Leipzig/Halle case; monitor final acts and identified subjects. New lead, no general proof of a common principal.",
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published events EXT-054 (UK NPSA/MoD alert, 24 Nov 2026), EXT-060 (Romania foiled sabotage plots, 17 Dec 2026), and EXT-064 (Poland 4 arrests over Gdansk plot & Riga arson, 19 Nov 2026), all ai_verified. Added WEB-EXT-545 (Eurojust JIT DE/LT/PL/NL/UK: 22 suspects, cases sent to LT/PL courts for 2024 parcel sabotage), WEB-EXT-546 (Notes from Poland, 2026-01-16: 5 indicted at Warsaw Regional Court), WEB-EXT-547 (Government of Estonia: KaPo attributes 15 Aug 2026 Milrem arson to Russia, 3 Latvian citizens arrested), WEB-EXT-548 (The Guardian, 2026-09-29 corroboration), WEB-EXT-549 (CPS: Leyton warehouse convictions & Oct 2025 sentences under National Security Act 2023), and WEB-EXT-550 (Essex County News: late-2026 confiscation/compensation order £164,301.13 against Dylan Earl, no sentence appeal recorded). Updated knowledge limit: first-instance convictions exist in London (Leyton 2024) and indictments in Poland/Lithuania (DHL/DPD 2024) plus KaPo attribution on Milrem (2026), while Leipzig/Halle, Gdansk/Riga and Romania remain investigative/indictment-stage (E2). Contrary/limiting evidence: no single shared command chain is legally proven across all episodes; Russian denials remain noted. Evidence still needed: trial outcomes in PL/LT (2024 parcels), court filings on Milrem (EE), indictments/verdicts on Leipzig/Halle, Gdansk/Riga and Romania, proxy communications, crypto wallets, Telegram channels and intermediary contracts. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {

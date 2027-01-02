@@ -47,7 +47,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline ~85% cathode / >90% anode global Chinese production shares (period 2025) preserved pending direct access to primary IEA reports: iea.org returned HTTP 403 on 2027-01-02 (no receipt recorded). Comparability limit: overall cathode active material share does not disaggregate LFP cathodes or EU-specific imports."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -5,8 +5,8 @@
     "en": "Sovereign satellite connectivity"
   },
   "indicator": {
-    "it": "IRIS²: primi lanci dal 2029, servizi dal 2030",
-    "en": "IRIS²: first launches from 2029, services from 2030"
+    "it": "IRIS²: 348 satelliti previsti (330 LEO + 18 MEO), concessione da €10,6 mld, primi lanci dal 2029, servizi dal 2030",
+    "en": "IRIS²: 348 planned satellites (330 LEO + 18 MEO), €10.6 bn concession, first launches from 2029, services from 2030"
   },
   "measures": [
     {
@@ -30,29 +30,66 @@
       "qualifier": "exact",
       "out_of": null,
       "period": null
+    },
+    {
+      "label": {
+        "it": "IRIS²: satelliti della costellazione principale ampliata (330 LEO + 18 MEO)",
+        "en": "IRIS²: satellites in expanded main constellation (330 LEO + 18 MEO)"
+      },
+      "value": 348,
+      "unit": "count",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2026"
+    },
+    {
+      "label": {
+        "it": "IRIS²: costo totale concessione 12 anni (UE + ESA + privati)",
+        "en": "IRIS²: total 12-year concession cost (EU + ESA + private)"
+      },
+      "value": 10.6,
+      "unit": "eur_billion",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2024"
+    },
+    {
+      "label": {
+        "it": "IRIS²: quota di finanziamento UE",
+        "en": "IRIS²: EU funding share"
+      },
+      "value": 6,
+      "unit": "eur_billion",
+      "qualifier": "approx",
+      "out_of": null,
+      "period": "2024"
     }
   ],
   "scope": {
-    "it": "Obiettivi e programma, non capacità già operativa",
-    "en": "Targets and programme, not capability already in operation"
+    "it": "Obiettivi e programma in fase di attuazione (concessione firmata il 16 dicembre 2024, accordo di ampliamento del 7 agosto 2026 con SpaceRISE), non capacità già operativa",
+    "en": "Targets and programme in implementation (concession signed 16 December 2024, expansion agreement 7 August 2026 with SpaceRISE), not capability already in operation"
   },
   "consequence": {
-    "it": "Finestra temporale di dipendenza",
-    "en": "Window of dependence"
+    "it": "Finestra temporale di dipendenza da operatori satellitari extra-UE fino all'avvio operativo",
+    "en": "Window of dependence on non-EU satellite operators until operational launch"
   },
   "status": "target",
   "sources": [
     "S08",
-    "S04"
+    "S04",
+    "WEB-EXT-622",
+    "WEB-EXT-623"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 2] Updated with ESA media advisory N° 73-2024 (16 Dec 2024, €10.6 bn total / €6 bn EU) and EC DG DEFIS release (7 Aug 2026, expanded constellation 348 satellites: 330 LEO + 18 MEO, first launches 2029)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "b1aae7719c8669a1",
-        "target_hash": "b113bf41aa01ffaf"
+        "source_hash": "478ebcbf4f9c895f",
+        "target_hash": "90f295ac80110d43"
       }
     }
   },

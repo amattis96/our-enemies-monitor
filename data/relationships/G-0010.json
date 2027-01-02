@@ -47,11 +47,16 @@
   ],
   "sources": [
     "S01",
-    "S00"
+    "S00",
+    "F02",
+    "WEB-EXT-556",
+    "WEB-EXT-557"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found 2 synthesis docs (S01, S00) and 0 web source cards despite EU Council primary_url. Added F02 (EU Council press release), WEB-EXT-557 (Reg (EU) 2024/1428, same EU group as F02) and WEB-EXT-556 (Czech MFA, independent state group). True independent groups: 2 (Unione europea, Repubblica Ceca)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

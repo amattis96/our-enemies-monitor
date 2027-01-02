@@ -19,11 +19,15 @@
   "sources": [
     "S06",
     "S00",
-    "S03"
+    "S03",
+    "WEB-EXT-302",
+    "WEB-EXT-303"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found 3 synthesis docs (S06 internal chronology reprise, S00, S03) and 0 web cards, primary_url=null. Reused existing archived sources from TL-0007: WEB-EXT-302 (CTK / Ceske noviny) and WEB-EXT-303 (Government of the Czech Republic). True independent groups: 2 (CTK, Czech Gov)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

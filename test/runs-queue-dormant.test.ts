@@ -31,6 +31,24 @@ import {
 } from "../src/runs/index.ts";
 
 describe("PK-08: RunManifest, sanitization, and missed-run detection", () => {
+  it("records only negative candidate outcomes and keeps them out of the public projection", () => {
+    const run = (outcome: string) => ({
+      run_id: "C-EXT-20270102T160000Z",
+      task: "C-EXT",
+      role: "verifier",
+      provider: "OpenAI",
+      model: "GPT-6",
+      scheduled_at: "2027-01-02T16:00:00Z",
+      engine_version: ENGINE_VERSION,
+      status: "completed_with_results",
+      assessments: [{ event: "EXT-900", outcome, candidate_blob: "a".repeat(40) }],
+    });
+    const manifest = RunManifestSchema.parse(run("blocked_evidence"));
+    expect(sanitizeRunManifest(manifest)).not.toHaveProperty("assessments");
+    for (const outcome of ["ready_for_d", "ai_verified", "publishable"])
+      expect(RunManifestSchema.safeParse(run(outcome)).success).toBe(false);
+  });
+
   it("strips private queries, sources_consulted, and sensitive error messages in sanitizeRunManifest", () => {
     const manifest: RunManifest = RunManifestSchema.parse({
       run_id: "run-2026-11-25-001",
