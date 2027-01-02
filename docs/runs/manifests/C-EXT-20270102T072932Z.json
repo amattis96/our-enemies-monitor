@@ -1,0 +1,58 @@
+{
+  "run_id": "C-EXT-20270102T072932Z",
+  "task": "C-EXT",
+  "role": "verifier",
+  "provider": "OpenAI",
+  "model": "GPT-6",
+  "scheduled_at": "2027-01-02T07:30:00Z",
+  "started_at": "2027-01-02T07:29:32Z",
+  "finished_at": "2027-01-02T07:34:36Z",
+  "input_commit_sha": "8350e8f146d5ea58df2cbb521978ec3dfcc460d6",
+  "output_commit_sha": null,
+  "engine_version": "0.1.0",
+  "queries": [
+    "Russian MFA original bulletin p. 188 and AP/PBS text on the 3–4 December summons",
+    "Salute Legend and Hao Fan by IMO, independent reporting and corrections",
+    "Barič EU civil protection activation and 2 GHz mobile satellite services Council position, primary and alternate reporting"
+  ],
+  "sources_consulted": [
+    "https://github.com/amattis96/our-enemies-monitor/pull/318#issuecomment-8299852432",
+    "https://github.com/amattis96/our-enemies-monitor/pull/320#issuecomment-8299853950",
+    "https://mid.ru/upload/medialibrary/3e3/c01qclb6ref59zf85vkgmydmd0u3dg5q/%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%8E%D0%BB%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D1%8C%204%20%E2%80%9310%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0.pdf#page=188",
+    "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "https://www.pbs.org/newshour/world/russia-complains-to-uk-and-france-over-alleged-macron-burnham-transcript-branded-as-a-fake",
+    "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+    "https://www.marketscreener.com/news/russia-summons-uk-and-french-ambassadors-over-alleged-burnham-macron-call-ce7851dddf8ef120",
+    "https://home.treasury.gov/news/press-releases/sb0706",
+    "https://ofac.treasury.gov/recent-actions/20261208",
+    "https://griskinternational.com/grisk-map/events/ofac-baranskyi-iran-oil-shipping-sanctions-december-2026/",
+    "https://www.hsfkramer.com/th/notes/sanctions/2026-posts/operation-economic-outcast-targets-global-network-facilitating-iranian-oil-shipments",
+    "https://www.iranintl.com/en/202612080495",
+    "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces",
+    "https://hromadske.ua/en/ukraine/276735-ukraine-to-channel-eur1-billion-from-eu-loan-into-joint-weapons-production",
+    "https://thedefensepost.com/2026/12/30/ukraine-defense-production-eu-loan/",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213418420/job/164787283506",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213418430/job/164787283731",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213425793/job/164787306863",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53213425779/job/164787306800",
+    "https://github.com/amattis96/our-enemies-monitor/actions/runs/53236647756",
+    "https://amattis96.github.io/our-enemies-monitor/timeline/",
+    "https://amattis96.github.io/our-enemies-monitor/data/v1/events.json"
+  ],
+  "errors": [
+    {
+      "code": "SOURCE_OPEN_UNAVAILABLE",
+      "message": "MarineTraffic article returned HTTP 403. The AP report carried by PBS was read directly.",
+      "sensitive": false,
+      "stage": "evidence"
+    },
+    {
+      "code": "LOCAL_CHECK_FAILED",
+      "message": "Local pnpm check encountered Vitest failures. Direct canonical validation found zero errors. GitHub CI and Pages on the pinned main and both required jobs on each exact release HEAD succeeded.",
+      "sensitive": false,
+      "stage": "checks"
+    }
+  ],
+  "status": "completed_with_results",
+  "notes": "Checked the two eligible open release PRs and their histories. Exact byte comparisons yielded the two status changes and one note per file. Original blobs matched at the merge base and on main. EXT-065: AP/PBS and Reuters say the summons took place late on 3 December, with meetings on Friday 4 December. The Russian MFA bulletin directly dates the summons to 4 December, consistent with the UK–French joint statement. EXT-095: OFAC and Treasury name the vessels but the linked GRISK crosscheck omits the names and relies on those notices. Current blocks remain material and were not duplicated. Screened 33 E1/E2 pending candidates in Git import order and reconciled release and correction history. No qualified proposal or secondary-discrepancy correction. In particular EXT-124 concerns approval of a draft agreement, which the title omits. The two most recent merged events EXT-058 and EXT-076 were observed in the public timeline, JSON export, details and packages with their AI notice and original levels. Both blocked events were absent and their direct detail/package URLs returned 404. No event writes. log_delivery: not_configured."
+}
