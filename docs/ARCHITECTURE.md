@@ -679,7 +679,11 @@ methodological disclaimer. The time line is a landscape in the style of the
 are the player without JavaScript. Outside the page (lock screen, notification
 centre) the Media Session API gives the system the article title, the site name,
 the AI label and the square cover. Audio is requested only on play, or when the
-browser player is chosen. An audio in another language carries a label. Episodes
+browser player is chosen. The position is kept in `localStorage` only
+(`web/src/lib/podcast-resume.ts`), under article, language and audio SHA-256, so a new
+recording starts from the beginning. It is written on pause, on leaving the page and at
+most every ten seconds, and applied when the audio metadata arrive; nothing plays by
+itself. An audio in another language carries a label. Episodes
 also appear as a pill linking to `#podcast` on article cards, as a `Podcast`
 filter on `/articles/`, as `AudioObject` in article JSON-LD, and in
 `data/v1/articles.json`.

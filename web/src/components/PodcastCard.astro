@@ -11,6 +11,7 @@ import {
   podcastMinutes,
 } from "../../../src/site/podcasts.ts";
 import { assetHref } from "../lib/links.ts";
+import { resumeKey } from "../lib/podcast-resume.ts";
 import {
   MARKED_ROW,
   RIDGE_ROWS,
@@ -102,6 +103,7 @@ const media = podcastMediaMetadata(
 
 const labels = {
   play: c("Riproduci il podcast", "Play podcast"),
+  resume: c("Riprendi il podcast da", "Resume podcast from"),
   pause: c("Metti in pausa il podcast", "Pause podcast"),
   rate: c("Velocità di riproduzione", "Playback speed"),
   toNative: c("Player del browser", "Browser player"),
@@ -122,6 +124,7 @@ const labels = {
   data-peaks={JSON.stringify(peaks)}
   data-labels={JSON.stringify(labels)}
   data-media={JSON.stringify(media)}
+  data-resume-key={resumeKey(episode.article_id, episode.lang, episode.sha256)}
   data-pagefind-ignore
 >
   <button type="button" class="podcast-play" data-podcast-play aria-label={labels.play}>
@@ -136,6 +139,7 @@ const labels = {
     <h2 class="podcast-title" id="podcast-title">{c("Approfondimento audio", "Audio briefing")}</h2>
     <p class="podcast-meta">
       <span class="podcast-clock" data-podcast-clock>{minutes} min</span>
+      <button type="button" class="podcast-restart" data-podcast-restart hidden>{c("Dall'inizio", "From the start")}</button>
       {origin && <span>{origin}</span>}
     </p>
   </div>
