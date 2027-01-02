@@ -347,6 +347,14 @@ a pair forbidden by a `revisionata` entry still in force (lift the entry or drop
 the relationship); the same edge on a `proposta` entry, and a negative caveat
 without a classification, are warnings.
 
+A new relationship with a negative caveat takes three steps, because the
+registry cannot name an ID that `main` does not have and an `agent/ingest-*`
+branch changes `data/` only: the candidate enters as `needs_review` with its
+whole caveat (a warning), a second PR adds the `proposta` classification, which
+the maintainer merges, and only then can the relationship be released. The tests
+accept the warning for `needs_review` records alone, so an unclassified negative
+caveat never becomes public.
+
 At build time `counterInferenceAudit` (`src/site/inferences.ts`) takes the
 public evidence graph (`graph.json` edges, undirected, participation included),
 computes the deterministic shortest path for every public hypothesis pair and
@@ -569,7 +577,9 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   `{ label, total, unit }`, `unknown_share` and `suppliers[]` `{ name, country,
   economic_group, share }` in percent. Shares and unknown share must add up to
   100 (±0.5 for rounding). Concentration indexes are computed from them, never
-  stored.
+  stored. `unit` is money (`eur`), mass (`kg`, `tonne`), energy (`terajoule`),
+  gas volume (`bcm`, billion cubic metres of natural gas) or `count`: the total
+  keeps the unit of the source and is never converted into another dimension.
 
 The optional fields above are the C0 schema contract (29 December 2026): no
 record used them when they were added, and absence always means "not
