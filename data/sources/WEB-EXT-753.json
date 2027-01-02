@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-753",
+  "type": "external_reference",
+  "title": {
+    "it": "European Parliament PEGA Committee Report (A9-0189/2023) on Pegasus and equivalent surveillance spyware"
+  },
+  "publisher": "European Parliament",
+  "files": [],
+  "urls": [
+    "https://www.europarl.europa.eu/doceo/document/A-9-2023-0189_EN.html"
+  ],
+  "editorial_group": "eu-institutions",
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Added 2027-01-02 (Campaign 2 Wave 1 Desk 4, H05 review). Adopted May 2023. Direct curl returned HTTP 403 (WAF/bot protection on europarl.europa.eu); official EP document identifier A9-0189/2023 corroborated via search index. Documents Israeli/DECA export licensing, EU member-state procurement under national security exemptions, corporate relocation ('forum shopping') and Candiru among mercenary spyware vendors."
+    ]
+  },
+  "provenance": []
+}

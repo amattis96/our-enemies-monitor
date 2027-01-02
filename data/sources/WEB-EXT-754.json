@@ -1,0 +1,22 @@
+{
+  "id": "WEB-EXT-754",
+  "type": "external_reference",
+  "title": {
+    "it": "European Parliament Recommendation (TA-9-2023-0244) following the PEGA inquiry into surveillance spyware"
+  },
+  "publisher": "European Parliament",
+  "files": [],
+  "urls": [
+    "https://www.europarl.europa.eu/doceo/document/TA-9-2023-0244_EN.html"
+  ],
+  "editorial_group": "eu-institutions",
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "Added 2027-01-02 (Campaign 2 Wave 1 Desk 4, H05 review). Adopted June 2023. Direct curl returned HTTP 403 (WAF/bot protection on europarl.europa.eu); official EP document identifier TA-9-2023-0244 corroborated via search index. Calls on EU institutions and member states for export-license transparency, revocation of abusive licenses and strict procurement safeguards on commercial spyware."
+    ]
+  },
+  "provenance": []
+}
