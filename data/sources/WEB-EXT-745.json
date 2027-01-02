@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-745",
+  "type": "external_reference",
+  "title": {
+    "it": "Albanian Daily News — La Russia respinge le accuse di Rama sul coinvolgimento straniero nelle proteste in Albania (2026)"
+  },
+  "publisher": "Albanian Daily News",
+  "files": [],
+  "urls": [
+    "https://albaniandailynews.com/news/russia-rejects-rama-s-claims-of-foreign-involvement-in-violent-protests-in-albania"
+  ],
+  "receipts": [
+    {
+      "url": "https://albaniandailynews.com/news/russia-rejects-rama-s-claims-of-foreign-involvement-in-violent-protests-in-albania",
+      "acquired_on": "2027-01-02",
+      "sha256": "015ca9b09b7503b5f949631c306e3e993a9ac63821536fa881222644791f1d98",
+      "size_bytes": 33117,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Albanian English-language news report recording the official Russian denial of involvement in the 2026 Albanian protests, reopened HTTP 200 on albaniandailynews.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H22 as contrary/official denial record. Reopened HTTP 200 on 2027-01-02. Denial is a party position, not independent proof of absence."
+    ]
+  },
+  "provenance": []
+}
