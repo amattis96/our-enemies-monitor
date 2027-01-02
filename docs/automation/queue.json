@@ -190,10 +190,9 @@
       "status": "superseded"
     },
     "base:320": {
-      "reason": "event changed on main #320",
-      "severity": "failed",
-      "since": 1798912202,
-      "status": "failed"
+      "severity": "ok",
+      "since": 1798915557,
+      "status": "superseded"
     },
     "base:334": {
       "severity": "ok",
@@ -1668,10 +1667,11 @@
       "status": "superseded"
     },
     "ingest": {
+      "head": "33ce12805cb8a2b12394ba59e1984b2bf32fe83a",
       "pr": 393,
       "severity": "pending",
-      "since": 1798915502,
-      "status": "behind"
+      "since": 1798915557,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-26-71d7c55b0c10fd62b4d93f53eeb798b81ef11bdc:open": {
       "severity": "ok",
@@ -1949,9 +1949,10 @@
       "status": "superseded"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open": {
-      "severity": "ok",
-      "since": 1798915502,
-      "status": "superseded"
+      "pr": 393,
+      "severity": "pending",
+      "since": 1798915557,
+      "status": "pr_open"
     },
     "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:stage": {
       "severity": "ok",
@@ -2411,7 +2412,7 @@
       "status": "closed"
     },
     "pr:320": {
-      "head": "4cc65305d33ad09dea00f334dfcb9f1a653c8baf",
+      "head": "df356b61fabdabdd23e9713e45b1549a8d53c9e3",
       "severity": "pending",
       "since": 1798701319,
       "status": "review_or_merge"
@@ -2538,7 +2539,7 @@
       "status": "closed"
     },
     "pr:393": {
-      "head": "40573c9333ed9c2a7ba53032677620c70e4787d3",
+      "head": "33ce12805cb8a2b12394ba59e1984b2bf32fe83a",
       "severity": "pending",
       "since": 1798909505,
       "status": "review_or_merge"
@@ -2574,7 +2575,7 @@
       "status": "closed"
     },
     "pr:404": {
-      "head": "411d79551a5873c41bfd5d75ff3580bb4d3d73f9",
+      "head": "36c152af330d1760cab572610fffb4bccb3c874c",
       "severity": "pending",
       "since": 1798910348,
       "status": "review_or_merge"
@@ -6132,12 +6133,9 @@
       "status": "superseded"
     },
     "sync:320:70d818627cf39cafc193aaf6c3f3c7c47537b69f:4cc65305d33ad09dea00f334dfcb9f1a653c8baf": {
-      "behind": 37,
-      "head": "4cc65305d33ad09dea00f334dfcb9f1a653c8baf",
-      "pr": 320,
-      "severity": "pending",
-      "since": 1798915502,
-      "status": "behind"
+      "severity": "ok",
+      "since": 1798915557,
+      "status": "superseded"
     },
     "sync:320:7423443778c87abc01f87a5298b630c41e316efd:9d57dec351d5fac80f740136ded1f6cdba7359b5": {
       "severity": "ok",
@@ -6710,14 +6708,9 @@
       "status": "superseded"
     },
     "sync:393:70d818627cf39cafc193aaf6c3f3c7c47537b69f:40573c9333ed9c2a7ba53032677620c70e4787d3": {
-      "attempts": 1,
-      "behind": 1,
-      "head": "40573c9333ed9c2a7ba53032677620c70e4787d3",
-      "next": 1798917302,
-      "pr": 393,
-      "severity": "pending",
-      "since": 1798915502,
-      "status": "reserved"
+      "severity": "ok",
+      "since": 1798915557,
+      "status": "superseded"
     },
     "sync:393:77ba42eb271b70e1cf50fb87d985fb89abda2962:bd294ffee0d5efa64cf90340ecfa0a008e7dbd4b": {
       "severity": "ok",
@@ -6872,25 +6865,13 @@
         "hours": 0,
         "item": "ingest",
         "reason": "",
-        "status": "behind"
+        "status": "pr_open"
       },
       {
         "hours": 0,
-        "item": "sync:393:70d818627cf39cafc193aaf6c3f3c7c47537b69f:40573c9333ed9c2a7ba53032677620c70e4787d3",
+        "item": "ingest:agent/ingest-fonte-53-96ab1d0a8eafaebb392d7033d697f10515865a2a:open",
         "reason": "",
-        "status": "reserved"
-      },
-      {
-        "hours": 0,
-        "item": "sync:320:70d818627cf39cafc193aaf6c3f3c7c47537b69f:4cc65305d33ad09dea00f334dfcb9f1a653c8baf",
-        "reason": "",
-        "status": "behind"
-      },
-      {
-        "hours": 0,
-        "item": "base:320",
-        "reason": "event changed on main #320",
-        "status": "failed"
+        "status": "pr_open"
       }
     ],
     "candidates_waiting": 68,
