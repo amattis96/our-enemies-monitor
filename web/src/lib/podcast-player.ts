@@ -7,8 +7,12 @@
  * marked ridge whole. Then the mountain stands where the listener is, and the
  * marked ridge is coloured up to there. It moves only while the sound plays and
  * the card is on screen; with reduced motion it only follows the position.
+ *
+ * A listener who comes back finds the place where they stopped (podcast-resume.ts).
+ * Nothing starts or loads by itself: the sound moves there once its length is known.
  */
 
+import { podcastResume } from "./podcast-resume.ts";
 import { RIDGE_INSET, type RidgeView, ridgeArea, ridgeLine } from "./podcast-ridges.ts";
 import { swapIcon } from "./swap-icon.ts";
 
@@ -18,7 +22,10 @@ const RATES = [1, 1.25, 1.5, 2] as const;
 const SYSTEM_SKIP = 10;
 const FRAME_MS = 1000 / 30;
 
-type Labels = Record<"play" | "pause" | "rate" | "toNative" | "toCompact" | "error", string>;
+type Labels = Record<
+  "play" | "resume" | "pause" | "rate" | "toNative" | "toCompact" | "error",
+  string
+>;
 
 function formatClock(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds));
@@ -53,6 +60,7 @@ function wirePlayer(root: HTMLElement) {
   const tip = find<HTMLElement>("tip");
   const clock = find<HTMLElement>("clock");
   const error = find<HTMLElement>("error");
+  const restartBtn = find<HTMLButtonElement>("restart");
   const labels = JSON.parse(root.dataset.labels ?? "{}") as Labels;
   const fallbackDuration = Number(root.dataset.duration ?? 0);
 
@@ -61,15 +69,30 @@ function wirePlayer(root: HTMLElement) {
   const playing = () => !audio.paused && !audio.ended;
   const started = () => "started" in root.dataset;
 
+  const resume = podcastResume(() => localStorage, root.dataset.resumeKey ?? "");
+  resume.forgetOlder();
+  /** Saved position that waits for the metadata of the sound. */
+  let pending = resume.read(fallbackDuration);
+  const position = () => pending ?? audio.currentTime;
+  /** A page where nothing was played must not erase the position of another tab. */
+  const save = () => {
+    if (pending === null && started() && audio.readyState > 0)
+      resume.save(audio.currentTime, duration());
+  };
+  if (pending !== null) {
+    root.dataset.started = "";
+    restartBtn.hidden = false;
+  }
+
   const landscape = drawLandscape(root, scene, find<SVGSVGElement>("ridges"), {
     playing,
     /** Share already heard, or `null` before the first play. */
-    ratio: () => (started() ? clamp(audio.currentTime / duration(), 0, 1) : null),
+    ratio: () => (started() ? clamp(position() / duration(), 0, 1) : null),
   });
 
   const syncTime = () => {
     const total = duration();
-    const now = clamp(audio.currentTime, 0, total);
+    const now = clamp(position(), 0, total);
     const text = `${formatClock(now)} / ${formatClock(total)}`;
     if (started()) clock.textContent = text;
     range.max = String(Math.floor(total));
@@ -80,7 +103,8 @@ function wirePlayer(root: HTMLElement) {
 
   const syncPlay = () => {
     const on = playing();
-    playBtn.setAttribute("aria-label", on ? labels.pause : labels.play);
+    const start = pending === null ? labels.play : `${labels.resume} ${formatClock(pending)}`;
+    playBtn.setAttribute("aria-label", on ? labels.pause : start);
     swapIcon(playBtn, on ? "ui-pause" : "ui-play");
     if (!on) delete root.dataset.waiting;
     landscape.update();
@@ -88,8 +112,10 @@ function wirePlayer(root: HTMLElement) {
 
   const seek = (seconds: number) => {
     root.dataset.started = "";
+    pending = null;
     audio.currentTime = clamp(seconds, 0, duration());
     syncTime();
+    if (!playing()) syncPlay();
   };
 
   const play = () => {
@@ -112,9 +138,15 @@ function wirePlayer(root: HTMLElement) {
   });
   for (const button of root.querySelectorAll<HTMLButtonElement>("[data-podcast-skip]")) {
     button.addEventListener("click", () =>
-      seek(audio.currentTime + Number(button.dataset.podcastSkip ?? 0)),
+      seek(position() + Number(button.dataset.podcastSkip ?? 0)),
     );
   }
+  restartBtn.addEventListener("click", () => {
+    seek(0);
+    resume.clear();
+    playBtn.focus();
+    restartBtn.hidden = true;
+  });
   range.addEventListener("input", () => seek(Number(range.value)));
   rateBtn.addEventListener("click", () => {
     const next = RATES[(RATES.indexOf(audio.playbackRate as 1) + 1) % RATES.length] ?? 1;
@@ -176,9 +208,9 @@ function wirePlayer(root: HTMLElement) {
     const actions: [MediaSessionAction, MediaSessionActionHandler][] = [
       ["play", play],
       ["pause", () => audio.pause()],
-      ["seekbackward", (by) => seek(audio.currentTime - (by.seekOffset ?? SYSTEM_SKIP))],
-      ["seekforward", (by) => seek(audio.currentTime + (by.seekOffset ?? SYSTEM_SKIP))],
-      ["seekto", (to) => seek(to.seekTime ?? audio.currentTime)],
+      ["seekbackward", (by) => seek(position() - (by.seekOffset ?? SYSTEM_SKIP))],
+      ["seekforward", (by) => seek(position() + (by.seekOffset ?? SYSTEM_SKIP))],
+      ["seekto", (to) => seek(to.seekTime ?? position())],
     ];
     for (const [action, handler] of actions) {
       try {
@@ -196,7 +228,10 @@ function wirePlayer(root: HTMLElement) {
     syncPlay();
     syncTime();
   });
-  audio.addEventListener("pause", syncPlay);
+  audio.addEventListener("pause", () => {
+    syncPlay();
+    save();
+  });
   audio.addEventListener("waiting", () => {
     root.dataset.waiting = "";
   });
@@ -204,10 +239,32 @@ function wirePlayer(root: HTMLElement) {
     delete root.dataset.waiting;
   });
   audio.addEventListener("error", fail);
-  audio.addEventListener("ended", syncPlay);
-  audio.addEventListener("loadedmetadata", syncTime);
-  audio.addEventListener("timeupdate", syncTime);
+  audio.addEventListener("ended", () => {
+    resume.clear();
+    restartBtn.hidden = true;
+    syncPlay();
+  });
+  audio.addEventListener("loadedmetadata", () => {
+    if (pending !== null) {
+      // The real length decides: a position too close to the end starts again.
+      const at = resume.read(duration());
+      pending = null;
+      if (at !== null) audio.currentTime = at;
+      else restartBtn.hidden = true;
+    }
+    syncPlay();
+    syncTime();
+  });
+  audio.addEventListener("timeupdate", () => {
+    syncTime();
+    if (playing() && resume.due()) save();
+  });
   audio.addEventListener("seeked", syncTime);
+  // Phones may close a hidden page without any other event.
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") save();
+  });
   window.addEventListener("oem:tts-play", () => audio.pause());
 
   const setOpen = (open: boolean) => {
@@ -232,6 +289,11 @@ function wirePlayer(root: HTMLElement) {
       localStorage.setItem(STORAGE_KEY, native ? "native" : "compact");
     } catch {}
   });
+
+  if (pending !== null) {
+    syncPlay();
+    syncTime();
+  }
 
   const openOnHash = () => {
     if (location.hash === `#${root.id}`) setOpen(true);

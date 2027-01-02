@@ -185,6 +185,28 @@
   font-weight: 600;
 }
 
+/* Only for who comes back: the area to press is larger than the words */
+.podcast-restart {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.podcast-restart::after {
+  content: "";
+  position: absolute;
+  inset: -0.85rem -0.6rem;
+}
+
+.podcast-restart:hover {
+  text-decoration: underline;
+}
+
 /* The landscape, which is also the time line */
 .podcast-scene {
   grid-area: scene;

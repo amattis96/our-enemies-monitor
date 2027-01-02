@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import orders
+import readiness
 import datetime as dt
 import io
 import json
@@ -249,7 +250,7 @@ class Supervisor:
         self.plan("pending", sum(r["severity"] == "pending" for r in self.rows.values()))
         self.plan("overdue", sum(r["status"] == "overdue" for r in self.rows.values()))
         if queue != self.old:
-            report = status.snapshot(self.root, self.rows, self.now)
+            report = status.snapshot(self.root, self.rows, self.now, getattr(self, "releases", None))
             Path(os.environ["RUNNER_TEMP"], "queue.json").write_text(
                 json.dumps({"queue": queue, "status": report}, sort_keys=True, indent=2))
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -284,6 +285,17 @@ class Supervisor:
                     self.plan("retire_pr", n)
                     self.plan("retire_head", v["head"])
                     self.retiring = True
+
+    def read_releases(self):
+        """Open release and correction PRs for the report only. A failed read never stops the scan."""
+        def found(pr):
+            if readiness.PR.fullmatch(pr["head"]["ref"]):
+                return readiness.release(pr, list(pages(f"issues/{pr['number']}/comments")), read)
+        try:
+            self.releases = [row for row in map(found, self.prs) if row]
+        except Exception as exc:
+            print("Release PRs unavailable", type(exc).__name__)
+            self.releases = None
 
     def check_base(self, pr):
         if pr["number"] in getattr(self, "blocked", {}):
@@ -580,6 +592,7 @@ class Supervisor:
         for key in self.old.keys() - self.rows.keys():
             if key.startswith(("sync:", "base:")) or (key.startswith(("ingest:", "deploy:", "proof:")) and self.base not in key):
                 self.record(key, "superseded")
+        self.read_releases()
         if api("commits/main")["sha"] != self.base:
             raise MainMoved()
         self.save()
@@ -588,7 +601,7 @@ class Supervisor:
                 print("-", key, self.rows[key]["status"], file=out)
             print("## Delivery audit\n\nMain", self.base, "\n\nFailed or awaiting recovery:", len(self.errors),
                   "\n\n[Queue](https://github.com/" + REPO + "/blob/" + STATE + "/" + FILE + ")\n", file=out)
-            print(status.markdown(status.snapshot(self.root, self.rows, self.now)), file=out)
+            print(status.markdown(status.snapshot(self.root, self.rows, self.now, getattr(self, "releases", None))), file=out)
 
 
 
