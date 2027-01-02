@@ -569,7 +569,9 @@ namespaces are disjoint, so a relationship endpoint is resolved by its ID.
   `{ label, total, unit }`, `unknown_share` and `suppliers[]` `{ name, country,
   economic_group, share }` in percent. Shares and unknown share must add up to
   100 (±0.5 for rounding). Concentration indexes are computed from them, never
-  stored.
+  stored. `unit` is money (`eur`), mass (`kg`, `tonne`), energy (`terajoule`),
+  gas volume (`bcm`, billion cubic metres of natural gas) or `count`: the total
+  keeps the unit of the source and is never converted into another dimension.
 
 The optional fields above are the C0 schema contract (29 December 2026): no
 record used them when they were added, and absence always means "not
