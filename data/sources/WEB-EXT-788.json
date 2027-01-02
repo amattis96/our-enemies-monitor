@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-788",
+  "type": "external_reference",
+  "title": {
+    "it": "Dichiarazione dell'Alto Rappresentante a nome dell'UE sulla campagna cyber malevola contro la Repubblica Ceca (APT31, 28 maggio 2025)"
+  },
+  "publisher": "Council of the European Union",
+  "files": [],
+  "urls": [
+    "https://www.consilium.europa.eu/en/press/press-releases/2025/05/28/statement-by-the-high-representative-on-behalf-of-the-eu-on-malicious-cyber-behaviour-targeting-czechia/"
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] HTTP 403 (Consilium WAF blocks automated requests). Official EU HR statement issued 28 May 2025 in solidarity with Czechia following attribution of the MFA cyberespionage campaign to APT31."
+    ]
+  },
+  "provenance": []
+}

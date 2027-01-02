@@ -15,17 +15,23 @@
   "events": [
     "TL-0021"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2020",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0173",
+  "caveat": {
+    "it": "Attacchi informatici del 2020 contro ministeri estoni attribuiti a ufficiali dell'Unità 29155 (GRU) dal Regolamento di esecuzione (UE) 2025/173 (27 gennaio 2025) e dall'advisory congiunto CISA/FBI/Estonia AA24-249A (5 settembre 2024)."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-780",
+    "WEB-EXT-781",
+    "WEB-EXT-777"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte fonti indipendenti: Reg. UE 2025/173 (WEB-EXT-780, HTTP 202 EUR-Lex bot challenge), comunicato Consiglio UE (WEB-EXT-781, HTTP 403 WAF) e CISA/FBI AA24-249A (WEB-EXT-777, HTTP 200, Governo degli Stati Uniti). Aggiunto caveat e valid_from (2020)."
+    ]
   },
   "provenance": [
     {
