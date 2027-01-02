@@ -49,7 +49,7 @@ Delivery also scans after successful Stage deterministic OSINT ingest on the cur
 
 ### Event review refresh, 21 December 2026
 
-PR #113 exposed a wait cycle when C-EXT required a fresh base before the merge gate could refresh the branch. Delivery checks every open agent/publish-EXT-NNN PR but never updates its branch: it records how far the PR is behind main and fails when the event changed on main, because a changed event requires reconciliation. Auto-merge alone refreshes a reviewed event branch, after a valid handoff. Fresh CI and a separate C-EXT verdict remain mandatory. No schedule or prompt changes.
+PR #113 exposed a wait cycle when C-EXT required a fresh base before the merge gate could refresh the branch. Delivery checks every open agent/publish-EXT-NNN PR but never updates its branch: it records how far the PR is behind main and fails when the event changed on main, because a changed event requires reconciliation. This check runs at every scan, also when the scan refreshes another branch. Auto-merge alone refreshes a reviewed event branch, after a valid handoff. Fresh CI and a separate C-EXT verdict remain mandatory. No schedule or prompt changes.
 
 ### Evidence waits, 2 January 2027
 
