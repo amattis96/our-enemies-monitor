@@ -15,17 +15,22 @@
   "events": [
     "TL-0112"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2023-09-13",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1781",
+  "caveat": {
+    "it": "Adozione del Regolamento (UE) 2023/1781 (European Chips Act) del 13 settembre 2023 per rafforzare l'ecosistema europeo dei semiconduttori; il briefing EPRS (WEB-EXT-413) documenta la successiva fase Chips Act 2.0."
+  },
   "sources": [
-    "S04"
+    "S04",
+    "WEB-EXT-790",
+    "WEB-EXT-413"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunto atto giuridico primario Regolamento (UE) 2023/1781 (WEB-EXT-790, HTTP 202 EUR-Lex bot challenge) e briefing EPRS (WEB-EXT-413). ATTENZIONE INDIPENDENZA: entrambe le fonti afferiscono al gruppo Unione europea; per rilascio AI occorre una fonte secondaria esterna."
+    ]
   },
   "provenance": [
     {

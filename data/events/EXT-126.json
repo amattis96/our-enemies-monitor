@@ -31,7 +31,8 @@
   "sources": [
     "S52",
     "WEB-EXT-499",
-    "WEB-EXT-500"
+    "WEB-EXT-500",
+    "WEB-EXT-837"
   ],
   "known_issues": [],
   "review": {
@@ -40,7 +41,8 @@
       "[ingest S52 OEM-20261231-522] OEM-20261231-522 (S52). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-29; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Le autorità riferiscono che non vi sono al momento prove di furto o diffusione di dati e che gli stipendi di dipendenti pubblici e insegnanti non sono a rischio. Nessuna attribuzione a uno Stato o gruppo specifico è stata formulata. La fonte belga primaria (bx1.be) ha restituito HTTP 403.",
-      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement.",
+      "[C2-W3 2027-01-02] Added Clubic (WEB-EXT-837, HTTP 200, 2026-12-28) to strengthen corroboration beyond Hacked.com (WEB-EXT-499) and Haberler (WEB-EXT-500). Official FWB/ETNIC/CCB primary press release URL still to be recovered; drakounews.be and dailybeirut.com returned HTTP 404. No change to status, evidence_level, title, or date."
     ]
   },
   "provenance": []

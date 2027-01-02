@@ -30,7 +30,9 @@
   "url": "https://therecord.media/slovakia-cyberattack-government-office",
   "sources": [
     "S51",
-    "WEB-EXT-489"
+    "WEB-EXT-489",
+    "WEB-EXT-835",
+    "WEB-EXT-836"
   ],
   "known_issues": [],
   "review": {
@@ -39,7 +41,8 @@
       "[ingest S51 OEM-20261231-002] OEM-20261231-002 (S51). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-30; the date is that of the conduct.",
       "Contrary evidence and uncertainty: Fonte giornalistica unica riaperta HTTP 200; il sito governativo slovacco risultava offline per manutenzione. Non sono resi noti i sistemi coinvolti, la portata dei danni né l'autore dell'attacco; assenza di prove pubbliche dell'uso di IA in questo episodio.",
-      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement."
+      "Sidecar note: Candidate only. Targeted coverage 2026-12-27/31. No cutoff advancement.",
+      "[C2-W3 2027-01-02] Added Slovak national news agency TASR (WEB-EXT-835, HTTP 200) and independent outlet Aktuality.sk (WEB-EXT-836, HTTP 200, 2026-12-31) to supplement single source The Record (WEB-EXT-489). Follow-on detail: by 31 Dec 2026 the Government Office stated the active attack had ceased and no citizen data leak occurred. No change to status, evidence_level, title, or date."
     ]
   },
   "provenance": []

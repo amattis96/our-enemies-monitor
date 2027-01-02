@@ -15,20 +15,23 @@
   "events": [
     "TL-0046"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2023-10-08",
   "valid_to": null,
-  "primary_url": null,
+  "primary_url": "https://maritime-executive.com/article/china-drops-criminal-charges-against-captain-in-baltic-anchor-dragging-case",
   "caveat": {
     "it": "Dolo non provato",
     "en": "Intent not proven"
   },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-661",
+    "WEB-EXT-662"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte due fonti indipendenti di stampa: The Maritime Executive (WEB-EXT-661) e South China Morning Post (WEB-EXT-662). Nota sul perimetro: entrambe riguardano principalmente il gasdotto Balticconnector e il procedimento giudiziario sul capitano; caveat esistente 'Dolo non provato' mantenuto intatto. valid_from fissato al 2023-10-08."
+    ],
     "translations": {
       "en": {
         "status": "machine",
