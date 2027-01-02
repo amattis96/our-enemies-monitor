@@ -15,17 +15,23 @@
   "events": [
     "TL-0040"
   ],
-  "valid_from": null,
-  "valid_from_absence": "dated_by_event",
+  "valid_from": "2022-07-15",
   "valid_to": null,
-  "primary_url": null,
-  "caveat": null,
+  "primary_url": "https://home.treasury.gov/news/press-releases/jy0941",
+  "caveat": {
+    "it": "Cyberattacchi distruttivi contro infrastrutture governative albanesi (luglio 2022) attribuiti al MOIS iraniano da Tesoro USA/OFAC (9 settembre 2022), advisory CISA/FBI AA22-264A e condanna del Consiglio Nord Atlantico NATO (8 settembre 2022)."
+  },
   "sources": [
-    "S03"
+    "S03",
+    "WEB-EXT-122",
+    "WEB-EXT-121",
+    "WEB-EXT-783"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": []
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] Audit qualità relazione: aggiunte fonti indipendenti: US Treasury OFAC (WEB-EXT-122), CISA/FBI AA22-264A (WEB-EXT-121) e NATO North Atlantic Council (WEB-EXT-783, HTTP 200). Aggiunto caveat e valid_from (2022-07-15)."
+    ]
   },
   "provenance": [
     {

@@ -1,0 +1,21 @@
+{
+  "id": "WEB-EXT-787",
+  "type": "external_reference",
+  "title": {
+    "it": "U.S. DOJ: incriminazione di sette hacker associati al governo cinese (APT31 / MSS) per intrusioni informatiche (25 marzo 2024)"
+  },
+  "publisher": "U.S. Department of Justice",
+  "files": [],
+  "urls": [
+    "https://www.justice.gov/archives/opa/pr/seven-hackers-associated-chinese-government-charged-computer-intrusions-targeting-perceived"
+  ],
+  "cited_in": [],
+  "origin_type": "primary_document",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-relquality 2027-01-02] HTTP 200 verified. Official DOJ press release charging seven Chinese nationals linked to APT31 and the Chinese Ministry of State Security (MSS) with global computer intrusion conspiracies."
+    ]
+  },
+  "provenance": []
+}
