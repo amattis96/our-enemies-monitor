@@ -232,6 +232,15 @@ marking unapproved claims as reviewed or modifying original provenance.
 
 `publicationReport` derives the public dataset and a complete minimal withheld registry from validated canonical data; server exports reuse that report rather than calculating omissions from an already filtered dataset. `data/v1/withheld.json` exposes only ID, collection and generic reason codes. Withheld persons are only counted, because their ID is made from the name; the manifest includes per-collection withheld counts and the registry path. Withheld detail pages remain 404. The local audit also reports omitted hypothesis event/source IDs and note counts, without note text.
 
+`pnpm audit:assets [--export <folder or https address of data/v1>]` counts, for each
+record type, articles and investigation updates: the distinct IDs on the checked-out
+commit (the denominator), those the gate lets through, and the held ones in one class
+each (protected, `needs_review`, blocked by a dependency, other gate, undetermined).
+It also counts the IDs that exist only on fetched branches, and compares the
+publishable IDs with an export. Without `--export` it says nothing about
+publication: publishable is not published. Use `web/dist/data/v1` for the build and
+the public address for the site. It prints counts only, never an ID, and writes nothing.
+
 `pnpm audit:publication` lists canonical/public counts, states per collection and
 named-person links missing a primary reference or carrying an unregistered URL in separate lists. This is an audit work queue,
 not a declaration that source URLs or all baseline claims are verified.
