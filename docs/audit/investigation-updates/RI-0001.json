@@ -1,0 +1,66 @@
+{
+  "id": "RI-0001",
+  "hypothesis": "H11",
+  "date": "2027-01-02",
+  "summary": {
+    "it": "L'ancora della nave danneggiò due cavi nel Baltico nel novembre 2024. L'autorità svedese per gli incidenti non ha potuto stabilire se il fatto fu voluto o accidentale. Nessuna fonte letta prova un ordine di uno Stato.",
+    "en": "The ship's anchor damaged two Baltic cables in November 2024. The Swedish accident authority could not establish whether this was deliberate or accidental. No source read proves an order from a state."
+  },
+  "new_evidence": [
+    {
+      "text": {
+        "it": "Secondo il rapporto svedese, due elementi pesano in parte contro l'ancora caduta per cattivo fissaggio: il verricello e il pozzo catena senza danni e circa un giorno e mezzo di trascinamento senza che nessuno se ne accorgesse.",
+        "en": "According to the Swedish report, two elements weigh to some extent against an anchor that fell because it was badly secured: no damage to the windlass and chain box, and about a day and a half of dragging that nobody noticed."
+      },
+      "events": [
+        "TL-0066"
+      ],
+      "sources": [
+        "WEB-EXT-374"
+      ]
+    }
+  ],
+  "counterevidence": [
+    {
+      "text": {
+        "it": "L'autorità non ha trovato prove conclusive di un'azione voluta. Il rapporto osserva che calare l'ancora in navigazione avrebbe messo in pericolo la nave stessa.",
+        "en": "The authority found no conclusive evidence of a deliberate act. The report notes that releasing the anchor while underway would have put the ship itself at risk."
+      },
+      "events": [
+        "TL-0066"
+      ],
+      "sources": [
+        "WEB-EXT-374",
+        "WEB-EXT-375"
+      ]
+    },
+    {
+      "text": {
+        "it": "In un altro caso nel Baltico, quello della nave Vezhen, la procura svedese ha escluso il sabotaggio. Il precedente mostra che un'ancora può rompere un cavo per incidente, ma non dice nulla su questa nave.",
+        "en": "In another Baltic case, that of the ship Vezhen, Swedish prosecutors ruled out sabotage. The precedent shows that an anchor can break a cable by accident, but says nothing about this ship."
+      },
+      "events": [],
+      "sources": [
+        "WEB-EXT-374"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "it": "Gli investigatori non hanno avuto accesso al registratore dei dati di viaggio né alle immagini di sorveglianza. I pochi colloqui con l'equipaggio si sono svolti davanti a funzionari cinesi.",
+      "en": "Investigators had no access to the voyage data recorder or the surveillance images. The few crew interviews took place in front of Chinese officials."
+    },
+    {
+      "it": "Ad aprile 2025 l'indagine penale svedese era ancora aperta. Non è stata trovata una decisione successiva.",
+      "en": "In April 2025 the Swedish criminal investigation was still open. No later decision was found."
+    },
+    {
+      "it": "Il rapporto originale dell'autorità non è stato riaperto: i suoi contenuti vengono da due testate che lo riportano.",
+      "en": "The authority's original report was not reopened: its content comes from two outlets that report it."
+    }
+  ],
+  "translation_status": "machine",
+  "proposed_by": "anthropic/claude-opus-5-6",
+  "state": "candidate",
+  "verification": null
+}
