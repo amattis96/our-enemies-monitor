@@ -1,0 +1,63 @@
+{
+  "id": "RI-0002",
+  "hypothesis": "H16",
+  "date": "2027-01-02",
+  "summary": {
+    "it": "La quota russa nelle importazioni di gas dell'UE è scesa molto, mentre il GNL pesa di più e viene soprattutto dagli Stati Uniti. La crisi di Hormuz ha mostrato che il mercato globale è un punto fragile. Quanto rischio si sia spostato non è ancora misurato.",
+    "en": "The Russian share of EU gas imports has fallen sharply, while LNG weighs more and comes mostly from the United States. The Hormuz crisis showed that the global market is a weak point. How much risk has moved is not measured yet."
+  },
+  "new_evidence": [
+    {
+      "text": {
+        "it": "La Commissione europea indica che la quota russa sulle importazioni di gas è passata dal 45% al 13%. Un regolamento del 2026 ne prevede l'eliminazione graduale.",
+        "en": "The European Commission states that the Russian share of gas imports went from 45% to 13%. A 2026 regulation provides for its gradual end."
+      },
+      "events": ["TL-0076"],
+      "sources": ["WEB-EXT-538"]
+    },
+    {
+      "text": {
+        "it": "Nel primo trimestre 2026 gli Stati Uniti hanno fornito il 63% del GNL importato in Europa, contro il 58% del 2025. Per IEEFA l'Europa comprende UE, Regno Unito, Norvegia e Turchia.",
+        "en": "In the first quarter of 2026 the United States supplied 63% of the LNG imported into Europe, against 58% in 2025. For IEEFA, Europe includes the EU, the United Kingdom, Norway and Türkiye."
+      },
+      "events": [],
+      "sources": ["WEB-EXT-540"]
+    },
+    {
+      "text": {
+        "it": "L'Agenzia internazionale dell'energia stima in circa 35 miliardi di metri cubi il GNL perso fra marzo e giugno 2026 per la chiusura dello Stretto di Hormuz.",
+        "en": "The International Energy Agency estimates at about 35 billion cubic metres the LNG lost between March and June 2026 because of the closure of the Strait of Hormuz."
+      },
+      "events": ["TL-0103"],
+      "sources": ["WEB-EXT-539"]
+    }
+  ],
+  "counterevidence": [
+    {
+      "text": {
+        "it": "La concentrazione sugli Stati Uniti e il passaggio da Hormuz sono due rischi diversi: il GNL statunitense non attraversa lo Stretto. Sommarli come un unico rischio spostato dalla Russia sarebbe un errore.",
+        "en": "The concentration on the United States and the passage through Hormuz are two different risks: US LNG does not cross the Strait. Adding them up as one risk moved from Russia would be a mistake."
+      },
+      "events": [],
+      "sources": ["WEB-EXT-539", "WEB-EXT-540"]
+    }
+  ],
+  "limits": [
+    {
+      "it": "Manca una misura comune del rischio prima e dopo: le quote dicono da dove arriva il gas, non quanto sarebbe facile sostituirlo.",
+      "en": "There is no common measure of the risk before and after: shares say where the gas comes from, not how easily it could be replaced."
+    },
+    {
+      "it": "Servono dati mensili sui fornitori dopo il 1° gennaio 2027, quando si applica il divieto ai contratti a lungo termine di GNL russo.",
+      "en": "Monthly supplier data are needed after 1 January 2027, when the ban applies to long-term contracts for Russian LNG."
+    },
+    {
+      "it": "Nulla di quanto letto indica un'azione deliberata contro l'Europa o le sue proteste.",
+      "en": "Nothing read points to a deliberate action against Europe or its protests."
+    }
+  ],
+  "translation_status": "machine",
+  "proposed_by": "anthropic/claude-opus-5-6",
+  "state": "candidate",
+  "verification": null
+}
