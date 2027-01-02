@@ -1,0 +1,23 @@
+{
+  "id": "WEB-EXT-606",
+  "type": "external_reference",
+  "title": {
+    "it": "IEEFA — European LNG Tracker (quota USA nelle importazioni LNG europee: ~58% nel 2025, 63% nel T1 2026, previsione ~66% FY 2026)"
+  },
+  "publisher": "Institute for Energy Economics and Financial Analysis (IEEFA)",
+  "files": [],
+  "urls": [
+    "https://ieefa.org/european-lng-tracker"
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "IEEFA European LNG Tracker reporting US share of EU/European LNG imports (~58% in 2025; 63% observed in Q1 2026; ~66% projected for full year 2026) and country-level concentrations (Germany 89%, Croatia 87%, Netherlands 77%, Poland 75%, Greece 73% in early 2026).",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 1] No SHA-256 receipt recorded (ieefa.org returns HTTP 403 to automated curl). Figures verified via indexed ieefa.org excerpts on 2027-01-02. Note perimeter difference: IEEFA European LNG Tracker covers Europe (including UK) in several country metrics, whereas Eurostat covers EU-27.",
+      "[Task C review 2027-01-02] Page opened: Europe is EU-27, United Kingdom, Norway and Türkiye. 58% in 2025, 63% in Q1 2026, two thirds forecast for 2026."
+    ]
+  },
+  "provenance": []
+}
