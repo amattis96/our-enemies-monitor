@@ -24,3 +24,20 @@ Before blocking an otherwise eligible candidate, test whether removing a dispute
 1. Reopen the originals and counterevidence. Record the common claims, omitted detail, URLs, locators and why the difference is immaterial. A disagreement about occurrence, event date, actor, responsibility, intent, legal outcome, scope or a material quantity is not incidental. Never hide exculpatory evidence or change evidence level. All exclusions in step 2 above remain. If the remaining claim lacks support or the omission would mislead, block.
 2. For a merged pending candidate, C-EXT checks all PR states and existing corrections first. Skip active releases, holds, unchanged rejected fixes and duplicate work. Propose at most one correction per event on `agent/ingest-correction-EXT-NNN` from current main, counting against the two-proposal cap. Only edit that candidate's description and evidence note, append a dated review note with traceable sources and rationale, and align existing machine translations and hashes when needed. Preserve original notes, source records and links, archive, provenance, known issues, dates, title, evidence level and pending_integration / needs_review. Never edit a human translation or a published event. Block if a wider change is needed.
 3. Task C reviews the correction independently under the ordinary ingest gate. Reject unrelated changes. Verify all retained claims, translations and exact-head checks. No change of publication state. After merge, C-EXT rereads the corrected candidate against the archive and evidence. A documented difference limited to the omitted detail does not itself block the supported claim. Follow steps 1–5 above, including the status-only release PR and fresh verification in a later run. A correction alone never authorizes publication.
+
+## Unchanged blocks
+
+A block is not a reason to read the same evidence again. It is also never an approval. Decide first what changed since the last handoff with `BLOCKED_EVIDENCE`, `BLOCKED_HUMAN` or a recorded assessment.
+
+| What changed | Do |
+| --- | --- |
+| Only `main`, or only the base of the PR branch: same record blob on main, same cited source records, same proposed file apart from `reviewed_head` and `date` in the note | The block still holds. Skip it: do not reopen the sources or write a new comment |
+| The candidate or a cited source record on main | New review from the originals |
+| The proposal: another primary, crosscheck, basis or limit in the note | New review in a separate run |
+| New public evidence on the blocked point, which the run can name | New review of that point, then of the whole event before any positive verdict |
+| Nothing, but seven days have passed since the last handoff on a `BLOCKED_EVIDENCE` | One new search for evidence. At most one such block per run, the oldest first |
+
+1. A skipped block does not count as a proposal waiting for verification and does not use the two-proposal cap. With only blocked PRs open, go on to the next eligible candidate in FIFO order.
+2. Only negative outcomes outlive a HEAD. `READY_FOR_D` and `PENDING_CHECKS` hold for the exact HEAD they name. Any other HEAD needs the full verification of step 4, and the refresh rules of [auto-merge](AUTO_MERGE.md) do not change.
+3. For a candidate examined without opening a PR, record the outcome in `assessments` of the [run manifest](../runs/README.md): event, `blocked_evidence`, `blocked_human` or `correction_needed`, and the blob SHA of the record on main. Later runs read it on main and in the open `agent/runs-C-EXT-*` PR. Never record a positive outcome there, or the details of a case about a person.
+4. When in doubt about what changed, review again.
