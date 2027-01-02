@@ -40,7 +40,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline IEA 2024 global sintered permanent magnet production share (94%) preserved pending direct access to primary IEA reports: iea.org returned HTTP 403 on 2027-01-02 (no receipt recorded). Denominator is global magnet production, not EU demand share (compare X-001)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

@@ -19,6 +19,17 @@
       "qualifier": "exact",
       "out_of": null,
       "period": null
+    },
+    {
+      "label": {
+        "it": "Porti UE distinti con presenza di imprese statali cinesi (SOE, PE 747.278)",
+        "en": "Distinct EU ports with Chinese state-owned enterprise presence (SOEs, PE 747.278)"
+      },
+      "value": 15,
+      "unit": "count",
+      "qualifier": "exact",
+      "out_of": null,
+      "period": "2023"
     }
   ],
   "scope": {
@@ -32,16 +43,19 @@
   "status": "observed",
   "sources": [
     "S08",
-    "S04"
+    "S04",
+    "WEB-EXT-641"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline 14 EU ports (S04/S08, period null) preserved for auditability. Added primary dated measure (15 distinct EU ports, period 2023) from European Parliament TRAN Committee study PE 747.278 (September 2023, p. 14, WEB-EXT-641, PDF verified HTTP 200). Comparability limit: PE 747.278 counts Chinese state-owned enterprises (COSCO, China Merchants) and explicitly excludes two non-SOE Hutchison Ports Holdings terminals (Gdynia, Poland; Stockholm Free Port, Sweden); most stakes are minority holdings in individual terminals rather than full port control (Piraeus is the exception). See X-022 for throughput share (~10%) and 2004-2021 deal values."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "2e050f5fc31cb2b6",
-        "target_hash": "7a1f226a823e521e"
+        "source_hash": "049d8f27e9127c68",
+        "target_hash": "43887dbbc0febcdc"
       }
     }
   },
