@@ -94,7 +94,7 @@ export function assetRow(input: AssetInput): AssetRow {
     held,
     only_on_branches:
       input.branches && new Set(input.branches.filter((id) => !canonical.has(id))).size,
-    exported: exported && exported.size,
+    exported: exported?.size ?? null,
     publishable_not_exported: exported && [...publishable].filter((id) => !exported.has(id)).length,
     exported_not_publishable: exported && [...exported].filter((id) => !publishable.has(id)).length,
   };
