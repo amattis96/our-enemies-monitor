@@ -32,7 +32,10 @@
     "S39",
     "WEB-EXT-256",
     "WEB-EXT-257",
-    "WEB-EXT-258"
+    "WEB-EXT-258",
+    "WEB-EXT-502",
+    "WEB-EXT-503",
+    "WEB-EXT-504"
   ],
   "known_issues": [],
   "review": {
@@ -41,7 +44,8 @@
       "[ingest S39 OEM-20261227-392] OEM-20261227-392 (S39). Update type NEW_POLICY; candidate event, not yet merged into the timeline.",
       "New evidence published 2026-12-08; the date is that of the conduct.",
       "Contrary evidence and uncertainty: I riferimenti derivano dall’atto statunitense. Non equivalgono a un accertamento giudiziario né a un sequestro fisico. Nessuna equivalenza automatica con le sanzioni UE o con la flotta ombra russa.",
-      "Sidecar note: DEC26-EVT-015. Targeted recovery only. No cutoff advancement."
+      "Sidecar note: DEC26-EVT-015. Targeted recovery only. No cutoff advancement.",
+      "[w1-events 2027-01-02] Linked independent corroborating source records WEB-EXT-502 (Iran International), WEB-EXT-503 (Diplomacy & Law) and WEB-EXT-504 (Maritime Optima), all HTTP 200 verified and naming both designated tankers Salute Legend (IMO 9174622) and Hao Fan (IMO 9258167). No change to status, evidence level, dates, title or description."
     ]
   },
   "provenance": []

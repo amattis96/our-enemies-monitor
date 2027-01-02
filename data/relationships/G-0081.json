@@ -13,7 +13,8 @@
   "evidence_level": "E1",
   "evidence_status": "documented",
   "events": [
-    "TL-0137"
+    "TL-0137",
+    "EXT-037"
   ],
   "valid_from": null,
   "valid_from_absence": "dated_by_event",
@@ -30,7 +31,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-graph] 2027-01-02: linked follow-on published event EXT-037 (Starshield restrictions in Ukraine)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

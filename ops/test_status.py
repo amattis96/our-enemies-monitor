@@ -110,6 +110,19 @@ class Status(unittest.TestCase):
         text = status.markdown(s)
         self.assertIn("| 2026-12-28 | 2 | 0 | 0 | 0 | 2 |", text)
 
+    def test_readiness_is_separate_from_the_structural_category(self):
+        s = status.snapshot(self.root, {}, 0)
+        self.assertEqual(s["events"]["publishable"], 1)
+        self.assertEqual({k: v for k, v in s["readiness"]["states"].items() if v}, dict(unknown=1))
+        self.assertFalse(s["readiness"]["open_prs_read"])
+        text = status.markdown(s)
+        self.assertIn("structural prefilter", text)
+        self.assertIn("| unknown | 1 |", text)
+        self.put("docs/runs/manifests/C-EXT-1.json", "{")
+        s = status.snapshot(self.root, {}, 0)
+        self.assertIsNone(s["readiness"])
+        self.assertIn("Not measured", status.markdown(s))
+
     def test_shallow_history_is_not_measured(self):
         self.git("init", "-q")
         self.commit("2026-12-27T10:00:00Z")

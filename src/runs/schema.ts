@@ -63,6 +63,27 @@ export const PublicRunErrorSchema = z
   .describe("Sanitized error entry safe for public run manifests.");
 export type PublicRunError = z.infer<typeof PublicRunErrorSchema>;
 
+/**
+ * Negative outcome of one candidate, bound to the exact record that was read. A
+ * later run may skip an identical candidate. There is no positive outcome here:
+ * a release always needs its own PR and a fresh verification.
+ */
+export const RunAssessmentSchema = z
+  .strictObject({
+    event: z
+      .string()
+      .regex(/^EXT-\d{3,}$/)
+      .describe("Candidate event examined by the run."),
+    outcome: z
+      .enum(["blocked_evidence", "blocked_human", "correction_needed"])
+      .describe("Why no release was proposed. Never a positive verdict."),
+    candidate_blob: z
+      .string()
+      .regex(/^[0-9a-f]{40}$/)
+      .describe("Git blob SHA of data/events/<event>.json on main, as read by the run."),
+  })
+  .describe("Negative outcome of a candidate event, valid only for the same record and sources.");
+
 export const RunManifestSchema = z
   .strictObject({
     run_id: z.string().min(1).describe("Unique identifier of the run."),
@@ -130,6 +151,11 @@ export const RunManifestSchema = z
       .min(1)
       .optional()
       .describe("Optional scheduled slot identifier for missed-run reconciliation."),
+    assessments: z
+      .array(RunAssessmentSchema)
+      .min(1)
+      .optional()
+      .describe("Negative outcomes of candidate events examined in the run (C-EXT only)."),
     notes: z
       .string()
       .min(1)
