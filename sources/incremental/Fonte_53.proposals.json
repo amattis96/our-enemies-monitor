@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.1",
+  "source": {
+    "code": "S53",
+    "file": "sources/incremental/Fonte_53_Recupero_Cronologico_2027-01-02.md",
+    "title": {
+      "it": "Fonte_53 | Recupero cronologico selettivo (23, 24, 30, 31 dicembre 2026 e 1º gennaio 2027) | 2027-01-02"
+    },
+    "created_at": "2027-01-02",
+    "coverage": {
+      "start": "2026-12-23",
+      "end": "2027-01-01"
+    },
+    "exhaustive_cutoff": "2026-12-29",
+    "baseline_source": "S52",
+    "repository_commit": "80ddfa8fc0bc1199bcc462aaf12740db17e546b4"
+  },
+  "references": [
+    {
+      "key": "R01",
+      "title": {
+        "it": "OSCE formally approves chairmanships for 2027–2030"
+      },
+      "publisher": "Frontnews Georgia",
+      "url": "https://frontnews.ge/en/news/osce-formally-approves-chairmanships-for-20272030",
+      "published": "2026-12-31"
+    },
+    {
+      "key": "R02",
+      "title": {
+        "it": "Norway assumes OSCE chairmanship"
+      },
+      "publisher": "Islamabad Post",
+      "url": "https://islamabadpost.com.pk/norway-assumes-osce-chairmanship/",
+      "published": "2027-01-01"
+    },
+    {
+      "key": "R03",
+      "title": {
+        "it": "Lithuania takes over EU helm with defence and Ukraine in focus"
+      },
+      "publisher": "Daily Finland",
+      "url": "https://www.dailyfinland.fi/europe/53076/Lithuania-takes-over-EU-helm-with-defence-and-Ukraine-in-focus",
+      "published": "2027-01-01"
+    },
+    {
+      "key": "R04",
+      "title": {
+        "it": "Lithuania takes over the Presidency of the Council of the EU: what this means for Ukraine and what support it can count on"
+      },
+      "publisher": "UNN",
+      "url": "https://unn.ua/en/news/lithuania-takes-over-the-presidency-of-the-council-of-the-eu-what-this-means-for-ukraine-and-what-support-it-can-count-on",
+      "published": "2027-01-02"
+    },
+    {
+      "key": "R05",
+      "title": {
+        "it": "After 14 Years of Development, Poland Has Ordered 46 Sajna Radars for Air Defense"
+      },
+      "publisher": "Militarnyi",
+      "url": "https://militarnyi.com/en/news/after-14-years-of-development-poland-has-ordered-46-sajna-radars-for-air-defense/",
+      "published": "2026-12-24"
+    },
+    {
+      "key": "R06",
+      "title": {
+        "it": "Poland Signs €1.95 Billion Deal for 46 SAJNA Fire-Control Radars to Boost National Air Defense"
+      },
+      "publisher": "Army Recognition",
+      "url": "https://www.armyrecognition.com/news/army-news/2026/poland-signs-eur1-95-billion-deal-for-46-sajna-fire-control-radars-to-boost-national-air-defense",
+      "published": "2026-12-31"
+    }
+  ],
+  "operations": [
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-001",
+      "item": "OEM-20270102-001",
+      "sources": [
+        "R01",
+        "R02"
+      ],
+      "notes": [
+        "Candidate only. Selective chronological recovery for 2026-12-23, 24, 30, 31 and 2027-01-01. Completes EXT-114 silence procedure. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "OSCE: adozione formale per consenso delle presidenze 2027–2030 e passaggio alla Norvegia"
+      },
+      "description": {
+        "it": "Il 31 dicembre 2026 il Consiglio ministeriale dell'OSCE ha adottato formalmente per consenso tra i 57 Stati partecipanti la decisione sulla successione delle presidenze 2027–2030 (Norvegia 2027, Azerbaigian 2028, Austria 2029, Armenia 2030), al termine della procedura del silenzio di cinque giorni scaduta senza obiezioni. Il 1º gennaio 2027 la Norvegia ha assunto ufficialmente la presidenza dell'OSCE subentrando alla Svizzera."
+      },
+      "date": {
+        "start": "2026-12-31",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-31",
+      "themes": [
+        "geopolitics_diplomacy",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Austria (Vienna), Norvegia, Svizzera, Azerbaigian, Armenia"
+      },
+      "places": [
+        "AT",
+        "NO",
+        "CH",
+        "AZ",
+        "AM"
+      ],
+      "evidence_note": {
+        "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: Frontnews Georgia (31 dicembre 2026) e Islamabad Post (1º gennaio 2027)."
+      },
+      "publisher": "Frontnews Georgia",
+      "url": "https://frontnews.ge/en/news/osce-formally-approves-chairmanships-for-20272030",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Le pagine ufficiali OSCE (osce.org/chairpersonship/671185 e /671186) hanno restituito HTTP 403 ai client automatici, impedendo la lettura diretta del testo della decisione ministeriale. L'atto risolve la successione istituzionale ma non autorizza missioni di monitoraggio in Ucraina."
+      },
+      "related": [
+        "EXT-114"
+      ]
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-002",
+      "item": "OEM-20270102-002",
+      "sources": [
+        "R03",
+        "R04"
+      ],
+      "notes": [
+        "Candidate only. Selective chronological recovery covering 2027-01-01 gap. No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "UE: la Lituania assume la Presidenza di turno del Consiglio dell'Unione europea"
+      },
+      "description": {
+        "it": "Il 1º gennaio 2027 la Lituania ha assunto dall'Irlanda la Presidenza di turno del Consiglio dell'Unione europea per il primo semestre 2027. Il programma semestrale presentato dal governo di Vilnius indica tra le priorità la sicurezza e resilienza europea, i finanziamenti per la difesa aerea e anti-drone e la protezione del confine orientale, il sostegno all'Ucraina e alla sua adesione all'UE, la competitività e la riduzione delle dipendenze strategiche."
+      },
+      "date": {
+        "start": "2027-01-01",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2027-01-01",
+      "themes": [
+        "eu_nato_response",
+        "geopolitics_diplomacy",
+        "industry_dependencies"
+      ],
+      "geography": {
+        "it": "Lituania, Unione europea"
+      },
+      "places": [
+        "LT"
+      ],
+      "evidence_note": {
+        "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: Daily Finland / dpa (1º gennaio 2027) e UNN (2 gennaio 2027)."
+      },
+      "publisher": "Daily Finland",
+      "url": "https://www.dailyfinland.fi/europe/53076/Lithuania-takes-over-EU-helm-with-defence-and-Ukraine-in-focus",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Le pagine ufficiali del Consiglio UE (consilium.europa.eu) e del governo lituano (lithuania.lt) hanno restituito HTTP 403 ai client automatici. La presidenza di turno è una funzione di coordinamento dell'agenda politica e legislativa: le priorità non costituiscono norme vincolanti né stanziamenti approvati."
+      },
+      "related": []
+    },
+    {
+      "op": "create_event",
+      "ref": "OEM-20270102-003",
+      "item": "OEM-20270102-003",
+      "sources": [
+        "R05",
+        "R06"
+      ],
+      "notes": [
+        "Candidate only. Closes lead flagged in Fonte_51 (Piste non proposte: SAJNA radar contract signed 2026-12-23). No cutoff advancement."
+      ],
+      "update_type": "NEW_EVENT",
+      "evidence_level": "E2",
+      "title": {
+        "it": "Polonia: firmato contratto da circa 8,3 miliardi di PLN per 46 radar di controllo del fuoco SAJNA"
+      },
+      "description": {
+        "it": "Il 23 dicembre 2026, presso lo stabilimento PIT-RADWAR di Kobyłka vicino a Varsavia, l'Agenzia polacca degli armamenti e il consorzio PGZ-NAREW hanno firmato un contratto da circa 8,3 miliardi di PLN (circa 1,95 miliardi di euro) per la fornitura di 46 radar multifunzione di controllo del fuoco SAJNA, con portata fino a 180 km, destinati ai sistemi di difesa aerea Narew e Wisła. Il pacchetto include esca radar, addestramento, supporto logistico e integrazione nel sistema IBCS; le consegne sono programmate tra il 2030 e il 2036."
+      },
+      "date": {
+        "start": "2026-12-23",
+        "end": null,
+        "precision": "day"
+      },
+      "published": "2026-12-24",
+      "themes": [
+        "armed_conflict",
+        "eu_nato_response"
+      ],
+      "geography": {
+        "it": "Polonia"
+      },
+      "places": [
+        "PL"
+      ],
+      "evidence_note": {
+        "it": "Due testate specializzate indipendenti riaperte HTTP 200 il 2 gennaio 2027: Militarnyi (24 dicembre 2026) e Army Recognition (31 dicembre 2026)."
+      },
+      "publisher": "Militarnyi",
+      "url": "https://militarnyi.com/en/news/after-14-years-of-development-poland-has-ordered-46-sajna-radars-for-air-defense/",
+      "claims": {
+        "perpetrator": null,
+        "sponsor": null,
+        "motive": null,
+        "impact": null
+      },
+      "contrary_evidence": {
+        "it": "Il comunicato primario del Ministero della Difesa polacco non è stato letto direttamente. Il contratto è un programma di acquisizione pluriennale con consegne previste tra il 2030 e il 2036 e nessun impiego operativo immediato."
+      },
+      "related": []
+    }
+  ]
+}
