@@ -1,0 +1,35 @@
+{
+  "id": "G-0546",
+  "subject": "UA",
+  "predicate": "HA_ATTRIBUITO_ATTACCHI_POST_TREGUA_26_DICEMBRE_A",
+  "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_BY_AUTHORITY",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "military",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-076"
+  ],
+  "valid_from": "2026-12-26",
+  "valid_to": null,
+  "primary_url": "https://www.president.gov.ua/en/news/rozvidniki-gur-zdobuli-chitku-informaciyu-pro-pidgotovku-ros-107985",
+  "caveat": {
+    "it": "Attribuzione della presidenza ucraina del 26 dicembre 2026 relativa a nuovi attacchi contro una centrale e infrastrutture idriche a Kyiv al termine della prima pausa festiva."
+  },
+  "sources": [
+    "WEB-EXT-217",
+    "WEB-EXT-218"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-076; Lane A candidate (both ends public, no natural persons, 2 independent sources)."
+    ]
+  },
+  "provenance": []
+}

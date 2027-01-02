@@ -1,0 +1,35 @@
+{
+  "id": "G-0547",
+  "subject": "OSCE",
+  "predicate": "HA_PROPOSTO_PRESIDENZA_2027_A",
+  "object": "NORWAY",
+  "predicate_mapping": {
+    "canonical_predicate": null,
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": "no_faithful_predicate"
+  },
+  "relation_class": "diplomacy",
+  "evidence_level": "E1",
+  "evidence_status": "documented",
+  "events": [
+    "EXT-114"
+  ],
+  "valid_from": "2026-12-26",
+  "valid_to": null,
+  "primary_url": "https://www.eda.admin.ch/it/presidenza-svizzera-osce-2026",
+  "caveat": {
+    "it": "Progetto di successione delle presidenze OSCE 2027-2030 approvato dal Consiglio permanente il 26 dicembre 2026 con avvio della procedura del silenzio."
+  },
+  "sources": [
+    "WEB-EXT-293",
+    "WEB-EXT-294"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-114; Lane A pending OSCE and NORWAY entity releases."
+    ]
+  },
+  "provenance": []
+}
