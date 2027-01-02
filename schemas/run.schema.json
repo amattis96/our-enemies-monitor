@@ -223,6 +223,42 @@
       "type": "string",
       "minLength": 1
     },
+    "assessments": {
+      "description": "Negative outcomes of candidate events examined in the run (C-EXT only).",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "pattern": "^EXT-\\d{3,}$",
+            "description": "Candidate event examined by the run."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "blocked_evidence",
+              "blocked_human",
+              "correction_needed"
+            ],
+            "description": "Why no release was proposed. Never a positive verdict."
+          },
+          "candidate_blob": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$",
+            "description": "Git blob SHA of data/events/<event>.json on main, as read by the run."
+          }
+        },
+        "required": [
+          "event",
+          "outcome",
+          "candidate_blob"
+        ],
+        "additionalProperties": false,
+        "description": "Negative outcome of a candidate event, valid only for the same record and sources."
+      }
+    },
     "notes": {
       "description": "Optional operational notes (impediments, limits); minimized for secrets before storage.",
       "type": "string",

@@ -1,7 +1,14 @@
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { type Article, PodcastEpisode } from "../model/index.ts";
+import {
+  type Article,
+  PodcastEpisode,
+  type PodcastSourceText,
+  type PodcastTextStatus,
+} from "../model/index.ts";
 import { repoPath } from "./paths.ts";
+import { sourceHash, targetHash } from "./translations.ts";
 import type { Issue } from "./validate.ts";
 
 /**
@@ -10,6 +17,43 @@ import type { Issue } from "./validate.ts";
  * run reports everything at once.
  */
 export const PODCASTS_DIR = repoPath("content/podcasts");
+
+/**
+ * Fingerprint of the article text in one language: the `source_hash` or `target_hash`
+ * of its translation. A dossier adds its verdicts, which are codes and not texts.
+ * Null when the article has no text in that language.
+ */
+export function podcastTextHash(
+  { title, summary, body, policy }: Article,
+  lang: PodcastSourceText["lang"],
+): string | null {
+  if (body[lang] === undefined) return null;
+  const record = { title, summary, body, ...(policy && { policy }) };
+  const text = lang === "it" ? sourceHash(record) : targetHash(record);
+  if (!policy) return text;
+  const verdicts = policy.measures.map((m) => [m.verdict, (m.effects ?? []).map((e) => e.verdict)]);
+  return createHash("sha256")
+    .update(JSON.stringify([text, verdicts]))
+    .digest("hex")
+    .slice(0, 16);
+}
+
+/**
+ * Does the episode still match the article? Only the text it was made from counts,
+ * so a new translation does not touch an Italian episode. Without that reference a
+ * later article date shows that it is outdated; nothing can show that it is current.
+ */
+export function podcastTextStatus(
+  episode: PodcastEpisode,
+  article: Article | undefined,
+): PodcastTextStatus {
+  if (!article) return "unverifiable";
+  const { source_text: source, article_updated: declared } = episode;
+  if (source) return source.hash === podcastTextHash(article, source.lang) ? "current" : "outdated";
+  return declared !== null && declared < (article.updated ?? article.date)
+    ? "outdated"
+    : "unverifiable";
+}
 
 export type PodcastFile = { path: string; text: string };
 
@@ -127,6 +171,18 @@ export function validatePodcastFiles(
         file: file.path,
         message: `podcast cannot be attached to fixture article "${episode.article_id}"`,
       });
+    } else {
+      // Never an error: a correction of the article must not wait for new audio.
+      const status = podcastTextStatus(episode, article);
+      if (status !== "current")
+        issues.push({
+          severity: "warning",
+          file: file.path,
+          message:
+            status === "outdated"
+              ? "the article changed after this episode: playback is suspended until the audio is made again"
+              : "no source_text: the text this episode was made from cannot be verified",
+        });
     }
 
     podcasts.push(episode);

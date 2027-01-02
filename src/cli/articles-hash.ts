@@ -9,6 +9,7 @@ import {
   validateArticleFiles,
 } from "../pipeline/articles.ts";
 import { readDataFiles } from "../pipeline/load.ts";
+import { podcastTextHash } from "../pipeline/podcasts.ts";
 import { dossierFingerprint } from "../pipeline/policy-dossier.ts";
 import { updateTranslationYaml } from "../pipeline/translation-yaml.ts";
 import { validateDataFiles } from "../pipeline/validate.ts";
@@ -51,13 +52,20 @@ for (const id of selected) {
 for (const item of plan) writeFileSync(item.file, item.text);
 
 // Printed only: whoever verifies a dossier copies it into policy.verification.
-const dossiers = selected.filter((id) => isPolicyId(id));
-if (dossiers.length > 0) {
+// The podcast line is for `source_text` of an episode made from this very text.
+const shown = selected.filter((id) => isPolicyId(id) || ids.length > 0);
+if (shown.length > 0) {
   const { dataset } = validateDataFiles(readDataFiles());
   const { articles } = validateArticleFiles(
-    readArticleFiles().filter((f) => dossiers.some((id) => f.path.includes(id))),
+    readArticleFiles().filter((f) => shown.some((id) => f.path.includes(id))),
     dataset,
   );
-  for (const article of articles)
-    console.log(`${article.id} fingerprint=${dossierFingerprint(article)}`);
+  for (const article of articles) {
+    if (isPolicyId(article.id))
+      console.log(`${article.id} fingerprint=${dossierFingerprint(article)}`);
+    if (ids.length > 0)
+      console.log(
+        `${article.id} podcast_text it=${podcastTextHash(article, "it")} en=${podcastTextHash(article, "en")}`,
+      );
+  }
 }
