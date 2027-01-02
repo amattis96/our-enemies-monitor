@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { Article, Dataset, PodcastEpisode } from "../src/model/index.ts";
-import { readArticleFiles, validateArticleFiles } from "../src/pipeline/articles.ts";
-import { readPodcastFiles, validatePodcastFiles } from "../src/pipeline/podcasts.ts";
+import {
+  articleSourceHash,
+  readArticleFiles,
+  validateArticleFiles,
+} from "../src/pipeline/articles.ts";
+import {
+  podcastTextHash,
+  podcastTextStatus,
+  readPodcastFiles,
+  validatePodcastFiles,
+} from "../src/pipeline/podcasts.ts";
 import { articleJsonLd } from "../src/site/jsonld.ts";
 import { buildArticlesIndex } from "../src/site/packages.ts";
 import {
@@ -12,6 +21,7 @@ import {
   podcastDownloadName,
   podcastMediaMetadata,
   podcastMinutes,
+  splitPodcasts,
 } from "../src/site/podcasts.ts";
 
 const sampleArticle: Article = {
@@ -64,7 +74,8 @@ describe("article companion podcasts", () => {
     expect(files.length).toBeGreaterThanOrEqual(2);
     const { articles } = validateArticleFiles(readArticleFiles(), emptyDataset);
     const { podcasts, issues } = validatePodcastFiles(files, articles);
-    expect(issues).toEqual([]);
+    // An outdated episode only warns: this test must never hold back a correction.
+    expect(issues.filter((issue) => issue.severity === "error")).toEqual([]);
     expect(podcasts.some((p) => p.article_id === "POL-0001" && p.lang === "it")).toBe(true);
     expect(podcasts.some((p) => p.article_id === "ART-0118" && p.lang === "it")).toBe(true);
   });
@@ -147,5 +158,92 @@ describe("player of the system", () => {
       album: "Podcast · Generato con IA",
     });
     expect(shown.artwork?.[0]?.src).toBe("/og/POL-0001-square.jpg");
+  });
+});
+
+describe("text version of an episode", () => {
+  const made = (lang: "it" | "en", article: Article = sampleArticle): PodcastEpisode => ({
+    ...sampleEpisode,
+    source_text: { lang, hash: podcastTextHash(article, lang) ?? "", basis: "recorded" },
+  });
+  const edit = (change: Partial<Article>): Article => ({ ...sampleArticle, ...change });
+  const { title, summary, body } = sampleArticle;
+
+  it("uses the fingerprint of the translations", () => {
+    expect(podcastTextHash(sampleArticle, "it")).toBe(
+      articleSourceHash({ title: title.it, summary: summary.it, body: body.it }),
+    );
+  });
+
+  it("follows title, summary and body in the language it was made from", () => {
+    const italian = {
+      title: edit({ title: { ...title, it: "Altro" } }),
+      summary: edit({ summary: { ...summary, it: "Altro" } }),
+      body: edit({ body: { ...body, it: "Altro" } }),
+    };
+    expect(podcastTextStatus(made("it"), sampleArticle)).toBe("current");
+    for (const [part, article] of Object.entries(italian)) {
+      expect(podcastTextStatus(made("it"), article), part).toBe("outdated");
+      expect(podcastTextStatus(made("en"), article), part).toBe("current");
+    }
+    const translation = edit({ title: { ...title, en: "New" }, body: { ...body, en: "New" } });
+    expect(podcastTextStatus(made("it"), translation)).toBe("current");
+    expect(podcastTextStatus(made("en"), translation)).toBe("outdated");
+    expect(podcastTextStatus(made("en"), edit({ body: { it: body.it } }))).toBe("outdated");
+  });
+
+  it("does not count a new date alone as a new text", () => {
+    expect(podcastTextStatus(made("it"), edit({ updated: "2027-02-01" }))).toBe("current");
+  });
+
+  it("covers the verdicts of a dossier, which are not texts", () => {
+    const { articles } = validateArticleFiles(readArticleFiles(), emptyDataset);
+    const dossier = articles.find((article) => article.id === "POL-0001");
+    const [first, ...rest] = dossier?.policy?.measures ?? [];
+    if (!dossier?.policy || !first) throw new Error("POL-0001 has no measures");
+    const verdict = first.verdict === "mixed" ? "not_demonstrable" : "mixed";
+    const changed = {
+      ...dossier,
+      policy: { ...dossier.policy, measures: [{ ...first, verdict }, ...rest] },
+    } satisfies Article;
+    expect(podcastTextStatus(made("it", dossier), dossier)).toBe("current");
+    expect(podcastTextStatus(made("it", dossier), changed)).toBe("outdated");
+  });
+
+  it("never calls an episode current without its source text", () => {
+    expect(podcastTextStatus(sampleEpisode, sampleArticle)).toBe("unverifiable");
+    expect(podcastTextStatus({ ...sampleEpisode, article_updated: null }, sampleArticle)).toBe(
+      "unverifiable",
+    );
+    expect(podcastTextStatus(sampleEpisode, edit({ updated: "2027-01-02" }))).toBe("outdated");
+  });
+
+  it("lets a correction through and suspends the audio everywhere", () => {
+    const corrected = edit({ body: { ...body, it: "## Sezione\n\nTesto corretto." } });
+    const episode = made("it");
+    const { podcasts, issues } = validatePodcastFiles(
+      [{ path: "content/podcasts/POL-0001.it.json", text: JSON.stringify(episode) }],
+      [corrected],
+    );
+    expect(podcasts).toHaveLength(1);
+    expect(issues.map((issue) => issue.severity)).toEqual(["warning"]);
+    expect(splitPodcasts([episode], [corrected])).toEqual({ playable: [], suspended: [episode] });
+
+    const ld = articleJsonLd({
+      siteUrl: "https://example.org",
+      lang: "it",
+      pageUrl: "https://example.org/articles/POL-0001/",
+      article: corrected,
+      podcast: episode,
+    });
+    expect(ld).not.toHaveProperty("associatedMedia");
+
+    const [entry] = buildArticlesIndex([corrected], emptyDataset, "v1", [episode]).articles;
+    expect(entry).not.toHaveProperty("podcasts");
+    expect(entry?.suspended_podcasts?.[0]).toMatchObject({
+      sha256: episode.sha256,
+      text_status: "outdated",
+    });
+    expect(JSON.stringify(entry)).not.toContain(episode.audio_url);
   });
 });

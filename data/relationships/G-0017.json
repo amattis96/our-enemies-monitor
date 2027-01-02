@@ -68,11 +68,15 @@
   "sources": [
     "S01",
     "WEB",
-    "WEB-EXT-312"
+    "WEB-EXT-312",
+    "P03",
+    "WEB-EXT-558"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: Audit found S01 + placeholder WEB + 1 court PDF (WEB-EXT-312) = 1 independent primary doc. Added P03 (CPS UK) and WEB-EXT-558 (The Guardian). Maintainer handoff: predicate FINANZIA_SCHEMA_GILL_SECONDO_REPORTAGE is understated relative to judicial sentencing remarks (R v Nathan Gill PDF); kept unchanged under strict data:diff. Placeholder source WEB left cited to avoid removal diff. Person-related record: never eligible for AI release."
+    ],
     "translations": {
       "en": {
         "status": "machine",

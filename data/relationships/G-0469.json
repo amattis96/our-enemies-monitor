@@ -24,13 +24,15 @@
   },
   "sources": [
     "WEB-EXT-173",
-    "WEB-EXT-438"
+    "WEB-EXT-438",
+    "WEB-EXT-082"
   ],
   "review": {
     "status": "needs_review",
     "notes": [
       "Candidate from the 2026-12-25 audit (docs/audit/night-2026-12-25/phase2-links/proposals.json): AI-assisted; cited page reopened on 2026-12-25; not reviewed by a person.",
-      "[programme A4] 2026-12-30: primary source and second source reopened; second source added."
+      "[programme A4] 2026-12-30: primary source and second source reopened; second source added.",
+      "[w1-sources] 2027-01-02: Concentration audit found 2 source cards (WEB-EXT-173 EEAS, WEB-EXT-438 EUR-Lex) both under owner_group Unione europea = 1 independent group. Linked existing WEB-EXT-082 (Reuters, Thomson Reuters) to break EU-only concentration. True independent groups: 2 (Unione europea, Thomson Reuters)."
     ],
     "translations": {
       "en": {
