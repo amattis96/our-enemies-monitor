@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-645",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione europea (DG SANTE) — Critical Medicines Act"
+  },
+  "publisher": "European Commission",
+  "files": [],
+  "urls": [
+    "https://health.ec.europa.eu/medicinal-products/critical-medicines-act_en"
+  ],
+  "receipts": [
+    {
+      "url": "https://health.ec.europa.eu/medicinal-products/critical-medicines-act_en",
+      "acquired_on": "2027-01-02",
+      "sha256": "1a6d7db91c97b3a7fc2114bee8c30bb22108141ea5a039fdc996ebee270bd277",
+      "size_bytes": 74742,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official European Commission DG SANTE policy page fetched HTTP 200 on 2027-01-02. Covers the 11 March 2025 proposal, scope (Union list of critical medicines) and 2 December 2026 final text PE-53-2026-INIT.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 3] Added for X-008 legislative context. Official EC page fetched HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

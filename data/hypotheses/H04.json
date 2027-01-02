@@ -25,11 +25,18 @@
   "sources": [
     "S01",
     "S02",
-    "S05"
+    "S05",
+    "WEB-EXT-746",
+    "WEB-EXT-747",
+    "WEB-EXT-748",
+    "WEB-EXT-749",
+    "WEB-EXT-750"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "2027-01-02 (Campaign 2 Wave 1 Desk 4 review): Re-examined public documentation through 2027-01-02 on commissioning and financing of Rokh Solis / BlackCore without modifying baseline fields. Latest corpus evidence: TL-0113 (French municipal elections, 15/22 March 2026; VIGINUM report P07 dated 11 June 2026) and TL-0131 (Citizen Lab BlackCore report F23, 17 September 2026), both imported_unreviewed. New developments & independent sources added: WEB-EXT-746 (Times of Israel, June 2026; HTTP 403 WAF), WEB-EXT-747 (Vie publique FR, June 2026; HTTP 200 JS shell), WEB-EXT-748 (CERT-EU CB26-07 PDF; HTTP 200), WEB-EXT-749 (The Record, 2026-09-17; HTTP 200), and WEB-EXT-750 (Asharq Al-Awsat, June 2026; HTTP 403 WAF). Favorable/corroborating evidence: French authorities (PM Sébastien Lecornu and VIGINUM chief Marc-Antoine Brillant) and CERT-EU corroborate technical attribution indicators linking the Rokh Solis MOI to Tel Aviv-based commercial firm BlackCore, while Citizen Lab documents influence-for-hire offerings (e.g., training Angolan officials). Contrary evidence & official denials: VIGINUM explicitly stated its investigations did not identify the commissioner(s) or financial sponsor(s) behind Rokh Solis; France formally requested clarifications from Israel, and the Israeli embassy in Paris stated Israel has no intention of interfering in French politics (WEB-EXT-746). BlackCore wiped its public web presence and issued no public response (WEB-EXT-749). Alternative explanations: purely commercial/non-state client hiring, intermediary-brokered campaign contracts, or domestic political actors purchasing offshore influence-for-hire services remain consistent with current public evidence. Linkable published events: TL-0113 and TL-0131 are already linked; no other published corpus event specifically concerns Rokh Solis or BlackCore. Open limits/questions: adtech billing records, domain registration payment trails, verified corporate beneficial ownership across front entities, diplomatic responses from Israel, and judicial/parliamentary disclosures identifying any contractual principal remain absent. Status kept open_unproven and review.status unchanged."
+    ],
     "translations": {
       "en": {
         "status": "machine",

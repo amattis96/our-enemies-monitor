@@ -4,7 +4,7 @@ import {
   readEpisodeRegistry,
   validateEpisodeRegistry,
 } from "../src/editorial/episodes.ts";
-import type { Dataset, Source } from "../src/model/index.ts";
+import type { Dataset, Event, Source } from "../src/model/index.ts";
 import { hiddenPersons, namesAny } from "../src/persons/gate.ts";
 import {
   acquisitionDay,
@@ -14,10 +14,13 @@ import {
   dossierOf,
   knowledgeSteps,
 } from "../src/site/episodes.ts";
+import { exportFiles } from "../src/site/exports.ts";
 import { publicationReport } from "../src/site/publication.ts";
 import { buildReadModel, loadReadModel } from "../src/site/read-model.ts";
 import { leakedIds, withheldIdSet } from "../src/site/surface.ts";
 
+/** An ID that no real record has. */
+const THIRD = "EXT-9001";
 const canonical = loadReadModel().dataset;
 const report = publicationReport(canonical);
 const model = buildReadModel(report.dataset);
@@ -128,7 +131,8 @@ describe("public dossiers", () => {
 
   it("exposes no withheld ID and no hidden person in data, Markdown or JSON-LD", () => {
     const withheld = withheldIdSet(report.withheld, report.dataset);
-    expect(withheld.has("EXT-041")).toBe(true);
+    // Every candidate, never one named record: any of them may be released one day.
+    const candidates = [...withheld].filter((id) => /^EXT-/.test(id));
     const namesHidden = namesAny(hiddenPersons(canonical, report.dataset));
     for (const dossier of dossiers) {
       const markdown = dossierMarkdown(dossier, model);
@@ -142,9 +146,64 @@ describe("public dossiers", () => {
       expect(leakedIds(jsonLd, withheld)).toEqual([]);
       const cited = [...markdown.matchAll(/`([A-Z0-9-]+)`/g)].map((m) => m[1] ?? "");
       expect(cited.filter((id) => withheld.has(id))).toEqual([]);
-      expect(markdown).not.toMatch(/EXT-041(?!\d)/);
+      expect(
+        candidates.filter((id) => new RegExp(`(?<![\\w-])${id}(?!\\d)`).test(markdown)),
+      ).toEqual([]);
       expect(namesHidden(markdown) || namesHidden(JSON.stringify(jsonLd))).toBe(false);
       expect(markdown).toContain("not reviewed by a person");
     }
   });
+
+  /** A third phase of EP-0001 that exists only here, as a candidate or as a released record. */
+  const withThirdPhase = (released: boolean) => {
+    const base = canonical.events.find((e) => e.id === "EXT-061");
+    const copy = structuredClone(registry);
+    if (!base || !copy.episodes[0]) throw new Error("missing fixture base");
+    copy.episodes[0].phases.push({ event: THIRD, phase: "outcome" });
+    const third: Event = {
+      ...base,
+      id: THIRD,
+      title: { it: "Fase di prova", en: "Test phase" },
+      timeline_status: released ? "integrated" : "pending_integration",
+      review: { status: released ? "reviewed" : "needs_review", notes: [] },
+    };
+    const result = publicationReport({ ...canonical, events: [...canonical.events, third] });
+    const view = buildReadModel(result.dataset);
+    const dossier = buildDossiers(copy, view).find((d) => d.id === "EP-0001");
+    if (!dossier) throw new Error("missing dossier");
+    const jsonLd = dossierJsonLd({
+      lang: "it",
+      pageUrl: "https://example.org/fascicoli/EP-0001/",
+      dossier,
+      eventUrl: (id) => `https://example.org/events/${id}/`,
+      model: view,
+    });
+    const files = exportFiles(result, { commit: null, commit_date: null }, [], undefined, [], []);
+    const exported = files.filter(
+      (f) => f.path !== "withheld.json" && !f.path.startsWith("schemas/") && f.text.includes(THIRD),
+    );
+    return {
+      withheld: withheldIdSet(result.withheld, result.dataset).has(THIRD),
+      phases: dossier.phases.map((p) => p.event.id),
+      page: dossierMarkdown(dossier, view) + JSON.stringify(jsonLd),
+      exported: exported.map((f) => f.path),
+    };
+  };
+
+  it("hides a candidate phase everywhere and shows it once released", () => {
+    const held = withThirdPhase(false);
+    expect(held.withheld).toBe(true);
+    expect(held.phases).toEqual(["EXT-042", "EXT-061"]);
+    expect(held.page).not.toContain(THIRD);
+    expect(held.exported).toEqual([]);
+
+    // The same checks must see the record when it is public, or they would prove nothing.
+    const shown = withThirdPhase(true);
+    expect(shown.withheld).toBe(false);
+    expect(shown.phases).toEqual(["EXT-042", "EXT-061", THIRD]);
+    expect(shown.page).toContain(THIRD);
+    expect(shown.exported).toEqual(
+      expect.arrayContaining(["all.json", "events.json", `records/${THIRD}.json`]),
+    );
+  }, 30_000);
 });
