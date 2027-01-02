@@ -8,6 +8,7 @@ import subprocess
 from urllib.parse import urlsplit
 
 from quarantine import verdict
+from status import current_source
 from supervisor import REPO, ROME, api, pages, read, packet_status
 
 PREFIX = "automation/acquisition-"
@@ -186,13 +187,14 @@ def baseline_dates(source, n):
 
 
 def archive_baseline(sha):
-    """Number, search end and exhaustive cutoff of the latest source archived at a commit."""
+    """Latest number archived at a commit, with the search end and exhaustive cutoff of the current source."""
     names = api("contents/sources/incremental?ref=" + sha)
     ids = [int(m[1]) for x in names if (m := re.match(r"Fonte_(\d+)[_.]", x["name"]))]
     require(len(names) < 1000 and ids, "missing or truncated archive")
     number = max(ids)
-    source = json.loads(read(ROOT + f"Fonte_{number}.proposals.json", sha)[0])["source"]
-    return (number, *baseline_dates(source, number))
+    current, source = current_source((n, json.loads(read(ROOT + f"Fonte_{n}.proposals.json", sha)[0])["source"])
+                                     for n in sorted(set(ids), reverse=True))
+    return (number, *baseline_dates(source, current))
 
 
 def free_number(prs, latest):

@@ -17,9 +17,17 @@
     "en": "Bill of materials, Tier-2/3, wafer dependencies, spare parts, production nodes"
   },
   "events": [
+    "TL-0052",
     "TL-0085",
+    "TL-0089",
+    "TL-0098",
+    "TL-0103",
+    "TL-0105",
+    "TL-0108",
     "TL-0112",
-    "EXT-026"
+    "EXT-026",
+    "EXT-084",
+    "EXT-085"
   ],
   "external_url": null,
   "status": "open_unproven",
@@ -27,12 +35,21 @@
     "S04",
     "S05",
     "S09",
-    "WEB-EXT-041"
+    "WEB-EXT-041",
+    "WEB-EXT-768",
+    "WEB-EXT-769",
+    "WEB-EXT-770",
+    "WEB-EXT-771",
+    "WEB-EXT-772",
+    "WEB-EXT-773",
+    "WEB-EXT-774",
+    "WEB-EXT-775"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: new time indicator, the 10 January 2027 expiry of the Chinese suspension of some export controls."
+      "Fonte_09 §7: new time indicator, the 10 January 2027 expiry of the Chinese suspension of some export controls.",
+      "2027-01-02 (Campaign 2 Wave 1 Desk 5 review): Re-examined H17 up to 2027-01-02 as a conditional multi-node stress scenario, without altering baseline text, status (open_unproven), review.status (imported_unreviewed), translations or provenance. Linked already-published events covering all four hypothesis nodes: TL-0052 (2024–2026 Chinese military pressure around Taiwan, integrated), TL-0089 (2025-04-04 Chinese export controls on 7 medium/heavy rare earths, integrated), TL-0098 (2026-01 US export licence review for H200/MI325X, integrated), TL-0103 (2026-03 Hormuz oil flow interruption, integrated), TL-0105 (2026-03-11 coordinated IEA reserves release, integrated), TL-0108 (2026-04..07 Chinese dual-use export controls on 21 EU entities, integrated), EXT-084 (2026-12-21 European Council & Dutch reactions to US MATCH Act extraterritorial controls, ai_verified), and EXT-085 (2026-12-02 EU Commission energy security rules revision proposal COM/2026/1150, ai_verified), alongside existing TL-0085, TL-0112 and EXT-026. Added 8 independent sources: WEB-EXT-768 (IEA Global Critical Minerals Outlook 2026 executive summary; HTTP 403 WAF), WEB-EXT-769 (S&P Global Energy, 2026-11-09, rare earth suspension expiry 2027-01-10; HTTP 403 WAF), WEB-EXT-770 (U.S. GovInfo S. 6088 Export Controls Modernization Act of 2026, engrossed Senate text; HTTP 200), WEB-EXT-771 (U.S. House Foreign Affairs Committee release, 2026-12-21 House passage 331-0; HTTP 200), WEB-EXT-772 (Bruegel analysis of MATCH Act / ASML; HTTP 200), WEB-EXT-773 (EPRS Chips Act 2.0 briefing 797005; HTTP 403 WAF), WEB-EXT-774 (European Commission DG ENER energy security of supply COM/2026/1150; HTTP 200), WEB-EXT-775 (ECFR Chips, cables and drones analysis; HTTP 200). Favourable/structural dependency evidence: IEA reports China holds >90% global refining share in key minor minerals (gallium, graphite, magnet rare earths) and ~70–72% average top-refiner concentration, with sharp European price divergences for restricted materials; ECFR projects EU global chip production share reaching ~11–12% by 2030 vs the 20% Chips Act target; Chinese April 2025 licensing controls on 7 medium/heavy rare earths remain active while the temporary suspension on additional October 2025 controls/extraterritorial rules expires 10 January 2027 (EXT-026, WEB-EXT-769); S. 6088 incorporates MATCH Act multilateral-alignment mechanisms targeting chokepoint lithography/servicing with statutory 90/150-day timelines (WEB-EXT-770..772); Hormuz energy disruptions (TL-0103, TL-0105) and the EU energy security overhaul (EXT-085, WEB-EXT-774) document the energy-cost/supply-security channel. Contrary/mitigating evidence and alternative interpretations: no simultaneous cross-node physical halt affecting EU semiconductor lines has occurred; China suspended part of its October 2025 package and held diplomatic/trade extensions; US S. 6088 reflects bilateral/national-security technology containment rather than a coordinated disruption aimed at the EU, and allied alignment negotiations remain ongoing (implementation rules/BIS guidance still pending as of 2027-01-02); Chips Act 2.0 and EU-Taiwan industrial cooperation (e.g., ESMC Dresden mature/automotive nodes) aim to mitigate exposure over time. Open limits/questions: still missing firm-level bills of materials, Tier-2/3 wafer/chemical dependencies, spare-parts inventories, confirmed BIS secondary rules under S. 6088, and Beijing's decision on or after 10 January 2027. Conditional stress scenario only — not a forecast or realised event; no promotion to relationship."
     ],
     "translations": {
       "en": {

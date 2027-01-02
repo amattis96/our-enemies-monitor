@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-735",
+  "type": "external_reference",
+  "title": {
+    "it": "The Straits Times — La procura romena rinvia a giudizio l'ex candidato presidenziale Călin Georgescu per frode (novembre 2026)"
+  },
+  "publisher": "The Straits Times",
+  "files": [],
+  "urls": [
+    "https://www.straitstimes.com/world/europe/romanian-prosecutors-indict-former-presidential-frontrunner-on-fraud-charges"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.straitstimes.com/world/europe/romanian-prosecutors-indict-former-presidential-frontrunner-on-fraud-charges",
+      "acquired_on": "2027-01-02",
+      "sha256": "5f0dd5c331cb87b00a4ced20c9b1200a810e32c3a8c0a17ee5d8285626711665",
+      "size_bytes": 119804,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "wire",
+  "genealogy_basis": "International reporting on the November 2026 DIICOT indictment of Călin Georgescu on ~EUR 1.1M fraud charges (separate from the 2024 TikTok electoral financing case), reopened HTTP 200 on straitstimes.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 3] Added for H14 to distinguish separate criminal proceedings (fraud) from foreign electoral financing. Reopened HTTP 200 on 2027-01-02. Does not constitute proof of Russian funding of the 2024 TikTok campaign."
+    ]
+  },
+  "provenance": []
+}

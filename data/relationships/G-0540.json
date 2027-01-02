@@ -1,0 +1,36 @@
+{
+  "id": "G-0540",
+  "subject": "PL",
+  "predicate": "HA_ATTRIBUITO_VIOLAZIONE_AEREA_DEL_20_NOVEMBRE_A",
+  "object": "RU",
+  "predicate_mapping": {
+    "canonical_predicate": "ATTRIBUTED_BY_AUTHORITY",
+    "inverted": false,
+    "mapping_version": "1.1.0",
+    "unmapped_reason": null
+  },
+  "relation_class": "security",
+  "evidence_level": "E2",
+  "evidence_status": "institutional_attribution",
+  "events": [
+    "EXT-051"
+  ],
+  "valid_from": "2026-11-20",
+  "valid_to": null,
+  "primary_url": "https://www.gov.pl/web/premier/rosyjskie-obiekty-naruszyly-polska-przestrzen-powietrzna-kolejna-odslona-rosyjskiej-eskalacji",
+  "caveat": {
+    "it": "Attribuzione del governo polacco (Kancelaria Prezesa Rady Ministrów) relativa ai tre oggetti caduti il 20 novembre 2026; la procura distrettuale di Lublino conduce le indagini e i rilievi tecnici preliminari."
+  },
+  "sources": [
+    "WEB-EXT-099",
+    "WEB-EXT-100",
+    "WEB-EXT-098"
+  ],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[c2-w2-graph] 2027-01-02: candidate relationship linking published event EXT-051; Lane A candidate (both ends public, no natural persons, 3 independent sources)."
+    ]
+  },
+  "provenance": []
+}

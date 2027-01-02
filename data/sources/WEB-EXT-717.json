@@ -1,0 +1,31 @@
+{
+  "id": "WEB-EXT-717",
+  "type": "external_reference",
+  "title": {
+    "it": "TrendAI Research — PaperWall Unmasked: A Disguised News Network Now Reaching AI Search Results (12 novembre 2026)"
+  },
+  "publisher": "TrendAI Research",
+  "files": [],
+  "urls": [
+    "https://www.trendaisecurity.com/en/resources-insights/trendai-security-blog/paperwall-unmasked-disguised-news-network-ai-search-results"
+  ],
+  "receipts": [
+    {
+      "url": "https://www.trendaisecurity.com/en/resources-insights/trendai-security-blog/paperwall-unmasked-disguised-news-network-ai-search-results",
+      "acquired_on": "2027-01-02",
+      "sha256": "9ca1f519b1ae1c91f0a9d15e3433dc7fb0153dad813110ed73ece5b0267dae9c",
+      "size_bytes": 565825,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "cited_in": [],
+  "origin_type": "original_reporting",
+  "genealogy_basis": "Original threat-intelligence research blog by Asako Koizumi, Philippe Lin, Roel Reyes and Fyodor Yarochkin (TrendAI, 12 November 2026), reopened HTTP 200 on trendaisecurity.com.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[C2 W1 Desk 2] Added for H03 (documents expansion to 320 known PaperWall domains, Common Crawl indexing of 223 domains / ~800,000 URLs Dec 2024-Jun 2026, commercial placement packages by Shenzhen Haimaiyunxiang Media and Shanghai Haixun Technology, translated articles tracing to Russian state outlets, and AI-search testing across 23 models). Reopened HTTP 200 on 2027-01-02."
+    ]
+  },
+  "provenance": []
+}

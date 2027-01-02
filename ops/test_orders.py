@@ -81,6 +81,7 @@ class OrderTests(unittest.TestCase):
         self.assertIn(path, row["body"])
         self.assertEqual(proposed, [])
         scan = supervisor.Supervisor.__new__(supervisor.Supervisor)
+        scan.now = int(supervisor.NOW.timestamp())
         scan.prs = [pr, dict(pr, draft=True), dict(pr, labels=[dict(name="automerge:hold")])]
         with patch.object(scan, "record") as record:
             scan.review()

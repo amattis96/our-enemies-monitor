@@ -20,7 +20,8 @@
     "TL-0137",
     "TL-0142",
     "TL-0146",
-    "EXT-025"
+    "EXT-025",
+    "EXT-037"
   ],
   "external_url": null,
   "status": "open_unproven",
@@ -30,12 +31,15 @@
     "S04",
     "S05",
     "S09",
-    "WEB-EXT-040"
+    "WEB-EXT-040",
+    "WEB-EXT-536",
+    "WEB-EXT-537"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: the G7 calls for satellite redundancy; no new direct evidence on the October Starshield order. Strategic risk reinforced, original hypothesis unchanged."
+      "Fonte_09 §7: the G7 calls for satellite redundancy; no new direct evidence on the October Starshield order. Strategic risk reinforced, original hypothesis unchanged.",
+      "2027-01-02 (Wave 1 Desk 3 review): Linked published event EXT-037 (ai_verified, 12-14 Nov 2026 Ukraine official protest). Added WEB-EXT-536 (The Guardian, 2026-12-23): SpaceX publicly stated ~3,500 Starshield Roaming lines under the US Air Force Ukraine Group Service Plan excluded airborne use and speed caps enforced contract terms, which SpaceX says the USAF confirmed. Added WEB-EXT-537 (Ukrainska Pravda, 2026-12-27): confounding/alternative evidence reporting Russian EW jamming as a concurrent cause of frontline dropouts. Updated knowledge limit: SpaceX attributes speed caps to USAF contract boundaries (land/sea only, no airborne drones), but the primary contract text and an independent terminal audit remain unpublished; Russian EW jamming confounds late-December outages; no link to Moscow is established for contractual restrictions. Evidence still needed: full US Air Force Ukraine Group Service Plan contract text, activation orders/technical tickets, independent terminal audit separating contractual caps from Russian EW jamming, White House/Pentagon records and Space Data Network (SDN) transition status. Status kept open_unproven and review.status unchanged."
     ],
     "translations": {
       "en": {

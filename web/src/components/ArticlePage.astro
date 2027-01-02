@@ -1,6 +1,7 @@
 ---
 import type { Article, Language } from "../../../src/model/index.ts";
 import { dossierFigures } from "../../../src/pipeline/figures.ts";
+import { podcastTextStatus } from "../../../src/pipeline/podcasts.ts";
 import {
   articleLanguages,
   figureCsv,
@@ -24,7 +25,7 @@ import { articleJsonLd } from "../../../src/site/jsonld.ts";
 import { readingMinutes } from "../../../src/site/reading.ts";
 import Base from "../layouts/Base.astro";
 import { assetHref, href } from "../lib/links.ts";
-import { getModel, podcastForArticle } from "../lib/model.ts";
+import { getModel, podcastForArticle, podcastSuspended } from "../lib/model.ts";
 import CiteThisPage from "./CiteThisPage.astro";
 import Cover from "./Cover.astro";
 import DateRange from "./DateRange.astro";
@@ -32,6 +33,7 @@ import DossierHero from "./DossierHero.astro";
 import ExportMenu from "./ExportMenu.astro";
 import FixtureBanner from "./FixtureBanner.astro";
 import PodcastCard from "./PodcastCard.astro";
+import PodcastSuspended from "./PodcastSuspended.astro";
 import PolicyBrief from "./PolicyBrief.astro";
 import PolicyMandate from "./PolicyMandate.astro";
 import ReadingTools from "./ReadingTools.astro";
@@ -99,6 +101,7 @@ const image = {
   alt: c("Copertina illustrata dell'indagine", "Illustrated cover of the investigation"),
 };
 const podcastPick = preview ? null : podcastForArticle(article.id, lang);
+const suspended = !preview && podcastSuspended(article.id);
 const jsonLd = articleJsonLd({
   siteUrl,
   lang,
@@ -169,10 +172,11 @@ const exportGroups = [
         episode={podcastPick.episode}
         articleTitle={textOf(article.title, lang)}
         differentLanguage={podcastPick.differentLanguage}
-        articleUpdated={article.updated ?? article.date}
+        textStatus={podcastTextStatus(podcastPick.episode, article)}
         lang={lang}
       />
     )}
+    {suspended && <PodcastSuspended lang={lang} />}
     <section class="answer">
       <div class="answer-question">
         <p class="kicker">{p.question}</p>
@@ -241,10 +245,11 @@ const exportGroups = [
         episode={podcastPick.episode}
         articleTitle={textOf(article.title, lang)}
         differentLanguage={podcastPick.differentLanguage}
-        articleUpdated={article.updated ?? article.date}
+        textStatus={podcastTextStatus(podcastPick.episode, article)}
         lang={lang}
       />
     )}
+    {!policy && suspended && <PodcastSuspended lang={lang} />}
     {!policy && <p class="article-byline mono">
       <span><DateRange start={article.date} lang={lang} /></span>
       {article.updated && <span>{c("aggiornato il", "updated")} <DateRange start={article.updated} lang={lang} /></span>}

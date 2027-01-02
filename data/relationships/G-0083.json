@@ -24,11 +24,15 @@
     "en": "Anti-abuse cooperation balances the narrative on restrictions"
   },
   "sources": [
-    "S00"
+    "S00",
+    "WEB-EXT-136",
+    "WEB-EXT-562"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[w1-sources] 2027-01-02: High-centrality (deg 59) audit found 1 synthesis doc (S00) only and primary_url=null. Linked existing WEB-EXT-136 (Digital State UA, Gov Ukraine) and added WEB-EXT-562 (CNN, 2026-02-05). True independent groups: 2 (Governo dell’Ucraina, CNN/Skydance)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

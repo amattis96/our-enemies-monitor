@@ -35,6 +35,8 @@ import {
   ORIGIN_TYPES,
   type PERSON_CLAIM_BASES,
   type PERSON_ROLES,
+  PODCAST_TEXT_BASES,
+  PODCAST_TEXT_STATUSES,
   POLICY_VERDICTS,
   type PolicyVerdict,
   type PREDICATE_UNMAPPED_REASONS,
@@ -67,6 +69,8 @@ import {
   EVIDENCE_STATUS_LABELS,
   HYPOTHESIS_STATUS_LABELS,
   ORIGIN_TYPE_LABELS,
+  PODCAST_TEXT_BASIS_LABELS,
+  PODCAST_TEXT_STATUS_LABELS,
   POLICY_VERDICT_LABELS,
   PRECISION_LABELS,
   PRIORITY_LABELS,
@@ -1005,6 +1009,13 @@ export function buildVocabulary() {
       definition: CONTRIBUTION_ROLE_DEFINITIONS[role],
       must_not_read_as: ["human_approval"],
     })),
+    podcast_text_statuses: pick(PODCAST_TEXT_STATUSES, (status) => ({
+      label: PODCAST_TEXT_STATUS_LABELS[status],
+      must_not_read_as: ["audio_verified", "human_approval"],
+    })),
+    podcast_text_bases: pick(PODCAST_TEXT_BASES, (basis) => ({
+      label: PODCAST_TEXT_BASIS_LABELS[basis],
+    })),
     translation_statuses: pick(TRANSLATION_STATUSES, (status) => ({
       label: TRANSLATION_STATUS_LABELS[status],
     })),
@@ -1110,6 +1121,16 @@ export function buildVocabulary() {
       kg: { label: { it: "chilogrammi", en: "kilograms" } },
       tonne: { label: { it: "tonnellate", en: "tonnes" } },
       terajoule: { label: { it: "terajoule", en: "terajoules" } },
+      bcm: {
+        label: {
+          it: "miliardi di metri cubi di gas naturale",
+          en: "billion cubic metres of natural gas",
+        },
+        definition: {
+          it: "Volume di gas naturale, come dato dalla fonte. Non è energia: il passaggio a TWh o terajoule dipende dal potere calorifico e dalle condizioni di misura, e OEM non lo calcola.",
+          en: "Volume of natural gas, as given by the source. It is not energy: a conversion to TWh or terajoules depends on the calorific value and the measuring conditions, and OEM does not compute it.",
+        },
+      },
       count: { label: { it: "conteggio", en: "count" } },
     } satisfies Record<(typeof DENOMINATOR_UNITS)[number], Entry>,
     measure_qualifiers: {
