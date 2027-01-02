@@ -1,0 +1,54 @@
+{
+  "id": "EXT-128",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2026-12-31",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "OSCE: adozione formale per consenso delle presidenze 2027–2030 e passaggio alla Norvegia"
+  },
+  "description": {
+    "it": "Il 31 dicembre 2026 il Consiglio ministeriale dell'OSCE ha adottato formalmente per consenso tra i 57 Stati partecipanti la decisione sulla successione delle presidenze 2027–2030 (Norvegia 2027, Azerbaigian 2028, Austria 2029, Armenia 2030), al termine della procedura del silenzio di cinque giorni scaduta senza obiezioni. Il 1º gennaio 2027 la Norvegia ha assunto ufficialmente la presidenza dell'OSCE subentrando alla Svizzera."
+  },
+  "category": null,
+  "themes": [
+    "geopolitics_diplomacy",
+    "eu_nato_response"
+  ],
+  "geography": {
+    "it": "Austria (Vienna), Norvegia, Svizzera, Azerbaigian, Armenia"
+  },
+  "places": [
+    "AT",
+    "NO",
+    "CH",
+    "AZ",
+    "AM"
+  ],
+  "evidence_note": {
+    "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: Frontnews Georgia (31 dicembre 2026) e Islamabad Post (1º gennaio 2027)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Frontnews Georgia",
+  "url": "https://frontnews.ge/en/news/osce-formally-approves-chairmanships-for-20272030",
+  "sources": [
+    "S53",
+    "WEB-EXT-590",
+    "WEB-EXT-591"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S53 OEM-20270102-001] OEM-20270102-001 (S53). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2026-12-31; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Le pagine ufficiali OSCE (osce.org/chairpersonship/671185 e /671186) hanno restituito HTTP 403 ai client automatici, impedendo la lettura diretta del testo della decisione ministeriale. L'atto risolve la successione istituzionale ma non autorizza missioni di monitoraggio in Ucraina.",
+      "Context only, not a duplicate or causal link: EXT-114.",
+      "Sidecar note: Candidate only. Selective chronological recovery for 2026-12-23, 24, 30, 31 and 2027-01-01. Completes EXT-114 silence procedure. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

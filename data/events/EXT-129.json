@@ -1,0 +1,50 @@
+{
+  "id": "EXT-129",
+  "record_type": "event",
+  "timeline_status": "pending_integration",
+  "date": {
+    "start": "2027-01-01",
+    "end": null,
+    "precision": "day"
+  },
+  "title": {
+    "it": "UE: la Lituania assume la Presidenza di turno del Consiglio dell'Unione europea"
+  },
+  "description": {
+    "it": "Il 1º gennaio 2027 la Lituania ha assunto dall'Irlanda la Presidenza di turno del Consiglio dell'Unione europea per il primo semestre 2027. Il programma semestrale presentato dal governo di Vilnius indica tra le priorità la sicurezza e resilienza europea, i finanziamenti per la difesa aerea e anti-drone e la protezione del confine orientale, il sostegno all'Ucraina e alla sua adesione all'UE, la competitività e la riduzione delle dipendenze strategiche."
+  },
+  "category": null,
+  "themes": [
+    "eu_nato_response",
+    "geopolitics_diplomacy",
+    "industry_dependencies"
+  ],
+  "geography": {
+    "it": "Lituania, Unione europea"
+  },
+  "places": [
+    "LT"
+  ],
+  "evidence_note": {
+    "it": "Due resoconti indipendenti riaperti HTTP 200 il 2 gennaio 2027: Daily Finland / dpa (1º gennaio 2027) e UNN (2 gennaio 2027)."
+  },
+  "evidence_level": "E2",
+  "publisher": "Daily Finland",
+  "url": "https://www.dailyfinland.fi/europe/53076/Lithuania-takes-over-EU-helm-with-defence-and-Ukraine-in-focus",
+  "sources": [
+    "S53",
+    "WEB-EXT-592",
+    "WEB-EXT-593"
+  ],
+  "known_issues": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S53 OEM-20270102-002] OEM-20270102-002 (S53). Update type NEW_EVENT; candidate event, not yet merged into the timeline.",
+      "New evidence published 2027-01-01; the date is that of the conduct.",
+      "Contrary evidence and uncertainty: Le pagine ufficiali del Consiglio UE (consilium.europa.eu) e del governo lituano (lithuania.lt) hanno restituito HTTP 403 ai client automatici. La presidenza di turno è una funzione di coordinamento dell'agenda politica e legislativa: le priorità non costituiscono norme vincolanti né stanziamenti approvati.",
+      "Sidecar note: Candidate only. Selective chronological recovery covering 2027-01-01 gap. No cutoff advancement."
+    ]
+  },
+  "provenance": []
+}

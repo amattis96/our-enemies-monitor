@@ -1,0 +1,21 @@
+{
+  "id": "S53",
+  "type": "corpus_document",
+  "title": {
+    "it": "Fonte_53 | Recupero cronologico selettivo (23, 24, 30, 31 dicembre 2026 e 1º gennaio 2027) | 2027-01-02"
+  },
+  "publisher": null,
+  "files": [
+    "sources/incremental/Fonte_53_Recupero_Cronologico_2027-01-02.md"
+  ],
+  "urls": [],
+  "cited_in": [],
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[ingest S53] Incremental source (coverage 2026-12-23–2027-01-01, created 2027-01-02, baseline S52, commit 80ddfa8fc0bc1199bcc462aaf12740db17e546b4), registered by pnpm ingest from its proposals sidecar.",
+      "Ingest outcome: 3 new, 0 enrichment, 0 duplicate, 0 already_applied, 0 conflict, 0 rejected."
+    ]
+  },
+  "provenance": []
+}
