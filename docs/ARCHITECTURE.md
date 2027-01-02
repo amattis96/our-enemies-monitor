@@ -347,6 +347,14 @@ a pair forbidden by a `revisionata` entry still in force (lift the entry or drop
 the relationship); the same edge on a `proposta` entry, and a negative caveat
 without a classification, are warnings.
 
+A new relationship with a negative caveat takes three steps, because the
+registry cannot name an ID that `main` does not have and an `agent/ingest-*`
+branch changes `data/` only: the candidate enters as `needs_review` with its
+whole caveat (a warning), a second PR adds the `proposta` classification, which
+the maintainer merges, and only then can the relationship be released. The tests
+accept the warning for `needs_review` records alone, so an unclassified negative
+caveat never becomes public.
+
 At build time `counterInferenceAudit` (`src/site/inferences.ts`) takes the
 public evidence graph (`graph.json` edges, undirected, participation included),
 computes the deterministic shortest path for every public hypothesis pair and
