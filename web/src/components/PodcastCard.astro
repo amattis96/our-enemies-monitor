@@ -1,5 +1,5 @@
 ---
-import type { Language, PodcastEpisode } from "../../../src/model/index.ts";
+import type { Language, PodcastEpisode, PodcastTextStatus } from "../../../src/model/index.ts";
 import { formatPartialDate } from "../../../src/site/format.ts";
 import { choose } from "../../../src/site/i18n.ts";
 import {
@@ -27,12 +27,12 @@ interface Props {
   /** Title of the article in the language of the page. */
   articleTitle: string;
   differentLanguage: boolean;
-  /** Latest date of the article text (`updated ?? date`) to detect stale audio. */
-  articleUpdated: string;
+  /** Whether the episode is known to come from the text on the page. Never `outdated`. */
+  textStatus: PodcastTextStatus;
   lang: Language;
 }
 
-const { episode, articleTitle, differentLanguage, articleUpdated, lang } = Astro.props;
+const { episode, articleTitle, differentLanguage, textStatus, lang } = Astro.props;
 const c = (it: string, en: string) => choose(lang, it, en);
 
 const minutes = podcastMinutes(episode.duration_seconds);
@@ -45,8 +45,14 @@ const episodeLangLabel =
   episode.lang === "it"
     ? c("Audio in italiano", "Audio in Italian")
     : c("Audio in inglese", "Audio in English");
-const isStale = episode.article_updated !== null && episode.article_updated < articleUpdated;
-const staleDate = episode.article_updated ? formatPartialDate(episode.article_updated, lang) : null;
+// About the version of the text only: nobody has checked what the audio says.
+const version =
+  textStatus === "current"
+    ? c("Generato dal testo attuale dell'articolo", "Made from the current text of the article")
+    : c(
+        "Versione del testo di partenza non verificabile",
+        "Source text version cannot be verified",
+      );
 
 // Real audio peaks when stored in metadata; deterministic gentle fallback otherwise.
 const peaks: number[] =
@@ -215,15 +221,8 @@ const labels = {
           <strong>{credits}</strong>
           {" · "}
           {format}, {size}
-          {isStale && staleDate && (
-            <>
-              {" · "}
-              {c(
-                `Basato sulla versione dell'articolo del ${staleDate}`,
-                `Based on the article version of ${staleDate}`,
-              )}
-            </>
-          )}
+          {" · "}
+          {version}
         </p>
         <p>
           {episode.generated_by.kind === "ai" &&
@@ -233,8 +232,8 @@ const labels = {
             )}
           {" "}
           {c(
-            "Per dati, caveat e fonti primarie fa fede il testo scritto.",
-            "For figures, caveats and primary sources, the written text is authoritative.",
+            "Il contenuto dell'audio non è stato verificato: per dati, caveat e fonti primarie fa fede il testo scritto.",
+            "What the audio says has not been checked: for figures, caveats and primary sources, the written text is authoritative.",
           )}
         </p>
       </div>

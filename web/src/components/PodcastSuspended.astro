@@ -1,0 +1,23 @@
+---
+import type { Language } from "../../../src/model/index.ts";
+import { choose } from "../../../src/site/i18n.ts";
+import "../styles/podcast.css";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const c = (it: string, en: string) => choose(lang, it, en);
+---
+
+{/* Same id as the player: links to the episode still find an answer. */}
+<section id="podcast" class="notice no-print" aria-labelledby="podcast-title" data-pagefind-ignore>
+  <h2 id="podcast-title" class="podcast-title">{c("Podcast sospeso", "Podcast suspended")}</h2>
+  <p>
+    {c(
+      "L'articolo è cambiato dopo la registrazione. L'audio tornerà quando sarà riallineato al testo.",
+      "The article changed after the recording. The audio will return once it matches the text again.",
+    )}
+  </p>
+</section>
