@@ -40,7 +40,9 @@
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 3, 2027-01-02] Baseline IEA 2024 global magnetic rare earth mining share (60%) preserved pending direct access to primary IEA reports: iea.org returned HTTP 403 on 2027-01-02 (no receipt recorded). Denominator is global mined ore output, distinct from refining (X-002) and magnet manufacturing (X-003)."
+    ],
     "translations": {
       "en": {
         "status": "machine",

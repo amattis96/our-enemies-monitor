@@ -1,0 +1,32 @@
+{
+  "id": "WEB-EXT-624",
+  "type": "external_reference",
+  "title": {
+    "it": "Commissione europea (DG CONNECT) — Designazione di AWS e Microsoft Azure come gatekeeper ai sensi del Digital Markets Act (8 dicembre 2026)"
+  },
+  "publisher": "European Commission — DG CONNECT",
+  "files": [],
+  "urls": [
+    "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act"
+  ],
+  "receipts": [
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+      "acquired_on": "2027-01-02",
+      "sha256": "6b0b450bd40d63e224a4f430bc542821086da7c033b49e07a72158f4feec3fcb",
+      "size_bytes": 52959,
+      "last_checked": "2027-01-02"
+    }
+  ],
+  "editorial_group": "eu-institutions",
+  "cited_in": [],
+  "origin_type": "official_statement",
+  "genealogy_basis": "Official DG CONNECT release dated 8 December 2026: AWS and Azure designated as first cloud computing gatekeepers under the DMA following market investigations opened on 18 November 2025.",
+  "review": {
+    "status": "needs_review",
+    "notes": [
+      "[W2 Desk 2] Primary/authoritative source added for digital dependencies update (2027-01-02)."
+    ]
+  },
+  "provenance": []
+}

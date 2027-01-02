@@ -17,6 +17,7 @@
     "en": "Court records, National Security Act charge sheets, police evidence, CCTV"
   },
   "events": [
+    "EXT-004",
     "EXT-017",
     "EXT-018"
   ],
@@ -28,12 +29,15 @@
     "WEB-EXT-025",
     "WEB-EXT-026",
     "WEB-EXT-027",
-    "WEB-EXT-054"
+    "WEB-EXT-054",
+    "WEB-EXT-666",
+    "WEB-EXT-667"
   ],
   "review": {
     "status": "imported_unreviewed",
     "notes": [
-      "Fonte_09 §7: UK charges (27 October) and US superseding indictment (10 November) with details of an alleged HAYI/IRGC chain. Accusatory side strengthened; not concluded, no conviction."
+      "Fonte_09 §7: UK charges (27 October) and US superseding indictment (10 November) with details of an alleged HAYI/IRGC chain. Accusatory side strengthened; not concluded, no conviction.",
+      "Reassessment 2027-01-02 (w2-inquiries): Linked published baseline event EXT-004 (27 Sept 2026 incident and 20 Oct re-arrests). Two material judicial/investigative developments occurred after Fonte_09: (1) on 9 December 2026 UK Counter Terrorism Policing announced NO FURTHER ACTION against four men initially arrested near RAF Fairford, lifting their police bail (WEB-EXT-666 — significant narrowing/exculpatory update); (2) two other men remain charged under the National Security Act 2023 (one under Section 3 for assisting a foreign intelligence service; one for entering a prohibited place for a purpose prejudicial to the UK) with Old Bailey trial fixed for 22 November 2027 (WEB-EXT-667). Personal names of defendants are omitted pending judgment per repository person-guard discipline. Parallel US proceeding (EXT-017, 10 Nov 2026 DOJ superseding indictment alleging IRGC/Kata'ib Hizballah/HAYI network) remains separate accusations, not convictions. Favorable/contrary balance: accusatory basis strengthened by formal NSA 2023 charges, UK FCDO joint statement (12 Oct 2026, context), and US indictment; conversely, four initial suspects cleared (NFA), Iran denies involvement, defendants retain presumption of innocence with trial set for Nov 2027, and no verdict exists. Evidence still needed: Old Bailey trial outcome (22 Nov 2027), full charge sheets/indictments, disclosed CCTV/forensic/police evidence, and evidence separating state handler attribution from individual conduct."
     ],
     "translations": {
       "en": {

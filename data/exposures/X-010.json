@@ -33,8 +33,8 @@
     }
   ],
   "scope": {
-    "it": "Valore, non numero di chip",
-    "en": "Value, not number of chips"
+    "it": "Valore, non numero di chip. I fondi stimati dal Chips Act fino al 2030 (~€86 mld totali, di cui ~€4,5 mld gestiti direttamente dalla Commissione secondo la Corte dei conti UE) misurano programmi di spesa e non consumo effettivo.",
+    "en": "Value, not number of chips. Estimated Chips Act funding up to 2030 (~€86 bn total, of which ~€4.5 bn directly managed by the Commission per the ECA) measures planned funding rather than actual consumption."
   },
   "consequence": {
     "it": "La produzione locale è insufficiente rispetto alla domanda",
@@ -43,16 +43,19 @@
   "status": "observed",
   "sources": [
     "S08",
-    "S04"
+    "S04",
+    "WEB-EXT-621"
   ],
   "review": {
     "status": "imported_unreviewed",
-    "notes": [],
+    "notes": [
+      "[W2 Desk 2] Cross-referenced ECA Special Report 12/2025 (WEB-EXT-621) to distinguish EU consumption/imports from planned Chips Act funding (~€86 bn total framework, ~€4.5 bn EC-managed)."
+    ],
     "translations": {
       "en": {
         "status": "machine",
-        "source_hash": "5474de488eccf34d",
-        "target_hash": "f3e46f53faaf3b46"
+        "source_hash": "51b932b19f92daca",
+        "target_hash": "5e5c9c86d32e0fee"
       }
     }
   },
